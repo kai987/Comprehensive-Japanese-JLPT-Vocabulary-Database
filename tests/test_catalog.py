@@ -4,7 +4,7 @@ from urllib.request import urlopen, Request
 from urllib.error import HTTPError
 from contextlib import closing
 from http.server import ThreadingHTTPServer
-from scripts.catalog import Catalog, export, handler, base_entry, base_entries, example_rows, example_rows_many, example_query
+from scripts.catalog import Catalog, export, handler, base_entry, base_entries, example_rows, example_rows_many, example_query, _export
 from scripts import chinese
 
 class CatalogTests(unittest.TestCase):
@@ -75,6 +75,30 @@ class CatalogTests(unittest.TestCase):
                 direct=chinese.lookup(db,eid)
                 self.assertEqual(got.get(eid,{'translations':[],'notes':[]}),{k:direct[k] for k in ('translations','notes')})
             self.assertEqual(len(got[1]['notes']),1)
+    def test_parallel_indices_preserve_inherited_pos_and_all_file_bytes(self):
+        with closing(sqlite3.connect(self.master)) as db:
+            db.executescript("""INSERT INTO senses VALUES(1,2),(1,3),(2,2);
+              INSERT INTO annotations VALUES(1,'sense',3,'pos','&adj-na;'),(1,'sense',3,'pos','&n;'),
+                (1,'form',1,'pos','&v1;'),(2,'sense',2,'pos','&v1;');
+              INSERT INTO readings VALUES(1,2,'きのえ');
+              INSERT INTO search_pairs VALUES(1,'甲','きのえ','甲','きのえ');""")
+            db.commit()
+        serial=self.root/'serial';parallel=self.root/'parallel'
+        a=export(self.master,serial);b=_export(self.master,parallel,index_workers=2)
+        self.assertEqual(a,b)
+        def contents(root):return {p.relative_to(root):p.read_bytes() for p in root.rglob('*') if p.is_file()}
+        self.assertEqual(contents(serial),contents(parallel))
+        self.assertEqual(b['posCounts']['noun'],1)
+        self.assertEqual(b['posCounts']['adj-na'],1)
+        self.assertEqual(b['posCounts']['verb'],1)
+        self.assertEqual(b['kanaCounts']['き'],1)
+    def test_parallel_index_worker_failure_does_not_publish(self):
+        with closing(sqlite3.connect(self.master)) as db:
+            db.execute("UPDATE search_pairs SET form_key=123 WHERE ent_seq=1");db.commit()
+        out=self.root/'invalid-parallel'
+        with self.assertRaises(TypeError):_export(self.master,out,index_workers=2)
+        self.assertFalse(out.exists())
+        self.assertFalse(list(self.root.glob('public-*')))
     def test_sidecar_mismatch(self):
         p=self.root/'wrong.sqlite'
         with closing(sqlite3.connect(p)) as d: d.executescript("CREATE TABLE metadata(key,value); INSERT INTO metadata VALUES('master_source_sha256','wrong');"); d.commit()

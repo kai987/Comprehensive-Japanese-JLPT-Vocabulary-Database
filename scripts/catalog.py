@@ -1,5 +1,6 @@
 """V1.6 dictionary catalog: shared public export and loopback-only private API."""
-import argparse, json, sqlite3, re, tempfile, shutil, hashlib
+import argparse, json, sqlite3, re, tempfile, shutil, hashlib, multiprocessing
+from concurrent.futures import ProcessPoolExecutor
 from contextlib import closing, ExitStack
 from collections import defaultdict
 from itertools import islice
@@ -213,10 +214,39 @@ def export(master,output,examples=None,tomoshi=None):
     """Whitelist-only public derivative; never accepts exams, frequencies or private scores."""
     return _export(master,output,examples,tomoshi)
 
-def _export(master,output,examples=None,tomoshi=None,*,prepared_chinese=None):
+def write_public_indices(db,root,levels,pos_tags=None):
+    """Independent search/kana/POS outputs. The input database is read-only."""
+    indices=JsonShards(root/'search',256)
+    for eid,form,reading,key,rkey in db.execute('SELECT ent_seq,form,reading,form_key,reading_key FROM search_pairs ORDER BY form_key,ent_seq,reading_key'):
+        if key:indices.add(ord(key[0])%256,[key,eid,form,reading,rkey,levels.get(eid,'')])
+    indices.finish()
+    if pos_tags is None:
+        # Effective POS inheritance cannot introduce any new tag to the union
+        # of an entry's explicitly annotated senses. Exclude non-sense tags.
+        codes=defaultdict(set)
+        for eid,value in db.execute("SELECT ent_seq,value FROM annotations WHERE scope='sense' AND tag='pos'"):
+            codes[eid].add(value.strip('&;'))
+        pos_tags={eid:groups_for(values) for eid,values in codes.items()}
+        del codes
+    kana_rows=collect_kana(db.execute('SELECT ent_seq,form,reading FROM search_pairs'))
+    covered=len({r[0] for rows in kana_rows.values() for r in rows})
+    for group,rows in kana_rows.items():
+        (root/'kana'/shard_name(group)).write_text(js([(*r,levels.get(r[0],'')) for r in rows]),encoding='utf-8')
+    kana_counts={g:len(rows) for g,rows in kana_rows.items()}
+    pos_counts=write_pos_index(root,kana_rows,pos_tags,levels)
+    return covered,kana_counts,pos_counts
+
+def prepare_public_indices(master,root,levels):
+    # Spawned worker owns its read-only connection and disjoint output paths.
+    with closing(ro(master)) as db:
+        return write_public_indices(db,root,levels)
+
+def _export(master,output,examples=None,tomoshi=None,*,prepared_chinese=None,index_workers=1):
     # Internal only: the orchestrator creates this sidecar from the same read-only
     # master and allowlisted Tomoshi source inside its own temporary directory.
     # The public CLI/API cannot accept arbitrary prepared databases.
+    if type(index_workers) is not int or index_workers not in (1,2):
+        raise ValueError('index_workers must be 1 or 2')
     if prepared_chinese is not None and tomoshi is None:
         raise ValueError('prepared sidecar requires its Tomoshi source')
     output=Path(output)
@@ -239,6 +269,10 @@ def _export(master,output,examples=None,tomoshi=None,*,prepared_chinese=None):
                 levels=dict(z.execute('SELECT ent_seq,level FROM public_levels')); sources+=['chinese','levels']
             version=hashlib.sha256(js([md['sha256'],*extra_hashes,'catalog-4-pos']).encode()).hexdigest()[:20]
             root=tmp/version; (root/'entries').mkdir(parents=True); (root/'search').mkdir(); (root/'levels').mkdir(); (root/'kana').mkdir()
+            future=None
+            if index_workers==2:
+                pool=stack.enter_context(ProcessPoolExecutor(max_workers=1,mp_context=multiprocessing.get_context('spawn')))
+                future=pool.submit(prepare_public_indices,Path(master),root,levels)
             buckets=JsonShards(root/'entries',1024); level_rows=defaultdict(list); pos_tags={}; count=0; chinese_count=0; ex_count=0
             example_sql=example_query(x) if x is not None else None
             entry_ids=(r[0] for r in m.execute('SELECT ent_seq FROM entries ORDER BY ent_seq'))
@@ -246,7 +280,8 @@ def _export(master,output,examples=None,tomoshi=None,*,prepared_chinese=None):
                 example_batch=example_rows_many(x,ids,example_sql) if x is not None else {}
                 chinese_batch=chinese_lookup_many(z,ids) if z is not None else {}
                 for row in base_entries(m,ids):
-                    eid=row['id'];pos_tags[eid]=entry_groups(row)
+                    eid=row['id']
+                    if future is None:pos_tags[eid]=entry_groups(row)
                     if x is not None:
                         row['examples']=example_batch.get(eid,[]);ex_count+=bool(row['examples'])
                     if z is not None:
@@ -259,19 +294,12 @@ def _export(master,output,examples=None,tomoshi=None,*,prepared_chinese=None):
                         level_rows[level].append([eid,(row['forms'] or row['readings'])[0],row['readings'][0]])
                     buckets.add(eid%1024,row);count+=1
             buckets.finish(); del buckets
-            indices=JsonShards(root/'search',256)
-            for eid,form,reading,key,rkey in m.execute('SELECT ent_seq,form,reading,form_key,reading_key FROM search_pairs ORDER BY form_key,ent_seq,reading_key'):
-                if key: indices.add(ord(key[0])%256,[key,eid,form,reading,rkey,levels.get(eid,'')])
-            indices.finish()
             for level,rows in level_rows.items(): (root/'levels'/f'{level}.json').write_text(js(rows),encoding='utf-8')
-            del indices
-            kana_rows=collect_kana(m.execute('SELECT ent_seq,form,reading FROM search_pairs'))
-            covered={r[0] for rows in kana_rows.values() for r in rows}
-            if len(covered)!=count: raise ValueError('kana index does not cover all dictionary entries')
-            for group,rows in kana_rows.items():
-                (root/'kana'/shard_name(group)).write_text(js([(*r,levels.get(r[0],'')) for r in rows]),encoding='utf-8')
-            kana_counts={g:len(rows) for g,rows in kana_rows.items()}
-            pos_counts=write_pos_index(root,kana_rows,pos_tags,levels)
+            if future is not None:
+                covered,kana_counts,pos_counts=future.result()
+            else:
+                covered,kana_counts,pos_counts=write_public_indices(m,root,levels,pos_tags)
+            if covered!=count:raise ValueError('kana index does not cover all dictionary entries')
             manifest=dict(posIndex=True,posCounts=pos_counts,kanaIndex=True,kanaCounts=kana_counts,mode='public',snapshot=md['sha256'],created=md['created'],version=version,entries=count,levelCount=len(levels),chineseCount=chinese_count,exampleCount=ex_count,sources=sources,credits={k:CREDITS[k] for k in sources},license=LICENSE,modifications='Restructured into JSON shards; selected languages, aligned example and Chinese senses, filtered unresolved links, indexed form/reading and source POS; no official JLPT data.')
             (tmp/'manifest.json').write_text(js(manifest),encoding='utf-8')
         (tmp/'chinese.sqlite').unlink(missing_ok=True)
