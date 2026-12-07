@@ -1,0 +1,44 @@
+{
+  "version": "1.1",
+  "snapshot": "2026-12-06",
+  "master_source_sha256": "ad9781a9f130160b7436964485a0cbba18a6c74eb5a3e802fae46fb8fab68068",
+  "source_sha256": "17ef4cbe7ac85eb55e00708602359c282f0e08be2066a37e3f6ccc913dbdede0",
+  "entries_checked": 219410,
+  "example_records": 32568,
+  "unique_examples": 26490,
+  "source_ids": 26490,
+  "bilingual_records": 32568,
+  "alignment": {
+    "aligned": 32548,
+    "ambiguous": 20
+  },
+  "entries_with_examples": 28932,
+  "checks": {
+    "integrity": "ok",
+    "foreign_keys": "ok",
+    "local_tests": 7,
+    "failures": 0
+  },
+  "sample_sha256": "8167e41358c0ee2b40afb78fb61a845d98ae3118cf770528a100b62558e1c36c",
+  "groups": {
+    "A": {
+      "total": 514,
+      "entry_match": 513,
+      "source_example": 434,
+      "aligned_example": 434
+    },
+    "B": {
+      "total": 524,
+      "entry_match": 523,
+      "source_example": 441,
+      "aligned_example": 441
+    },
+    "C": {
+      "total": 579,
+      "entry_match": 578,
+      "source_example": 491,
+      "aligned_example": 491
+    }
+  },
+  "limitation": "Candidate entry + source sense form/reading restrictions; not exam-sense verification. 20 ambiguous records retained."
+}
