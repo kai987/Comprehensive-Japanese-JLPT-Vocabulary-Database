@@ -1,0 +1,374 @@
+{
+  "scope": "same-runner real master build; three rotated trials per mode plus instrumented serial profile; independent table hashes excluded from timings",
+  "baseline_commit": "860c976cc4887df6e5f0d2f429ce486ffc1384b1",
+  "source_sha256": "18bcfffb78a3d3d00b2d54280aa9569bceb712dd251e4cf1b0214f03c392df66",
+  "equivalent": true,
+  "batch_rows": 20000,
+  "queued_batches": 2,
+  "admission": {
+    "minimum_master_reduction_percent": 10,
+    "maximum_added_sampled_rss_mib": 96
+  },
+  "recommendation": "process",
+  "medians": {
+    "serial": {
+      "seconds": 26.991,
+      "sampled_combined_rss_mib": 46.05,
+      "parent_peak_rss_mib": 45.8,
+      "child_peak_rss_mib": 0,
+      "reduction_percent": 0
+    },
+    "thread": {
+      "seconds": 38.099,
+      "sampled_combined_rss_mib": 61.01,
+      "parent_peak_rss_mib": 60.65,
+      "child_peak_rss_mib": 0,
+      "reduction_percent": -41.15
+    },
+    "process": {
+      "seconds": 22.544,
+      "sampled_combined_rss_mib": 93.06,
+      "parent_peak_rss_mib": 46.22,
+      "child_peak_rss_mib": 47.86,
+      "reduction_percent": 16.48
+    }
+  },
+  "runs": {
+    "serial": [
+      {
+        "mode": "serial",
+        "seconds": 27.726,
+        "sampled_combined_rss_mib": 46.01,
+        "parent_peak_rss_mib": 45.8,
+        "child_peak_rss_mib": 0,
+        "counts": {
+          "entries": 219427,
+          "forms": 234269,
+          "readings": 266493,
+          "senses": 680123,
+          "glosses": 1462231,
+          "annotations": 583165,
+          "xrefs": 38379,
+          "search_pairs": 516989,
+          "entity_codes": 266
+        },
+        "detail": {}
+      },
+      {
+        "mode": "serial",
+        "seconds": 26.563,
+        "sampled_combined_rss_mib": 46.06,
+        "parent_peak_rss_mib": 45.9,
+        "child_peak_rss_mib": 0,
+        "counts": {
+          "entries": 219427,
+          "forms": 234269,
+          "readings": 266493,
+          "senses": 680123,
+          "glosses": 1462231,
+          "annotations": 583165,
+          "xrefs": 38379,
+          "search_pairs": 516989,
+          "entity_codes": 266
+        },
+        "detail": {}
+      },
+      {
+        "mode": "serial",
+        "seconds": 26.991,
+        "sampled_combined_rss_mib": 46.05,
+        "parent_peak_rss_mib": 45.75,
+        "child_peak_rss_mib": 0,
+        "counts": {
+          "entries": 219427,
+          "forms": 234269,
+          "readings": 266493,
+          "senses": 680123,
+          "glosses": 1462231,
+          "annotations": 583165,
+          "xrefs": 38379,
+          "search_pairs": 516989,
+          "entity_codes": 266
+        },
+        "detail": {}
+      }
+    ],
+    "thread": [
+      {
+        "mode": "thread",
+        "seconds": 38.487,
+        "sampled_combined_rss_mib": 61.02,
+        "parent_peak_rss_mib": 60.76,
+        "child_peak_rss_mib": 0,
+        "counts": {
+          "entries": 219427,
+          "forms": 234269,
+          "readings": 266493,
+          "senses": 680123,
+          "glosses": 1462231,
+          "annotations": 583165,
+          "xrefs": 38379,
+          "search_pairs": 516989,
+          "entity_codes": 266
+        },
+        "detail": {
+          "producer_parse_including_queue_seconds": 35.209116095,
+          "producer_queue_seconds": 4.272014465000012,
+          "rows": 4001348,
+          "batches": 201,
+          "writer_seconds": {
+            "setup": 0.05373098199999049,
+            "wait_for_batches": 0.6126367640000012,
+            "write_batches": 34.61429307299997,
+            "index_and_commit": 0.43727022600000964,
+            "stats_and_integrity": 2.7671434970000064,
+            "close": 0.00015464300000189724
+          }
+        }
+      },
+      {
+        "mode": "thread",
+        "seconds": 38.099,
+        "sampled_combined_rss_mib": 61.01,
+        "parent_peak_rss_mib": 60.52,
+        "child_peak_rss_mib": 0,
+        "counts": {
+          "entries": 219427,
+          "forms": 234269,
+          "readings": 266493,
+          "senses": 680123,
+          "glosses": 1462231,
+          "annotations": 583165,
+          "xrefs": 38379,
+          "search_pairs": 516989,
+          "entity_codes": 266
+        },
+        "detail": {
+          "producer_parse_including_queue_seconds": 34.75860429400001,
+          "producer_queue_seconds": 4.328967961000302,
+          "rows": 4001348,
+          "batches": 201,
+          "writer_seconds": {
+            "setup": 0.010216791000004832,
+            "wait_for_batches": 0.6262196540001526,
+            "write_batches": 34.19997203900027,
+            "index_and_commit": 0.4593347290000054,
+            "stats_and_integrity": 2.8014212209999982,
+            "close": 0.00014832299999056886
+          }
+        }
+      },
+      {
+        "mode": "thread",
+        "seconds": 37.636,
+        "sampled_combined_rss_mib": 60.93,
+        "parent_peak_rss_mib": 60.65,
+        "child_peak_rss_mib": 0,
+        "counts": {
+          "entries": 219427,
+          "forms": 234269,
+          "readings": 266493,
+          "senses": 680123,
+          "glosses": 1462231,
+          "annotations": 583165,
+          "xrefs": 38379,
+          "search_pairs": 516989,
+          "entity_codes": 266
+        },
+        "detail": {
+          "producer_parse_including_queue_seconds": 34.349631467999984,
+          "producer_queue_seconds": 4.242171428000006,
+          "rows": 4001348,
+          "batches": 201,
+          "writer_seconds": {
+            "setup": 0.04141362199999321,
+            "wait_for_batches": 0.582371114999944,
+            "write_batches": 33.80578772500007,
+            "index_and_commit": 0.42703800699996464,
+            "stats_and_integrity": 2.778185511999993,
+            "close": 0.00017410999998901389
+          }
+        }
+      }
+    ],
+    "process": [
+      {
+        "mode": "process",
+        "seconds": 22.974,
+        "sampled_combined_rss_mib": 93.02,
+        "parent_peak_rss_mib": 45.72,
+        "child_peak_rss_mib": 47.57,
+        "counts": {
+          "entries": 219427,
+          "forms": 234269,
+          "readings": 266493,
+          "senses": 680123,
+          "glosses": 1462231,
+          "annotations": 583165,
+          "xrefs": 38379,
+          "search_pairs": 516989,
+          "entity_codes": 266
+        },
+        "detail": {
+          "producer_parse_including_queue_seconds": 19.715470498000002,
+          "producer_queue_seconds": 0.00838920499985818,
+          "rows": 4001348,
+          "batches": 201,
+          "writer_seconds": {
+            "setup": 0.014303230999999528,
+            "wait_for_batches": 13.79535334399985,
+            "write_batches": 5.864728067000087,
+            "index_and_commit": 0.42716582700001027,
+            "stats_and_integrity": 2.7335736080000004,
+            "close": 0.00017135799998868606
+          }
+        }
+      },
+      {
+        "mode": "process",
+        "seconds": 22.164,
+        "sampled_combined_rss_mib": 93.77,
+        "parent_peak_rss_mib": 46.25,
+        "child_peak_rss_mib": 47.86,
+        "counts": {
+          "entries": 219427,
+          "forms": 234269,
+          "readings": 266493,
+          "senses": 680123,
+          "glosses": 1462231,
+          "annotations": 583165,
+          "xrefs": 38379,
+          "search_pairs": 516989,
+          "entity_codes": 266
+        },
+        "detail": {
+          "producer_parse_including_queue_seconds": 18.978001489000007,
+          "producer_queue_seconds": 0.007692630999770245,
+          "rows": 4001348,
+          "batches": 201,
+          "writer_seconds": {
+            "setup": 0.032285223999991786,
+            "wait_for_batches": 13.079561110000157,
+            "write_batches": 5.829823215000005,
+            "index_and_commit": 0.42090675000000033,
+            "stats_and_integrity": 2.7124325999999996,
+            "close": 0.00016007000002105087
+          }
+        }
+      },
+      {
+        "mode": "process",
+        "seconds": 22.544,
+        "sampled_combined_rss_mib": 93.06,
+        "parent_peak_rss_mib": 46.22,
+        "child_peak_rss_mib": 48.12,
+        "counts": {
+          "entries": 219427,
+          "forms": 234269,
+          "readings": 266493,
+          "senses": 680123,
+          "glosses": 1462231,
+          "annotations": 583165,
+          "xrefs": 38379,
+          "search_pairs": 516989,
+          "entity_codes": 266
+        },
+        "detail": {
+          "producer_parse_including_queue_seconds": 19.373228437000023,
+          "producer_queue_seconds": 0.008117644999799722,
+          "rows": 4001348,
+          "batches": 201,
+          "writer_seconds": {
+            "setup": 0.0519081419999452,
+            "wait_for_batches": 13.436951941000302,
+            "write_batches": 5.841897530000097,
+            "index_and_commit": 0.4253025369999932,
+            "stats_and_integrity": 2.693123969999988,
+            "close": 0.00015184599999429338
+          }
+        }
+      }
+    ]
+  },
+  "profile": {
+    "mode": "profile",
+    "seconds": 27.049,
+    "sampled_combined_rss_mib": 45.16,
+    "parent_peak_rss_mib": 44.97,
+    "child_peak_rss_mib": 0,
+    "counts": {
+      "entries": 219427,
+      "forms": 234269,
+      "readings": 266493,
+      "senses": 680123,
+      "glosses": 1462231,
+      "annotations": 583165,
+      "xrefs": 38379,
+      "search_pairs": 516989,
+      "entity_codes": 266
+    },
+    "detail": {
+      "exclusive_coarse_phase_seconds": {
+        "schema": 0.010740893000047436,
+        "source_hash": 0.01590670300004149,
+        "sqlite_batch_write": 6.550188125999966,
+        "index_and_commit": 0.42631397200000265,
+        "stats": 0.05491254899999376,
+        "PRAGMA foreign_key_check": 0.6815004249999674,
+        "PRAGMA integrity_check": 2.041768402999992,
+        "parse_normalize_buffer_and_other": 17.267088040999965
+      },
+      "flush_count": 201,
+      "instrumented_total": 27.048419111999976
+    }
+  },
+  "reference": {
+    "schema_sha256": "d404e05c66ef53d312bfe2bac34e023a744ec9af31a867b6d8a30f50b846c9ac",
+    "tables": {
+      "annotations": {
+        "rows": 583165,
+        "sha256": "d0a34dbf010d7f994fef1cdb70a12130c6d34659e76153c12aa52427e36f809f"
+      },
+      "entity_codes": {
+        "rows": 266,
+        "sha256": "e83cf91abcc6c8ac00458c7e1cb58d2c98243ac0ae5f2df21519ae14c403aaca"
+      },
+      "entries": {
+        "rows": 219427,
+        "sha256": "c4c3824e648b2a93b48ad4a410e57142057d3b08ec50e48b3bf9adb72d36d0eb"
+      },
+      "forms": {
+        "rows": 234269,
+        "sha256": "d437cf0e69565e596e2e30725baf003255c86042b6b9ecefd06098f3ee98940a"
+      },
+      "glosses": {
+        "rows": 1462231,
+        "sha256": "edd94eb3f3e2b674ad694855c36623b6c732b04fa5d02aec7dede7ce5a9a581f"
+      },
+      "metadata": {
+        "rows": 6,
+        "sha256": "775f64b64bdeb99f67561746c1f9f171c492584032f6a3ee460c9eef87f8c157"
+      },
+      "readings": {
+        "rows": 266493,
+        "sha256": "ddaea37422480f9dc88980d67cda3d846681211d10df2d885c02ccbdd9abdb39"
+      },
+      "search_pairs": {
+        "rows": 516989,
+        "sha256": "5b58aaa794f8045ee2a3d3064b330ae9acbecafd5f7aca303aac1ebb2a3f2b1d"
+      },
+      "senses": {
+        "rows": 680123,
+        "sha256": "07624e63fa3a5d1cf9362157fbf90194b847eebff6a7459bb548147cc19efc2a"
+      },
+      "xrefs": {
+        "rows": 38379,
+        "sha256": "d8089fa0c6b36878ee07d85e1eddd2588ffeea3287d656a18818c6774ed162ab"
+      }
+    },
+    "sqlite_source_id": "2024-08-13 09:16:08 c9c2ab54ba1f5f46360f1b4f35d849cd3f080e6fc2b6c60e91b16c63f69aalt1"
+  },
+  "memory_note": "100 ms sampled sum of RSS; shared pages can be counted twice and short peaks may be missed. Individual process high-water marks also recorded.",
+  "run_id": 47884398540,
+  "test_commit": "fae313f335dd7026db2fbc838f8176eb2f16f8f2"
+}
