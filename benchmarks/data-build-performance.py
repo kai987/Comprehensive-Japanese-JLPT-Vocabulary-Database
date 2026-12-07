@@ -1,10 +1,10 @@
 """Paired production cold-build comparison on the same pinned source inputs.
 All logical SQLite rows, schemas, status summaries and public shard bytes must match.
 """
-import argparse, hashlib, json, resource, shutil, subprocess, sys, time
+import argparse, hashlib, json, resource, shutil, statistics, subprocess, sys, time
 from pathlib import Path
 
-BASELINE='8beb97f47e27a3741af537a433055972af44f57c'
+BASELINE='4262fa0dbd12f43b06e5f18fecdd43e0e9d3f6e1'
 SOURCE_SHA='18bcfffb78a3d3d00b2d54280aa9569bceb712dd251e4cf1b0214f03c392df66'
 EXAMPLES_SHA='0c27a0f4e78d48dc5951664859caf95e7ed8ac51f764497b86305f94e0d89d20'
 ENTRIES=219427
@@ -43,10 +43,17 @@ def single(repo,source,tomoshi,work,producer):
                 with closing(sqlite3.connect(path)) as db:evidence[name]=validate_db(db)
         report=production_build.build(source,tomoshi,work,output,producer,workers=2,expected_entries=ENTRIES,inspect_databases=observe)
         inventory=json.loads((output/public_catalog.INVENTORY).read_text())
+        checks=[]
+        for _ in range(3):
+            t=time.perf_counter()
+            checked=public_catalog.check(output,producer)
+            if checked!=report['summary']:raise ValueError('cache verification summary mismatch')
+            checks.append(round(time.perf_counter()-t,3))
+        report['phase_seconds']['cache_check_median']=round(statistics.median(checks),3)
         evidence.update({'translation_statuses':report['translation_statuses'],'note_statuses':report['note_statuses'],
                          'public_files':inventory['files'],'public_manifest':report['manifest'],
                          'master_counts':report['master_counts'],'example_counts':report['example_counts']})
-        return {'phase_seconds':report['phase_seconds'],'workers':report['workers'],
+        return {'phase_seconds':report['phase_seconds'],'workers':report['workers'],'cache_check_runs_seconds':checks,
                 'peak_process_rss_including_validation_mib':round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss/1024,2),
                 'peak_child_rss_mib':round(resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss/1024,2),
                 'sqlite_source_id':sqlite3.connect(':memory:').execute('select sqlite_source_id()').fetchone()[0],
