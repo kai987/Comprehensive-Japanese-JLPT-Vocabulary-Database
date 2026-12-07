@@ -1,0 +1,23 @@
+{
+  "snapshot": "2026-12-06",
+  "entries": 219410,
+  "chinese_entries": 216358,
+  "aligned_example_entries": 28918,
+  "community_level_entries": 7777,
+  "public_export_bytes": 284481353,
+  "local_api_actual_six_sources": true,
+  "local_python_tests_passed": 4,
+  "example_input": "Local V1.1 integrated schema, compatibility branch tested on actual snapshot; production workflow uses standalone V1.1 sidecar schema.",
+  "public_whitelist": [
+    "dictionary",
+    "examples",
+    "chinese",
+    "levels"
+  ],
+  "private_excluded": [
+    "exam evidence",
+    "BCCWJ",
+    "JEV",
+    "private rankings"
+  ]
+}
