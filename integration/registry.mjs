@@ -11,20 +11,20 @@ export function sourceLink(x){
   ?'https://kai987.github.io/japan-it-ai-daily/ja/japanese/'+x.date+'/'
   :'https://kai987.github.io/Japanese-N1-Immersive-Sparring-Partner/?'+new URLSearchParams({date:x.date,section:'vocabulary'});
 }
-export function itOccurrences(archive){
+export function itOccurrences(archive,includeContext=false){
  const out=[];
  for(const [date,day] of Object.entries(archive.lessons)){
   for(const [scope,rows] of [['new',day.zh.vocabulary],['review',day.zh.reviewVocabulary],['reading',day.zh.readingVocabulary]]){
    for(const c of rows??[]){
     const id=scope==='reading'?JSON.stringify([c.form,c.term,c.reading]):c.identity;
-    out.push({project:'it-daily',scope,date,id,word:c.term,reading:c.reading??'',level:c.level??null});
+    out.push({project:'it-daily',scope,date,id,word:c.term,reading:c.reading??'',level:c.level??null,...(includeContext?{context:{example:c.exampleJa??'',meaning:c.meaningZh??c.meaning??'',pos:c.partOfSpeech??''}}:{})});
    }
   }
  }
  return out;
 }
-export function n1Occurrences(lessons){
- return lessons.flatMap(lesson=>lesson.vocabulary.map(c=>({project:'n1',scope:c.studyKind??'lesson',date:lesson.date,id:c.id,word:c.word,reading:c.reading??'',level:c.jlpt??null})));
+export function n1Occurrences(lessons,includeContext=false){
+ return lessons.flatMap(lesson=>lesson.vocabulary.map(c=>({project:'n1',scope:c.studyKind??'lesson',date:lesson.date,id:c.id,word:c.word,reading:c.reading??'',level:c.jlpt??null,...(includeContext?{context:{example:c.example??'',meaning:c.meaning??'',pos:c.partOfSpeech??''}}:{})})));
 }
 function validate(x){
  if(!PROJECTS.includes(x.project)||!validDate(x.date)||typeof x.scope!=='string'||!x.scope||typeof x.id!=='string'||!x.id||typeof x.word!=='string'||typeof x.reading!=='string')throw Error('Invalid occurrence');
