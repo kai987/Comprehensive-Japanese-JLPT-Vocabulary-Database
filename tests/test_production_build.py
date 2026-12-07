@@ -3,7 +3,7 @@ from contextlib import closing
 from datetime import date
 from pathlib import Path
 from unittest.mock import patch
-from scripts import production_build as pb,public_catalog as pc,chinese
+from scripts import production_build as pb,public_catalog as pc,chinese,layer_cache as lc
 
 class ProductionBuildTests(unittest.TestCase):
     def setUp(self):
@@ -36,9 +36,9 @@ class ProductionBuildTests(unittest.TestCase):
         for name,items in [('JMdict_NG.gz',master),('JMdict_e_NG_examp.gz',examples)]:
             with gzip.open(self.source/name,'wb') as f:f.write((header+''.join(items)+'</JMdict>').encode())
         self.limits=patch.object(pc,'MIN_COUNTS',{k:1 for k in pc.MIN_COUNTS});self.limits.start();self.addCleanup(self.limits.stop)
-    def build(self,workers,label):
+    def build(self,workers,label,**kwargs):
         out=self.root/label
-        report=pb.build(self.source,self.tomoshi,self.root/(label+'-work'),out,self.producer,workers=workers,expected_entries=5)
+        report=pb.build(self.source,self.tomoshi,self.root/(label+'-work'),out,self.producer,workers=workers,expected_entries=5,**kwargs)
         self.assertEqual(pc.check(out,self.producer),report['summary'])
         self.assertFalse(list(out.rglob('*.sqlite')))
         return report,json.loads((out/pc.INVENTORY).read_text())
@@ -66,3 +66,43 @@ class ProductionBuildTests(unittest.TestCase):
                 pb.build(self.source,self.tomoshi,self.root/'seal-work',self.root/'unsealed',self.producer,workers=1)
         self.assertFalse((self.root/'unsealed').exists())
         self.assertFalse(list(self.root.glob('catalog-build-*')))
+
+    def test_layer_cache_cold_warm_and_corrupt_recovery(self):
+        cache=self.root/'layers'
+        original,inv=self.build(1,'uncached')
+        cold,cold_inv=self.build(2,'cold',layer_cache=cache)
+        self.assertEqual(cold['layer_reuse'],dict.fromkeys(lc.LAYERS,False))
+        warm,warm_inv=self.build(2,'warm',layer_cache=cache)
+        self.assertEqual(warm['layer_reuse'],dict.fromkeys(lc.LAYERS,True))
+        self.assertEqual(inv,cold_inv);self.assertEqual(inv,warm_inv)
+        for k in ('master_counts','example_counts','translation_statuses','note_statuses','manifest','summary'):
+            self.assertEqual(original[k],warm[k])
+        layers=lc.LayerCache(cache,self.source,self.tomoshi)
+        (layers.path('examples')/lc.DB).write_bytes(b'corrupt')
+        repaired,rep_inv=self.build(2,'repaired',layer_cache=cache)
+        self.assertEqual(repaired['layer_reuse'],{'master':True,'examples':False,'chinese':True})
+        self.assertEqual(rep_inv,inv)
+    def test_layer_keys_invalidate_only_affected_sources(self):
+        before=lc.LayerCache(self.root/'layers',self.source,self.tomoshi)
+        with gzip.open(self.source/'JMdict_e_NG_examp.gz','rb') as f:xml=f.read()
+        with gzip.open(self.source/'JMdict_e_NG_examp.gz','wb') as f:f.write(xml.replace(b'word 1.',b'new example.'))
+        after=lc.LayerCache(self.root/'layers',self.source,self.tomoshi)
+        self.assertEqual(before.key('master'),after.key('master'))
+        self.assertEqual(before.key('chinese'),after.key('chinese'))
+        self.assertNotEqual(before.key('examples'),after.key('examples'))
+        with closing(sqlite3.connect(self.tomoshi)) as db:
+            db.execute("UPDATE zh_defs SET data=? WHERE entry_id='1'",(json.dumps({'senses':{'0':{'glosses':[{'text':'changed'}]}}}),));db.commit()
+        changed=lc.LayerCache(self.root/'layers',self.source,self.tomoshi)
+        self.assertEqual(after.key('master'),changed.key('master'))
+        self.assertEqual(after.key('examples'),changed.key('examples'))
+        self.assertNotEqual(after.key('chinese'),changed.key('chinese'))
+    def test_layer_cache_report_corruption_and_wrong_identity(self):
+        cache=self.root/'layers';_,inv=self.build(1,'seed',layer_cache=cache)
+        layers=lc.LayerCache(cache,self.source,self.tomoshi)
+        p=layers.path('master')/lc.MANIFEST
+        data=json.loads(p.read_text());data['report']['entries']=99;p.write_text(json.dumps(data))
+        p=layers.path('chinese')/lc.MANIFEST
+        data=json.loads(p.read_text());data['identity']['source']='wrong';p.write_text(json.dumps(data))
+        result,out=self.build(1,'recovered',layer_cache=cache)
+        self.assertEqual(result['layer_reuse'],{'master':False,'examples':True,'chinese':False})
+        self.assertEqual(inv,out)
