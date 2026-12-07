@@ -36,6 +36,7 @@ jobs:
             scripts
             src/content
             src/data
+            src/vendor
             docs
             vendor
       - uses: actions/checkout@v4
