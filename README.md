@@ -38,3 +38,7 @@ python scripts/vocab.py coverage data/processed/dictionary.sqlite data/private/s
 ## V1.3 JLPT 考试证据侧库
 
 实现冻结样本、考试记录、缺失题位与证据等级的本地管理，见 [docs/exams.md](docs/exams.md) 和 [validation/v1.3.json](validation/v1.3.json)。不公开真实试题或私有记录。
+
+## V1.4 等级与优先级
+
+本地整合 Tomoshi、JEV、Shikken 与考试证据、BCCWJ 频率代理，生成可追溯学习评分。见 [docs/priority.md](docs/priority.md)、[validation/v1.4.json](validation/v1.4.json)。
