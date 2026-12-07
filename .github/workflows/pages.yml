@@ -119,9 +119,40 @@ jobs:
           else
             exit "$code"
           fi
+      - name: Prepare verified inputs and exact layer identities
+        id: layers
+        if: steps.inspect.outputs.reuse != 'true' && steps.acquire.outputs.ready == 'true'
+        run: |
+          set -euo pipefail
+          bash scripts/prepare_public_inputs.sh "$SOURCE_DIR"
+          python -m scripts.layer_cache "$SOURCE_DIR/edrdg-pair" "$SOURCE_DIR/tomoshi.db" --github-output "$GITHUB_OUTPUT"
+      - name: Restore exact master database layer
+        id: layer_master
+        if: steps.inspect.outputs.reuse != 'true' && steps.acquire.outputs.ready == 'true' && github.event_name != 'schedule' && !(github.event_name == 'workflow_dispatch' && inputs.refresh_catalog)
+        uses: actions/cache/restore@v4
+        continue-on-error: true
+        with:
+          path: ${{ runner.temp }}/catalog-layers/master/${{ steps.layers.outputs.master }}
+          key: public-db-layer-v1-${{ runner.os }}-master-${{ steps.layers.outputs.master }}
+      - name: Restore exact examples database layer
+        id: layer_examples
+        if: steps.inspect.outputs.reuse != 'true' && steps.acquire.outputs.ready == 'true' && github.event_name != 'schedule' && !(github.event_name == 'workflow_dispatch' && inputs.refresh_catalog)
+        uses: actions/cache/restore@v4
+        continue-on-error: true
+        with:
+          path: ${{ runner.temp }}/catalog-layers/examples/${{ steps.layers.outputs.examples }}
+          key: public-db-layer-v1-${{ runner.os }}-examples-${{ steps.layers.outputs.examples }}
+      - name: Restore exact chinese database layer
+        id: layer_chinese
+        if: steps.inspect.outputs.reuse != 'true' && steps.acquire.outputs.ready == 'true' && github.event_name != 'schedule' && !(github.event_name == 'workflow_dispatch' && inputs.refresh_catalog)
+        uses: actions/cache/restore@v4
+        continue-on-error: true
+        with:
+          path: ${{ runner.temp }}/catalog-layers/chinese/${{ steps.layers.outputs.chinese }}
+          key: public-db-layer-v1-${{ runner.os }}-chinese-${{ steps.layers.outputs.chinese }}
       - name: Build and seal fresh public catalog
         if: steps.inspect.outputs.reuse != 'true' && steps.acquire.outputs.ready == 'true'
-        run: bash scripts/build_public_catalog.sh "$SOURCE_DIR" "$CATALOG_DIR" "$PRODUCER"
+        run: python -m scripts.production_build "$SOURCE_DIR/edrdg-pair" "$SOURCE_DIR/tomoshi.db" "$SOURCE_DIR" "$CATALOG_DIR" "$PRODUCER" --layer-cache "$RUNNER_TEMP/catalog-layers"
       - name: Recover from last verified deployed snapshot
         if: steps.inspect.outputs.reuse != 'true' && steps.acquire.outputs.ready == 'false' && github.event_name != 'schedule' && !(github.event_name == 'workflow_dispatch' && inputs.refresh_catalog)
         env:
@@ -140,6 +171,27 @@ jobs:
       - name: Check newly built or recovered catalog integrity
         if: steps.inspect.outputs.reuse != 'true'
         run: python3 scripts/public_catalog.py check "$CATALOG_DIR" "$PRODUCER" > "$RUNNER_TEMP/catalog-summary.json"
+      - name: Save verified master database layer
+        if: steps.inspect.outputs.reuse != 'true' && steps.acquire.outputs.ready == 'true' && steps.layer_master.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        continue-on-error: true
+        with:
+          path: ${{ runner.temp }}/catalog-layers/master/${{ steps.layers.outputs.master }}
+          key: public-db-layer-v1-${{ runner.os }}-master-${{ steps.layers.outputs.master }}
+      - name: Save verified examples database layer
+        if: steps.inspect.outputs.reuse != 'true' && steps.acquire.outputs.ready == 'true' && steps.layer_examples.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        continue-on-error: true
+        with:
+          path: ${{ runner.temp }}/catalog-layers/examples/${{ steps.layers.outputs.examples }}
+          key: public-db-layer-v1-${{ runner.os }}-examples-${{ steps.layers.outputs.examples }}
+      - name: Save verified chinese database layer
+        if: steps.inspect.outputs.reuse != 'true' && steps.acquire.outputs.ready == 'true' && steps.layer_chinese.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        continue-on-error: true
+        with:
+          path: ${{ runner.temp }}/catalog-layers/chinese/${{ steps.layers.outputs.chinese }}
+          key: public-db-layer-v1-${{ runner.os }}-chinese-${{ steps.layers.outputs.chinese }}
       - name: Save verified Tomoshi archive
         if: steps.inspect.outputs.reuse != 'true' && steps.acquire.outputs.ready == 'true' && steps.tomoshi.outputs.cache-hit != 'true'
         uses: actions/cache/save@v4
