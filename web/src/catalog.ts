@@ -1,4 +1,4 @@
-export type Manifest={mode:'local'|'public';snapshot:string;created:string;version?:string;entries:number;levelCount?:number;chineseCount?:number;exampleCount?:number;sources:string[];credits:Record<string,string>;license:string;modifications?:string};
+export type Manifest={mode:'local'|'public';kanaIndex?:boolean;kanaCounts?:Record<string,number>;snapshot:string;created:string;version?:string;entries:number;levelCount?:number;chineseCount?:number;exampleCount?:number;sources:string[];credits:Record<string,string>;license:string;modifications?:string};
 export type Hit={id:number;form:string;reading:string;tier?:string;score?:number};
 export type IndexRow=[string,number,string,string,string,string];
 export type Sense={id:number;glosses:{lang:string;text:string;kind:string|null}[];pos:string[];restrictions:{type:string;value:string}[];notes:string[]};
@@ -36,3 +36,20 @@ export async function detail(m:Manifest,id:number):Promise<Entry>{
  if(!x)throw new Error('当前词典快照没有此词条');return x;
 }
 export async function ranked():Promise<Hit[]>{return json<Hit[]>('/api/ranked')}
+
+export const KANA_ROWS=[['あ','い','う','え','お'],['か','き','く','け','こ'],['さ','し','す','せ','そ'],['た','ち','つ','て','と'],['な','に','ぬ','ね','の'],['は','ひ','ふ','へ','ほ'],['ま','み','む','め','も'],['や','','ゆ','','よ'],['ら','り','る','れ','ろ'],['わ','','','','を'],['ん','other']];
+export type KanaRow=[number,string,string,string];
+export type BrowsePage={items:Hit[];total:number;page:number;pageSize:number};
+export function kanaPage(rows:KanaRow[],level:string,page:number):BrowsePage{
+ const filtered=level?rows.filter(r=>r[3]===level):rows;
+ const pageSize=60;const p=Math.max(1,Math.min(Math.max(1,Math.ceil(filtered.length/pageSize)),Number.isFinite(page)?Math.floor(page):1));
+ return {items:filtered.slice((p-1)*pageSize,p*pageSize).map(r=>({id:r[0],form:r[1],reading:r[2]})),total:filtered.length,page:p,pageSize};
+}
+export async function browse(m:Manifest,group:string,level:string,page=1):Promise<BrowsePage>{
+ if(!group||!KANA_ROWS.flat().includes(group))throw new Error('无效的五十音分类');
+ if(!m.kanaIndex)throw new Error('当前词典版本没有五十音索引，请更新数据');
+ if(m.mode==='local')return json<BrowsePage>('/api/kana?'+new URLSearchParams({group,level,page:String(page)}));
+ const name=group==='other'?'other':String(group.codePointAt(0));
+ const rows=await json<KanaRow[]>(root(m)+'kana/'+name+'.json');
+ return kanaPage(rows,level,page);
+}
