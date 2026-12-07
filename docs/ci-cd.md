@@ -19,3 +19,7 @@ frontend 仅构建 UI，使用 npm 下载缓存，不需要词典输入；Python
 deploy 汇集本次构建的两个 artifact，重新核对数据清单后才进行 GitHub Pages 发布。只有 deploy 作业拥有 Pages/OIDC 写权限。传输 artifact 保留 1 天，公开词库缓存仅存已验证的 JSON 和校验清单，不存考试资料、个人学习数据或 BCCWJ/JEV 数据。运行摘要显示 Catalog reuse: true/false 及数据版本。
 
 首次部署需要成功完成冷构建才能产生缓存；外部站点不可用时仍可能失败，但不再长时间重复等待。实际冷热构建耗时以 Actions 日志为准。
+
+## Pages 工作流配置检查
+
+修改 pages.yml 时，PR 触发只读 validate 作业，让 GitHub 在合并前验证工作流本身；PR 不构建全量数据、不写入公共缓存、不部署。临时目录通过执行器启动后的 RUNNER_TEMP 写入 GITHUB_ENV，避免在 job-level env 使用不支持的 runner context。
