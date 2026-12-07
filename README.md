@@ -50,3 +50,7 @@ python scripts/vocab.py coverage data/processed/dictionary.sqlite data/private/s
 ## V1.6 词汇检索与学习界面
 
 提供公开分片数据学习网页、本地六层数据 API，以及 GitHub Pages 构建配置。参见 [使用说明与许可边界](docs/v1.6-web.md)。
+
+## V1.7 智能复习与数据更新
+
+浏览器 IndexedDB 学习历史、FSRS-6 复习、备份合并、保守词条版本迁移、数据库快照对比和考试审核迁移。见 [V1.7 使用及维护说明](docs/v1.7-study.md)。

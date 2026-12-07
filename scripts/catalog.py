@@ -107,7 +107,7 @@ def base_entry(db,eid):
     for s in senses.values():
         if not s['pos']: s['pos']=prev
         prev=s['pos']
-    return dict(id=eid,forms=forms,readings=readings,senses=list(senses.values()))
+    return dict(id=eid,forms=forms,readings=readings,pairs=qrows(db,'SELECT form,reading FROM search_pairs WHERE ent_seq=? ORDER BY form,reading',(eid,)),senses=list(senses.values()))
 
 def open_tomoshi(master,tomoshi,db):
     db.executescript(CHINESE_DDL); db.execute('CREATE TABLE public_levels(ent_seq INTEGER PRIMARY KEY,level TEXT NOT NULL)')
@@ -140,7 +140,7 @@ def export(master,output,examples=None,tomoshi=None):
                 extra_hashes.append(digest(tomoshi))
                 z=stack.enter_context(closing(sqlite3.connect(str(tmp/'chinese.sqlite')))); open_tomoshi(m,tomoshi,z)
                 levels=dict(z.execute('SELECT ent_seq,level FROM public_levels')); sources+=['chinese','levels']
-            version=hashlib.sha256(js([md['sha256'],*extra_hashes,'catalog-1']).encode()).hexdigest()[:20]
+            version=hashlib.sha256(js([md['sha256'],*extra_hashes,'catalog-2']).encode()).hexdigest()[:20]
             root=tmp/version; (root/'entries').mkdir(parents=True); (root/'search').mkdir(); (root/'levels').mkdir()
             buckets=defaultdict(list); indices=defaultdict(list); level_rows=defaultdict(list); count=0; chinese_count=0; ex_count=0
             for (eid,) in m.execute('SELECT ent_seq FROM entries ORDER BY ent_seq'):

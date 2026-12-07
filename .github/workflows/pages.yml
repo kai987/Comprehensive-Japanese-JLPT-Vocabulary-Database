@@ -4,6 +4,9 @@ on:
     branches: [main]
     paths: ['web/**', 'scripts/**', '.github/workflows/pages.yml']
   workflow_dispatch:
+  schedule:
+    # Data renewal only, not a development automation.
+    - cron: '15 2 5 * *'
 permissions:
   contents: read
   pages: write
@@ -28,8 +31,8 @@ jobs:
         run: |
           mkdir -p "$RUNNER_TEMP/vocab"
           cd "$RUNNER_TEMP/vocab"
-          curl --fail --location --retry 3 --max-time 180 -o JMdict_NG.gz https://ftp.edrdg.org/pub/Nihongo/JMdict_NG.gz
-          curl --fail --location --retry 3 --max-time 180 -o JMdict_e_NG_examp.gz https://ftp.edrdg.org/pub/Nihongo/JMdict_e_NG_examp.gz
+          curl --fail --location --retry 3 --max-time 180 -o JMdict_NG.gz https://www.edrdg.org/pub/Nihongo/JMdict_NG.gz
+          curl --fail --location --retry 3 --max-time 180 -o JMdict_e_NG_examp.gz https://www.edrdg.org/pub/Nihongo/JMdict_e_NG_examp.gz
           curl --fail --location --retry 3 --max-time 180 -o tomoshi.db.zst https://github.com/tomoshi-app/tomoshi-dict-data/releases/download/v2026-11-16/tomoshi-dict-open.db.zst
           zstd -d tomoshi.db.zst -o tomoshi.db
       - name: Build and validate public catalog
@@ -41,6 +44,9 @@ jobs:
         working-directory: web
       - run: npm test && npm run build
         working-directory: web
+      - name: Validate public export
+        run: |
+          python -c "import json; from pathlib import Path; p=Path('web/dist/data/manifest.json'); d=json.loads(p.read_text()); assert d['entries'] >= 200000 and d['levelCount'] >= 7000 and d['chineseCount'] >= 190000 and d['exampleCount'] >= 25000; print(d['created'],d['entries'])"
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
