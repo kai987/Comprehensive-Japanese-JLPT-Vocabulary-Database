@@ -1,0 +1,44 @@
+name: Real JMdict Python parser writer pipeline
+on:
+  push:
+    branches: [experiment/jmdict-python-pipeline]
+    paths: ['benchmarks/jmdict-python-pipeline.py','.github/workflows/jmdict-python-pipeline.yml']
+permissions:
+  contents: read
+jobs:
+  full-master:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: requirements.txt
+      - run: python -m pip install --timeout 30 --retries 2 -r requirements.txt
+      - uses: actions/cache/restore@v4
+        with:
+          path: ${{ runner.temp }}/vocab/edrdg-pair
+          key: edrdg-ng-pair-v1-Linux-47837313105-1
+          restore-keys: |
+            edrdg-ng-pair-v1-Linux-
+      - name: Verify exact original source
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/report"
+          python scripts/public_sources.py check "$RUNNER_TEMP/vocab/edrdg-pair" | tee "$RUNNER_TEMP/report/source.json"
+          echo '18bcfffb78a3d3d00b2d54280aa9569bceb712dd251e4cf1b0214f03c392df66  '"$RUNNER_TEMP/vocab/edrdg-pair/JMdict_NG.gz" | sha256sum -c -
+          lscpu > "$RUNNER_TEMP/report/hardware.txt"
+      - name: Profile and compare serial, thread and process pipelines
+        run: |
+          python benchmarks/jmdict-python-pipeline.py --source "$RUNNER_TEMP/vocab/edrdg-pair/JMdict_NG.gz" --work "$RUNNER_TEMP/pipeline" --output "$RUNNER_TEMP/report/pipeline.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: jmdict-python-pipeline-report
+          path: ${{ runner.temp }}/report
+          retention-days: 30
+          if-no-files-found: error
