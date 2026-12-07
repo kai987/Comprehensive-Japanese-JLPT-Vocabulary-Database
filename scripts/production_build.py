@@ -48,7 +48,7 @@ def build(source,tomoshi,work,output,producer,*,workers=None,expected_entries=No
         phase['tomoshi_total']=tomoshi_seconds
         phase['examples_and_tomoshi_wall']=time.perf_counter()-t
         manifest=measured('public_export_excluding_tomoshi',catalog._export,master,public,example,tomoshi,prepared_chinese=chinese,index_workers=workers)
-        summary=measured('seal',public_catalog.seal,public,producer)
+        summary=measured('seal',public_catalog.seal,public,producer,workers=workers)
         # Test/benchmark-only observer; not callable through the CLI. Its work is
         # deliberately excluded from the production performance measurement.
         phase['cold_build_total']=time.perf_counter()-started

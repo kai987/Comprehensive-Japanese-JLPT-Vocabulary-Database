@@ -3,6 +3,9 @@ import argparse
 import hashlib
 import json
 import re
+import os
+import multiprocessing
+from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 from datetime import date
 from pathlib import Path
 try:
@@ -59,8 +62,22 @@ def manifest(root,today=None):
     require(all(natural(n) and n<=m['entries'] for n in pc.values()) and pc['all']==m['entries'],'invalid POS counts')
     return m
 
-def file_inventory(root,m):
-    version=m['version'];files={};total=0
+def available_workers():
+    try:cpus=len(os.sched_getaffinity(0))
+    except AttributeError:cpus=os.cpu_count() or 1
+    return min(2,max(1,cpus))
+
+def checked_workers(workers):
+    if workers is None:return available_workers()
+    require(type(workers) is int and workers in (1,2),'workers must be 1 or 2')
+    return workers
+
+def hash_chunk(paths):
+    return [(rel,hash_file(path)) for rel,path in paths]
+
+def file_inventory(root,m,*,workers=1):
+    workers=checked_workers(workers)
+    version=m['version'];paths=[]
     dirs={version,*[f'{version}/{k}' for k in ('entries','search','levels','kana','pos')]}
     kana_files={f'{version}/kana/{shard_name(g)}' for g in GROUPS}
     pos_files={f'{version}/pos/{g}.json' for g in POS_KEYS}
@@ -77,7 +94,18 @@ def file_inventory(root,m):
             match=re.fullmatch(re.escape(version)+rf'/{directory}/(0|[1-9][0-9]*)\.json',rel)
             if match and int(match[1])<limit:allowed=True
         require(allowed,f'unexpected public file: {rel}')
-        info=hash_file(p);files[rel]=info;total+=info['bytes']
+        paths.append((rel,p))
+    # The allowlist, file type and symlink checks precede every content read.
+    # Two bounded tasks rather than one future per small file. Results remain
+    # sorted, independent of completion order.
+    if workers==2 and len(paths)>=2:
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            other=pool.submit(hash_chunk,paths[1::2])
+            files=dict(hash_chunk(paths[::2])+other.result())
+        files=dict(sorted(files.items()))
+    else:
+        files=dict(hash_chunk(paths))
+    total=sum(info['bytes'] for info in files.values())
     require('manifest.json' in files and (kana_files|pos_files)<=files.keys(),'missing required catalog files')
     require(any(k.startswith(version+'/entries/') for k in files),'missing entries')
     require(any(k.startswith(version+'/search/') for k in files),'missing search index')
@@ -85,44 +113,59 @@ def file_inventory(root,m):
     require(total<=MAX_BYTES,'public catalog exceeds size budget')
     return files
 
-def validate_rows(root,m,files):
-    # Full structural check on a fresh build. Restored artifacts are checked by SHA-256.
-    version=m['version'];ids=set();tagged=chinese=examples=0
-    expected={g:set() for g in POS_KEYS}; canonical={}; ordered=[]
-    for rel in files:
-        if not rel.startswith(version+'/entries/'):continue
+def validate_entry_chunk(root,rels):
+    """Validate independent entry buckets; return only IDs, POS and counts."""
+    entries={};tagged=chinese=examples=0
+    for rel in rels:
         rows=read_json(root/rel);require(isinstance(rows,list),'entry shard must be an array')
         bucket=int(Path(rel).stem)
         for r in rows:
-            require(isinstance(r,dict) and set(r)<=ENTRY_FIELDS,'unexpected entry fields')
+            require(isinstance(r,dict) and r.keys()<=ENTRY_FIELDS,'unexpected entry fields')
             eid=r.get('id')
-            require(natural(eid) and eid>0 and eid%1024==bucket and eid not in ids,'invalid/duplicate entry ID')
-            ids.add(eid)
+            require(natural(eid) and eid>0 and eid%1024==bucket and eid not in entries,'invalid/duplicate entry ID')
             for k in ('forms','readings','pairs','senses'):
                 require(isinstance(r.get(k),list),f'missing entry field: {k}')
-            expected['all'].add(eid)
-            for g in entry_groups(r):expected[g].add(eid)
+            entries[eid]=entry_groups(r)
             tagged+=bool(r.get('levels'));chinese+=bool(r.get('translations'));examples+=bool(r.get('examples'))
-    require(len(ids)==m['entries'],'entry count mismatch')
-    require((tagged,chinese,examples)==(m['levelCount'],m['chineseCount'],m['exampleCount']),'entry feature count mismatch')
-    covered=set()
+    return entries,(tagged,chinese,examples)
+
+def validate_rows(root,m,files,*,workers=1):
+    workers=checked_workers(workers)
+    version=m['version']
+    rels=[rel for rel in files if rel.startswith(version+'/entries/')]
+    if workers==2 and len(rels)>=2:
+        # A spawned interpreter receives paths only and independently parses
+        # each original JSON shard. Never reuse exporter metadata as evidence.
+        with ProcessPoolExecutor(max_workers=1,mp_context=multiprocessing.get_context('spawn')) as pool:
+            future=pool.submit(validate_entry_chunk,root,rels[1::2])
+            entries,counts=validate_entry_chunk(root,rels[::2])
+            other,other_counts=future.result()
+        require(entries.keys().isdisjoint(other.keys()),'invalid/duplicate entry ID')
+        entries.update(other);del other
+        counts=tuple(a+b for a,b in zip(counts,other_counts))
+    else:
+        entries,counts=validate_entry_chunk(root,rels)
+    require(len(entries)==m['entries'],'entry count mismatch')
+    require(counts==(m['levelCount'],m['chineseCount'],m['exampleCount']),'entry feature count mismatch')
+    covered=set();expected={g:[] for g in POS_KEYS}
     for group in GROUPS:
         rows=read_json(root/version/'kana'/shard_name(group))
         require(isinstance(rows,list) and len(rows)==m['kanaCounts'][group],'kana shard count mismatch')
         seen=set()
         for row in rows:
-            require(isinstance(row,list) and len(row)==4 and natural(row[0]) and row[0] in ids and row[0] not in seen,'invalid/duplicate kana row')
+            require(isinstance(row,list) and len(row)==4 and natural(row[0]) and row[0] in entries and row[0] not in seen,'invalid/duplicate kana row')
             require(all(isinstance(x,str) for x in row[1:]) and bool(row[2]) and group_for(row[2])==group,'invalid kana reading')
             require(row[3] in ('','N1','N2','N3','N4','N5'),'invalid level tag')
-            seen.add(row[0])
-            if row[0] not in canonical:
-                canonical[row[0]]=row;ordered.append(row[0])
-        covered.update(seen)
-    require(covered==ids,'kana index does not cover dictionary')
+            eid=row[0];seen.add(eid)
+            # Same first-valid-reading canonical order as the previous
+            # implementation, but build all POS memberships in one pass.
+            if eid not in covered:
+                covered.add(eid);expected['all'].append(row)
+                for g in entries[eid]:expected[g].append(row)
+    require(covered==entries.keys(),'kana index does not cover dictionary')
     for g in POS_KEYS:
         rows=read_json(root/version/'pos'/f'{g}.json')
-        wanted=[canonical[eid] for eid in ordered if eid in expected[g]]
-        require(isinstance(rows,list) and len(rows)==m['posCounts'][g] and rows==wanted,f'POS index membership/order mismatch: {g}')
+        require(isinstance(rows,list) and len(rows)==m['posCounts'][g] and rows==expected[g],f'POS index membership/order mismatch: {g}')
 
 def producer_valid(producer):
     require(re.fullmatch(r'[0-9a-f]{64}',producer) is not None,'invalid producer fingerprint')
@@ -131,30 +174,30 @@ def summary(m,files):
     return {'created':m['created'],'snapshot':m['snapshot'],'entries':m['entries'],'version':m['version'],
             'files':len(files),'bytes':sum(f['bytes'] for f in files.values())}
 
-def seal(root,producer,today=None):
-    root=Path(root);producer_valid(producer)
+def seal(root,producer,today=None,*,workers=1):
+    root=Path(root);producer_valid(producer);workers=checked_workers(workers)
     require(not (root/INVENTORY).exists() and not (root/INVENTORY).is_symlink(),'inventory already exists')
-    m=manifest(root,today);files=file_inventory(root,m);validate_rows(root,m,files)
+    m=manifest(root,today);files=file_inventory(root,m,workers=workers);validate_rows(root,m,files,workers=workers)
     data={'schema':1,'producer':producer,'files':files}
     (root/INVENTORY).write_text(json.dumps(data,sort_keys=True,separators=(',',':'))+'\n',encoding='utf-8')
     return summary(m,files)
 
-def check(root,producer,today=None):
-    root=Path(root);producer_valid(producer);m=manifest(root,today)
+def check(root,producer,today=None,*,workers=None):
+    root=Path(root);producer_valid(producer);m=manifest(root,today);workers=checked_workers(workers)
     p=root/INVENTORY
     require(p.is_file() and not p.is_symlink(),'catalog integrity inventory missing')
     inv=read_json(p)
     require(isinstance(inv,dict) and inv.get('schema')==1 and inv.get('producer')==producer,'producer mismatch')
-    files=file_inventory(root,m)
+    files=file_inventory(root,m,workers=workers)
     require(files==inv.get('files'),'catalog file inventory or checksum mismatch')
     return summary(m,files)
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument('command',choices=('seal','check'));p.add_argument('directory',type=Path);p.add_argument('producer')
+    p.add_argument('command',choices=('seal','check'));p.add_argument('directory',type=Path);p.add_argument('producer');p.add_argument('--workers',type=int,choices=(1,2))
     a=p.parse_args()
     try:
-        print(json.dumps((seal if a.command=='seal' else check)(a.directory,a.producer),ensure_ascii=False))
+        print(json.dumps((seal if a.command=='seal' else check)(a.directory,a.producer,workers=a.workers),ensure_ascii=False))
     except (OSError,ValueError,KeyError,TypeError,AttributeError) as e:
         p.exit(1,f'Catalog validation failed: {e}\n')
 

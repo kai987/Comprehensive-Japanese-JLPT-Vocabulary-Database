@@ -51,6 +51,45 @@ class PublicCatalogTests(unittest.TestCase):
         script=Path(__file__).resolve().parents[1]/'scripts'/'build_public_catalog.sh'
         subprocess.run(['bash','-n',str(script)],check=True)
 
+    def add_second_entry(self):
+        # Two independent shards, two kana memberships, and different POS.
+        self.m.update(entries=2,levelCount=2,chineseCount=2,exampleCount=2)
+        self.m['kanaCounts']['き']=1;self.m['posCounts']['all']=2;self.m['posCounts']['verb']=1
+        self.write('manifest.json',self.m)
+        self.write(self.version+'/entries/2.json',[{'id':2,'forms':['切る'],'readings':['きる'],'pairs':[{'form':'切る','reading':'きる'}],'senses':[{'pos':['v5r']}],'levels':[{'level':'N2'}],'translations':[{}],'examples':[{}]}])
+        self.write(self.version+'/kana/'+shard_name('き'),[[2,'切る','きる','N2']])
+        self.write(self.version+'/pos/all.json',[[1,'紙','かみ','N1'],[2,'切る','きる','N2']])
+        self.write(self.version+'/pos/verb.json',[[2,'切る','きる','N2']])
+    def test_parallel_seal_and_check_match_serial_inventory(self):
+        self.add_second_entry()
+        a=pc.seal(self.root,self.producer,self.today,workers=1)
+        inventory=(self.root/pc.INVENTORY).read_bytes();(self.root/pc.INVENTORY).unlink()
+        b=pc.seal(self.root,self.producer,self.today,workers=2)
+        self.assertEqual(a,b);self.assertEqual(inventory,(self.root/pc.INVENTORY).read_bytes())
+        self.assertEqual(a,pc.check(self.root,self.producer,self.today,workers=2))
+        self.assertEqual(a,pc.check(self.root,self.producer,self.today,workers=1))
+    def test_parallel_worker_rejects_private_fields(self):
+        self.add_second_entry()
+        p=self.version+'/entries/2.json';r=pc.read_json(self.root/p);r[0]['examEvidence']=[]
+        self.write(p,r)
+        with self.assertRaisesRegex(ValueError,'unexpected entry fields'):
+            pc.seal(self.root,self.producer,self.today,workers=2)
+        self.assertFalse((self.root/pc.INVENTORY).exists())
+    def test_parallel_worker_rejects_duplicate_entry(self):
+        self.add_second_entry()
+        p=self.version+'/entries/2.json';r=pc.read_json(self.root/p);self.write(p,r+r)
+        with self.assertRaisesRegex(ValueError,'invalid/duplicate entry ID'):
+            pc.seal(self.root,self.producer,self.today,workers=2)
+        self.assertFalse((self.root/pc.INVENTORY).exists())
+    def test_parallel_hash_checks_detect_tampering(self):
+        self.add_second_entry();pc.seal(self.root,self.producer,self.today,workers=2)
+        self.write(self.version+'/search/1.json',[])
+        with self.assertRaisesRegex(ValueError,'checksum mismatch'):
+            pc.check(self.root,self.producer,self.today,workers=2)
+    def test_invalid_workers(self):
+        for n in (True,0,3):
+            with self.assertRaisesRegex(ValueError,'workers'):
+                pc.seal(self.root,self.producer,self.today,workers=n)
     def test_wrong_pos_membership_rejected(self):
         self.write(self.version+'/pos/noun.json',[[1,'紙','かみ','N1']])
         with self.assertRaisesRegex(ValueError,'POS index membership/order mismatch'):self.seal()
