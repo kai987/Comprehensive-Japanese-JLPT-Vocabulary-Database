@@ -34,3 +34,7 @@ python scripts/vocab.py coverage data/processed/dictionary.sqlite data/private/s
 ## V1.2 BCCWJ 词频侧库
 
 已实现 LUW/SUW 独立本地导入、词条候选查询及固定样本回归；使用方法见 [docs/frequencies.md](docs/frequencies.md)，验收见 [validation/v1.2.json](validation/v1.2.json)。不公开语料库数据。
+
+## V1.3 JLPT 考试证据侧库
+
+实现冻结样本、考试记录、缺失题位与证据等级的本地管理，见 [docs/exams.md](docs/exams.md) 和 [validation/v1.3.json](validation/v1.3.json)。不公开真实试题或私有记录。
