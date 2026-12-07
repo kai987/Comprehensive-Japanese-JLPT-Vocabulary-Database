@@ -1,0 +1,91 @@
+name: Verified catalog transport integration
+on:
+  pull_request:
+    branches: [main]
+    paths: ['ci/catalog_transport.py','.github/workflows/pages.yml','.github/workflows/cross-project.yml','.github/workflows/catalog-transport-validation.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: transport-validation-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  pack:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      PRODUCER: 4015226767dad77b77ff4f78023a2667c994991753304c11758aaa6d1941418f
+      GH_TOKEN: ${{ github.token }}
+    outputs:
+      sha256: ${{ steps.bundle.outputs.sha256 }}
+      producer: ${{ env.PRODUCER }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/cache/restore@v4
+        with:
+          path: ${{ runner.temp }}/public-catalog
+          key: public-catalog-v3-Linux-4015226767dad77b77ff4f78023a2667c994991753304c11758aaa6d1941418f-47878459702-1
+          restore-keys: |
+            public-catalog-v3-Linux-4015226767dad77b77ff4f78023a2667c994991753304c11758aaa6d1941418f-
+      - name: Verify frozen real source and pack with production helper
+        id: bundle
+        run: |
+          set -euo pipefail
+          src="$RUNNER_TEMP/public-catalog"
+          if ! python3 scripts/public_catalog.py check "$src" "$PRODUCER"; then
+            rm -rf "$src"
+            gh run download 47878459702 --repo "$GITHUB_REPOSITORY" --name public-catalog-47878459702-1 --dir "$src"
+          fi
+          python3 scripts/public_catalog.py check "$src" "$PRODUCER"
+          info=$(python3 ci/catalog_transport.py pack "$src" "$RUNNER_TEMP/bundle/catalog.tar.zst" "$PRODUCER")
+          echo "$info"
+          echo "sha256=$(python3 -c 'import json,sys;print(json.load(sys.stdin)["sha256"])' <<< "$info")" >> "$GITHUB_OUTPUT"
+          cp "$src/catalog-integrity.json" "$RUNNER_TEMP/reference.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: verified-transport-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/bundle/catalog.tar.zst
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: verified-reference-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/reference.json
+          retention-days: 1
+          if-no-files-found: error
+  restore:
+    needs: [pack]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: verified-transport-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/transport
+      - uses: actions/download-artifact@v4
+        with:
+          name: verified-reference-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/reference
+      - name: Restore using the production helper and verify exact inventory
+        env:
+          PRODUCER: ${{ needs.pack.outputs.producer }}
+          BUNDLE_SHA256: ${{ needs.pack.outputs.sha256 }}
+        run: |
+          set -euo pipefail
+          test -n "$BUNDLE_SHA256"
+          python3 ci/catalog_transport.py restore "$RUNNER_TEMP/transport" "$RUNNER_TEMP/restored" "$PRODUCER" --sha256 "$BUNDLE_SHA256"
+          cmp "$RUNNER_TEMP/reference/reference.json" "$RUNNER_TEMP/restored/catalog-integrity.json"
+          python3 scripts/public_catalog.py check "$RUNNER_TEMP/restored" "$PRODUCER" | tee "$RUNNER_TEMP/summary.json"
+          python3 -c 'import json,sys;d=json.load(open(sys.argv[1]));assert d["files"]==1351 and d["bytes"]==351643141 and d["version"]=="834854b66761feeff3bc"' "$RUNNER_TEMP/summary.json"
+      - name: Verify compressed cross-project recovery path
+        env:
+          PRODUCER: ${{ needs.pack.outputs.producer }}
+        run: |
+          python3 ci/catalog_transport.py restore "$RUNNER_TEMP/transport" "$RUNNER_TEMP/recovery" "$PRODUCER" --allow-legacy
+          cmp "$RUNNER_TEMP/restored/catalog-integrity.json" "$RUNNER_TEMP/recovery/catalog-integrity.json"
