@@ -1,0 +1,67 @@
+name: Production dictionary build equivalence
+on:
+  pull_request:
+    branches: [main]
+    paths: ['scripts/vocab.py','scripts/chinese.py','scripts/catalog.py','scripts/examples.py','benchmarks/data-build-performance.py','.github/workflows/data-build-performance.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: data-build-performance-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  full-source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 22
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: bf3d32c6a68548782b0ca7265297c4c252da4e43
+          path: baseline
+          sparse-checkout: scripts
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: requirements.txt
+      - run: python -m pip install --timeout 30 --retries 2 -r requirements.txt
+      - name: Restore verified original JMdict source pair
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ runner.temp }}/vocab/edrdg-pair
+          key: edrdg-ng-pair-v1-Linux-47837313105-1
+          restore-keys: |
+            edrdg-ng-pair-v1-Linux-
+      - name: Restore pinned Tomoshi archive
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ runner.temp }}/vocab/tomoshi.db.zst
+          key: tomoshi-v2026-11-16-793d26a8-Linux
+      - name: Validate exact full source inputs
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/build-report"
+          bash scripts/acquire_public_sources.sh "$RUNNER_TEMP/vocab"
+          python scripts/public_sources.py check "$RUNNER_TEMP/vocab/edrdg-pair" > "$RUNNER_TEMP/build-report/source-pair.json"
+          echo '18bcfffb78a3d3d00b2d54280aa9569bceb712dd251e4cf1b0214f03c392df66  '"$RUNNER_TEMP/vocab/edrdg-pair/JMdict_NG.gz" | sha256sum -c -
+          echo '0c27a0f4e78d48dc5951664859caf95e7ed8ac51f764497b86305f94e0d89d20  '"$RUNNER_TEMP/vocab/edrdg-pair/JMdict_e_NG_examp.gz" | sha256sum -c -
+          echo '793d26a8963bff8b4dc39e83190d6f1608449f25aa5a8b5f9163c44e8c39b684  '"$RUNNER_TEMP/vocab/tomoshi.db.zst" | sha256sum -c -
+          zstd -d --force "$RUNNER_TEMP/vocab/tomoshi.db.zst" -o "$RUNNER_TEMP/vocab/tomoshi.db"
+          lscpu > "$RUNNER_TEMP/build-report/hardware.txt"
+      - name: Compare complete old and optimized production builds
+        env:
+          PRODUCER: ${{ hashFiles('requirements.txt','scripts/*.py','scripts/*.sh') }}
+        run: |
+          python benchmarks/data-build-performance.py --baseline baseline --candidate . --source "$RUNNER_TEMP/vocab/edrdg-pair" --tomoshi "$RUNNER_TEMP/vocab/tomoshi.db" --work "$RUNNER_TEMP/comparison" --output "$RUNNER_TEMP/build-report/full-build.json" --candidate-producer "$PRODUCER"
+          cat "$RUNNER_TEMP/build-report/full-build.json" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: production-build-comparison
+          path: ${{ runner.temp }}/build-report
+          retention-days: 30
+          if-no-files-found: error
