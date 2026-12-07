@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {norm,choose,kanaPage,KANA_ROWS} from '../src/catalog.ts';
+import {norm,choose,chooseIndexed,indexSearchRows,kanaPage,KANA_ROWS} from '../src/catalog.ts';
 import type {IndexRow} from '../src/catalog.ts';
 test('kana and width normalization',()=>assert.equal(norm(' ｶﾀｶﾅ '),'かたかな'));
 test('exact first; reading, level and duplicate filters',()=>{
@@ -44,5 +44,38 @@ test('public detail/search/kana shards reuse promises; local endpoints remain un
   assert.equal(calls.filter(x=>x.includes('/pos/')).length,1);assert.equal(calls.filter(x=>x.includes('/kana/')).length,1);
   await detail({...m,version:'e'.repeat(20)},1);assert.equal(calls.filter(x=>x.includes('/entries/')).length,2);
   await detail({...m,mode:'local'},1);await detail({...m,mode:'local'},1);assert.equal(calls.filter(x=>x.includes('/api/entry/')).length,2)
+ }finally{globalThis.fetch=prior}
+});
+
+// The optimized path must reproduce the original scan, including Unicode ordering,
+ // duplicates, exact-first ranking, filters and limits.
+test('binary prefix search is equivalent on sorted and unsorted shards',()=>{
+ const keys=['','あ','あい','あいう','か','かき','甲','甲乙','語','\uE000','\uE000甲','𠀀','𠀀語','𠮷'];
+ const rows:IndexRow[]=keys.flatMap((key,i)=>Array.from({length:9},(_,j):IndexRow=>[key,(i*7+j)%51,key+'-'+j,j%2?'こう':'か',j%2?'こう':'か',j%3?'N1':'N2']));
+ const allowed=new Set(Array.from({length:25},(_,i)=>i*2));
+ const old=rows.slice().reverse();
+ const sorted=indexSearchRows(rows),unsorted=indexSearchRows(old);
+ assert.equal(sorted.sorted,true);assert.equal(unsorted.sorted,false);
+ for(const [source,index] of [[rows,sorted],[old,unsorted]] as const){
+  for(const q of [...keys,'カ','ｶ','甲丙','𠀀甲','不存在'])for(const reading of ['','コウ','か'])for(const level of ['','N1','N2'])for(const limit of [1,7,60])for(const ids of [undefined,allowed]){
+   assert.deepEqual(chooseIndexed(index,q,reading,level,limit,ids),choose(source,q,reading,level,limit,ids));
+  }
+ }
+});
+test('cached browse pages preserve filters, clamp bounds and isolate catalog versions',async()=>{
+ const {browse}=await import('../src/catalog.ts');
+ const rows=Array.from({length:245},(_,i):[number,string,string,string]=>[i,'甲'+i,'こう',i%2?'N1':'N2']);
+ const noun=rows.filter(r=>r[0]%3!==0),verb=rows.filter(r=>r[0]%5===0);
+ const m={mode:'public' as const,version:'a'.repeat(20),snapshot:'b'.repeat(64),created:'2026-12-07',entries:245,sources:[],credits:{},license:'test',kanaIndex:true,posIndex:true};
+ const prior=globalThis.fetch,calls:string[]=[];
+ globalThis.fetch=async input=>{const url=String(input);calls.push(url);return new Response(JSON.stringify(url.includes('pos/noun')?noun:url.includes('pos/verb')?verb:rows))};
+ try{
+  for(const [level,pos] of [['N1','noun'],['N1','noun'],['N2','noun'],['N1','verb'],['',''],['N1','noun']]){
+   const ids=pos?new Set((pos==='noun'?noun:verb).map(r=>r[0])):undefined;
+   for(const page of [1,2,99,-1])assert.deepEqual(await browse(m,'か',level,page,pos),kanaPage(rows,level,page,ids));
+  }
+  assert.equal(calls.filter(x=>x.includes('/kana/')).length,1);
+  await browse({...m,version:'b'.repeat(20)},'か','N1',1,'noun');
+  assert.equal(calls.filter(x=>x.includes('/kana/')).length,2);
  }finally{globalThis.fetch=prior}
 });

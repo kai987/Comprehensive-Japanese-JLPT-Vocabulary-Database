@@ -2,8 +2,10 @@ name: Vocabulary web CI
 on:
   push:
     branches: [main]
+    paths: ['web/**', '.github/workflows/web-ci.yml', '.github/workflows/pages.yml']
   pull_request:
     branches: [main]
+    paths: ['web/**', '.github/workflows/web-ci.yml', '.github/workflows/pages.yml']
   workflow_dispatch:
 permissions:
   contents: read

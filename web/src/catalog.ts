@@ -5,12 +5,40 @@ export type IndexRow=[string,number,string,string,string,string];
 export type Sense={id:number;glosses:{lang:string;text:string;kind:string|null}[];pos:string[];restrictions:{type:string;value:string}[];notes:string[]};
 export type Entry={id:number;forms:string[];readings:string[];pairs?:{form:string;reading:string}[];senses:Sense[];levels?:{source:string;level:string}[];translations?:{master_sense:number;glosses:{text:string}[];review_status:string}[];examples?:{sense:number;source_type:string;source_id:string;ja:string;en:string;target:string}[];notes?:{id:number;source_table:string;source_key:string;locale:string;data:unknown;review_status:string}[];frequencies?:Record<string,{lemma:string;reading:string;pos:string;rank:number;frequency:number;pmw:number}[]>;priority?:{tier:string;score:number;features:unknown};examEvidence?:{word_id:string;lemma:string;session:string;role:string;evidence_class:string;review_status:string;candidates:number}[]};
 export function norm(s:string){return s.trim().normalize('NFKC').replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-96))}
-export function choose(rows:IndexRow[],q:string,reading='',level='',limit=60,allowed?:ReadonlySet<number>):Hit[]{
- const key=norm(q),rk=norm(reading),result:Hit[]=[],seen=new Set<number>();
- for(const exact of [true,false])for(const r of rows){
-  if(seen.has(r[1])||(allowed&&!allowed.has(r[1]))||!r[0].startsWith(key)||(r[0]===key)!==exact||(rk&&r[4]!==rk)||(level&&r[5]!==level))continue;
+/** SQLite sorts UTF-8 text by Unicode code point, not JavaScript UTF-16 units. */
+function compareKeys(a:string,b:string):number{
+ if(a===b)return 0;
+ let i=0,j=0;
+ while(i<a.length&&j<b.length){
+  const x=a.codePointAt(i)!,y=b.codePointAt(j)!;
+  if(x!==y)return x-y;
+  i+=x>0xffff?2:1;j+=y>0xffff?2:1;
+ }
+ return a.length-i-(b.length-j);
+}
+type SearchShard={rows:IndexRow[];sorted:boolean};
+/** Check once per cached immutable shard; legacy/unsorted data uses the original scan. */
+export function indexSearchRows(rows:IndexRow[]):SearchShard{
+ return {rows,sorted:rows.every((r,i)=>i===0||compareKeys(rows[i-1][0],r[0])<=0)};
+}
+function chooseFrom(rows:IndexRow[],key:string,rk:string,level:string,limit:number,allowed?:ReadonlySet<number>,start=0,sorted=false):Hit[]{
+ const result:Hit[]=[],seen=new Set<number>();
+ for(const exact of [true,false])for(let i=start;i<rows.length;i++){
+  const r=rows[i],matches=r[0].startsWith(key),equal=r[0]===key;
+  if(sorted&&(!matches||(exact&&!equal)))break;
+  if(seen.has(r[1])||(allowed&&!allowed.has(r[1]))||!matches||equal!==exact||(rk&&r[4]!==rk)||(level&&r[5]!==level))continue;
   seen.add(r[1]);result.push({id:r[1],form:r[2],reading:r[3]});if(result.length>=limit)return result;
  }return result;
+}
+export function choose(rows:IndexRow[],q:string,reading='',level='',limit=60,allowed?:ReadonlySet<number>):Hit[]{
+ return chooseFrom(rows,norm(q),norm(reading),level,limit,allowed);
+}
+export function chooseIndexed(shard:SearchShard,q:string,reading='',level='',limit=60,allowed?:ReadonlySet<number>):Hit[]{
+ const key=norm(q),rk=norm(reading),{rows,sorted}=shard;
+ if(!sorted)return chooseFrom(rows,key,rk,level,limit,allowed);
+ let lo=0,hi=rows.length;
+ while(lo<hi){const mid=lo+Math.floor((hi-lo)/2);if(compareKeys(rows[mid][0],key)<0)lo=mid+1;else hi=mid}
+ return chooseFrom(rows,key,rk,level,limit,allowed,lo,true);
 }
 async function json<T>(url:string,missing=false):Promise<T>{
  const r=await fetch(url,{cache:url.includes('manifest')?'no-store':'default'});
@@ -25,10 +53,10 @@ export async function manifest():Promise<Manifest>{
  }return json<Manifest>('./data/manifest.json');
 }
 function root(m:Manifest){return './data/'+m.version+'/'}
-const searchCache=createAsyncLru<IndexRow[]>(8);
+const searchCache=createAsyncLru<SearchShard>(8);
 const detailCache=createAsyncLru<Entry[]>(8);
 const browseCache=createAsyncLru<KanaRow[]>(5);
-function searchRows(url:string){return searchCache.get(url,()=>json<IndexRow[]>(url,true))}
+function searchRows(url:string){return searchCache.get(url,async()=>indexSearchRows(await json<IndexRow[]>(url,true)))}
 function detailRows(url:string){return detailCache.get(url,()=>json<Entry[]>(url))}
 function cachedRows(url:string){return browseCache.get(url,()=>json<KanaRow[]>(url))}
 const memberships=new WeakMap<KanaRow[],ReadonlySet<number>>();
@@ -47,7 +75,7 @@ export async function search(m:Manifest,q:string,reading:string,level:string,pos
   return rows.slice(0,60).map(r=>({id:r[0],form:r[1],reading:r[2]}));
  }
  const [rows,allowed]=await Promise.all([searchRows(root(m)+'search/'+((key.codePointAt(0)??0)%256)+'.json'),pos?posMembership(m,pos):Promise.resolve(undefined)]);
- return choose(rows,term,reading,level,60,allowed);
+ return chooseIndexed(rows,term,reading,level,60,allowed);
 }
 export async function detail(m:Manifest,id:number):Promise<Entry>{
  if(m.mode==='local')return json<Entry>('/api/entry/'+id);
@@ -59,10 +87,26 @@ export async function ranked():Promise<Hit[]>{return json<Hit[]>('/api/ranked')}
 export const KANA_ROWS=[['あ','い','う','え','お'],['か','き','く','け','こ'],['さ','し','す','せ','そ'],['た','ち','つ','て','と'],['な','に','ぬ','ね','の'],['は','ひ','ふ','へ','ほ'],['ま','み','む','め','も'],['や','','ゆ','','よ'],['ら','り','る','れ','ろ'],['わ','','','','を'],['ん','other']];
 export type KanaRow=[number,string,string,string];
 export type BrowsePage={items:Hit[];total:number;page:number;pageSize:number};
+function filterKana(rows:KanaRow[],level:string,allowed?:ReadonlySet<number>){
+ return level||allowed?rows.filter(r=>(!level||r[3]===level)&&(!allowed||allowed.has(r[0]))):rows;
+}
 export function kanaPage(rows:KanaRow[],level:string,page:number,allowed?:ReadonlySet<number>):BrowsePage{
- const filtered=level||allowed?rows.filter(r=>(!level||r[3]===level)&&(!allowed||allowed.has(r[0]))):rows;
+ return pageRows(filterKana(rows,level,allowed),page);
+}
+function pageRows(filtered:KanaRow[],page:number):BrowsePage{
  const pageSize=60;const p=Math.max(1,Math.min(Math.max(1,Math.ceil(filtered.length/pageSize)),Number.isFinite(page)?Math.floor(page):1));
  return {items:filtered.slice((p-1)*pageSize,p*pageSize).map(r=>({id:r[0],form:r[1],reading:r[2]})),total:filtered.length,page:p,pageSize};
+}
+// One active filter per immutable cached shard, collected with its LRU entry.
+const filteredBrowse=new WeakMap<KanaRow[],{level:string;allowed?:ReadonlySet<number>;rows:KanaRow[]}>();
+function cachedKanaPage(rows:KanaRow[],level:string,page:number,allowed?:ReadonlySet<number>):BrowsePage{
+ if(!level&&!allowed)return pageRows(rows,page);
+ let cached=filteredBrowse.get(rows);
+ if(!cached||cached.level!==level||cached.allowed!==allowed){
+  cached={level,allowed,rows:filterKana(rows,level,allowed)};
+  filteredBrowse.set(rows,cached);
+ }
+ return pageRows(cached.rows,page);
 }
 export const POS_OPTIONS=[
  {id:'',label:'全部词性'},{id:'noun',label:'名词'},{id:'verb',label:'动词'},
@@ -80,8 +124,8 @@ export async function browse(m:Manifest,group:string,level:string,page=1,pos='')
  if((group==='all'||pos)&&!m.posIndex)throw new Error('当前数据尚无词性索引');
  if(pos&&!POS_OPTIONS.some(x=>x.id===pos))throw new Error('无效的词性');
  if(m.mode==='local')return json<BrowsePage>('/api/kana?'+new URLSearchParams({group,level,page:String(page),pos}));
- if(group==='all')return kanaPage(await posRows(m,pos),level,page);
+ if(group==='all')return cachedKanaPage(await posRows(m,pos),level,page);
  const name=group==='other'?'other':String(group.codePointAt(0));
  const [rows,allowed]=await Promise.all([cachedRows(root(m)+'kana/'+name+'.json'),pos?posMembership(m,pos):Promise.resolve(undefined)]);
- return kanaPage(rows,level,page,allowed);
+ return cachedKanaPage(rows,level,page,allowed);
 }
