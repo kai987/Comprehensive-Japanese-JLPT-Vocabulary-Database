@@ -5,7 +5,7 @@ from contextlib import closing, ExitStack
 from collections import defaultdict
 from itertools import islice
 from pathlib import Path
-from functools import lru_cache
+from threading import RLock
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from urllib.parse import urlsplit, parse_qs, unquote
 try:
@@ -78,22 +78,24 @@ class Catalog:
                 if key=='frequency': continue
                 md=meta(db); source=md.get('master_source_sha256',md.get('sha256') if key=='examples' else None)
                 if source!=self.metadata['sha256']: raise ValueError(f'{key} master snapshot mismatch')
-        # Sidecars are treated as immutable for the lifetime of the server.
+        # Sidecars are immutable for the lifetime of this server. Per-instance
+        # caches avoid retaining unrelated server instances in method decorators.
+        self._index_lock=RLock()
+        self._kana=None;self._pos=None
+        self._pos_members={};self._level_members={}
+        self._last_browse=None
     def manifest(self):
         return dict(mode='local',snapshot=self.metadata['sha256'],created=self.metadata['created'],entries=self.count,sources=['dictionary',*self.paths],credits=CREDITS,license=LICENSE,kanaIndex=True,posIndex=True)
     def search(self,q,reading='',limit=60,level='',pos=''):
         key=norm(q or reading); read=norm(reading); limit=max(1,min(100,int(limit)))
         if pos and pos not in POS_GROUPS: raise ValueError('invalid POS')
         if len(key)>100 or len(read)>100 or (not key and not level and not pos): return []
-        allowed={r[0] for r in self.pos_rows()[pos]} if pos else None
+        allowed=self.pos_membership(pos) if pos else None
         if level and level not in ('N1','N2','N3','N4','N5'): raise ValueError('invalid level')
         with ExitStack() as stack:
             m=stack.enter_context(closing(ro(self.master)))
-            p=stack.enter_context(closing(ro(self.paths['priority']))) if 'priority' in self.paths else None
-            if level and p is None: return []
-            if level:
-                ids={r[0] for r in p.execute('SELECT DISTINCT resolved_ent_seq FROM level_records WHERE resolved_ent_seq IS NOT NULL AND level=?',(level,))}
-            else: ids=None
+            if level and 'priority' not in self.paths:return []
+            ids=self.level_membership(level) if level else None
             result=[]; seen=set()
             if not key:
                 source=iter(self.pos_rows()[pos or 'all'])
@@ -104,30 +106,50 @@ class Catalog:
                 seen.add(eid); result.append(dict(id=eid,form=form,reading=kana))
                 if len(result)>=limit: break
             return result
-    @lru_cache(maxsize=1)
     def kana_rows(self):
-        with closing(ro(self.master)) as db:
-            return collect_kana(db.execute('SELECT ent_seq,form,reading FROM search_pairs'))
-    @lru_cache(maxsize=1)
+        with self._index_lock:
+            if self._kana is None:
+                with closing(ro(self.master)) as db:
+                    self._kana=collect_kana(db.execute('SELECT ent_seq,form,reading FROM search_pairs'))
+            return self._kana
     def pos_rows(self):
-        codes=defaultdict(list)
-        with closing(ro(self.master)) as db:
-            for eid,value in db.execute("SELECT ent_seq,value FROM annotations WHERE scope='sense' AND tag='pos'"):
-                codes[eid].append(value)
-        return collect_pos(self.kana_rows(),{eid:groups_for(values) for eid,values in codes.items()})
+        with self._index_lock:
+            if self._pos is None:
+                codes=defaultdict(list)
+                with closing(ro(self.master)) as db:
+                    for eid,value in db.execute("SELECT ent_seq,value FROM annotations WHERE scope='sense' AND tag='pos'"):
+                        codes[eid].append(value)
+                self._pos=collect_pos(self.kana_rows(),{eid:groups_for(values) for eid,values in codes.items()})
+            return self._pos
+    def pos_membership(self,pos):
+        if pos not in POS_GROUPS:raise ValueError('invalid POS')
+        with self._index_lock:
+            if pos not in self._pos_members:
+                self._pos_members[pos]=frozenset(r[0] for r in self.pos_rows()[pos])
+            return self._pos_members[pos]
+    def level_membership(self,level):
+        if level not in ('N1','N2','N3','N4','N5'):raise ValueError('invalid level')
+        with self._index_lock:
+            if level not in self._level_members:
+                if 'priority' not in self.paths:self._level_members[level]=frozenset()
+                else:
+                    with closing(ro(self.paths['priority'])) as db:
+                        self._level_members[level]=frozenset(r[0] for r in db.execute('SELECT DISTINCT resolved_ent_seq FROM level_records WHERE resolved_ent_seq IS NOT NULL AND level=?',(level,)))
+            return self._level_members[level]
     def browse(self,group,level='',page=1,pos=''):
-        if group not in (*GROUPS,'all') or (level and level not in ('N1','N2','N3','N4','N5')) or (pos and pos not in POS_GROUPS): raise ValueError('invalid kana group, level or POS')
-        if group=='all': rows=self.pos_rows()[pos or 'all']
-        else:
-            rows=self.kana_rows()[group]
-            if pos:
-                allowed={r[0] for r in self.pos_rows()[pos]}
-                rows=[r for r in rows if r[0] in allowed]
-        if level:
-            if 'priority' not in self.paths: return paginate([],page)
-            with closing(ro(self.paths['priority'])) as db:
-                ids={r[0] for r in db.execute('SELECT DISTINCT resolved_ent_seq FROM level_records WHERE resolved_ent_seq IS NOT NULL AND level=?',(level,))}
-            rows=[r for r in rows if r[0] in ids]
+        if group not in (*GROUPS,'all') or (level and level not in ('N1','N2','N3','N4','N5')) or (pos and pos not in POS_GROUPS):raise ValueError('invalid kana group, level or POS')
+        key=(group,level,pos)
+        with self._index_lock:
+            if self._last_browse is not None and self._last_browse[0]==key:
+                rows=self._last_browse[1]
+            else:
+                rows=self.pos_rows()[pos or 'all'] if group=='all' else self.kana_rows()[group]
+                if pos and group!='all':
+                    allowed=self.pos_membership(pos);rows=[r for r in rows if r[0] in allowed]
+                if level:
+                    allowed=self.level_membership(level);rows=[r for r in rows if r[0] in allowed]
+                # Keep only one filtered combination; no unbounded cross-product.
+                self._last_browse=(key,rows)
         return paginate(rows,page)
     def detail(self,eid):
         with ExitStack() as stack:
