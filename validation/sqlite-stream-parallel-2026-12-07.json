@@ -1,0 +1,180 @@
+{
+  "scope": "same runner, current production Python parser/SQLite engine; bounded pipe vs Python; separate-process example/Tomoshi parallel preparation; includes sidecar backup overhead for all modes; excludes independent fingerprinting/network/deploy/compilation",
+  "baseline_commit": "f1409d0c48a4013e551eaadfa4095711e67439ba",
+  "source_sha256": "18bcfffb78a3d3d00b2d54280aa9569bceb712dd251e4cf1b0214f03c392df66",
+  "equivalent": true,
+  "public_files": 1351,
+  "runs": {
+    "python": [
+      {
+        "mode": "python",
+        "seconds": 87.123,
+        "phase_seconds": {
+          "master_build": 33.774,
+          "examples_build": 9.361,
+          "public_export_including_tomoshi": 38.047,
+          "seal": 5.941
+        },
+        "peak_parent_rss_mib": 342.75,
+        "peak_child_rss_mib": 0,
+        "rust_detail": {},
+        "summary": {
+          "created": "2026-12-07",
+          "snapshot": "18bcfffb78a3d3d00b2d54280aa9569bceb712dd251e4cf1b0214f03c392df66",
+          "entries": 219427,
+          "version": "834854b66761feeff3bc",
+          "files": 1351,
+          "bytes": 351643141
+        }
+      },
+      {
+        "mode": "python",
+        "seconds": 84.134,
+        "phase_seconds": {
+          "master_build": 33.449,
+          "examples_build": 9.171,
+          "public_export_including_tomoshi": 35.928,
+          "seal": 5.586
+        },
+        "peak_parent_rss_mib": 340.75,
+        "peak_child_rss_mib": 0,
+        "rust_detail": {},
+        "summary": {
+          "created": "2026-12-07",
+          "snapshot": "18bcfffb78a3d3d00b2d54280aa9569bceb712dd251e4cf1b0214f03c392df66",
+          "entries": 219427,
+          "version": "834854b66761feeff3bc",
+          "files": 1351,
+          "bytes": 351643141
+        }
+      }
+    ],
+    "hybrid": [
+      {
+        "mode": "hybrid",
+        "seconds": 91.855,
+        "phase_seconds": {
+          "master_build": 36.946,
+          "examples_build": 9.287,
+          "public_export_including_tomoshi": 39.071,
+          "seal": 6.551
+        },
+        "peak_parent_rss_mib": 341.98,
+        "peak_child_rss_mib": 33.36,
+        "rust_detail": {
+          "rows": 4001348,
+          "writer_seconds": 36.883,
+          "peak_rss_mib": 8.938,
+          "insert_decode_commit_seconds": 32.847,
+          "index_seconds": 0.536,
+          "count_integrity_seconds": 3.485,
+          "sqlite_source_id": "2024-08-13 09:16:08 c9c2ab54ba1f5f46360f1b4f35d849cd3f080e6fc2b6c60e91b16c63f69aalt1",
+          "producer_including_backpressure_seconds": 32.86,
+          "stream_bytes": 333459287,
+          "intermediate_row_file_bytes": 0
+        },
+        "summary": {
+          "created": "2026-12-07",
+          "snapshot": "18bcfffb78a3d3d00b2d54280aa9569bceb712dd251e4cf1b0214f03c392df66",
+          "entries": 219427,
+          "version": "834854b66761feeff3bc",
+          "files": 1351,
+          "bytes": 351643141
+        }
+      },
+      {
+        "mode": "hybrid",
+        "seconds": 90.484,
+        "phase_seconds": {
+          "master_build": 36.792,
+          "examples_build": 9.351,
+          "public_export_including_tomoshi": 38.36,
+          "seal": 5.981
+        },
+        "peak_parent_rss_mib": 341.7,
+        "peak_child_rss_mib": 33.35,
+        "rust_detail": {
+          "rows": 4001348,
+          "writer_seconds": 36.729,
+          "peak_rss_mib": 8.941,
+          "insert_decode_commit_seconds": 32.674,
+          "index_seconds": 0.543,
+          "count_integrity_seconds": 3.5,
+          "sqlite_source_id": "2024-08-13 09:16:08 c9c2ab54ba1f5f46360f1b4f35d849cd3f080e6fc2b6c60e91b16c63f69aalt1",
+          "producer_including_backpressure_seconds": 32.684,
+          "stream_bytes": 333459287,
+          "intermediate_row_file_bytes": 0
+        },
+        "summary": {
+          "created": "2026-12-07",
+          "snapshot": "18bcfffb78a3d3d00b2d54280aa9569bceb712dd251e4cf1b0214f03c392df66",
+          "entries": 219427,
+          "version": "834854b66761feeff3bc",
+          "files": 1351,
+          "bytes": 351643141
+        }
+      }
+    ],
+    "parallel": [
+      {
+        "mode": "parallel",
+        "seconds": 78.463,
+        "phase_seconds": {
+          "master_build": 33.676,
+          "examples_and_tomoshi_parallel": 16.016,
+          "public_export_after_parallel": 22.746,
+          "seal": 6.025
+        },
+        "peak_parent_rss_mib": 343.14,
+        "peak_child_rss_mib": 0,
+        "rust_detail": {},
+        "summary": {
+          "created": "2026-12-07",
+          "snapshot": "18bcfffb78a3d3d00b2d54280aa9569bceb712dd251e4cf1b0214f03c392df66",
+          "entries": 219427,
+          "version": "834854b66761feeff3bc",
+          "files": 1351,
+          "bytes": 351643141
+        }
+      },
+      {
+        "mode": "parallel",
+        "seconds": 78.385,
+        "phase_seconds": {
+          "master_build": 33.834,
+          "examples_and_tomoshi_parallel": 16.439,
+          "public_export_after_parallel": 22.161,
+          "seal": 5.951
+        },
+        "peak_parent_rss_mib": 343.11,
+        "peak_child_rss_mib": 0,
+        "rust_detail": {},
+        "summary": {
+          "created": "2026-12-07",
+          "snapshot": "18bcfffb78a3d3d00b2d54280aa9569bceb712dd251e4cf1b0214f03c392df66",
+          "entries": 219427,
+          "version": "834854b66761feeff3bc",
+          "files": 1351,
+          "bytes": 351643141
+        }
+      }
+    ]
+  },
+  "medians": {
+    "python": {
+      "seconds": 85.629,
+      "master_build_seconds": 33.611
+    },
+    "hybrid": {
+      "seconds": 91.169,
+      "master_build_seconds": 36.869
+    },
+    "parallel": {
+      "seconds": 78.424,
+      "master_build_seconds": 33.755
+    }
+  },
+  "run_id": 47857168042,
+  "test_commit": "18bbbfb570f9d4b0f459a1a9243fd9055b5eaa45",
+  "cargo_lock_and_release_build_seconds": 11.415962883
+}
