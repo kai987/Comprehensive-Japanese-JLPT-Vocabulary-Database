@@ -21,7 +21,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-      - run: node --test integration/registry.test.mjs
+      - run: node --test integration/*.test.mjs
       - name: Read pinned source commits
         id: sources
         run: |
@@ -87,6 +87,10 @@ jobs:
         run: |
           node integration/build-registry.mjs --it-root consumer-it --n1-root consumer-n1 --catalog-dir "$RUNNER_TEMP/public-catalog" --sources integration/sources.json --output "$RUNNER_TEMP/registry"
           cat "$RUNNER_TEMP/registry/summary.json" >> "$GITHUB_STEP_SUMMARY"
+      - name: Audit frozen missing vocabulary through lexical resolver
+        run: |
+          node integration/lexical-audit.mjs "$RUNNER_TEMP/registry" "$RUNNER_TEMP/public-catalog" >> "$GITHUB_STEP_SUMMARY"
+          node --input-type=module -e "import {readFileSync} from 'node:fs';console.log(JSON.stringify(JSON.parse(readFileSync(process.env.RUNNER_TEMP+'/registry/lexical-audit.json')).summary,null,2))"
       - name: Install browser for cross-site acceptance
         working-directory: consumer-it
         run: npx playwright install --with-deps chromium
