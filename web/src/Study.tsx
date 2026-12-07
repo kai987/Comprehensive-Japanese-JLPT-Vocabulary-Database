@@ -5,25 +5,28 @@ import {detail} from './catalog-client.ts';
 import type {Entry,Manifest} from './catalog.ts';
 import {loadCards,dueCards,scheduleCards,dueFromSchedule,preview,appendReview,bindingStatus,rebind,signature,updateCard,backup,importCards} from './review.ts';
 import type {StudyCard} from './review.ts';
+import {createLatestRequest} from './request-queue.ts';
 
 const grades:Record<number,string>={[Rating.Again]:'忘记',[Rating.Hard]:'困难',[Rating.Good]:'记得',[Rating.Easy]:'容易'};
 const date=(n:number)=>new Date(n).toLocaleString('zh-CN',{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'});
 type Active={card:StudyCard;entry?:Entry;sig?:string;status:'ready'|'changed'|'unavailable'};
 export function StudyPanel({meta}:{meta:Manifest}){
  const [cards,setCards]=useState<StudyCard[]>([]),[active,setActive]=useState<Active>(),[reveal,setReveal]=useState(false),[busy,setBusy]=useState(false),[message,setMessage]=useState(''),[now,setNow]=useState(Date.now());
- const skipped=useRef(new Set<string>()),token=useRef(0),lock=useRef(false);
+ const skipped=useRef(new Set<string>()),token=useRef(0),lock=useRef(false),requests=useRef(createLatestRequest());
  async function refresh(){const rows=await loadCards();setCards(rows);setNow(Date.now());return rows}
- useEffect(()=>{void refresh().catch(e=>setMessage(String(e)));const timer=window.setInterval(()=>setNow(Date.now()),30000);return()=>{window.clearInterval(timer);++token.current}},[]);
+ useEffect(()=>{void refresh().catch(e=>setMessage(String(e)));const timer=window.setInterval(()=>setNow(Date.now()),30000);return()=>{window.clearInterval(timer);++token.current;requests.current.cancel()}},[]);
  const schedule=useMemo(()=>scheduleCards(cards),[cards]);
  const queue=useMemo(()=>dueFromSchedule(schedule,now),[schedule,now]);
  const reviewCount=useMemo(()=>cards.reduce((n,c)=>n+c.reviews.length,0),[cards]);
  async function next(rows?:StudyCard[]){
-  if(lock.current)return;lock.current=true;const id=++token.current;setBusy(true);setReveal(false);setMessage('');setActive(undefined);
+  if(lock.current)return;lock.current=true;const id=++token.current;const signal=requests.current.start();setBusy(true);setReveal(false);setMessage('');setActive(undefined);
   try{
    const list=rows??await refresh(),c=dueCards(list).find(x=>!skipped.current.has(x.key));
    if(!c){if(id===token.current)setMessage('当前复习队列已完成，稍后可刷新到期卡片。');return}
-   let e:Entry;try{e=await detail(meta,c.entryId)}catch(err){if(id===token.current){setActive({card:c,status:'unavailable'});setMessage('无法获取当前词条（可能已移除或网络错误），原卡片不变：'+String(err))}return}
+   let e:Entry;try{e=await detail(meta,c.entryId,signal)}catch(err){if(id===token.current){setActive({card:c,status:'unavailable'});setMessage('无法获取当前词条（可能已移除或网络错误），原卡片不变：'+String(err))}return}
+   if(id!==token.current)return;
    const sig=await signature(e),status=bindingStatus(c,e,meta.snapshot,sig);
+   if(id!==token.current)return;
    if(status==='unavailable'){if(id===token.current)setActive({card:c,entry:e,sig,status:'unavailable'});return}
    if(status==='changed'){if(id===token.current)setActive({card:c,entry:e,sig,status:'changed'});return}
    const bound=rebind(c,e,meta.snapshot,sig);

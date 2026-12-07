@@ -11,6 +11,7 @@ import type {Theme} from './theme.ts';
 import {readDictionaryRoute,verifyReviewTarget} from './handoff.mjs';
 import type {ReviewTarget,Pair} from './handoff.mjs';
 import {signature} from './entry-signature.ts';
+import {createLatestRequest} from './request-queue.ts';
 type StudyView=ComponentType<{meta:Manifest}>;
 let studyModule:Promise<StudyView>|undefined;
 function loadStudy(){
@@ -38,6 +39,7 @@ export default function App(){
  const [kana,setKana]=useState('あ'),[pos,setPos]=useState(''),[pageInfo,setPageInfo]=useState<BrowsePage>();
  const [theme,setTheme]=useState<Theme>(readTheme);
  const [incoming,setIncoming]=useState<{pair:Pair;notice:string}>();
+ const requests=useRef(createLatestRequest()),selections=useRef(createLatestRequest());
  const request=useRef(0),selection=useRef(0),resultsRef=useRef<HTMLElement>(null),detailRef=useRef<HTMLElement>(null);
  useEffect(()=>applyTheme(theme),[theme]);
  // Load asynchronously without a Suspense reveal delay; hover/focus may start it
@@ -49,25 +51,25 @@ export default function App(){
   return()=>{active=false};
  },[mode,StudyView]);
  function begin(){
-  const token=++request.current;++selection.current;setBusy(true);setError('');setIncoming(undefined);setEntry(undefined);setDetailBusy(false);setHits([]);setPageInfo(undefined);return token;
+  const token=++request.current;++selection.current;selections.current.cancel();const signal=requests.current.start();setBusy(true);setError('');setIncoming(undefined);setEntry(undefined);setDetailBusy(false);setHits([]);setPageInfo(undefined);return {token,signal};
  }
  async function run(m:Manifest,q:string,r:string,l:string,p:string,ranking=false){
-  const token=begin();setView(ranking?'ranked':'search');
+  const {token,signal}=begin();setView(ranking?'ranked':'search');
   setHeading(ranking?'考试学习优先级':('检索：'+(q.trim()||r.trim()||'全部')));
-  try{const list=ranking?await ranked():await search(m,q,r,l,p);if(token!==request.current)return;setHits(list);resultsRef.current?.scrollTo({top:0})}
+  try{const list=ranking?await ranked(signal):await search(m,q,r,l,p,signal);if(token!==request.current)return;setHits(list);resultsRef.current?.scrollTo({top:0})}
   catch(e){if(token===request.current)setError(String(e))}finally{if(token===request.current)setBusy(false)}
  }
  async function loadBrowse(m:Manifest,g:string,l:string,p:string,page=1){
-  const token=begin();setView('browse');setKana(g);setQuery('');setReading('');
+  const {token,signal}=begin();setView('browse');setKana(g);setQuery('');setReading('');
   setHeading(g==='all'?(p?posLabel(p):'全部词汇'):g==='other'?'其他读音':'「'+g+'」行词汇');
-  try{const result=await browse(m,g,l,page,p);if(token!==request.current)return;setPageInfo(result);setHits(result.items);resultsRef.current?.scrollTo({top:0})}
+  try{const result=await browse(m,g,l,page,p,signal);if(token!==request.current)return;setPageInfo(result);setHits(result.items);resultsRef.current?.scrollTo({top:0})}
   catch(e){if(token===request.current)setError(String(e))}finally{if(token===request.current)setBusy(false)}
  }
  async function openIncoming(m:Manifest,id:number,target?:ReviewTarget){
-  const token=begin();setMode('dictionary');setView('search');setLevel('');setPos('');setKana(m.posIndex?'all':'あ');setHeading(target?'共通词库 · 复习确认':'词条详情');
+  const {token,signal}=begin();setMode('dictionary');setView('search');setLevel('');setPos('');setKana(m.posIndex?'all':'あ');setHeading(target?'共通词库 · 复习确认':'词条详情');
   if(target){setQuery(target.form);setReading(target.reading)}
   try{
-   const x=await detail(m,id);if(token!==request.current)return;
+   const x=await detail(m,id,signal);if(token!==request.current)return;
    if(x.id!==id)throw Error('词条身份不一致');
    if(target){
     const checked=verifyReviewTarget(target,x,m,await signature(x));if(token!==request.current)return;
@@ -95,10 +97,10 @@ export default function App(){
   if(route.kind==='search'){setLevel('');setQuery(route.word);setReading(route.reading);void run(m,route.word,route.reading,'','');return}
   if(route.kind==='invalid'){setLevel('');setError('共享链接无效，请直接检索词汇。');return}
   const l=m.sources.includes('levels')||m.sources.includes('priority')?'N1':'';setLevel(l);if(m.kanaIndex)void loadBrowse(m,'あ',l,'');else if(l)void run(m,'','',l,'')
- }).catch(e=>{if(active)setError('词典尚未加载：'+String(e))});return()=>{active=false;++request.current;++selection.current}},[]);
+ }).catch(e=>{if(active)setError('词典尚未加载：'+String(e))});return()=>{active=false;++request.current;++selection.current;requests.current.cancel();selections.current.cancel()}},[]);
  async function open(id:number){
-  if(!meta)return;const token=++selection.current;setIncoming(undefined);setEntry(undefined);setDetailBusy(true);setError('');
-  try{const x=await detail(meta,id);if(token===selection.current){setEntry(x);if(window.matchMedia('(max-width: 760px)').matches)requestAnimationFrame(()=>detailRef.current?.scrollIntoView({block:'start',behavior:'smooth'}))}}
+  if(!meta)return;const token=++selection.current;const signal=selections.current.start();setIncoming(undefined);setEntry(undefined);setDetailBusy(true);setError('');
+  try{const x=await detail(meta,id,signal);if(token===selection.current){setEntry(x);if(window.matchMedia('(max-width: 760px)').matches)requestAnimationFrame(()=>detailRef.current?.scrollIntoView({block:'start',behavior:'smooth'}))}}
   catch(e){if(token===selection.current)setError(String(e))}
   finally{if(token===selection.current)setDetailBusy(false)}
  }

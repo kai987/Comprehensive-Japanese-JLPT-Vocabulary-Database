@@ -40,8 +40,9 @@ export function chooseIndexed(shard:SearchShard,q:string,reading='',level='',lim
  while(lo<hi){const mid=lo+Math.floor((hi-lo)/2);if(compareKeys(rows[mid][0],key)<0)lo=mid+1;else hi=mid}
  return chooseFrom(rows,key,rk,level,limit,allowed,lo,true);
 }
-async function json<T>(url:string,missing=false):Promise<T>{
- const r=await fetch(url,{cache:url.includes('manifest')?'no-store':'default'});
+async function json<T>(url:string,missing=false,signal?:AbortSignal):Promise<T>{
+ const timeout=AbortSignal.timeout(30000);
+ const r=await fetch(url,{cache:url.includes('manifest')?'no-store':'default',signal:signal?AbortSignal.any([signal,timeout]):timeout});
  if(missing&&r.status===404)return [] as T;
  if(!r.ok)throw new Error('HTTP '+r.status+' · '+url);
  return r.json();
@@ -68,10 +69,10 @@ async function posMembership(m:Manifest,pos:string){
  if(!ids){ids=new Set(rows.map(r=>r[0]));memberships.set(rows,ids)}
  return ids
 }
-export async function search(m:Manifest,q:string,reading:string,level:string,pos=''):Promise<Hit[]>{
+export async function search(m:Manifest,q:string,reading:string,level:string,pos='',signal?:AbortSignal):Promise<Hit[]>{
  const term=q.trim()||reading.trim(),key=norm(term);if(!key&&!level&&!pos)return [];
  if(pos&&(!m.posIndex||!POS_OPTIONS.some(x=>x.id===pos)))throw new Error('无效或不可用的词性索引');
- if(m.mode==='local')return json<Hit[]>('/api/search?'+new URLSearchParams({q:term,reading,level,pos}));
+ if(m.mode==='local')return json<Hit[]>('/api/search?'+new URLSearchParams({q:term,reading,level,pos}),false,signal);
  if(!key){
   if(m.posIndex)return (await browse(m,'all',level,1,pos)).items;
   const rows=await json<[number,string,string][]>(root(m)+'levels/'+level+'.json',true);
@@ -80,12 +81,12 @@ export async function search(m:Manifest,q:string,reading:string,level:string,pos
  const [rows,allowed]=await Promise.all([searchRows(root(m)+'search/'+((key.codePointAt(0)??0)%256)+'.json'),pos?posMembership(m,pos):Promise.resolve(undefined)]);
  return chooseIndexed(rows,term,reading,level,60,allowed);
 }
-export async function detail(m:Manifest,id:number):Promise<Entry>{
- if(m.mode==='local')return json<Entry>('/api/entry/'+id);
+export async function detail(m:Manifest,id:number,signal?:AbortSignal):Promise<Entry>{
+ if(m.mode==='local')return json<Entry>('/api/entry/'+id,false,signal);
  const rows=await detailRows(root(m)+'entries/'+(id%1024)+'.json');const x=rows.find(r=>r.id===id);
  if(!x)throw new Error('当前词典快照没有此词条');return x;
 }
-export async function ranked():Promise<Hit[]>{return json<Hit[]>('/api/ranked')}
+export async function ranked(signal?:AbortSignal):Promise<Hit[]>{return json<Hit[]>('/api/ranked',false,signal)}
 
 export const KANA_ROWS=[['あ','い','う','え','お'],['か','き','く','け','こ'],['さ','し','す','せ','そ'],['た','ち','つ','て','と'],['な','に','ぬ','ね','の'],['は','ひ','ふ','へ','ほ'],['ま','み','む','め','も'],['や','','ゆ','','よ'],['ら','り','る','れ','ろ'],['わ','','','','を'],['ん','other']];
 export type KanaRow=[number,string,string,string];
@@ -121,12 +122,12 @@ export const POS_OPTIONS=[
 ] as const;
 export function posLabel(pos:string){return POS_OPTIONS.find(x=>x.id===pos)?.label??pos}
 function posRows(m:Manifest,pos:string){return cachedRows(root(m)+'pos/'+(pos||'all')+'.json')}
-export async function browse(m:Manifest,group:string,level:string,page=1,pos=''):Promise<BrowsePage>{
+export async function browse(m:Manifest,group:string,level:string,page=1,pos='',signal?:AbortSignal):Promise<BrowsePage>{
  if(!group||(group!=='all'&&!KANA_ROWS.flat().includes(group)))throw new Error('无效的五十音分类');
  if(!m.kanaIndex)throw new Error('当前词典版本没有五十音索引，请更新数据');
  if((group==='all'||pos)&&!m.posIndex)throw new Error('当前数据尚无词性索引');
  if(pos&&!POS_OPTIONS.some(x=>x.id===pos))throw new Error('无效的词性');
- if(m.mode==='local')return json<BrowsePage>('/api/kana?'+new URLSearchParams({group,level,page:String(page),pos}));
+ if(m.mode==='local')return json<BrowsePage>('/api/kana?'+new URLSearchParams({group,level,page:String(page),pos}),false,signal);
  if(group==='all')return cachedKanaPage(await posRows(m,pos),level,page);
  const name=group==='other'?'other':String(group.codePointAt(0));
  const [rows,allowed]=await Promise.all([cachedRows(root(m)+'kana/'+name+'.json'),pos?posMembership(m,pos):Promise.resolve(undefined)]);
