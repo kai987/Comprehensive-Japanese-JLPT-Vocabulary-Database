@@ -27,13 +27,24 @@ jobs:
       - name: Restore exact validated original EDRDG pair
         uses: actions/cache/restore@v4
         with:
-          path: ${{ runner.temp }}/edrdg-pair
+          path: ${{ runner.temp }}/vocab/edrdg-pair
           key: edrdg-ng-pair-v1-Linux-47837313105-1
+          restore-keys: |
+            edrdg-ng-pair-v1-Linux-
       - name: Require original input with matching SHA-256
         run: |
           set -euo pipefail
-          python scripts/public_sources.py check "$RUNNER_TEMP/edrdg-pair"
-          echo '18bcfffb78a3d3d00b2d54280aa9569bceb712dd251e4cf1b0214f03c392df66  '"$RUNNER_TEMP/edrdg-pair/JMdict_NG.gz" | sha256sum -c -
+          mkdir -p "$RUNNER_TEMP/report"
+          if ! python scripts/public_sources.py check "$RUNNER_TEMP/vocab/edrdg-pair"; then
+            p="$RUNNER_TEMP/vocab/edrdg-pair"
+            rm -rf "$p"; mkdir -p "$p"
+            for name in JMdict_NG.gz JMdict_e_NG_examp.gz; do
+              curl --fail --silent --show-error --location --proto "=https" --connect-timeout 10 --max-time 75 --retry 1 --output "$p/$name" "https://www.edrdg.org/pub/Nihongo/$name"
+            done
+            python scripts/public_sources.py seal "$p"
+          fi
+          python scripts/public_sources.py check "$RUNNER_TEMP/vocab/edrdg-pair" | tee "$RUNNER_TEMP/report/source.json"
+          echo '18bcfffb78a3d3d00b2d54280aa9569bceb712dd251e4cf1b0214f03c392df66  '"$RUNNER_TEMP/vocab/edrdg-pair/JMdict_NG.gz" | sha256sum -c -
           mkdir -p "$RUNNER_TEMP/report"
           lscpu > "$RUNNER_TEMP/report/hardware.txt"
       - name: Build isolated Rust release writer and record cold compilation
@@ -51,7 +62,7 @@ jobs:
       - name: Run real source and full database comparison
         run: |
           set -euo pipefail
-          python benchmarks/sqlite-real-data.py "${{ matrix.kind }}" "$RUNNER_TEMP/edrdg-pair/JMdict_NG.gz" "$RUNNER_TEMP/work" "$RUNNER_TEMP/report/${{ matrix.kind }}.json" --rust "$PWD/experiments/sqlite-rust/target/release/jlpt-sqlite-writer-experiment"
+          python benchmarks/sqlite-real-data.py "${{ matrix.kind }}" "$RUNNER_TEMP/vocab/edrdg-pair/JMdict_NG.gz" "$RUNNER_TEMP/work" "$RUNNER_TEMP/report/${{ matrix.kind }}.json" --rust "$PWD/experiments/sqlite-rust/target/release/jlpt-sqlite-writer-experiment"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
