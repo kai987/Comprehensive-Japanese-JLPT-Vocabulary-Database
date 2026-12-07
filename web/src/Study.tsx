@@ -3,7 +3,7 @@ import {Rating} from 'ts-fsrs';
 import type {Grade} from 'ts-fsrs';
 import {detail} from './catalog-client.ts';
 import type {Entry,Manifest} from './catalog.ts';
-import {loadCards,dueCards,preview,appendReview,bindingStatus,rebind,signature,updateCard,backup,importCards} from './review.ts';
+import {loadCards,dueCards,scheduleCards,dueFromSchedule,preview,appendReview,bindingStatus,rebind,signature,updateCard,backup,importCards} from './review.ts';
 import type {StudyCard} from './review.ts';
 
 const grades:Record<number,string>={[Rating.Again]:'忘记',[Rating.Hard]:'困难',[Rating.Good]:'记得',[Rating.Easy]:'容易'};
@@ -14,7 +14,9 @@ export function StudyPanel({meta}:{meta:Manifest}){
  const skipped=useRef(new Set<string>()),token=useRef(0),lock=useRef(false);
  async function refresh(){const rows=await loadCards();setCards(rows);setNow(Date.now());return rows}
  useEffect(()=>{void refresh().catch(e=>setMessage(String(e)));const timer=window.setInterval(()=>setNow(Date.now()),30000);return()=>{window.clearInterval(timer);++token.current}},[]);
- const queue=useMemo(()=>dueCards(cards,now),[cards,now]);
+ const schedule=useMemo(()=>scheduleCards(cards),[cards]);
+ const queue=useMemo(()=>dueFromSchedule(schedule,now),[schedule,now]);
+ const reviewCount=useMemo(()=>cards.reduce((n,c)=>n+c.reviews.length,0),[cards]);
  async function next(rows?:StudyCard[]){
   if(lock.current)return;lock.current=true;const id=++token.current;setBusy(true);setReveal(false);setMessage('');setActive(undefined);
   try{
@@ -56,7 +58,7 @@ export function StudyPanel({meta}:{meta:Manifest}){
  const meanings=e?.translations?.flatMap(t=>t.glosses.map(g=>g.text))??[];
  return <section className="study">
  <div className="studyhead"><div><h2>智能复习 · FSRS-6</h2><p className="muted">学习记录仅保存在当前浏览器，不上传服务器。可导出备份。</p></div><button className="secondary" disabled={busy} onClick={()=>{skipped.current.clear();void next()}}>开始 / 刷新复习</button></div>
- <div className="metrics"><div><small>卡片总数</small><strong>{cards.length}</strong></div><div><small>已到期</small><strong>{queue.length}</strong></div><div><small>复习次数</small><strong>{cards.reduce((n,c)=>n+c.reviews.length,0)}</strong></div></div>
+ <div className="metrics"><div><small>卡片总数</small><strong>{cards.length}</strong></div><div><small>已到期</small><strong>{queue.length}</strong></div><div><small>复习次数</small><strong>{reviewCount}</strong></div></div>
  {message&&<p role="status" className="info">{message}</p>}
  {active&&current&&<article className="flash"><small>JMdict #{current.entryId} · 已复习 {current.reviews.length} 次</small><h2 lang="ja">{current.form}</h2>
  {active.status==='changed'?<><p>该词条的表记、读音或义项已变化，请核对后再复习。历史不会自动覆盖。</p><p>{current.reading} · {e?.forms.join('・')} · {e?.readings.join('・')}</p><p>{meanings.join('；')||e?.senses.flatMap(s=>s.glosses.map(g=>g.text)).join('；')}</p><button disabled={busy} onClick={()=>void approve()}>确认仍为同一学习词条，保留历史</button></>:active.status==='unavailable'?<p>原表记与读音无法安全绑定到当前词典，保留旧卡片与备份。</p>:reveal?<><p lang="ja">{current.reading}</p><p className="zh">{meanings.join('；')||e?.senses.flatMap(s=>s.glosses.map(g=>g.text)).join('；')}</p><div className="ratings">{preview(current,Date.now()).map(x=><button key={x.grade} disabled={busy} onClick={()=>void rate(x.grade as Grade)}>{grades[x.grade]}<small>{date(x.due)}</small></button>)}</div></>:<button disabled={busy} onClick={()=>setReveal(true)}>显示读音与释义</button>}
