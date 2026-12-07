@@ -1,0 +1,38 @@
+export type Manifest={mode:'local'|'public';snapshot:string;created:string;version?:string;entries:number;levelCount?:number;chineseCount?:number;exampleCount?:number;sources:string[];credits:Record<string,string>;license:string;modifications?:string};
+export type Hit={id:number;form:string;reading:string;tier?:string;score?:number};
+export type IndexRow=[string,number,string,string,string,string];
+export type Sense={id:number;glosses:{lang:string;text:string;kind:string|null}[];pos:string[];restrictions:{type:string;value:string}[];notes:string[]};
+export type Entry={id:number;forms:string[];readings:string[];senses:Sense[];levels?:{source:string;level:string}[];translations?:{master_sense:number;glosses:{text:string}[];review_status:string}[];examples?:{sense:number;source_type:string;source_id:string;ja:string;en:string;target:string}[];notes?:{id:number;source_table:string;source_key:string;locale:string;data:unknown;review_status:string}[];frequencies?:Record<string,{lemma:string;reading:string;pos:string;rank:number;frequency:number;pmw:number}[]>;priority?:{tier:string;score:number;features:unknown};examEvidence?:{word_id:string;lemma:string;session:string;role:string;evidence_class:string;review_status:string;candidates:number}[]};
+export function norm(s:string){return s.trim().normalize('NFKC').replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-96))}
+export function choose(rows:IndexRow[],q:string,reading='',level='',limit=60):Hit[]{
+ const key=norm(q),rk=norm(reading),result:Hit[]=[],seen=new Set<number>();
+ for(const exact of [true,false])for(const r of rows){
+  if(seen.has(r[1])||!r[0].startsWith(key)||(r[0]===key)!==exact||(rk&&r[4]!==rk)||(level&&r[5]!==level))continue;
+  seen.add(r[1]);result.push({id:r[1],form:r[2],reading:r[3]});if(result.length>=limit)return result;
+ }return result;
+}
+async function json<T>(url:string,missing=false):Promise<T>{
+ const r=await fetch(url,{cache:url.includes('manifest')?'no-store':'default'});
+ if(missing&&r.status===404)return [] as T;
+ if(!r.ok)throw new Error('HTTP '+r.status+' · '+url);
+ return r.json();
+}
+export async function manifest():Promise<Manifest>{
+ if(['localhost','127.0.0.1'].includes(location.hostname)){
+  const r=await fetch('/api/manifest',{cache:'no-store'}).catch(()=>null);
+  if(r?.ok&&r.headers.get('content-type')?.includes('application/json'))return r.json();
+ }return json<Manifest>('./data/manifest.json');
+}
+function root(m:Manifest){return './data/'+m.version+'/'}
+export async function search(m:Manifest,q:string,reading:string,level:string):Promise<Hit[]>{
+ const key=norm(q);if(!key&&!level)return [];
+ if(m.mode==='local')return json<Hit[]>('/api/search?'+new URLSearchParams({q,reading,level}));
+ if(!key){const rows=await json<[number,string,string][]>(root(m)+'levels/'+level+'.json',true);return rows.filter(r=>!reading||norm(r[2])===norm(reading)).slice(0,60).map(r=>({id:r[0],form:r[1],reading:r[2]}))}
+ const rows=await json<IndexRow[]>(root(m)+'search/'+((key.codePointAt(0)??0)%256)+'.json',true);return choose(rows,q,reading,level);
+}
+export async function detail(m:Manifest,id:number):Promise<Entry>{
+ if(m.mode==='local')return json<Entry>('/api/entry/'+id);
+ const rows=await json<Entry[]>(root(m)+'entries/'+(id%1024)+'.json');const x=rows.find(r=>r.id===id);
+ if(!x)throw new Error('当前词典快照没有此词条');return x;
+}
+export async function ranked():Promise<Hit[]>{return json<Hit[]>('/api/ranked')}

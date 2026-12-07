@@ -1,0 +1,57 @@
+name: Public vocabulary Pages
+on:
+  push:
+    branches: [main]
+    paths: ['web/**', 'scripts/**', '.github/workflows/pages.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: pip install -r requirements.txt
+      - name: Acquire public licensed inputs
+        run: |
+          mkdir -p "$RUNNER_TEMP/vocab"
+          cd "$RUNNER_TEMP/vocab"
+          curl --fail --location --retry 3 --max-time 180 -o JMdict_NG.gz https://ftp.edrdg.org/pub/Nihongo/JMdict_NG.gz
+          curl --fail --location --retry 3 --max-time 180 -o JMdict_e_NG_examp.gz https://ftp.edrdg.org/pub/Nihongo/JMdict_e_NG_examp.gz
+          curl --fail --location --retry 3 --max-time 180 -o tomoshi.db.zst https://github.com/tomoshi-app/tomoshi-dict-data/releases/download/v2026-11-16/tomoshi-dict-open.db.zst
+          zstd -d tomoshi.db.zst -o tomoshi.db
+      - name: Build and validate public catalog
+        run: |
+          python scripts/vocab.py build "$RUNNER_TEMP/vocab/JMdict_NG.gz" "$RUNNER_TEMP/vocab/master.sqlite"
+          python scripts/examples.py build "$RUNNER_TEMP/vocab/master.sqlite" "$RUNNER_TEMP/vocab/JMdict_e_NG_examp.gz" "$RUNNER_TEMP/vocab/examples.sqlite"
+          python scripts/catalog.py export "$RUNNER_TEMP/vocab/master.sqlite" web/public/data --examples "$RUNNER_TEMP/vocab/examples.sqlite" --tomoshi "$RUNNER_TEMP/vocab/tomoshi.db"
+      - run: npm install --no-audit --no-fund
+        working-directory: web
+      - run: npm test && npm run build
+        working-directory: web
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: web/dist
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4

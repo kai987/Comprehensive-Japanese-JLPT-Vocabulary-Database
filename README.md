@@ -46,3 +46,7 @@ python scripts/vocab.py coverage data/processed/dictionary.sqlite data/private/s
 ## V1.5 中文释义与辨析
 
 保守对齐 Tomoshi 中文源义项，保留原始使用说明及数据许可。见 [docs/chinese.md](docs/chinese.md)、[validation/v1.5.json](validation/v1.5.json)。
+
+## V1.6 词汇检索与学习界面
+
+提供公开分片数据学习网页、本地六层数据 API，以及 GitHub Pages 构建配置。参见 [使用说明与许可边界](docs/v1.6-web.md)。

@@ -1,0 +1,209 @@
+"""V1.6 dictionary catalog: shared public export and loopback-only private API."""
+import argparse, json, sqlite3, re, tempfile, shutil, hashlib
+from contextlib import closing, ExitStack
+from collections import defaultdict
+from pathlib import Path
+from functools import lru_cache
+from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
+from urllib.parse import urlsplit, parse_qs, unquote
+try:
+    from .frequencies import ro, norm, dictionary_lookup, digest
+    from .chinese import lookup as chinese_lookup, import_translations, import_notes, DDL as CHINESE_DDL, NOTE_TABLES
+    from .priority import tomoshi_pairs, candidates
+except ImportError:
+    from frequencies import ro, norm, dictionary_lookup, digest
+    from chinese import lookup as chinese_lookup, import_translations, import_notes, DDL as CHINESE_DDL, NOTE_TABLES
+    from priority import tomoshi_pairs, candidates
+
+LICENSE='https://creativecommons.org/licenses/by-sa/4.0/'
+CREDITS={'dictionary':'JMdict © EDRDG — https://www.edrdg.org/ ; CC BY-SA 4.0', 'examples':'Tanaka Corpus / Tatoeba — https://tatoeba.org/ ; CC BY (source IDs retained)', 'chinese':'Tomoshi (Y1Z), JMdict-derived Chinese glosses and usage notes; CC BY-SA 4.0', 'levels':'Community estimates: Jonathan Waller / tanos.co.uk lineage, yomitan-jlpt-vocab via Tomoshi; CC BY-SA 4.0; not official JLPT lists'}
+
+def meta(db): return dict(db.execute('SELECT key,value FROM metadata'))
+def js(value): return json.dumps(value,ensure_ascii=False,separators=(',',':'))
+def qrows(db,sql,args=()):
+    cur=db.execute(sql,args); keys=[x[0] for x in cur.description]
+    return [dict(zip(keys,row)) for row in cur]
+
+def example_rows(db,eid):
+    cols={r[1] for r in db.execute('PRAGMA table_info(examples)')}
+    if 'japanese' in cols:
+        sql="SELECT s.master_sense AS sense,e.source_type,e.source_id,e.japanese AS ja,e.english AS en,s.ex_text AS target FROM sense_examples s JOIN examples e ON s.example_id=e.id WHERE s.ent_seq=? AND s.alignment='aligned' ORDER BY s.master_sense,s.ordinal"
+    else: # local V1.1 integrated validation layout, not required by public workflow
+        sql="SELECT s.master_sense AS sense,e.source_type,e.source_id,e.ja,e.en,s.target FROM sense_examples s JOIN examples e USING(example_id) WHERE s.ent_seq=? AND s.status='aligned' ORDER BY s.master_sense,s.ordinal"
+    return qrows(db,sql,(eid,))
+
+class Catalog:
+    def __init__(self, master, **paths):
+        self.master=Path(master); self.paths={k:Path(v) for k,v in paths.items() if v is not None}
+        with closing(ro(master)) as db:
+            self.metadata=meta(db); self.count=db.execute('SELECT count(*) FROM entries').fetchone()[0]
+        for key,path in self.paths.items():
+            if key not in ('examples','chinese','exams','priority','frequency'): raise ValueError('unknown sidecar')
+            with closing(ro(path)) as db:
+                if key=='frequency': continue
+                md=meta(db); source=md.get('master_source_sha256',md.get('sha256') if key=='examples' else None)
+                if source!=self.metadata['sha256']: raise ValueError(f'{key} master snapshot mismatch')
+        # Sidecars are treated as immutable for the lifetime of the server.
+    def manifest(self):
+        return dict(mode='local',snapshot=self.metadata['sha256'],created=self.metadata['created'],entries=self.count,sources=['dictionary',*self.paths],credits=CREDITS,license=LICENSE)
+    def search(self,q,reading='',limit=60,level=''):
+        key=norm(q); read=norm(reading); limit=max(1,min(100,int(limit)))
+        if len(key)>100 or len(read)>100 or (not key and not level): return []
+        if level and level not in ('N1','N2','N3','N4','N5'): raise ValueError('invalid level')
+        with ExitStack() as stack:
+            m=stack.enter_context(closing(ro(self.master)))
+            p=stack.enter_context(closing(ro(self.paths['priority']))) if 'priority' in self.paths else None
+            if level and p is None: return []
+            if level:
+                ids={r[0] for r in p.execute('SELECT DISTINCT resolved_ent_seq FROM level_records WHERE resolved_ent_seq IS NOT NULL AND level=?',(level,))}
+            else: ids=None
+            result=[]; seen=set()
+            if not key:
+                source=((r[0],r[1],r[2]) for eid in sorted(ids) for r in m.execute('SELECT ent_seq,form,reading FROM search_pairs WHERE ent_seq=? ORDER BY form,reading LIMIT 1',(eid,)))
+            else:
+                source=m.execute('SELECT ent_seq,form,reading FROM search_pairs WHERE form_key>=? AND form_key<? AND (?="" OR reading_key=?) ORDER BY (form_key=?) DESC,form_key,ent_seq,reading_key',(key,key+chr(0x10ffff),read,read,key))
+            for eid,form,kana in source:
+                if eid in seen or (ids is not None and eid not in ids) or (read and norm(kana)!=read): continue
+                seen.add(eid); result.append(dict(id=eid,form=form,reading=kana))
+                if len(result)>=limit: break
+            return result
+    def detail(self,eid):
+        with ExitStack() as stack:
+            m=stack.enter_context(closing(ro(self.master)))
+            if not m.execute('SELECT 1 FROM entries WHERE ent_seq=?',(eid,)).fetchone(): return None
+            result=base_entry(m,eid)
+            for key,path in self.paths.items():
+                db=stack.enter_context(closing(ro(path)))
+                if key=='examples': result['examples']=example_rows(db,eid)
+                elif key=='chinese': result.update({k:v for k,v in chinese_lookup(db,eid).items() if k in ('translations','notes')})
+                elif key=='frequency': result['frequencies']=dictionary_lookup(db,m,eid)
+                elif key=='priority':
+                    result['levels']=qrows(db,'SELECT source,level FROM level_records WHERE resolved_ent_seq=? ORDER BY source,level',(eid,))
+                    row=db.execute("SELECT tier,score,features_json FROM priorities WHERE kind='dictionary' AND ent_seq=?",(eid,)).fetchone()
+                    if row: result['priority']=dict(tier=row[0],score=row[1],features=json.loads(row[2]))
+                elif key=='exams':
+                    result['examEvidence']=qrows(db,"SELECT w.word_id,w.lemma,e.session,e.role,e.evidence_class,coalesce(r.status,'unreviewed') AS review_status,(SELECT count(*) FROM candidates WHERE word_id=w.word_id) AS candidates FROM candidates c JOIN words w USING(word_id) JOIN events e USING(word_id) LEFT JOIN event_reviews r ON r.event_id=e.id WHERE c.ent_seq=? ORDER BY e.session DESC",(eid,))
+            return result
+    def ranked(self,limit=100):
+        if 'priority' not in self.paths: return []
+        with closing(ro(self.paths['priority'])) as p,closing(ro(self.master)) as m:
+            out=[]
+            for eid,tier,score in p.execute("SELECT ent_seq,tier,score FROM priorities WHERE kind='dictionary' ORDER BY CASE tier WHEN 'S' THEN 0 WHEN 'A' THEN 1 WHEN 'B' THEN 2 WHEN 'P' THEN 3 WHEN 'C' THEN 4 ELSE 5 END,score DESC,ent_seq LIMIT ?",(min(100,max(1,int(limit))),)):
+                row=m.execute('SELECT form,reading FROM search_pairs WHERE ent_seq=? ORDER BY (form!=reading) DESC,form,reading LIMIT 1',(eid,)).fetchone()
+                if row: out.append(dict(id=eid,form=row[0],reading=row[1],tier=tier,score=score))
+            return out
+
+def base_entry(db,eid):
+    forms=[r[0] for r in db.execute('SELECT form FROM forms WHERE ent_seq=? ORDER BY ordinal',(eid,))]
+    readings=[r[0] for r in db.execute('SELECT reading FROM readings WHERE ent_seq=? ORDER BY ordinal',(eid,))]
+    senses={r[0]:dict(id=r[0],glosses=[],pos=[],restrictions=[],notes=[]) for r in db.execute('SELECT sense_no FROM senses WHERE ent_seq=? ORDER BY sense_no',(eid,))}
+    for n,lang,kind,text in db.execute('SELECT sense_no,lang,kind,text FROM glosses WHERE ent_seq=? ORDER BY sense_no,ordinal',(eid,)):
+        if lang in ('eng','zho','jpn'): senses[n]['glosses'].append(dict(lang=lang,text=text,kind=kind))
+    for n,tag,value in db.execute("SELECT ordinal,tag,value FROM annotations WHERE ent_seq=? AND scope='sense'",(eid,)):
+        if tag=='pos': senses[n]['pos'].append(value.strip('&;'))
+        elif tag in ('stagk','stagr'): senses[n]['restrictions'].append(dict(type=tag,value=value))
+        elif tag in ('misc','field','dial','s_inf'): senses[n]['notes'].append(value)
+    prev=[]
+    for s in senses.values():
+        if not s['pos']: s['pos']=prev
+        prev=s['pos']
+    return dict(id=eid,forms=forms,readings=readings,senses=list(senses.values()))
+
+def open_tomoshi(master,tomoshi,db):
+    db.executescript(CHINESE_DDL); db.execute('CREATE TABLE public_levels(ent_seq INTEGER PRIMARY KEY,level TEXT NOT NULL)')
+    with closing(ro(tomoshi)) as t:
+        for name in ('entries','zh_defs','vocab_jlpt',*NOTE_TABLES):
+            row=t.execute('SELECT license,source_db,attribution FROM table_licenses WHERE table_name=?',(name,)).fetchone()
+            if not row or row[0]!='CC-BY-SA-4.0': raise ValueError('public table license not allowlisted: '+name)
+            db.execute('INSERT INTO source_tables VALUES(?,?,?,?)',(name,*row))
+        links,_,_=import_translations(db,master,t); import_notes(db,master,t,links)
+        db.execute("CREATE INDEX entry_links_master ON entry_links(ent_seq)")
+        for sid,level in t.execute('SELECT entry_id,level FROM vocab_jlpt'):
+            if links.get(sid) is not None and level in ('N1','N2','N3','N4','N5'):
+                db.execute('INSERT INTO public_levels VALUES(?,?)',(links[sid],level))
+        db.commit()
+
+def export(master,output,examples=None,tomoshi=None):
+    """Whitelist-only public derivative; never accepts exams, frequencies or private scores."""
+    output=Path(output)
+    if output.exists(): raise FileExistsError(output)
+    output.parent.mkdir(parents=True,exist_ok=True)
+    tmp=Path(tempfile.mkdtemp(prefix='public-',dir=output.parent))
+    try:
+        with ExitStack() as stack:
+            m=stack.enter_context(closing(ro(master))); md=meta(m)
+            x=stack.enter_context(closing(ro(examples))) if examples else None
+            if x is not None and meta(x).get('master_source_sha256',meta(x).get('sha256'))!=md['sha256']: raise ValueError('example snapshot mismatch')
+            z=None; levels={}; sources=['dictionary']; extra_hashes=[]
+            if x is not None: sources.append('examples'); extra_hashes.append(meta(x).get('source_sha256',meta(x).get('example_sha256','')))
+            if tomoshi:
+                extra_hashes.append(digest(tomoshi))
+                z=stack.enter_context(closing(sqlite3.connect(str(tmp/'chinese.sqlite')))); open_tomoshi(m,tomoshi,z)
+                levels=dict(z.execute('SELECT ent_seq,level FROM public_levels')); sources+=['chinese','levels']
+            version=hashlib.sha256(js([md['sha256'],*extra_hashes,'catalog-1']).encode()).hexdigest()[:20]
+            root=tmp/version; (root/'entries').mkdir(parents=True); (root/'search').mkdir(); (root/'levels').mkdir()
+            buckets=defaultdict(list); indices=defaultdict(list); level_rows=defaultdict(list); count=0; chinese_count=0; ex_count=0
+            for (eid,) in m.execute('SELECT ent_seq FROM entries ORDER BY ent_seq'):
+                row=base_entry(m,eid)
+                if x is not None:
+                    row['examples']=example_rows(x,eid); ex_count+=bool(row['examples'])
+                if z is not None:
+                    zz=chinese_lookup(z,eid); row['translations']=zz['translations']; row['notes']=zz['notes']; chinese_count+=bool(row['translations'])
+                if eid in levels:
+                    level=levels[eid]; row['levels']=[dict(source='Tomoshi/community',level=level)]
+                    level_rows[level].append([eid,(row['forms'] or row['readings'])[0],row['readings'][0]])
+                buckets[eid%1024].append(row); count+=1
+            for bucket,rows in buckets.items(): (root/'entries'/f'{bucket}.json').write_text(js(rows),encoding='utf-8')
+            del buckets
+            for eid,form,reading,key,rkey in m.execute('SELECT ent_seq,form,reading,form_key,reading_key FROM search_pairs ORDER BY form_key,ent_seq,reading_key'):
+                if key: indices[ord(key[0])%256].append([key,eid,form,reading,rkey,levels.get(eid,'')])
+            for bucket,rows in indices.items(): (root/'search'/f'{bucket}.json').write_text(js(rows),encoding='utf-8')
+            for level,rows in level_rows.items(): (root/'levels'/f'{level}.json').write_text(js(rows),encoding='utf-8')
+            manifest=dict(mode='public',snapshot=md['sha256'],created=md['created'],version=version,entries=count,levelCount=len(levels),chineseCount=chinese_count,exampleCount=ex_count,sources=sources,credits={k:CREDITS[k] for k in sources},license=LICENSE,modifications='Restructured into JSON shards; selected languages, aligned example and Chinese senses, filtered unresolved links, indexed form/reading; no official JLPT data.')
+            (tmp/'manifest.json').write_text(js(manifest),encoding='utf-8')
+        (tmp/'chinese.sqlite').unlink(missing_ok=True)
+        size=sum(p.stat().st_size for p in tmp.rglob('*') if p.is_file())
+        if size>750*1024*1024: raise ValueError('public export exceeds size budget')
+        tmp.rename(output); return {**manifest,'bytes':size}
+    finally:
+        if tmp.exists(): shutil.rmtree(tmp)
+
+def handler(catalog,dist):
+    dist=Path(dist).resolve()
+    class Handler(SimpleHTTPRequestHandler):
+        def __init__(self,*a,**kw): super().__init__(*a,directory=str(dist),**kw)
+        def do_GET(self):
+            port=self.server.server_port
+            if self.headers.get('Host') not in (f'127.0.0.1:{port}',f'localhost:{port}'):
+                self.send_error(403); return
+            u=urlsplit(self.path)
+            if u.path.startswith('/api/'):
+                params=parse_qs(u.query); get=lambda k,d='': params.get(k,[d])[0]
+                try:
+                    if u.path=='/api/manifest': value=catalog.manifest()
+                    elif u.path=='/api/search': value=catalog.search(get('q'),get('reading'),get('limit','60'),get('level'))
+                    elif u.path=='/api/ranked': value=catalog.ranked(get('limit','100'))
+                    elif re.fullmatch(r'/api/entry/[0-9]+',u.path): value=catalog.detail(int(u.path.rsplit('/',1)[1]))
+                    else: self.send_error(404); return
+                    if value is None: self.send_error(404); return
+                    payload=js(value).encode(); self.send_response(200); self.send_header('Content-Type','application/json; charset=utf-8'); self.send_header('Cache-Control','no-store'); self.send_header('Content-Length',str(len(payload))); self.end_headers(); self.wfile.write(payload)
+                except (ValueError,OverflowError): self.send_error(400)
+                return
+            path=Path(self.translate_path(u.path)).resolve()
+            if not path.is_relative_to(dist) or (path.is_dir() and not (path/'index.html').exists()): self.send_error(404); return
+            super().do_GET()
+        def do_HEAD(self): self.send_error(405)
+    return Handler
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__); subs=p.add_subparsers(dest='command',required=True)
+    e=subs.add_parser('export'); e.add_argument('master'); e.add_argument('output'); e.add_argument('--examples'); e.add_argument('--tomoshi')
+    s=subs.add_parser('serve'); s.add_argument('master'); s.add_argument('dist'); s.add_argument('--port',type=int,default=8765)
+    for key in ('examples','chinese','frequency','exams','priority'): s.add_argument('--'+key)
+    a=p.parse_args()
+    if a.command=='export': print(js(export(a.master,a.output,a.examples,a.tomoshi)))
+    else:
+        c=Catalog(a.master,**{k:getattr(a,k) for k in ('examples','chinese','frequency','exams','priority')})
+        with ThreadingHTTPServer(('127.0.0.1',a.port),handler(c,a.dist)) as server:
+            print(f'http://127.0.0.1:{server.server_port}/',flush=True); server.serve_forever()
+if __name__=='__main__': main()
