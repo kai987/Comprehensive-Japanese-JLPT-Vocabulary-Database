@@ -11,7 +11,8 @@ test('strict forward verified suffixes and exact-first identity',async()=>{
  assert.equal((await resolveLexical(snapshot,{word:'確認する',reading:'かくにんする'})).status,'exact');
 });
 test('reject incorrect POS, suffix mismatch, homophone, restricted and ambiguous candidates',async()=>{
- for(const [word,reading] of [['事前に','じぜんに'],['検証する','けんしょう'],['錯誤する','さくごする'],['静かな','しずかな']])assert.equal((await resolveLexical(snapshot,{word,reading})).status,'missing');
+ for(const [word,reading] of [['検証する','けんしょう'],['錯誤する','さくごする'],['静かな','しずかな']])assert.equal((await resolveLexical(snapshot,{word,reading})).status,'missing');
+ assert.equal((await resolveLexical(snapshot,{word:'事前に',reading:'じぜんに'})).status,'extension-review');
  assert.equal((await resolveLexical(snapshot,{word:'同形する',reading:'どうけいする'})).status,'morphology-ambiguous');
  assert.equal((await resolveLexical(snapshot,{word:'同形',reading:'どうけい'})).status,'ambiguous');
 });
