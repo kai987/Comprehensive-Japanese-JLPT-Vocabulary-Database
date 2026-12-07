@@ -12,3 +12,12 @@
 | V1.7 | 学习进度与更新 | 个人记录隔离；快照变更、删除和合并迁移、回归测试；FSRS |
 
 不将全量词典标记为 N1；S/A/B 由已核实考试证据决定，C/D 为等级与频率候选，分数不是预测出题概率。未完成的数据源、未知覆盖率和歧义不可当作零值或确定命中。后续版本独立开发、验收、提交；不自动 release/deploy。
+
+## V1.8 cross-project integration
+
+- V1.8.0: public read-only SDK and snapshot contract.
+- V1.8.1: IT Daily optional lookup and audit.
+- V1.8.2: N1 contextual lookup and dictionary discovery.
+- V1.8.3: stable cross-project reference audit, retain original IDs.
+- V1.8.4: explicit central review handoff; no automatic history merge.
+- V1.8.5: joint validation of the three projects and online release.
