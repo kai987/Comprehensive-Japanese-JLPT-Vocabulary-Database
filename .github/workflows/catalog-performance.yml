@@ -1,0 +1,110 @@
+name: Catalog memory and browser performance
+on:
+  pull_request:
+    branches: [main]
+    paths: ['scripts/catalog.py','scripts/json_shards.py','scripts/vocab.py','web/src/**','web/package*.json','benchmarks/catalog-memory.py','benchmarks/sqlite-profile.py','benchmarks/browser-performance.mjs','.github/workflows/catalog-performance.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: catalog-performance-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: b4ebee1bfde5a9763280b35f4e9c433d0e6cf7c6
+          path: baseline
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: requirements.txt
+      - run: python -m pip install --timeout 30 --retries 2 -r requirements.txt
+      - name: Restore verified comparison catalog
+        uses: actions/cache/restore@v4
+        continue-on-error: true
+        with:
+          path: ${{ runner.temp }}/public-catalog
+          key: public-catalog-v3-${{ runner.os }}-2553b461d2e21a7c73742c9e2636ff3e1556fdff9aaec2046fc5d13612908ce2-profile-${{ github.run_id }}
+          restore-keys: |
+            public-catalog-v3-${{ runner.os }}-2553b461d2e21a7c73742c9e2636ff3e1556fdff9aaec2046fc5d13612908ce2-
+      - name: Verify catalog against frozen producer
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PRODUCER: 2553b461d2e21a7c73742c9e2636ff3e1556fdff9aaec2046fc5d13612908ce2
+        run: |
+          set -euo pipefail
+          dest="$RUNNER_TEMP/public-catalog"
+          if ! python baseline/scripts/public_catalog.py check "$dest" "$PRODUCER"; then
+            rm -rf "$dest"; mkdir -p "$dest"
+            gh run download 47834215843 --repo "$GITHUB_REPOSITORY" --pattern 'public-catalog-*' --dir "$dest"
+            python baseline/scripts/public_catalog.py check "$dest" "$PRODUCER"
+          fi
+          mkdir -p "$RUNNER_TEMP/performance"
+      - name: Measure JSON serialization and SQLite build profile
+        run: |
+          python benchmarks/catalog-memory.py "$RUNNER_TEMP/public-catalog" --output "$RUNNER_TEMP/performance/catalog-memory.json"
+          python benchmarks/sqlite-profile.py "$RUNNER_TEMP/performance/sqlite-profile.json"
+      - name: Build both websites with the same locked dependencies
+        run: |
+          cmp web/package.json baseline/web/package.json
+          cp web/package-lock.json baseline/web/package-lock.json
+          npm ci --prefix web --prefer-offline --no-audit --no-fund
+          npm ci --prefix baseline/web --prefer-offline --no-audit --no-fund
+          npm run build --prefix web
+          npm run build --prefix baseline/web
+          mkdir -p "$RUNNER_TEMP/sites"
+          cp -r web/dist "$RUNNER_TEMP/sites/candidate"
+          cp -r baseline/web/dist "$RUNNER_TEMP/sites/baseline"
+          for site in candidate baseline; do ln -s "$RUNNER_TEMP/public-catalog" "$RUNNER_TEMP/sites/$site/data"; done
+      - uses: actions/checkout@v4
+        with:
+          repository: kai987/japan-it-ai-daily
+          ref: a12eee165213d1aa639114f7d31b40882e54c19e
+          path: consumer-it
+          sparse-checkout: |
+            package.json
+            package-lock.json
+          persist-credentials: false
+      - name: Install pinned browser
+        working-directory: consumer-it
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          npx playwright install --with-deps chromium
+      - name: Measure actual browser interactions and verify identical results
+        run: |
+          set -euo pipefail
+          python -m http.server 8765 --bind 127.0.0.1 --directory "$RUNNER_TEMP/sites" > "$RUNNER_TEMP/browser-server.log" 2>&1 &
+          pid=$!; trap 'kill "$pid" 2>/dev/null || true' EXIT
+          for i in $(seq 1 20); do
+            if curl -fsS http://127.0.0.1:8765/baseline/ > /dev/null; then break; fi
+            sleep 1
+          done
+          node benchmarks/browser-performance.mjs "$RUNNER_TEMP/sites" "$RUNNER_TEMP/performance/browser.json"
+      - name: Publish measured reports
+        if: always()
+        run: |
+          for report in "$RUNNER_TEMP/performance/"*.json; do
+            if [ -f "$report" ]; then echo "## $(basename "$report")" >> "$GITHUB_STEP_SUMMARY"; cat "$report" >> "$GITHUB_STEP_SUMMARY"; fi
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: catalog-performance-reports
+          path: ${{ runner.temp }}/performance
+          retention-days: 30
+          if-no-files-found: error
