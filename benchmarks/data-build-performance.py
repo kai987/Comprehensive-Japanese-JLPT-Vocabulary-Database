@@ -4,7 +4,7 @@ All logical SQLite rows, schemas, status summaries and public shard bytes must m
 import argparse, hashlib, json, resource, shutil, subprocess, sys, time
 from pathlib import Path
 
-BASELINE='2bbdc0bad92dd2c54ad92e1c92ea35ab2f7777f3'
+BASELINE='54b98c5f372b0d10f22a063955a881962e93974c'
 SOURCE_SHA='18bcfffb78a3d3d00b2d54280aa9569bceb712dd251e4cf1b0214f03c392df66'
 EXAMPLES_SHA='0c27a0f4e78d48dc5951664859caf95e7ed8ac51f764497b86305f94e0d89d20'
 ENTRIES=219427
@@ -105,7 +105,7 @@ def main():
         with (a.source/name).open('rb') as f:
             if hashlib.file_digest(f,'sha256').hexdigest()!=expected:raise ValueError('unexpected frozen source: '+name)
     results={}
-    for mode,root,producer in [('baseline',a.baseline,'903a85d8cd2839518af434c1431822d14273113c299611c5224dd5b57c1925e8'),('candidate',a.candidate,a.candidate_producer)]:
+    for mode,root,producer in [('baseline',a.baseline,'45d22adb22d88a1bb215f59870c62f14a31fbb942851922885607e6f14a3f78f'),('candidate',a.candidate,a.candidate_producer)]:
         results[mode]=invoke(root.resolve(),a.source.resolve(),a.tomoshi.resolve(),(a.work/mode).resolve(),producer)
     reference=results['baseline'].pop('evidence');candidate=results['candidate'].pop('evidence')
     different=[k for k in reference if reference[k]!=candidate.get(k)]
