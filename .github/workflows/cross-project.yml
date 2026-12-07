@@ -77,11 +77,39 @@ jobs:
             cmp "web/public/sdk/v1/$p" "consumer-it/src/vendor/jlpt-vocab/$p"
             cmp "web/public/sdk/v1/$p" "consumer-n1/src/vendor/jlpt-vocab/$p"
           done
+      - name: Verify shared handoff source equality
+        run: |
+          for p in handoff.mjs handoff.d.mts; do
+            cmp "web/src/$p" "consumer-it/src/vendor/jlpt-vocab/$p"
+            cmp "web/src/$p" "consumer-n1/src/vendor/jlpt-vocab/$p"
+          done
       - name: Build joint registry from actual public lessons
         run: |
           node integration/build-registry.mjs --it-root consumer-it --n1-root consumer-n1 --catalog-dir "$RUNNER_TEMP/public-catalog" --sources integration/sources.json --output "$RUNNER_TEMP/registry"
           cat "$RUNNER_TEMP/registry/summary.json" >> "$GITHUB_STEP_SUMMARY"
+      - name: Install browser for cross-site acceptance
+        working-directory: consumer-it
+        run: npx playwright install --with-deps chromium
+      - name: Verify pinned public releases before live acceptance
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          for pair in "japan-it-ai-daily:$(git -C consumer-it rev-parse HEAD)" "Japanese-N1-Immersive-Sparring-Partner:$(git -C consumer-n1 rev-parse HEAD)"; do
+            repo="kai987/${pair%%:*}"; sha="${pair#*:}"
+            ready=false
+            for i in $(seq 1 30); do
+              if gh api "/repos/$repo/actions/runs?head_sha=$sha&event=push" --jq '.workflow_runs[] | select(.status == "completed" and .conclusion == "success" and (.name | test("Deploy .*GitHub Pages"))) | .id' | grep -q .; then ready=true; break; fi
+              sleep 10
+            done
+            test "$ready" = true || { echo "Release not verified: $repo $sha"; exit 1; }
+          done
+      - name: Actual online lookup, shared review and isolated backup acceptance
+        run: |
+          node integration/live-smoke.mjs "$RUNNER_TEMP/registry"
+          cat "$RUNNER_TEMP/registry/live-smoke.json" >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: cross-project-identity-registry
           path: ${{ runner.temp }}/registry
