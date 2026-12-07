@@ -27,6 +27,14 @@ class TestExamples(unittest.TestCase):
         before=vocab.digest(self.output); self.write(self.source,SOURCE.replace('2000-01-01','2000-01-02'))
         with self.assertRaises(ValueError): examples.build(self.master,self.source,self.output,True)
         self.assertEqual(vocab.digest(self.output),before)
+    def test_repeated_examples_share_original_id(self):
+        example=SOURCE[SOURCE.index('<example>'):SOURCE.index('</example>')+len('</example>')]
+        self.write(self.source,SOURCE.replace(example,example+example))
+        report=examples.build(self.master,self.source,self.output)
+        self.assertEqual(report['example_records'],2)
+        self.assertEqual(report['unique_examples'],1)
+        with vocab.connect(self.output) as db:
+            self.assertEqual(db.execute('SELECT ordinal,example_id FROM sense_examples ORDER BY ordinal').fetchall(),[(1,1),(2,1)])
     def test_wrong_entry_rejected(self):
         self.write(self.source,SOURCE.replace('<ent_seq>1</ent_seq>','<ent_seq>2</ent_seq>'))
         with self.assertRaises(ValueError): examples.build(self.master,self.source,self.output)

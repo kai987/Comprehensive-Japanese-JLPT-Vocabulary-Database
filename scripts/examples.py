@@ -4,9 +4,9 @@ from collections import defaultdict
 from pathlib import Path
 from lxml import etree as ET
 try:
-    from .vocab import LANG, connect, digest, lookup, norm
+    from .vocab import LANG, connect, digest, lookup, norm, entry_events, text_content
 except ImportError:
-    from vocab import LANG, connect, digest, lookup, norm
+    from vocab import LANG, connect, digest, lookup, norm, entry_events, text_content
 
 SCHEMA = '''
 PRAGMA foreign_keys=ON;
@@ -32,9 +32,9 @@ def master_signatures(db,eid):
     return out
 
 def source_signature(s,pos):
-    pos=[''.join(x.itertext()) for x in s.findall('pos')] or pos
+    pos=[text_content(x) for x in s.findall('pos')] or pos
     restrict={'forms':[x.text for x in s.findall('stagk')],'readings':[x.text for x in s.findall('stagr')]}
-    gloss=[(x.get('g_type',''),''.join(x.itertext())) for x in s.findall('gloss') if x.get(LANG,'eng')=='eng']
+    gloss=[(x.get('g_type',''),text_content(x)) for x in s.findall('gloss') if x.get(LANG,'eng')=='eng']
     return key(gloss,pos,restrict['forms'],restrict['readings']),pos,restrict
 
 def build(master,source,output,replace=False):
@@ -47,13 +47,13 @@ def build(master,source,output,replace=False):
     try:
         m=connect(master); meta=dict(m.execute('SELECT key,value FROM metadata')); remaining={r[0] for r in m.execute('SELECT ent_seq FROM entries')}
         db=sqlite3.connect(tmp); db.executescript(SCHEMA); db.execute('PRAGMA synchronous=OFF')
-        count=0; raw=0
+        count=0; raw=0; sense_rows=[]
         with gzip.open(source,'rb') as f:
             root=None
-            for event,e in ET.iterparse(f,events=('start','end'),resolve_entities=False,load_dtd=False,no_network=True):
+            for event,e in entry_events(f):
                 if root is None:
                     root=e
-                    if e.tag!='JMdict' or e.get('version')!=meta['xml_version'] or e.get('created')!=meta['created']: raise ValueError('snapshot/version mismatch')
+                    if event!='start' or e.getparent() is not None or e.tag!='JMdict' or e.get('version')!=meta['xml_version'] or e.get('created')!=meta['created']: raise ValueError('snapshot/version mismatch')
                     db.executemany('INSERT INTO metadata VALUES(?,?)',[('schema_version','1.1'),('created',meta['created']),('master_source_sha256',meta['sha256']),('source_sha256',digest(source)),('alignment','English gloss + effective POS + restrictions; unique exact signature only')])
                 if event!='end' or e.tag!='entry': continue
                 eid=int(e.findtext('ent_seq'))
@@ -68,11 +68,14 @@ def build(master,source,output,replace=False):
                         for j,x in enumerate(s.findall('example'),1):
                             src=x.find('ex_srce'); typ=src.get('exsrc_type','') if src is not None else ''; sid=(src.text or '') if src is not None else ''
                             ja='\n'.join(''.join(y.itertext()) for y in x.findall('ex_sent') if y.get(LANG)=='jpn'); en='\n'.join(''.join(y.itertext()) for y in x.findall('ex_sent') if y.get(LANG)=='eng')
-                            db.execute('INSERT OR IGNORE INTO examples(source_type,source_id,japanese,english) VALUES(?,?,?,?)',(typ,sid,ja,en))
-                            exid=db.execute('SELECT id FROM examples WHERE source_type=? AND source_id=? AND japanese=? AND english=?',(typ,sid,ja,en)).fetchone()[0]
-                            db.execute('INSERT INTO sense_examples VALUES(?,?,?,?,?,?,?,?,?,?)',(eid,i,j,target,exid,x.findtext('ex_text') or '',alignment,json.dumps(candidates),json.dumps(restrict,ensure_ascii=False),ET.tostring(x,encoding='unicode',with_tail=False))); raw+=1
+                            cur=db.execute('INSERT OR IGNORE INTO examples(source_type,source_id,japanese,english) VALUES(?,?,?,?)',(typ,sid,ja,en))
+                            exid=cur.lastrowid if cur.rowcount==1 else db.execute('SELECT id FROM examples WHERE source_type=? AND source_id=? AND japanese=? AND english=?',(typ,sid,ja,en)).fetchone()[0]
+                            sense_rows.append((eid,i,j,target,exid,x.findtext('ex_text') or '',alignment,json.dumps(candidates),json.dumps(restrict,ensure_ascii=False),ET.tostring(x,encoding='unicode',with_tail=False)));raw+=1
+                            if len(sense_rows)>=4096:
+                                db.executemany('INSERT INTO sense_examples VALUES(?,?,?,?,?,?,?,?,?,?)',sense_rows);sense_rows.clear()
                 e.clear()
                 while e.getprevious() is not None: del e.getparent()[0]
+        if sense_rows:db.executemany('INSERT INTO sense_examples VALUES(?,?,?,?,?,?,?,?,?,?)',sense_rows)
         if remaining or not count or not raw: raise ValueError('incomplete snapshot or no examples')
         result={'entries_checked':count,'example_records':raw,'unique_examples':db.execute('SELECT count(*) FROM examples').fetchone()[0],'source_ids':db.execute("SELECT count(DISTINCT source_type||':'||source_id) FROM examples WHERE source_id<>''").fetchone()[0],'bilingual_records':db.execute("SELECT count(*) FROM sense_examples s JOIN examples e ON s.example_id=e.id WHERE e.japanese<>'' AND e.english<>''").fetchone()[0],'alignment':dict(db.execute('SELECT alignment,count(*) FROM sense_examples GROUP BY alignment')),'entries_with_examples':db.execute('SELECT count(DISTINCT ent_seq) FROM sense_examples').fetchone()[0]}
         if db.execute('PRAGMA foreign_key_check').fetchone() or db.execute('PRAGMA integrity_check').fetchone()[0]!='ok': raise ValueError('integrity failure')

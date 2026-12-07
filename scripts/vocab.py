@@ -1,6 +1,7 @@
 """JMdict NG local database builder, search and coverage CLI."""
 import argparse, csv, gzip, hashlib, json, os, sqlite3, tempfile, unicodedata
 from pathlib import Path
+from functools import lru_cache
 from lxml import etree as ET
 
 LANG = '{http://www.w3.org/XML/1998/namespace}lang'
@@ -24,9 +25,23 @@ CREATE INDEX xref_target ON xrefs(target_seq);
 '''
 TABLES = ('entries','forms','readings','senses','glosses','annotations','xrefs','search_pairs','entity_codes')
 
+KATA_TO_HIRA={code:code-96 for code in range(ord('ァ'),ord('ヶ')+1)}
+
+@lru_cache(maxsize=8192)
 def norm(s):
-    s=unicodedata.normalize('NFKC',s.strip())
-    return ''.join(chr(ord(c)-96) if 'ァ' <= c <= 'ヶ' else c for c in s)
+    return unicodedata.normalize('NFKC',s.strip()).translate(KATA_TO_HIRA)
+
+def text_content(node):
+    # Unresolved DTD entities and mixed content remain on the original itertext path.
+    return (node.text or '') if len(node)==0 else ''.join(node.itertext())
+
+def entry_events(stream):
+    """Filter callback traffic, not XML content. Retain the tree and unresolved entities."""
+    events=ET.iterparse(stream,events=('start','end'),tag=('JMdict','entry'),
+                        resolve_entities=False,load_dtd=False,no_network=True)
+    for event,node in events:
+        yield event,node
+
 
 def digest(path):
     h=hashlib.sha256()
@@ -51,45 +66,59 @@ class InsertBatch:
         self.buffers[INSERT_IDS[sql]].append(tuple(args));self.size+=1
         if self.size>=self.limit:self.flush()
     def executemany(self,sql,rows):
-        for row in rows:self.execute(sql,row)
+        idx=INSERT_IDS[sql]
+        # Generated INSERT groups are already tuples; use C-level list.extend
+        # while retaining the exact global row limit across all tables.
+        if not isinstance(rows,(list,tuple)):
+            for row in rows:self.execute(sql,row)
+            return
+        start=0
+        while start<len(rows):
+            count=min(self.limit-self.size,len(rows)-start)
+            self.buffers[idx].extend(rows[start:start+count])
+            self.size+=count;start+=count
+            if self.size==self.limit:self.flush()
     def flush(self):
         for sql,rows in zip(INSERT_SQL,self.buffers):
             if rows:self.db.executemany(sql,rows);rows.clear()
         self.size=0
 
+def annotation_row(eid,scope,i,x):
+    attrs=json.dumps(dict(x.attrib),ensure_ascii=False,sort_keys=True) if x.attrib else '{}'
+    return (eid,scope,i,x.tag,text_content(x),attrs)
+
 def annotate(db,eid,scope,i,x):
-    db.execute('INSERT INTO annotations VALUES(?,?,?,?,?,?)',(eid,scope,i,x.tag,''.join(x.itertext()),json.dumps(dict(x.attrib),ensure_ascii=False,sort_keys=True)))
+    db.execute('INSERT INTO annotations VALUES(?,?,?,?,?,?)',annotation_row(eid,scope,i,x))
 
 def insert(db,e):
     eid=int(e.findtext('ent_seq'))
     db.execute('INSERT INTO entries VALUES(?,?)',(eid,ET.tostring(e,encoding='unicode',with_tail=False)))
-    forms=[]
+    forms=[];form_rows=[];reading_rows=[];annotations=[]
     for i,k in enumerate(e.findall('k_ele'),1):
-        form=k.findtext('keb'); forms.append(form)
-        db.execute('INSERT INTO forms VALUES(?,?,?)',(eid,i,form))
-        for x in k:
-            if x.tag!='keb': annotate(db,eid,'form',i,x)
+        form=k.findtext('keb');forms.append(form);form_rows.append((eid,i,form))
+        annotations.extend(annotation_row(eid,'form',i,x) for x in k if x.tag!='keb')
     pairs=set()
     for i,r in enumerate(e.findall('r_ele'),1):
-        reading=r.findtext('reb'); no_kanji=r.find('re_nokanji') is not None
+        reading=r.findtext('reb');no_kanji=r.find('re_nokanji') is not None
         restrictions=[x.text for x in r.findall('re_restr')]
-        if not set(restrictions).issubset(forms): raise ValueError(f'invalid reading restriction: {eid}')
-        db.execute('INSERT INTO readings VALUES(?,?,?,?)',(eid,i,reading,int(no_kanji)))
+        if not set(restrictions).issubset(forms):raise ValueError(f'invalid reading restriction: {eid}')
+        reading_rows.append((eid,i,reading,int(no_kanji)))
+        reading_key=norm(reading)
         for form in [reading]+([] if no_kanji else (restrictions or forms)):
-            pairs.add((eid,form,reading,norm(form),norm(reading)))
-        for x in r:
-            if x.tag not in ('reb','re_nokanji'): annotate(db,eid,'reading',i,x)
-    db.executemany('INSERT INTO search_pairs VALUES(?,?,?,?,?)',sorted(pairs))
+            pairs.add((eid,form,reading,norm(form),reading_key))
+        annotations.extend(annotation_row(eid,'reading',i,x) for x in r if x.tag not in ('reb','re_nokanji'))
+    sense_rows=[];gloss_rows=[];xref_rows=[]
     for i,s in enumerate(e.findall('sense'),1):
-        db.execute('INSERT INTO senses VALUES(?,?)',(eid,i))
+        sense_rows.append((eid,i))
         for j,g in enumerate(s.findall('gloss'),1):
-            db.execute('INSERT INTO glosses VALUES(?,?,?,?,?,?)',(eid,i,j,g.get(LANG,'eng'),g.get('g_type'),''.join(g.itertext())))
+            gloss_rows.append((eid,i,j,g.get(LANG,'eng'),g.get('g_type'),text_content(g)))
         for j,x in enumerate(s.findall('xref'),1):
-            db.execute('INSERT INTO xrefs VALUES(?,?,?,?,?,?,?,?,?,?)',(eid,i,j,x.get('type'),x.get('dict'),x.get('seq'),x.get('sno'),x.get('xk'),x.get('xr'),''.join(x.itertext())))
-        for x in s:
-            if x.tag not in ('gloss','xref','example'): annotate(db,eid,'sense',i,x)
-    for x in e:
-        if x.tag not in ('ent_seq','k_ele','r_ele','sense'): annotate(db,eid,'entry',0,x)
+            xref_rows.append((eid,i,j,x.get('type'),x.get('dict'),x.get('seq'),x.get('sno'),x.get('xk'),x.get('xr'),text_content(x)))
+        annotations.extend(annotation_row(eid,'sense',i,x) for x in s if x.tag not in ('gloss','xref','example'))
+    annotations.extend(annotation_row(eid,'entry',0,x) for x in e if x.tag not in ('ent_seq','k_ele','r_ele','sense'))
+    # Keep row order within every table, including annotation order and explicit IDs.
+    for sql,rows in zip(INSERT_SQL[3:],(form_rows,reading_rows,sorted(pairs),sense_rows,gloss_rows,xref_rows,annotations)):
+        if rows:db.executemany(sql,rows)
 
 def stats(db):
     return {t:db.execute(f'SELECT count(*) FROM {t}').fetchone()[0] for t in TABLES}
@@ -105,12 +134,12 @@ def build(source,output,expected_entries=None,replace=False,*,batch_rows=DEFAULT
         db=sqlite3.connect(temp); db.executescript(SCHEMA); db.execute('PRAGMA synchronous=OFF')
         writer=InsertBatch(db,batch_rows)
         with gzip.open(source,'rb') as f:
-            events=ET.iterparse(f,events=('start','end'),resolve_entities=False,load_dtd=False,no_network=True)
+            events=entry_events(f)
             root=None
             for event,e in events:
                 if root is None:
                     root=e
-                    if e.tag!='JMdict' or e.get('version')!='1.10': raise ValueError('expected JMdict NG 1.10')
+                    if event!='start' or e.getparent() is not None or e.tag!='JMdict' or e.get('version')!='1.10': raise ValueError('expected JMdict NG 1.10')
                     dtd=e.getroottree().docinfo.internalDTD
                     if dtd is not None:
                         writer.executemany('INSERT INTO entity_codes VALUES(?,?)',[(x.name,x.content or '') for x in dtd.iterentities()])
