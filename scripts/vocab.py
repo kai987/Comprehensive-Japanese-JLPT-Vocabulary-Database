@@ -79,13 +79,29 @@ class InsertBatch:
             self.buffers[idx].extend(rows[start:start+count])
             self.size+=count;start+=count
             if self.size==self.limit:self.flush()
+    def add_entry_groups(self,groups):
+        """Append a complete entry's table groups with one capacity check."""
+        count=sum(map(len,groups))
+        if count<=self.limit-self.size:
+            for buffer,rows in zip(self.buffers[2:],groups):
+                if rows:buffer.extend(rows)
+            self.size+=count
+            if self.size==self.limit:self.flush()
+        else:
+            # Preserve the exact original per-table flush order for entries
+            # crossing a batch boundary, including entries larger than a batch.
+            for sql,rows in zip(INSERT_SQL[2:],groups):
+                if rows:self.executemany(sql,rows)
     def flush(self):
         for sql,rows in zip(INSERT_SQL,self.buffers):
             if rows:self.db.executemany(sql,rows);rows.clear()
         self.size=0
 
+_ANNOTATION_JSON=json.JSONEncoder(ensure_ascii=False,sort_keys=True).encode
+
 def annotation_row(eid,scope,i,x):
-    attrs=json.dumps(dict(x.attrib),ensure_ascii=False,sort_keys=True) if x.attrib else '{}'
+    attrib=x.attrib
+    attrs=_ANNOTATION_JSON(dict(attrib)) if attrib else '{}'
     return (eid,scope,i,x.tag,text_content(x),attrs)
 
 def annotate(db,eid,scope,i,x):
@@ -93,33 +109,52 @@ def annotate(db,eid,scope,i,x):
 
 def insert(db,e):
     eid=int(e.findtext('ent_seq'))
-    db.execute('INSERT INTO entries VALUES(?,?)',(eid,ET.tostring(e,encoding='unicode',with_tail=False)))
+    entry_row=(eid,ET.tostring(e,encoding='unicode',with_tail=False))
+    batched=isinstance(db,InsertBatch)
+    if not batched:db.execute(INSERT_SQL[2],entry_row)
     forms=[];form_rows=[];reading_rows=[];annotations=[]
     for i,k in enumerate(e.findall('k_ele'),1):
         form=k.findtext('keb');forms.append(form);form_rows.append((eid,i,form))
-        annotations.extend(annotation_row(eid,'form',i,x) for x in k if x.tag!='keb')
+        for x in k:
+            if x.tag!='keb':annotations.append(annotation_row(eid,'form',i,x))
     pairs=set()
     for i,r in enumerate(e.findall('r_ele'),1):
-        reading=r.findtext('reb');no_kanji=r.find('re_nokanji') is not None
-        restrictions=[x.text for x in r.findall('re_restr')]
-        if not set(restrictions).issubset(forms):raise ValueError(f'invalid reading restriction: {eid}')
+        reading=r.findtext('reb');no_kanji=False;restrictions=[]
+        # Keep annotation order while collecting restrictions and the no-kanji flag.
+        for x in r:
+            tag=x.tag
+            if tag=='reb':continue
+            if tag=='re_nokanji':no_kanji=True;continue
+            if tag=='re_restr':restrictions.append(x.text)
+            annotations.append(annotation_row(eid,'reading',i,x))
+        if restrictions and not set(restrictions).issubset(forms):raise ValueError(f'invalid reading restriction: {eid}')
         reading_rows.append((eid,i,reading,int(no_kanji)))
         reading_key=norm(reading)
-        for form in [reading]+([] if no_kanji else (restrictions or forms)):
-            pairs.add((eid,form,reading,norm(form),reading_key))
-        annotations.extend(annotation_row(eid,'reading',i,x) for x in r if x.tag not in ('reb','re_nokanji'))
+        pairs.add((eid,reading,reading,reading_key,reading_key))
+        if not no_kanji:
+            for form in restrictions or forms:
+                pairs.add((eid,form,reading,reading_key if form==reading else norm(form),reading_key))
     sense_rows=[];gloss_rows=[];xref_rows=[]
     for i,s in enumerate(e.findall('sense'),1):
-        sense_rows.append((eid,i))
-        for j,g in enumerate(s.findall('gloss'),1):
-            gloss_rows.append((eid,i,j,g.get(LANG,'eng'),g.get('g_type'),text_content(g)))
-        for j,x in enumerate(s.findall('xref'),1):
-            xref_rows.append((eid,i,j,x.get('type'),x.get('dict'),x.get('seq'),x.get('sno'),x.get('xk'),x.get('xr'),text_content(x)))
-        annotations.extend(annotation_row(eid,'sense',i,x) for x in s if x.tag not in ('gloss','xref','example'))
-    annotations.extend(annotation_row(eid,'entry',0,x) for x in e if x.tag not in ('ent_seq','k_ele','r_ele','sense'))
-    # Keep row order within every table, including annotation order and explicit IDs.
-    for sql,rows in zip(INSERT_SQL[3:],(form_rows,reading_rows,sorted(pairs),sense_rows,gloss_rows,xref_rows,annotations)):
-        if rows:db.executemany(sql,rows)
+        sense_rows.append((eid,i));j=0;k=0
+        # Gloss and xref ordinals are independent; annotation order remains XML order.
+        for x in s:
+            tag=x.tag
+            if tag=='gloss':
+                j+=1
+                gloss_rows.append((eid,i,j,x.get(LANG,'eng'),x.get('g_type'),text_content(x)))
+            elif tag=='xref':
+                k+=1
+                xref_rows.append((eid,i,k,x.get('type'),x.get('dict'),x.get('seq'),x.get('sno'),x.get('xk'),x.get('xr'),text_content(x)))
+            elif tag!='example':annotations.append(annotation_row(eid,'sense',i,x))
+    for x in e:
+        if x.tag not in ('ent_seq','k_ele','r_ele','sense'):annotations.append(annotation_row(eid,'entry',0,x))
+    groups=(form_rows,reading_rows,sorted(pairs),sense_rows,gloss_rows,xref_rows,annotations)
+    if batched:db.add_entry_groups(((entry_row,),*groups))
+    else:
+        # Keep the existing generic insert sink contract for tooling and callers.
+        for sql,rows in zip(INSERT_SQL[3:],groups):
+            if rows:db.executemany(sql,rows)
 
 def stats(db):
     return {t:db.execute(f'SELECT count(*) FROM {t}').fetchone()[0] for t in TABLES}

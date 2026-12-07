@@ -19,7 +19,7 @@ jobs:
           persist-credentials: false
       - uses: actions/checkout@v4
         with:
-          ref: 860c976cc4887df6e5f0d2f429ce486ffc1384b1
+          ref: 7e6cb5af95e89ebaa7c6ebd19f46114814db8b34
           path: baseline
           sparse-checkout: |
             scripts
