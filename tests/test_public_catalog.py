@@ -1,8 +1,9 @@
-import json,tempfile,unittest,subprocess
+import json,tempfile,unittest,subprocess,io,tarfile,shutil
 from pathlib import Path
 from datetime import date,timedelta
 from unittest.mock import patch
 from scripts import public_catalog as pc
+from ci import catalog_transport as ct
 from scripts.kana_index import GROUPS,shard_name
 from scripts.pos_index import POS_KEYS
 
@@ -93,3 +94,43 @@ class PublicCatalogTests(unittest.TestCase):
     def test_wrong_pos_membership_rejected(self):
         self.write(self.version+'/pos/noun.json',[[1,'紙','かみ','N1']])
         with self.assertRaisesRegex(ValueError,'POS index membership/order mismatch'):self.seal()
+
+    def test_transport_roundtrip_and_digest(self):
+        self.seal()
+        bundle=Path(self.tmp.name)/'transfer';bundle.mkdir()
+        info=ct.pack(self.root,bundle/ct.BUNDLE,self.producer,self.today)
+        restored=Path(self.tmp.name)/'restored'
+        with self.assertRaisesRegex(ValueError,'SHA-256 mismatch'):
+            ct.restore(bundle,restored,self.producer,expected_sha='0'*64,today=self.today)
+        self.assertFalse(restored.exists())
+        self.assertEqual(ct.restore(bundle,restored,self.producer,expected_sha=info['sha256'],today=self.today),self.check())
+        self.assertEqual({p.relative_to(self.root):p.read_bytes() for p in self.root.rglob('*.json')},
+                         {p.relative_to(restored):p.read_bytes() for p in restored.rglob('*.json')})
+        with self.assertRaises(FileExistsError):ct.restore(bundle,restored,self.producer,expected_sha=info['sha256'],today=self.today)
+    def test_transport_legacy_compatibility(self):
+        self.seal()
+        dest=Path(self.tmp.name)/'legacy-download';shutil.copytree(self.root,dest)
+        out=Path(self.tmp.name)/'legacy-output'
+        with self.assertRaisesRegex(ValueError,'missing compressed'):
+            ct.restore(dest,out,self.producer,today=self.today)
+        self.assertEqual(ct.restore(dest,out,self.producer,allow_legacy=True,today=self.today),self.check())
+    def test_transport_rejects_unsafe_members(self):
+        for name,kind in [('../escaped.json',tarfile.REGTYPE),('/absolute.json',tarfile.REGTYPE),('link.json',tarfile.SYMTYPE),('private.sqlite',tarfile.REGTYPE)]:
+            with self.subTest(name=name):
+                payload=io.BytesIO()
+                with tarfile.open(fileobj=payload,mode='w') as t:
+                    m=tarfile.TarInfo(name);m.type=kind
+                    if kind==tarfile.SYMTYPE:m.linkname='../escaped.json';t.addfile(m)
+                    else:m.size=2;t.addfile(m,io.BytesIO(b'{}'))
+                payload.seek(0)
+                with tempfile.TemporaryDirectory() as temp:
+                    with self.assertRaises(ValueError):ct.extract_stream(payload,Path(temp))
+    def test_transport_rejects_duplicate_and_oversize(self):
+        payload=io.BytesIO()
+        with tarfile.open(fileobj=payload,mode='w') as t:
+            for _ in range(2):
+                m=tarfile.TarInfo('same.json');m.size=2;t.addfile(m,io.BytesIO(b'{}'))
+        for limit,message in [(ct.MAX_ARCHIVE_BYTES,'duplicate'),(1,'size budget')]:
+            payload.seek(0)
+            with tempfile.TemporaryDirectory() as temp,patch.object(ct,'MAX_ARCHIVE_BYTES',limit):
+                with self.assertRaisesRegex(ValueError,message):ct.extract_stream(payload,Path(temp))

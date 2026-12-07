@@ -2,10 +2,10 @@ name: Vocabulary infrastructure CI
 on:
   push:
     branches: [main]
-    paths: ['scripts/**', 'tests/**', 'requirements.txt', '.github/workflows/ci.yml', '.github/workflows/pages.yml']
+    paths: ['scripts/**', 'ci/**', 'tests/**', 'requirements.txt', '.github/workflows/ci.yml', '.github/workflows/pages.yml']
   pull_request:
     branches: [main]
-    paths: ['scripts/**', 'tests/**', 'requirements.txt', '.github/workflows/ci.yml', '.github/workflows/pages.yml']
+    paths: ['scripts/**', 'ci/**', 'tests/**', 'requirements.txt', '.github/workflows/ci.yml', '.github/workflows/pages.yml']
   workflow_dispatch:
 permissions:
   contents: read

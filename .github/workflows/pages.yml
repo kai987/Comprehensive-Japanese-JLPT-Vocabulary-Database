@@ -2,10 +2,10 @@ name: Public vocabulary Pages
 on:
   push:
     branches: [main]
-    paths: ['web/**', 'scripts/**', 'requirements.txt', '.github/workflows/pages.yml']
+    paths: ['web/**', 'scripts/**', 'ci/catalog_transport.py', 'requirements.txt', '.github/workflows/pages.yml']
   pull_request:
     branches: [main]
-    paths: ['.github/workflows/pages.yml']
+    paths: ['ci/catalog_transport.py', '.github/workflows/pages.yml']
   workflow_dispatch:
     inputs:
       refresh_catalog:
@@ -37,6 +37,7 @@ jobs:
     outputs:
       producer: ${{ steps.identity.outputs.producer }}
       artifact: ${{ steps.identity.outputs.artifact }}
+      bundle_sha256: ${{ steps.pack.outputs.sha256 }}
       reuse: ${{ steps.inspect.outputs.reuse }}
     env:
       SEGMENT_DOWNLOAD_TIMEOUT_MINS: '2'
@@ -153,14 +154,22 @@ jobs:
         with:
           path: ${{ env.CATALOG_DIR }}
           key: ${{ steps.identity.outputs.prefix }}${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Pack verified catalog for publishing
+        id: pack
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/catalog-transfer"
+          info=$(python3 ci/catalog_transport.py pack "$CATALOG_DIR" "$RUNNER_TEMP/catalog-transfer/catalog.tar.zst" "$PRODUCER")
+          echo "$info"
+          echo "sha256=$(python3 -c 'import json,sys;print(json.load(sys.stdin)["sha256"])' <<< "$info")" >> "$GITHUB_OUTPUT"
       - name: Transfer catalog to publishing job
         uses: actions/upload-artifact@v4
         with:
           name: ${{ steps.identity.outputs.artifact }}
-          path: ${{ env.CATALOG_DIR }}
+          path: ${{ runner.temp }}/catalog-transfer/catalog.tar.zst
           if-no-files-found: error
           retention-days: 1
-          compression-level: 3
+          compression-level: 0
       - name: Catalog summary
         run: |
           echo "## Catalog reuse: ${{ steps.inspect.outputs.reuse }}" >> "$GITHUB_STEP_SUMMARY"
@@ -221,13 +230,16 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: ${{ needs.catalog.outputs.artifact }}
-          path: site/data
-      - name: Verify assembled site
+          path: ${{ runner.temp }}/catalog-transfer
+      - name: Verify and restore assembled site
         env:
           PRODUCER: ${{ needs.catalog.outputs.producer }}
+          BUNDLE_SHA256: ${{ needs.catalog.outputs.bundle_sha256 }}
         run: |
+          set -euo pipefail
           test -f site/index.html
-          python3 scripts/public_catalog.py check site/data "$PRODUCER"
+          test -n "$BUNDLE_SHA256"
+          python3 ci/catalog_transport.py restore "$RUNNER_TEMP/catalog-transfer" site/data "$PRODUCER" --sha256 "$BUNDLE_SHA256"
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
