@@ -1,0 +1,475 @@
+name: Real catalog artifact transfer benchmark
+on:
+  push:
+    branches: [experiment/catalog-artifact-transfer]
+    paths: ['benchmarks/catalog-artifact-transfer.py','.github/workflows/catalog-artifact-transfer.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  transfer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      CATALOG: ${{ runner.temp }}/public-catalog
+      REPORT: ${{ runner.temp }}/transfer-report
+      PRODUCER: 170b1da51419a8000d9468d5195b607f8b30d56c916b2c9a845bb8630fa17679
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/cache/restore@v4
+        with:
+          path: ${{ env.CATALOG }}
+          key: public-catalog-v3-Linux-170b1da51419a8000d9468d5195b607f8b30d56c916b2c9a845bb8630fa17679-47875652616-1
+      - name: Verify exact sealed source catalog
+        run: |
+          set -euo pipefail
+          mkdir -p "$REPORT"
+          if ! python3 scripts/public_catalog.py check "$CATALOG" "$PRODUCER"; then
+            rm -rf "$CATALOG"
+            gh run download 47875652616 --repo "$GITHUB_REPOSITORY" --name public-catalog-47875652616-1 --dir "$CATALOG"
+          fi
+          python3 scripts/public_catalog.py check "$CATALOG" "$PRODUCER" > "$REPORT/source.json"
+          python3 -c 'import json,os;d=json.load(open(os.environ["REPORT"]+"/source.json"));assert d["files"]==1351 and d["bytes"]==351643141 and d["version"]=="834854b66761feeff3bc"'
+          lscpu > "$REPORT/hardware.txt"
+          zstd --version
+      - name: Prepare transfer-t1-zip3
+        run: |
+          set -euo pipefail
+          rm -rf "$RUNNER_TEMP/bundle" "$RUNNER_TEMP/download" "$RUNNER_TEMP/restored"
+          python3 benchmarks/catalog-artifact-transfer.py mark "$REPORT/trial-t1.json" pack_start
+          python3 benchmarks/catalog-artifact-transfer.py mark "$REPORT/trial-t1.json" pack_end
+          python3 benchmarks/catalog-artifact-transfer.py mark "$REPORT/trial-t1.json" upload_start
+      - name: Upload transfer-t1-zip3
+        id: t1
+        uses: actions/upload-artifact@v4
+        with:
+          name: transfer-t1-zip3-${{ github.run_attempt }}
+          path: ${{ env.CATALOG }}
+          compression-level: 3
+          if-no-files-found: error
+          retention-days: 1
+      - name: Confirm transfer-t1-zip3 metadata
+        env:
+          ID: ${{ steps.t1.outputs.artifact-id }}
+        run: |
+          set -euo pipefail
+          python3 benchmarks/catalog-artifact-transfer.py mark "$REPORT/trial-t1.json" upload_end
+          deadline=$((SECONDS+45))
+          until timeout 8s gh api "/repos/$GITHUB_REPOSITORY/actions/artifacts/$ID" > "$RUNNER_TEMP/artifact-meta.json" && python3 -c 'import json,sys;d=json.load(open(sys.argv[1]));assert d["size_in_bytes"]>0 and not d["expired"]' "$RUNNER_TEMP/artifact-meta.json"; do
+            (( SECONDS < deadline )) || exit 1
+            sleep 2
+          done
+          python3 benchmarks/catalog-artifact-transfer.py mark "$REPORT/trial-t1.json" download_start
+      - name: Download transfer-t1-zip3
+        uses: actions/download-artifact@v4
+        with:
+          name: transfer-t1-zip3-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/download
+      - name: Validate transfer-t1-zip3
+        run: |
+          set -euo pipefail
+          python3 benchmarks/catalog-artifact-transfer.py mark "$REPORT/trial-t1.json" download_end
+          python3 benchmarks/catalog-artifact-transfer.py mark "$REPORT/trial-t1.json" unpack_start
+          restored="$RUNNER_TEMP/download"
+          python3 benchmarks/catalog-artifact-transfer.py mark "$REPORT/trial-t1.json" unpack_end
+          python3 benchmarks/catalog-artifact-transfer.py finish "$REPORT/trial-t1.json" "zip3" "$RUNNER_TEMP/artifact-meta.json" "$restored" "$CATALOG" "$PRODUCER"
+          rm -rf "$RUNNER_TEMP/bundle" "$RUNNER_TEMP/download" "$RUNNER_TEMP/restored"
+      - name: Prepare transfer-t2-zip0
+        run: |
+          set -euo pipefail
+          rm -rf "$RUNNER_TEMP/bundle" "$RUNNER_TEMP/download" "$RUNNER_TEMP/restored"
+          python3 benchmarks/catalog-artifact-transfer.py mark "$REPORT/trial-t2.json" pack_start
+          python3 benchmarks/catalog-artifact-transfer.py mark "$REPORT/trial-t2.json" pack_end
+          python3 benchmarks/catalog-artifact-transfer.py mark "$REPORT/trial-t2.json" upload_start
+      - name: Upload transfer-t2-zip0
+        id: t2
+        uses: actions/upload-artifact@v4
+        with:
+          name: transfer-t2-zip0-${{ github.run_attempt }}
+          path: ${{ env.CATALOG }}
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 1
+      - name: Confirm transfer-t2-zip0 metadata
+        env:
+          ID: ${{ steps.t2.outputs.artifact-id }}
+        run: |
+          set -euo pipefail
+          python3 benchmarks/catalog-artifact-transfer.py mark "$REPORT/trial-t2.json" upload_end
+          deadline=$((SECONDS+45))
+          until timeout 8s gh api "/repos/$GITHUB_REPOSITORY/actions/artifacts/$ID" > "$RUNNER_TEMP/artifact-meta.json" && python3 -c 'import json,sys;d=json.load(open(sys.argv[1]));assert d["size_in_bytes"]>0 and not d["expired"]' "$RUNNER_TEMP/artifact-meta.json"; do
+            (( SECONDS < deadline )) || exit 1
+            sleep 2
+          done
+          python3 benchmarks/catalog-artifact-transfer.py mark "$REPORT/trial-t2.json" download_start
+      - name: Download transfer-t2-zip0
+        uses: actions/download-artifact@v4
+        with:
+          name: transfer-t2-zip0-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/download
+      - name: Validate transfer-t2-zip0
+        run: |
+          set -euo pipefail
+          python3 benchmarks/catalog-artifact-transfer.py mark "$REPORT/trial-t2.json" download_end
+          python3 benchmarks/catalog-artifact-transfer.py mark "$REPORT/trial-t2.json" unpack_start
+          restored="$RUNNER_TEMP/download"
+          python3 benchmarks/catalog-artifact-transfer.py mark "$REPORT/trial-t2.json" unpack_end
+          python3 benchmarks/catalog-artifact-transfer.py finish "$REPORT/trial-t2.json" "zip0" "$RUNNER_TEMP/artifact-meta.json" "$restored" "$CATALOG" "$PRODUCER"
+          rm -rf "$RUNNER_TEMP/bundle" "$RUNNER_TEMP/download" "$RUNNER_TEMP/restored"
+      - name: Prepare transfer-t3-zip1
+        run: |
+          set -euo pipefail
+          rm -rf "$RUNNER_TEMP/bundle" "$RUNNER_TEMP/download" "$RUNNER_TEMP/restored"
+          python3 benchmarks/catalog-artifact-transfer.py mark "$REPORT/trial-t3.json" pack_start
+          python3 benchmarks/catalog-artifact-transfer.py mark "$REPORT/trial-t3.json" pack_end
+          python3 benchmarks/catalog-artifact-transfer.py mark "$REPORT/trial-t3.json" upload_start
+      - name: Upload transfer-t3-zip1
+        id: t3
+        uses: actions/upload-artifact@v4
+        with:
+          name: transfer-t3-zip1-${{ github.run_attempt }}
+          path: ${{ env.CATALOG }}
+          compression-level: 1
+          if-no-files-found: error
+          retention-days: 1
+      - name: Confirm transfer-t3-zip1 metadata
+        env:
+          ID: ${{ steps.t3.outputs.artifact-id }}
+        run: |
+          set -euo pipefail
+          python3 benchmarks/catalog-artifact-transfer.py mark "$REPORT/trial-t3.json" upload_end
+          deadline=$((SECONDS+45))
+          until timeout 8s gh api "/repos/$GITHUB_REPOSITORY/actions/artifacts/$ID" > "$RUNNER_TEMP/artifact-meta.json" && python3 -c 'import json,sys;d=json.load(open(sys.argv[1]));assert d["size_in_bytes"]>0 and not d["expired"]' "$RUNNER_TEMP/artifact-meta.json"; do
+            (( SECONDS < deadline )) || exit 1
+            sleep 2
+          done
+          python3 benchmarks/catalog-artifact-transfer.py mark "$REPORT/trial-t3.json" download_start
+      - name: Download transfer-t3-zip1
+        uses: actions/download-artifact@v4
+        with:
+          name: transfer-t3-zip1-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/download
+      - name: Validate transfer-t3-zip1
+        run: |
+          set -euo pipefail
+          python3 benchmarks/catalog-artifact-transfer.py mark "$REPORT/trial-t3.json" download_end
+          python3 benchmarks/catalog-artifact-transfer.py mark "$REPORT/trial-t3.json" unpack_start
+          restored="$RUNNER_TEMP/download"
+          python3 benchmarks/catalog-artifact-transfer.py mark "$REPORT/trial-t3.json" unpack_end
+          python3 benchmarks/catalog-artifact-transfer.py finish "$REPORT/trial-t3.json" "zip1" "$RUNNER_TEMP/artifact-meta.json" "$restored" "$CATALOG" "$PRODUCER"
+          rm -rf "$RUNNER_TEMP/bundle" "$RUNNER_TEMP/download" "$RUNNER_TEMP/restored"
+      - name: Prepare transfer-t4-zip6
+        run: |
+          set -euo pipefail
+          rm -rf "$RUNNER_TEMP/bundle" "$RUNNER_TEMP/download" "$RUNNER_TEMP/restored"
+          python3 benchmarks/catalog-artifact-transfer.py mark "$REPORT/trial-t4.json" pack_start
+          python3 benchmarks/catalog-artifact-transfer.py mark "$REPORT/trial-t4.json" pack_end
+          python3 benchmarks/catalog-artifact-transfer.py mark "$REPORT/trial-t4.json" upload_start
+      - name: Upload transfer-t4-zip6
+        id: t4
+        uses: actions/upload-artifact@v4
+        with:
+          name: transfer-t4-zip6-${{ github.run_attempt }}
+          path: ${{ env.CATALOG }}
+          compression-level: 6
+          if-no-files-found: error
+          retention-days: 1
+      - name: Confirm transfer-t4-zip6 metadata
+        env:
+          ID: ${{ steps.t4.outputs.artifact-id }}
+        run: |
+          set -euo pipefail
+          python3 benchmarks/catalog-artifact-transfer.py mark "$REPORT/trial-t4.json" upload_end
+          deadline=$((SECONDS+45))
+          until timeout 8s gh api "/repos/$GITHUB_REPOSITORY/actions/artifacts/$ID" > "$RUNNER_TEMP/artifact-meta.json" && python3 -c 'import json,sys;d=json.load(open(sys.argv[1]));assert d["size_in_bytes"]>0 and not d["expired"]' "$RUNNER_TEMP/artifact-meta.json"; do
+            (( SECONDS < deadline )) || exit 1
+            sleep 2
+          done
+          python3 benchmarks/catalog-artifact-transfer.py mark "$REPORT/trial-t4.json" download_start
+      - name: Download transfer-t4-zip6
+        uses: actions/download-artifact@v4
+        with:
+          name: transfer-t4-zip6-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/download
+      - name: Validate transfer-t4-zip6
+        run: |
+          set -euo pipefail
+          python3 benchmarks/catalog-artifact-transfer.py mark "$REPORT/trial-t4.json" download_end
+          python3 benchmarks/catalog-artifact-transfer.py mark "$REPORT/trial-t4.json" unpack_start
+          restored="$RUNNER_TEMP/download"
+          python3 benchmarks/catalog-artifact-transfer.py mark "$REPORT/trial-t4.json" unpack_end
+          python3 benchmarks/catalog-artifact-transfer.py finish "$REPORT/trial-t4.json" "zip6" "$RUNNER_TEMP/artifact-meta.json" "$restored" "$CATALOG" "$PRODUCER"
+          rm -rf "$RUNNER_TEMP/bundle" "$RUNNER_TEMP/download" "$RUNNER_TEMP/restored"
+      - name: Prepare transfer-t5-zstd3
+        run: |
+          set -euo pipefail
+          rm -rf "$RUNNER_TEMP/bundle" "$RUNNER_TEMP/download" "$RUNNER_TEMP/restored"
+          python3 benchmarks/catalog-artifact-transfer.py mark "$REPORT/trial-t5.json" pack_start
+          mkdir -p "$RUNNER_TEMP/bundle"
+          tar -C "$CATALOG" -cf - . | zstd -q -T2 -3 -o "$RUNNER_TEMP/bundle/catalog.tar.zst"
+          python3 benchmarks/catalog-artifact-transfer.py mark "$REPORT/trial-t5.json" pack_end
+          python3 benchmarks/catalog-artifact-transfer.py mark "$REPORT/trial-t5.json" upload_start
+      - name: Upload transfer-t5-zstd3
+        id: t5
+        uses: actions/upload-artifact@v4
+        with:
+          name: transfer-t5-zstd3-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/bundle/catalog.tar.zst
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 1
+      - name: Confirm transfer-t5-zstd3 metadata
+        env:
+          ID: ${{ steps.t5.outputs.artifact-id }}
+        run: |
+          set -euo pipefail
+          python3 benchmarks/catalog-artifact-transfer.py mark "$REPORT/trial-t5.json" upload_end
+          deadline=$((SECONDS+45))
+          until timeout 8s gh api "/repos/$GITHUB_REPOSITORY/actions/artifacts/$ID" > "$RUNNER_TEMP/artifact-meta.json" && python3 -c 'import json,sys;d=json.load(open(sys.argv[1]));assert d["size_in_bytes"]>0 and not d["expired"]' "$RUNNER_TEMP/artifact-meta.json"; do
+            (( SECONDS < deadline )) || exit 1
+            sleep 2
+          done
+          python3 benchmarks/catalog-artifact-transfer.py mark "$REPORT/trial-t5.json" download_start
+      - name: Download transfer-t5-zstd3
+        uses: actions/download-artifact@v4
+        with:
+          name: transfer-t5-zstd3-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/download
+      - name: Validate transfer-t5-zstd3
+        run: |
+          set -euo pipefail
+          python3 benchmarks/catalog-artifact-transfer.py mark "$REPORT/trial-t5.json" download_end
+          python3 benchmarks/catalog-artifact-transfer.py mark "$REPORT/trial-t5.json" unpack_start
+          mkdir -p "$RUNNER_TEMP/restored"
+          tar --zstd -xf "$RUNNER_TEMP/download/catalog.tar.zst" -C "$RUNNER_TEMP/restored"
+          restored="$RUNNER_TEMP/restored"
+          python3 benchmarks/catalog-artifact-transfer.py mark "$REPORT/trial-t5.json" unpack_end
+          python3 benchmarks/catalog-artifact-transfer.py finish "$REPORT/trial-t5.json" "zstd3" "$RUNNER_TEMP/artifact-meta.json" "$restored" "$CATALOG" "$PRODUCER"
+          rm -rf "$RUNNER_TEMP/bundle" "$RUNNER_TEMP/download" "$RUNNER_TEMP/restored"
+      - name: Prepare transfer-t6-zstd3
+        run: |
+          set -euo pipefail
+          rm -rf "$RUNNER_TEMP/bundle" "$RUNNER_TEMP/download" "$RUNNER_TEMP/restored"
+          python3 benchmarks/catalog-artifact-transfer.py mark "$REPORT/trial-t6.json" pack_start
+          mkdir -p "$RUNNER_TEMP/bundle"
+          tar -C "$CATALOG" -cf - . | zstd -q -T2 -3 -o "$RUNNER_TEMP/bundle/catalog.tar.zst"
+          python3 benchmarks/catalog-artifact-transfer.py mark "$REPORT/trial-t6.json" pack_end
+          python3 benchmarks/catalog-artifact-transfer.py mark "$REPORT/trial-t6.json" upload_start
+      - name: Upload transfer-t6-zstd3
+        id: t6
+        uses: actions/upload-artifact@v4
+        with:
+          name: transfer-t6-zstd3-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/bundle/catalog.tar.zst
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 1
+      - name: Confirm transfer-t6-zstd3 metadata
+        env:
+          ID: ${{ steps.t6.outputs.artifact-id }}
+        run: |
+          set -euo pipefail
+          python3 benchmarks/catalog-artifact-transfer.py mark "$REPORT/trial-t6.json" upload_end
+          deadline=$((SECONDS+45))
+          until timeout 8s gh api "/repos/$GITHUB_REPOSITORY/actions/artifacts/$ID" > "$RUNNER_TEMP/artifact-meta.json" && python3 -c 'import json,sys;d=json.load(open(sys.argv[1]));assert d["size_in_bytes"]>0 and not d["expired"]' "$RUNNER_TEMP/artifact-meta.json"; do
+            (( SECONDS < deadline )) || exit 1
+            sleep 2
+          done
+          python3 benchmarks/catalog-artifact-transfer.py mark "$REPORT/trial-t6.json" download_start
+      - name: Download transfer-t6-zstd3
+        uses: actions/download-artifact@v4
+        with:
+          name: transfer-t6-zstd3-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/download
+      - name: Validate transfer-t6-zstd3
+        run: |
+          set -euo pipefail
+          python3 benchmarks/catalog-artifact-transfer.py mark "$REPORT/trial-t6.json" download_end
+          python3 benchmarks/catalog-artifact-transfer.py mark "$REPORT/trial-t6.json" unpack_start
+          mkdir -p "$RUNNER_TEMP/restored"
+          tar --zstd -xf "$RUNNER_TEMP/download/catalog.tar.zst" -C "$RUNNER_TEMP/restored"
+          restored="$RUNNER_TEMP/restored"
+          python3 benchmarks/catalog-artifact-transfer.py mark "$REPORT/trial-t6.json" unpack_end
+          python3 benchmarks/catalog-artifact-transfer.py finish "$REPORT/trial-t6.json" "zstd3" "$RUNNER_TEMP/artifact-meta.json" "$restored" "$CATALOG" "$PRODUCER"
+          rm -rf "$RUNNER_TEMP/bundle" "$RUNNER_TEMP/download" "$RUNNER_TEMP/restored"
+      - name: Prepare transfer-t7-zip6
+        run: |
+          set -euo pipefail
+          rm -rf "$RUNNER_TEMP/bundle" "$RUNNER_TEMP/download" "$RUNNER_TEMP/restored"
+          python3 benchmarks/catalog-artifact-transfer.py mark "$REPORT/trial-t7.json" pack_start
+          python3 benchmarks/catalog-artifact-transfer.py mark "$REPORT/trial-t7.json" pack_end
+          python3 benchmarks/catalog-artifact-transfer.py mark "$REPORT/trial-t7.json" upload_start
+      - name: Upload transfer-t7-zip6
+        id: t7
+        uses: actions/upload-artifact@v4
+        with:
+          name: transfer-t7-zip6-${{ github.run_attempt }}
+          path: ${{ env.CATALOG }}
+          compression-level: 6
+          if-no-files-found: error
+          retention-days: 1
+      - name: Confirm transfer-t7-zip6 metadata
+        env:
+          ID: ${{ steps.t7.outputs.artifact-id }}
+        run: |
+          set -euo pipefail
+          python3 benchmarks/catalog-artifact-transfer.py mark "$REPORT/trial-t7.json" upload_end
+          deadline=$((SECONDS+45))
+          until timeout 8s gh api "/repos/$GITHUB_REPOSITORY/actions/artifacts/$ID" > "$RUNNER_TEMP/artifact-meta.json" && python3 -c 'import json,sys;d=json.load(open(sys.argv[1]));assert d["size_in_bytes"]>0 and not d["expired"]' "$RUNNER_TEMP/artifact-meta.json"; do
+            (( SECONDS < deadline )) || exit 1
+            sleep 2
+          done
+          python3 benchmarks/catalog-artifact-transfer.py mark "$REPORT/trial-t7.json" download_start
+      - name: Download transfer-t7-zip6
+        uses: actions/download-artifact@v4
+        with:
+          name: transfer-t7-zip6-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/download
+      - name: Validate transfer-t7-zip6
+        run: |
+          set -euo pipefail
+          python3 benchmarks/catalog-artifact-transfer.py mark "$REPORT/trial-t7.json" download_end
+          python3 benchmarks/catalog-artifact-transfer.py mark "$REPORT/trial-t7.json" unpack_start
+          restored="$RUNNER_TEMP/download"
+          python3 benchmarks/catalog-artifact-transfer.py mark "$REPORT/trial-t7.json" unpack_end
+          python3 benchmarks/catalog-artifact-transfer.py finish "$REPORT/trial-t7.json" "zip6" "$RUNNER_TEMP/artifact-meta.json" "$restored" "$CATALOG" "$PRODUCER"
+          rm -rf "$RUNNER_TEMP/bundle" "$RUNNER_TEMP/download" "$RUNNER_TEMP/restored"
+      - name: Prepare transfer-t8-zip1
+        run: |
+          set -euo pipefail
+          rm -rf "$RUNNER_TEMP/bundle" "$RUNNER_TEMP/download" "$RUNNER_TEMP/restored"
+          python3 benchmarks/catalog-artifact-transfer.py mark "$REPORT/trial-t8.json" pack_start
+          python3 benchmarks/catalog-artifact-transfer.py mark "$REPORT/trial-t8.json" pack_end
+          python3 benchmarks/catalog-artifact-transfer.py mark "$REPORT/trial-t8.json" upload_start
+      - name: Upload transfer-t8-zip1
+        id: t8
+        uses: actions/upload-artifact@v4
+        with:
+          name: transfer-t8-zip1-${{ github.run_attempt }}
+          path: ${{ env.CATALOG }}
+          compression-level: 1
+          if-no-files-found: error
+          retention-days: 1
+      - name: Confirm transfer-t8-zip1 metadata
+        env:
+          ID: ${{ steps.t8.outputs.artifact-id }}
+        run: |
+          set -euo pipefail
+          python3 benchmarks/catalog-artifact-transfer.py mark "$REPORT/trial-t8.json" upload_end
+          deadline=$((SECONDS+45))
+          until timeout 8s gh api "/repos/$GITHUB_REPOSITORY/actions/artifacts/$ID" > "$RUNNER_TEMP/artifact-meta.json" && python3 -c 'import json,sys;d=json.load(open(sys.argv[1]));assert d["size_in_bytes"]>0 and not d["expired"]' "$RUNNER_TEMP/artifact-meta.json"; do
+            (( SECONDS < deadline )) || exit 1
+            sleep 2
+          done
+          python3 benchmarks/catalog-artifact-transfer.py mark "$REPORT/trial-t8.json" download_start
+      - name: Download transfer-t8-zip1
+        uses: actions/download-artifact@v4
+        with:
+          name: transfer-t8-zip1-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/download
+      - name: Validate transfer-t8-zip1
+        run: |
+          set -euo pipefail
+          python3 benchmarks/catalog-artifact-transfer.py mark "$REPORT/trial-t8.json" download_end
+          python3 benchmarks/catalog-artifact-transfer.py mark "$REPORT/trial-t8.json" unpack_start
+          restored="$RUNNER_TEMP/download"
+          python3 benchmarks/catalog-artifact-transfer.py mark "$REPORT/trial-t8.json" unpack_end
+          python3 benchmarks/catalog-artifact-transfer.py finish "$REPORT/trial-t8.json" "zip1" "$RUNNER_TEMP/artifact-meta.json" "$restored" "$CATALOG" "$PRODUCER"
+          rm -rf "$RUNNER_TEMP/bundle" "$RUNNER_TEMP/download" "$RUNNER_TEMP/restored"
+      - name: Prepare transfer-t9-zip0
+        run: |
+          set -euo pipefail
+          rm -rf "$RUNNER_TEMP/bundle" "$RUNNER_TEMP/download" "$RUNNER_TEMP/restored"
+          python3 benchmarks/catalog-artifact-transfer.py mark "$REPORT/trial-t9.json" pack_start
+          python3 benchmarks/catalog-artifact-transfer.py mark "$REPORT/trial-t9.json" pack_end
+          python3 benchmarks/catalog-artifact-transfer.py mark "$REPORT/trial-t9.json" upload_start
+      - name: Upload transfer-t9-zip0
+        id: t9
+        uses: actions/upload-artifact@v4
+        with:
+          name: transfer-t9-zip0-${{ github.run_attempt }}
+          path: ${{ env.CATALOG }}
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 1
+      - name: Confirm transfer-t9-zip0 metadata
+        env:
+          ID: ${{ steps.t9.outputs.artifact-id }}
+        run: |
+          set -euo pipefail
+          python3 benchmarks/catalog-artifact-transfer.py mark "$REPORT/trial-t9.json" upload_end
+          deadline=$((SECONDS+45))
+          until timeout 8s gh api "/repos/$GITHUB_REPOSITORY/actions/artifacts/$ID" > "$RUNNER_TEMP/artifact-meta.json" && python3 -c 'import json,sys;d=json.load(open(sys.argv[1]));assert d["size_in_bytes"]>0 and not d["expired"]' "$RUNNER_TEMP/artifact-meta.json"; do
+            (( SECONDS < deadline )) || exit 1
+            sleep 2
+          done
+          python3 benchmarks/catalog-artifact-transfer.py mark "$REPORT/trial-t9.json" download_start
+      - name: Download transfer-t9-zip0
+        uses: actions/download-artifact@v4
+        with:
+          name: transfer-t9-zip0-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/download
+      - name: Validate transfer-t9-zip0
+        run: |
+          set -euo pipefail
+          python3 benchmarks/catalog-artifact-transfer.py mark "$REPORT/trial-t9.json" download_end
+          python3 benchmarks/catalog-artifact-transfer.py mark "$REPORT/trial-t9.json" unpack_start
+          restored="$RUNNER_TEMP/download"
+          python3 benchmarks/catalog-artifact-transfer.py mark "$REPORT/trial-t9.json" unpack_end
+          python3 benchmarks/catalog-artifact-transfer.py finish "$REPORT/trial-t9.json" "zip0" "$RUNNER_TEMP/artifact-meta.json" "$restored" "$CATALOG" "$PRODUCER"
+          rm -rf "$RUNNER_TEMP/bundle" "$RUNNER_TEMP/download" "$RUNNER_TEMP/restored"
+      - name: Prepare transfer-t10-zip3
+        run: |
+          set -euo pipefail
+          rm -rf "$RUNNER_TEMP/bundle" "$RUNNER_TEMP/download" "$RUNNER_TEMP/restored"
+          python3 benchmarks/catalog-artifact-transfer.py mark "$REPORT/trial-t10.json" pack_start
+          python3 benchmarks/catalog-artifact-transfer.py mark "$REPORT/trial-t10.json" pack_end
+          python3 benchmarks/catalog-artifact-transfer.py mark "$REPORT/trial-t10.json" upload_start
+      - name: Upload transfer-t10-zip3
+        id: t10
+        uses: actions/upload-artifact@v4
+        with:
+          name: transfer-t10-zip3-${{ github.run_attempt }}
+          path: ${{ env.CATALOG }}
+          compression-level: 3
+          if-no-files-found: error
+          retention-days: 1
+      - name: Confirm transfer-t10-zip3 metadata
+        env:
+          ID: ${{ steps.t10.outputs.artifact-id }}
+        run: |
+          set -euo pipefail
+          python3 benchmarks/catalog-artifact-transfer.py mark "$REPORT/trial-t10.json" upload_end
+          deadline=$((SECONDS+45))
+          until timeout 8s gh api "/repos/$GITHUB_REPOSITORY/actions/artifacts/$ID" > "$RUNNER_TEMP/artifact-meta.json" && python3 -c 'import json,sys;d=json.load(open(sys.argv[1]));assert d["size_in_bytes"]>0 and not d["expired"]' "$RUNNER_TEMP/artifact-meta.json"; do
+            (( SECONDS < deadline )) || exit 1
+            sleep 2
+          done
+          python3 benchmarks/catalog-artifact-transfer.py mark "$REPORT/trial-t10.json" download_start
+      - name: Download transfer-t10-zip3
+        uses: actions/download-artifact@v4
+        with:
+          name: transfer-t10-zip3-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/download
+      - name: Validate transfer-t10-zip3
+        run: |
+          set -euo pipefail
+          python3 benchmarks/catalog-artifact-transfer.py mark "$REPORT/trial-t10.json" download_end
+          python3 benchmarks/catalog-artifact-transfer.py mark "$REPORT/trial-t10.json" unpack_start
+          restored="$RUNNER_TEMP/download"
+          python3 benchmarks/catalog-artifact-transfer.py mark "$REPORT/trial-t10.json" unpack_end
+          python3 benchmarks/catalog-artifact-transfer.py finish "$REPORT/trial-t10.json" "zip3" "$RUNNER_TEMP/artifact-meta.json" "$restored" "$CATALOG" "$PRODUCER"
+          rm -rf "$RUNNER_TEMP/bundle" "$RUNNER_TEMP/download" "$RUNNER_TEMP/restored"
+      - name: Summarize verified transport trials
+        run: |
+          python3 benchmarks/catalog-artifact-transfer.py summary "$REPORT" "$REPORT/transfer.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: catalog-transfer-report-${{ github.run_attempt }}
+          path: ${{ env.REPORT }}
+          retention-days: 30
+          if-no-files-found: error
