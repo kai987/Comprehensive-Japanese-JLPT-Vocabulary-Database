@@ -1,0 +1,323 @@
+{
+  "scope": "same hosted runner, real Actions artifact upload and download; two repetitions in reversed order; step scheduling overhead included; no Pages publication or source rebuild",
+  "source_producer": "170b1da51419a8000d9468d5195b607f8b30d56c916b2c9a845bb8630fa17679",
+  "baseline": "zip3",
+  "equivalent": true,
+  "medians": {
+    "zip0": {
+      "transport_seconds": 7.367,
+      "including_metadata_seconds": 8.886,
+      "artifact_bytes": 352045092,
+      "phases_seconds": {
+        "pack": 0.071,
+        "upload": 3.45,
+        "metadata": 1.519,
+        "download": 3.774,
+        "unpack": 0.072,
+        "verify": 0.273
+      },
+      "reduction_percent": 11.08
+    },
+    "zip1": {
+      "transport_seconds": 7.389,
+      "including_metadata_seconds": 7.739,
+      "artifact_bytes": 86618717,
+      "phases_seconds": {
+        "pack": 0.071,
+        "upload": 5.293,
+        "metadata": 0.349,
+        "download": 1.952,
+        "unpack": 0.074,
+        "verify": 0.292
+      },
+      "reduction_percent": 10.81
+    },
+    "zip3": {
+      "transport_seconds": 8.285,
+      "including_metadata_seconds": 8.717,
+      "artifact_bytes": 81792857,
+      "phases_seconds": {
+        "pack": 0.071,
+        "upload": 6.181,
+        "metadata": 0.432,
+        "download": 1.962,
+        "unpack": 0.071,
+        "verify": 0.277
+      },
+      "reduction_percent": 0
+    },
+    "zip6": {
+      "transport_seconds": 11.736,
+      "including_metadata_seconds": 13.234,
+      "artifact_bytes": 72692090,
+      "phases_seconds": {
+        "pack": 0.071,
+        "upload": 9.71,
+        "metadata": 1.497,
+        "download": 1.883,
+        "unpack": 0.072,
+        "verify": 0.274
+      },
+      "reduction_percent": -41.65
+    },
+    "zstd3": {
+      "transport_seconds": 4.241,
+      "including_metadata_seconds": 5.752,
+      "artifact_bytes": 71242220,
+      "phases_seconds": {
+        "pack": 0.905,
+        "upload": 1.516,
+        "metadata": 1.51,
+        "download": 1.2,
+        "unpack": 0.619,
+        "verify": 0.277
+      },
+      "reduction_percent": 48.81
+    }
+  },
+  "trials": [
+    {
+      "mode": "zip3",
+      "artifact_id": 16086526073,
+      "artifact_bytes": 81792857,
+      "phases_seconds": {
+        "pack": 0.07,
+        "upload": 6.23,
+        "metadata": 0.514,
+        "download": 1.988,
+        "unpack": 0.071,
+        "verify": 0.281
+      },
+      "transport_seconds": 8.359,
+      "including_metadata_seconds": 8.873,
+      "equivalent": true,
+      "catalog": {
+        "created": "2026-12-07",
+        "snapshot": "18bcfffb78a3d3d00b2d54280aa9569bceb712dd251e4cf1b0214f03c392df66",
+        "entries": 219427,
+        "version": "834854b66761feeff3bc",
+        "files": 1351,
+        "bytes": 351643141
+      }
+    },
+    {
+      "mode": "zip3",
+      "artifact_id": 16087655398,
+      "artifact_bytes": 81792857,
+      "phases_seconds": {
+        "pack": 0.072,
+        "upload": 6.133,
+        "metadata": 0.35,
+        "download": 1.936,
+        "unpack": 0.071,
+        "verify": 0.273
+      },
+      "transport_seconds": 8.212,
+      "including_metadata_seconds": 8.562,
+      "equivalent": true,
+      "catalog": {
+        "created": "2026-12-07",
+        "snapshot": "18bcfffb78a3d3d00b2d54280aa9569bceb712dd251e4cf1b0214f03c392df66",
+        "entries": 219427,
+        "version": "834854b66761feeff3bc",
+        "files": 1351,
+        "bytes": 351643141
+      }
+    },
+    {
+      "mode": "zip0",
+      "artifact_id": 16085607525,
+      "artifact_bytes": 352045092,
+      "phases_seconds": {
+        "pack": 0.07,
+        "upload": 3.423,
+        "metadata": 2.682,
+        "download": 3.561,
+        "unpack": 0.072,
+        "verify": 0.274
+      },
+      "transport_seconds": 7.126,
+      "including_metadata_seconds": 9.808,
+      "equivalent": true,
+      "catalog": {
+        "created": "2026-12-07",
+        "snapshot": "18bcfffb78a3d3d00b2d54280aa9569bceb712dd251e4cf1b0214f03c392df66",
+        "entries": 219427,
+        "version": "834854b66761feeff3bc",
+        "files": 1351,
+        "bytes": 351643141
+      }
+    },
+    {
+      "mode": "zip1",
+      "artifact_id": 16084644310,
+      "artifact_bytes": 86618717,
+      "phases_seconds": {
+        "pack": 0.072,
+        "upload": 5.275,
+        "metadata": 0.35,
+        "download": 1.943,
+        "unpack": 0.07,
+        "verify": 0.276
+      },
+      "transport_seconds": 7.36,
+      "including_metadata_seconds": 7.71,
+      "equivalent": true,
+      "catalog": {
+        "created": "2026-12-07",
+        "snapshot": "18bcfffb78a3d3d00b2d54280aa9569bceb712dd251e4cf1b0214f03c392df66",
+        "entries": 219427,
+        "version": "834854b66761feeff3bc",
+        "files": 1351,
+        "bytes": 351643141
+      }
+    },
+    {
+      "mode": "zip6",
+      "artifact_id": 16087080676,
+      "artifact_bytes": 72692090,
+      "phases_seconds": {
+        "pack": 0.071,
+        "upload": 9.737,
+        "metadata": 0.36,
+        "download": 1.924,
+        "unpack": 0.071,
+        "verify": 0.274
+      },
+      "transport_seconds": 11.803,
+      "including_metadata_seconds": 12.163,
+      "equivalent": true,
+      "catalog": {
+        "created": "2026-12-07",
+        "snapshot": "18bcfffb78a3d3d00b2d54280aa9569bceb712dd251e4cf1b0214f03c392df66",
+        "entries": 219427,
+        "version": "834854b66761feeff3bc",
+        "files": 1351,
+        "bytes": 351643141
+      }
+    },
+    {
+      "mode": "zstd3",
+      "artifact_id": 16086936775,
+      "artifact_bytes": 71242220,
+      "phases_seconds": {
+        "pack": 0.903,
+        "upload": 1.553,
+        "metadata": 0.339,
+        "download": 1.072,
+        "unpack": 0.696,
+        "verify": 0.278
+      },
+      "transport_seconds": 4.224,
+      "including_metadata_seconds": 4.563,
+      "equivalent": true,
+      "catalog": {
+        "created": "2026-12-07",
+        "snapshot": "18bcfffb78a3d3d00b2d54280aa9569bceb712dd251e4cf1b0214f03c392df66",
+        "entries": 219427,
+        "version": "834854b66761feeff3bc",
+        "files": 1351,
+        "bytes": 351643141
+      }
+    },
+    {
+      "mode": "zstd3",
+      "artifact_id": 16086039213,
+      "artifact_bytes": 71242220,
+      "phases_seconds": {
+        "pack": 0.908,
+        "upload": 1.479,
+        "metadata": 2.682,
+        "download": 1.328,
+        "unpack": 0.543,
+        "verify": 0.275
+      },
+      "transport_seconds": 4.258,
+      "including_metadata_seconds": 6.94,
+      "equivalent": true,
+      "catalog": {
+        "created": "2026-12-07",
+        "snapshot": "18bcfffb78a3d3d00b2d54280aa9569bceb712dd251e4cf1b0214f03c392df66",
+        "entries": 219427,
+        "version": "834854b66761feeff3bc",
+        "files": 1351,
+        "bytes": 351643141
+      }
+    },
+    {
+      "mode": "zip6",
+      "artifact_id": 16086413063,
+      "artifact_bytes": 72692090,
+      "phases_seconds": {
+        "pack": 0.071,
+        "upload": 9.684,
+        "metadata": 2.635,
+        "download": 1.842,
+        "unpack": 0.073,
+        "verify": 0.274
+      },
+      "transport_seconds": 11.67,
+      "including_metadata_seconds": 14.305,
+      "equivalent": true,
+      "catalog": {
+        "created": "2026-12-07",
+        "snapshot": "18bcfffb78a3d3d00b2d54280aa9569bceb712dd251e4cf1b0214f03c392df66",
+        "entries": 219427,
+        "version": "834854b66761feeff3bc",
+        "files": 1351,
+        "bytes": 351643141
+      }
+    },
+    {
+      "mode": "zip1",
+      "artifact_id": 16086032521,
+      "artifact_bytes": 86618717,
+      "phases_seconds": {
+        "pack": 0.07,
+        "upload": 5.311,
+        "metadata": 0.349,
+        "download": 1.961,
+        "unpack": 0.077,
+        "verify": 0.309
+      },
+      "transport_seconds": 7.419,
+      "including_metadata_seconds": 7.768,
+      "equivalent": true,
+      "catalog": {
+        "created": "2026-12-07",
+        "snapshot": "18bcfffb78a3d3d00b2d54280aa9569bceb712dd251e4cf1b0214f03c392df66",
+        "entries": 219427,
+        "version": "834854b66761feeff3bc",
+        "files": 1351,
+        "bytes": 351643141
+      }
+    },
+    {
+      "mode": "zip0",
+      "artifact_id": 16087680437,
+      "artifact_bytes": 352045092,
+      "phases_seconds": {
+        "pack": 0.072,
+        "upload": 3.477,
+        "metadata": 0.356,
+        "download": 3.988,
+        "unpack": 0.072,
+        "verify": 0.272
+      },
+      "transport_seconds": 7.609,
+      "including_metadata_seconds": 7.965,
+      "equivalent": true,
+      "catalog": {
+        "created": "2026-12-07",
+        "snapshot": "18bcfffb78a3d3d00b2d54280aa9569bceb712dd251e4cf1b0214f03c392df66",
+        "entries": 219427,
+        "version": "834854b66761feeff3bc",
+        "files": 1351,
+        "bytes": 351643141
+      }
+    }
+  ],
+  "note": "Use actual transport time plus metadata visibility and artifact size; do not assume zstd improves deployment overall. This is the catalog handoff only.",
+  "run_id": 47878956598,
+  "test_commit": "d99438255abd629ea47348c1676b75cbcf648f89"
+}
