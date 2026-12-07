@@ -6,21 +6,24 @@ import unicodedata
 GROUPS=tuple('あいうえおかきくけこさしすせそたちつてとなにぬねのはひふへほまみむめもやゆよらりるれろわをん')+('other',)
 SMALL=str.maketrans('ぁぃぅぇぉっゃゅょゎゕゖゐゑ','あいうえおつやゆよわかけいえ')
 PAGE_SIZE=60
+KATA_TO_HIRA={code:code-96 for code in range(ord('ァ'),ord('ヶ')+1)}
+FOLD_TABLE={**SMALL,ord('\u3099'):None,ord('\u309a'):None}
+GROUP_SET=frozenset(GROUPS)
 
 def hira(text):
-    return ''.join(chr(ord(c)-96) if 'ァ'<=c<='ヶ' else c
-                   for c in unicodedata.normalize('NFD',unicodedata.normalize('NFKC',text.strip())))
+    return unicodedata.normalize('NFD',unicodedata.normalize('NFKC',text.strip())).translate(KATA_TO_HIRA)
 
 def fold(text):
-    return ''.join(c for c in hira(text) if c not in ('\u3099','\u309a')).translate(SMALL)
+    return hira(text).translate(FOLD_TABLE)
 
 def group_for(reading):
     head=fold(reading)[:1]
-    return head if head in GROUPS else 'other'
+    return head if head in GROUP_SET else 'other'
 
 def reading_order(reading):
     # Primary: unvoiced/full-size kana; secondary: original normalized reading.
-    return (fold(reading),unicodedata.normalize('NFC',hira(reading)))
+    normalized=hira(reading)
+    return (normalized.translate(FOLD_TABLE),unicodedata.normalize('NFC',normalized))
 
 def shard_name(group):
     if group not in GROUPS: raise ValueError('invalid kana group')
@@ -29,13 +32,12 @@ def shard_name(group):
 def collect_kana(rows):
     """One entry per matching reading-initial group; preserve a valid form/reading pair."""
     selected=defaultdict(dict)
-    valid_groups=frozenset(GROUPS)
     @lru_cache(maxsize=4096)
     def reading_key(reading):
         normalized=hira(reading)
-        folded=''.join(c for c in normalized if c not in ('\u3099','\u309a')).translate(SMALL)
+        folded=normalized.translate(FOLD_TABLE)
         head=folded[:1]
-        return (head if head in valid_groups else 'other',folded,unicodedata.normalize('NFC',normalized),normalized)
+        return (head if head in GROUP_SET else 'other',folded,unicodedata.normalize('NFC',normalized),normalized)
     for eid,form,reading in rows:
         if not reading: continue
         group,folded,ordered,normalized=reading_key(reading)

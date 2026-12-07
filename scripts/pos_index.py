@@ -1,6 +1,7 @@
 """POS browsing from JMdict sense codes, with no inferred exam or corpus labels."""
 from collections import defaultdict
 import json
+from functools import lru_cache
 try:
     from .kana_index import GROUPS
 except ImportError:
@@ -14,8 +15,12 @@ POS_KEYS=('all',*POS_GROUPS)
 
 def groups_for(codes):
     """Union across senses, not a claim about every reading or sense."""
+    return _groups_for(frozenset(codes))
+
+@lru_cache(maxsize=2048)
+def _groups_for(codes):
     groups=set()
-    for raw in set(codes):
+    for raw in codes:
         code=raw.strip('&;')
         if code in ('n','n-adv','n-pr','n-pref','n-suf','n-t'):groups.add('noun')
         if code in ('n-adv','adv','adv-to'):groups.add('adverb')

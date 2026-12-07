@@ -1,7 +1,7 @@
-import json,sqlite3,tempfile,unittest
+import json,sqlite3,tempfile,unittest,unicodedata
 from pathlib import Path
 from contextlib import closing
-from scripts.kana_index import GROUPS,group_for,collect_kana,paginate,shard_name,reading_order,hira
+from scripts.kana_index import GROUPS,group_for,collect_kana,paginate,shard_name,reading_order,hira,fold,SMALL
 from collections import defaultdict
 from scripts.catalog import Catalog,export
 
@@ -28,6 +28,15 @@ class KanaTests(unittest.TestCase):
             if old is None or pref<old[0]:selected[group][eid]=(pref,(eid,form,reading))
         expected={g:[pair for _,pair in sorted(selected[g].values(),key=lambda x:(*x[0],x[1][0]))] for g in GROUPS}
         self.assertEqual(collect_kana(rows),expected)
+    def test_translate_normalization_matches_previous_algorithm(self):
+        inputs=[chr(i) for i in range(0x3000,0x3100)]+[chr(i) for i in range(0xff00,0xffa0)]
+        inputs+=[' ｶﾞｯｺｳ ','は\u3099','ヴヷヶ','𠮷','\u3099あ','ヷ゙','3D']
+        for s in inputs:
+            expected=''.join(chr(ord(ch)-96) if 'ァ'<=ch<='ヶ' else ch for ch in unicodedata.normalize('NFD',unicodedata.normalize('NFKC',s.strip())))
+            folded=''.join(ch for ch in expected if ch not in ('\u3099','\u309a')).translate(SMALL)
+            self.assertEqual(hira(s),expected)
+            self.assertEqual(fold(s),folded)
+            self.assertEqual(reading_order(s),(folded,unicodedata.normalize('NFC',expected)))
     def test_pagination(self):
         rows=[(i,'あ','あ') for i in range(125)]
         self.assertEqual(len(paginate(rows,1)['items']),60)

@@ -2,6 +2,9 @@
 import json
 from pathlib import Path
 
+# Reuse encoder configuration for every row; encoding and key order are unchanged.
+_ENCODE=json.JSONEncoder(ensure_ascii=False,separators=(',',':')).encode
+
 class JsonShards:
     def __init__(self,directory,buckets,buffer_bytes=16*1024):
         if buckets<1 or buffer_bytes<1: raise ValueError('invalid shard limits')
@@ -23,7 +26,7 @@ class JsonShards:
     def add(self,bucket,row):
         if self.finished or type(bucket) is not int or not 0<=bucket<self.buckets:
             raise ValueError('invalid or closed shard')
-        encoded=json.dumps(row,ensure_ascii=False,separators=(',',':')).encode('utf-8')
+        encoded=_ENCODE(row).encode('utf-8')
         first=bucket not in self.buffers
         buf=self.buffers.setdefault(bucket,bytearray())
         prefix=b'[' if first else b','
