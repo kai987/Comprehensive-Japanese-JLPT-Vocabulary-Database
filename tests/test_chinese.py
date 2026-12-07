@@ -13,6 +13,51 @@ class ChineseTests(unittest.TestCase):
     def test_effective_pos_and_language(self):
         s={'glosses':[{'lang':'eng','text':'test','gloss_type':None},{'lang':'zho','text':'测试'}],'pos':[],'misc':['x'],'field':[]}
         sig,pos=c.source_signature(s,['noun']); self.assertEqual(sig,((('', 'test'),),('noun',),(),('x',))); self.assertEqual(pos,['noun'])
+    def test_batch_signatures_match_single_queries(self):
+        with closing(sqlite3.connect(':memory:')) as m:
+            m.executescript("""CREATE TABLE search_pairs(ent_seq,form,reading);
+              INSERT INTO search_pairs VALUES(1,'甲','こう'),(2,'乙','おつ');
+              CREATE TABLE annotations(ent_seq,scope,ordinal,tag,value);
+              INSERT INTO annotations VALUES(1,'sense',1,'pos','&n;'),(1,'sense',2,'stagk','甲'),(2,'sense',1,'field','&f;');
+              CREATE TABLE senses(ent_seq,sense_no);
+              INSERT INTO senses VALUES(1,2),(1,1),(2,1);
+              CREATE TABLE glosses(ent_seq,sense_no,kind,text,lang);
+              INSERT INTO glosses VALUES(1,2,NULL,'two','eng'),(1,1,NULL,'one','eng'),(2,1,NULL,'other','eng'),(1,1,NULL,'一','zho');""")
+            codes={'&n;':'noun','&f;':'field'}
+            pairs,anns,gloss,senses=c.master_batch(m,(1,2,99),codes)
+            for eid in (1,2,99):
+                self.assertEqual(c.signatures_from_rows(anns.get(eid,()),gloss.get(eid,()),senses.get(eid,()),codes),c.master_signatures(m,eid,codes))
+                data={'kanji':[{'text':'甲'}],'kana':[{'text':'こう'}]}
+                self.assertEqual(c.identity_from_pairs(eid,data,pairs.get(eid,())),c.identity(m,str(eid),data))
+    def test_import_batches_preserve_alignment_and_row_order(self):
+        with closing(sqlite3.connect(':memory:')) as m, closing(sqlite3.connect(':memory:')) as t:
+            m.executescript("""CREATE TABLE search_pairs(ent_seq,form,reading);
+              CREATE TABLE entity_codes(code,description);
+              INSERT INTO entity_codes VALUES('n','noun');
+              CREATE TABLE annotations(ent_seq,scope,ordinal,tag,value);
+              CREATE TABLE senses(ent_seq,sense_no);
+              CREATE TABLE glosses(ent_seq,sense_no,kind,text,lang);""")
+            t.executescript('CREATE TABLE entries(id TEXT,data); CREATE TABLE zh_defs(entry_id TEXT,locale,data);')
+            for eid in range(1,270):
+                form='語'+str(eid);reading='ご'+str(eid)
+                if eid!=9:
+                    m.execute('INSERT INTO search_pairs VALUES(?,?,?)',(eid,form,reading))
+                    m.execute('INSERT INTO senses VALUES(?,1)',(eid,))
+                    m.execute("INSERT INTO annotations VALUES(?,'sense',1,'pos','&n;')",(eid,))
+                    m.execute("INSERT INTO glosses VALUES(?,1,NULL,'word','eng')",(eid,))
+                data={'id':str(eid),'kanji':[{'text':form}],'kana':[{'text':reading if eid!=10 else 'べつ'}],
+                      'senses':[{'pos':['noun'],'glosses':[{'lang':'eng','text':'word'}]}]}
+                tr={'senses':{'0':{'glosses':[{'text':'词' if eid!=11 else ''}]}}}
+                t.execute('INSERT INTO entries VALUES(?,?)',(str(eid),json.dumps(data)))
+                t.execute("INSERT INTO zh_defs VALUES(?,'zh-CN',?)",(str(eid),json.dumps(tr)))
+            results=[]
+            for size in (1,17,256):
+                with closing(sqlite3.connect(':memory:')) as db:
+                    db.execute('PRAGMA foreign_keys=ON');db.executescript(c.DDL)
+                    report=c.import_translations(db,m,t,batch_entries=size)
+                    results.append((report,list(db.execute('SELECT * FROM entry_links ORDER BY rowid')),list(db.execute('SELECT * FROM translations ORDER BY rowid'))))
+                    self.assertEqual(report[2],{'aligned_candidate':266,'missing_entry':1,'identity_conflict':1,'empty_translation':1})
+            self.assertEqual(results[0],results[1]);self.assertEqual(results[0],results[2])
     def test_integration_provenance_and_snapshot(self):
         with tempfile.TemporaryDirectory() as tmp:
             r=Path(tmp); m=r/'m.sqlite'; t=r/'t.sqlite'; x=r/'e.sqlite'; o=r/'o.sqlite'

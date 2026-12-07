@@ -2,6 +2,7 @@
 import argparse, json, os, sqlite3, tempfile
 from collections import Counter, defaultdict
 from contextlib import closing
+from itertools import islice
 from pathlib import Path
 try:
     from .frequencies import digest, norm, ro
@@ -30,20 +31,42 @@ def source_signature(s,previous_pos):
     glosses=tuple(sorted((g.get('gloss_type') or '',g['text']) for g in s.get('glosses',[]) if g.get('lang')=='eng'))
     return (glosses,tuple(sorted(set(pos))),tuple(sorted(set(s.get('field',[])))),tuple(sorted(set(s.get('misc',[]))))),pos
 
-def master_signatures(m,eid,codes):
+def signatures_from_rows(annotation_rows,gloss_rows,sense_rows,codes):
     annotations=defaultdict(lambda:defaultdict(list)); gloss=defaultdict(list)
-    for no,tag,value in m.execute("SELECT ordinal,tag,value FROM annotations WHERE ent_seq=? AND scope='sense' AND tag IN ('pos','field','misc','stagk','stagr')",(eid,)):
+    for no,tag,value in annotation_rows:
         annotations[no][tag].append(codes.get(value,value))
-    for no,kind,text in m.execute("SELECT sense_no,kind,text FROM glosses WHERE ent_seq=? AND lang='eng'",(eid,)):
+    for no,kind,text in gloss_rows:
         gloss[no].append((kind or '',text))
     result=defaultdict(list); pos=[]
-    for (no,) in m.execute('SELECT sense_no FROM senses WHERE ent_seq=? ORDER BY sense_no',(eid,)):
+    for (no,) in sense_rows:
         a=annotations[no]
         if a['pos']: pos=a['pos']
         if gloss[no]:
             sig=(tuple(sorted(gloss[no])),tuple(sorted(set(pos))),tuple(sorted(set(a['field']))),tuple(sorted(set(a['misc']))))
             result[sig].append((no,bool(a['stagk'] or a['stagr'])))
     return result
+
+def master_signatures(m,eid,codes):
+    return signatures_from_rows(
+        m.execute("SELECT ordinal,tag,value FROM annotations WHERE ent_seq=? AND scope='sense' AND tag IN ('pos','field','misc','stagk','stagr')",(eid,)),
+        m.execute("SELECT sense_no,kind,text FROM glosses WHERE ent_seq=? AND lang='eng'",(eid,)),
+        m.execute('SELECT sense_no FROM senses WHERE ent_seq=? ORDER BY sense_no',(eid,)),codes)
+
+ALIGN_BATCH_ENTRIES=256
+
+def grouped_rows(db,sql,ids):
+    """SQL is internal; only integer entry IDs are bound as parameters."""
+    groups=defaultdict(list)
+    for eid,*row in db.execute(sql.format(','.join('?' for _ in ids)),ids):
+        groups[eid].append(tuple(row))
+    return groups
+
+def master_batch(m,ids,codes):
+    pairs=grouped_rows(m,'SELECT ent_seq,form,reading FROM search_pairs WHERE ent_seq IN ({})',ids)
+    annotations=grouped_rows(m,"SELECT ent_seq,ordinal,tag,value FROM annotations WHERE ent_seq IN ({}) AND scope='sense' AND tag IN ('pos','field','misc','stagk','stagr')",ids)
+    gloss=grouped_rows(m,"SELECT ent_seq,sense_no,kind,text FROM glosses WHERE ent_seq IN ({}) AND lang='eng'",ids)
+    senses=grouped_rows(m,'SELECT ent_seq,sense_no FROM senses WHERE ent_seq IN ({}) ORDER BY ent_seq,sense_no',ids)
+    return pairs,annotations,gloss,senses
 
 def align(signature,master):
     if not signature[0]: return 'no_english',None,[]
@@ -55,25 +78,39 @@ def align(signature,master):
 
 def identity(m,sid,data):
     eid=int(sid); pairs=m.execute('SELECT form,reading FROM search_pairs WHERE ent_seq=?',(eid,)).fetchall()
+    return identity_from_pairs(eid,data,pairs)
+
+def identity_from_pairs(eid,data,pairs):
     if not pairs: return None,'missing_entry'
     if canonical_pairs(pairs)&canonical_pairs(tomoshi_pairs(data)): return eid,'id_and_form'
     return None,'identity_conflict'
 
-def import_translations(db,m,t):
+def import_translations(db,m,t,*,batch_entries=ALIGN_BATCH_ENTRIES):
+    if type(batch_entries) is not int or not 1<=batch_entries<=256:raise ValueError('invalid alignment batch size')
     codes={'&'+k+';':v for k,v in m.execute('SELECT code,description FROM entity_codes')}; links={}; counts=Counter(); statuses=Counter(); seen=0
-    for sid,raw,zraw in t.execute("SELECT e.id,e.data,z.data FROM entries e LEFT JOIN zh_defs z ON e.id=z.entry_id AND z.locale='zh-CN' ORDER BY e.id"):
-        if zraw is None: raise ValueError(f'missing Chinese record: {sid}')
-        data=json.loads(raw); z=json.loads(zraw); senses=data['senses']; translated=z['senses']; seen+=1
-        if str(data.get('id'))!=sid or set(translated)!={str(i) for i in range(len(senses))}: raise ValueError(f'source sense identity mismatch: {sid}')
-        eid,method=identity(m,sid,data); links[sid]=eid; counts[method]+=1
-        db.execute('INSERT INTO entry_links VALUES(?,?,?)',(sid,eid,method)); target=master_signatures(m,eid,codes) if eid is not None else {}; pos=[]
-        for i,s in enumerate(senses):
-            sig,pos=source_signature(s,pos); tr=translated[str(i)]; glosses=tr.get('glosses',[])
-            if not isinstance(glosses,list) or any(not isinstance(g,dict) or not isinstance(g.get('text'),str) for g in glosses): raise ValueError(f'unsupported gloss: {sid}/{i}')
-            status,no,cands=align(sig,target) if eid is not None else (method,None,[])
-            if not any(g['text'].strip() for g in glosses): status,no='empty_translation',None
-            statuses[status]+=1
-            db.execute('INSERT INTO translations(source_id,source_sense,master_sense,status,candidate_senses_json,glosses_json,source_json) VALUES(?,?,?,?,?,?,?)',(sid,i,no,status,js(cands),js(glosses),js(tr)))
+    source=t.execute("SELECT e.id,e.data,z.data FROM entries e LEFT JOIN zh_defs z ON e.id=z.entry_id AND z.locale='zh-CN' ORDER BY e.id")
+    while chunk:=list(islice(source,batch_entries)):
+        ids=tuple(dict.fromkeys(int(sid) for sid,_,_ in chunk))
+        pairs,annotations,gloss,sense_rows=master_batch(m,ids,codes)
+        entry_rows=[]; translation_rows=[]
+        for sid,raw,zraw in chunk:
+            if zraw is None: raise ValueError(f'missing Chinese record: {sid}')
+            data=json.loads(raw); z=json.loads(zraw); senses=data['senses']; translated=z['senses']; seen+=1
+            if str(data.get('id'))!=sid or set(translated)!={str(i) for i in range(len(senses))}: raise ValueError(f'source sense identity mismatch: {sid}')
+            candidate=int(sid)
+            eid,method=identity_from_pairs(candidate,data,pairs.get(candidate,())); links[sid]=eid; counts[method]+=1
+            entry_rows.append((sid,eid,method))
+            target=signatures_from_rows(annotations.get(eid,()),gloss.get(eid,()),sense_rows.get(eid,()),codes) if eid is not None else {}
+            pos=[]
+            for i,s in enumerate(senses):
+                sig,pos=source_signature(s,pos); tr=translated[str(i)]; glosses=tr.get('glosses',[])
+                if not isinstance(glosses,list) or any(not isinstance(g,dict) or not isinstance(g.get('text'),str) for g in glosses): raise ValueError(f'unsupported gloss: {sid}/{i}')
+                status,no,cands=align(sig,target) if eid is not None else (method,None,[])
+                if not any(g['text'].strip() for g in glosses): status,no='empty_translation',None
+                statuses[status]+=1
+                translation_rows.append((sid,i,no,status,js(cands),js(glosses),js(tr)))
+        db.executemany('INSERT INTO entry_links VALUES(?,?,?)',entry_rows)
+        db.executemany('INSERT INTO translations(source_id,source_sense,master_sense,status,candidate_senses_json,glosses_json,source_json) VALUES(?,?,?,?,?,?,?)',translation_rows)
     if seen!=t.execute("SELECT count(*) FROM zh_defs WHERE locale='zh-CN'").fetchone()[0]: raise ValueError('Chinese source entry count mismatch')
     return links,dict(counts),dict(statuses)
 

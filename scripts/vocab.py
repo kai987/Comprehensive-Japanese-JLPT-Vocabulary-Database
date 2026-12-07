@@ -34,6 +34,29 @@ def digest(path):
         for b in iter(lambda:f.read(1024*1024),b''): h.update(b)
     return h.hexdigest()
 
+# Flush in foreign-key dependency order. Each table retains source row order.
+INSERT_TABLES=(('metadata',2),('entity_codes',2),('entries',2),('forms',3),
+               ('readings',4),('search_pairs',5),('senses',2),('glosses',6),
+               ('xrefs',10),('annotations',6))
+INSERT_SQL=tuple('INSERT INTO '+t+' VALUES('+','.join('?' for _ in range(n))+')' for t,n in INSERT_TABLES)
+INSERT_IDS={sql:i for i,sql in enumerate(INSERT_SQL)}
+DEFAULT_BATCH_ROWS=20000
+
+class InsertBatch:
+    """Bounded insert-only buffer for a single build transaction."""
+    def __init__(self,db,limit=DEFAULT_BATCH_ROWS):
+        if type(limit) is not int or limit<1:raise ValueError('invalid insert batch size')
+        self.db=db;self.limit=limit;self.buffers=[[] for _ in INSERT_SQL];self.size=0
+    def execute(self,sql,args=()):
+        self.buffers[INSERT_IDS[sql]].append(tuple(args));self.size+=1
+        if self.size>=self.limit:self.flush()
+    def executemany(self,sql,rows):
+        for row in rows:self.execute(sql,row)
+    def flush(self):
+        for sql,rows in zip(INSERT_SQL,self.buffers):
+            if rows:self.db.executemany(sql,rows);rows.clear()
+        self.size=0
+
 def annotate(db,eid,scope,i,x):
     db.execute('INSERT INTO annotations VALUES(?,?,?,?,?,?)',(eid,scope,i,x.tag,''.join(x.itertext()),json.dumps(dict(x.attrib),ensure_ascii=False,sort_keys=True)))
 
@@ -71,7 +94,7 @@ def insert(db,e):
 def stats(db):
     return {t:db.execute(f'SELECT count(*) FROM {t}').fetchone()[0] for t in TABLES}
 
-def build(source,output,expected_entries=None,replace=False):
+def build(source,output,expected_entries=None,replace=False,*,batch_rows=DEFAULT_BATCH_ROWS):
     source,output=Path(source),Path(output)
     if source.resolve()==output.resolve(): raise ValueError('source equals output')
     if output.exists() and not replace: raise FileExistsError(output)
@@ -80,6 +103,7 @@ def build(source,output,expected_entries=None,replace=False):
     db=None
     try:
         db=sqlite3.connect(temp); db.executescript(SCHEMA); db.execute('PRAGMA synchronous=OFF')
+        writer=InsertBatch(db,batch_rows)
         with gzip.open(source,'rb') as f:
             events=ET.iterparse(f,events=('start','end'),resolve_entities=False,load_dtd=False,no_network=True)
             root=None
@@ -89,11 +113,12 @@ def build(source,output,expected_entries=None,replace=False):
                     if e.tag!='JMdict' or e.get('version')!='1.10': raise ValueError('expected JMdict NG 1.10')
                     dtd=e.getroottree().docinfo.internalDTD
                     if dtd is not None:
-                        db.executemany('INSERT INTO entity_codes VALUES(?,?)',[(x.name,x.content or '') for x in dtd.iterentities()])
-                    db.executemany('INSERT INTO metadata VALUES(?,?)',[('schema_version','1'),('created',e.get('created','')),('xml_version',e.get('version','')),('sha256',digest(source)),('source','JMdict NG / EDRDG'),('source_url','https://www.edrdg.org/jmdict/j_jmdict.html')])
+                        writer.executemany('INSERT INTO entity_codes VALUES(?,?)',[(x.name,x.content or '') for x in dtd.iterentities()])
+                    writer.executemany('INSERT INTO metadata VALUES(?,?)',[('schema_version','1'),('created',e.get('created','')),('xml_version',e.get('version','')),('sha256',digest(source)),('source','JMdict NG / EDRDG'),('source_url','https://www.edrdg.org/jmdict/j_jmdict.html')])
                 if event=='end' and e.tag=='entry':
-                    insert(db,e); e.clear()
+                    insert(writer,e); e.clear()
                     while e.getprevious() is not None: del e.getparent()[0]
+        writer.flush()
         db.executescript(INDEXES); result=stats(db)
         if not result['entries'] or (expected_entries is not None and result['entries']!=expected_entries): raise ValueError(f'entry count mismatch: {result}')
         if db.execute('PRAGMA foreign_key_check').fetchone() or db.execute('PRAGMA integrity_check').fetchone()[0]!='ok': raise ValueError('SQLite integrity failed')

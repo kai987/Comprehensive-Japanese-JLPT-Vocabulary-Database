@@ -1,5 +1,6 @@
 import csv
 import gzip
+import sqlite3
 import tempfile
 import unittest
 from pathlib import Path
@@ -36,6 +37,27 @@ class TestVocabulary(unittest.TestCase):
         before=vocab.digest(self.output)
         with self.assertRaises(ValueError): vocab.build(self.source,self.output,99,True)
         self.assertEqual(vocab.digest(self.output),before)
+    def test_batch_boundaries_preserve_all_rows_and_schema(self):
+        def contents(path):
+            with vocab.connect(path) as db:
+                return ([tuple(r) for r in db.execute("SELECT type,name,tbl_name,sql FROM sqlite_master ORDER BY type,name")],
+                        {t:list(db.execute('SELECT * FROM '+t+' ORDER BY rowid')) for t,_ in vocab.INSERT_TABLES})
+        expected=contents(self.output)
+        for limit in (1,2,7,1000):
+            other=self.root/f'batch-{limit}.sqlite'
+            vocab.build(self.source,other,3,batch_rows=limit)
+            self.assertEqual(contents(other),expected)
+    def test_failure_after_flushing_keeps_previous_db(self):
+        before=vocab.digest(self.output)
+        bad=self.root/'bad.gz'
+        with gzip.open(bad,'wb') as f:f.write(XML.replace('<ent_seq>3</ent_seq>','<ent_seq>1</ent_seq>').encode())
+        with self.assertRaises(sqlite3.IntegrityError):vocab.build(bad,self.output,replace=True,batch_rows=2)
+        self.assertEqual(vocab.digest(self.output),before)
+        self.assertFalse(list(self.root.glob('*.sqlite.tmp')))
+    def test_invalid_batch_limit(self):
+        for limit in (0,-1,True,1.5):
+            with self.assertRaises(ValueError):vocab.build(self.source,self.root/'invalid.sqlite',batch_rows=limit)
+        self.assertFalse((self.root/'invalid.sqlite').exists())
     def test_coverage(self):
         sample=self.root/'sample.csv'
         with sample.open('w',encoding='utf-8',newline='') as f:
