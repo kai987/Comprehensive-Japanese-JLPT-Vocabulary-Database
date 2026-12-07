@@ -1,0 +1,40 @@
+{
+  "version": "1.3",
+  "date": "2026-12-07",
+  "groups": {
+    "A": 514,
+    "B": 524,
+    "C": 579,
+    "matched": 578,
+    "ambiguous": 14
+  },
+  "sessions": 32,
+  "target": 800,
+  "direct": 589,
+  "options": 84,
+  "missing": 211,
+  "evidence_by_role": {
+    "direct": {
+      "catalog_inferred": 567,
+      "inherited_unverified": 6,
+      "reported_checked": 16
+    },
+    "distractor": {
+      "inherited_unverified": 39,
+      "reported_checked": 24
+    },
+    "correct": {
+      "inherited_unverified": 13,
+      "reported_checked": 8
+    }
+  },
+  "independently_verified": 0,
+  "sample_sha256": "8167e41358c0ee2b40afb78fb61a845d98ae3118cf770528a100b62558e1c36c",
+  "workbook_sha256": "651ae1739dd864ecffd4c3d051625826391ff00e23148ee97038ef7269367d67",
+  "master_source_sha256": "ad9781a9f130160b7436964485a0cbba18a6c74eb5a3e802fae46fb8fab68068",
+  "integrity": "ok",
+  "foreign_keys": "ok",
+  "new_local_tests": 4,
+  "failures": 0,
+  "limitations": "Source evidence classification preserved, not independent verification of actual exam items. 211 target positions missing. Candidate lookup is not sense adjudication. Private database only."
+}
