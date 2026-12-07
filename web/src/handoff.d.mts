@@ -1,0 +1,11 @@
+export const HANDOFF_VERSION:string;
+export type Source='it-daily'|'n1';
+export type Pair={form:string;reading:string};
+export type ReviewTarget=Pair&{ent_seq:number;snapshot:string;version:string;fingerprint:string;source:Source};
+export type Reference=Omit<ReviewTarget,'source'>&{schema:1;key:string};
+export type Route={kind:'default'|'invalid'|'review'}|{kind:'entry';id:number}|{kind:'search';word:string;reading:string}|{kind:'add';target:ReviewTarget};
+export type Verification={status:'unavailable'|'changed'}|{status:'exact'|'unchanged';pair:Pair};
+export function reviewAddLink(ref:Reference,source:Source):string;
+export function reviewHomeLink():string;
+export function readDictionaryRoute(input:URL|string):Route;
+export function verifyReviewTarget(target:ReviewTarget,entry:{id:number;pairs?:Pair[]}|null|undefined,metadata:{snapshot:string;version?:string},fingerprint:string):Verification;
