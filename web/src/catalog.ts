@@ -1,13 +1,13 @@
-export type Manifest={mode:'local'|'public';kanaIndex?:boolean;kanaCounts?:Record<string,number>;snapshot:string;created:string;version?:string;entries:number;levelCount?:number;chineseCount?:number;exampleCount?:number;sources:string[];credits:Record<string,string>;license:string;modifications?:string};
+export type Manifest={mode:'local'|'public';kanaIndex?:boolean;kanaCounts?:Record<string,number>;posIndex?:boolean;posCounts?:Record<string,number>;snapshot:string;created:string;version?:string;entries:number;levelCount?:number;chineseCount?:number;exampleCount?:number;sources:string[];credits:Record<string,string>;license:string;modifications?:string};
 export type Hit={id:number;form:string;reading:string;tier?:string;score?:number};
 export type IndexRow=[string,number,string,string,string,string];
 export type Sense={id:number;glosses:{lang:string;text:string;kind:string|null}[];pos:string[];restrictions:{type:string;value:string}[];notes:string[]};
 export type Entry={id:number;forms:string[];readings:string[];pairs?:{form:string;reading:string}[];senses:Sense[];levels?:{source:string;level:string}[];translations?:{master_sense:number;glosses:{text:string}[];review_status:string}[];examples?:{sense:number;source_type:string;source_id:string;ja:string;en:string;target:string}[];notes?:{id:number;source_table:string;source_key:string;locale:string;data:unknown;review_status:string}[];frequencies?:Record<string,{lemma:string;reading:string;pos:string;rank:number;frequency:number;pmw:number}[]>;priority?:{tier:string;score:number;features:unknown};examEvidence?:{word_id:string;lemma:string;session:string;role:string;evidence_class:string;review_status:string;candidates:number}[]};
 export function norm(s:string){return s.trim().normalize('NFKC').replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-96))}
-export function choose(rows:IndexRow[],q:string,reading='',level='',limit=60):Hit[]{
+export function choose(rows:IndexRow[],q:string,reading='',level='',limit=60,allowed?:ReadonlySet<number>):Hit[]{
  const key=norm(q),rk=norm(reading),result:Hit[]=[],seen=new Set<number>();
  for(const exact of [true,false])for(const r of rows){
-  if(seen.has(r[1])||!r[0].startsWith(key)||(r[0]===key)!==exact||(rk&&r[4]!==rk)||(level&&r[5]!==level))continue;
+  if(seen.has(r[1])||(allowed&&!allowed.has(r[1]))||!r[0].startsWith(key)||(r[0]===key)!==exact||(rk&&r[4]!==rk)||(level&&r[5]!==level))continue;
   seen.add(r[1]);result.push({id:r[1],form:r[2],reading:r[3]});if(result.length>=limit)return result;
  }return result;
 }
@@ -24,11 +24,17 @@ export async function manifest():Promise<Manifest>{
  }return json<Manifest>('./data/manifest.json');
 }
 function root(m:Manifest){return './data/'+m.version+'/'}
-export async function search(m:Manifest,q:string,reading:string,level:string):Promise<Hit[]>{
- const key=norm(q);if(!key&&!level)return [];
- if(m.mode==='local')return json<Hit[]>('/api/search?'+new URLSearchParams({q,reading,level}));
- if(!key){const rows=await json<[number,string,string][]>(root(m)+'levels/'+level+'.json',true);return rows.filter(r=>!reading||norm(r[2])===norm(reading)).slice(0,60).map(r=>({id:r[0],form:r[1],reading:r[2]}))}
- const rows=await json<IndexRow[]>(root(m)+'search/'+((key.codePointAt(0)??0)%256)+'.json',true);return choose(rows,q,reading,level);
+export async function search(m:Manifest,q:string,reading:string,level:string,pos=''):Promise<Hit[]>{
+ const term=q.trim()||reading.trim(),key=norm(term);if(!key&&!level&&!pos)return [];
+ if(pos&&(!m.posIndex||!POS_OPTIONS.some(x=>x.id===pos)))throw new Error('无效或不可用的词性索引');
+ if(m.mode==='local')return json<Hit[]>('/api/search?'+new URLSearchParams({q:term,reading,level,pos}));
+ if(!key){
+  if(m.posIndex)return (await browse(m,'all',level,1,pos)).items;
+  const rows=await json<[number,string,string][]>(root(m)+'levels/'+level+'.json',true);
+  return rows.slice(0,60).map(r=>({id:r[0],form:r[1],reading:r[2]}));
+ }
+ const [rows,allowed]=await Promise.all([json<IndexRow[]>(root(m)+'search/'+((key.codePointAt(0)??0)%256)+'.json',true),pos?posRows(m,pos).then(r=>new Set(r.map(x=>x[0]))):Promise.resolve(undefined)]);
+ return choose(rows,term,reading,level,60,allowed);
 }
 export async function detail(m:Manifest,id:number):Promise<Entry>{
  if(m.mode==='local')return json<Entry>('/api/entry/'+id);
@@ -40,16 +46,38 @@ export async function ranked():Promise<Hit[]>{return json<Hit[]>('/api/ranked')}
 export const KANA_ROWS=[['あ','い','う','え','お'],['か','き','く','け','こ'],['さ','し','す','せ','そ'],['た','ち','つ','て','と'],['な','に','ぬ','ね','の'],['は','ひ','ふ','へ','ほ'],['ま','み','む','め','も'],['や','','ゆ','','よ'],['ら','り','る','れ','ろ'],['わ','','','','を'],['ん','other']];
 export type KanaRow=[number,string,string,string];
 export type BrowsePage={items:Hit[];total:number;page:number;pageSize:number};
-export function kanaPage(rows:KanaRow[],level:string,page:number):BrowsePage{
- const filtered=level?rows.filter(r=>r[3]===level):rows;
+export function kanaPage(rows:KanaRow[],level:string,page:number,allowed?:ReadonlySet<number>):BrowsePage{
+ const filtered=rows.filter(r=>(!level||r[3]===level)&&(!allowed||allowed.has(r[0])));
  const pageSize=60;const p=Math.max(1,Math.min(Math.max(1,Math.ceil(filtered.length/pageSize)),Number.isFinite(page)?Math.floor(page):1));
  return {items:filtered.slice((p-1)*pageSize,p*pageSize).map(r=>({id:r[0],form:r[1],reading:r[2]})),total:filtered.length,page:p,pageSize};
 }
-export async function browse(m:Manifest,group:string,level:string,page=1):Promise<BrowsePage>{
- if(!group||!KANA_ROWS.flat().includes(group))throw new Error('无效的五十音分类');
+export const POS_OPTIONS=[
+ {id:'',label:'全部词性'},{id:'noun',label:'名词'},{id:'verb',label:'动词'},
+ {id:'adj-i',label:'イ形容词'},{id:'adj-na',label:'ナ形容词'},{id:'adj-no',label:'ノ形容词'},
+ {id:'adj-pn',label:'连体词'},{id:'adj-other',label:'其他形容词'},{id:'adverb',label:'副词'},
+ {id:'pronoun',label:'代词'},{id:'conjunction',label:'接续词'},{id:'expression',label:'惯用表达'},
+ {id:'particle',label:'助词'},{id:'auxiliary',label:'助动词等'},{id:'interjection',label:'感叹词'},
+ {id:'prefix-suffix',label:'接头・接尾辞'},{id:'number-counter',label:'数词・量词'},{id:'other',label:'其他／未分类'}
+] as const;
+export function posLabel(pos:string){return POS_OPTIONS.find(x=>x.id===pos)?.label??pos}
+const indexCache=new Map<string,Promise<KanaRow[]>>();
+function cachedRows(url:string){
+ let value=indexCache.get(url);
+ if(value){indexCache.delete(url);indexCache.set(url,value);return value}
+ value=json<KanaRow[]>(url).catch(e=>{indexCache.delete(url);throw e});
+ indexCache.set(url,value);
+ if(indexCache.size>5)indexCache.delete(indexCache.keys().next().value!);
+ return value;
+}
+function posRows(m:Manifest,pos:string){return cachedRows(root(m)+'pos/'+(pos||'all')+'.json')}
+export async function browse(m:Manifest,group:string,level:string,page=1,pos=''):Promise<BrowsePage>{
+ if(!group||(group!=='all'&&!KANA_ROWS.flat().includes(group)))throw new Error('无效的五十音分类');
  if(!m.kanaIndex)throw new Error('当前词典版本没有五十音索引，请更新数据');
- if(m.mode==='local')return json<BrowsePage>('/api/kana?'+new URLSearchParams({group,level,page:String(page)}));
+ if((group==='all'||pos)&&!m.posIndex)throw new Error('当前数据尚无词性索引');
+ if(pos&&!POS_OPTIONS.some(x=>x.id===pos))throw new Error('无效的词性');
+ if(m.mode==='local')return json<BrowsePage>('/api/kana?'+new URLSearchParams({group,level,page:String(page),pos}));
+ if(group==='all')return kanaPage(await posRows(m,pos),level,page);
  const name=group==='other'?'other':String(group.codePointAt(0));
- const rows=await json<KanaRow[]>(root(m)+'kana/'+name+'.json');
- return kanaPage(rows,level,page);
+ const [rows,allowed]=await Promise.all([cachedRows(root(m)+'kana/'+name+'.json'),pos?posRows(m,pos).then(r=>new Set(r.map(x=>x[0]))):Promise.resolve(undefined)]);
+ return kanaPage(rows,level,page,allowed);
 }

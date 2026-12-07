@@ -18,3 +18,11 @@ test('gojuon groups and complete level-filtered pagination',()=>{
  assert.equal(kanaPage(rows,'',99).page,3);
  assert.equal(kanaPage(rows,'N3',2).total,0);assert.equal(kanaPage(rows,'N3',2).page,1);
 });
+
+test('word-type filter applies before search limit and kana pagination',()=>{
+ const rows:IndexRow[]=Array.from({length:100},(_,i)=>['か',i,'か','か','か','N1']);
+ assert.deepEqual(choose(rows,'か','','N1',2,new Set([70,71,72])).map(x=>x.id),[70,71]);
+ const k=rows.map((r):[number,string,string,string]=>[r[1],r[2],r[3],r[5]]);
+ assert.equal(kanaPage(k,'N1',1,new Set([61,62])).total,2);
+ assert.deepEqual(kanaPage(k,'N1',1,new Set([61,62])).items.map(x=>x.id),[61,62]);
+});
