@@ -1,7 +1,8 @@
 /** Additive lexical association: exact lookup stays authoritative. */
 import {normalize,referenceKey} from './client.mjs';
 import {EXTENSIONS,EXTENSION_SOURCE} from './extension-data.mjs';
-export const LEXICAL_VERSION='1.8.8';
+import {CONTEXT_REVIEWS,CONTEXT_SOURCE} from './context-data.mjs';
+export const LEXICAL_VERSION='1.8.9';
 const valid=(s)=>typeof s==='string'&&s.length>0&&s.length<=100;
 const rules=[
  {id:'suru',suffix:'する',replace:'',pos:['vs'],relation:'suru-stem'},
@@ -127,10 +128,39 @@ export async function lookupExtension(snapshot,query){
  return {id:row.id,auditId:row.auditId,word:row.word,reading:row.reading,lemmaReading:row.lemmaReading??row.reading,kind:row.kind,note:row.note,excludedIds:row.excludedIds??[],source:EXTENSION_SOURCE,components,verified};
 }
 
+
+const occurrenceKey=x=>JSON.stringify([x.project,x.scope,x.date,x.id]);
+const contextIndex=new Map(CONTEXT_REVIEWS.map(x=>[occurrenceKey(x),x]));
+if(contextIndex.size!==CONTEXT_REVIEWS.length)throw Error('Duplicate contextual review');
+export async function reviewAmbiguity(snapshot,query,exact,occurrence){
+ if(!occurrence||snapshot.metadata?.snapshot!==CONTEXT_SOURCE.snapshot||exact.status!=='ambiguous')return null;
+ const review=contextIndex.get(occurrenceKey(occurrence));
+ if(!review||review.example!==occurrence.example||normalize(review.word)!==normalize(query.word)||normalize(review.reading)!==normalize(query.reading??''))return null;
+ const actual=[...new Set(exact.candidates.map(x=>x.id))].sort((a,b)=>a-b);
+ if(JSON.stringify(actual)!==JSON.stringify([...review.expectedIds].sort((a,b)=>a-b)))return null;
+ const selected=exact.candidates.find(x=>x.id===review.selectedId);
+ if(!selected)return null;
+ const e=await snapshot.getEntry(selected.id);
+ if(!e)throw Error('Missing reviewed entry');
+ const supported=[];
+ for(const pair of selected.pairs){
+  if(normalize(pair.form)!==normalize(query.word)||normalize(pair.reading)!==normalize(query.reading??''))continue;
+  if(!e.pairs.some(p=>p.form===pair.form&&p.reading===pair.reading))throw Error('Reviewed pair not in entry');
+  const senses=applicableSenses(e,pair,review.requiredPos).filter(s=>s.glosses.some(g=>g.lang==='eng'&&review.glosses.some(x=>g.text.toLowerCase().includes(x.toLowerCase()))));
+  if(senses.length)supported.push({form:pair.form,reading:pair.reading,supportSenseIds:senses.map(s=>s.id)});
+ }
+ if(!supported.length)return null;
+ return {selectedId:review.selectedId,expectedIds:actual,reason:review.reason,source:CONTEXT_SOURCE,occurrence:{project:review.project,scope:review.scope,date:review.date,id:review.id,example:review.example},supportedPairs:supported,disposition:'reviewed-context-candidate-not-global-sense'};
+}
+
 export async function resolveLexical(snapshot,query,context={}){
  const original={word:query.word,reading:query.reading??''};
  const exact=await snapshot.lookup(original);
- if(exact.status!=='missing')return {original,exact,status:exact.status==='matched'?'exact':'ambiguous',candidates:[]};
+ if(exact.status==='ambiguous'){
+  const reviewed=await reviewAmbiguity(snapshot,original,exact,context.occurrence);
+  return {original,exact,status:reviewed?'context-candidate':'ambiguous',candidates:[],...(reviewed?{reviewed}:{})};
+ }
+ if(exact.status==='matched')return {original,exact,status:'exact',candidates:[]};
  const candidates=await strictMorphology(snapshot,original);
  if(candidates.length)return {original,exact,status:candidates.length===1?'morphology':'morphology-ambiguous',candidates};
  const adapted=await readingCandidates(snapshot,original,context);

@@ -1,6 +1,6 @@
 # Comprehensive Japanese JLPT Vocabulary Database
 
-独立的日语词汇数据基础设施。以 N1 为首期学习场景，面向 N1–N5、通用日语、其他学习应用。当前发布验收阶段 V1.8.5：独立词汇库、IT 日报及 N1 沉浸式陪练共享词汇服务。
+独立的日语词汇数据基础设施。以 N1 为首期学习场景，面向 N1–N5、通用日语、其他学习应用。当前发布验收阶段 V1.8.9：独立词汇库、IT 日报及 N1 沉浸式陪练共享词汇服务。
 
 ## 快速开始
 
@@ -60,3 +60,7 @@ python scripts/vocab.py coverage data/processed/dictionary.sqlite data/private/s
 [词汇数据库](https://kai987.github.io/Comprehensive-Japanese-JLPT-Vocabulary-Database/) · [IT 日报](https://kai987.github.io/japan-it-ai-daily/) · [N1 陪练](https://kai987.github.io/Japanese-N1-Immersive-Sparring-Partner/)
 
 共享 SDK 固定源码版本，按需读取经校验的公开词库。参见 [SDK](docs/shared-sdk.md)、[联合词汇身份](docs/cross-project-registry.md)、[统一复习](docs/shared-review.md) 与 [联合验收](docs/cross-project-acceptance.md)。
+
+## V1.8.6–V1.8.9 历史词汇关联与核查
+
+独立解析器、正文/原形读音证据、39 组扩展项及 25 条限定语境的歧义候选。参见 [词汇解析与回归口径](docs/lexical-resolution.md)。

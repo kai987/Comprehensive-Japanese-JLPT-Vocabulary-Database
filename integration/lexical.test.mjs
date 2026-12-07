@@ -44,3 +44,15 @@ test('extensions are independent records and do not bind a whole expression to a
  assert.equal((await resolveLexical(snap,{word:'利用料',reading:'りようりょう'})).status,'exact');
  entries.pop();entries.splice(1,1);assert.equal((await resolveLexical(snap,{word:'利用量',reading:'りようりょう'})).status,'extension-review');
 });
+
+test('context review is occurrence scoped; exact alternatives remain and stale or changed evidence fails closed',async()=>{
+ const one=entry(1604870,'むしろ','むしろ',['adv']),two=entry(1604880,'むしろ','むしろ',['n']);
+ one.senses[0].glosses=[{lang:'eng',text:'rather'}];two.senses[0].glosses=[{lang:'eng',text:'woven mat'}];
+ const snap={metadata:{snapshot:'18bcfffb78a3d3d00b2d54280aa9569bceb712dd251e4cf1b0214f03c392df66'},lookup:async q=>({status:'ambiguous',query:q,candidates:[one,two].map(x=>({id:x.id,pairs:x.pairs}))}),getEntry:async id=>id===one.id?one:two};
+ const query={word:'むしろ',reading:'むしろ'},occurrence={project:'it-daily',scope:'new',date:'2026-08-19',id:'むしろ',example:'設定を増やすと便利になると思いましたが、むしろ操作が複雑になりました。'};
+ const a=await resolveLexical(snap,query,{occurrence});
+ assert.equal(a.status,'context-candidate');assert.equal(a.reviewed.selectedId,1604870);assert.equal(a.exact.status,'ambiguous');assert.equal(a.exact.candidates.length,2);
+ for(const context of [{},{occurrence:{...occurrence,date:'2026-08-20'}},{occurrence:{...occurrence,example:'筵を敷く。'}}])assert.equal((await resolveLexical(snap,query,context)).status,'ambiguous');
+ assert.equal((await resolveLexical({...snap,metadata:{snapshot:'d'.repeat(64)}},query,{occurrence})).status,'ambiguous');
+ one.senses[0].glosses=[{lang:'eng',text:'different'}];assert.equal((await resolveLexical(snap,query,{occurrence})).status,'ambiguous');
+});
