@@ -1,14 +1,23 @@
 import {useEffect,useRef,useState} from 'react';
-import type {FormEvent} from 'react';
-import {manifest,search,detail,ranked,browse,KANA_ROWS,POS_OPTIONS,posLabel} from './catalog.ts';
+import type {FormEvent,ComponentType} from 'react';
+import {manifest,ranked,KANA_ROWS,POS_OPTIONS,posLabel} from './catalog.ts';
+import {search,detail,browse} from './catalog-client.ts';
 import type {Manifest,Hit,Entry,BrowsePage} from './catalog.ts';
 import './style.css';
-import {AddCard,StudyPanel} from './Study.tsx';
+import {AddCard} from './AddCard.tsx';
+import {ReviewBoundary} from './ReviewBoundary.tsx';
 import {applyTheme,readTheme,parseTheme} from './theme.ts';
 import type {Theme} from './theme.ts';
 import {readDictionaryRoute,verifyReviewTarget} from './handoff.mjs';
 import type {ReviewTarget,Pair} from './handoff.mjs';
-import {signature} from './review.ts';
+import {signature} from './entry-signature.ts';
+type StudyView=ComponentType<{meta:Manifest}>;
+let studyModule:Promise<StudyView>|undefined;
+function loadStudy(){
+ if(!studyModule)studyModule=import('./Study.tsx').then(m=>m.StudyPanel).catch(e=>{studyModule=undefined;throw e});
+ return studyModule;
+}
+function preloadStudy(){void loadStudy().catch(()=>{})}
 const levels=['N1','N2','N3','N4','N5'];
 const noteNames:Record<string,string>={zh_variant_note:'异写辨析',word_relations_analysis:'近义词与语体',verb_pairs_note:'自他动词',cn_contrast:'中日词汇辨析'};
 const labels:Record<string,string>={n:'名词','n-adv':'副词性名词','n-pr':'专有名词','n-t':'时间名词','n-pref':'名词性接头辞','n-suf':'名词性接尾辞','adj-i':'イ形容词','adj-ix':'イ形容词（特殊活用）','adj-na':'ナ形容词','adj-no':'ノ形容词','adj-pn':'连体词','adj-t':'タル形容词','adj-f':'连体修饰','adj-nari':'ナリ形容词',adv:'副词','adv-to':'副词（と）',v1:'一段动词','v1-s':'一段动词（特殊）',vs:'サ变动词','vs-i':'サ变动词（不规则）','vs-s':'サ变动词（特殊）',vt:'他动词',vi:'自动词',vk:'カ变动词',vz:'ザ变动词',exp:'惯用表达',prt:'助词',conj:'接续词',pn:'代词',int:'感叹词',aux:'助动词','aux-v':'辅助动词','aux-adj':'辅助形容词',pref:'接头辞',suf:'接尾辞',num:'数词',ctr:'量词',unc:'未分类'};
@@ -25,11 +34,20 @@ export default function App(){
  const [meta,setMeta]=useState<Manifest>(),[query,setQuery]=useState(''),[reading,setReading]=useState(''),[level,setLevel]=useState('N1');
  const [hits,setHits]=useState<Hit[]>([]),[entry,setEntry]=useState<Entry>(),[error,setError]=useState(''),[busy,setBusy]=useState(false),[detailBusy,setDetailBusy]=useState(false),[heading,setHeading]=useState('词汇浏览');
  const [mode,setMode]=useState<'dictionary'|'review'>('dictionary'),[view,setView]=useState<'browse'|'search'|'ranked'>('browse');
+ const [StudyView,setStudyView]=useState<StudyView>(),[studyError,setStudyError]=useState('');
  const [kana,setKana]=useState('あ'),[pos,setPos]=useState(''),[pageInfo,setPageInfo]=useState<BrowsePage>();
  const [theme,setTheme]=useState<Theme>(readTheme);
  const [incoming,setIncoming]=useState<{pair:Pair;notice:string}>();
  const request=useRef(0),selection=useRef(0),resultsRef=useRef<HTMLElement>(null),detailRef=useRef<HTMLElement>(null);
  useEffect(()=>applyTheme(theme),[theme]);
+ // Load asynchronously without a Suspense reveal delay; hover/focus may start it
+ // earlier, but normal dictionary visits do not fetch FSRS.
+ useEffect(()=>{
+  if(mode!=='review'||StudyView)return;
+  let active=true;setStudyError('');
+  loadStudy().then(component=>{if(active)setStudyView(()=>component)}).catch(e=>{if(active)setStudyError(String(e))});
+  return()=>{active=false};
+ },[mode,StudyView]);
  function begin(){
   const token=++request.current;++selection.current;setBusy(true);setError('');setIncoming(undefined);setEntry(undefined);setDetailBusy(false);setHits([]);setPageInfo(undefined);return token;
  }
@@ -105,8 +123,8 @@ export default function App(){
  return <main>
  <header className="masthead"><div className="brand"><div className="brand-mark" aria-hidden="true">語</div><div><div className="eyebrow">JLPT VOCABULARY LAB</div><h1>日本語 <span>词汇数据库</span></h1><p>从读音、词性到语境，系统学习日语。</p></div></div>
  <div className="header-tools"><label className="theme-switch">显示主题<select aria-label="显示主题" value={theme} onChange={e=>setTheme(parseTheme(e.target.value))}><option value="system">跟随系统</option><option value="light">☀ 浅色模式</option><option value="dark">☾ 深色模式</option></select></label><div className="status"><span>{local?'本地研究版':'开放学习版'}</span><span>JMdict {meta?.created??'加载中'}</span></div></div></header>
- <div className="overview"><nav className="tabs" aria-label="学习功能"><button type="button" aria-pressed={mode==='dictionary'} onClick={()=>setMode('dictionary')}>词汇浏览</button><button type="button" aria-pressed={mode==='review'} disabled={!meta} onClick={()=>setMode('review')}>智能复习</button></nav><div className="summary-stats">{meta&&<><span><strong>{meta.entries.toLocaleString()}</strong> 词条</span>{meta.levelCount!==undefined&&<span><strong>{meta.levelCount.toLocaleString()}</strong> 等级标签</span>}{meta.exampleCount!==undefined&&<span><strong>{meta.exampleCount.toLocaleString()}</strong> 例句词条</span>}</>}</div></div>
- {mode==='review'&&meta?<StudyPanel meta={meta}/>:<>
+ <div className="overview"><nav className="tabs" aria-label="学习功能"><button type="button" aria-pressed={mode==='dictionary'} onClick={()=>setMode('dictionary')}>词汇浏览</button><button type="button" aria-pressed={mode==='review'} disabled={!meta} onPointerEnter={preloadStudy} onFocus={preloadStudy} onClick={()=>setMode('review')}>智能复习</button></nav><div className="summary-stats">{meta&&<><span><strong>{meta.entries.toLocaleString()}</strong> 词条</span>{meta.levelCount!==undefined&&<span><strong>{meta.levelCount.toLocaleString()}</strong> 等级标签</span>}{meta.exampleCount!==undefined&&<span><strong>{meta.exampleCount.toLocaleString()}</strong> 例句词条</span>}</>}</div></div>
+ {mode==='review'&&meta?<ReviewBoundary>{StudyView?<StudyView meta={meta}/>:studyError?<section className="study" role="alert"><p>智能复习加载失败，学习记录未被清除。</p><button type="button" onClick={()=>location.reload()}>刷新页面</button></section>:<section className="study" role="status">正在加载智能复习…</section>}</ReviewBoundary>:<>
  <section className="searchbox" aria-label="词汇检索"><form onSubmit={submit}><label>日语表记<input value={query} onChange={e=>setQuery(e.target.value)} placeholder="输入汉字或假名，如 曖昧" maxLength={100}/></label><label>读音（可选）<input value={reading} onChange={e=>setReading(e.target.value)} placeholder="あいまい" maxLength={100}/></label><button disabled={!meta||busy}>检索词汇</button></form><p className="muted">按表记或读音前缀检索；可与等级、词性组合。普通检索最多显示 60 条，分类浏览可翻页查看全部。</p></section>
  {error&&<div role="alert" className="error">{error}</div>}
  <div className="layout">

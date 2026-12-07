@@ -1,29 +1,20 @@
-import {useEffect,useRef,useState} from 'react';
+import {useEffect,useMemo,useRef,useState} from 'react';
 import {Rating} from 'ts-fsrs';
 import type {Grade} from 'ts-fsrs';
-import {detail} from './catalog.ts';
+import {detail} from './catalog-client.ts';
 import type {Entry,Manifest} from './catalog.ts';
-import {makeCard,saveNew,loadCards,dueCards,preview,appendReview,bindingStatus,rebind,signature,updateCard,backup,importCards} from './review.ts';
+import {loadCards,dueCards,preview,appendReview,bindingStatus,rebind,signature,updateCard,backup,importCards} from './review.ts';
 import type {StudyCard} from './review.ts';
 
 const grades:Record<number,string>={[Rating.Again]:'忘记',[Rating.Hard]:'困难',[Rating.Good]:'记得',[Rating.Easy]:'容易'};
 const date=(n:number)=>new Date(n).toLocaleString('zh-CN',{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'});
-export function AddCard({meta,entry,initialPair}:{meta:Manifest;entry:Entry;initialPair?:{form:string;reading:string}}){
- const pairs=entry.pairs??[],[selected,setSelected]=useState(Math.max(0,pairs.findIndex(p=>initialPair?p.form===initialPair.form&&p.reading===initialPair.reading:p.form!==p.reading))),[message,setMessage]=useState(''),[busy,setBusy]=useState(false);
- async function add(){
-  setBusy(true);setMessage('');
-  try{const p=pairs[selected];if(!p)throw new Error('没有可验证的表记读音');const c=await makeCard(entry,p,meta.snapshot);setMessage(await saveNew(c)?'已加入复习':'此卡片已存在，历史已保留')}
-  catch(e){setMessage(String(e))}finally{setBusy(false)}
- }
- return <div className="addcard"><label>复习卡片表记<select value={selected} onChange={e=>setSelected(Number(e.target.value))}>{pairs.map((p,i)=><option key={i} value={i}>{p.form}（{p.reading}）</option>)}</select></label><button type="button" disabled={busy||!pairs.length} onClick={()=>void add()}>加入复习</button><span className="muted" role="status">{message}</span></div>;
-}
 type Active={card:StudyCard;entry?:Entry;sig?:string;status:'ready'|'changed'|'unavailable'};
 export function StudyPanel({meta}:{meta:Manifest}){
  const [cards,setCards]=useState<StudyCard[]>([]),[active,setActive]=useState<Active>(),[reveal,setReveal]=useState(false),[busy,setBusy]=useState(false),[message,setMessage]=useState(''),[now,setNow]=useState(Date.now());
  const skipped=useRef(new Set<string>()),token=useRef(0),lock=useRef(false);
  async function refresh(){const rows=await loadCards();setCards(rows);setNow(Date.now());return rows}
  useEffect(()=>{void refresh().catch(e=>setMessage(String(e)));const timer=window.setInterval(()=>setNow(Date.now()),30000);return()=>{window.clearInterval(timer);++token.current}},[]);
- const queue=dueCards(cards,now);
+ const queue=useMemo(()=>dueCards(cards,now),[cards,now]);
  async function next(rows?:StudyCard[]){
   if(lock.current)return;lock.current=true;const id=++token.current;setBusy(true);setReveal(false);setMessage('');setActive(undefined);
   try{

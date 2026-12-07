@@ -22,7 +22,10 @@ jobs:
         with:
           ref: 3a690b03d3636636c7ff57d55be4f180f1c395d1
           path: baseline
-          sparse-checkout: web/public/sdk/v1
+          sparse-checkout: |
+            web/public/sdk/v1
+            scripts
+            requirements.txt
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
@@ -32,21 +35,21 @@ jobs:
         continue-on-error: true
         with:
           path: ${{ runner.temp }}/public-catalog
-          key: public-catalog-v3-${{ runner.os }}-${{ hashFiles('requirements.txt','scripts/*.py','scripts/*.sh') }}-bench-${{ github.run_id }}
+          key: public-catalog-v3-${{ runner.os }}-2553b461d2e21a7c73742c9e2636ff3e1556fdff9aaec2046fc5d13612908ce2-bench-${{ github.run_id }}
           restore-keys: |
-            public-catalog-v3-${{ runner.os }}-${{ hashFiles('requirements.txt','scripts/*.py','scripts/*.sh') }}-
+            public-catalog-v3-${{ runner.os }}-2553b461d2e21a7c73742c9e2636ff3e1556fdff9aaec2046fc5d13612908ce2-
       - name: Validate catalog and download frozen historical evidence
         env:
           GH_TOKEN: ${{ github.token }}
-          PRODUCER: ${{ hashFiles('requirements.txt','scripts/*.py','scripts/*.sh') }}
+          PRODUCER: 2553b461d2e21a7c73742c9e2636ff3e1556fdff9aaec2046fc5d13612908ce2
         run: |
           set -euo pipefail
           dest="$RUNNER_TEMP/public-catalog"
-          if ! python3 scripts/public_catalog.py check "$dest" "$PRODUCER"; then
+          if ! python3 baseline/scripts/public_catalog.py check "$dest" "$PRODUCER"; then
             rm -rf "$dest"
             mkdir -p "$dest"
             gh run download 47810656853 --repo "$GITHUB_REPOSITORY" --pattern 'public-catalog-*' --dir "$dest"
-            python3 scripts/public_catalog.py check "$dest" "$PRODUCER"
+            python3 baseline/scripts/public_catalog.py check "$dest" "$PRODUCER"
           fi
           mkdir -p "$RUNNER_TEMP/frozen-audit"
           gh api "/repos/$GITHUB_REPOSITORY/actions/artifacts/16055368085/zip" > "$RUNNER_TEMP/frozen.zip"

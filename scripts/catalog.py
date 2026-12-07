@@ -11,12 +11,14 @@ try:
     from .chinese import lookup as chinese_lookup, import_translations, import_notes, DDL as CHINESE_DDL, NOTE_TABLES
     from .priority import tomoshi_pairs, candidates
     from .kana_index import GROUPS, collect_kana, paginate, shard_name
+    from .json_shards import JsonShards
     from .pos_index import POS_GROUPS, groups_for, entry_groups, collect_pos, write_pos_index
 except ImportError:
     from frequencies import ro, norm, dictionary_lookup, digest
     from chinese import lookup as chinese_lookup, import_translations, import_notes, DDL as CHINESE_DDL, NOTE_TABLES
     from priority import tomoshi_pairs, candidates
     from kana_index import GROUPS, collect_kana, paginate, shard_name
+    from json_shards import JsonShards
     from pos_index import POS_GROUPS, groups_for, entry_groups, collect_pos, write_pos_index
 
 LICENSE='https://creativecommons.org/licenses/by-sa/4.0/'
@@ -28,13 +30,16 @@ def qrows(db,sql,args=()):
     cur=db.execute(sql,args); keys=[x[0] for x in cur.description]
     return [dict(zip(keys,row)) for row in cur]
 
-def example_rows(db,eid):
+def example_query(db):
     cols={r[1] for r in db.execute('PRAGMA table_info(examples)')}
     if 'japanese' in cols:
         sql="SELECT s.master_sense AS sense,e.source_type,e.source_id,e.japanese AS ja,e.english AS en,s.ex_text AS target FROM sense_examples s JOIN examples e ON s.example_id=e.id WHERE s.ent_seq=? AND s.alignment='aligned' ORDER BY s.master_sense,s.ordinal"
     else: # local V1.1 integrated validation layout, not required by public workflow
         sql="SELECT s.master_sense AS sense,e.source_type,e.source_id,e.ja,e.en,s.target FROM sense_examples s JOIN examples e USING(example_id) WHERE s.ent_seq=? AND s.status='aligned' ORDER BY s.master_sense,s.ordinal"
-    return qrows(db,sql,(eid,))
+    return sql
+
+def example_rows(db,eid,sql=None):
+    return qrows(db,sql if sql is not None else example_query(db),(eid,))
 
 class Catalog:
     def __init__(self, master, **paths):
@@ -173,23 +178,24 @@ def export(master,output,examples=None,tomoshi=None):
                 levels=dict(z.execute('SELECT ent_seq,level FROM public_levels')); sources+=['chinese','levels']
             version=hashlib.sha256(js([md['sha256'],*extra_hashes,'catalog-4-pos']).encode()).hexdigest()[:20]
             root=tmp/version; (root/'entries').mkdir(parents=True); (root/'search').mkdir(); (root/'levels').mkdir(); (root/'kana').mkdir()
-            buckets=defaultdict(list); indices=defaultdict(list); level_rows=defaultdict(list); pos_tags={}; count=0; chinese_count=0; ex_count=0
+            buckets=JsonShards(root/'entries',1024); level_rows=defaultdict(list); pos_tags={}; count=0; chinese_count=0; ex_count=0
+            example_sql=example_query(x) if x is not None else None
             for (eid,) in m.execute('SELECT ent_seq FROM entries ORDER BY ent_seq'):
                 row=base_entry(m,eid)
                 pos_tags[eid]=entry_groups(row)
                 if x is not None:
-                    row['examples']=example_rows(x,eid); ex_count+=bool(row['examples'])
+                    row['examples']=example_rows(x,eid,example_sql); ex_count+=bool(row['examples'])
                 if z is not None:
                     zz=chinese_lookup(z,eid); row['translations']=zz['translations']; row['notes']=zz['notes']; chinese_count+=bool(row['translations'])
                 if eid in levels:
                     level=levels[eid]; row['levels']=[dict(source='Tomoshi/community',level=level)]
                     level_rows[level].append([eid,(row['forms'] or row['readings'])[0],row['readings'][0]])
-                buckets[eid%1024].append(row); count+=1
-            for bucket,rows in buckets.items(): (root/'entries'/f'{bucket}.json').write_text(js(rows),encoding='utf-8')
-            del buckets
+                buckets.add(eid%1024,row); count+=1
+            buckets.finish(); del buckets
+            indices=JsonShards(root/'search',256)
             for eid,form,reading,key,rkey in m.execute('SELECT ent_seq,form,reading,form_key,reading_key FROM search_pairs ORDER BY form_key,ent_seq,reading_key'):
-                if key: indices[ord(key[0])%256].append([key,eid,form,reading,rkey,levels.get(eid,'')])
-            for bucket,rows in indices.items(): (root/'search'/f'{bucket}.json').write_text(js(rows),encoding='utf-8')
+                if key: indices.add(ord(key[0])%256,[key,eid,form,reading,rkey,levels.get(eid,'')])
+            indices.finish()
             for level,rows in level_rows.items(): (root/'levels'/f'{level}.json').write_text(js(rows),encoding='utf-8')
             del indices
             kana_rows=collect_kana(m.execute('SELECT ent_seq,form,reading FROM search_pairs'))
