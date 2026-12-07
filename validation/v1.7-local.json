@@ -1,0 +1,30 @@
+{
+  "snapshot": "2026-12-06",
+  "same_snapshot_compare": {
+    "old": 219410,
+    "new": 219410,
+    "added": 0,
+    "removed": 0,
+    "changed": 0,
+    "unchanged": 219410
+  },
+  "frozen_sample": {
+    "A": [
+      513,
+      514
+    ],
+    "B": [
+      523,
+      524
+    ],
+    "C": [
+      578,
+      579
+    ],
+    "lost": 0
+  },
+  "local_maintenance_tests_passed": 3,
+  "actual_new_snapshot_migration": "not yet exercised; only same-snapshot and synthetic changes verified",
+  "review_engine": "ts-fsrs 5.4.2 / FSRS-6",
+  "privacy": "IndexedDB; no server write"
+}
