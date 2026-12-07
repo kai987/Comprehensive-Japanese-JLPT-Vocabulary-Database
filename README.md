@@ -1,1 +1,32 @@
-# Comprehensive-Japanese-JLPT-Vocabulary-Database
+# Comprehensive Japanese JLPT Vocabulary Database
+
+独立的日语词汇数据基础设施。以 N1 为首期学习场景，面向 N1–N5、通用日语、其他学习应用。当前阶段 V1.0：JMdict NG 词汇身份与本地 SQLite 基础设施。
+
+## 快速开始
+
+Python 3.10+。将自行取得的原始文件放在 data/raw/，将有权使用的固定测试样本放在 data/private/。不要将原始或衍生词典、语料库、考试数据提交到公开仓库。
+
+```sh
+python -m pip install -r requirements.txt
+python -m unittest discover -s tests -v
+python scripts/vocab.py build data/raw/JMdict_NG.gz data/processed/dictionary.sqlite
+python scripts/vocab.py stats data/processed/dictionary.sqlite
+python scripts/vocab.py lookup data/processed/dictionary.sqlite 間柄 --reading あいだがら
+python scripts/vocab.py lookup data/processed/dictionary.sqlite --id 1215660
+python scripts/vocab.py coverage data/processed/dictionary.sqlite data/private/sample.csv
+```
+
+对于已验证的 2026-12-06 NG 1.10 快照，可在 build 添加 --expected-entries 219410，在 coverage 添加 --expect-c 578 579。更新快照时不要沿用旧词条数量断言。默认拒绝覆盖现有数据库；显式 --replace 会在新数据库通过完整性检查后原子替换，学习进度须另存。构建产物约 374 MiB，需预留充足临时磁盘空间。
+
+## 数据设计与范围
+
+- ent_seq 是 JMdict 稳定词条标识；sense_no、表记和读音序号是**快照内**序号，不视为跨版本稳定 ID。
+- 保留完整词条 XML、DTD 实体代码、读音限制和义项限制、NG xref 全部已知属性。候选搜索使用 NFKC 与假名归一并尊重 re_restr/re_nokanji；不自动合并同音词，不推断活用、词性或义项。
+- 当前查询为精确候选检索，非全文检索。结构化例句导入、词性继承的解析视图、跨快照义项迁移、考试标签及公共导出均属于后续版本。
+- coverage CSV 要求 word_id, lemma, reading_hiragana, sample_A, sample_B, sample_C；组标记为 0/1，ID 唯一。命中仅指存在匹配候选；多个候选单独计数。固定样本不是完整 JLPT 历年试题集。
+
+详见 docs/data-model.md、docs/roadmap.md、validation/v1.0.json。
+
+## 数据来源及许可
+
+代码沿用仓库 LICENSE；第三方数据不受代码许可证覆盖。JMdict 由 Electronic Dictionary Research and Development Group (EDRDG) 提供：https://www.edrdg.org/jmdict/j_jmdict.html 。原始文件：https://ftp.edrdg.org/pub/Nihongo/JMdict_NG.gz 。使用及分发前应遵循 EDRDG 当前许可、署名及更新要求：https://www.edrdg.org/edrdg/licence.html 。例句、BCCWJ、等级库和考试材料的许可须分别审查。公开仓库只保存代码、合成测试、文档和汇总验证指标；不公开第三方原始/派生数据或试题。当前无自动发布、部署或数据再分发流程。

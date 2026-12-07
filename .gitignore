@@ -1,0 +1,15 @@
+data/
+*.sqlite
+*.sqlite3
+*.sqlite.tmp*
+*.db
+*.gz
+*.zip
+*.zst
+*.csv
+*.xlsx
+__pycache__/
+*.py[cod]
+.venv/
+.env
+validation/*-private.json
