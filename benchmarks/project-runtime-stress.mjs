@@ -37,11 +37,15 @@ const q=createRequestQueue(3,32);let ran=0,peak=0,active=0;
 for(let group=0;group<50;group++){
  const controllers=Array.from({length:25},()=>new AbortController());
  const pending=controllers.map((c,i)=>q.run(async()=>{ran++;active++;peak=Math.max(peak,active);await new Promise(r=>setTimeout(r,1));active--;return i},c.signal).then(v=>({v}),e=>({error:e.name})));
+ // Half the bursts cancel before work starts; half allow the three active
+ // slots to begin so cancellation cannot accidentally release those slots.
+ if(group%2===1)await Promise.resolve();
  controllers.slice(0,-1).forEach(c=>c.abort());
  const result=await Promise.all(pending);
  assert.ok(result.slice(0,-1).every(x=>x.error==='AbortError'));assert.equal(result.at(-1).v,24);
 }
-assert.ok(peak<=3);assert.deepEqual(q.stats().queued,0);
+await Promise.resolve();
+assert.equal(peak,3);assert.equal(q.stats().queued,0);assert.equal(q.stats().active,0);
 // SDK prefix candidate is experimental only. Pinned shared v1 bytes stay unchanged.
 const temp=await mkdtemp(join(tmpdir(),'sdk-prefix-'));
 let sdkReport;
@@ -89,5 +93,5 @@ try{
 }finally{await rm(temp,{recursive:true,force:true})}
 const report={scope:'real public dictionary SDK prefix experiment; synthetic 2000 cards x 8 reviews; fake IndexedDB; bounded request queue',
  equivalent:true,review:{cards:cards.length,events:cards.length*8,ticks:ticks.length,queue_baseline_ms:oldQueue.ms,queue_candidate_ms:newQueue.ms,preview_baseline_ms:oldPreview.ms,preview_candidate_ms:newPreview.ms,import_first_ms:first.ms,import_unchanged_ms:again.ms},
- request_queue:{submitted:1250,executed:ran,peak_active:peak},sdk:sdkReport};
+ request_queue:{submitted:1250,obsolete_cancelled:1200,executed:ran,peak_active:peak,final_queue:q.stats()},sdk:sdkReport};
 await writeFile(output,JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify(report,null,2));

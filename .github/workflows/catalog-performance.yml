@@ -4,11 +4,12 @@ on:
     branches: [main]
     paths: ['scripts/catalog.py','scripts/catalog_common.py','scripts/catalog_export.py','scripts/public_tomoshi.py','scripts/catalog_local.py','scripts/json_shards.py','scripts/vocab.py','web/src/**','web/package*.json','benchmarks/catalog-memory.py','benchmarks/sqlite-profile.py','benchmarks/browser-performance.mjs','.github/workflows/catalog-performance.yml']
   workflow_dispatch:
+  workflow_call:
 permissions:
   contents: read
   actions: read
 concurrency:
-  group: catalog-performance-${{ github.ref }}
+  group: catalog-performance-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 jobs:
   compare:
@@ -39,21 +40,23 @@ jobs:
         continue-on-error: true
         with:
           path: ${{ runner.temp }}/public-catalog
-          key: public-catalog-v3-${{ runner.os }}-2553b461d2e21a7c73742c9e2636ff3e1556fdff9aaec2046fc5d13612908ce2-profile-${{ github.run_id }}
+          key: public-catalog-v3-Linux-5a75543e77732ddeca3ff86851d8ba0674565dde3986a0979df6406e7b9a7e03-47893604585-1
           restore-keys: |
-            public-catalog-v3-${{ runner.os }}-2553b461d2e21a7c73742c9e2636ff3e1556fdff9aaec2046fc5d13612908ce2-
+            public-catalog-v3-${{ runner.os }}-5a75543e77732ddeca3ff86851d8ba0674565dde3986a0979df6406e7b9a7e03-
       - name: Verify catalog against frozen producer
         env:
           GH_TOKEN: ${{ github.token }}
-          PRODUCER: 2553b461d2e21a7c73742c9e2636ff3e1556fdff9aaec2046fc5d13612908ce2
+          PRODUCER: 5a75543e77732ddeca3ff86851d8ba0674565dde3986a0979df6406e7b9a7e03
         run: |
           set -euo pipefail
           dest="$RUNNER_TEMP/public-catalog"
-          if ! python baseline/scripts/public_catalog.py check "$dest" "$PRODUCER"; then
-            rm -rf "$dest"; mkdir -p "$dest"
-            gh run download 47834215843 --repo "$GITHUB_REPOSITORY" --pattern 'public-catalog-*' --dir "$dest"
-            python baseline/scripts/public_catalog.py check "$dest" "$PRODUCER"
+          if ! python3 scripts/public_catalog.py check "$dest" "$PRODUCER"; then
+            rm -rf "$dest" "$RUNNER_TEMP/frozen-transfer"
+            gh run download 47893604585 --repo "$GITHUB_REPOSITORY" --name public-catalog-47893604585-1 --dir "$RUNNER_TEMP/frozen-transfer"
+            python3 ci/catalog_transport.py restore "$RUNNER_TEMP/frozen-transfer" "$dest" "$PRODUCER" --allow-legacy
           fi
+          python3 scripts/public_catalog.py check "$dest" "$PRODUCER" > "$RUNNER_TEMP/frozen-catalog-summary.json"
+          python3 -c 'import json,sys;d=json.load(open(sys.argv[1]));assert d["entries"]==219427 and d["files"]==1351 and d["bytes"]==351643141 and d["version"]=="834854b66761feeff3bc"' "$RUNNER_TEMP/frozen-catalog-summary.json"
           mkdir -p "$RUNNER_TEMP/performance"
       - name: Measure JSON serialization and SQLite build profile
         run: |
