@@ -1,5 +1,6 @@
 """Gojuon browsing index, shared by public shards and the local API."""
 from collections import defaultdict
+from functools import lru_cache
 import unicodedata
 
 GROUPS=tuple('あいうえおかきくけこさしすせそたちつてとなにぬねのはひふへほまみむめもやゆよらりるれろわをん')+('other',)
@@ -28,11 +29,18 @@ def shard_name(group):
 def collect_kana(rows):
     """One entry per matching reading-initial group; preserve a valid form/reading pair."""
     selected=defaultdict(dict)
+    valid_groups=frozenset(GROUPS)
+    @lru_cache(maxsize=4096)
+    def reading_key(reading):
+        normalized=hira(reading)
+        folded=''.join(c for c in normalized if c not in ('\u3099','\u309a')).translate(SMALL)
+        head=folded[:1]
+        return (head if head in valid_groups else 'other',folded,unicodedata.normalize('NFC',normalized),normalized)
     for eid,form,reading in rows:
         if not reading: continue
-        group=group_for(reading)
-        # Prefer a distinct written form for the same reading, not an invalid pair.
-        preference=(*reading_order(reading),hira(form)==hira(reading),form,reading)
+        group,folded,ordered,normalized=reading_key(reading)
+        # Reuse the same normalization for group, order and valid-pair preference.
+        preference=(folded,ordered,form==reading or hira(form)==normalized,form,reading)
         previous=selected[group].get(eid)
         if previous is None or preference<previous[0]:
             selected[group][eid]=(preference,(eid,form,reading))

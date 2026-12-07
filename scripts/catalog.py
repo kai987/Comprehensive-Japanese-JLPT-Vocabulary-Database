@@ -2,20 +2,21 @@
 import argparse, json, sqlite3, re, tempfile, shutil, hashlib
 from contextlib import closing, ExitStack
 from collections import defaultdict
+from itertools import islice
 from pathlib import Path
 from functools import lru_cache
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from urllib.parse import urlsplit, parse_qs, unquote
 try:
     from .frequencies import ro, norm, dictionary_lookup, digest
-    from .chinese import lookup as chinese_lookup, import_translations, import_notes, DDL as CHINESE_DDL, NOTE_TABLES
+    from .chinese import lookup as chinese_lookup, lookup_many as chinese_lookup_many, import_translations, import_notes, DDL as CHINESE_DDL, NOTE_TABLES
     from .priority import tomoshi_pairs, candidates
     from .kana_index import GROUPS, collect_kana, paginate, shard_name
     from .json_shards import JsonShards
     from .pos_index import POS_GROUPS, groups_for, entry_groups, collect_pos, write_pos_index
 except ImportError:
     from frequencies import ro, norm, dictionary_lookup, digest
-    from chinese import lookup as chinese_lookup, import_translations, import_notes, DDL as CHINESE_DDL, NOTE_TABLES
+    from chinese import lookup as chinese_lookup, lookup_many as chinese_lookup_many, import_translations, import_notes, DDL as CHINESE_DDL, NOTE_TABLES
     from priority import tomoshi_pairs, candidates
     from kana_index import GROUPS, collect_kana, paginate, shard_name
     from json_shards import JsonShards
@@ -40,6 +41,30 @@ def example_query(db):
 
 def example_rows(db,eid,sql=None):
     return qrows(db,sql if sql is not None else example_query(db),(eid,))
+
+EXPORT_BATCH_ENTRIES=512
+
+def checked_ids(ids):
+    ids=tuple(ids)
+    if len(ids)>EXPORT_BATCH_ENTRIES or len(set(ids))!=len(ids) or any(type(i) is not int for i in ids):
+        raise ValueError('invalid export batch IDs')
+    return ids
+
+def batch_rows(db,sql,ids,objects=False):
+    groups=defaultdict(list)
+    if not ids:return groups
+    cur=db.execute(sql.format(','.join('?' for _ in ids)),ids)
+    keys=[x[0] for x in cur.description[1:]] if objects else None
+    for r in cur:
+        groups[r[0]].append(dict(zip(keys,r[1:])) if objects else r[1:])
+    return groups
+
+def example_rows_many(db,ids,sql):
+    ids=checked_ids(ids)
+    # Preserve the legacy and NG projections, including their JSON field names.
+    query=sql.replace('SELECT ','SELECT s.ent_seq,',1).replace('s.ent_seq=?','s.ent_seq IN ({})',1)
+    query=query.replace('ORDER BY s.master_sense,s.ordinal','ORDER BY s.ent_seq,s.master_sense,s.ordinal,s.rowid',1)
+    return batch_rows(db,query,ids,objects=True)
 
 class Catalog:
     def __init__(self, master, **paths):
@@ -129,13 +154,11 @@ class Catalog:
                 if row: out.append(dict(id=eid,form=row[0],reading=row[1],tier=tier,score=score))
             return out
 
-def base_entry(db,eid):
-    forms=[r[0] for r in db.execute('SELECT form FROM forms WHERE ent_seq=? ORDER BY ordinal',(eid,))]
-    readings=[r[0] for r in db.execute('SELECT reading FROM readings WHERE ent_seq=? ORDER BY ordinal',(eid,))]
-    senses={r[0]:dict(id=r[0],glosses=[],pos=[],restrictions=[],notes=[]) for r in db.execute('SELECT sense_no FROM senses WHERE ent_seq=? ORDER BY sense_no',(eid,))}
-    for n,lang,kind,text in db.execute('SELECT sense_no,lang,kind,text FROM glosses WHERE ent_seq=? ORDER BY sense_no,ordinal',(eid,)):
+def assemble_entry(eid,forms,readings,sense_rows,gloss_rows,annotation_rows,pairs):
+    senses={r[0]:dict(id=r[0],glosses=[],pos=[],restrictions=[],notes=[]) for r in sense_rows}
+    for n,lang,kind,text in gloss_rows:
         if lang in ('eng','zho','jpn'): senses[n]['glosses'].append(dict(lang=lang,text=text,kind=kind))
-    for n,tag,value in db.execute("SELECT ordinal,tag,value FROM annotations WHERE ent_seq=? AND scope='sense'",(eid,)):
+    for n,tag,value in annotation_rows:
         if tag=='pos': senses[n]['pos'].append(value.strip('&;'))
         elif tag in ('stagk','stagr'): senses[n]['restrictions'].append(dict(type=tag,value=value))
         elif tag in ('misc','field','dial','s_inf'): senses[n]['notes'].append(value)
@@ -143,7 +166,31 @@ def base_entry(db,eid):
     for s in senses.values():
         if not s['pos']: s['pos']=prev
         prev=s['pos']
-    return dict(id=eid,forms=forms,readings=readings,pairs=qrows(db,'SELECT form,reading FROM search_pairs WHERE ent_seq=? ORDER BY form,reading',(eid,)),senses=list(senses.values()))
+    return dict(id=eid,forms=[r[0] for r in forms],readings=[r[0] for r in readings],
+                pairs=pairs,senses=list(senses.values()))
+
+def base_entry(db,eid):
+    # Keep the local API's single-entry retrieval path.
+    args=(eid,)
+    return assemble_entry(eid,
+        db.execute('SELECT form FROM forms WHERE ent_seq=? ORDER BY ordinal',args),
+        db.execute('SELECT reading FROM readings WHERE ent_seq=? ORDER BY ordinal',args),
+        db.execute('SELECT sense_no FROM senses WHERE ent_seq=? ORDER BY sense_no',args),
+        db.execute('SELECT sense_no,lang,kind,text FROM glosses WHERE ent_seq=? ORDER BY sense_no,ordinal',args),
+        db.execute("SELECT ordinal,tag,value FROM annotations WHERE ent_seq=? AND scope='sense'",args),
+        qrows(db,'SELECT form,reading FROM search_pairs WHERE ent_seq=? ORDER BY form,reading',args))
+
+def base_entries(db,ids):
+    """Six bounded queries for the whole export chunk, not six per entry."""
+    ids=checked_ids(ids)
+    forms=batch_rows(db,'SELECT ent_seq,form FROM forms WHERE ent_seq IN ({}) ORDER BY ent_seq,ordinal',ids)
+    readings=batch_rows(db,'SELECT ent_seq,reading FROM readings WHERE ent_seq IN ({}) ORDER BY ent_seq,ordinal',ids)
+    senses=batch_rows(db,'SELECT ent_seq,sense_no FROM senses WHERE ent_seq IN ({}) ORDER BY ent_seq,sense_no',ids)
+    gloss=batch_rows(db,"SELECT ent_seq,sense_no,lang,kind,text FROM glosses WHERE ent_seq IN ({}) AND lang IN ('eng','zho','jpn') ORDER BY ent_seq,sense_no,ordinal",ids)
+    annotations=batch_rows(db,"SELECT ent_seq,ordinal,tag,value FROM annotations WHERE ent_seq IN ({}) AND scope='sense' ORDER BY ent_seq,ordinal,rowid",ids)
+    pairs=batch_rows(db,'SELECT ent_seq,form,reading FROM search_pairs WHERE ent_seq IN ({}) ORDER BY ent_seq,form,reading',ids,objects=True)
+    for eid in ids:
+        yield assemble_entry(eid,forms.get(eid,()),readings.get(eid,()),senses.get(eid,()),gloss.get(eid,()),annotations.get(eid,()),pairs.get(eid,[]))
 
 def open_tomoshi(master,tomoshi,db):
     db.executescript(CHINESE_DDL); db.execute('CREATE TABLE public_levels(ent_seq INTEGER PRIMARY KEY,level TEXT NOT NULL)')
@@ -180,17 +227,23 @@ def export(master,output,examples=None,tomoshi=None):
             root=tmp/version; (root/'entries').mkdir(parents=True); (root/'search').mkdir(); (root/'levels').mkdir(); (root/'kana').mkdir()
             buckets=JsonShards(root/'entries',1024); level_rows=defaultdict(list); pos_tags={}; count=0; chinese_count=0; ex_count=0
             example_sql=example_query(x) if x is not None else None
-            for (eid,) in m.execute('SELECT ent_seq FROM entries ORDER BY ent_seq'):
-                row=base_entry(m,eid)
-                pos_tags[eid]=entry_groups(row)
-                if x is not None:
-                    row['examples']=example_rows(x,eid,example_sql); ex_count+=bool(row['examples'])
-                if z is not None:
-                    zz=chinese_lookup(z,eid); row['translations']=zz['translations']; row['notes']=zz['notes']; chinese_count+=bool(row['translations'])
-                if eid in levels:
-                    level=levels[eid]; row['levels']=[dict(source='Tomoshi/community',level=level)]
-                    level_rows[level].append([eid,(row['forms'] or row['readings'])[0],row['readings'][0]])
-                buckets.add(eid%1024,row); count+=1
+            entry_ids=(r[0] for r in m.execute('SELECT ent_seq FROM entries ORDER BY ent_seq'))
+            while ids:=tuple(islice(entry_ids,EXPORT_BATCH_ENTRIES)):
+                example_batch=example_rows_many(x,ids,example_sql) if x is not None else {}
+                chinese_batch=chinese_lookup_many(z,ids) if z is not None else {}
+                for row in base_entries(m,ids):
+                    eid=row['id'];pos_tags[eid]=entry_groups(row)
+                    if x is not None:
+                        row['examples']=example_batch.get(eid,[]);ex_count+=bool(row['examples'])
+                    if z is not None:
+                        zz=chinese_batch.get(eid)
+                        row['translations']=zz['translations'] if zz else []
+                        row['notes']=zz['notes'] if zz else []
+                        chinese_count+=bool(row['translations'])
+                    if eid in levels:
+                        level=levels[eid];row['levels']=[dict(source='Tomoshi/community',level=level)]
+                        level_rows[level].append([eid,(row['forms'] or row['readings'])[0],row['readings'][0]])
+                    buckets.add(eid%1024,row);count+=1
             buckets.finish(); del buckets
             indices=JsonShards(root/'search',256)
             for eid,form,reading,key,rkey in m.execute('SELECT ent_seq,form,reading,form_key,reading_key FROM search_pairs ORDER BY form_key,ent_seq,reading_key'):

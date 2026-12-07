@@ -1,7 +1,8 @@
 import json,sqlite3,tempfile,unittest
 from pathlib import Path
 from contextlib import closing
-from scripts.kana_index import GROUPS,group_for,collect_kana,paginate,shard_name
+from scripts.kana_index import GROUPS,group_for,collect_kana,paginate,shard_name,reading_order,hira
+from collections import defaultdict
 from scripts.catalog import Catalog,export
 
 class KanaTests(unittest.TestCase):
@@ -16,6 +17,17 @@ class KanaTests(unittest.TestCase):
         self.assertEqual([x[0] for x in index['か']],[3,4,2])
         self.assertEqual(index['な'],[(5,'生','なま')]);self.assertEqual(index['せ'],[(5,'生','せい')])
         self.assertEqual(index['other'],[(6,'３Ｄ','3D')])
+    def test_cached_normalization_matches_original_selection(self):
+        readings=['がんばる','カメラ','ｶﾒﾗ','かめら','ヷ','ゃ','ゑ','𠮷','3D','あ','ん','', 'は\u3099','パンダ']
+        rows=[(i%37,f,r) for i in range(350) for r in readings for f in (r,'語'+str(i),'カメラ')]
+        selected=defaultdict(dict)
+        for eid,form,reading in rows:
+            if not reading:continue
+            group=group_for(reading);pref=(*reading_order(reading),hira(form)==hira(reading),form,reading)
+            old=selected[group].get(eid)
+            if old is None or pref<old[0]:selected[group][eid]=(pref,(eid,form,reading))
+        expected={g:[pair for _,pair in sorted(selected[g].values(),key=lambda x:(*x[0],x[1][0]))] for g in GROUPS}
+        self.assertEqual(collect_kana(rows),expected)
     def test_pagination(self):
         rows=[(i,'あ','あ') for i in range(125)]
         self.assertEqual(len(paginate(rows,1)['items']),60)
