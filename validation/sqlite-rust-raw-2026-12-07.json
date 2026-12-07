@@ -1,0 +1,177 @@
+{
+  "scope": "raw",
+  "source_sha256": "18bcfffb78a3d3d00b2d54280aa9569bceb712dd251e4cf1b0214f03c392df66",
+  "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+  "full_database_equivalent": true,
+  "reference": {
+    "counts": {
+      "metadata": 6,
+      "entity_codes": 266,
+      "entries": 219427,
+      "forms": 234269,
+      "readings": 266493,
+      "search_pairs": 516989,
+      "senses": 680123,
+      "glosses": 1462231,
+      "xrefs": 38379,
+      "annotations": 583165
+    },
+    "table_sha256": {
+      "metadata": "b14b8e9ee553fa90fe6b6b13e0a077ac6ca94f3bb874feaf938d7b1768bcf1d5",
+      "entity_codes": "aa737da76636c48ae8a0fe70c463d78fc5931e867e3bb55c11727bd10ff1dded",
+      "entries": "ecc4a3fefffd2dfe741ba8e63e75957a01c44b985da967583d3a1ea614c8bdce",
+      "forms": "aa1b9506d118c16981846efb7958104ab05af91f96ac8e68ecd1a0bb9f7cfe64",
+      "readings": "15efa702ac512b2b7c84b1a39cbca0ae461c7fc0b3cab0cb261bdcd2547625e0",
+      "search_pairs": "f2fd62d57d6b864ca0932ce311eadcd51a26d261750ecc2fb1a8a9b429ba3d3f",
+      "senses": "517979331d19303b4bc053c24de18b963081649b40f6c49e604417e10817fee8",
+      "glosses": "bba898201505753a7b7b4c510d813e8ba681aff1d8562a2a64cb01dcb7f76cec",
+      "xrefs": "4142345047a99331fad4a05ee9e3a39174c2ea42f0514413c97c64ece563d8c0",
+      "annotations": "0ecd3d2e0cd5538432897e7eb87d38ebe3899df1976729d8796ace8ac7706574"
+    },
+    "schema_sha256": "d404e05c66ef53d312bfe2bac34e023a744ec9af31a867b6d8a30f50b846c9ac",
+    "sqlite_source_id": "2024-08-13 09:16:08 c9c2ab54ba1f5f46360f1b4f35d849cd3f080e6fc2b6c60e91b16c63f69aalt1"
+  },
+  "runs": {
+    "python_original": [
+      {
+        "seconds": 47.995,
+        "peak_rss_mib": 36.38,
+        "counts": {
+          "entries": 219427,
+          "forms": 234269,
+          "readings": 266493,
+          "senses": 680123,
+          "glosses": 1462231,
+          "annotations": 583165,
+          "xrefs": 38379,
+          "search_pairs": 516989,
+          "entity_codes": 266
+        }
+      },
+      {
+        "seconds": 48.931,
+        "peak_rss_mib": 36.29,
+        "counts": {
+          "entries": 219427,
+          "forms": 234269,
+          "readings": 266493,
+          "senses": 680123,
+          "glosses": 1462231,
+          "annotations": 583165,
+          "xrefs": 38379,
+          "search_pairs": 516989,
+          "entity_codes": 266
+        }
+      },
+      {
+        "seconds": 47.517,
+        "peak_rss_mib": 36.29,
+        "counts": {
+          "entries": 219427,
+          "forms": 234269,
+          "readings": 266493,
+          "senses": 680123,
+          "glosses": 1462231,
+          "annotations": 583165,
+          "xrefs": 38379,
+          "search_pairs": 516989,
+          "entity_codes": 266
+        }
+      }
+    ],
+    "python_batch": [
+      {
+        "seconds": 38.275,
+        "peak_rss_mib": 43.5,
+        "counts": {
+          "entries": 219427,
+          "forms": 234269,
+          "readings": 266493,
+          "senses": 680123,
+          "glosses": 1462231,
+          "annotations": 583165,
+          "xrefs": 38379,
+          "search_pairs": 516989,
+          "entity_codes": 266
+        }
+      },
+      {
+        "seconds": 38.821,
+        "peak_rss_mib": 43.3,
+        "counts": {
+          "entries": 219427,
+          "forms": 234269,
+          "readings": 266493,
+          "senses": 680123,
+          "glosses": 1462231,
+          "annotations": 583165,
+          "xrefs": 38379,
+          "search_pairs": 516989,
+          "entity_codes": 266
+        }
+      },
+      {
+        "seconds": 37.366,
+        "peak_rss_mib": 43.39,
+        "counts": {
+          "entries": 219427,
+          "forms": 234269,
+          "readings": 266493,
+          "senses": 680123,
+          "glosses": 1462231,
+          "annotations": 583165,
+          "xrefs": 38379,
+          "search_pairs": 516989,
+          "entity_codes": 266
+        }
+      }
+    ]
+  },
+  "median": {
+    "python_original": {
+      "seconds": 47.995,
+      "peak_rss_mib": 36.29
+    },
+    "python_batch": {
+      "seconds": 38.275,
+      "peak_rss_mib": 43.39
+    }
+  },
+  "instrumented_profile": {
+    "seconds": 50.954,
+    "peak_rss_mib": 36.57,
+    "counts": {
+      "entries": 219427,
+      "forms": 234269,
+      "readings": 266493,
+      "senses": 680123,
+      "glosses": 1462231,
+      "annotations": 583165,
+      "xrefs": 38379,
+      "search_pairs": 516989,
+      "entity_codes": 266
+    },
+    "phase_seconds": {
+      "create_schema": 0.012,
+      "other_sqlite_execute": 0.056,
+      "insert_sqlite_calls": 14.731,
+      "source_sha256": 0.018,
+      "entry_processing_including_sqlite": 40.758,
+      "create_indexes_and_commit": 0.527,
+      "count_tables": 0.057,
+      "integrity_query_execute": 3.342
+    },
+    "phase_calls": {
+      "create_schema": 1,
+      "other_sqlite_execute": 10,
+      "insert_sqlite_calls": 3703516,
+      "entry_processing_including_sqlite": 219427,
+      "create_indexes_and_commit": 1,
+      "integrity_query_execute": 2
+    },
+    "phase_note": "Instrumented build only; per-call timings include measurement overhead and entry processing includes SQLite calls. Integrity execute excludes cursor fetch."
+  },
+  "capture": null,
+  "run_id": 47839392321,
+  "test_commit": "a812030a475ab4b0f5bef9fe17ce884d604be5bb"
+}
