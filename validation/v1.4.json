@@ -1,0 +1,103 @@
+{
+  "version": "1.4",
+  "date": "2026-12-07",
+  "source_rows": {
+    "JEV": 17908,
+    "Shikken": 3043,
+    "Tomoshi": 7777
+  },
+  "mapping_status": [
+    {
+      "source": "JEV",
+      "method": "ambiguous",
+      "count": 810
+    },
+    {
+      "source": "JEV",
+      "method": "unique_candidate",
+      "count": 16973
+    },
+    {
+      "source": "JEV",
+      "method": "unmatched",
+      "count": 125
+    },
+    {
+      "source": "Shikken",
+      "method": "ambiguous",
+      "count": 72
+    },
+    {
+      "source": "Shikken",
+      "method": "unique_candidate",
+      "count": 2969
+    },
+    {
+      "source": "Shikken",
+      "method": "unmatched",
+      "count": 2
+    },
+    {
+      "source": "Tomoshi",
+      "method": "id_and_form",
+      "count": 7777
+    }
+  ],
+  "priorities": {
+    "dictionary": 17826,
+    "exam": 579
+  },
+  "tiers": [
+    {
+      "kind": "dictionary",
+      "tier": "C",
+      "count": 6405
+    },
+    {
+      "kind": "dictionary",
+      "tier": "D",
+      "count": 10857
+    },
+    {
+      "kind": "dictionary",
+      "tier": "P",
+      "count": 564
+    },
+    {
+      "kind": "exam",
+      "tier": "P",
+      "count": 579
+    }
+  ],
+  "holdout": {
+    "cutoff": "2024-12",
+    "reference": "2026-07",
+    "candidate_pool": 17811,
+    "unique_target": 63,
+    "eligible_target": 50,
+    "resolved_direct_positions": 63,
+    "hits_at_k": {
+      "weighted": {
+        "100": 3,
+        "500": 8,
+        "1000": 11,
+        "3000": 18
+      },
+      "frequency_only": {
+        "100": 0,
+        "500": 0,
+        "1000": 0,
+        "3000": 3
+      }
+    },
+    "limitation": "retrospective diagnostic; contemporary level/frequency snapshots and provisional exam evidence; not prediction"
+  },
+  "master_source_sha256": "ad9781a9f130160b7436964485a0cbba18a6c74eb5a3e802fae46fb8fab68068",
+  "exam_db_sha256": "f87e1963a8499172e042a5afeff732afd56d2fe7cb51f586cacf912695391d98",
+  "frequency_db_sha256": "adb2d5577dd6a5946c8a191702c7d3f469281ab317ff20fd41ff255a590b0897",
+  "reference": "2026-07",
+  "integrity": "ok",
+  "foreign_keys": "ok",
+  "new_local_tests": 5,
+  "failures": 0
+}
