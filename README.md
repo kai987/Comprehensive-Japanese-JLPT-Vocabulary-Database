@@ -42,3 +42,7 @@ python scripts/vocab.py coverage data/processed/dictionary.sqlite data/private/s
 ## V1.4 等级与优先级
 
 本地整合 Tomoshi、JEV、Shikken 与考试证据、BCCWJ 频率代理，生成可追溯学习评分。见 [docs/priority.md](docs/priority.md)、[validation/v1.4.json](validation/v1.4.json)。
+
+## V1.5 中文释义与辨析
+
+保守对齐 Tomoshi 中文源义项，保留原始使用说明及数据许可。见 [docs/chinese.md](docs/chinese.md)、[validation/v1.5.json](validation/v1.5.json)。
