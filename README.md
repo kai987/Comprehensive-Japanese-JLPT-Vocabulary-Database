@@ -1,6 +1,6 @@
 # Comprehensive Japanese JLPT Vocabulary Database
 
-独立的日语词汇数据基础设施。以 N1 为首期学习场景，面向 N1–N5、通用日语、其他学习应用。当前阶段 V1.0：JMdict NG 词汇身份与本地 SQLite 基础设施。
+独立的日语词汇数据基础设施。以 N1 为首期学习场景，面向 N1–N5、通用日语、其他学习应用。当前发布验收阶段 V1.8.5：独立词汇库、IT 日报及 N1 沉浸式陪练共享词汇服务。
 
 ## 快速开始
 
@@ -29,7 +29,7 @@ python scripts/vocab.py coverage data/processed/dictionary.sqlite data/private/s
 
 ## 数据来源及许可
 
-代码沿用仓库 LICENSE；第三方数据不受代码许可证覆盖。JMdict 由 Electronic Dictionary Research and Development Group (EDRDG) 提供：https://www.edrdg.org/jmdict/j_jmdict.html 。原始文件：https://ftp.edrdg.org/pub/Nihongo/JMdict_NG.gz 。使用及分发前应遵循 EDRDG 当前许可、署名及更新要求：https://www.edrdg.org/edrdg/licence.html 。例句、BCCWJ、等级库和考试材料的许可须分别审查。公开仓库只保存代码、合成测试、文档和汇总验证指标；不公开第三方原始/派生数据或试题。当前无自动发布、部署或数据再分发流程。
+代码沿用仓库 LICENSE；第三方数据不受代码许可证覆盖。JMdict 由 Electronic Dictionary Research and Development Group (EDRDG) 提供：https://www.edrdg.org/jmdict/j_jmdict.html 。原始文件：https://ftp.edrdg.org/pub/Nihongo/JMdict_NG.gz 。使用及分发前应遵循 EDRDG 当前许可、署名及更新要求：https://www.edrdg.org/edrdg/licence.html 。例句、BCCWJ、等级库和考试材料的许可须分别审查。公开仓库只保存代码、合成测试、文档和汇总验证指标；不公开第三方原始/派生数据或试题。公开 Pages 仅发布经许可白名单与完整性核验的词汇分片；本地研究数据仍不公开。
 
 ## V1.2 BCCWJ 词频侧库
 
@@ -54,3 +54,9 @@ python scripts/vocab.py coverage data/processed/dictionary.sqlite data/private/s
 ## V1.7 智能复习与数据更新
 
 浏览器 IndexedDB 学习历史、FSRS-6 复习、备份合并、保守词条版本迁移、数据库快照对比和考试审核迁移。见 [V1.7 使用及维护说明](docs/v1.7-study.md)。
+
+## V1.8 跨项目共享词汇服务
+
+[词汇数据库](https://kai987.github.io/Comprehensive-Japanese-JLPT-Vocabulary-Database/) · [IT 日报](https://kai987.github.io/japan-it-ai-daily/) · [N1 陪练](https://kai987.github.io/Japanese-N1-Immersive-Sparring-Partner/)
+
+共享 SDK 固定源码版本，按需读取经校验的公开词库。参见 [SDK](docs/shared-sdk.md)、[联合词汇身份](docs/cross-project-registry.md)、[统一复习](docs/shared-review.md) 与 [联合验收](docs/cross-project-acceptance.md)。
