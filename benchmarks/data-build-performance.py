@@ -4,7 +4,7 @@ All logical SQLite rows, schemas, status summaries and public shard bytes must m
 import argparse, hashlib, json, resource, shutil, statistics, subprocess, sys, time
 from pathlib import Path
 
-BASELINE='4262fa0dbd12f43b06e5f18fecdd43e0e9d3f6e1'
+BASELINE='860c976cc4887df6e5f0d2f429ce486ffc1384b1'
 SOURCE_SHA='18bcfffb78a3d3d00b2d54280aa9569bceb712dd251e4cf1b0214f03c392df66'
 EXAMPLES_SHA='0c27a0f4e78d48dc5951664859caf95e7ed8ac51f764497b86305f94e0d89d20'
 ENTRIES=219427

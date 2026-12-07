@@ -5,6 +5,7 @@ import unicodedata
 from lxml import etree as ET
 import tempfile
 import unittest
+from contextlib import closing
 from pathlib import Path
 from scripts import vocab
 
@@ -59,6 +60,40 @@ class TestVocabulary(unittest.TestCase):
     def test_invalid_batch_limit(self):
         for limit in (0,-1,True,1.5):
             with self.assertRaises(ValueError):vocab.build(self.source,self.root/'invalid.sqlite',batch_rows=limit)
+        self.assertFalse((self.root/'invalid.sqlite').exists())
+    def test_process_builder_matches_serial_at_batch_boundaries(self):
+        def contents(path):
+            with closing(vocab.connect(path)) as db:
+                return (list(db.execute("SELECT type,name,tbl_name,sql FROM sqlite_master ORDER BY type,name")),
+                        {t:list(db.execute('SELECT * FROM '+t+' ORDER BY rowid')) for t,_ in vocab.INSERT_TABLES})
+        expected=contents(self.output)
+        for limit in (1,7,20000):
+            other=self.root/f'process-{limit}.sqlite'
+            self.assertEqual(vocab.build(self.source,other,3,batch_rows=limit,workers=2)['entries'],3)
+            self.assertEqual(contents(other),expected)
+        self.assertFalse(list(self.root.glob('*.sqlite.tmp*')))
+    def test_process_writer_failure_preserves_existing_database(self):
+        before=vocab.digest(self.output)
+        bad=self.root/'bad-process.gz'
+        with gzip.open(bad,'wb') as f:f.write(XML.replace('<ent_seq>3</ent_seq>','<ent_seq>1</ent_seq>').encode())
+        with self.assertRaises(sqlite3.IntegrityError):
+            vocab.build(bad,self.output,replace=True,batch_rows=2,workers=2)
+        self.assertEqual(vocab.digest(self.output),before)
+        self.assertFalse(list(self.root.glob('*.sqlite.tmp*')))
+    def test_process_parser_failure_and_count_mismatch(self):
+        before=vocab.digest(self.output)
+        bad=self.root/'bad-parser.gz'
+        with gzip.open(bad,'wb') as f:f.write(XML.replace('<re_restr>甲</re_restr>','<re_restr>無</re_restr>').encode())
+        with self.assertRaisesRegex(ValueError,'invalid reading restriction'):
+            vocab.build(bad,self.output,replace=True,batch_rows=2,workers=2)
+        with self.assertRaisesRegex(ValueError,'entry count mismatch'):
+            vocab.build(self.source,self.output,99,True,workers=2)
+        self.assertEqual(vocab.digest(self.output),before)
+        self.assertFalse(list(self.root.glob('*.sqlite.tmp*')))
+    def test_invalid_workers(self):
+        for n in (0,3,True):
+            with self.assertRaisesRegex(ValueError,'workers'):
+                vocab.build(self.source,self.root/'invalid.sqlite',workers=n)
         self.assertFalse((self.root/'invalid.sqlite').exists())
     def test_cached_normalization_matches_old_algorithm(self):
         for text in (' ｶﾒﾗ ','ガッツ','𠮷','ヴヷヶ','は\u3099','漢字ABC','\u3000',''):

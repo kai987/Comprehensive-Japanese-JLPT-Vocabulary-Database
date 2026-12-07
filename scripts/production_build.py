@@ -33,7 +33,7 @@ def build(source,tomoshi,work,output,producer,*,workers=None,expected_entries=No
         stage=Path(stage);chinese=stage/'chinese.sqlite';public=stage/'public'
         def measured(name,fn,*args,**kwargs):
             t=time.perf_counter();result=fn(*args,**kwargs);phase[name]=time.perf_counter()-t;return result
-        master_counts=measured('master_build',vocab.build,source/'JMdict_NG.gz',master,expected_entries,replace=True)
+        master_counts=measured('master_build',vocab.build,source/'JMdict_NG.gz',master,expected_entries,replace=True,workers=workers)
         t=time.perf_counter()
         if workers==2:
             # Spawn a separate interpreter, not a fork with inherited SQLite handles.

@@ -2,6 +2,7 @@
 import argparse, csv, gzip, hashlib, json, os, sqlite3, tempfile, unicodedata
 from pathlib import Path
 from functools import lru_cache
+import multiprocessing, queue, traceback
 from lxml import etree as ET
 
 LANG = '{http://www.w3.org/XML/1998/namespace}lang'
@@ -123,40 +124,159 @@ def insert(db,e):
 def stats(db):
     return {t:db.execute(f'SELECT count(*) FROM {t}').fetchone()[0] for t in TABLES}
 
-def build(source,output,expected_entries=None,replace=False,*,batch_rows=DEFAULT_BATCH_ROWS):
+def parse_source(source,writer):
+    """Shared XML parser for serial and process builds; preserves source row order."""
+    with gzip.open(source,'rb') as f:
+        events=entry_events(f)
+        root=None
+        for event,e in events:
+            if root is None:
+                root=e
+                if event!='start' or e.getparent() is not None or e.tag!='JMdict' or e.get('version')!='1.10': raise ValueError('expected JMdict NG 1.10')
+                dtd=e.getroottree().docinfo.internalDTD
+                if dtd is not None:
+                    writer.executemany('INSERT INTO entity_codes VALUES(?,?)',[(x.name,x.content or '') for x in dtd.iterentities()])
+                writer.executemany('INSERT INTO metadata VALUES(?,?)',[('schema_version','1'),('created',e.get('created','')),('xml_version',e.get('version','')),('sha256',digest(source)),('source','JMdict NG / EDRDG'),('source_url','https://www.edrdg.org/jmdict/j_jmdict.html')])
+            if event=='end' and e.tag=='entry':
+                insert(writer,e); e.clear()
+                while e.getprevious() is not None: del e.getparent()[0]
+
+    writer.flush()
+
+def finish_database(db,expected_entries):
+    db.executescript(INDEXES);result=stats(db)
+    if not result['entries'] or (expected_entries is not None and result['entries']!=expected_entries):
+        raise ValueError(f'entry count mismatch: {result}')
+    if db.execute('PRAGMA foreign_key_check').fetchone() or db.execute('PRAGMA integrity_check').fetchone()[0]!='ok':
+        raise ValueError('SQLite integrity failed')
+    db.commit()
+    return result
+
+def open_build_database(temp):
+    db=sqlite3.connect(temp)
+    try:
+        db.executescript(SCHEMA);db.execute('PRAGMA synchronous=OFF')
+        return db
+    except BaseException:
+        db.close();raise
+
+def _consume_batches(temp,items,result,expected_entries):
+    """Single database owner in a spawned interpreter; never publish partial files."""
+    db=None;rows=0;batches=0
+    try:
+        db=open_build_database(temp)
+        while True:
+            batch=items.get()
+            if batch is None:break
+            if len(batch)!=len(INSERT_SQL):raise ValueError('invalid insert batch')
+            for sql,records in zip(INSERT_SQL,batch):
+                if records:db.executemany(sql,records);rows+=len(records)
+            batches+=1
+        counts=finish_database(db,expected_entries)
+        db.close();db=None
+        result.send(('ok',counts,rows,batches))
+    except BaseException as e:
+        if db is not None:db.close()
+        # Send data rather than arbitrary exception objects; preserve the known
+        # validation/constraint error classes on the caller's side.
+        result.send(('error',type(e).__name__,str(e),traceback.format_exc()))
+    finally:result.close()
+
+def _receive_writer(result,worker):
+    if result.poll():return result.recv()
+    if not worker.is_alive():
+        if result.poll():return result.recv()
+        raise RuntimeError(f'SQLite writer exited without a report (exit={worker.exitcode})')
+    return None
+
+def _raise_writer(report):
+    kind,message,detail=report[1:]
+    cls={'IntegrityError':sqlite3.IntegrityError,'OperationalError':sqlite3.OperationalError,
+         'ValueError':ValueError}.get(kind,RuntimeError)
+    raise cls(f'SQLite writer: {message}\n{detail}')
+
+class ProcessInsertBatch(InsertBatch):
+    """At most two queued batches plus the active producer and consumer batches."""
+    def __init__(self,items,result,worker,limit):
+        super().__init__(None,limit)
+        self.items=items;self.result=result;self.worker=worker;self.rows=0;self.batches=0
+    def send(self,value):
+        while True:
+            report=_receive_writer(self.result,self.worker)
+            if report is not None:
+                if report[0]=='error':_raise_writer(report)
+                raise RuntimeError('SQLite writer finished before end of stream')
+            try:self.items.put(value,timeout=.2);return
+            except queue.Full:continue
+    def flush(self):
+        if not self.size:return
+        # The queue's feeder may serialize asynchronously. Transfer ownership,
+        # never mutate or clear lists after putting them onto the queue.
+        self.send(self.buffers)
+        self.rows+=self.size;self.batches+=1
+        self.buffers=[[] for _ in INSERT_SQL];self.size=0
+
+def _build_process(source,temp,expected_entries,batch_rows):
+    ctx=multiprocessing.get_context('spawn')
+    items=ctx.Queue(maxsize=2)
+    receiver,sender=ctx.Pipe(duplex=False)
+    worker=ctx.Process(target=_consume_batches,args=(temp,items,sender,expected_entries))
+    started=False;success=False
+    try:
+        worker.start();started=True;sender.close()
+        writer=ProcessInsertBatch(items,receiver,worker,batch_rows)
+        parse_source(source,writer)
+        writer.send(None)
+        while True:
+            if receiver.poll(.2):
+                report=receiver.recv();break
+            report=_receive_writer(receiver,worker)
+            if report is not None:break
+        if report[0]=='error':_raise_writer(report)
+        if report[0]!='ok':raise RuntimeError('invalid SQLite writer report')
+        _,counts,rows,batches=report
+        worker.join(timeout=10)
+        if worker.is_alive() or worker.exitcode!=0:raise RuntimeError('SQLite writer did not exit successfully')
+        if (rows,batches)!=(writer.rows,writer.batches):raise ValueError('SQLite writer lost batch')
+        # A committed DB is not returned to the caller before successful
+        # completion, count checks, and the independent FK/integrity checks.
+        success=True
+        return counts
+    finally:
+        sender.close();receiver.close()
+        if started:
+            if not success and worker.is_alive():
+                worker.terminate();worker.join(timeout=5)
+                if worker.is_alive():worker.kill()
+            worker.join()
+            worker.close()
+        if not success:items.cancel_join_thread()
+        items.close()
+        if success:items.join_thread()
+
+def build(source,output,expected_entries=None,replace=False,*,batch_rows=DEFAULT_BATCH_ROWS,workers=1):
     source,output=Path(source),Path(output)
-    if source.resolve()==output.resolve(): raise ValueError('source equals output')
-    if output.exists() and not replace: raise FileExistsError(output)
+    if type(workers) is not int or workers not in (1,2):raise ValueError('workers must be 1 or 2')
+    if type(batch_rows) is not int or batch_rows<1:raise ValueError('invalid insert batch size')
+    if source.resolve()==output.resolve():raise ValueError('source equals output')
+    if output.exists() and not replace:raise FileExistsError(output)
     output.parent.mkdir(parents=True,exist_ok=True)
-    fd,temp=tempfile.mkstemp(dir=output.parent,suffix='.sqlite.tmp'); os.close(fd)
+    fd,temp=tempfile.mkstemp(dir=output.parent,suffix='.sqlite.tmp');os.close(fd)
     db=None
     try:
-        db=sqlite3.connect(temp); db.executescript(SCHEMA); db.execute('PRAGMA synchronous=OFF')
-        writer=InsertBatch(db,batch_rows)
-        with gzip.open(source,'rb') as f:
-            events=entry_events(f)
-            root=None
-            for event,e in events:
-                if root is None:
-                    root=e
-                    if event!='start' or e.getparent() is not None or e.tag!='JMdict' or e.get('version')!='1.10': raise ValueError('expected JMdict NG 1.10')
-                    dtd=e.getroottree().docinfo.internalDTD
-                    if dtd is not None:
-                        writer.executemany('INSERT INTO entity_codes VALUES(?,?)',[(x.name,x.content or '') for x in dtd.iterentities()])
-                    writer.executemany('INSERT INTO metadata VALUES(?,?)',[('schema_version','1'),('created',e.get('created','')),('xml_version',e.get('version','')),('sha256',digest(source)),('source','JMdict NG / EDRDG'),('source_url','https://www.edrdg.org/jmdict/j_jmdict.html')])
-                if event=='end' and e.tag=='entry':
-                    insert(writer,e); e.clear()
-                    while e.getprevious() is not None: del e.getparent()[0]
-        writer.flush()
-        db.executescript(INDEXES); result=stats(db)
-        if not result['entries'] or (expected_entries is not None and result['entries']!=expected_entries): raise ValueError(f'entry count mismatch: {result}')
-        if db.execute('PRAGMA foreign_key_check').fetchone() or db.execute('PRAGMA integrity_check').fetchone()[0]!='ok': raise ValueError('SQLite integrity failed')
-        db.commit(); db.close(); db=None
-        if output.exists() and not replace: raise FileExistsError(output)
-        os.replace(temp,output); return result
+        if workers==2:
+            result=_build_process(source,temp,expected_entries,batch_rows)
+        else:
+            db=open_build_database(temp)
+            parse_source(source,InsertBatch(db,batch_rows))
+            result=finish_database(db,expected_entries)
+            db.close();db=None
+        if output.exists() and not replace:raise FileExistsError(output)
+        os.replace(temp,output);return result
     finally:
-        if db is not None: db.close()
-        if os.path.exists(temp): os.unlink(temp)
+        if db is not None:db.close()
+        for suffix in ('','-journal','-wal','-shm'):
+            Path(temp+suffix).unlink(missing_ok=True)
 
 def connect(path):
     return sqlite3.connect(Path(path).resolve().as_uri()+'?mode=ro',uri=True)
@@ -188,12 +308,12 @@ def coverage(db,sample):
 
 def main():
     p=argparse.ArgumentParser(description=__doc__); sub=p.add_subparsers(dest='cmd',required=True)
-    b=sub.add_parser('build'); b.add_argument('source'); b.add_argument('output'); b.add_argument('--expected-entries',type=int); b.add_argument('--replace',action='store_true')
+    b=sub.add_parser('build'); b.add_argument('source'); b.add_argument('output'); b.add_argument('--expected-entries',type=int); b.add_argument('--replace',action='store_true');b.add_argument('--workers',type=int,choices=(1,2),default=1)
     q=sub.add_parser('lookup'); q.add_argument('database'); q.add_argument('form',nargs='?'); q.add_argument('--reading'); q.add_argument('--id',type=int)
     c=sub.add_parser('coverage'); c.add_argument('database'); c.add_argument('sample'); c.add_argument('--expect-c',nargs=2,type=int,metavar=('MATCHED','TOTAL'))
     s=sub.add_parser('stats'); s.add_argument('database')
     a=p.parse_args()
-    if a.cmd=='build': result=build(a.source,a.output,a.expected_entries,a.replace)
+    if a.cmd=='build': result=build(a.source,a.output,a.expected_entries,a.replace,workers=a.workers)
     else:
         with connect(a.database) as db:
             if a.cmd=='lookup':
