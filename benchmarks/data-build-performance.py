@@ -28,7 +28,7 @@ def validate_db(db):
         raise ValueError('database integrity failed')
     return fingerprint(db)
 
-def single(repo,source,tomoshi,work,producer):
+def single(repo,source,tomoshi,work,producer,layer_cache=None):
     sys.path.insert(0,str(repo.resolve()))
     from scripts import vocab,examples,catalog,public_catalog
     from contextlib import closing
@@ -41,7 +41,8 @@ def single(repo,source,tomoshi,work,producer):
         def observe(m,x,z):
             for name,path in [('master',m),('examples',x),('chinese_sidecar',z)]:
                 with closing(sqlite3.connect(path)) as db:evidence[name]=validate_db(db)
-        report=production_build.build(source,tomoshi,work,output,producer,workers=2,expected_entries=ENTRIES,inspect_databases=observe)
+        kwargs={'layer_cache':layer_cache} if layer_cache is not None else {}
+        report=production_build.build(source,tomoshi,work,output,producer,workers=2,expected_entries=ENTRIES,inspect_databases=observe,**kwargs)
         inventory=json.loads((output/public_catalog.INVENTORY).read_text())
         checks=[]
         for _ in range(3):
@@ -53,7 +54,7 @@ def single(repo,source,tomoshi,work,producer):
         evidence.update({'translation_statuses':report['translation_statuses'],'note_statuses':report['note_statuses'],
                          'public_files':inventory['files'],'public_manifest':report['manifest'],
                          'master_counts':report['master_counts'],'example_counts':report['example_counts']})
-        return {'phase_seconds':report['phase_seconds'],'workers':report['workers'],'cache_check_runs_seconds':checks,
+        return {'phase_seconds':report['phase_seconds'],'workers':report['workers'],'cache_check_runs_seconds':checks,'layer_reuse':report.get('layer_reuse'),
                 'peak_process_rss_including_validation_mib':round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss/1024,2),
                 'peak_child_rss_mib':round(resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss/1024,2),
                 'sqlite_source_id':sqlite3.connect(':memory:').execute('select sqlite_source_id()').fetchone()[0],
@@ -104,16 +105,18 @@ def single(repo,source,tomoshi,work,producer):
             'sqlite_source_id':sqlite3.connect(':memory:').execute('select sqlite_source_id()').fetchone()[0],
             'public_summary':seal,'evidence':evidence}
 
-def invoke(root,source,tomoshi,work,producer):
+def invoke(root,source,tomoshi,work,producer,layer_cache=None):
     path=work.with_suffix('.result.json')
-    subprocess.run([sys.executable,__file__,'--single',str(root),str(source),str(tomoshi),str(work),producer,str(path)],check=True)
+    args=[sys.executable,__file__,'--single',str(root),str(source),str(tomoshi),str(work),producer,str(path)]
+    if layer_cache is not None:args.append(str(layer_cache))
+    subprocess.run(args,check=True)
     result=json.loads(path.read_text());path.unlink();shutil.rmtree(work)
     return result
 
 def main():
     if len(sys.argv)>1 and sys.argv[1]=='--single':
-        _,_,root,source,tomoshi,work,producer,out=sys.argv
-        r=single(Path(root),Path(source),Path(tomoshi),Path(work),producer)
+        _,_,root,source,tomoshi,work,producer,out,*cache=sys.argv
+        r=single(Path(root),Path(source),Path(tomoshi),Path(work),producer,Path(cache[0]) if cache else None)
         Path(out).write_text(json.dumps(r,ensure_ascii=False))
         print('Completed',root,json.dumps(r['phase_seconds']),flush=True)
         return
@@ -139,6 +142,25 @@ def main():
             'python':sys.version,'equivalent':equivalent,'different':different,'runs':results,'reduction_percent':changes,
             'public_file_count':len(reference['public_files']),'master':reference['master'],'examples':reference['examples'],
             'chinese_sidecar':reference['chinese_sidecar'],'translation_statuses':reference['translation_statuses'],'note_statuses':reference['note_statuses']}
+    if (a.candidate/'scripts'/'layer_cache.py').is_file() and equivalent:
+        layers=(a.work/'layers').resolve()
+        scenarios={}
+        expected={'seed':{'master':False,'examples':False,'chinese':False},
+                  'warm':{'master':True,'examples':True,'chinese':True},
+                  'partial':{'master':True,'examples':False,'chinese':True}}
+        for scenario in expected:
+            if scenario=='partial':shutil.rmtree(layers/'examples')
+            r=invoke(a.candidate.resolve(),a.source.resolve(),a.tomoshi.resolve(),(a.work/scenario).resolve(),a.candidate_producer,layers)
+            observed=r.pop('evidence')
+            if observed!=reference:
+                raise RuntimeError('layer '+scenario+' output differs: '+str([k for k in reference if reference[k]!=observed.get(k)]))
+            if r['layer_reuse']!=expected[scenario]:raise RuntimeError('unexpected cache reuse: '+scenario)
+            scenarios[scenario]=r
+        report['layer_cache_scenarios']=scenarios
+        report['layer_cache_bytes']={kind:sum(p.stat().st_size for p in (layers/kind).rglob('*') if p.is_file()) for kind in ('master','examples','chinese')}
+        base=results['candidate']['phase_seconds']['cold_build_total']
+        report['layer_cache_reduction_percent']={k:round(100*(base-v['phase_seconds']['cold_build_total'])/base,2) for k,v in scenarios.items()}
+        report['layer_cache_scope']='local content-addressed layers on same runner; includes hashing and SQLite checks; excludes Actions remote cache upload/download; fresh public export every scenario'
     a.output.write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
     print(json.dumps(report,ensure_ascii=False,indent=2))
     if not equivalent:raise RuntimeError('output equivalence failed: '+str(different))
