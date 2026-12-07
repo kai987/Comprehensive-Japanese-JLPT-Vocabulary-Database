@@ -69,7 +69,7 @@ jobs:
       - name: Inspect cache and freshness
         id: inspect
         run: |
-          if python3 scripts/public_catalog.py check "$CATALOG_DIR" "$PRODUCER"; then
+          if python3 scripts/public_catalog.py check "$CATALOG_DIR" "$PRODUCER" > "$RUNNER_TEMP/catalog-summary.json"; then
             echo "reuse=true" >> "$GITHUB_OUTPUT"
             echo "Catalog cache HIT: no source download or SQLite rebuild"
           else
@@ -136,8 +136,9 @@ jobs:
         with:
           path: ${{ env.SOURCE_DIR }}/edrdg-pair
           key: edrdg-ng-pair-v1-${{ runner.os }}-${{ github.run_id }}-${{ github.run_attempt }}
-      - name: Recheck catalog integrity
-        run: python3 scripts/public_catalog.py check "$CATALOG_DIR" "$PRODUCER"
+      - name: Check newly built or recovered catalog integrity
+        if: steps.inspect.outputs.reuse != 'true'
+        run: python3 scripts/public_catalog.py check "$CATALOG_DIR" "$PRODUCER" > "$RUNNER_TEMP/catalog-summary.json"
       - name: Save verified Tomoshi archive
         if: steps.inspect.outputs.reuse != 'true' && steps.acquire.outputs.ready == 'true' && steps.tomoshi.outputs.cache-hit != 'true'
         uses: actions/cache/save@v4
@@ -163,7 +164,7 @@ jobs:
       - name: Catalog summary
         run: |
           echo "## Catalog reuse: ${{ steps.inspect.outputs.reuse }}" >> "$GITHUB_STEP_SUMMARY"
-          python3 scripts/public_catalog.py check "$CATALOG_DIR" "$PRODUCER" >> "$GITHUB_STEP_SUMMARY"
+          cat "$RUNNER_TEMP/catalog-summary.json" >> "$GITHUB_STEP_SUMMARY"
   frontend:
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ubuntu-latest

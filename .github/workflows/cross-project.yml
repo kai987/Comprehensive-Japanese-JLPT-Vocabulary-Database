@@ -105,15 +105,28 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          for pair in "japan-it-ai-daily:$(git -C consumer-it rev-parse HEAD)" "Japanese-N1-Immersive-Sparring-Partner:$(git -C consumer-n1 rev-parse HEAD)"; do
-            repo="kai987/${pair%%:*}"; sha="${pair#*:}"
-            ready=false
-            for i in $(seq 1 30); do
-              if gh api "/repos/$repo/actions/runs?head_sha=$sha&event=push" --jq '.workflow_runs[] | select(.status == "completed" and .conclusion == "success" and (.name | test("Deploy .*GitHub Pages"))) | .id' | grep -q .; then ready=true; break; fi
-              sleep 10
+          # Both pinned releases are independent. Poll concurrently with a bounded
+          # deadline and request timeout; neither may bypass successful deployment.
+          verify_release() {
+            local repo="$1" sha="$2" deadline=$((SECONDS + 300)) result
+            while (( SECONDS < deadline )); do
+              if result=$(timeout 15s gh api "/repos/$repo/actions/runs?head_sha=$sha&event=push" --jq '.workflow_runs[] | select(.status == "completed" and .conclusion == "success" and (.name | test("Deploy .*GitHub Pages"))) | .id') && [[ -n "$result" ]]; then
+                echo "Release verified: $repo $sha"
+                return 0
+              fi
+              sleep 5
             done
-            test "$ready" = true || { echo "Release not verified: $repo $sha"; exit 1; }
-          done
+            echo "::error::Release not verified: $repo $sha"
+            return 1
+          }
+          verify_release kai987/japan-it-ai-daily "$(git -C consumer-it rev-parse HEAD)" &
+          it_pid=$!
+          verify_release kai987/Japanese-N1-Immersive-Sparring-Partner "$(git -C consumer-n1 rev-parse HEAD)" &
+          n1_pid=$!
+          status=0
+          wait "$it_pid" || status=1
+          wait "$n1_pid" || status=1
+          exit "$status"
       - name: Actual online lookup, shared review and isolated backup acceptance
         run: |
           node integration/live-smoke.mjs "$RUNNER_TEMP/registry"
