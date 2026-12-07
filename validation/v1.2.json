@@ -1,0 +1,126 @@
+{
+  "version": "1.2",
+  "date": "2026-12-07",
+  "sources": {
+    "LUW": {
+      "records": 2434721,
+      "total_frequency": 83308386,
+      "incomplete": 14,
+      "sha256": "924e9a93e63a194e5adeacb151811032a76cb0e4f50879dad81fbb0aa59ee4e4",
+      "columns": 80
+    },
+    "SUW": {
+      "records": 185136,
+      "total_frequency": 104612418,
+      "incomplete": 0,
+      "sha256": "06c642e6e4ffdeadd4d76ea7497615992dc913207f8502ee43277a60a64e8183",
+      "columns": 80
+    }
+  },
+  "integrity": "ok",
+  "foreign_keys": "ok",
+  "new_local_tests": 5,
+  "failures": 0,
+  "sample_sha256": "6df1c4a89e2dc1e0c2f854a2da0b723be1a1ebeede24da16ea9f7d4f3163b4fb",
+  "coverage_strict": {
+    "LUW": {
+      "A": {
+        "total": 514,
+        "primary": 436,
+        "alias": 65,
+        "missing": 13,
+        "multiple": 68
+      },
+      "B": {
+        "total": 524,
+        "primary": 445,
+        "alias": 66,
+        "missing": 13,
+        "multiple": 68
+      },
+      "C": {
+        "total": 579,
+        "primary": 489,
+        "alias": 75,
+        "missing": 15,
+        "multiple": 82
+      }
+    },
+    "SUW": {
+      "A": {
+        "total": 514,
+        "primary": 422,
+        "alias": 62,
+        "missing": 30,
+        "multiple": 13
+      },
+      "B": {
+        "total": 524,
+        "primary": 431,
+        "alias": 62,
+        "missing": 31,
+        "multiple": 13
+      },
+      "C": {
+        "total": 579,
+        "primary": 474,
+        "alias": 69,
+        "missing": 36,
+        "multiple": 19
+      }
+    }
+  },
+  "coverage_normalized": {
+    "LUW": {
+      "A": {
+        "total": 514,
+        "primary": 440,
+        "alias": 62,
+        "missing": 12,
+        "multiple": 89
+      },
+      "B": {
+        "total": 524,
+        "primary": 449,
+        "alias": 63,
+        "missing": 12,
+        "multiple": 89
+      },
+      "C": {
+        "total": 579,
+        "primary": 494,
+        "alias": 72,
+        "missing": 13,
+        "multiple": 105
+      }
+    },
+    "SUW": {
+      "A": {
+        "total": 514,
+        "primary": 429,
+        "alias": 58,
+        "missing": 27,
+        "multiple": 120
+      },
+      "B": {
+        "total": 524,
+        "primary": 438,
+        "alias": 58,
+        "missing": 28,
+        "multiple": 123
+      },
+      "C": {
+        "total": 579,
+        "primary": 481,
+        "alias": 65,
+        "missing": 33,
+        "multiple": 136
+      }
+    }
+  },
+  "legacy_word_status_comparison": {
+    "LUW_differences": 0,
+    "SUW_differences": 0
+  },
+  "limitations": "Candidate matches only; POS and sense not established. Strict form uses the fixed prior alias list; normalized form results are a different measure. LUW and SUW must never be summed. No corpus redistribution."
+}

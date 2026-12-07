@@ -30,3 +30,7 @@ python scripts/vocab.py coverage data/processed/dictionary.sqlite data/private/s
 ## 数据来源及许可
 
 代码沿用仓库 LICENSE；第三方数据不受代码许可证覆盖。JMdict 由 Electronic Dictionary Research and Development Group (EDRDG) 提供：https://www.edrdg.org/jmdict/j_jmdict.html 。原始文件：https://ftp.edrdg.org/pub/Nihongo/JMdict_NG.gz 。使用及分发前应遵循 EDRDG 当前许可、署名及更新要求：https://www.edrdg.org/edrdg/licence.html 。例句、BCCWJ、等级库和考试材料的许可须分别审查。公开仓库只保存代码、合成测试、文档和汇总验证指标；不公开第三方原始/派生数据或试题。当前无自动发布、部署或数据再分发流程。
+
+## V1.2 BCCWJ 词频侧库
+
+已实现 LUW/SUW 独立本地导入、词条候选查询及固定样本回归；使用方法见 [docs/frequencies.md](docs/frequencies.md)，验收见 [validation/v1.2.json](validation/v1.2.json)。不公开语料库数据。
