@@ -3,9 +3,11 @@ import argparse,hashlib,json,shutil,tarfile,tempfile,zipfile
 from pathlib import Path,PurePosixPath
 try:
     from .kana_index import collect_kana,shard_name
+    from .pos_index import entry_groups,write_pos_index
     from .public_catalog import seal,check,MAX_BYTES,require,hash_file
 except ImportError:
     from kana_index import collect_kana,shard_name
+    from pos_index import entry_groups,write_pos_index
     from public_catalog import seal,check,MAX_BYTES,require,hash_file
 
 # From the successful deployment log and Actions artifact API (2026-12-07).
@@ -45,11 +47,12 @@ def reindex(root,producer,today=None):
     p=root/'manifest.json';m=json.loads(p.read_text(encoding='utf-8'))
     require(m.get('mode')=='public' and m.get('version')==SEED_VERSION and m.get('snapshot')==SEED_SNAPSHOT and m.get('created')=='2026-12-07','wrong recovery snapshot')
     require(all(m.get(k)==v for k,v in SEED_COUNTS.items()),'wrong seed counts')
-    old=root/SEED_VERSION; levels={}; seen=set()
+    old=root/SEED_VERSION; levels={}; pos_tags={}; seen=set()
     def pairs():
         for path in sorted((old/'entries').glob('*.json')):
             for row in json.loads(path.read_text(encoding='utf-8')):
                 eid=row['id'];require(eid not in seen,'duplicate entry');seen.add(eid)
+                pos_tags[eid]=entry_groups(row)
                 tags=row.get('levels',[]);require(len(tags)<=1,'ambiguous public level')
                 if tags:levels[eid]=tags[0]['level']
                 for pair in row['pairs']:yield eid,pair['form'],pair['reading']
@@ -57,12 +60,13 @@ def reindex(root,producer,today=None):
     require(len(seen)==m['entries'],'seed entry count mismatch')
     require({r[0] for rows in index.values() for r in rows}==seen,'kana coverage mismatch')
     require(len(levels)==m['levelCount'],'seed level count mismatch')
-    new=hashlib.sha256((SEED_VERSION+':kana-recovery:'+producer).encode()).hexdigest()[:20]
+    new=hashlib.sha256((SEED_VERSION+':kana-pos-recovery:'+producer).encode()).hexdigest()[:20]
     dest=root/new;old.rename(dest);(dest/'kana').mkdir()
     for g,rows in index.items():dump(dest/'kana'/shard_name(g),[(*r,levels.get(r[0],'')) for r in rows])
-    m.update(version=new,kanaIndex=True,kanaCounts={g:len(rows) for g,rows in index.items()},
+    pos_counts=write_pos_index(dest,index,pos_tags,levels)
+    m.update(version=new,posIndex=True,posCounts=pos_counts,kanaIndex=True,kanaCounts={g:len(rows) for g,rows in index.items()},
              recovery={'kind':'previous-public-artifact','run_id':SEED_RUN,'artifact_id':SEED_ARTIFACT,'original_version':SEED_VERSION,'artifact_sha256':SEED_DIGEST},
-             modifications=m['modifications']+' Added gojuon browsing index from existing valid reading/form pairs; original snapshot unchanged.')
+             modifications=m['modifications']+' Added gojuon and POS browsing indices from existing valid reading/form pairs and source sense codes; original snapshot unchanged.')
     dump(p,m)
     return seal(root,producer,today)
 

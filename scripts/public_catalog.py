@@ -7,8 +7,10 @@ from datetime import date
 from pathlib import Path
 try:
     from .kana_index import GROUPS, group_for, shard_name
+    from .pos_index import POS_KEYS,entry_groups
 except ImportError:
     from kana_index import GROUPS, group_for, shard_name
+    from pos_index import POS_KEYS,entry_groups
 
 MIN_COUNTS={'entries':200000,'levelCount':7000,'chineseCount':190000,'exampleCount':25000}
 MAX_AGE_DAYS=31
@@ -51,12 +53,17 @@ def manifest(root,today=None):
     require(isinstance(counts,dict) and set(counts)==set(GROUPS),'invalid kana groups')
     require(all(natural(n) and n<=m['entries'] for n in counts.values()),'invalid kana counts')
     require(sum(counts.values())>=m['entries'],'insufficient kana rows')
+    require(m.get('posIndex') is True,'POS index missing')
+    pc=m.get('posCounts')
+    require(isinstance(pc,dict) and set(pc)==set(POS_KEYS),'invalid POS groups')
+    require(all(natural(n) and n<=m['entries'] for n in pc.values()) and pc['all']==m['entries'],'invalid POS counts')
     return m
 
 def file_inventory(root,m):
     version=m['version'];files={};total=0
-    dirs={version,*[f'{version}/{k}' for k in ('entries','search','levels','kana')]}
+    dirs={version,*[f'{version}/{k}' for k in ('entries','search','levels','kana','pos')]}
     kana_files={f'{version}/kana/{shard_name(g)}' for g in GROUPS}
+    pos_files={f'{version}/pos/{g}.json' for g in POS_KEYS}
     for p in sorted(root.rglob('*')):
         rel=p.relative_to(root).as_posix()
         require(not p.is_symlink(),f'symlink not allowed: {rel}')
@@ -64,14 +71,14 @@ def file_inventory(root,m):
             require(rel in dirs,f'unexpected directory: {rel}');continue
         require(p.is_file(),f'not a regular file: {rel}')
         if rel==INVENTORY:continue
-        allowed=(rel=='manifest.json' or rel in kana_files or
+        allowed=(rel=='manifest.json' or rel in kana_files or rel in pos_files or
                  re.fullmatch(re.escape(version)+r'/levels/N[1-5]\.json',rel) is not None)
         for directory,limit in [('entries',1024),('search',256)]:
             match=re.fullmatch(re.escape(version)+rf'/{directory}/(0|[1-9][0-9]*)\.json',rel)
             if match and int(match[1])<limit:allowed=True
         require(allowed,f'unexpected public file: {rel}')
         info=hash_file(p);files[rel]=info;total+=info['bytes']
-    require('manifest.json' in files and kana_files<=files.keys(),'missing required catalog files')
+    require('manifest.json' in files and (kana_files|pos_files)<=files.keys(),'missing required catalog files')
     require(any(k.startswith(version+'/entries/') for k in files),'missing entries')
     require(any(k.startswith(version+'/search/') for k in files),'missing search index')
     require(all(f'{version}/levels/N{i}.json' in files for i in range(1,6)),'missing level index')
@@ -81,6 +88,7 @@ def file_inventory(root,m):
 def validate_rows(root,m,files):
     # Full structural check on a fresh build. Restored artifacts are checked by SHA-256.
     version=m['version'];ids=set();tagged=chinese=examples=0
+    expected={g:set() for g in POS_KEYS}; canonical={}; ordered=[]
     for rel in files:
         if not rel.startswith(version+'/entries/'):continue
         rows=read_json(root/rel);require(isinstance(rows,list),'entry shard must be an array')
@@ -92,6 +100,8 @@ def validate_rows(root,m,files):
             ids.add(eid)
             for k in ('forms','readings','pairs','senses'):
                 require(isinstance(r.get(k),list),f'missing entry field: {k}')
+            expected['all'].add(eid)
+            for g in entry_groups(r):expected[g].add(eid)
             tagged+=bool(r.get('levels'));chinese+=bool(r.get('translations'));examples+=bool(r.get('examples'))
     require(len(ids)==m['entries'],'entry count mismatch')
     require((tagged,chinese,examples)==(m['levelCount'],m['chineseCount'],m['exampleCount']),'entry feature count mismatch')
@@ -105,8 +115,14 @@ def validate_rows(root,m,files):
             require(all(isinstance(x,str) for x in row[1:]) and bool(row[2]) and group_for(row[2])==group,'invalid kana reading')
             require(row[3] in ('','N1','N2','N3','N4','N5'),'invalid level tag')
             seen.add(row[0])
+            if row[0] not in canonical:
+                canonical[row[0]]=row;ordered.append(row[0])
         covered.update(seen)
     require(covered==ids,'kana index does not cover dictionary')
+    for g in POS_KEYS:
+        rows=read_json(root/version/'pos'/f'{g}.json')
+        wanted=[canonical[eid] for eid in ordered if eid in expected[g]]
+        require(isinstance(rows,list) and len(rows)==m['posCounts'][g] and rows==wanted,f'POS index membership/order mismatch: {g}')
 
 def producer_valid(producer):
     require(re.fullmatch(r'[0-9a-f]{64}',producer) is not None,'invalid producer fingerprint')

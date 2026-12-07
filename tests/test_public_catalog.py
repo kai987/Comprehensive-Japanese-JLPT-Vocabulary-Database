@@ -4,18 +4,20 @@ from datetime import date,timedelta
 from unittest.mock import patch
 from scripts import public_catalog as pc
 from scripts.kana_index import GROUPS,shard_name
+from scripts.pos_index import POS_KEYS
 
 class PublicCatalogTests(unittest.TestCase):
     def setUp(self):
         self.tmp=tempfile.TemporaryDirectory();self.addCleanup(self.tmp.cleanup)
         self.root=Path(self.tmp.name)/'catalog';self.root.mkdir()
         self.today=date(2026,12,7);self.producer='a'*64;self.version='b'*20
-        self.m={'mode':'public','snapshot':'c'*64,'version':self.version,'created':self.today.isoformat(),'entries':1,'levelCount':1,'chineseCount':1,'exampleCount':1,'sources':sorted(pc.SOURCES),'kanaIndex':True,'kanaCounts':{g:int(g=='か') for g in GROUPS}}
+        self.m={'mode':'public','snapshot':'c'*64,'version':self.version,'created':self.today.isoformat(),'entries':1,'levelCount':1,'chineseCount':1,'exampleCount':1,'sources':sorted(pc.SOURCES),'kanaIndex':True,'kanaCounts':{g:int(g=='か') for g in GROUPS},'posIndex':True,'posCounts':{g:int(g in ('all','other')) for g in POS_KEYS}}
         self.write('manifest.json',self.m)
         self.write(self.version+'/entries/1.json',[{'id':1,'forms':['紙'],'readings':['かみ'],'pairs':[{'form':'紙','reading':'かみ'}],'senses':[],'levels':[{'level':'N1'}],'translations':[{}],'examples':[{}]}])
         self.write(self.version+'/search/1.json',[['かみ',1,'紙','かみ','かみ','N1']])
         for i in range(1,6):self.write(self.version+f'/levels/N{i}.json',[[1,'紙','かみ']] if i==1 else [])
         for g in GROUPS:self.write(self.version+'/kana/'+shard_name(g),[[1,'紙','かみ','N1']] if g=='か' else [])
+        for g in POS_KEYS:self.write(self.version+'/pos/'+g+'.json',[[1,'紙','かみ','N1']] if g in ('all','other') else [])
         self.limits=patch.object(pc,'MIN_COUNTS',{k:1 for k in pc.MIN_COUNTS});self.limits.start();self.addCleanup(self.limits.stop)
     def write(self,path,value):
         p=self.root/path;p.parent.mkdir(parents=True,exist_ok=True);p.write_text(json.dumps(value,ensure_ascii=False),encoding='utf-8')
@@ -48,3 +50,7 @@ class PublicCatalogTests(unittest.TestCase):
     def test_shell_syntax(self):
         script=Path(__file__).resolve().parents[1]/'scripts'/'build_public_catalog.sh'
         subprocess.run(['bash','-n',str(script)],check=True)
+
+    def test_wrong_pos_membership_rejected(self):
+        self.write(self.version+'/pos/noun.json',[[1,'紙','かみ','N1']])
+        with self.assertRaisesRegex(ValueError,'POS index membership/order mismatch'):self.seal()
