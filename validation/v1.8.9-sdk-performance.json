@@ -1,0 +1,111 @@
+{
+  "schema": 1,
+  "run": 47830592178,
+  "artifact": 16065316092,
+  "artifactZipSha256": "f5d71a021b957aadbfa8ae2a9d2192282ede1a4767939f339d6a5c040a2a85c3",
+  "baselineCommit": "3a690b03d3636636c7ff57d55be4f180f1c395d1",
+  "optimizedCommit": "813b342f11f5ac206bfa7ead5c9a2ecbdcdade06",
+  "snapshot": "18bcfffb78a3d3d00b2d54280aa9569bceb712dd251e4cf1b0214f03c392df66",
+  "catalogVersion": "834854b66761feeff3bc",
+  "occurrences": 4125,
+  "distinctQueries": 1515,
+  "referenceChecks": 1230,
+  "lexicalCases": 294,
+  "repetitions": 3,
+  "matchedOutputs": true,
+  "environment": {
+    "node": "v24.22.3",
+    "platform": "linux",
+    "arch": "x64"
+  },
+  "metrics": {
+    "batch": {
+      "baseline": {
+        "medianMs": 4912.7,
+        "requests": 1414,
+        "bytes": 348599140,
+        "allMs": [
+          5460.52,
+          4909.09,
+          4912.7
+        ]
+      },
+      "optimized": {
+        "medianMs": 3732.21,
+        "requests": 930,
+        "bytes": 212040016,
+        "allMs": [
+          3771.13,
+          3732.21,
+          3703.14
+        ]
+      }
+    },
+    "warm": {
+      "baseline": {
+        "medianMs": 298.87,
+        "requests": 0,
+        "bytes": 0,
+        "allMs": [
+          298.62,
+          311.18,
+          298.87
+        ]
+      },
+      "optimized": {
+        "medianMs": 0.42,
+        "requests": 0,
+        "bytes": 0,
+        "allMs": [
+          0.42,
+          0.4,
+          0.51
+        ]
+      }
+    },
+    "references": {
+      "baseline": {
+        "medianMs": 2351.38,
+        "requests": 480,
+        "bytes": 226445124,
+        "allMs": [
+          2351.38,
+          2306.76,
+          2357.4
+        ]
+      },
+      "optimized": {
+        "medianMs": 2426.65,
+        "requests": 480,
+        "bytes": 226445124,
+        "allMs": [
+          2444.57,
+          2350.6,
+          2426.65
+        ]
+      }
+    },
+    "lexical": {
+      "baseline": {
+        "medianMs": 2947.35,
+        "requests": 626,
+        "bytes": 213051030,
+        "allMs": [
+          2947.35,
+          2937.76,
+          2952.18
+        ]
+      },
+      "optimized": {
+        "medianMs": 2776.08,
+        "requests": 626,
+        "bytes": 213051030,
+        "allMs": [
+          2832.33,
+          2776.08,
+          2693.05
+        ]
+      }
+    }
+  }
+}
