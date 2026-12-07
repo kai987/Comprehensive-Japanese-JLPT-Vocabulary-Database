@@ -175,6 +175,26 @@ def lookup(db,eid):
     for r in notes: r['data']=json.loads(r.pop('source_json'))
     return {'ent_seq':eid,'translations':translations,'notes':notes,'warning':'source-derived, not independently reviewed; example translations not aligned'}
 
+def lookup_many(db,ids):
+    """Public export only: group two sidecar queries by entry, preserving lookup order."""
+    ids=tuple(ids)
+    if not ids:return {}
+    if len(ids)>512 or len(set(ids))!=len(ids) or any(type(i) is not int for i in ids):
+        raise ValueError('invalid lookup batch IDs')
+    placeholder=','.join('?' for _ in ids)
+    result={}
+    def add(sql,kind,raw_key,decoded_key):
+        cur=db.execute(sql.format(placeholder),ids)
+        keys=[x[0] for x in cur.description[1:]]
+        for row in cur:
+            eid=row[0]
+            item=dict(zip(keys,row[1:]))
+            item[decoded_key]=json.loads(item.pop(raw_key))
+            result.setdefault(eid,{'translations':[],'notes':[]})[kind].append(item)
+    add("SELECT l.ent_seq,t.master_sense,t.glosses_json,t.review_status,t.source_id,t.source_sense FROM translations t JOIN entry_links l USING(source_id) WHERE l.ent_seq IN ({}) AND t.status='aligned_candidate' ORDER BY l.ent_seq,t.master_sense,l.rowid,t.rowid",'translations','glosses_json','glosses')
+    add("SELECT DISTINCT l.ent_seq,n.id,n.source_table,n.source_key,n.locale,n.source_json,n.review_status FROM notes n JOIN note_links l ON n.id=l.note_id WHERE l.ent_seq IN ({}) ORDER BY l.ent_seq,n.source_table,n.id",'notes','source_json','data')
+    return result
+
 def main():
     p=argparse.ArgumentParser(description=__doc__); s=p.add_subparsers(dest='cmd',required=True); b=s.add_parser('build')
     for k in ('master','tomoshi','exam_db','output'): b.add_argument(k)

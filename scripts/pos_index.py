@@ -15,7 +15,7 @@ POS_KEYS=('all',*POS_GROUPS)
 def groups_for(codes):
     """Union across senses, not a claim about every reading or sense."""
     groups=set()
-    for raw in codes:
+    for raw in set(codes):
         code=raw.strip('&;')
         if code in ('n','n-adv','n-pr','n-pref','n-suf','n-t'):groups.add('noun')
         if code in ('n-adv','adv','adv-to'):groups.add('adverb')

@@ -4,7 +4,8 @@ from urllib.request import urlopen, Request
 from urllib.error import HTTPError
 from contextlib import closing
 from http.server import ThreadingHTTPServer
-from scripts.catalog import Catalog, export, handler
+from scripts.catalog import Catalog, export, handler, base_entry, base_entries, example_rows, example_rows_many, example_query
+from scripts import chinese
 
 class CatalogTests(unittest.TestCase):
     def setUp(self):
@@ -24,6 +25,56 @@ class CatalogTests(unittest.TestCase):
         self.assertEqual(m['posCounts']['all'],2);self.assertEqual(m['posCounts']['noun'],1)
         self.assertEqual(json.loads((out/m['version']/'pos/noun.json').read_text())[0][:3],[1,'甲','こう'])
         with self.assertRaises(ValueError):c.browse('all',pos='../secret')
+    def test_batched_base_entries_and_query_count(self):
+        with closing(sqlite3.connect(self.master)) as db:
+            db.executescript("""CREATE INDEX annotations_entry ON annotations(ent_seq,scope,ordinal);
+              INSERT INTO senses VALUES(1,2);
+              INSERT INTO glosses VALUES(1,1,2,'ger',NULL,'ignored'),(1,2,1,'jpn',NULL,'二');
+              INSERT INTO annotations VALUES(1,'sense',1,'misc','a'),(1,'sense',1,'misc','b'),(1,'sense',2,'stagk','甲'),(1,'sense',2,'dial','c');
+            """)
+            expected=[base_entry(db,i) for i in (2,1)]
+            sql=[];db.set_trace_callback(sql.append)
+            actual=list(base_entries(db,(2,1)))
+            db.set_trace_callback(None)
+            self.assertEqual(actual,expected)
+            self.assertEqual(len(sql),6)
+            self.assertEqual(actual[1]['senses'][1]['pos'],['n'])
+            self.assertEqual(actual[1]['senses'][0]['notes'],['a','b'])
+            self.assertEqual(list(base_entries(db,())),[])
+            for ids in ((1,1),('1',),tuple(range(513))):
+                with self.assertRaises(ValueError):list(base_entries(db,ids))
+    def test_batched_examples_ng_and_legacy(self):
+        for legacy in (False,True):
+            with closing(sqlite3.connect(':memory:')) as db:
+                if legacy:
+                    db.executescript("""CREATE TABLE examples(example_id INTEGER PRIMARY KEY,source_type,source_id,ja,en);
+                      CREATE TABLE sense_examples(ent_seq,master_sense,ordinal,example_id,target,status);
+                      INSERT INTO examples VALUES(1,'tat','1','甲','one'),(2,'tat','2','乙','two');
+                      INSERT INTO sense_examples VALUES(1,1,1,1,'甲','aligned'),(1,1,2,2,'乙','aligned'),(2,1,1,2,'乙','ambiguous');""")
+                else:
+                    db.executescript("""CREATE TABLE examples(id INTEGER PRIMARY KEY,source_type,source_id,japanese,english);
+                      CREATE TABLE sense_examples(ent_seq,master_sense,ordinal,example_id,ex_text,alignment);
+                      INSERT INTO examples VALUES(1,'tat','1','甲','one'),(2,'tat','2','乙','two');
+                      INSERT INTO sense_examples VALUES(1,1,1,1,'甲','aligned'),(1,1,2,2,'乙','aligned'),(2,1,1,2,'乙','ambiguous');""")
+                sql=example_query(db);rows=example_rows_many(db,(1,2,3),sql)
+                for eid in (1,2,3):self.assertEqual(rows.get(eid,[]),example_rows(db,eid,sql))
+    def test_batched_chinese_deduplicates_notes_and_preserves_source_order(self):
+        with closing(sqlite3.connect(':memory:')) as db:
+            db.executescript(chinese.DDL)
+            db.executescript("""INSERT INTO source_tables VALUES('t','license','db','credit');
+              INSERT INTO entry_links VALUES('a',1,'id'),('b',1,'id'),('c',2,'id');
+              CREATE INDEX entry_links_master ON entry_links(ent_seq);
+              INSERT INTO translations VALUES('a',0,1,'aligned_candidate','[]','[{"text":"一"}]','{}','source_unreviewed'),
+                ('a',1,2,'restricted_review','[]','[]','{}','source_unreviewed'),
+                ('b',0,1,'aligned_candidate','[]','[{"text":"二"}]','{}','source_unreviewed');
+              INSERT INTO notes VALUES(1,'t','key','zh-CN','{}','source_unreviewed');
+              INSERT INTO note_links VALUES(1,0,'a',1,'id'),(1,1,'b',1,'id'),(1,2,'c',2,'id');
+            """)
+            got=chinese.lookup_many(db,(1,2,3))
+            for eid in (1,2,3):
+                direct=chinese.lookup(db,eid)
+                self.assertEqual(got.get(eid,{'translations':[],'notes':[]}),{k:direct[k] for k in ('translations','notes')})
+            self.assertEqual(len(got[1]['notes']),1)
     def test_sidecar_mismatch(self):
         p=self.root/'wrong.sqlite'
         with closing(sqlite3.connect(p)) as d: d.executescript("CREATE TABLE metadata(key,value); INSERT INTO metadata VALUES('master_source_sha256','wrong');"); d.commit()
