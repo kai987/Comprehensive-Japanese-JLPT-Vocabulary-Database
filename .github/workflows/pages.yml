@@ -204,6 +204,7 @@ jobs:
     timeout-minutes: 12
     permissions:
       contents: read
+      actions: read
       pages: write
       id-token: write
     environment:
@@ -232,6 +233,22 @@ jobs:
         with:
           name: github-pages-${{ github.run_attempt }}
           path: site
+      - name: Wait for uploaded Pages artifact metadata
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT: github-pages-${{ github.run_attempt }}
+        run: |
+          set -euo pipefail
+          deadline=$((SECONDS + 45))
+          while (( SECONDS < deadline )); do
+            if info=$(timeout 8s gh api "/repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts?per_page=100&name=$ARTIFACT" --jq '.artifacts[] | select(.expired == false and .size_in_bytes > 0) | .name') && [[ "$info" == "$ARTIFACT" ]]; then
+              echo "Verified uploaded Pages artifact metadata: $ARTIFACT"
+              exit 0
+            fi
+            sleep 2
+          done
+          echo "::error::Pages artifact metadata is not visible; retry the failed deployment job."
+          exit 1
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4
