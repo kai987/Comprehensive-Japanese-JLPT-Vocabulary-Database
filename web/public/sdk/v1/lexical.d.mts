@@ -1,8 +1,11 @@
 import type {Snapshot,Query,Lookup,Entry,Pair} from './client.mjs';
 export const LEXICAL_VERSION:string;
-export type LexicalCandidate=Pair&{id:number;relation:string;requiredPos:string[];supportSenseIds:number[];pos:string[]};
-export type LexicalResolution={original:Required<Query>;exact:Lookup;status:'exact'|'ambiguous'|'morphology'|'morphology-ambiguous'|'missing';candidates:LexicalCandidate[]};
+export type LookupContext={readingRole?:'lemma'|'surface';surfaceForm?:string};
+export type ReadingEvidence={originalReading:string;lemmaReading:string;surfaceReading:string|null;surfaceForm:string|null;readingRole:'lemma'|'surface';dictionaryReading:string};
+export type LexicalCandidate=Pair&{readingEvidence?:ReadingEvidence;id:number;relation:string;requiredPos:string[];supportSenseIds:number[];pos:string[]};
+export type LexicalResolution={original:Required<Query>;exact:Lookup;status:'exact'|'ambiguous'|'morphology'|'morphology-ambiguous'|'reading-adapted'|'reading-ambiguous'|'missing';candidates:LexicalCandidate[]};
 export function applicableSenses(entry:Entry,pair:Pair,required?:string[]):Entry['senses'];
 export function candidatesFor(snapshot:Snapshot,form:string,reading:string,required:string[],relation:string):Promise<LexicalCandidate[]>;
 export function strictMorphology(snapshot:Snapshot,query:Query):Promise<LexicalCandidate[]>;
-export function resolveLexical(snapshot:Snapshot,query:Query):Promise<LexicalResolution>;
+export function readingCandidates(snapshot:Snapshot,query:Query,context?:LookupContext):Promise<LexicalCandidate[]>;
+export function resolveLexical(snapshot:Snapshot,query:Query,context?:LookupContext):Promise<LexicalResolution>;

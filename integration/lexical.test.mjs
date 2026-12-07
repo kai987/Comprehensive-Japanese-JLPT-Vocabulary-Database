@@ -20,3 +20,18 @@ test('restrictions are OR within type and AND across types',()=>{
  assert.equal(applicableSenses(x,{form:'甲',reading:'こう'},['vs']).length,1);
  assert.equal(applicableSenses(x,{form:'甲',reading:'おつ'},['vs']).length,0);
 });
+
+test('reading evidence is explicit, and original audio/surface reading is preserved',async()=>{
+ const rows=[entry(1,'同期','どうき',['vs']),entry(2,'書き込む','かきこむ',['v5m']),entry(3,'取り消す','とりけす',['v5s']),entry(4,'現れる','あらわれる',['v1']),entry(5,'上書き','うわがき',['n','vs']),entry(6,'混む','こむ',['v5m'])];
+ const s={lookup:async q=>{const hits=rows.filter(e=>e.pairs.some(p=>p.form===q.word&&p.reading===q.reading));return {status:hits.length?'matched':'missing',candidates:hits.map(e=>({id:e.id,pairs:e.pairs})),query:q}},getEntry:async id=>rows.find(x=>x.id===id)};
+ assert.equal((await resolveLexical(s,{word:'同期する',reading:'どうき'})).status,'missing');
+ const stem=await resolveLexical(s,{word:'同期する',reading:'どうき'},{readingRole:'lemma'});
+ assert.equal(stem.status,'reading-adapted');assert.deepEqual(stem.candidates[0].readingEvidence,{originalReading:'どうき',lemmaReading:'どうきする',surfaceReading:null,surfaceForm:null,readingRole:'lemma',dictionaryReading:'どうき'});
+ for(const [word,reading,surfaceForm,id,lemmaReading] of [['書き込む','かきこみます','書き込みます',2,'かきこむ'],['取り消す','とりけされた','取り消された',3,'とりけす'],['現れる','あらわれず','現れず',4,'あらわれる'],['上書き','うわがきご','上書き後',5,'うわがき']]){
+  const result=await resolveLexical(s,{word,reading},{readingRole:'surface',surfaceForm});assert.equal(result.status,'reading-adapted');assert.equal(result.candidates[0].id,id);
+  assert.equal(result.candidates[0].readingEvidence.surfaceReading,reading);assert.equal(result.candidates[0].readingEvidence.lemmaReading,lemmaReading);
+  assert.deepEqual(result.original,{word,reading});
+ }
+ assert.equal((await resolveLexical(s,{word:'書き込む',reading:'かきこみます'},{readingRole:'surface',surfaceForm:'読み込みます'})).status,'missing');
+ assert.equal((await resolveLexical(s,{word:'混む',reading:'こみぐあい'},{readingRole:'surface',surfaceForm:'混み具合'})).status,'missing');
+});
