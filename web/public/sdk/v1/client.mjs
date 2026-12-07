@@ -3,7 +3,7 @@
  * MIT code; dictionary data retains its manifest attribution and CC BY-SA terms.
  * Do not load this file as a remote executable dependency: vendor a pinned revision.
  */
-export const SDK_VERSION='1.0.0';
+export const SDK_VERSION='1.0.1';
 export const DEFAULT_BASE='https://kai987.github.io/Comprehensive-Japanese-JLPT-Vocabulary-Database/';
 const HEX64=/^[a-f0-9]{64}$/;
 const VERSION=/^[a-f0-9]{20}$/;
@@ -74,29 +74,52 @@ export function createVocabularyClient({baseUrl=DEFAULT_BASE,fetchImpl=globalThi
   const proof=files['manifest.json'];
   if(!obj(proof)||proof.bytes!==raw.byteLength||proof.sha256!==await sha(raw))fail('snapshot','Manifest and inventory differ; reopen snapshot');
   if(!Object.keys(files).some(k=>k.startsWith(root+'entries/'))||!Object.keys(files).some(k=>k.startsWith(root+'search/')))fail('schema','Missing index inventory');
-  const cache=new Map();
-  function load(path,absent=false){
+  // Completed shards have a bounded LRU; active loads are not evicted.
+  // One verified parse and index per retained shard, independent of query count.
+  const cache=new Map(),pending=new Map(),validatedEntries=new WeakSet(),fingerprints=new WeakMap();
+  const duplicate=Symbol('duplicate entry');
+  function prepare(path,rows){
+   if(path.startsWith('search/')){
+    const words=new Map();
+    for(const raw of rows){const r=validateRow(raw);let list=words.get(r[0]);if(!list)words.set(r[0],list=[]);list.push(r)}
+    return {rows,words};
+   }
+   const ids=new Map();
+   for(const row of rows){if(!row||!idOk(row.id))continue;ids.set(row.id,ids.has(row.id)?duplicate:row)}
+   return {ids};
+  }
+  function load(path){
    const key=root+path,proof=files[key];
-   if(!Object.hasOwn(files,key)){if(absent)return Promise.resolve([]);fail('missing','Catalog shard is not listed')}
+   if(!Object.hasOwn(files,key))return Promise.resolve(prepare(path,[]));
    if(!obj(proof)||!HEX64.test(proof.sha256)||!Number.isSafeInteger(proof.bytes)||proof.bytes<0||proof.bytes>MAX_FILE)fail('schema','Invalid shard inventory');
-   if(cache.has(key)){const p=cache.get(key);cache.delete(key);cache.set(key,p);return p}
-   const p=(async()=>{const raw=await bytes(key);if(raw.byteLength!==proof.bytes||await sha(raw)!==proof.sha256)fail('snapshot','Catalog shard checksum mismatch');const rows=parse(raw);if(!Array.isArray(rows))fail('schema','Expected catalog array');return rows})().catch(e=>{if(cache.get(key)===p)cache.delete(key);throw e});
-   cache.set(key,p);if(cache.size>cacheEntries)cache.delete(cache.keys().next().value);return p
+   if(cache.has(key)){const v=cache.get(key);cache.delete(key);cache.set(key,v);return Promise.resolve(v)}
+   if(pending.has(key))return pending.get(key);
+   const p=(async()=>{
+    const raw=await bytes(key);if(raw.byteLength!==proof.bytes||await sha(raw)!==proof.sha256)fail('snapshot','Catalog shard checksum mismatch');
+    const rows=parse(raw);if(!Array.isArray(rows))fail('schema','Expected catalog array');
+    const v=prepare(path,rows);cache.set(key,v);
+    while(cache.size>cacheEntries)cache.delete(cache.keys().next().value);
+    return v
+   })().finally(()=>{if(pending.get(key)===p)pending.delete(key)});
+   pending.set(key,p);return p
   }
-  async function getEntry(id){
+  async function internalEntry(id){
    if(!idOk(id))fail('input','Invalid entry ID');
-   const rows=await load('entries/'+id%1024+'.json',true);
-   const found=rows.filter(r=>r?.id===id);
-   if(found.length>1)fail('schema','Duplicate entry ID');
-   return found.length?checkEntry(found[0],id):null
+   const {ids}=await load('entries/'+id%1024+'.json');
+   const row=ids.get(id);
+   if(row===duplicate)fail('schema','Duplicate entry ID');
+   if(!row)return null;
+   if(!validatedEntries.has(row)){checkEntry(row,id);validatedEntries.add(row)}
+   return row
   }
-  async function find(query,prefix=false){
-   const {word,reading}=validateQuery(query);
-   const rows=await load('search/'+word.codePointAt(0)%256+'.json',true);
-   const matched=new Map();
-   for(const raw of rows){
-    const r=validateRow(raw);
-    if((prefix?r[0].startsWith(word):r[0]===word)&&(!reading||r[4]===reading)){
+  // Keep cached evidence private; a consumer may edit its own returned copy.
+  async function getEntry(id){const row=await internalEntry(id);return row?structuredClone(row):null}
+  const bucket=q=>q.word.codePointAt(0)%256;
+  function findIn(shard,q,prefix=false){
+   const {word,reading}=q,matched=new Map();
+   const rows=prefix?shard.rows:(shard.words.get(word)??[]);
+   for(const r of rows){
+    if((!prefix||r[0].startsWith(word))&&(!reading||r[4]===reading)){
      const pair={form:r[2],reading:r[3]},prior=matched.get(r[1]);
      if(!prior)matched.set(r[1],{id:r[1],form:r[2],reading:r[3],level:r[5]||null,pairs:[pair]});
      else if(!prior.pairs.some(x=>x.form===pair.form&&x.reading===pair.reading))prior.pairs.push(pair)
@@ -104,27 +127,43 @@ export function createVocabularyClient({baseUrl=DEFAULT_BASE,fetchImpl=globalThi
    }
    return [...matched.values()].sort((a,b)=>a.id-b.id)
   }
-  async function lookup(query){
-   const candidates=await find(query);
+  function lookupResult(query,candidates){
    return {status:candidates.length===0?'missing':candidates.length===1?'matched':'ambiguous',query:{word:query.word,reading:query.reading??''},snapshot:m.snapshot,version:m.version,candidates}
+  }
+  async function lookup(query){
+   const q=validateQuery(query);
+   return lookupResult(query,findIn(await load('search/'+bucket(q)+'.json'),q))
   }
   async function search(query,limit=20){
    if(!Number.isInteger(limit)||limit<1||limit>100)fail('input','Invalid search limit');
-   return (await find(query,true)).slice(0,limit)
+   const q=validateQuery(query);return findIn(await load('search/'+bucket(q)+'.json'),q,true).slice(0,limit)
   }
   async function lookupMany(queries){
    if(!Array.isArray(queries)||queries.length>200)fail('input','At most 200 lookups per batch');
-   queries.forEach(validateQuery);
-   const result=new Array(queries.length);let cursor=0;
-   await Promise.all(Array.from({length:Math.min(4,queries.length)},async()=>{for(;;){const i=cursor++;if(i>=queries.length)return;result[i]=await lookup(queries[i])}}));
+   // Group all requests in a batch before starting IO. Four workers, each
+   // holds only its current shard; preserve caller order and result ownership.
+   const groups=new Map(),result=new Array(queries.length);
+   queries.forEach((query,i)=>{
+    const q=validateQuery(query),key=bucket(q);
+    if(!groups.has(key))groups.set(key,[]);
+    groups.get(key).push({i,q,query});
+   });
+   const tasks=[...groups];let cursor=0;
+   await Promise.all(Array.from({length:Math.min(4,tasks.length)},async()=>{
+    for(;;){const i=cursor++;if(i>=tasks.length)return;
+     const [key,items]=tasks[i],shard=await load('search/'+key+'.json');
+     for(const item of items)result[item.i]=lookupResult(item.query,findIn(shard,item.q));
+    }
+   }));
    return result
   }
   async function makeReference(id,form,reading){
-   const key=referenceKey(id,form,reading),row=await getEntry(id);
+   const key=referenceKey(id,form,reading),row=await internalEntry(id);
    if(!row||!row.pairs.some(p=>referenceKey(id,p.form,p.reading)===key))fail('identity','Pair is not valid for this entry');
-   // Same semantic projection as the existing FSRS binding signature.
-   const fingerprint=await sha(new TextEncoder().encode(JSON.stringify({id:row.id,forms:row.forms,readings:row.readings,pairs:row.pairs,senses:row.senses})));
-   return {schema:1,key,ent_seq:id,form,reading,snapshot:m.snapshot,version:m.version,fingerprint}
+   // Stable semantic projection unchanged. Hash once per cached entry.
+   let p=fingerprints.get(row);
+   if(!p){p=sha(new TextEncoder().encode(JSON.stringify({id:row.id,forms:row.forms,readings:row.readings,pairs:row.pairs,senses:row.senses}))).catch(e=>{fingerprints.delete(row);throw e});fingerprints.set(row,p)}
+   return {schema:1,key,ent_seq:id,form,reading,snapshot:m.snapshot,version:m.version,fingerprint:await p}
   }
   return Object.freeze({metadata:Object.freeze(m),getEntry,lookup,lookupMany,search,makeReference})
  }

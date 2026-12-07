@@ -1,3 +1,4 @@
+import {createAsyncLru} from './cache.ts';
 export type Manifest={mode:'local'|'public';kanaIndex?:boolean;kanaCounts?:Record<string,number>;posIndex?:boolean;posCounts?:Record<string,number>;snapshot:string;created:string;version?:string;entries:number;levelCount?:number;chineseCount?:number;exampleCount?:number;sources:string[];credits:Record<string,string>;license:string;modifications?:string};
 export type Hit={id:number;form:string;reading:string;tier?:string;score?:number};
 export type IndexRow=[string,number,string,string,string,string];
@@ -24,6 +25,18 @@ export async function manifest():Promise<Manifest>{
  }return json<Manifest>('./data/manifest.json');
 }
 function root(m:Manifest){return './data/'+m.version+'/'}
+const searchCache=createAsyncLru<IndexRow[]>(8);
+const detailCache=createAsyncLru<Entry[]>(8);
+const browseCache=createAsyncLru<KanaRow[]>(5);
+function searchRows(url:string){return searchCache.get(url,()=>json<IndexRow[]>(url,true))}
+function detailRows(url:string){return detailCache.get(url,()=>json<Entry[]>(url))}
+function cachedRows(url:string){return browseCache.get(url,()=>json<KanaRow[]>(url))}
+const memberships=new WeakMap<KanaRow[],ReadonlySet<number>>();
+async function posMembership(m:Manifest,pos:string){
+ const rows=await posRows(m,pos);let ids=memberships.get(rows);
+ if(!ids){ids=new Set(rows.map(r=>r[0]));memberships.set(rows,ids)}
+ return ids
+}
 export async function search(m:Manifest,q:string,reading:string,level:string,pos=''):Promise<Hit[]>{
  const term=q.trim()||reading.trim(),key=norm(term);if(!key&&!level&&!pos)return [];
  if(pos&&(!m.posIndex||!POS_OPTIONS.some(x=>x.id===pos)))throw new Error('无效或不可用的词性索引');
@@ -33,12 +46,12 @@ export async function search(m:Manifest,q:string,reading:string,level:string,pos
   const rows=await json<[number,string,string][]>(root(m)+'levels/'+level+'.json',true);
   return rows.slice(0,60).map(r=>({id:r[0],form:r[1],reading:r[2]}));
  }
- const [rows,allowed]=await Promise.all([json<IndexRow[]>(root(m)+'search/'+((key.codePointAt(0)??0)%256)+'.json',true),pos?posRows(m,pos).then(r=>new Set(r.map(x=>x[0]))):Promise.resolve(undefined)]);
+ const [rows,allowed]=await Promise.all([searchRows(root(m)+'search/'+((key.codePointAt(0)??0)%256)+'.json'),pos?posMembership(m,pos):Promise.resolve(undefined)]);
  return choose(rows,term,reading,level,60,allowed);
 }
 export async function detail(m:Manifest,id:number):Promise<Entry>{
  if(m.mode==='local')return json<Entry>('/api/entry/'+id);
- const rows=await json<Entry[]>(root(m)+'entries/'+(id%1024)+'.json');const x=rows.find(r=>r.id===id);
+ const rows=await detailRows(root(m)+'entries/'+(id%1024)+'.json');const x=rows.find(r=>r.id===id);
  if(!x)throw new Error('当前词典快照没有此词条');return x;
 }
 export async function ranked():Promise<Hit[]>{return json<Hit[]>('/api/ranked')}
@@ -47,7 +60,7 @@ export const KANA_ROWS=[['あ','い','う','え','お'],['か','き','く','け'
 export type KanaRow=[number,string,string,string];
 export type BrowsePage={items:Hit[];total:number;page:number;pageSize:number};
 export function kanaPage(rows:KanaRow[],level:string,page:number,allowed?:ReadonlySet<number>):BrowsePage{
- const filtered=rows.filter(r=>(!level||r[3]===level)&&(!allowed||allowed.has(r[0])));
+ const filtered=level||allowed?rows.filter(r=>(!level||r[3]===level)&&(!allowed||allowed.has(r[0]))):rows;
  const pageSize=60;const p=Math.max(1,Math.min(Math.max(1,Math.ceil(filtered.length/pageSize)),Number.isFinite(page)?Math.floor(page):1));
  return {items:filtered.slice((p-1)*pageSize,p*pageSize).map(r=>({id:r[0],form:r[1],reading:r[2]})),total:filtered.length,page:p,pageSize};
 }
@@ -60,15 +73,6 @@ export const POS_OPTIONS=[
  {id:'prefix-suffix',label:'接头・接尾辞'},{id:'number-counter',label:'数词・量词'},{id:'other',label:'其他／未分类'}
 ] as const;
 export function posLabel(pos:string){return POS_OPTIONS.find(x=>x.id===pos)?.label??pos}
-const indexCache=new Map<string,Promise<KanaRow[]>>();
-function cachedRows(url:string){
- let value=indexCache.get(url);
- if(value){indexCache.delete(url);indexCache.set(url,value);return value}
- value=json<KanaRow[]>(url).catch(e=>{indexCache.delete(url);throw e});
- indexCache.set(url,value);
- if(indexCache.size>5)indexCache.delete(indexCache.keys().next().value!);
- return value;
-}
 function posRows(m:Manifest,pos:string){return cachedRows(root(m)+'pos/'+(pos||'all')+'.json')}
 export async function browse(m:Manifest,group:string,level:string,page=1,pos=''):Promise<BrowsePage>{
  if(!group||(group!=='all'&&!KANA_ROWS.flat().includes(group)))throw new Error('无效的五十音分类');
@@ -78,6 +82,6 @@ export async function browse(m:Manifest,group:string,level:string,page=1,pos='')
  if(m.mode==='local')return json<BrowsePage>('/api/kana?'+new URLSearchParams({group,level,page:String(page),pos}));
  if(group==='all')return kanaPage(await posRows(m,pos),level,page);
  const name=group==='other'?'other':String(group.codePointAt(0));
- const [rows,allowed]=await Promise.all([cachedRows(root(m)+'kana/'+name+'.json'),pos?posRows(m,pos).then(r=>new Set(r.map(x=>x[0]))):Promise.resolve(undefined)]);
+ const [rows,allowed]=await Promise.all([cachedRows(root(m)+'kana/'+name+'.json'),pos?posMembership(m,pos):Promise.resolve(undefined)]);
  return kanaPage(rows,level,page,allowed);
 }

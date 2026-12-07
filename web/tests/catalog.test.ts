@@ -26,3 +26,23 @@ test('word-type filter applies before search limit and kana pagination',()=>{
  assert.equal(kanaPage(k,'N1',1,new Set([61,62])).total,2);
  assert.deepEqual(kanaPage(k,'N1',1,new Set([61,62])).items.map(x=>x.id),[61,62]);
 });
+
+test('public detail/search/kana shards reuse promises; local endpoints remain uncached',async()=>{
+ const {search,detail,browse}=await import('../src/catalog.ts');
+ const prior=globalThis.fetch,calls:string[]=[];
+ const version='c'.repeat(20),m={mode:'public' as const,version,snapshot:'d'.repeat(64),created:'2026-12-07',entries:1,sources:[],credits:{},license:'test',kanaIndex:true,posIndex:true};
+ globalThis.fetch=async input=>{
+  const url=String(input);calls.push(url);
+  const value=url.includes('/api/entry/')?{id:1}:url.includes('/entries/')?[{id:1}]:url.includes('/search/')?[['甲',1,'甲','こう','こう','N1']]:[[1,'甲','こう','N1']];
+  return new Response(JSON.stringify(value))
+ };
+ try{
+  await Promise.all([detail(m,1),detail(m,1)]);await detail(m,1);
+  await search(m,'甲','','N1','noun');await search(m,'甲','こう','N1','noun');
+  await browse(m,'か','N1',1,'noun');await browse(m,'か','N1',1,'noun');
+  assert.equal(calls.filter(x=>x.includes('/entries/')).length,1);assert.equal(calls.filter(x=>x.includes('/search/')).length,1);
+  assert.equal(calls.filter(x=>x.includes('/pos/')).length,1);assert.equal(calls.filter(x=>x.includes('/kana/')).length,1);
+  await detail({...m,version:'e'.repeat(20)},1);assert.equal(calls.filter(x=>x.includes('/entries/')).length,2);
+  await detail({...m,mode:'local'},1);await detail({...m,mode:'local'},1);assert.equal(calls.filter(x=>x.includes('/api/entry/')).length,2)
+ }finally{globalThis.fetch=prior}
+});

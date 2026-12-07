@@ -1,0 +1,64 @@
+name: SDK performance and historical equivalence
+on:
+  pull_request:
+    branches: [main]
+    paths: ['web/public/sdk/**','web/src/catalog.ts','web/src/cache.ts','benchmarks/**','.github/workflows/sdk-performance.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: sdk-performance-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 3a690b03d3636636c7ff57d55be4f180f1c395d1
+          path: baseline
+          sparse-checkout: web/public/sdk/v1
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Restore exact verified public catalog
+        uses: actions/cache/restore@v4
+        continue-on-error: true
+        with:
+          path: ${{ runner.temp }}/public-catalog
+          key: public-catalog-v3-${{ runner.os }}-${{ hashFiles('requirements.txt','scripts/*.py','scripts/*.sh') }}-bench-${{ github.run_id }}
+          restore-keys: |
+            public-catalog-v3-${{ runner.os }}-${{ hashFiles('requirements.txt','scripts/*.py','scripts/*.sh') }}-
+      - name: Validate catalog and download frozen historical evidence
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PRODUCER: ${{ hashFiles('requirements.txt','scripts/*.py','scripts/*.sh') }}
+        run: |
+          set -euo pipefail
+          dest="$RUNNER_TEMP/public-catalog"
+          if ! python3 scripts/public_catalog.py check "$dest" "$PRODUCER"; then
+            rm -rf "$dest"
+            mkdir -p "$dest"
+            gh run download 47810656853 --repo "$GITHUB_REPOSITORY" --pattern 'public-catalog-*' --dir "$dest"
+            python3 scripts/public_catalog.py check "$dest" "$PRODUCER"
+          fi
+          mkdir -p "$RUNNER_TEMP/frozen-audit"
+          gh api "/repos/$GITHUB_REPOSITORY/actions/artifacts/16055368085/zip" > "$RUNNER_TEMP/frozen.zip"
+          echo '5ba47a2cf975a8453919edb6de8aa021b970c73629f207a7601c2bc24315ee81  '"$RUNNER_TEMP/frozen.zip" | sha256sum -c -
+          unzip -q "$RUNNER_TEMP/frozen.zip" -d "$RUNNER_TEMP/frozen-audit"
+      - name: Compare exact outputs and measure actual historical workloads
+        run: |
+          node benchmarks/sdk-performance.mjs "$RUNNER_TEMP/public-catalog" "$RUNNER_TEMP/frozen-audit" baseline/web/public/sdk/v1 "$RUNNER_TEMP/sdk-performance.json"
+          cat "$RUNNER_TEMP/sdk-performance.json" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sdk-performance-report
+          path: ${{ runner.temp }}/sdk-performance.json
+          retention-days: 30
+          if-no-files-found: error

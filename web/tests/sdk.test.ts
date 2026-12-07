@@ -45,3 +45,33 @@ test('identity requires exact pair, stable key and semantic fingerprint',async()
  assert.equal(await s.getEntry(99),null);
  assert.throws(()=>dictionaryLink({entryId:-1}));assert.equal(new URL(dictionaryLink({word:'甲',reading:'こう'})).searchParams.get('q'),'甲');
 });
+
+test('cached evidence is isolated from consumer mutation',async()=>{
+ const f=fixture(),s=await f.client.openSnapshot();
+ const first=await s.getEntry(1);assert.ok(first);
+ const original=await s.makeReference(1,'甲','こう');
+ first.forms[0]='改';first.pairs[0].reading='かい';first.senses[0].glosses[0].text='corrupt';
+ assert.deepEqual(await s.makeReference(1,'甲','こう'),original);
+ assert.equal((await s.getEntry(1))?.forms[0],'甲');
+ const q=await s.lookup({word:'甲'});q.candidates[0].pairs[0].form='changed';
+ assert.equal((await s.lookup({word:'甲'})).candidates[0].pairs[0].form,'甲');
+});
+test('batch groups by shard with cacheEntries=1; in-flight loads survive eviction and order is retained',async()=>{
+ const m={mode:'public',version,snapshot,created:'2026-12-07',entries:8,sources:['dictionary'],credits:{dictionary:'test'},license:'CC BY-SA 4.0'};
+ const data=new Map<string,string>([['manifest.json',JSON.stringify(m)]]);
+ const words=['あ','か','さ','た','な','は','ま','や'];
+ for(const [i,w] of words.entries()){
+  data.set(version+'/search/'+w.codePointAt(0)!%256+'.json',JSON.stringify([[w,i+1,w,w,w,'N1']]));
+  data.set(version+'/entries/'+(i+1)+'.json',JSON.stringify([{id:i+1,forms:[w],readings:[w],pairs:[{form:w,reading:w}],senses:[]}]));
+ }
+ const files=Object.fromEntries([...data].map(([path,s])=>[path,{bytes:Buffer.byteLength(s),sha256:createHash('sha256').update(s).digest('hex')}]));
+ data.set('catalog-integrity.json',JSON.stringify({schema:1,producer:'c'.repeat(64),files}));
+ const calls:string[]=[];let concurrent=0,max=0;
+ const fetchImpl:typeof fetch=async input=>{const p=String(input).split('/data/')[1];calls.push(p);if(p.includes('/search/')){concurrent++;max=Math.max(max,concurrent);await new Promise(r=>setTimeout(r,5));concurrent--}return new Response(data.get(p))};
+ const s=await createVocabularyClient({baseUrl:base,fetchImpl,cacheEntries:1}).openSnapshot();
+ const q=Array.from({length:40},(_,i)=>({word:words[i%8]}));
+ assert.deepEqual((await s.lookupMany(q)).map(x=>x.candidates[0].id),q.map((_,i)=>i%8+1));
+ assert.equal(calls.filter(p=>p.includes('/search/')).length,8);assert.ok(max<=4);
+ calls.length=0;await Promise.all([s.lookup({word:'あ'}),s.lookup({word:'か'}),s.lookup({word:'あ'}),s.lookup({word:'さ'}),s.lookup({word:'あ'})]);
+ assert.equal(calls.filter(p=>p.endsWith('/search/'+('あ'.codePointAt(0)!%256)+'.json')).length,1);
+});
