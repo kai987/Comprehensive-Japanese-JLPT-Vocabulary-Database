@@ -1,7 +1,7 @@
 import {useEffect,useRef,useState} from 'react';
 import {Rating} from 'ts-fsrs';
 import type {Grade} from 'ts-fsrs';
-import {detail} from './catalog.ts';
+import {detail} from './catalog-client.ts';
 import type {Entry,Manifest} from './catalog.ts';
 import {makeCard,saveNew,loadCards,dueCards,preview,appendReview,bindingStatus,rebind,signature,updateCard,backup,importCards} from './review.ts';
 import type {StudyCard} from './review.ts';

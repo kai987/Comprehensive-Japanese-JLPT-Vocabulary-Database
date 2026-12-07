@@ -52,10 +52,13 @@ export async function manifest():Promise<Manifest>{
   if(r?.ok&&r.headers.get('content-type')?.includes('application/json'))return r.json();
  }return json<Manifest>('./data/manifest.json');
 }
-function root(m:Manifest){return './data/'+m.version+'/'}
-const searchCache=createAsyncLru<SearchShard>(8);
-const detailCache=createAsyncLru<Entry[]>(8);
-const browseCache=createAsyncLru<KanaRow[]>(5);
+let publicDataBase='./data/';
+/** Only the dedicated worker supplies an absolute page-relative base. */
+export function setPublicDataBase(base:string){publicDataBase=base}
+function root(m:Manifest){return publicDataBase+m.version+'/'}
+const searchCache=createAsyncLru<SearchShard>(8,{maxWeight:100000,weight:s=>s.rows.length});
+const detailCache=createAsyncLru<Entry[]>(8,{maxWeight:2500,weight:rows=>rows.length});
+const browseCache=createAsyncLru<KanaRow[]>(5,{maxWeight:260000,weight:rows=>rows.length});
 function searchRows(url:string){return searchCache.get(url,async()=>indexSearchRows(await json<IndexRow[]>(url,true)))}
 function detailRows(url:string){return detailCache.get(url,()=>json<Entry[]>(url))}
 function cachedRows(url:string){return browseCache.get(url,()=>json<KanaRow[]>(url))}

@@ -1,6 +1,7 @@
 import {useEffect,useRef,useState} from 'react';
 import type {FormEvent} from 'react';
-import {manifest,search,detail,ranked,browse,KANA_ROWS,POS_OPTIONS,posLabel} from './catalog.ts';
+import {manifest,ranked,KANA_ROWS,POS_OPTIONS,posLabel} from './catalog.ts';
+import {search,detail,browse} from './catalog-client.ts';
 import type {Manifest,Hit,Entry,BrowsePage} from './catalog.ts';
 import './style.css';
 import {AddCard,StudyPanel} from './Study.tsx';

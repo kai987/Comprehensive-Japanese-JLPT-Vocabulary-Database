@@ -11,3 +11,13 @@ test('bounded LRU, independent in-flight map and failed load recovery',async()=>
  await assert.rejects(cache.get('bad',async()=>{throw Error('retry')}));
  assert.equal(await cache.get('bad',async()=>4),4);
 });
+
+test('weighted LRU evicts oldest rows and does not retain oversized values',async()=>{
+ const cache=createAsyncLru<number[]>(3,{maxWeight:5,weight:x=>x.length});
+ await cache.get('a',async()=>[1,2]);await cache.get('b',async()=>[3,4]);
+ await cache.get('a',async()=>[9]);await cache.get('c',async()=>[5,6]);
+ assert.deepEqual(await cache.get('a',async()=>[9]),[1,2]);
+ assert.deepEqual(await cache.get('b',async()=>[8]),[8]);
+ const huge=Array(6).fill(1);assert.equal(await cache.get('huge',async()=>huge),huge);
+ assert.deepEqual(await cache.get('huge',async()=>[7]),[7]);
+});
