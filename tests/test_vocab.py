@@ -95,6 +95,39 @@ class TestVocabulary(unittest.TestCase):
             with self.assertRaisesRegex(ValueError,'workers'):
                 vocab.build(self.source,self.root/'invalid.sqlite',workers=n)
         self.assertFalse((self.root/'invalid.sqlite').exists())
+    def test_complete_entry_group_fast_path_preserves_batch_boundaries(self):
+        class RecordingBatch(vocab.InsertBatch):
+            def __init__(self,limit):
+                super().__init__(None,limit);self.recorded=[]
+            def flush(self):
+                if self.size:
+                    self.recorded.append(tuple(tuple(rows) for rows in self.buffers))
+                    self.buffers=[[] for _ in vocab.INSERT_SQL];self.size=0
+        groups=[[(i,j) for j in range(i%4)] for i in range(2,10)]
+        for limit in (1,2,7,20,100):
+            old=RecordingBatch(limit);new=RecordingBatch(limit)
+            for _ in range(5):
+                old.execute(vocab.INSERT_SQL[0],('key','value'));new.execute(vocab.INSERT_SQL[0],('key','value'))
+                for sql,rows in zip(vocab.INSERT_SQL[2:],groups):old.executemany(sql,rows)
+                new.add_entry_groups(groups)
+            old.flush();new.flush()
+            self.assertEqual(old.recorded,new.recorded)
+            self.assertTrue(all(sum(map(len,b))<=limit for b in new.recorded))
+    def test_interleaved_gloss_xref_annotations_and_reading_restrictions(self):
+        xml=XML.replace('<pos>&n;</pos><stagk>甲</stagk><xref type="see" seq="2" sno="1">丙</xref><gloss>one</gloss><gloss xml:lang="ger">eins</gloss>', '<pos>&n;</pos><gloss>one<i>nested</i>tail</gloss><stagk>甲</stagk><xref type="see" seq="2" sno="1">丙</xref><misc z="1" a="2">note</misc><gloss xml:lang="ger">eins</gloss><xref seq="3">甲</xref><field>field</field><example>ignored</example>')
+        xml=xml.replace('<re_restr>甲</re_restr>','<re_pri>ichi1</re_pri><re_restr>甲</re_restr><re_inf>&n;</re_inf>')
+        source=self.root/'mixed.gz'
+        with gzip.open(source,'wb') as stream:stream.write(xml.encode())
+        for workers in (1,2):
+            path=self.root/f'mixed-{workers}.sqlite'
+            vocab.build(source,path,3,batch_rows=7,workers=workers)
+            with closing(vocab.connect(path)) as db:
+                self.assertEqual(db.execute('SELECT ordinal,lang,text FROM glosses WHERE ent_seq=1 ORDER BY ordinal').fetchall(),[(1,'eng','onenestedtail'),(2,'ger','eins')])
+                self.assertEqual(db.execute('SELECT ordinal,target_seq FROM xrefs WHERE ent_seq=1 ORDER BY ordinal').fetchall(),[(1,'2'),(2,'3')])
+                self.assertEqual(db.execute("SELECT tag,value FROM annotations WHERE ent_seq=1 AND scope='reading' AND ordinal=1 ORDER BY rowid").fetchall(),[('re_pri','ichi1'),('re_restr','甲'),('re_inf','&n;')])
+                self.assertEqual(db.execute("SELECT tag,value FROM annotations WHERE ent_seq=1 AND scope='sense' ORDER BY rowid").fetchall(),[('pos','&n;'),('stagk','甲'),('misc','note'),('field','field')])
+                self.assertEqual(db.execute("SELECT attrs_json FROM annotations WHERE tag='misc'").fetchone()[0],'{"a": "2", "z": "1"}')
+                self.assertEqual(vocab.lookup(db,'乙','こう'),[])
     def test_cached_normalization_matches_old_algorithm(self):
         for text in (' ｶﾒﾗ ','ガッツ','𠮷','ヴヷヶ','は\u3099','漢字ABC','\u3000',''):
             expected=''.join(chr(ord(c)-96) if 'ァ'<=c<='ヶ' else c for c in unicodedata.normalize('NFKC',text.strip()))
