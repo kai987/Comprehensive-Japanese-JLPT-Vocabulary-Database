@@ -2,7 +2,7 @@ name: Production dictionary build equivalence
 on:
   pull_request:
     branches: [main]
-    paths: ['scripts/vocab.py','scripts/chinese.py','scripts/catalog.py','scripts/examples.py','benchmarks/data-build-performance.py','.github/workflows/data-build-performance.yml']
+    paths: ['scripts/vocab.py','scripts/chinese.py','scripts/catalog.py','scripts/examples.py','scripts/kana_index.py','scripts/pos_index.py','scripts/json_shards.py','scripts/public_catalog.py','benchmarks/data-build-performance.py','.github/workflows/data-build-performance.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -19,7 +19,7 @@ jobs:
           persist-credentials: false
       - uses: actions/checkout@v4
         with:
-          ref: bf3d32c6a68548782b0ca7265297c4c252da4e43
+          ref: 2bbdc0bad92dd2c54ad92e1c92ea35ab2f7777f3
           path: baseline
           sparse-checkout: scripts
           persist-credentials: false
