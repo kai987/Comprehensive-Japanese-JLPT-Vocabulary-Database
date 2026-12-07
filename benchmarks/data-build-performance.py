@@ -4,7 +4,7 @@ All logical SQLite rows, schemas, status summaries and public shard bytes must m
 import argparse, hashlib, json, resource, shutil, subprocess, sys, time
 from pathlib import Path
 
-BASELINE='a65a8e0fc0ff00581847561b8f2d79a358512946'
+BASELINE='f1409d0c48a4013e551eaadfa4095711e67439ba'
 SOURCE_SHA='18bcfffb78a3d3d00b2d54280aa9569bceb712dd251e4cf1b0214f03c392df66'
 EXAMPLES_SHA='0c27a0f4e78d48dc5951664859caf95e7ed8ac51f764497b86305f94e0d89d20'
 ENTRIES=219427
@@ -36,6 +36,21 @@ def single(repo,source,tomoshi,work,producer):
     work.mkdir(parents=True,exist_ok=False)
     master=work/'master.sqlite';example=work/'examples.sqlite';output=work/'public'
     phase={};evidence={}; validation_seconds=0.0
+    if (repo/'scripts'/'production_build.py').is_file():
+        from scripts import production_build
+        def observe(m,x,z):
+            for name,path in [('master',m),('examples',x),('chinese_sidecar',z)]:
+                with closing(sqlite3.connect(path)) as db:evidence[name]=validate_db(db)
+        report=production_build.build(source,tomoshi,work,output,producer,workers=2,expected_entries=ENTRIES,inspect_databases=observe)
+        inventory=json.loads((output/public_catalog.INVENTORY).read_text())
+        evidence.update({'translation_statuses':report['translation_statuses'],'note_statuses':report['note_statuses'],
+                         'public_files':inventory['files'],'public_manifest':report['manifest'],
+                         'master_counts':report['master_counts'],'example_counts':report['example_counts']})
+        return {'phase_seconds':report['phase_seconds'],'workers':report['workers'],
+                'peak_process_rss_including_validation_mib':round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss/1024,2),
+                'peak_child_rss_mib':round(resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss/1024,2),
+                'sqlite_source_id':sqlite3.connect(':memory:').execute('select sqlite_source_id()').fetchone()[0],
+                'public_summary':report['summary'],'evidence':evidence}
     def measure(name,fn,*args,**kwargs):
         start=time.perf_counter()
         result=fn(*args,**kwargs)
@@ -111,8 +126,8 @@ def main():
     different=[k for k in reference if reference[k]!=candidate.get(k)]
     equivalent=not different and results['baseline']['sqlite_source_id']==results['candidate']['sqlite_source_id']
     changes={k:round(100*(results['baseline']['phase_seconds'][k]-results['candidate']['phase_seconds'][k])/results['baseline']['phase_seconds'][k],2)
-             for k in results['baseline']['phase_seconds'] if results['baseline']['phase_seconds'][k]>0}
-    report={'scope':'one paired full production cold build on the same runner, identical source archives; network and CI deployment excluded',
+             for k in results['baseline']['phase_seconds'] if k in results['candidate']['phase_seconds'] and results['baseline']['phase_seconds'][k]>0}
+    report={'scope':'one paired full production cold build on the same runner, identical source archives; network and CI deployment excluded; candidate uses actual parallel production entry point',
             'baseline_commit':BASELINE,'source_sha256':SOURCE_SHA,'examples_sha256':EXAMPLES_SHA,
             'python':sys.version,'equivalent':equivalent,'different':different,'runs':results,'reduction_percent':changes,
             'public_file_count':len(reference['public_files']),'master':reference['master'],'examples':reference['examples'],

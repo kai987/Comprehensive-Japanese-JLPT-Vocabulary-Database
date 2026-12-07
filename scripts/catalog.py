@@ -199,15 +199,26 @@ def open_tomoshi(master,tomoshi,db):
             row=t.execute('SELECT license,source_db,attribution FROM table_licenses WHERE table_name=?',(name,)).fetchone()
             if not row or row[0]!='CC-BY-SA-4.0': raise ValueError('public table license not allowlisted: '+name)
             db.execute('INSERT INTO source_tables VALUES(?,?,?,?)',(name,*row))
-        links,_,_=import_translations(db,master,t); import_notes(db,master,t,links)
+        links,entry_statuses,sense_statuses=import_translations(db,master,t)
+        note_counts,note_links=import_notes(db,master,t,links)
         db.execute("CREATE INDEX entry_links_master ON entry_links(ent_seq)")
         for sid,level in t.execute('SELECT entry_id,level FROM vocab_jlpt'):
             if links.get(sid) is not None and level in ('N1','N2','N3','N4','N5'):
                 db.execute('INSERT INTO public_levels VALUES(?,?)',(links[sid],level))
         db.commit()
+    return {'translation_statuses':{'entry_links':entry_statuses,'sense_statuses':sense_statuses},
+            'note_statuses':{'counts':note_counts,'links':note_links}}
 
 def export(master,output,examples=None,tomoshi=None):
     """Whitelist-only public derivative; never accepts exams, frequencies or private scores."""
+    return _export(master,output,examples,tomoshi)
+
+def _export(master,output,examples=None,tomoshi=None,*,prepared_chinese=None):
+    # Internal only: the orchestrator creates this sidecar from the same read-only
+    # master and allowlisted Tomoshi source inside its own temporary directory.
+    # The public CLI/API cannot accept arbitrary prepared databases.
+    if prepared_chinese is not None and tomoshi is None:
+        raise ValueError('prepared sidecar requires its Tomoshi source')
     output=Path(output)
     if output.exists(): raise FileExistsError(output)
     output.parent.mkdir(parents=True,exist_ok=True)
@@ -221,7 +232,10 @@ def export(master,output,examples=None,tomoshi=None):
             if x is not None: sources.append('examples'); extra_hashes.append(meta(x).get('source_sha256',meta(x).get('example_sha256','')))
             if tomoshi:
                 extra_hashes.append(digest(tomoshi))
-                z=stack.enter_context(closing(sqlite3.connect(str(tmp/'chinese.sqlite')))); open_tomoshi(m,tomoshi,z)
+                if prepared_chinese is None:
+                    z=stack.enter_context(closing(sqlite3.connect(str(tmp/'chinese.sqlite'))));open_tomoshi(m,tomoshi,z)
+                else:
+                    z=stack.enter_context(closing(ro(prepared_chinese)))
                 levels=dict(z.execute('SELECT ent_seq,level FROM public_levels')); sources+=['chinese','levels']
             version=hashlib.sha256(js([md['sha256'],*extra_hashes,'catalog-4-pos']).encode()).hexdigest()[:20]
             root=tmp/version; (root/'entries').mkdir(parents=True); (root/'search').mkdir(); (root/'levels').mkdir(); (root/'kana').mkdir()

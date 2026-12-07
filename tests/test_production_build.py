@@ -1,0 +1,68 @@
+import gzip,json,sqlite3,tempfile,unittest
+from contextlib import closing
+from datetime import date
+from pathlib import Path
+from unittest.mock import patch
+from scripts import production_build as pb,public_catalog as pc,chinese
+
+class ProductionBuildTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp=tempfile.TemporaryDirectory();self.addCleanup(self.tmp.cleanup)
+        self.root=Path(self.tmp.name);self.source=self.root/'source';self.source.mkdir()
+        self.tomoshi=self.root/'tomoshi.sqlite';self.producer='a'*64
+        root=f'<JMdict version="1.10" created="{date.today().isoformat()}">'
+        header='<!DOCTYPE JMdict [<!ENTITY n "noun">]>'+root
+        master=[];examples=[]
+        with closing(sqlite3.connect(self.tomoshi)) as db:
+            db.executescript("""CREATE TABLE table_licenses(table_name,license,source_db,attribution);
+                CREATE TABLE entries(id TEXT PRIMARY KEY,data);
+                CREATE TABLE zh_defs(entry_id,locale,data);
+                CREATE TABLE vocab_jlpt(entry_id,level);
+                CREATE TABLE cn_contrast(cn,summary,items,pitfall,pitfall_tokens,locale);""")
+            for table in chinese.NOTE_TABLES[:-1]:db.execute(f'CREATE TABLE {table}(entry_id,locale,data)')
+            for table in ('entries','zh_defs','vocab_jlpt',*chinese.NOTE_TABLES):
+                db.execute('INSERT INTO table_licenses VALUES(?,?,?,?)',(table,'CC-BY-SA-4.0','fixture','credit'))
+            for i in range(1,6):
+                form=f'語{i}';reading=f'ご{i}';gloss=f'word {i}'
+                start=f'<entry><ent_seq>{i}</ent_seq><k_ele><keb>{form}</keb></k_ele><r_ele><reb>{reading}</reb></r_ele><sense><pos>&n;</pos><gloss>{gloss}</gloss>'
+                master.append(start+'</sense></entry>')
+                examples.append(start+f'<example><ex_srce exsrc_type="tat">{i}</ex_srce><ex_text>{form}</ex_text><ex_sent xml:lang="jpn">{form}。</ex_sent><ex_sent xml:lang="eng">{gloss}.</ex_sent></example></sense></entry>')
+                data={'id':str(i),'kanji':[{'text':form}],'kana':[{'text':reading}],'senses':[{'pos':['noun'],'glosses':[{'lang':'eng','text':gloss}]}]}
+                tr={'senses':{'0':{'glosses':[{'text':f'词{i}'}]}}}
+                db.execute('INSERT INTO entries VALUES(?,?)',(str(i),json.dumps(data)))
+                db.execute('INSERT INTO zh_defs VALUES(?,?,?)',(str(i),'zh-CN',json.dumps(tr)))
+                db.execute('INSERT INTO vocab_jlpt VALUES(?,?)',(str(i),f'N{i}'))
+            db.commit()
+        for name,items in [('JMdict_NG.gz',master),('JMdict_e_NG_examp.gz',examples)]:
+            with gzip.open(self.source/name,'wb') as f:f.write((header+''.join(items)+'</JMdict>').encode())
+        self.limits=patch.object(pc,'MIN_COUNTS',{k:1 for k in pc.MIN_COUNTS});self.limits.start();self.addCleanup(self.limits.stop)
+    def build(self,workers,label):
+        out=self.root/label
+        report=pb.build(self.source,self.tomoshi,self.root/(label+'-work'),out,self.producer,workers=workers,expected_entries=5)
+        self.assertEqual(pc.check(out,self.producer),report['summary'])
+        self.assertFalse(list(out.rglob('*.sqlite')))
+        return report,json.loads((out/pc.INVENTORY).read_text())
+    def test_parallel_serial_match(self):
+        a,inv_a=self.build(1,'serial');b,inv_b=self.build(2,'parallel')
+        self.assertEqual(inv_a,inv_b)
+        for key in ('master_counts','example_counts','translation_statuses','note_statuses','manifest','summary'):
+            self.assertEqual(a[key],b[key])
+        self.assertEqual(b['workers'],2)
+        self.assertEqual(b['translation_statuses']['sense_statuses'],{'aligned_candidate':5})
+    def test_failed_worker_never_publishes(self):
+        with closing(sqlite3.connect(self.tomoshi)) as db:
+            db.execute("UPDATE table_licenses SET license='not allowed' WHERE table_name='entries'");db.commit()
+        with self.assertRaisesRegex(ValueError,'license not allowlisted'):
+            pb.build(self.source,self.tomoshi,self.root/'failed-work',self.root/'failed',self.producer,workers=2)
+        self.assertFalse((self.root/'failed').exists())
+        self.assertFalse(list(self.root.glob('catalog-build-*')))
+    def test_seal_failure_and_existing_output(self):
+        good,_=self.build(1,'existing')
+        with self.assertRaises(FileExistsError):
+            pb.build(self.source,self.tomoshi,self.root/'unused',self.root/'existing',self.producer,workers=2)
+        self.assertEqual(pc.check(self.root/'existing',self.producer),good['summary'])
+        with patch.object(pc,'MIN_COUNTS',{k:9999 for k in pc.MIN_COUNTS}):
+            with self.assertRaisesRegex(ValueError,'catalog below minimum'):
+                pb.build(self.source,self.tomoshi,self.root/'seal-work',self.root/'unsealed',self.producer,workers=1)
+        self.assertFalse((self.root/'unsealed').exists())
+        self.assertFalse(list(self.root.glob('catalog-build-*')))
