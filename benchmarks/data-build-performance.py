@@ -1,0 +1,124 @@
+"""Paired production cold-build comparison on the same pinned source inputs.
+All logical SQLite rows, schemas, status summaries and public shard bytes must match.
+"""
+import argparse, hashlib, json, resource, shutil, subprocess, sys, time
+from pathlib import Path
+
+BASELINE='bf3d32c6a68548782b0ca7265297c4c252da4e43'
+SOURCE_SHA='18bcfffb78a3d3d00b2d54280aa9569bceb712dd251e4cf1b0214f03c392df66'
+EXAMPLES_SHA='0c27a0f4e78d48dc5951664859caf95e7ed8ac51f764497b86305f94e0d89d20'
+ENTRIES=219427
+
+def encode(value):
+    return json.dumps(value,ensure_ascii=False,separators=(',',':')).encode('utf-8')
+
+def fingerprint(db):
+    schema=[list(r) for r in db.execute("SELECT type,name,tbl_name,sql FROM sqlite_master WHERE sql IS NOT NULL ORDER BY type,name")]
+    tables={}
+    for (name,) in db.execute("SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%' ORDER BY name"):
+        if not name.isidentifier():raise ValueError('unexpected table name')
+        h=hashlib.sha256();count=0
+        for row in db.execute('SELECT * FROM "'+name+'" ORDER BY rowid'):
+            h.update(encode(list(row)));h.update(b'\n');count+=1
+        tables[name]={'rows':count,'sha256':h.hexdigest()}
+    return {'schema_sha256':hashlib.sha256(encode(schema)).hexdigest(),'tables':tables}
+
+def validate_db(db):
+    if db.execute('PRAGMA foreign_key_check').fetchone() or db.execute('PRAGMA integrity_check').fetchone()[0]!='ok':
+        raise ValueError('database integrity failed')
+    return fingerprint(db)
+
+def single(repo,source,tomoshi,work,producer):
+    sys.path.insert(0,str(repo.resolve()))
+    from scripts import vocab,examples,catalog,public_catalog
+    from contextlib import closing
+    import sqlite3
+    work.mkdir(parents=True,exist_ok=False)
+    master=work/'master.sqlite';example=work/'examples.sqlite';output=work/'public'
+    phase={};evidence={}; validation_seconds=0.0
+    def measure(name,fn,*args,**kwargs):
+        start=time.perf_counter()
+        result=fn(*args,**kwargs)
+        phase[name]=time.perf_counter()-start
+        return result
+    master_counts=measure('master_build',vocab.build,source/'JMdict_NG.gz',master,ENTRIES)
+    example_counts=measure('examples_build',examples.build,master,source/'JMdict_e_NG_examp.gz',example)
+    original_import=catalog.import_translations
+    original_notes=catalog.import_notes
+    original_open=catalog.open_tomoshi
+    def translations(*args,**kwargs):
+        links,counts,statuses=measure('tomoshi_translation_alignment',original_import,*args,**kwargs)
+        evidence['translation_statuses']={'entry_links':counts,'sense_statuses':statuses}
+        return links,counts,statuses
+    def notes(*args,**kwargs):
+        counts,links=measure('tomoshi_notes',original_notes,*args,**kwargs)
+        evidence['note_statuses']={'counts':counts,'links':links}
+        return counts,links
+    def open_tomoshi(master_db,source_db,db):
+        nonlocal validation_seconds
+        measure('tomoshi_total',original_open,master_db,source_db,db)
+        t=time.perf_counter()
+        evidence['chinese_sidecar']=validate_db(db)
+        validation_seconds+=time.perf_counter()-t
+    catalog.import_translations=translations;catalog.import_notes=notes;catalog.open_tomoshi=open_tomoshi
+    try:
+        manifest=measure('public_export_including_tomoshi',catalog.export,master,output,example,tomoshi)
+    finally:
+        catalog.import_translations=original_import;catalog.import_notes=original_notes;catalog.open_tomoshi=original_open
+    phase['public_export_including_tomoshi']-=validation_seconds
+    phase['public_export_excluding_tomoshi']=phase['public_export_including_tomoshi']-phase['tomoshi_total']
+    seal=measure('seal',public_catalog.seal,output,producer)
+    phase['cold_build_total']=sum(phase[k] for k in ('master_build','examples_build','public_export_including_tomoshi','seal'))
+    for name,path in [('master',master),('examples',example)]:
+        with closing(sqlite3.connect(path)) as db:
+            evidence[name]=validate_db(db)
+    inventory=json.loads((output/public_catalog.INVENTORY).read_text())
+    evidence['public_files']=inventory['files']
+    evidence['public_manifest']=manifest
+    evidence['master_counts']=master_counts
+    evidence['example_counts']=example_counts
+    return {'phase_seconds':{k:round(v,3) for k,v in phase.items()},
+            'peak_process_rss_including_validation_mib':round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss/1024,2),
+            'sqlite_source_id':sqlite3.connect(':memory:').execute('select sqlite_source_id()').fetchone()[0],
+            'public_summary':seal,'evidence':evidence}
+
+def invoke(root,source,tomoshi,work,producer):
+    path=work.with_suffix('.result.json')
+    subprocess.run([sys.executable,__file__,'--single',str(root),str(source),str(tomoshi),str(work),producer,str(path)],check=True)
+    result=json.loads(path.read_text());path.unlink();shutil.rmtree(work)
+    return result
+
+def main():
+    if len(sys.argv)>1 and sys.argv[1]=='--single':
+        _,_,root,source,tomoshi,work,producer,out=sys.argv
+        r=single(Path(root),Path(source),Path(tomoshi),Path(work),producer)
+        Path(out).write_text(json.dumps(r,ensure_ascii=False))
+        print('Completed',root,json.dumps(r['phase_seconds']),flush=True)
+        return
+    p=argparse.ArgumentParser()
+    p.add_argument('--baseline',type=Path,required=True);p.add_argument('--candidate',type=Path,required=True)
+    p.add_argument('--source',type=Path,required=True);p.add_argument('--tomoshi',type=Path,required=True)
+    p.add_argument('--work',type=Path,required=True);p.add_argument('--output',type=Path,required=True)
+    p.add_argument('--candidate-producer',required=True);a=p.parse_args()
+    a.work.mkdir(parents=True,exist_ok=True)
+    for name,expected in [('JMdict_NG.gz',SOURCE_SHA),('JMdict_e_NG_examp.gz',EXAMPLES_SHA)]:
+        with (a.source/name).open('rb') as f:
+            if hashlib.file_digest(f,'sha256').hexdigest()!=expected:raise ValueError('unexpected frozen source: '+name)
+    results={}
+    for mode,root,producer in [('baseline',a.baseline,'b7083f10741e344a5da044683b8cd84b4ed934f956860e83b57f00a34275f412'),('candidate',a.candidate,a.candidate_producer)]:
+        results[mode]=invoke(root.resolve(),a.source.resolve(),a.tomoshi.resolve(),(a.work/mode).resolve(),producer)
+    reference=results['baseline'].pop('evidence');candidate=results['candidate'].pop('evidence')
+    different=[k for k in reference if reference[k]!=candidate.get(k)]
+    equivalent=not different and results['baseline']['sqlite_source_id']==results['candidate']['sqlite_source_id']
+    changes={k:round(100*(results['baseline']['phase_seconds'][k]-results['candidate']['phase_seconds'][k])/results['baseline']['phase_seconds'][k],2)
+             for k in results['baseline']['phase_seconds'] if results['baseline']['phase_seconds'][k]>0}
+    report={'scope':'one paired full production cold build on the same runner, identical source archives; network and CI deployment excluded',
+            'baseline_commit':BASELINE,'source_sha256':SOURCE_SHA,'examples_sha256':EXAMPLES_SHA,
+            'python':sys.version,'equivalent':equivalent,'different':different,'runs':results,'reduction_percent':changes,
+            'public_file_count':len(reference['public_files']),'master':reference['master'],'examples':reference['examples'],
+            'chinese_sidecar':reference['chinese_sidecar'],'translation_statuses':reference['translation_statuses'],'note_statuses':reference['note_statuses']}
+    a.output.write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
+    print(json.dumps(report,ensure_ascii=False,indent=2))
+    if not equivalent:raise RuntimeError('output equivalence failed: '+str(different))
+
+if __name__=='__main__':main()
