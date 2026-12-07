@@ -31,6 +31,9 @@ jobs:
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     timeout-minutes: 18
+    permissions:
+      contents: read
+      actions: read
     outputs:
       producer: ${{ steps.identity.outputs.producer }}
       artifact: ${{ steps.identity.outputs.artifact }}
@@ -44,7 +47,7 @@ jobs:
       - name: Derive catalog cache identity
         id: identity
         env:
-          PRODUCER_HASH: ${{ hashFiles('requirements.txt', 'scripts/*.py', 'scripts/build_public_catalog.sh') }}
+          PRODUCER_HASH: ${{ hashFiles('requirements.txt', 'scripts/*.py', 'scripts/*.sh') }}
         run: |
           test -n "$PRODUCER_HASH"
           echo "CATALOG_DIR=$RUNNER_TEMP/public-catalog" >> "$GITHUB_ENV"
@@ -91,13 +94,52 @@ jobs:
         with:
           path: ${{ env.SOURCE_DIR }}/tomoshi.db.zst
           key: tomoshi-v2026-11-16-793d26a8-${{ runner.os }}
-      - name: Build and seal fresh public catalog
+      - name: Restore validated EDRDG source pair
+        id: raw
+        if: steps.inspect.outputs.reuse != 'true' && github.event_name != 'schedule' && !(github.event_name == 'workflow_dispatch' && inputs.refresh_catalog)
+        uses: actions/cache/restore@v4
+        continue-on-error: true
+        with:
+          path: ${{ env.SOURCE_DIR }}/edrdg-pair
+          key: edrdg-ng-pair-v1-${{ runner.os }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            edrdg-ng-pair-v1-${{ runner.os }}-
+      - name: Acquire and verify public sources
+        id: acquire
         if: steps.inspect.outputs.reuse != 'true'
+        run: |
+          code=0
+          bash scripts/acquire_public_sources.sh "$SOURCE_DIR" || code=$?
+          if [ "$code" = 0 ]; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          elif [ "$code" = 28 ]; then
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            echo "::warning::EDRDG connection unavailable; checking eligible recovery path."
+          else
+            exit "$code"
+          fi
+      - name: Build and seal fresh public catalog
+        if: steps.inspect.outputs.reuse != 'true' && steps.acquire.outputs.ready == 'true'
         run: bash scripts/build_public_catalog.sh "$SOURCE_DIR" "$CATALOG_DIR" "$PRODUCER"
+      - name: Recover from last verified deployed snapshot
+        if: steps.inspect.outputs.reuse != 'true' && steps.acquire.outputs.ready == 'false' && github.event_name != 'schedule' && !(github.event_name == 'workflow_dispatch' && inputs.refresh_catalog)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          timeout 90s gh api "/repos/$GITHUB_REPOSITORY/actions/artifacts/16033146084/zip" > "$RUNNER_TEMP/verified-pages.zip"
+          python scripts/recover_public_catalog.py "$RUNNER_TEMP/verified-pages.zip" "$CATALOG_DIR" "$PRODUCER"
+          echo "::notice::Reindexed the verified 2026-12-07 catalog; this was not a new dictionary download."
+      - name: Save validated EDRDG source pair
+        if: steps.inspect.outputs.reuse != 'true' && steps.acquire.outputs.ready == 'true' && steps.raw.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        continue-on-error: true
+        with:
+          path: ${{ env.SOURCE_DIR }}/edrdg-pair
+          key: edrdg-ng-pair-v1-${{ runner.os }}-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Recheck catalog integrity
         run: python3 scripts/public_catalog.py check "$CATALOG_DIR" "$PRODUCER"
       - name: Save verified Tomoshi archive
-        if: steps.inspect.outputs.reuse != 'true' && steps.tomoshi.outputs.cache-hit != 'true'
+        if: steps.inspect.outputs.reuse != 'true' && steps.acquire.outputs.ready == 'true' && steps.tomoshi.outputs.cache-hit != 'true'
         uses: actions/cache/save@v4
         continue-on-error: true
         with:
