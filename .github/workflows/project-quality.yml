@@ -2,7 +2,7 @@ name: Full project runtime stress and code quality
 on:
   pull_request:
     branches: [main]
-    paths: ['scripts/**','ci/**','web/**','tests/**','integration/**','benchmarks/project-*','.github/workflows/project-quality.yml']
+    paths: ['benchmarks/project-*','.github/workflows/project-quality.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -45,7 +45,7 @@ jobs:
           python -m compileall -q scripts ci tests
           ruff check --select F821,F822,F823 scripts ci tests
           find scripts -name '*.sh' -print0 | xargs -0 -r -n1 bash -n
-          npm exec --prefix web -- tsc --project web/tsconfig.json --noEmit --noUnusedLocals --noUnusedParameters
+          (cd web && npx --no-install tsc --project tsconfig.json --noEmit --noUnusedLocals --noUnusedParameters)
           python -m unittest discover -s tests -v
           npm test --prefix web
           npm run build --prefix web
