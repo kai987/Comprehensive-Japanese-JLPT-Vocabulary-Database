@@ -4,7 +4,7 @@ All logical SQLite rows, schemas, status summaries and public shard bytes must m
 import argparse, hashlib, json, resource, shutil, subprocess, sys, time
 from pathlib import Path
 
-BASELINE='54b98c5f372b0d10f22a063955a881962e93974c'
+BASELINE='a65a8e0fc0ff00581847561b8f2d79a358512946'
 SOURCE_SHA='18bcfffb78a3d3d00b2d54280aa9569bceb712dd251e4cf1b0214f03c392df66'
 EXAMPLES_SHA='0c27a0f4e78d48dc5951664859caf95e7ed8ac51f764497b86305f94e0d89d20'
 ENTRIES=219427
@@ -99,13 +99,13 @@ def main():
     p.add_argument('--baseline',type=Path,required=True);p.add_argument('--candidate',type=Path,required=True)
     p.add_argument('--source',type=Path,required=True);p.add_argument('--tomoshi',type=Path,required=True)
     p.add_argument('--work',type=Path,required=True);p.add_argument('--output',type=Path,required=True)
-    p.add_argument('--candidate-producer',required=True);a=p.parse_args()
+    p.add_argument('--candidate-producer',required=True);p.add_argument('--baseline-producer',required=True);a=p.parse_args()
     a.work.mkdir(parents=True,exist_ok=True)
     for name,expected in [('JMdict_NG.gz',SOURCE_SHA),('JMdict_e_NG_examp.gz',EXAMPLES_SHA)]:
         with (a.source/name).open('rb') as f:
             if hashlib.file_digest(f,'sha256').hexdigest()!=expected:raise ValueError('unexpected frozen source: '+name)
     results={}
-    for mode,root,producer in [('baseline',a.baseline,'45d22adb22d88a1bb215f59870c62f14a31fbb942851922885607e6f14a3f78f'),('candidate',a.candidate,a.candidate_producer)]:
+    for mode,root,producer in [('baseline',a.baseline,a.baseline_producer),('candidate',a.candidate,a.candidate_producer)]:
         results[mode]=invoke(root.resolve(),a.source.resolve(),a.tomoshi.resolve(),(a.work/mode).resolve(),producer)
     reference=results['baseline'].pop('evidence');candidate=results['candidate'].pop('evidence')
     different=[k for k in reference if reference[k]!=candidate.get(k)]

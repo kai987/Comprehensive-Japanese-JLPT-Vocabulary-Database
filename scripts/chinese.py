@@ -3,12 +3,15 @@ import argparse, json, os, sqlite3, tempfile
 from collections import Counter, defaultdict
 from contextlib import closing
 from itertools import islice
+from functools import lru_cache
 from pathlib import Path
 try:
-    from .frequencies import digest, norm, ro
+    from .frequencies import digest, ro
+    from .vocab import norm
     from .priority import tomoshi_pairs
 except ImportError:
-    from frequencies import digest, norm, ro
+    from frequencies import digest, ro
+    from vocab import norm
     from priority import tomoshi_pairs
 
 NOTE_TABLES=('zh_variant_note','word_relations_analysis','verb_pairs_note','cn_contrast')
@@ -23,13 +26,19 @@ CREATE TABLE note_links(note_id INTEGER NOT NULL REFERENCES notes,ordinal INTEGE
 CREATE INDEX note_master ON note_links(ent_seq);
 '''
 
-def js(x): return json.dumps(x,ensure_ascii=False,sort_keys=True)
+_JSON_ENCODE=json.JSONEncoder(ensure_ascii=False,sort_keys=True).encode
+
+def js(x): return _JSON_ENCODE(x)
+
+@lru_cache(maxsize=4096)
+def canonical_tags(values):
+    return tuple(sorted(set(values)))
 def canonical_pairs(pairs): return {(norm(f),norm(r)) for f,r in pairs}
 
 def source_signature(s,previous_pos):
     pos=s.get('pos') or previous_pos
     glosses=tuple(sorted((g.get('gloss_type') or '',g['text']) for g in s.get('glosses',[]) if g.get('lang')=='eng'))
-    return (glosses,tuple(sorted(set(pos))),tuple(sorted(set(s.get('field',[])))),tuple(sorted(set(s.get('misc',[]))))),pos
+    return (glosses,canonical_tags(tuple(pos)),canonical_tags(tuple(s.get('field',[]))),canonical_tags(tuple(s.get('misc',[])))),pos
 
 def signatures_from_rows(annotation_rows,gloss_rows,sense_rows,codes):
     annotations=defaultdict(lambda:defaultdict(list)); gloss=defaultdict(list)
@@ -37,13 +46,13 @@ def signatures_from_rows(annotation_rows,gloss_rows,sense_rows,codes):
         annotations[no][tag].append(codes.get(value,value))
     for no,kind,text in gloss_rows:
         gloss[no].append((kind or '',text))
-    result=defaultdict(list); pos=[]
+    result=defaultdict(list);pos=()
     for (no,) in sense_rows:
-        a=annotations[no]
-        if a['pos']: pos=a['pos']
-        if gloss[no]:
-            sig=(tuple(sorted(gloss[no])),tuple(sorted(set(pos))),tuple(sorted(set(a['field']))),tuple(sorted(set(a['misc']))))
-            result[sig].append((no,bool(a['stagk'] or a['stagr'])))
+        a=annotations.get(no,{})
+        if a.get('pos'):pos=canonical_tags(tuple(a['pos']))
+        if g:=gloss.get(no):
+            sig=(tuple(sorted(g)),pos,canonical_tags(tuple(a.get('field',()))),canonical_tags(tuple(a.get('misc',()))))
+            result[sig].append((no,bool(a.get('stagk') or a.get('stagr'))))
     return result
 
 def master_signatures(m,eid,codes):
@@ -57,8 +66,8 @@ ALIGN_BATCH_ENTRIES=256
 def grouped_rows(db,sql,ids):
     """SQL is internal; only integer entry IDs are bound as parameters."""
     groups=defaultdict(list)
-    for eid,*row in db.execute(sql.format(','.join('?' for _ in ids)),ids):
-        groups[eid].append(tuple(row))
+    for row in db.execute(sql.format(','.join('?' for _ in ids)),ids):
+        groups[row[0]].append(tuple(row[1:]))
     return groups
 
 def master_batch(m,ids,codes):
@@ -108,7 +117,7 @@ def import_translations(db,m,t,*,batch_entries=ALIGN_BATCH_ENTRIES):
                 status,no,cands=align(sig,target) if eid is not None else (method,None,[])
                 if not any(g['text'].strip() for g in glosses): status,no='empty_translation',None
                 statuses[status]+=1
-                translation_rows.append((sid,i,no,status,js(cands),js(glosses),js(tr)))
+                translation_rows.append((sid,i,no,status,js(cands) if cands else '[]',js(glosses),js(tr)))
         db.executemany('INSERT INTO entry_links VALUES(?,?,?)',entry_rows)
         db.executemany('INSERT INTO translations(source_id,source_sense,master_sense,status,candidate_senses_json,glosses_json,source_json) VALUES(?,?,?,?,?,?,?)',translation_rows)
     if seen!=t.execute("SELECT count(*) FROM zh_defs WHERE locale='zh-CN'").fetchone()[0]: raise ValueError('Chinese source entry count mismatch')

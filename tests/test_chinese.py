@@ -13,6 +13,20 @@ class ChineseTests(unittest.TestCase):
     def test_effective_pos_and_language(self):
         s={'glosses':[{'lang':'eng','text':'test','gloss_type':None},{'lang':'zho','text':'测试'}],'pos':[],'misc':['x'],'field':[]}
         sig,pos=c.source_signature(s,['noun']); self.assertEqual(sig,((('', 'test'),),('noun',),(),('x',))); self.assertEqual(pos,['noun'])
+    def test_signature_tags_and_json_encoder_equivalence(self):
+        data={'pos':['noun','noun','verb'],'field':['b','a','a'],'misc':['x','x'],
+              'glosses':[{'lang':'eng','text':'same','gloss_type':None},{'lang':'eng','text':'same'},{'lang':'ger','text':'anders'}]}
+        signature,pos=c.source_signature(data,[])
+        self.assertEqual(signature,((('','same'),('','same')),('noun','verb'),('a','b'),('x',)))
+        self.assertEqual(pos,data['pos'])
+        annotations=[(1,'pos','noun'),(1,'pos','verb'),(1,'pos','noun'),(1,'field','a'),(1,'field','b'),(1,'misc','x'),(1,'stagk','漢字')]
+        gloss=[(1,None,'same'),(1,None,'same'),(2,None,'next')]
+        actual=c.signatures_from_rows(annotations,gloss,[(1,),(2,)],{})
+        self.assertEqual(actual[signature],[(1,True)])
+        self.assertEqual(actual[((('','next'),),('noun','verb'),(),())],[(2,False)])
+        for item in (data,[],[1,2],{'𠮷':{'b':None,'a':['漢字','\n',True,1.2]}}):
+            self.assertEqual(c.js(item),json.dumps(item,ensure_ascii=False,sort_keys=True))
+        self.assertLessEqual(c.canonical_tags.cache_info().currsize,4096)
     def test_batch_signatures_match_single_queries(self):
         with closing(sqlite3.connect(':memory:')) as m:
             m.executescript("""CREATE TABLE search_pairs(ent_seq,form,reading);
