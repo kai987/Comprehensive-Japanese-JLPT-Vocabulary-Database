@@ -1,6 +1,7 @@
 /** Additive lexical association: exact lookup stays authoritative. */
 import {normalize,referenceKey} from './client.mjs';
-export const LEXICAL_VERSION='1.8.7';
+import {EXTENSIONS,EXTENSION_SOURCE} from './extension-data.mjs';
+export const LEXICAL_VERSION='1.8.8';
 const valid=(s)=>typeof s==='string'&&s.length>0&&s.length<=100;
 const rules=[
  {id:'suru',suffix:'する',replace:'',pos:['vs'],relation:'suru-stem'},
@@ -102,6 +103,30 @@ export async function readingCandidates(snapshot,query,context={}){
  return [...out.values()];
 }
 
+
+const extensionKey=(w,r)=>JSON.stringify([normalize(w),normalize(r)]);
+const extensionIndex=new Map();
+for(const x of EXTENSIONS){
+ for(const reading of new Set([x.reading,x.lemmaReading??x.reading])){
+  const key=extensionKey(x.word,reading);
+  if(extensionIndex.has(key))throw Error('Duplicate independent extension: '+key);
+  extensionIndex.set(key,x);
+ }
+}
+export async function lookupExtension(snapshot,query){
+ const row=extensionIndex.get(extensionKey(query.word,query.reading??''));
+ if(!row)return null;
+ const components=[];
+ for(const c of row.components){
+  const actual=await candidatesFor(snapshot,c.form,c.reading,[],'component');
+  const ids=[...new Set(actual.map(x=>x.id))].sort((a,b)=>a-b);
+  const expected=[...c.ids].sort((a,b)=>a-b);
+  components.push({form:c.form,reading:c.reading,expectedIds:expected,candidates:actual,verified:JSON.stringify(ids)===JSON.stringify(expected)});
+ }
+ const verified=components.every(c=>c.verified)&&!components.some(c=>c.candidates.some(x=>(row.excludedIds??[]).includes(x.id)));
+ return {id:row.id,auditId:row.auditId,word:row.word,reading:row.reading,lemmaReading:row.lemmaReading??row.reading,kind:row.kind,note:row.note,excludedIds:row.excludedIds??[],source:EXTENSION_SOURCE,components,verified};
+}
+
 export async function resolveLexical(snapshot,query,context={}){
  const original={word:query.word,reading:query.reading??''};
  const exact=await snapshot.lookup(original);
@@ -109,5 +134,7 @@ export async function resolveLexical(snapshot,query,context={}){
  const candidates=await strictMorphology(snapshot,original);
  if(candidates.length)return {original,exact,status:candidates.length===1?'morphology':'morphology-ambiguous',candidates};
  const adapted=await readingCandidates(snapshot,original,context);
- return {original,exact,status:adapted.length===1?'reading-adapted':adapted.length?'reading-ambiguous':'missing',candidates:adapted};
+ if(adapted.length)return {original,exact,status:adapted.length===1?'reading-adapted':'reading-ambiguous',candidates:adapted};
+ const extension=await lookupExtension(snapshot,original);
+ return extension?{original,exact,status:extension.verified?'extension':'extension-review',candidates:[],extension}:{original,exact,status:'missing',candidates:[]};
 }
