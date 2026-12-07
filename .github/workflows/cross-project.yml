@@ -83,6 +83,12 @@ jobs:
             cmp "web/src/$p" "consumer-it/src/vendor/jlpt-vocab/$p"
             cmp "web/src/$p" "consumer-n1/src/vendor/jlpt-vocab/$p"
           done
+      - name: Verify V1.8.9 lexical resolver source equality
+        run: |
+          for p in lexical.mjs lexical.d.mts extension-data.mjs context-data.mjs; do
+            cmp "web/public/sdk/v1/$p" "consumer-it/src/vendor/jlpt-vocab/$p"
+            cmp "web/public/sdk/v1/$p" "consumer-n1/src/vendor/jlpt-vocab/$p"
+          done
       - name: Build joint registry from actual public lessons
         run: |
           node integration/build-registry.mjs --it-root consumer-it --n1-root consumer-n1 --catalog-dir "$RUNNER_TEMP/public-catalog" --sources integration/sources.json --output "$RUNNER_TEMP/registry"
@@ -112,6 +118,10 @@ jobs:
         run: |
           node integration/live-smoke.mjs "$RUNNER_TEMP/registry"
           cat "$RUNNER_TEMP/registry/live-smoke.json" >> "$GITHUB_STEP_SUMMARY"
+      - name: Actual online V1.8.9 lexical consumer acceptance
+        run: |
+          node integration/live-lexical-smoke.mjs "$RUNNER_TEMP/registry"
+          cat "$RUNNER_TEMP/registry/lexical-live-smoke.json" >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
