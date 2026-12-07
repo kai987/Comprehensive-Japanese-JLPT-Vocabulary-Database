@@ -1,6 +1,8 @@
 import csv
 import gzip
 import sqlite3
+import unicodedata
+from lxml import etree as ET
 import tempfile
 import unittest
 from pathlib import Path
@@ -58,6 +60,23 @@ class TestVocabulary(unittest.TestCase):
         for limit in (0,-1,True,1.5):
             with self.assertRaises(ValueError):vocab.build(self.source,self.root/'invalid.sqlite',batch_rows=limit)
         self.assertFalse((self.root/'invalid.sqlite').exists())
+    def test_cached_normalization_matches_old_algorithm(self):
+        for text in (' ｶﾒﾗ ','ガッツ','𠮷','ヴヷヶ','は\u3099','漢字ABC','\u3000',''):
+            expected=''.join(chr(ord(c)-96) if 'ァ'<=c<='ヶ' else c for c in unicodedata.normalize('NFKC',text.strip()))
+            self.assertEqual(vocab.norm(text),expected)
+        self.assertLessEqual(vocab.norm.cache_info().currsize,8192)
+    def test_fast_text_preserves_entities_nested_text_and_attributes(self):
+        root=ET.fromstring(b'<!DOCTYPE x [<!ENTITY n "noun">]><x><a>&n;</a><b>one<i>two</i>three</b><c z="1" a="2"/><d>plain</d></x>',parser=ET.XMLParser(resolve_entities=False,no_network=True))
+        for x in root:
+            self.assertEqual(vocab.text_content(x),''.join(x.itertext()))
+        self.assertEqual(vocab.annotation_row(1,'sense',1,root[0])[4],'&n;')
+        self.assertEqual(vocab.annotation_row(1,'sense',1,root[2])[5],'{"a": "2", "z": "1"}')
+    def test_filtered_parser_rejects_nested_or_wrong_root(self):
+        for xml in (XML.replace('<JMdict version="1.10" created="2000-01-01">','<wrong><JMdict version="1.10" created="2000-01-01">').replace('</JMdict>','</JMdict></wrong>'), '<wrong/>'):
+            bad=self.root/'root.gz'
+            with gzip.open(bad,'wb') as f:f.write(xml.encode())
+            with self.assertRaises(ValueError):vocab.build(bad,self.root/'wrong.sqlite')
+            self.assertFalse((self.root/'wrong.sqlite').exists())
     def test_coverage(self):
         sample=self.root/'sample.csv'
         with sample.open('w',encoding='utf-8',newline='') as f:
