@@ -1,0 +1,46 @@
+{
+  "version": "1.5",
+  "date": "2026-12-07",
+  "entry_links": {
+    "id_and_form": 217464,
+    "identity_conflict": 20,
+    "missing_entry": 22
+  },
+  "sense_statuses": {
+    "aligned_candidate": 248539,
+    "restricted_review": 1635,
+    "unmatched": 1479,
+    "ambiguous": 2,
+    "identity_conflict": 22,
+    "missing_entry": 22
+  },
+  "aligned_distinct_entries": 216358,
+  "notes": {
+    "zh_variant_note": 35610,
+    "word_relations_analysis": 14397,
+    "verb_pairs_note": 929,
+    "cn_contrast": 9910
+  },
+  "linked_note_records_or_items": {
+    "zh_variant_note": 35603,
+    "word_relations_analysis": 14397,
+    "verb_pairs_note": 929,
+    "cn_contrast": 26494
+  },
+  "unresolved_note_links": 104,
+  "sample": {
+    "total": 579,
+    "unique_word": 564,
+    "unique_with_translation": 558,
+    "any_candidate_with_translation": 572,
+    "unique_with_note": 520
+  },
+  "master_source_sha256": "ad9781a9f130160b7436964485a0cbba18a6c74eb5a3e802fae46fb8fab68068",
+  "tomoshi_db_sha256": "86d95f8f0760ce6cc8505c467c6b5613010a3ba8a0ea4c9e9427eb521f0e29bc",
+  "exam_db_sha256": "f87e1963a8499172e042a5afeff732afd56d2fe7cb51f586cacf912695391d98",
+  "integrity": "ok",
+  "foreign_keys": "ok",
+  "new_local_tests": 3,
+  "failures": 0,
+  "limitations": "Unique structural alignment does not verify translation correctness. Restricted and other unresolved senses retained privately; Chinese example translations not associated by ordinal. Source-derived content, not newly authored."
+}
