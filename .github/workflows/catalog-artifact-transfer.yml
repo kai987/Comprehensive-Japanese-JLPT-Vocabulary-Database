@@ -11,14 +11,16 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 25
     env:
-      CATALOG: ${{ runner.temp }}/public-catalog
-      REPORT: ${{ runner.temp }}/transfer-report
       PRODUCER: 170b1da51419a8000d9468d5195b607f8b30d56c916b2c9a845bb8630fa17679
       GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+      - name: Initialize runner paths
+        run: |
+          echo "CATALOG=$RUNNER_TEMP/public-catalog" >> "$GITHUB_ENV"
+          echo "REPORT=$RUNNER_TEMP/transfer-report" >> "$GITHUB_ENV"
       - uses: actions/cache/restore@v4
         with:
           path: ${{ env.CATALOG }}
