@@ -2,6 +2,8 @@ import {createEmptyCard,fsrs,Rating} from 'ts-fsrs';
 import type {Grade} from 'ts-fsrs';
 import {norm} from './catalog.ts';
 import type {Entry} from './catalog.ts';
+import {signature} from './entry-signature.ts';
+export {signature} from './entry-signature.ts';
 
 export const ENGINE='ts-fsrs@5.4.2/FSRS-6/0.9/no-fuzz';
 const scheduler=fsrs({request_retention:0.9,enable_fuzz:false});
@@ -17,11 +19,6 @@ export const cardKey=(id:number,form:string,reading:string)=>JSON.stringify([id,
 export const lastBinding=(c:StudyCard)=>c.bindings[c.bindings.length-1]!;
 export function hasPair(entry:Entry,p:Pair){
  return !!entry.pairs?.some(x=>norm(x.form)===norm(p.form)&&norm(x.reading)===norm(p.reading));
-}
-export async function signature(entry:Entry){
- if(!entry.pairs)throw new Error('词条缺少表记与读音对应关系，请更新词典数据');
- const v=JSON.stringify({id:entry.id,forms:entry.forms,readings:entry.readings,pairs:entry.pairs,senses:entry.senses});
- return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v))),x=>x.toString(16).padStart(2,'0')).join('');
 }
 export async function makeCard(entry:Entry,p:Pair,snapshot:string,at=Date.now()):Promise<StudyCard>{
  if(!hasPair(entry,p)||!validHash(snapshot)||!validTime(at))throw new Error('无效词条身份或快照');
