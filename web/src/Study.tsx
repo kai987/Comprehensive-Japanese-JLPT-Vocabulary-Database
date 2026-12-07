@@ -8,8 +8,8 @@ import type {StudyCard} from './review.ts';
 
 const grades:Record<number,string>={[Rating.Again]:'忘记',[Rating.Hard]:'困难',[Rating.Good]:'记得',[Rating.Easy]:'容易'};
 const date=(n:number)=>new Date(n).toLocaleString('zh-CN',{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'});
-export function AddCard({meta,entry}:{meta:Manifest;entry:Entry}){
- const pairs=entry.pairs??[],[selected,setSelected]=useState(Math.max(0,pairs.findIndex(p=>p.form!==p.reading))),[message,setMessage]=useState(''),[busy,setBusy]=useState(false);
+export function AddCard({meta,entry,initialPair}:{meta:Manifest;entry:Entry;initialPair?:{form:string;reading:string}}){
+ const pairs=entry.pairs??[],[selected,setSelected]=useState(Math.max(0,pairs.findIndex(p=>initialPair?p.form===initialPair.form&&p.reading===initialPair.reading:p.form!==p.reading))),[message,setMessage]=useState(''),[busy,setBusy]=useState(false);
  async function add(){
   setBusy(true);setMessage('');
   try{const p=pairs[selected];if(!p)throw new Error('没有可验证的表记读音');const c=await makeCard(entry,p,meta.snapshot);setMessage(await saveNew(c)?'已加入复习':'此卡片已存在，历史已保留')}
