@@ -46,7 +46,7 @@ jobs:
         working-directory: web
       - name: Validate public export
         run: |
-          python -c "import json; from pathlib import Path; p=Path('web/dist/data/manifest.json'); d=json.loads(p.read_text()); assert d['entries'] >= 200000 and d['levelCount'] >= 7000 and d['chineseCount'] >= 190000 and d['exampleCount'] >= 25000; print(d['created'],d['entries'])"
+          python -c "import json; from pathlib import Path; p=Path('web/dist/data/manifest.json'); d=json.loads(p.read_text()); assert d['entries'] >= 200000 and d['levelCount'] >= 7000 and d['chineseCount'] >= 190000 and d['exampleCount'] >= 25000; assert d['kanaIndex'] and len(d['kanaCounts']) == 47 and sum(d['kanaCounts'].values()) >= d['entries']; assert len(list((p.parent/d['version']/'kana').glob('*.json'))) == 47; print(d['created'],d['entries'],d['kanaCounts'])"
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

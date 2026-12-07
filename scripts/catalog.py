@@ -10,10 +10,12 @@ try:
     from .frequencies import ro, norm, dictionary_lookup, digest
     from .chinese import lookup as chinese_lookup, import_translations, import_notes, DDL as CHINESE_DDL, NOTE_TABLES
     from .priority import tomoshi_pairs, candidates
+    from .kana_index import GROUPS, collect_kana, paginate, shard_name
 except ImportError:
     from frequencies import ro, norm, dictionary_lookup, digest
     from chinese import lookup as chinese_lookup, import_translations, import_notes, DDL as CHINESE_DDL, NOTE_TABLES
     from priority import tomoshi_pairs, candidates
+    from kana_index import GROUPS, collect_kana, paginate, shard_name
 
 LICENSE='https://creativecommons.org/licenses/by-sa/4.0/'
 CREDITS={'dictionary':'JMdict © EDRDG — https://www.edrdg.org/ ; CC BY-SA 4.0', 'examples':'Tanaka Corpus / Tatoeba — https://tatoeba.org/ ; CC BY (source IDs retained)', 'chinese':'Tomoshi (Y1Z), JMdict-derived Chinese glosses and usage notes; CC BY-SA 4.0', 'levels':'Community estimates: Jonathan Waller / tanos.co.uk lineage, yomitan-jlpt-vocab via Tomoshi; CC BY-SA 4.0; not official JLPT lists'}
@@ -45,7 +47,7 @@ class Catalog:
                 if source!=self.metadata['sha256']: raise ValueError(f'{key} master snapshot mismatch')
         # Sidecars are treated as immutable for the lifetime of the server.
     def manifest(self):
-        return dict(mode='local',snapshot=self.metadata['sha256'],created=self.metadata['created'],entries=self.count,sources=['dictionary',*self.paths],credits=CREDITS,license=LICENSE)
+        return dict(mode='local',snapshot=self.metadata['sha256'],created=self.metadata['created'],entries=self.count,sources=['dictionary',*self.paths],credits=CREDITS,license=LICENSE,kanaIndex=True)
     def search(self,q,reading='',limit=60,level=''):
         key=norm(q); read=norm(reading); limit=max(1,min(100,int(limit)))
         if len(key)>100 or len(read)>100 or (not key and not level): return []
@@ -67,6 +69,19 @@ class Catalog:
                 seen.add(eid); result.append(dict(id=eid,form=form,reading=kana))
                 if len(result)>=limit: break
             return result
+    @lru_cache(maxsize=1)
+    def kana_rows(self):
+        with closing(ro(self.master)) as db:
+            return collect_kana(db.execute('SELECT ent_seq,form,reading FROM search_pairs'))
+    def browse(self,group,level='',page=1):
+        if group not in GROUPS or (level and level not in ('N1','N2','N3','N4','N5')): raise ValueError('invalid kana group or level')
+        rows=self.kana_rows()[group]
+        if level:
+            if 'priority' not in self.paths: return paginate([],page)
+            with closing(ro(self.paths['priority'])) as db:
+                ids={r[0] for r in db.execute('SELECT DISTINCT resolved_ent_seq FROM level_records WHERE resolved_ent_seq IS NOT NULL AND level=?',(level,))}
+            rows=[r for r in rows if r[0] in ids]
+        return paginate(rows,page)
     def detail(self,eid):
         with ExitStack() as stack:
             m=stack.enter_context(closing(ro(self.master)))
@@ -140,8 +155,8 @@ def export(master,output,examples=None,tomoshi=None):
                 extra_hashes.append(digest(tomoshi))
                 z=stack.enter_context(closing(sqlite3.connect(str(tmp/'chinese.sqlite')))); open_tomoshi(m,tomoshi,z)
                 levels=dict(z.execute('SELECT ent_seq,level FROM public_levels')); sources+=['chinese','levels']
-            version=hashlib.sha256(js([md['sha256'],*extra_hashes,'catalog-2']).encode()).hexdigest()[:20]
-            root=tmp/version; (root/'entries').mkdir(parents=True); (root/'search').mkdir(); (root/'levels').mkdir()
+            version=hashlib.sha256(js([md['sha256'],*extra_hashes,'catalog-3-kana']).encode()).hexdigest()[:20]
+            root=tmp/version; (root/'entries').mkdir(parents=True); (root/'search').mkdir(); (root/'levels').mkdir(); (root/'kana').mkdir()
             buckets=defaultdict(list); indices=defaultdict(list); level_rows=defaultdict(list); count=0; chinese_count=0; ex_count=0
             for (eid,) in m.execute('SELECT ent_seq FROM entries ORDER BY ent_seq'):
                 row=base_entry(m,eid)
@@ -159,7 +174,14 @@ def export(master,output,examples=None,tomoshi=None):
                 if key: indices[ord(key[0])%256].append([key,eid,form,reading,rkey,levels.get(eid,'')])
             for bucket,rows in indices.items(): (root/'search'/f'{bucket}.json').write_text(js(rows),encoding='utf-8')
             for level,rows in level_rows.items(): (root/'levels'/f'{level}.json').write_text(js(rows),encoding='utf-8')
-            manifest=dict(mode='public',snapshot=md['sha256'],created=md['created'],version=version,entries=count,levelCount=len(levels),chineseCount=chinese_count,exampleCount=ex_count,sources=sources,credits={k:CREDITS[k] for k in sources},license=LICENSE,modifications='Restructured into JSON shards; selected languages, aligned example and Chinese senses, filtered unresolved links, indexed form/reading; no official JLPT data.')
+            del indices
+            kana_rows=collect_kana(m.execute('SELECT ent_seq,form,reading FROM search_pairs'))
+            covered={r[0] for rows in kana_rows.values() for r in rows}
+            if len(covered)!=count: raise ValueError('kana index does not cover all dictionary entries')
+            for group,rows in kana_rows.items():
+                (root/'kana'/shard_name(group)).write_text(js([(*r,levels.get(r[0],'')) for r in rows]),encoding='utf-8')
+            kana_counts={g:len(rows) for g,rows in kana_rows.items()}
+            manifest=dict(kanaIndex=True,kanaCounts=kana_counts,mode='public',snapshot=md['sha256'],created=md['created'],version=version,entries=count,levelCount=len(levels),chineseCount=chinese_count,exampleCount=ex_count,sources=sources,credits={k:CREDITS[k] for k in sources},license=LICENSE,modifications='Restructured into JSON shards; selected languages, aligned example and Chinese senses, filtered unresolved links, indexed form/reading; no official JLPT data.')
             (tmp/'manifest.json').write_text(js(manifest),encoding='utf-8')
         (tmp/'chinese.sqlite').unlink(missing_ok=True)
         size=sum(p.stat().st_size for p in tmp.rglob('*') if p.is_file())
@@ -182,6 +204,7 @@ def handler(catalog,dist):
                 try:
                     if u.path=='/api/manifest': value=catalog.manifest()
                     elif u.path=='/api/search': value=catalog.search(get('q'),get('reading'),get('limit','60'),get('level'))
+                    elif u.path=='/api/kana': value=catalog.browse(get('group'),get('level'),get('page','1'))
                     elif u.path=='/api/ranked': value=catalog.ranked(get('limit','100'))
                     elif re.fullmatch(r'/api/entry/[0-9]+',u.path): value=catalog.detail(int(u.path.rsplit('/',1)[1]))
                     else: self.send_error(404); return
