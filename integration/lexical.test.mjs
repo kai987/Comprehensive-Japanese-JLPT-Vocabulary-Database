@@ -11,7 +11,8 @@ test('strict forward verified suffixes and exact-first identity',async()=>{
  assert.equal((await resolveLexical(snapshot,{word:'確認する',reading:'かくにんする'})).status,'exact');
 });
 test('reject incorrect POS, suffix mismatch, homophone, restricted and ambiguous candidates',async()=>{
- for(const [word,reading] of [['事前に','じぜんに'],['検証する','けんしょう'],['利用量','りようりょう'],['錯誤する','さくごする'],['静かな','しずかな']])assert.equal((await resolveLexical(snapshot,{word,reading})).status,'missing');
+ for(const [word,reading] of [['検証する','けんしょう'],['錯誤する','さくごする'],['静かな','しずかな']])assert.equal((await resolveLexical(snapshot,{word,reading})).status,'missing');
+ assert.equal((await resolveLexical(snapshot,{word:'事前に',reading:'じぜんに'})).status,'extension-review');
  assert.equal((await resolveLexical(snapshot,{word:'同形する',reading:'どうけいする'})).status,'morphology-ambiguous');
  assert.equal((await resolveLexical(snapshot,{word:'同形',reading:'どうけい'})).status,'ambiguous');
 });
@@ -34,4 +35,12 @@ test('reading evidence is explicit, and original audio/surface reading is preser
  }
  assert.equal((await resolveLexical(s,{word:'書き込む',reading:'かきこみます'},{readingRole:'surface',surfaceForm:'読み込みます'})).status,'missing');
  assert.equal((await resolveLexical(s,{word:'混む',reading:'こみぐあい'},{readingRole:'surface',surfaceForm:'混み具合'})).status,'missing');
+});
+
+test('extensions are independent records and do not bind a whole expression to a component or homophone',async()=>{
+ const entries=[entry(1549660,'利用','りよう',['n','vs']),entry(1554640,'量','りょう',['n']),entry(2254350,'利用料','りようりょう',['n'])];
+ const snap={lookup:async q=>{const hits=entries.filter(x=>x.pairs.some(p=>p.form===q.word&&p.reading===q.reading));return {status:hits.length?'matched':'missing',query:q,candidates:hits.map(x=>({id:x.id,pairs:x.pairs}))}},getEntry:async id=>entries.find(x=>x.id===id)};
+ const r=await resolveLexical(snap,{word:'利用量',reading:'りようりょう'});assert.equal(r.status,'extension');assert.equal(r.extension.id,'ext:m180');assert.equal(r.exact.status,'missing');assert.deepEqual(r.candidates,[]);assert.deepEqual(r.extension.excludedIds,[2254350]);assert.ok(r.extension.components.every(c=>c.verified));
+ assert.equal((await resolveLexical(snap,{word:'利用料',reading:'りようりょう'})).status,'exact');
+ entries.pop();entries.splice(1,1);assert.equal((await resolveLexical(snap,{word:'利用量',reading:'りようりょう'})).status,'extension-review');
 });
