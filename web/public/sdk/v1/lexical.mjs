@@ -1,6 +1,6 @@
 /** Additive lexical association: exact lookup stays authoritative. */
 import {normalize,referenceKey} from './client.mjs';
-export const LEXICAL_VERSION='1.8.6';
+export const LEXICAL_VERSION='1.8.7';
 const valid=(s)=>typeof s==='string'&&s.length>0&&s.length<=100;
 const rules=[
  {id:'suru',suffix:'する',replace:'',pos:['vs'],relation:'suru-stem'},
@@ -51,10 +51,63 @@ export async function strictMorphology(snapshot,query){
  }
  return [...out.values()];
 }
-export async function resolveLexical(snapshot,query){
+
+// Only structured authored evidence enables reading adaptation. A user's arbitrary
+// search does not imply that their reading is wrong.
+const suruForms=['する','し','して','した','される','しない',''];
+const verbForms=[
+ {end:'す',pos:['v5s'],forms:['された','します']},
+ {end:'く',pos:['v5k'],forms:['かれる','いた']},
+ {end:'む',pos:['v5m'],forms:['み','みます','みました']},
+ {end:'る',pos:['v1'],forms:['','ず']}
+];
+function removeSuffix(s,suffix){return suffix?s.slice(0,-suffix.length):s}
+export async function readingCandidates(snapshot,query,context={}){
+ const w=normalize(query.word),r=normalize(query.reading??'');
+ if(!w||!r)return [];
+ const out=new Map();
+ async function add(form,reading,required,relation,lemmaReading,surfaceForm=null){
+  if(!form||!reading)return;
+  for(const c of await candidatesFor(snapshot,form,reading,required,relation)){
+   const key=referenceKey(c.id,c.form,c.reading);
+   out.set(key,{...c,readingEvidence:{originalReading:query.reading,lemmaReading,surfaceReading:context.readingRole==='surface'?query.reading:null,surfaceForm,readingRole:context.readingRole,dictionaryReading:c.reading}});
+  }
+ }
+ if(context.readingRole==='lemma'&&w.endsWith('する')&&!r.endsWith('する')){
+  await add(w.slice(0,-2),r,['vs'],'suru-stem-reading',r+'する');
+ }
+ if(context.readingRole==='surface'&&valid(context.surfaceForm)){
+  const obs=normalize(context.surfaceForm);
+  if(obs===w)return [];
+  if(w.endsWith('する')){
+   const stem=w.slice(0,-2);
+   for(const suffix of suruForms)if(obs===stem+suffix&&r.endsWith(suffix)){
+    const base=removeSuffix(r,suffix);
+    await add(stem,base,['vs'],'suru-observed-form',base+'する',context.surfaceForm);
+   }
+  }
+  // Narrow, explicit historical postposition: the source declares the lemma
+  // as 上書き and the observed surface as 上書き後. Do not merge the compound.
+  if(w==='上書き'&&obs==='上書き後'&&r==='うわがきご')
+   await add(w,'うわがき',['n','vs'],'context-base-after','うわがき',context.surfaceForm);
+  for(const rule of verbForms){
+   if(!w.endsWith(rule.end))continue;
+   for(const suffix of rule.forms){
+    if(obs!==w.slice(0,-1)+suffix||!r.endsWith(suffix))continue;
+    const base=removeSuffix(r,suffix)+rule.end;
+    await add(w,base,rule.pos,'observed-verb-form',base,context.surfaceForm);
+   }
+  }
+ }
+ return [...out.values()];
+}
+
+export async function resolveLexical(snapshot,query,context={}){
  const original={word:query.word,reading:query.reading??''};
  const exact=await snapshot.lookup(original);
  if(exact.status!=='missing')return {original,exact,status:exact.status==='matched'?'exact':'ambiguous',candidates:[]};
  const candidates=await strictMorphology(snapshot,original);
- return {original,exact,status:candidates.length===1?'morphology':candidates.length?'morphology-ambiguous':'missing',candidates};
+ if(candidates.length)return {original,exact,status:candidates.length===1?'morphology':'morphology-ambiguous',candidates};
+ const adapted=await readingCandidates(snapshot,original,context);
+ return {original,exact,status:adapted.length===1?'reading-adapted':adapted.length?'reading-ambiguous':'missing',candidates:adapted};
 }
