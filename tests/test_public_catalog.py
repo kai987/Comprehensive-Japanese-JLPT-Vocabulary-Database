@@ -1,0 +1,50 @@
+import json,tempfile,unittest,subprocess
+from pathlib import Path
+from datetime import date,timedelta
+from unittest.mock import patch
+from scripts import public_catalog as pc
+from scripts.kana_index import GROUPS,shard_name
+
+class PublicCatalogTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp=tempfile.TemporaryDirectory();self.addCleanup(self.tmp.cleanup)
+        self.root=Path(self.tmp.name)/'catalog';self.root.mkdir()
+        self.today=date(2026,12,7);self.producer='a'*64;self.version='b'*20
+        self.m={'mode':'public','snapshot':'c'*64,'version':self.version,'created':self.today.isoformat(),'entries':1,'levelCount':1,'chineseCount':1,'exampleCount':1,'sources':sorted(pc.SOURCES),'kanaIndex':True,'kanaCounts':{g:int(g=='か') for g in GROUPS}}
+        self.write('manifest.json',self.m)
+        self.write(self.version+'/entries/1.json',[{'id':1,'forms':['紙'],'readings':['かみ'],'pairs':[{'form':'紙','reading':'かみ'}],'senses':[],'levels':[{'level':'N1'}],'translations':[{}],'examples':[{}]}])
+        self.write(self.version+'/search/1.json',[['かみ',1,'紙','かみ','かみ','N1']])
+        for i in range(1,6):self.write(self.version+f'/levels/N{i}.json',[[1,'紙','かみ']] if i==1 else [])
+        for g in GROUPS:self.write(self.version+'/kana/'+shard_name(g),[[1,'紙','かみ','N1']] if g=='か' else [])
+        self.limits=patch.object(pc,'MIN_COUNTS',{k:1 for k in pc.MIN_COUNTS});self.limits.start();self.addCleanup(self.limits.stop)
+    def write(self,path,value):
+        p=self.root/path;p.parent.mkdir(parents=True,exist_ok=True);p.write_text(json.dumps(value,ensure_ascii=False),encoding='utf-8')
+    def seal(self):return pc.seal(self.root,self.producer,self.today)
+    def check(self,producer=None,today=None):return pc.check(self.root,producer or self.producer,today or self.today)
+    def test_seal_and_restore(self):
+        a=self.seal();b=self.check();self.assertEqual(a,b);self.assertEqual(b['entries'],1)
+        with self.assertRaisesRegex(ValueError,'producer mismatch'):self.check('d'*64)
+        with self.assertRaisesRegex(ValueError,'stale'):self.check(today=self.today+timedelta(days=32))
+    def test_corrupt_or_missing_shard(self):
+        self.seal()
+        self.write(self.version+'/search/1.json',[])
+        with self.assertRaisesRegex(ValueError,'checksum mismatch'):self.check()
+        (self.root/self.version/'kana'/shard_name('か')).unlink()
+        with self.assertRaisesRegex(ValueError,'missing required'):self.check()
+    def test_private_or_unexpected_file(self):
+        self.seal();(self.root/'private.sqlite').write_bytes(b'private')
+        with self.assertRaisesRegex(ValueError,'unexpected public file'):self.check()
+    def test_symlink(self):
+        self.seal();(self.root/'leak').symlink_to(self.root/'manifest.json')
+        with self.assertRaisesRegex(ValueError,'symlink'):self.check()
+    def test_incomplete_cold_build(self):
+        self.write(self.version+'/kana/'+shard_name('か'),[])
+        with self.assertRaisesRegex(ValueError,'kana shard count mismatch'):self.seal()
+        self.assertFalse((self.root/pc.INVENTORY).exists())
+    def test_private_fields_fail_seal(self):
+        p=self.version+'/entries/1.json';r=pc.read_json(self.root/p);r[0]['examEvidence']=[]
+        self.write(p,r)
+        with self.assertRaisesRegex(ValueError,'unexpected entry fields'):self.seal()
+    def test_shell_syntax(self):
+        script=Path(__file__).resolve().parents[1]/'scripts'/'build_public_catalog.sh'
+        subprocess.run(['bash','-n',str(script)],check=True)
