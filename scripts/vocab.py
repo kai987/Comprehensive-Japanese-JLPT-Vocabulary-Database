@@ -1,0 +1,154 @@
+"""JMdict NG local database builder, search and coverage CLI."""
+import argparse, csv, gzip, hashlib, json, os, sqlite3, tempfile, unicodedata
+from pathlib import Path
+from lxml import etree as ET
+
+LANG = '{http://www.w3.org/XML/1998/namespace}lang'
+SCHEMA = '''
+PRAGMA foreign_keys=ON;
+CREATE TABLE metadata(key TEXT PRIMARY KEY,value TEXT NOT NULL);
+CREATE TABLE entity_codes(code TEXT PRIMARY KEY,description TEXT NOT NULL);
+CREATE TABLE entries(ent_seq INTEGER PRIMARY KEY,raw_xml TEXT NOT NULL);
+CREATE TABLE forms(ent_seq INTEGER REFERENCES entries,ordinal INTEGER,form TEXT NOT NULL,PRIMARY KEY(ent_seq,ordinal));
+CREATE TABLE readings(ent_seq INTEGER REFERENCES entries,ordinal INTEGER,reading TEXT NOT NULL,no_kanji INTEGER NOT NULL,PRIMARY KEY(ent_seq,ordinal));
+CREATE TABLE senses(ent_seq INTEGER REFERENCES entries,sense_no INTEGER,PRIMARY KEY(ent_seq,sense_no));
+CREATE TABLE glosses(ent_seq INTEGER,sense_no INTEGER,ordinal INTEGER,lang TEXT NOT NULL,kind TEXT,text TEXT NOT NULL,FOREIGN KEY(ent_seq,sense_no) REFERENCES senses,PRIMARY KEY(ent_seq,sense_no,ordinal));
+CREATE TABLE annotations(ent_seq INTEGER REFERENCES entries,scope TEXT,ordinal INTEGER,tag TEXT,value TEXT,attrs_json TEXT);
+CREATE TABLE xrefs(ent_seq INTEGER,sense_no INTEGER,ordinal INTEGER,type TEXT,dict TEXT,target_seq TEXT,target_sense TEXT,target_form TEXT,target_reading TEXT,label TEXT,FOREIGN KEY(ent_seq,sense_no) REFERENCES senses,PRIMARY KEY(ent_seq,sense_no,ordinal));
+CREATE TABLE search_pairs(ent_seq INTEGER REFERENCES entries,form TEXT,reading TEXT,form_key TEXT,reading_key TEXT,PRIMARY KEY(ent_seq,form,reading));
+'''
+INDEXES = '''
+CREATE INDEX search_form ON search_pairs(form_key,reading_key);
+CREATE INDEX annotations_entry ON annotations(ent_seq,scope,ordinal);
+CREATE INDEX xref_target ON xrefs(target_seq);
+'''
+TABLES = ('entries','forms','readings','senses','glosses','annotations','xrefs','search_pairs','entity_codes')
+
+def norm(s):
+    s=unicodedata.normalize('NFKC',s.strip())
+    return ''.join(chr(ord(c)-96) if 'ァ' <= c <= 'ヶ' else c for c in s)
+
+def digest(path):
+    h=hashlib.sha256()
+    with open(path,'rb') as f:
+        for b in iter(lambda:f.read(1024*1024),b''): h.update(b)
+    return h.hexdigest()
+
+def annotate(db,eid,scope,i,x):
+    db.execute('INSERT INTO annotations VALUES(?,?,?,?,?,?)',(eid,scope,i,x.tag,''.join(x.itertext()),json.dumps(dict(x.attrib),ensure_ascii=False,sort_keys=True)))
+
+def insert(db,e):
+    eid=int(e.findtext('ent_seq'))
+    db.execute('INSERT INTO entries VALUES(?,?)',(eid,ET.tostring(e,encoding='unicode',with_tail=False)))
+    forms=[]
+    for i,k in enumerate(e.findall('k_ele'),1):
+        form=k.findtext('keb'); forms.append(form)
+        db.execute('INSERT INTO forms VALUES(?,?,?)',(eid,i,form))
+        for x in k:
+            if x.tag!='keb': annotate(db,eid,'form',i,x)
+    pairs=set()
+    for i,r in enumerate(e.findall('r_ele'),1):
+        reading=r.findtext('reb'); no_kanji=r.find('re_nokanji') is not None
+        restrictions=[x.text for x in r.findall('re_restr')]
+        if not set(restrictions).issubset(forms): raise ValueError(f'invalid reading restriction: {eid}')
+        db.execute('INSERT INTO readings VALUES(?,?,?,?)',(eid,i,reading,int(no_kanji)))
+        for form in [reading]+([] if no_kanji else (restrictions or forms)):
+            pairs.add((eid,form,reading,norm(form),norm(reading)))
+        for x in r:
+            if x.tag not in ('reb','re_nokanji'): annotate(db,eid,'reading',i,x)
+    db.executemany('INSERT INTO search_pairs VALUES(?,?,?,?,?)',sorted(pairs))
+    for i,s in enumerate(e.findall('sense'),1):
+        db.execute('INSERT INTO senses VALUES(?,?)',(eid,i))
+        for j,g in enumerate(s.findall('gloss'),1):
+            db.execute('INSERT INTO glosses VALUES(?,?,?,?,?,?)',(eid,i,j,g.get(LANG,'eng'),g.get('g_type'),''.join(g.itertext())))
+        for j,x in enumerate(s.findall('xref'),1):
+            db.execute('INSERT INTO xrefs VALUES(?,?,?,?,?,?,?,?,?,?)',(eid,i,j,x.get('type'),x.get('dict'),x.get('seq'),x.get('sno'),x.get('xk'),x.get('xr'),''.join(x.itertext())))
+        for x in s:
+            if x.tag not in ('gloss','xref','example'): annotate(db,eid,'sense',i,x)
+    for x in e:
+        if x.tag not in ('ent_seq','k_ele','r_ele','sense'): annotate(db,eid,'entry',0,x)
+
+def stats(db):
+    return {t:db.execute(f'SELECT count(*) FROM {t}').fetchone()[0] for t in TABLES}
+
+def build(source,output,expected_entries=None,replace=False):
+    source,output=Path(source),Path(output)
+    if source.resolve()==output.resolve(): raise ValueError('source equals output')
+    if output.exists() and not replace: raise FileExistsError(output)
+    output.parent.mkdir(parents=True,exist_ok=True)
+    fd,temp=tempfile.mkstemp(dir=output.parent,suffix='.sqlite.tmp'); os.close(fd)
+    db=None
+    try:
+        db=sqlite3.connect(temp); db.executescript(SCHEMA); db.execute('PRAGMA synchronous=OFF')
+        with gzip.open(source,'rb') as f:
+            events=ET.iterparse(f,events=('start','end'),resolve_entities=False,load_dtd=False,no_network=True)
+            root=None
+            for event,e in events:
+                if root is None:
+                    root=e
+                    if e.tag!='JMdict' or e.get('version')!='1.10': raise ValueError('expected JMdict NG 1.10')
+                    dtd=e.getroottree().docinfo.internalDTD
+                    if dtd is not None:
+                        db.executemany('INSERT INTO entity_codes VALUES(?,?)',[(x.name,x.content or '') for x in dtd.iterentities()])
+                    db.executemany('INSERT INTO metadata VALUES(?,?)',[('schema_version','1'),('created',e.get('created','')),('xml_version',e.get('version','')),('sha256',digest(source)),('source','JMdict NG / EDRDG'),('source_url','https://www.edrdg.org/jmdict/j_jmdict.html')])
+                if event=='end' and e.tag=='entry':
+                    insert(db,e); e.clear()
+                    while e.getprevious() is not None: del e.getparent()[0]
+        db.executescript(INDEXES); result=stats(db)
+        if not result['entries'] or (expected_entries is not None and result['entries']!=expected_entries): raise ValueError(f'entry count mismatch: {result}')
+        if db.execute('PRAGMA foreign_key_check').fetchone() or db.execute('PRAGMA integrity_check').fetchone()[0]!='ok': raise ValueError('SQLite integrity failed')
+        db.commit(); db.close(); db=None
+        if output.exists() and not replace: raise FileExistsError(output)
+        os.replace(temp,output); return result
+    finally:
+        if db is not None: db.close()
+        if os.path.exists(temp): os.unlink(temp)
+
+def connect(path):
+    return sqlite3.connect(Path(path).resolve().as_uri()+'?mode=ro',uri=True)
+
+def lookup(db,form,reading=None):
+    sql='SELECT DISTINCT ent_seq FROM search_pairs WHERE form_key=?'; args=[norm(form)]
+    if reading: sql+=' AND reading_key=?'; args.append(norm(reading))
+    return [r[0] for r in db.execute(sql+' ORDER BY ent_seq',args)]
+
+def entry(db,eid):
+    if not db.execute('SELECT 1 FROM entries WHERE ent_seq=?',(eid,)).fetchone(): return None
+    return {'ent_seq':eid,'forms':[r[0] for r in db.execute('SELECT form FROM forms WHERE ent_seq=? ORDER BY ordinal',(eid,))],'readings':[r[0] for r in db.execute('SELECT reading FROM readings WHERE ent_seq=? ORDER BY ordinal',(eid,))],'glosses':[dict(zip(('sense_no','language','text'),r)) for r in db.execute('SELECT sense_no,lang,text FROM glosses WHERE ent_seq=? ORDER BY sense_no,ordinal',(eid,))]}
+
+def coverage(db,sample):
+    groups={g:{'total':0,'matched':0,'ambiguous':0} for g in 'ABC'}; missing=[]; ambiguous=[]; seen=set()
+    with open(sample,encoding='utf-8-sig',newline='') as f:
+        for r in csv.DictReader(f):
+            wid,form,reading=r['word_id'],r['lemma'],r['reading_hiragana']
+            if wid in seen or not wid or not form or not reading: raise ValueError(f'invalid sample: {wid}')
+            seen.add(wid); ids=lookup(db,form,reading)
+            if not ids: missing.append(wid)
+            if len(ids)>1: ambiguous.append(wid)
+            for g in 'ABC':
+                flag=r['sample_'+g]
+                if flag not in ('0','1'): raise ValueError(f'invalid sample flag: {wid}')
+                if flag=='1':
+                    groups[g]['total']+=1; groups[g]['matched']+=bool(ids); groups[g]['ambiguous']+=len(ids)>1
+    return {'sample_sha256':digest(sample),'unique_sample_rows':len(seen),'groups':groups,'missing_ids':missing,'ambiguous_ids':ambiguous,'method':'NFKC/kana-normalized form + reading; entry candidates, not verified sense/POS or alternate-form inference'}
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__); sub=p.add_subparsers(dest='cmd',required=True)
+    b=sub.add_parser('build'); b.add_argument('source'); b.add_argument('output'); b.add_argument('--expected-entries',type=int); b.add_argument('--replace',action='store_true')
+    q=sub.add_parser('lookup'); q.add_argument('database'); q.add_argument('form',nargs='?'); q.add_argument('--reading'); q.add_argument('--id',type=int)
+    c=sub.add_parser('coverage'); c.add_argument('database'); c.add_argument('sample'); c.add_argument('--expect-c',nargs=2,type=int,metavar=('MATCHED','TOTAL'))
+    s=sub.add_parser('stats'); s.add_argument('database')
+    a=p.parse_args()
+    if a.cmd=='build': result=build(a.source,a.output,a.expected_entries,a.replace)
+    else:
+        with connect(a.database) as db:
+            if a.cmd=='lookup':
+                if a.id is None and not a.form: p.error('lookup requires form or --id')
+                result=[entry(db,i) for i in ([a.id] if a.id is not None else lookup(db,a.form,a.reading))]
+            elif a.cmd=='stats': result={'metadata':dict(db.execute('SELECT key,value FROM metadata')),'counts':stats(db)}
+            else:
+                result=coverage(db,a.sample)
+                if a.expect_c and a.expect_c!=[result['groups']['C'][k] for k in ('matched','total')]: raise SystemExit(json.dumps(result,ensure_ascii=False))
+    print(json.dumps(result,ensure_ascii=False,indent=2))
+
+if __name__=='__main__': main()

@@ -1,0 +1,49 @@
+{
+  "version": "1.0",
+  "validation_date": "2026-12-07",
+  "source": {
+    "filename": "JMdict_NG.gz",
+    "created": "2026-12-06",
+    "xml_version": "1.10",
+    "sha256": "ad9781a9f130160b7436964485a0cbba18a6c74eb5a3e802fae46fb8fab68068"
+  },
+  "counts": {
+    "entries": 219410,
+    "forms": 234244,
+    "readings": 266476,
+    "senses": 680067,
+    "glosses": 1462125,
+    "annotations": 583059,
+    "xrefs": 38373,
+    "search_pairs": 516948,
+    "entity_codes": 266
+  },
+  "checks": {
+    "sqlite_integrity": "ok",
+    "foreign_key_check": "ok",
+    "local_unit_tests": 4,
+    "local_unit_test_failures": 0
+  },
+  "coverage": {
+    "method": "NFKC/kana-normalized form + reading; candidate coverage, not sense/POS verification",
+    "sample_sha256": "8167e41358c0ee2b40afb78fb61a845d98ae3118cf770528a100b62558e1c36c",
+    "groups": {
+      "A": {
+        "total": 514,
+        "matched": 513,
+        "ambiguous": 13
+      },
+      "B": {
+        "total": 524,
+        "matched": 523,
+        "ambiguous": 13
+      },
+      "C": {
+        "total": 579,
+        "matched": 578,
+        "ambiguous": 14
+      }
+    },
+    "limitations": "Private fixed sample is incomplete; raw data and per-question records not distributed. No alternate-form inference, morphological analysis or sense alignment."
+  }
+}
