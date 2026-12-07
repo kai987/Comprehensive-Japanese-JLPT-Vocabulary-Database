@@ -36,7 +36,7 @@ def fingerprint(path):
 def parse_source(source,writer):
     # Copied verbatim from the pinned production builder's parsing block.
     with gzip.open(source,'rb') as f:
-        events=entry_events(f)
+        events=vocab.entry_events(f)
         root=None
         for event,e in events:
             if root is None:
@@ -45,9 +45,9 @@ def parse_source(source,writer):
                 dtd=e.getroottree().docinfo.internalDTD
                 if dtd is not None:
                     writer.executemany('INSERT INTO entity_codes VALUES(?,?)',[(x.name,x.content or '') for x in dtd.iterentities()])
-                writer.executemany('INSERT INTO metadata VALUES(?,?)',[('schema_version','1'),('created',e.get('created','')),('xml_version',e.get('version','')),('sha256',digest(source)),('source','JMdict NG / EDRDG'),('source_url','https://www.edrdg.org/jmdict/j_jmdict.html')])
+                writer.executemany('INSERT INTO metadata VALUES(?,?)',[('schema_version','1'),('created',e.get('created','')),('xml_version',e.get('version','')),('sha256',vocab.digest(source)),('source','JMdict NG / EDRDG'),('source_url','https://www.edrdg.org/jmdict/j_jmdict.html')])
             if event=='end' and e.tag=='entry':
-                insert(writer,e); e.clear()
+                vocab.insert(writer,e); e.clear()
                 while e.getprevious() is not None: del e.getparent()[0]
 
     writer.flush()
