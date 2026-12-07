@@ -1,0 +1,81 @@
+name: Real JMdict SQLite Python vs Rust experiment
+on:
+  push:
+    branches: [experiment/sqlite-rust-real-data]
+    paths: ['.github/workflows/sqlite-rust-experiment.yml','benchmarks/sqlite-real-data.py','experiments/sqlite-rust/**']
+permissions:
+  contents: read
+jobs:
+  compare:
+    strategy:
+      fail-fast: false
+      matrix:
+        kind: [raw, replay]
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: System Python and same dynamically linked SQLite
+        run: |
+          /usr/bin/python3 -m venv "$RUNNER_TEMP/py"
+          "$RUNNER_TEMP/py/bin/pip" install --timeout 30 --retries 2 -r requirements.txt
+          echo "$RUNNER_TEMP/py/bin" >> "$GITHUB_PATH"
+          "$RUNNER_TEMP/py/bin/python" -c 'import sys,sqlite3; print(sys.version); print(sqlite3.connect(":memory:").execute("select sqlite_source_id()").fetchone())'
+          pkg-config --modversion sqlite3
+      - name: Restore exact validated original EDRDG pair
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ runner.temp }}/edrdg-pair
+          key: edrdg-ng-pair-v1-Linux-47837313105-1
+      - name: Require original input with matching SHA-256
+        run: |
+          set -euo pipefail
+          python scripts/public_sources.py check "$RUNNER_TEMP/edrdg-pair"
+          echo '18bcfffb78a3d3d00b2d54280aa9569bceb712dd251e4cf1b0214f03c392df66  '"$RUNNER_TEMP/edrdg-pair/JMdict_NG.gz" | sha256sum -c -
+          mkdir -p "$RUNNER_TEMP/report"
+          lscpu > "$RUNNER_TEMP/report/hardware.txt"
+      - name: Build isolated Rust release writer and record cold compilation
+        if: matrix.kind == 'replay'
+        working-directory: experiments/sqlite-rust
+        run: |
+          rustc --version
+          cargo --version
+          start=$(date +%s%N)
+          cargo generate-lockfile
+          cargo build --release --locked
+          end=$(date +%s%N)
+          python -c "import json;print(json.dumps({'cargo_lock_and_release_build_seconds':($end-$start)/1e9}))" | tee "$RUNNER_TEMP/report/rust-build.json"
+          cp Cargo.lock "$RUNNER_TEMP/report/Cargo.lock"
+      - name: Run real source and full database comparison
+        run: |
+          set -euo pipefail
+          python benchmarks/sqlite-real-data.py "${{ matrix.kind }}" "$RUNNER_TEMP/edrdg-pair/JMdict_NG.gz" "$RUNNER_TEMP/work" "$RUNNER_TEMP/report/${{ matrix.kind }}.json" --rust "$PWD/experiments/sqlite-rust/target/release/jlpt-sqlite-writer-experiment"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sqlite-${{ matrix.kind }}-report
+          path: ${{ runner.temp }}/report
+          retention-days: 30
+          if-no-files-found: error
+  equivalence:
+    needs: [compare]
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: sqlite-*-report
+          path: reports
+      - name: Require matching real raw-source and replay fingerprints
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          a=json.loads(Path('reports/sqlite-raw-report/raw.json').read_text())
+          b=json.loads(Path('reports/sqlite-replay-report/replay.json').read_text())
+          assert a['source_sha256']==b['source_sha256']
+          assert a['reference']==b['reference'], 'raw original and Rust/Python replay differ'
+          print(json.dumps({'equivalent':True,'counts':a['reference']['counts'],'sqlite_source_id':a['reference']['sqlite_source_id'],'raw_median':a['median'],'replay_median':b['median'],'capture':b['capture'],'profile':a['instrumented_profile']['phase_seconds']},indent=2))
+          PY
