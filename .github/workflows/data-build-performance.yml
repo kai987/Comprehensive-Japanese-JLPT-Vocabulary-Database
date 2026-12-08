@@ -24,6 +24,8 @@ on:
       - 'benchmarks/paged_catalog_audit.py'
       - 'benchmarks/japanese_catalog_audit.py'
       - 'benchmarks/japanese-definitions.mjs'
+      - 'tests/fixtures/japanese-review-evaluation-v1.json'
+      - 'tests/test_japanese_review_evaluation.py'
       - 'benchmarks/historical_context.py'
       - 'benchmarks/chinese-reference-layout.mjs'
       - 'benchmarks/dictionary-navigation.mjs'
@@ -96,6 +98,29 @@ jobs:
         run: |
           python benchmarks/data-build-performance.py --baseline baseline --candidate . --source "$RUNNER_TEMP/vocab/edrdg-pair" --tomoshi "$RUNNER_TEMP/vocab/tomoshi.db" --work "$RUNNER_TEMP/comparison" --output "$RUNNER_TEMP/build-report/full-build.json" --candidate-producer "$PRODUCER" --baseline-producer "$BASELINE_PRODUCER" --retain-candidate "$RUNNER_TEMP/verified-candidate" --frozen-lock ci/frozen-source-pair.json --japanese-sources "$RUNNER_TEMP/vocab/japanese"
           python ci/build_summary.py "$RUNNER_TEMP/build-report/full-build.json" >> "$GITHUB_STEP_SUMMARY"
+      - name: Evaluate fixed Japanese matching cases on the sealed candidate
+        run: |
+          set -euo pipefail
+          python -m scripts.japanese_review evaluate tests/fixtures/japanese-review-evaluation-v1.json "$RUNNER_TEMP/build-report/japanese-review-evaluation.json" --catalog "$RUNNER_TEMP/verified-candidate" --sources "$RUNNER_TEMP/vocab/japanese"
+          python - "$RUNNER_TEMP/build-report/japanese-review-evaluation.json" <<'PY'
+          import json, os, sys
+          from pathlib import Path
+          result = json.loads(Path(sys.argv[1]).read_text(encoding='utf-8'))
+          synthetic = result['strata']['synthetic_contract']
+          public = result['strata']['ai_assessed_public']
+          if not result['contractPassed'] or synthetic['cases'] < 20 or public['cases'] < 15:
+              raise SystemExit('Japanese evaluation contracts failed or real public cases were not executed')
+          if result['humanGoldCases'] != 0:
+              raise SystemExit('AI evaluation must not claim human gold')
+          if any(metrics['forcedAssignments'] for metrics in result['strata'].values()):
+              raise SystemExit('Japanese matching must retain unreviewed candidates without assigning a winner')
+          with Path(os.environ['GITHUB_STEP_SUMMARY']).open('a', encoding='utf-8') as stream:
+              stream.write('\n## Fixed Japanese matching evaluation\n\n')
+              stream.write('| Stratum | Cases | TP | FP | FN |\n| --- | ---: | ---: | ---: | ---: |\n')
+              for name, metrics in result['strata'].items():
+                  stream.write(f"| {name} | {metrics['cases']} | {metrics['truePositive']} | {metrics['falsePositive']} | {metrics['falseNegative']} |\n")
+              stream.write('\nPublic cases are purposive AI assessments, not human gold or population accuracy. Full denominators and fingerprints are in japanese-review-evaluation.json.\n')
+          PY
       - name: Screen original and revised Chinese glosses
         run: python -m scripts.chinese_audit "$RUNNER_TEMP/vocab/tomoshi.db" "$RUNNER_TEMP/build-report/chinese-source-screening.json"
       - name: Audit missing senses and generate next translation batch

@@ -1,0 +1,254 @@
+{
+  "schema": 1,
+  "title": "Project-selected word and thirty public N1 course priorities; no private sample membership",
+  "words": [
+    {
+      "id": 1279700,
+      "form": "構える",
+      "reading": "かまえる",
+      "tier": 0,
+      "reason": "Previously selected project example: 構える",
+      "sourceUrl": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/blob/252af35f9d28f7dee3916ae669995850de5bc3cf/scripts/japanese-supplements.json"
+    },
+    {
+      "id": 1266730,
+      "form": "固有",
+      "reading": "こゆう",
+      "tier": 1,
+      "reason": "Public N1 course label on 2026-12-03; not an official JLPT designation",
+      "sourceUrl": "https://github.com/kai987/Japanese-N1-Immersive-Sparring-Partner/blob/30c74b1dd1d0139f2b21b07e0e6f11b87c2ed220/src/data/daily/2026-12-03.json"
+    },
+    {
+      "id": 1279000,
+      "form": "拘束",
+      "reading": "こうそく",
+      "tier": 1,
+      "reason": "Public N1 course label on 2026-12-03; not an official JLPT designation",
+      "sourceUrl": "https://github.com/kai987/Japanese-N1-Immersive-Sparring-Partner/blob/30c74b1dd1d0139f2b21b07e0e6f11b87c2ed220/src/data/daily/2026-12-03.json"
+    },
+    {
+      "id": 1204700,
+      "form": "該当",
+      "reading": "がいとう",
+      "tier": 1,
+      "reason": "Public N1 course label on 2026-12-02; not an official JLPT designation",
+      "sourceUrl": "https://github.com/kai987/Japanese-N1-Immersive-Sparring-Partner/blob/30c74b1dd1d0139f2b21b07e0e6f11b87c2ed220/src/data/daily/2026-12-02.json"
+    },
+    {
+      "id": 1546670,
+      "form": "要因",
+      "reading": "よういん",
+      "tier": 1,
+      "reason": "Public N1 course label on 2026-12-02; not an official JLPT designation",
+      "sourceUrl": "https://github.com/kai987/Japanese-N1-Immersive-Sparring-Partner/blob/30c74b1dd1d0139f2b21b07e0e6f11b87c2ed220/src/data/daily/2026-12-02.json"
+    },
+    {
+      "id": 1483680,
+      "form": "比率",
+      "reading": "ひりつ",
+      "tier": 1,
+      "reason": "Public N1 course label on 2026-12-01; not an official JLPT designation",
+      "sourceUrl": "https://github.com/kai987/Japanese-N1-Immersive-Sparring-Partner/blob/30c74b1dd1d0139f2b21b07e0e6f11b87c2ed220/src/data/daily/2026-12-01.json"
+    },
+    {
+      "id": 1223090,
+      "form": "規模",
+      "reading": "きぼ",
+      "tier": 1,
+      "reason": "Public N1 course label on 2026-12-01; not an official JLPT designation",
+      "sourceUrl": "https://github.com/kai987/Japanese-N1-Immersive-Sparring-Partner/blob/30c74b1dd1d0139f2b21b07e0e6f11b87c2ed220/src/data/daily/2026-12-01.json"
+    },
+    {
+      "id": 1240380,
+      "form": "極端",
+      "reading": "きょくたん",
+      "tier": 1,
+      "reason": "Public N1 course label on 2026-12-01; not an official JLPT designation",
+      "sourceUrl": "https://github.com/kai987/Japanese-N1-Immersive-Sparring-Partner/blob/30c74b1dd1d0139f2b21b07e0e6f11b87c2ed220/src/data/daily/2026-12-01.json"
+    },
+    {
+      "id": 1215000,
+      "form": "観点",
+      "reading": "かんてん",
+      "tier": 1,
+      "reason": "Public N1 course label on 2026-11-30; not an official JLPT designation",
+      "sourceUrl": "https://github.com/kai987/Japanese-N1-Immersive-Sparring-Partner/blob/30c74b1dd1d0139f2b21b07e0e6f11b87c2ed220/src/data/daily/2026-11-30.json"
+    },
+    {
+      "id": 1377390,
+      "form": "正常",
+      "reading": "せいじょう",
+      "tier": 1,
+      "reason": "Public N1 course label on 2026-11-30; not an official JLPT designation",
+      "sourceUrl": "https://github.com/kai987/Japanese-N1-Immersive-Sparring-Partner/blob/30c74b1dd1d0139f2b21b07e0e6f11b87c2ed220/src/data/daily/2026-11-30.json"
+    },
+    {
+      "id": 1530080,
+      "form": "無邪気",
+      "reading": "むじゃき",
+      "tier": 1,
+      "reason": "Public N1 course label on 2026-11-29; not an official JLPT designation",
+      "sourceUrl": "https://github.com/kai987/Japanese-N1-Immersive-Sparring-Partner/blob/30c74b1dd1d0139f2b21b07e0e6f11b87c2ed220/src/data/daily/2026-11-29.json"
+    },
+    {
+      "id": 1513750,
+      "form": "保守",
+      "reading": "ほしゅ",
+      "tier": 1,
+      "reason": "Public N1 course label on 2026-11-29; not an official JLPT designation",
+      "sourceUrl": "https://github.com/kai987/Japanese-N1-Immersive-Sparring-Partner/blob/30c74b1dd1d0139f2b21b07e0e6f11b87c2ed220/src/data/daily/2026-11-29.json"
+    },
+    {
+      "id": 1319180,
+      "form": "軸",
+      "reading": "じく",
+      "tier": 1,
+      "reason": "Public N1 course label on 2026-11-28; not an official JLPT designation",
+      "sourceUrl": "https://github.com/kai987/Japanese-N1-Immersive-Sparring-Partner/blob/30c74b1dd1d0139f2b21b07e0e6f11b87c2ed220/src/data/daily/2026-11-28.json"
+    },
+    {
+      "id": 1327560,
+      "form": "手元",
+      "reading": "てもと",
+      "tier": 1,
+      "reason": "Public N1 course label on 2026-11-27; not an official JLPT designation",
+      "sourceUrl": "https://github.com/kai987/Japanese-N1-Immersive-Sparring-Partner/blob/30c74b1dd1d0139f2b21b07e0e6f11b87c2ed220/src/data/daily/2026-11-27.json"
+    },
+    {
+      "id": 1186710,
+      "form": "化ける",
+      "reading": "ばける",
+      "tier": 1,
+      "reason": "Public N1 course label on 2026-11-25; not an official JLPT designation",
+      "sourceUrl": "https://github.com/kai987/Japanese-N1-Immersive-Sparring-Partner/blob/30c74b1dd1d0139f2b21b07e0e6f11b87c2ed220/src/data/daily/2026-11-25.json"
+    },
+    {
+      "id": 1252600,
+      "form": "軽快",
+      "reading": "けいかい",
+      "tier": 1,
+      "reason": "Public N1 course label on 2026-11-24; not an official JLPT designation",
+      "sourceUrl": "https://github.com/kai987/Japanese-N1-Immersive-Sparring-Partner/blob/30c74b1dd1d0139f2b21b07e0e6f11b87c2ed220/src/data/daily/2026-11-24.json"
+    },
+    {
+      "id": 1440910,
+      "form": "まとまり",
+      "reading": "まとまり",
+      "tier": 1,
+      "reason": "Public N1 course label on 2026-11-23; not an official JLPT designation",
+      "sourceUrl": "https://github.com/kai987/Japanese-N1-Immersive-Sparring-Partner/blob/30c74b1dd1d0139f2b21b07e0e6f11b87c2ed220/src/data/daily/2026-11-23.json"
+    },
+    {
+      "id": 1327970,
+      "form": "手数",
+      "reading": "てかず",
+      "tier": 1,
+      "reason": "Public N1 course label on 2026-11-22; not an official JLPT designation",
+      "sourceUrl": "https://github.com/kai987/Japanese-N1-Immersive-Sparring-Partner/blob/30c74b1dd1d0139f2b21b07e0e6f11b87c2ed220/src/data/daily/2026-11-22.json"
+    },
+    {
+      "id": 1271260,
+      "form": "語彙",
+      "reading": "ごい",
+      "tier": 1,
+      "reason": "Public N1 course label on 2026-11-22; not an official JLPT designation",
+      "sourceUrl": "https://github.com/kai987/Japanese-N1-Immersive-Sparring-Partner/blob/30c74b1dd1d0139f2b21b07e0e6f11b87c2ed220/src/data/daily/2026-11-22.json"
+    },
+    {
+      "id": 1415020,
+      "form": "大方",
+      "reading": "おおかた",
+      "tier": 1,
+      "reason": "Public N1 course label on 2026-11-22; not an official JLPT designation",
+      "sourceUrl": "https://github.com/kai987/Japanese-N1-Immersive-Sparring-Partner/blob/30c74b1dd1d0139f2b21b07e0e6f11b87c2ed220/src/data/daily/2026-11-22.json"
+    },
+    {
+      "id": 1410300,
+      "form": "対話",
+      "reading": "たいわ",
+      "tier": 1,
+      "reason": "Public N1 course label on 2026-11-21; not an official JLPT designation",
+      "sourceUrl": "https://github.com/kai987/Japanese-N1-Immersive-Sparring-Partner/blob/30c74b1dd1d0139f2b21b07e0e6f11b87c2ed220/src/data/daily/2026-11-21.json"
+    },
+    {
+      "id": 1177930,
+      "form": "遠回り",
+      "reading": "とおまわり",
+      "tier": 1,
+      "reason": "Public N1 course label on 2026-11-20; not an official JLPT designation",
+      "sourceUrl": "https://github.com/kai987/Japanese-N1-Immersive-Sparring-Partner/blob/30c74b1dd1d0139f2b21b07e0e6f11b87c2ed220/src/data/daily/2026-11-20.json"
+    },
+    {
+      "id": 1417100,
+      "form": "単一",
+      "reading": "たんいつ",
+      "tier": 1,
+      "reason": "Public N1 course label on 2026-11-20; not an official JLPT designation",
+      "sourceUrl": "https://github.com/kai987/Japanese-N1-Immersive-Sparring-Partner/blob/30c74b1dd1d0139f2b21b07e0e6f11b87c2ed220/src/data/daily/2026-11-20.json"
+    },
+    {
+      "id": 1327810,
+      "form": "手順",
+      "reading": "てじゅん",
+      "tier": 1,
+      "reason": "Public N1 course label on 2026-11-20; not an official JLPT designation",
+      "sourceUrl": "https://github.com/kai987/Japanese-N1-Immersive-Sparring-Partner/blob/30c74b1dd1d0139f2b21b07e0e6f11b87c2ed220/src/data/daily/2026-11-20.json"
+    },
+    {
+      "id": 1584340,
+      "form": "埋まる",
+      "reading": "うまる",
+      "tier": 1,
+      "reason": "Public N1 course label on 2026-11-19; not an official JLPT designation",
+      "sourceUrl": "https://github.com/kai987/Japanese-N1-Immersive-Sparring-Partner/blob/30c74b1dd1d0139f2b21b07e0e6f11b87c2ed220/src/data/daily/2026-11-19.json"
+    },
+    {
+      "id": 1281720,
+      "form": "行き先",
+      "reading": "いきさき",
+      "tier": 1,
+      "reason": "Public N1 course label on 2026-11-19; not an official JLPT designation",
+      "sourceUrl": "https://github.com/kai987/Japanese-N1-Immersive-Sparring-Partner/blob/30c74b1dd1d0139f2b21b07e0e6f11b87c2ed220/src/data/daily/2026-11-19.json"
+    },
+    {
+      "id": 1445450,
+      "form": "土台",
+      "reading": "どだい",
+      "tier": 1,
+      "reason": "Public N1 course label on 2026-11-18; not an official JLPT designation",
+      "sourceUrl": "https://github.com/kai987/Japanese-N1-Immersive-Sparring-Partner/blob/30c74b1dd1d0139f2b21b07e0e6f11b87c2ed220/src/data/daily/2026-11-18.json"
+    },
+    {
+      "id": 1411420,
+      "form": "退職",
+      "reading": "たいしょく",
+      "tier": 1,
+      "reason": "Public N1 course label on 2026-11-18; not an official JLPT designation",
+      "sourceUrl": "https://github.com/kai987/Japanese-N1-Immersive-Sparring-Partner/blob/30c74b1dd1d0139f2b21b07e0e6f11b87c2ed220/src/data/daily/2026-11-18.json"
+    },
+    {
+      "id": 1437720,
+      "form": "撤去",
+      "reading": "てっきょ",
+      "tier": 1,
+      "reason": "Public N1 course label on 2026-11-18; not an official JLPT designation",
+      "sourceUrl": "https://github.com/kai987/Japanese-N1-Immersive-Sparring-Partner/blob/30c74b1dd1d0139f2b21b07e0e6f11b87c2ed220/src/data/daily/2026-11-18.json"
+    },
+    {
+      "id": 1605340,
+      "form": "諸々",
+      "reading": "もろもろ",
+      "tier": 1,
+      "reason": "Public N1 course label on 2026-11-17; not an official JLPT designation",
+      "sourceUrl": "https://github.com/kai987/Japanese-N1-Immersive-Sparring-Partner/blob/30c74b1dd1d0139f2b21b07e0e6f11b87c2ed220/src/data/daily/2026-11-17.json"
+    },
+    {
+      "id": 1606110,
+      "form": "寄りかかる",
+      "reading": "よりかかる",
+      "tier": 1,
+      "reason": "Public N1 course label on 2026-11-16; not an official JLPT designation",
+      "sourceUrl": "https://github.com/kai987/Japanese-N1-Immersive-Sparring-Partner/blob/30c74b1dd1d0139f2b21b07e0e6f11b87c2ed220/src/data/daily/2026-11-16.json"
+    }
+  ]
+}

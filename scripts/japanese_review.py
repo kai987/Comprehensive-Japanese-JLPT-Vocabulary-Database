@@ -67,9 +67,17 @@ def reference_draft(entry, definition):
             'sense': None, 'targetHash': None, 'method': 'human', 'reviewStatus': 'unreviewed'}
 
 
-def queue(catalog, limit=200, kind='all'):
+def queue(catalog, limit=200, kind='all', *, priority=None, prefer_level=None, only_priority=False):
     layer.require(type(limit) is int and 1 <= limit <= 5000, 'Japanese queue limit must be 1..5000')
     layer.require(kind in {'all', 'missing', 'candidates', 'unreviewed'}, 'invalid Japanese queue kind')
+    if priority is not None or prefer_level is not None or only_priority:
+        if __package__:
+            from .japanese_review_priority import PrioritySelection
+        else:
+            from japanese_review_priority import PrioritySelection
+        selection = PrioritySelection(priority, prefer_level, only_priority)
+    else:
+        selection = None
     root, manifest = catalog_root(catalog)
     counts = Counter(entries=0, visibleSenses=0, nativeJapaneseSenses=0,
                      supplementedSenses=0, reviewedAlignedSenses=0, missingSenses=0,
@@ -78,10 +86,17 @@ def queue(catalog, limit=200, kind='all'):
     selected = {'missing': [], 'candidates': [], 'unreviewed': []}
 
     def offer(category, value):
-        if kind in {'all', category} and len(selected[category]) < limit:
-            selected[category].append({'kind': category, **value})
+        if kind not in {'all', category}:
+            return
+        item = {'kind': category, **value}
+        if selection is not None:
+            selection.offer(entry, item, limit)
+        elif len(selected[category]) < limit:
+            selected[category].append(item)
 
     for entry, definitions in iter_entries(root):
+        if selection is not None:
+            selection.observe(entry)
         counts['entries'] += 1
         senses = {s['id']: s for s in entry['senses']}
         supplements = {r['sense'] for r in definitions if r['status'] == 'supplement'}
@@ -125,10 +140,13 @@ def queue(catalog, limit=200, kind='all'):
                 offer('unreviewed', {**identity, 'source': definition, 'target': context, 'draft': draft})
     # Candidate ambiguity is shown before generic missing senses; no winning
     # target is selected automatically, even if there is only one candidate.
-    items = [item for category in ('candidates', 'unreviewed', 'missing') for item in selected[category]][:limit]
-    return {'schema': 1, 'version': manifest['version'], 'snapshot': manifest.get('snapshot'),
+    items = selection.items() if selection is not None else [item for category in ('candidates', 'unreviewed', 'missing') for item in selected[category]][:limit]
+    report = {'schema': 1, 'version': manifest['version'], 'snapshot': manifest.get('snapshot'),
             'kind': kind, 'counts': dict(counts), 'selected': len(items), 'items': items,
             'note': 'Drafts are not publication records. Fill original text or select a target, keep its exact targetHash, and independently review. Missing and candidate counts are distinct; source references are not verified sense definitions. Human approval requires reviewer and reviewDate.'}
+    if selection is not None:
+        report['selection'] = selection.metadata()
+    return report
 
 
 def check(catalog, rows):
@@ -353,6 +371,9 @@ def main():
     export.add_argument('output', type=Path)
     export.add_argument('--limit', type=int, default=200)
     export.add_argument('--kind', choices=('all', 'missing', 'candidates', 'unreviewed'), default='all')
+    export.add_argument('--priority-file', type=Path, help='Explicit exact-pair priorities with public source links')
+    export.add_argument('--prefer-level', choices=('N1', 'N2', 'N3', 'N4', 'N5'), help='Prefer an existing community JLPT label; not an official exam list')
+    export.add_argument('--only-priority', action='store_true', help='Select only eligible items for the explicit priority words; full catalog counts remain unchanged')
     validate = commands.add_parser('check', help='Validate completed editorial input against this snapshot')
     validate.add_argument('catalog', type=Path)
     validate.add_argument('input', type=Path)
@@ -362,6 +383,38 @@ def main():
     review.add_argument('output', type=Path)
     review.add_argument('--reviewer', required=True, help='Identity of the human who performed the review')
     review.add_argument('--review-date', required=True, help='Actual review date, YYYY-MM-DD')
+    batch = commands.add_parser('batch', help='Freeze a review queue and its source/target context as a batch')
+    batch.add_argument('catalog', type=Path)
+    batch.add_argument('queue', type=Path)
+    batch.add_argument('output', type=Path)
+    batch.add_argument('--batch-id', required=True)
+    decide = commands.add_parser('decide', help='Record editorial workflow progress; never grants human approval')
+    decide.add_argument('catalog', type=Path)
+    decide.add_argument('batch', type=Path)
+    decide.add_argument('item_id')
+    decide.add_argument('output', type=Path)
+    decide.add_argument('--decision', choices=('drafted', 'ambiguous', 'rejected', 'deferred'), required=True)
+    decide.add_argument('--draft', type=Path, help='One complete unreviewed editorial object')
+    decide.add_argument('--note', default='')
+    decide_many = commands.add_parser('decide-many', help='Atomically record multiple editorial decisions; never grants human approval')
+    decide_many.add_argument('catalog', type=Path)
+    decide_many.add_argument('batch', type=Path)
+    decide_many.add_argument('updates', type=Path, help='JSON array of itemId/decision/note/draft updates')
+    decide_many.add_argument('output', type=Path)
+    recheck = commands.add_parser('recheck', help='Compare a frozen batch with the current catalog without replacing old fingerprints')
+    recheck.add_argument('catalog', type=Path)
+    recheck.add_argument('batch', type=Path)
+    recheck.add_argument('output', type=Path)
+    report = commands.add_parser('report', help='Render an escaped standalone source/target/Chinese comparison report')
+    report.add_argument('catalog', type=Path)
+    report.add_argument('batch', type=Path)
+    report.add_argument('output', type=Path)
+    evaluate = commands.add_parser('evaluate', help='Run the frozen stratified matching evaluation; not human accuracy certification')
+    evaluate.add_argument('fixture', type=Path)
+    evaluate.add_argument('output', type=Path)
+    evaluate.add_argument('--catalog', type=Path, help='Published catalog required by real public evaluation cases')
+    evaluate.add_argument('--sources', type=Path, help='Pinned Japanese source directory required by real public cases')
+    evaluate.add_argument('--baseline', type=Path, help='Compare a prior result from the exact same frozen fixture')
     measure = commands.add_parser('coverage', help='Measure private A/B/C CSV against local sources and optionally the published sidecar')
     measure.add_argument('--sources', type=Path, required=True)
     measure.add_argument('--sample', type=Path, required=True, help='Private CSV; never commit the sample or per-word output')
@@ -371,7 +424,8 @@ def main():
     measure.add_argument('--expected-sample-sha256', default=FIXED_SAMPLE_SHA256)
     args = parser.parse_args()
     if args.command == 'queue':
-        report = queue(args.catalog, args.limit, args.kind)
+        report = queue(args.catalog, args.limit, args.kind, priority=args.priority_file,
+                       prefer_level=args.prefer_level, only_priority=args.only_priority)
         args.output.write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
         print(json.dumps({k: v for k, v in report.items() if k != 'items'}, ensure_ascii=False, indent=2))
     elif args.command == 'check':
@@ -381,6 +435,38 @@ def main():
         rows = approve(args.catalog, read_json(args.input), args.reviewer, args.review_date)
         args.output.write_text(json.dumps(rows, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
         print(json.dumps({'approved': len(rows), 'reviewer': args.reviewer, 'reviewDate': args.review_date}))
+    elif args.command in {'batch', 'decide', 'decide-many', 'recheck', 'report'}:
+        if __package__:
+            from . import japanese_review_batch as batches
+        else:
+            import japanese_review_batch as batches
+        if args.command == 'batch':
+            result = batches.create_batch(args.catalog, read_json(args.queue), batch_id=args.batch_id)
+        elif args.command == 'decide':
+            result = batches.record_decision(args.catalog, read_json(args.batch), args.item_id,
+                                             decision=args.decision, note=args.note,
+                                             draft=read_json(args.draft) if args.draft else None)
+        elif args.command == 'decide-many':
+            result = batches.record_decisions(args.catalog, read_json(args.batch), read_json(args.updates))
+        elif args.command == 'recheck':
+            result = batches.recheck_batch(args.catalog, read_json(args.batch))
+        else:
+            html = batches.render_report(args.catalog, read_json(args.batch))
+            args.output.write_text(html, encoding='utf-8')
+            print(json.dumps({'report': str(args.output), 'bytes': len(html.encode('utf-8'))}))
+            return
+        args.output.write_text(json.dumps(result, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+        print(json.dumps({'command': args.command, 'output': str(args.output)}, ensure_ascii=False))
+    elif args.command == 'evaluate':
+        if __package__:
+            from . import japanese_review_evaluation as evaluation
+        else:
+            import japanese_review_evaluation as evaluation
+        result = evaluation.evaluate(args.fixture, catalog=args.catalog, sources=args.sources)
+        if args.baseline:
+            result['comparison'] = evaluation.compare_results(read_json(args.baseline), result)
+        args.output.write_text(json.dumps(result, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+        print(json.dumps({key: value for key, value in result.items() if key != 'cases'}, ensure_ascii=False, indent=2))
     else:
         if args.private_output:
             layer.require(args.private_output.resolve() != args.output.resolve(), 'private coverage output cannot replace public summary')

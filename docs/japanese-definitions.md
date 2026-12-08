@@ -82,6 +82,31 @@ python -m scripts.japanese_review approve --help
 未知语种的空 public gloss 不计入“待补充可见义项”。`構える` 的第 8–18
 义项在当前 public 语言投影中为空，首期只为第 1–7 英文核心义项补充。
 
+### V1.9.2 优先级与批次
+
+不传新选项时，`queue` 保持原有 schema 1 和候选、未审校、缺失的默认
+顺序。传入 `--priority-file` 后，先扫描完整目录，再从有界候选集合中
+选择前 N 项，避免词条位于较后分桶时被早期记录挤出。相同输入的顺序
+与分桶遍历顺序无关。
+
+显式优先文件采用 `{schema:1,title,words:[...]}`；每个 word 包含 `id`、
+`form`、`reading`、`tier`（0 为重点词，1 为公开课程词）、`reason` 和
+HTTPS `sourceUrl`。只有 catalog 的实际 pair 与该队列项的 pair 范围都
+适用时，优先级才生效；它不会生成任何词义对应证据。文件内同 tier 按
+给定顺序处理，随后才按类别及稳定标识排序。
+
+`--prefer-level N1` 将已有社区等级为 N1 的其他词排在后面，社区等级
+不是官方 JLPT 名单。`--only-priority` 只选择显式清单中的适用项，但
+全库统计仍完整保留。输出 `selection` 包含优先文件 SHA-256、匹配词数
+及未匹配项，各 item 的 `priority` 记录选材理由。默认清单来自已经公开
+的 N1 课程及已有项目重点词，不含私有冻结样本成员关系。
+
+`batch` 冻结队列、来源与目标上下文；`decide` 记录处理决定；`recheck`
+检查来源、目标或中文与例句上下文是否改变；`report` 生成无需联网的
+静态并列 HTML。草稿可用不代表已经发布，处理决定不代替人工 `approve`。
+细节见[批次指南](japanese-review-batches.md)。固定评估集执行真实匹配器，
+将合成契约和 AI 辅助判断分别统计，见[评估说明](japanese-review-evaluation.md)。
+
 ## 覆盖率与验证口径
 
 固定样本 CSV 只在本地使用，默认校验 SHA-256；公开仓库只保存聚合与

@@ -1,6 +1,6 @@
 # Comprehensive Japanese JLPT Vocabulary Database
 
-独立的日语词汇数据基础设施。以 N1 为首期学习场景，面向 N1–N5、通用日语、其他学习应用。当前版本 V1.9.0：独立词汇库、IT 日报及 N1 沉浸式陪练共享词汇服务。
+独立的日语词汇数据基础设施。以 N1 为首期学习场景，面向 N1–N5、通用日语、其他学习应用。当前版本 V1.9.2：独立词汇库、IT 日报及 N1 沉浸式陪练共享词汇服务，并提供可追踪的日文释义审校流程。
 
 ## 快速开始
 
@@ -86,3 +86,25 @@ python -m scripts.japanese_review queue data/public data/private/japanese-review
 ```
 
 完整发布仍使用 `scripts.production_build` 的核验和 seal；本地服务可通过 `--japanese-catalog <同快照已seal的公开词库目录>` 加载日文资料。操作、审校、SDK 兼容说明见 [日文释义维护说明](docs/japanese-definitions.md)。
+
+## V1.9.1–V1.9.2 阅读与审校
+
+三个界面按实际可读内容展示义项，保留独立例句和原始编号，将空记录合并说明。两个学习端可原位展开超过十个的可读义项；日文参考与候选分组折叠，标明数量，并可查看超过十二条的全部记录。
+
+审校队列支持显式重点词、公开课程词和社区等级优先级，仍保留实际表记、读音与义项限制。批次保存来源、目标和中文／例句上下文的指纹，可记录草稿、保留歧义、暂缓或否决，检查变更并生成并列报告。处理状态不会变成人工审校状态。
+
+```sh
+python -m scripts.japanese_review queue data/public data/private/ja-priority.json \
+  --priority-file scripts/japanese-review-priorities.json --prefer-level N1 \
+  --only-priority --kind missing --limit 200
+python -m scripts.japanese_review batch data/public data/private/ja-priority.json \
+  data/private/ja-batch.json --batch-id n1-initial
+python -m scripts.japanese_review report data/public data/private/ja-batch.json \
+  data/private/ja-review.html
+python -m scripts.japanese_review recheck data/public data/private/ja-batch.json \
+  data/private/ja-recheck.json
+python -m scripts.japanese_review evaluate tests/fixtures/japanese-review-evaluation-v1.json \
+  data/private/ja-evaluation.json --catalog data/public --sources data/raw/japanese
+```
+
+优先级规则见[维护说明](docs/japanese-definitions.md)，批次和报告见[批次指南](docs/japanese-review-batches.md)，固定评估集及指标口径见[评估说明](docs/japanese-review-evaluation.md)。合成契约测试、公开词例的 AI 辅助判断与人工基准分别统计；通过测试不代表人工确认了词义匹配准确率。真实词库正文、批次和 HTML 报告保留在本地，公开仓库保存工具、合成案例、最小评估元数据及聚合结果。

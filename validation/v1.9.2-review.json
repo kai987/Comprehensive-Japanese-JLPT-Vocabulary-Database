@@ -1,0 +1,131 @@
+{
+  "version": "1.9.2",
+  "date": "2026-12-09",
+  "timezone": "Asia/Tokyo",
+  "status": "implementation_validated_pending_release_ci",
+  "scope": [
+    "Explicit public word priorities before preferred community JLPT level",
+    "Deterministic bounded top-k over the complete catalog",
+    "Frozen review batches with atomic single/bulk decisions and stale evidence checks",
+    "Escaped offline side-by-side review reports",
+    "Fixed production-matcher evaluation with separate synthetic and AI-assessed strata"
+  ],
+  "validation": {
+    "pythonTests": 311,
+    "pythonSkipped": 0,
+    "webTests": 101,
+    "typecheck": "passed",
+    "build": "passed",
+    "priorityWords": 31,
+    "priorityExactPairMatches": 31,
+    "missingQueueItems": 60,
+    "batchEntries": 30,
+    "batchItems": 60,
+    "currentBatchItems": 60,
+    "staleBatchItems": 0,
+    "missingBatchItems": 0,
+    "atomicCliSmokeItems": 2,
+    "originalBatchUnchanged": true,
+    "reportSecurityRegression": "forged re-sealed archived sense ID rejected; all output escaped; schemas closed"
+  },
+  "evaluation": {
+    "fixtureId": "japanese-review-evaluation-v1",
+    "fixtureHash": "8cd9a2a2c7fcea61410538694160482f4aaa20eaffc8996a93fa7af46b59bddc",
+    "humanGoldCases": 0,
+    "contractPassed": true,
+    "strata": {
+      "synthetic_contract": {
+        "cases": 29,
+        "sourceCasePairs": 30,
+        "candidateEdges": 16,
+        "positiveEdges": 22,
+        "negativeEdges": 17,
+        "unassessedEdges": 0,
+        "truePositive": 16,
+        "falsePositive": 0,
+        "falseNegative": 6,
+        "trueNegative": 17,
+        "unassessedPredictions": 0,
+        "retainedSourceFalseNegatives": 6,
+        "referenceOnlyFalseNegatives": 6,
+        "negativeEdgesRetainedAsReference": 2,
+        "contractCases": 29,
+        "contractPassed": 29,
+        "contractFailed": 0,
+        "forcedAssignments": 0,
+        "precision": {
+          "numerator": 16,
+          "denominator": 16,
+          "value": 1.0
+        },
+        "recall": {
+          "numerator": 16,
+          "denominator": 22,
+          "value": 0.7272727272727273
+        },
+        "ambiguity": {
+          "expectedGroups": 2,
+          "preservedGroups": 2,
+          "partialGroups": 0,
+          "referenceOnlyGroups": 0,
+          "missingSourceGroups": 0,
+          "unrepresentedCandidateGroups": 0,
+          "forcedWinnerGroups": 0
+        }
+      },
+      "ai_assessed_public": {
+        "cases": 28,
+        "sourceCasePairs": 28,
+        "candidateEdges": 20,
+        "positiveEdges": 26,
+        "negativeEdges": 25,
+        "unassessedEdges": 275,
+        "truePositive": 18,
+        "falsePositive": 2,
+        "falseNegative": 8,
+        "trueNegative": 23,
+        "unassessedPredictions": 0,
+        "retainedSourceFalseNegatives": 8,
+        "referenceOnlyFalseNegatives": 8,
+        "negativeEdgesRetainedAsReference": 7,
+        "contractCases": 0,
+        "contractPassed": 0,
+        "contractFailed": 0,
+        "forcedAssignments": 0,
+        "precision": {
+          "numerator": 18,
+          "denominator": 20,
+          "value": 0.9
+        },
+        "recall": {
+          "numerator": 18,
+          "denominator": 26,
+          "value": 0.6923076923076923
+        },
+        "ambiguity": {
+          "expectedGroups": 2,
+          "preservedGroups": 1,
+          "partialGroups": 0,
+          "referenceOnlyGroups": 1,
+          "missingSourceGroups": 0,
+          "unrepresentedCandidateGroups": 0,
+          "forcedWinnerGroups": 0
+        }
+      }
+    }
+  },
+  "evaluationRebuildCompatibility": {
+    "sameFixture": true,
+    "changedCases": [],
+    "differentProducerVersion": "passed",
+    "unrelatedShardTampering": "rejected by complete seal check"
+  },
+  "boundaries": [
+    "AI-assessed purposive cases are not a population or human accuracy estimate",
+    "Unassessed edges are excluded, not silently counted negative",
+    "Public lesson N1 labels are community/course labels, not an official JLPT list",
+    "Priority changes selection order only; it does not supply semantic evidence",
+    "New human approvals: zero",
+    "Real dictionary batch contexts and HTML remain outside Git; only synthetic tests and public IDs/hashes/assessments are versioned"
+  ]
+}
