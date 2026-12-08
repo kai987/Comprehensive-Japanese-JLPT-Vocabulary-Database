@@ -34,3 +34,5 @@ python -m scripts.chinese_audit data/raw/tomoshi.sqlite /tmp/chinese-source-scre
 ## 分级候选匹配
 
 2026-12-08 优化了未对齐中文的候选匹配。严格对齐的数据库记录不变；新增有证据的义项候选，并在页面按范围显示“待审校”。算法包含双向竞争、限定表记与读音组合核验、用法说明消歧，以及义项拆分／合并阻断。规则、真实反例、覆盖变化与独立验收方式见 [中文义项匹配优化记录](chinese-matching-20261208.md)，汇总数据见 [机器可读验证记录](../validation/chinese-matching-20261208.json)。
+
+同日的 [v3 继续优化](chinese-matching-v3-20261208.md) 在保留全部 1,841 个旧候选的基础上新增 28 条：16 条完整英文相等的附加标记调整，以及 12 条携带完整原文对应证据的拼写形式候选。所有新增仍待审校。全量差异与规则证据见 [v3 机器可读验证记录](../validation/chinese-matching-v3-20261208.json)。

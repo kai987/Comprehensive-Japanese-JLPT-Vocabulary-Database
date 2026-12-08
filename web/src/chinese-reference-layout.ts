@@ -9,6 +9,12 @@ function eligibleCandidate(entry:Entry,sense:Sense,reference:ChineseReference){
  if(!isChineseCandidate(candidate,reference.status))return false;
  const english=[...new Set(sense.glosses.filter(g=>g.lang==='eng').map(g=>normalizeChineseEvidence(g.text)).filter(Boolean))];
  if(!english.length||sense.notes.some(note=>dialect.test(note))||!candidate.sharedGlosses.every(text=>english.includes(text)))return false;
+ if(candidate.method==='spelling_review'){
+  if(sense.restrictions.length)return false;
+  const actual=sense.glosses.filter(g=>g.lang==='eng').map(g=>JSON.stringify([g.kind??'',normalizeChineseEvidence(g.text)]));
+  const target=new Set(actual);
+  return actual.length===target.size&&candidate.glossPairs.length===actual.length&&candidate.glossPairs.every(pair=>target.has(JSON.stringify([pair.kind,pair.target])));
+ }
  if(['normalized_equal','metadata_review','restricted_exact','notes_equal'].includes(candidate.method)&&!sameStrings(candidate.sharedGlosses,english))return false;
  if(candidate.method==='restricted_exact'){
   const expected=sense.restrictions.map(r=>JSON.stringify([r.type,r.value])),actual=candidate.restrictions.map(r=>JSON.stringify([r.type,r.value]));
@@ -27,7 +33,7 @@ function eligibleCandidate(entry:Entry,sense:Sense,reference:ChineseReference){
 
 export function chineseCandidateLabel(reference:ChineseReference){
  const method=reference.candidate?.method;
- const reason=method==='restricted_exact'?'限定用法待审校':method==='notes_equal'?'用法说明一致，待审校':method==='metadata_review'?'英文释义一致，词性／用法标记待审校':'候选义项，待审校';
+ const reason=method==='restricted_exact'?'限定用法待审校':method==='notes_equal'?'用法说明一致，待审校':method==='metadata_review'?'英文释义一致，词性／用法标记待审校':method==='spelling_review'?'英文拼写形式对应，待审校':'候选义项，待审校';
  return 'Tomoshi 参考译文 · '+(reference.reviewStatus==='ai_revised_unreviewed'?'AI复核修订，':'')+reason;
 }
 

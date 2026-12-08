@@ -40,6 +40,82 @@ class Tests(unittest.TestCase):
   self.assertEqual(proposals([({},old),({},sig('another meaning'))],{target:[(1,False)]},{0:('unmatched',None),1:('unmatched',None)}),{})
   self.assertEqual(proposals([({},old)],{sig('full moon','moon','fullness'):[(1,False)]},{0:('unmatched',None)}),{})
 
+ def test_descriptive_metadata_changes_keep_complete_english_and_context(self):
+  noun='noun (common) (futsuumeishi)'
+  for tag in ('abbreviation','idiomatic expression','yojijukugo','proverb'):
+   with self.subTest(tag=tag):
+    plain=sig('same full meaning',pos=(noun,));marked=sig('same full meaning',pos=(noun,),misc=(tag,))
+    for source,target in ((plain,marked),(marked,plain)):
+     result=proposals([({},source)],{target:[(1,False)]},{0:('unmatched',None)})
+     self.assertEqual(result[0]['tier'],'metadata_review')
+    self.assertEqual(proposals([({},plain)],{sig('same full meaning','extra meaning',pos=(noun,),misc=(tag,)):[(1,False)]},{0:('unmatched',None)}),{})
+    self.assertEqual(proposals([({},plain)],{marked:[(1,False)]},{0:('unmatched',None)},contexts={1:{'notes':['figuratively']}}),{})
+    literal=((('lit','same full meaning'),),marked[1],(),marked[3])
+    self.assertEqual(proposals([({},plain)],{literal:[(1,False)]},{0:('unmatched',None)}),{})
+  for tag in ('quotation','slang','vulgar expression or word','archaism','dated term','colloquial','honorific or respectful (sonkeigo) language'):
+   self.assertEqual(proposals([({},sig('same',pos=(noun,)))],{sig('same',pos=(noun,),misc=(tag,)):[(1,False)]},{0:('unmatched',None)}),{})
+
+ def test_expression_and_suru_modifiers_require_the_shared_pos_core(self):
+  noun='noun (common) (futsuumeishi)';vs='noun or participle which takes the aux. verb suru';exp='expressions (phrases, clauses, etc.)'
+  for base,extended in ((('conjunction',),('conjunction',exp)),((noun,),(noun,vs))):
+   for a,b in ((base,extended),(extended,base)):
+    result=proposals([({},sig('same',pos=a))],{sig('same',pos=b):[(1,False)]},{0:('unmatched',None)})
+    self.assertEqual(result[0]['tier'],'metadata_review')
+  for a,b in (((exp,),('conjunction',)),((vs,),(noun,vs)),((noun,'transitive verb'),(noun,vs,'intransitive verb')),((noun,),(noun,vs,'intransitive verb')),((noun,),('adverb (fukushi)',exp))):
+   self.assertEqual(proposals([({},sig('same',pos=a))],{sig('same',pos=b):[(1,False)]},{0:('unmatched',None)}),{})
+  # Shared exp/vs remain legitimate cores for an independent misc change.
+  for core in (exp,vs):
+   result=proposals([({},sig('same',pos=(core,)))],{sig('same',pos=(core,),misc=('word usually written using kana alone',)):[(1,False)]},{0:('unmatched',None)})
+   self.assertEqual(result[0]['tier'],'metadata_review')
+
+ def test_new_metadata_compatibility_keeps_all_competitors(self):
+  plain=sig('same');marked=sig('same',misc=('abbreviation',))
+  self.assertEqual(proposals([({},plain)],{plain:[(1,False)],marked:[(2,False)]},{0:('unmatched',None)}),{})
+  # The competing source has no output eligibility, but still blocks a tie.
+  self.assertEqual(proposals([({},plain),({'unknown':['x']},marked)],{plain:[(1,False)]},{0:('unmatched',None),1:('unmatched',None)}),{})
+
+ def test_real_chugoku_region_and_grassroots_do_not_move_to_the_literal_sense(self):
+  noun='noun (common) (futsuumeishi)'
+  for english,literal,tag in ((('Chūgoku region (western part of Honshu comprising the prefectures of Okayama, Hiroshima, Yamaguchi, Tottori and Shimane)',),('China',),'abbreviation'),(('grassroots (e.g. of a political party)','rank and file'),('roots of grass',),'idiomatic expression')):
+   source=sig(*english,pos=(noun,));master={sig(*literal,pos=(noun,)):[(1,False)],sig(*english,pos=(noun,),misc=(tag,)):[(2,False)]}
+   result=proposals([({},source)],master,{0:('unmatched',None)})[0]
+   self.assertEqual((result['tier'],result['target']),('metadata_review',2))
+
+ def test_complete_spelling_evidence_is_distinct_from_shared_original_glosses(self):
+  old=sig('room-service');target=sig('room service')
+  result=proposals([({},old)],{target:[(1,False)]},{0:('unmatched',None)})[0]
+  self.assertEqual(result['tier'],'spelling_review');self.assertEqual(result['sharedGlosses'],[])
+  self.assertEqual(result['glossPairs'],[{'kind':'','source':'room-service','target':'room service','rule':'hyphen_phrase'}])
+  for other in (sig('room service',misc=('abbreviation',)),sig('room service',pos=('noun',)),sig('room service','extra service')):
+   self.assertEqual(proposals([({},old)],{other:[(1,False)]},{0:('unmatched',None)}),{})
+  self.assertEqual(proposals([({},old)],{target:[(1,True)]},{0:('unmatched',None)}),{})
+  self.assertEqual(proposals([({'notes':'restricted usage'},old)],{target:[(1,False)]},{0:('unmatched',None)}),{})
+  literal=((('lit','room service'),),target[1],(),())
+  self.assertEqual(proposals([({},old)],{literal:[(1,False)]},{0:('unmatched',None)}),{})
+
+ def test_spelling_collision_does_not_drop_source_glosses(self):
+  old=sig('ice cream soda','icecream soda');target=sig('ice cream soda')
+  self.assertEqual(proposals([({},old)],{target:[(1,False)]},{0:('unmatched',None)}),{})
+  self.assertEqual(proposals([({},sig('room-service','room-service'))],{sig('room service'):[(1,False)]},{0:('unmatched',None)}),{})
+  self.assertEqual(proposals([({},sig('room-service'))],{sig('room service','room service'):[(1,False)]},{0:('unmatched',None)}),{})
+  # A collision-bearing, ineligible source still competes with a one-to-one
+  # spelling match; dropping it would manufacture reverse uniqueness.
+  self.assertEqual(proposals([({},sig('icecream soda')),({'unknown':['x']},old)],{target:[(1,False)]},{0:('unmatched',None),1:('unmatched',None)}),{})
+
+ def test_partial_spelling_competitors_block_unjustified_unique_winner(self):
+  source=sig(*(f'icecream item {i}' for i in range(10)))
+  exact=sig(*(f'ice cream item {i}' for i in range(10)))
+  near=sig(*(f'ice cream item {i}' for i in range(9)),'different meaning')
+  self.assertEqual(proposals([({},source)],{exact:[(1,False)],near:[(2,False)]},{0:('unmatched',None)}),{})
+  near_source=sig(*(f'icecream item {i}' for i in range(9)),'different meaning')
+  self.assertEqual(proposals([({},source),({'unknown':['x']},near_source)],{exact:[(1,False)]},{0:('unmatched',None),1:('unmatched',None)}),{})
+
+ def test_partial_spelling_score_cannot_promote_raw_overlap(self):
+  source=sig('icecream cup','a','b')
+  master={sig('ice cream cup','a','b','c'):[(1,False)],sig('a','b','x'):[(2,False)]}
+  # Normalized 3/4 beats 2/4; its actual overlap evidence is only 2/5.
+  self.assertEqual(proposals([({},source)],master,{0:('unmatched',None)}),{})
+
  def test_reverse_competition_includes_ineligible_source(self):
   sources=[({},sig('a','b','c')),({'unknown_restriction':['x']},sig('a','b','c','e'))]
   self.assertEqual(proposals(sources,{sig('a','b','c','d'):[(1,False)]},{0:('unmatched',None),1:('unmatched',None)}),{})

@@ -1,14 +1,17 @@
 import {createAsyncLru} from './cache.ts';
 import {openPublicManifest,readVerifiedShard} from './public-integrity.ts';
+import {isChineseGlossPairs} from './chinese-gloss-variants.ts';
+import type {ChineseGlossPair} from './chinese-gloss-variants.ts';
 export type Manifest={mode:'local'|'public';kanaIndex?:boolean;kanaCounts?:Record<string,number>;posIndex?:boolean;posCounts?:Record<string,number>;snapshot:string;created:string;version?:string;integrityHash?:string;entries:number;levelCount?:number;chineseCount?:number;chineseReferenceCount?:number;chineseReferenceOnlyCount?:number;chineseCandidateCount?:number;chineseSupplementCount?:number;chineseSupplementEntryCount?:number;exampleCount?:number;sources:string[];credits:Record<string,string>;license:string;modifications?:string};
 export type Hit={id:number;form:string;reading:string;tier?:string;score?:number};
 export type IndexRow=[string,number,string,string,string,string];
 export type Sense={id:number;glosses:{lang:string;text:string;kind:string|null}[];pos:string[];restrictions:{type:string;value:string}[];notes:string[]};
 export type ChineseRestriction={type:'stagk'|'stagr';value:string};
 export type ChineseCandidate={sense:number;sharedGlosses:string[]}&(
- {method:'normalized_equal'|'metadata_review'|'gloss_subset_review'|'overlap_review';restrictions?:never;sourcePairs?:never;sharedNotes?:never}|
- {method:'restricted_exact';restrictions:ChineseRestriction[];sourcePairs:{form:string;reading:string}[];sharedNotes?:never}|
- {method:'notes_equal';sharedNotes:string[];restrictions?:never;sourcePairs?:never}
+ {method:'normalized_equal'|'metadata_review'|'gloss_subset_review'|'overlap_review';restrictions?:never;sourcePairs?:never;sharedNotes?:never;glossPairs?:never}|
+ {method:'restricted_exact';restrictions:ChineseRestriction[];sourcePairs:{form:string;reading:string}[];sharedNotes?:never;glossPairs?:never}|
+ {method:'notes_equal';sharedNotes:string[];restrictions?:never;sourcePairs?:never;glossPairs?:never}|
+ {method:'spelling_review';glossPairs:ChineseGlossPair[];restrictions?:never;sourcePairs?:never;sharedNotes?:never}
 );
 export type ChineseReference={sourceSense:number;status:'unmatched'|'ambiguous'|'restricted_review';glosses:string[];reviewStatus?:'ai_revised_unreviewed';candidate?:ChineseCandidate};
 export type ChineseSupplement={id:number;sense:number;sourceHash:string;glosses:string[];source:'JMdict';method:'ai_assisted'|'human';reviewStatus:'unreviewed'|'reviewed'};
@@ -34,11 +37,17 @@ function evidenceTexts(value:unknown,minimum=1):value is string[]{
 }
 /** Validate the sidecar contract before any candidate is considered for placement. */
 export function isChineseCandidate(value:unknown,status:unknown):value is ChineseCandidate{
- if(!record(value)||!Number.isSafeInteger(value.sense)||(value.sense as number)<=0||!['normalized_equal','metadata_review','gloss_subset_review','overlap_review','restricted_exact','notes_equal'].includes(value.method as string))return false;
+ if(!record(value)||!Number.isSafeInteger(value.sense)||(value.sense as number)<=0||!['normalized_equal','metadata_review','gloss_subset_review','overlap_review','restricted_exact','notes_equal','spelling_review'].includes(value.method as string))return false;
  const keys=['sense','method','sharedGlosses'];
  if(value.method==='restricted_exact')keys.push('restrictions','sourcePairs');
  if(value.method==='notes_equal')keys.push('sharedNotes');
- if(!exactKeys(value,keys)||!evidenceTexts(value.sharedGlosses,value.method==='overlap_review'?2:1))return false;
+ if(value.method==='spelling_review')keys.push('glossPairs');
+ if(!exactKeys(value,keys)||!evidenceTexts(value.sharedGlosses,value.method==='spelling_review'?0:value.method==='overlap_review'?2:1))return false;
+ if(value.method==='spelling_review'){
+  if(status!=='unmatched'||!isChineseGlossPairs(value.glossPairs))return false;
+  const shared=[...new Set(value.glossPairs.filter(pair=>pair.source===pair.target).map(pair=>pair.source))].sort(compareKeys);
+  return shared.length===value.sharedGlosses.length&&shared.every((text,i)=>text===(value.sharedGlosses as string[])[i]);
+ }
  if(value.method==='notes_equal')return status==='ambiguous'&&evidenceTexts(value.sharedNotes)&&value.sharedNotes.every(note=>!(note.startsWith('&')&&note.endsWith(';')));
  if(value.method!=='restricted_exact')return status==='unmatched';
  if(!['restricted_review','unmatched'].includes(status as string)||!Array.isArray(value.restrictions)||!value.restrictions.length||!Array.isArray(value.sourcePairs)||!value.sourcePairs.length)return false;

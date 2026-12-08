@@ -88,10 +88,11 @@ def _export(master,output,examples=None,tomoshi=None,*,prepared_chinese=None,ind
             references=collect_references(z,m,stack.enter_context(closing(ro(tomoshi)))) if z is not None else []
             reference_ids={r['id'] for r in references};reference_only=0
             supplements=Supplements(load_supplements()) if z is not None else None
-            version_parts=[md['sha256'],*extra_hashes,'catalog-9-zh-matching' if z is not None else 'catalog-4-pos']
+            version_parts=[md['sha256'],*extra_hashes,'catalog-10-zh-spelling' if z is not None else 'catalog-4-pos']
             if supplements is not None:
                 version_parts.extend([digest(SUPPLEMENT_DATA),digest(CORRECTION_DATA),
                     digest(Path(__file__).with_name('chinese_sense_match.py')),
+                    digest(Path(__file__).with_name('chinese_gloss_variants.py')),
                     digest(Path(__file__).with_name('chinese_references.py'))])
             version=hashlib.sha256(js(version_parts).encode()).hexdigest()[:20]
             root=tmp/version; (root/'entries').mkdir(parents=True); (root/'search').mkdir(); (root/'levels').mkdir(); (root/'kana').mkdir()

@@ -22,14 +22,19 @@ except ImportError:
     from chinese_correction_audit import encode, require
 
 LEGACY='legacy-v1'
-CURRENT='candidates-v2'
+V2='candidates-v2'
+V3='candidates-v3'
+CURRENT=V3
 REFERENCE_STATUSES={'unmatched','ambiguous','restricted_review'}
 KNOWN_SOURCE_FIELDS={'pos','glosses','field','misc','notes'}
-OPTIONAL_POS={"nouns which may take the genitive case particle 'no'", "adverb taking the 'to' particle"}
-OPTIONAL_MISC={'word usually written using kana alone','onomatopoeic or mimetic word'}
+OPTIONAL_POS=frozenset(("nouns which may take the genitive case particle 'no'", "adverb taking the 'to' particle"))
+OPTIONAL_MISC=frozenset(('word usually written using kana alone','onomatopoeic or mimetic word'))
 NOUN='noun (common) (futsuumeishi)'
 ADVERB='adverb (fukushi)'
 MARGIN=Fraction(1,5)
+V3_OPTIONAL_MISC=OPTIONAL_MISC|frozenset(('abbreviation','idiomatic expression','yojijukugo','proverb'))
+EXPRESSION='expressions (phrases, clauses, etc.)'
+SURU='noun or participle which takes the aux. verb suru'
 
 
 def normalized_text(text):
@@ -62,6 +67,22 @@ def compatible_metadata(left,right):
                           ("adverb taking the 'to' particle",ADVERB)):
         if optional in lp^rp and not (core in lp and core in rp):return False
     return True
+
+
+def compatible_metadata_v3(left,right):
+    if left[2]!=right[2]:return False
+    lp,rp=set(left[1]),set(right[1]);delta=lp^rp
+    if not lp or not rp or not delta<=OPTIONAL_POS|{EXPRESSION,SURU}:return False
+    if not (set(left[3])^set(right[3]))<=V3_OPTIONAL_MISC:return False
+    for optional,core in (("nouns which may take the genitive case particle 'no'",NOUN),
+                          ("adverb taking the 'to' particle",ADVERB)):
+        if optional in delta and not (core in lp and core in rp):return False
+    omitted=set(OPTIONAL_POS)
+    if EXPRESSION in delta:omitted.add(EXPRESSION)
+    if SURU in delta:
+        if NOUN not in lp or NOUN not in rp:return False
+        omitted.add(SURU)
+    return bool(lp-omitted) and lp-omitted==rp-omitted
 
 
 def original_pairs(entry):
@@ -134,7 +155,8 @@ def unique_winner(scores):
     return ranked[0][1]
 
 
-def current_candidates(entry,sources,targets,previous,pairs):
+def v2_candidates(entry,sources,targets,previous,pairs):
+    """Frozen published v2 policy; new policies must not alter this function."""
     source_sigs=[normalized_signature(s['signature']) for s in sources]
     target_sigs=[normalized_signature(t['signature']) for t in targets]
     source_sets=[set(sig[0]) for sig in source_sigs];target_sets=[set(sig[0]) for sig in target_sigs]
@@ -210,6 +232,171 @@ def current_candidates(entry,sources,targets,previous,pairs):
     return {i:p for i,p in result.items() if counts[p['sense']]==1}
 
 
+def spelling_token_character(char):
+    category=unicodedata.category(char)
+    return category[0] in ('L','M','N') or category=='Pd' or char in "_'’"
+
+
+def spelling_hyphen(text):
+    return {'computer human interface':'computer-human interface',
+            'room-service':'room service'}.get(text,text)
+
+
+def spelling_ice_cream(text):
+    pieces=[];end=0
+    for match in re.finditer('icecream',text):
+        start,stop=match.span()
+        blocked=(start>0 and spelling_token_character(text[start-1])) or (stop<len(text) and spelling_token_character(text[stop]))
+        pieces.extend((text[end:start],text[start:stop] if blocked else 'ice cream'));end=stop
+    pieces.append(text[end:])
+    return ''.join(pieces)
+
+
+def spelling_date(text):
+    # Parse nesting first: one unmatched parenthesis invalidates the entire
+    # date rewrite, even when the selected substring appears well formed.
+    levels=[];level=0
+    for char in text:
+        levels.append(level)
+        if char=='(':level+=1
+        elif char==')':level-=1
+        if level<0:return text
+    if level:return text
+    pattern=r'(c\.|circa|approx\.)( ([0-9]+ (CE|BCE)|[0-9]+(st|nd|rd|th) century( (CE|BCE))?))'
+    pieces=[];end=0
+    for match in re.finditer(pattern,text):
+        start,stop=match.span()
+        blocked=levels[start]==0 or (start>0 and (spelling_token_character(text[start-1]) or text[start-1]=='.')) or (stop<len(text) and spelling_token_character(text[stop]))
+        pieces.extend((text[end:start],text[start:stop] if blocked else 'ca.'+match.group(2)));end=stop
+    pieces.append(text[end:])
+    return ''.join(pieces)
+
+
+SPELLING_TRANSFORMS=(('hyphen_phrase',spelling_hyphen),('ice_cream',spelling_ice_cream),
+                     ('approximate_date',spelling_date))
+
+
+def spelling_variant(text):
+    """Independent closed spelling canonicalization, for competition only."""
+    for _,transform in SPELLING_TRANSFORMS:text=transform(text)
+    return text
+
+
+def spelling_evidence(source_pairs,target_pairs):
+    """Prove a complete bijection without discarding original multiplicity."""
+    indexed=[]
+    for pairs in (source_pairs,target_pairs):
+        if not isinstance(pairs,(list,tuple)) or not pairs:return None
+        mapping={}
+        for pair in pairs:
+            if not isinstance(pair,(list,tuple)) or len(pair)!=2 or any(not isinstance(x,str) for x in pair):return None
+            kind,text=pair
+            # Reject strings that the browser and Python would normalize
+            # differently. No evidentiary text is rewritten by this check.
+            if not text or re.sub(r'[\s\ufeff]+',' ',unicodedata.normalize('NFC',text)).strip()!=text:return None
+            canonical=(kind,spelling_variant(text))
+            if canonical in mapping:return None
+            mapping[canonical]=(kind,text)
+        indexed.append(mapping)
+    source,target=indexed
+    if source.keys()!=target.keys():return None
+    rows=[];changed=False
+    for canonical,(kind,left) in source.items():
+        right=target[canonical][1]
+        if left==right:rule='exact'
+        else:
+            choices=[rule for rule,transform in SPELLING_TRANSFORMS if transform(left)==transform(right)]
+            if len(choices)!=1:return None
+            rule=choices[0];changed=True
+        rows.append({'kind':kind,'source':left,'target':right,'rule':rule})
+    if not changed:return None
+    return sorted(rows,key=lambda row:(row['kind'],row['source'],row['target'],row['rule']))
+
+
+def current_candidates(entry,sources,targets,previous,pairs):
+    """Independent v3 graph; preservation of v2 is asserted, never repaired."""
+    source_sigs=[normalized_signature(s['signature']) for s in sources]
+    target_sigs=[normalized_signature(t['signature']) for t in targets]
+    source_sets=[set(sig[0]) for sig in source_sigs];target_sets=[set(sig[0]) for sig in target_sigs]
+    source_variants=[{(kind,spelling_variant(text)) for kind,text in values} for values in source_sets]
+    target_variants=[{(kind,spelling_variant(text)) for kind,text in values} for values in target_sets]
+    source_notes=[notes_tuple(s['raw'].get('notes')) for s in sources]
+    target_notes=[notes_tuple(t['notes']) for t in targets]
+    source_texts=[{text for _,text in values} for values in source_sets]
+    target_texts=[{text for _,text in values} for values in target_sets]
+    reserved={number for status,number in previous.values() if status=='aligned_candidate' and number is not None}
+    forward=defaultdict(list);reverse=defaultdict(list)
+    for i,left in enumerate(source_sets):
+        for j,right in enumerate(target_sets):
+            if not left or not right or not source_sigs[i][1] or not target_sigs[j][1]:continue
+            same_metadata=source_sigs[i][1:]==target_sigs[j][1:]
+            if not same_metadata and not (left==right and compatible_metadata_v3(source_sigs[i],target_sigs[j])):continue
+            score=Fraction(len(left&right),len(left|right))
+            if same_metadata:
+                a,b=source_variants[i],target_variants[j]
+                score=max(score,Fraction(len(a&b),len(a|b)))
+            if score:
+                forward[i].append((score,j));reverse[j].append((score,i))
+    chosen_source={i:unique_winner(scores) for i,scores in forward.items()}
+    chosen_target={j:unique_winner(scores) for j,scores in reverse.items()}
+    result={}
+    for i,source in enumerate(sources):
+        if previous.get(i,('',None))[0]!='ambiguous' or not source_allowed(source['raw']):continue
+        sig=source_sigs[i]
+        if not sig[0] or not sig[1]:continue
+        same_sources=[n for n,s in enumerate(source_sigs) if s==sig]
+        same_targets=[n for n,s in enumerate(target_sigs) if s==sig]
+        if len(same_targets)<2 or any(not source_notes[n] for n in same_sources) or any(not target_notes[n] for n in same_targets):continue
+        if any(targets[n]['restrictions'] or targets[n]['dialect'] for n in same_targets):continue
+        equal=[n for n in same_targets if target_notes[n]==source_notes[i]]
+        if len(equal)!=1:continue
+        j=equal[0]
+        competing_sources=[n for score,n in reverse[j] if score==1]
+        competing_targets=[n for score,n in forward[i] if score==1]
+        if any(not source_notes[n] for n in competing_sources) or any(not target_notes[n] for n in competing_targets):continue
+        if any(targets[n]['restrictions'] or targets[n]['dialect'] for n in competing_targets):continue
+        if sum(source_notes[n]==target_notes[j] for n in competing_sources)!=1:continue
+        if sum(target_notes[n]==source_notes[i] for n in competing_targets)!=1 or targets[j]['number'] in reserved:continue
+        result[i]={'sense':targets[j]['number'],'method':'notes_equal',
+                   'sharedGlosses':sorted(source_texts[i]),'sharedNotes':list(source_notes[i])}
+    for i,j in chosen_source.items():
+        if j is None or chosen_target.get(j)!=i:continue
+        source=sources[i];target=targets[j];status=previous.get(i,('',None))[0]
+        if status not in ('unmatched','restricted_review') or not source_allowed(source['raw']):continue
+        if target['number'] in reserved or target['dialect'] or source_notes[i] is None or source_notes[i]!=target_notes[j]:continue
+        if any((source_texts[i]-target_texts[j])&texts for n,texts in enumerate(target_texts) if n!=j):continue
+        if any((target_texts[j]-source_texts[i])&texts for n,texts in enumerate(source_texts) if n!=i):continue
+        left,right=source_sets[i],target_sets[j];shared=left&right
+        same_metadata=source_sigs[i][1:]==target_sigs[j][1:];extra={};spelling=None
+        if left!=right and same_metadata:
+            spelling=spelling_evidence(tuple((kind,normalized_text(text)) for kind,text in source['signature'][0]),
+                                       tuple((kind,normalized_text(text)) for kind,text in target['signature'][0]))
+        evidence_score=Fraction(1) if spelling else Fraction(len(shared),len(left|right))
+        if any(evidence_score-score<MARGIN for score,n in forward[i] if n!=j):continue
+        if any(evidence_score-score<MARGIN for score,n in reverse[j] if n!=i):continue
+        if left==right and same_metadata:
+            if target['restrictions']:
+                extra=restricted_evidence(entry,target,pairs)
+                if extra is None:continue
+                method='restricted_exact'
+            else:method='normalized_equal'
+        elif left==right and compatible_metadata_v3(source_sigs[i],target_sigs[j]) and not target['restrictions']:
+            method='metadata_review'
+        elif spelling and not target['restrictions']:
+            method='spelling_review';extra={'glossPairs':spelling}
+        elif same_metadata and not target['restrictions'] and 2*len(shared)>=len(left) and 2*len(shared)>=len(right):
+            if left<=right:
+                if len(left)==1 and (sum(bool(s) for s in source_sets)!=1 or sum(bool(s) for s in target_sets)!=1):continue
+                method='gloss_subset_review'
+            elif len({text for _,text in shared})>=2:method='overlap_review'
+            else:continue
+        else:continue
+        if method!='restricted_exact' and status!='unmatched':continue
+        result[i]={'sense':target['number'],'method':method,'sharedGlosses':sorted({text for _,text in shared}),**extra}
+    counts=Counter(p['sense'] for p in result.values())
+    return {i:p for i,p in result.items() if counts[p['sense']]==1}
+
+
 def read_entry(master,entry,codes):
     eid=int(entry['id']);annotations=defaultdict(lambda:defaultdict(list))
     restrictions=defaultdict(list);glosses=defaultdict(list)
@@ -238,8 +425,8 @@ def read_entry(master,entry,codes):
 
 class MatchingAudit:
     def __init__(self,master,tomoshi,sidecar,policy):
-        require(policy in (LEGACY,CURRENT),'unknown independent candidate policy')
-        self.policy=policy;self.legacy={};self.expected={};self.reference_keys=set();self.verified=False
+        require(policy in (LEGACY,V2,CURRENT),'unknown independent candidate policy')
+        self.policy=policy;self.legacy={};self.v2={};self.expected={};self.reference_keys=set();self.verified=False
         self.previous_status={};inputs=hashlib.sha256()
         with closing(sqlite3.connect('file:'+str(Path(master).resolve())+'?mode=ro',uri=True)) as m, \
              closing(sqlite3.connect('file:'+str(Path(tomoshi).resolve())+'?mode=ro',uri=True)) as t, \
@@ -269,8 +456,10 @@ class MatchingAudit:
                     if status in REFERENCE_STATUSES and any(g['text'].strip() for g in json.loads(rows[i][3])):
                         self.reference_keys.add((eid,i));self.previous_status[(eid,i)]=status
                 old=legacy_candidates(sources,targets,previous)
-                new=old if policy==LEGACY else current_candidates(entry,sources,targets,previous,pairs)
+                previous_policy=v2_candidates(entry,sources,targets,previous,pairs)
+                new=old if policy==LEGACY else previous_policy if policy==V2 else current_candidates(entry,sources,targets,previous,pairs)
                 self.legacy.update({(eid,i):p for i,p in old.items() if (eid,i) in self.reference_keys})
+                self.v2.update({(eid,i):p for i,p in previous_policy.items() if (eid,i) in self.reference_keys})
                 self.expected.update({(eid,i):p for i,p in new.items() if (eid,i) in self.reference_keys})
                 inputs.update(encode({'entry':entry,'targets':targets,'pairs':pairs,'previous':previous},sort_keys=True));inputs.update(b'\n')
         self.inputs_sha256=inputs.hexdigest()
@@ -279,7 +468,26 @@ class MatchingAudit:
     def records(candidates):
         return [[eid,no,candidates[(eid,no)]] for eid,no in sorted(candidates)]
 
+    def ensure_v2_preserved(self,candidates):
+        """A separate assertion: never repair v3 outputs by unioning old ones."""
+        old=set(self.v2);new=set(candidates);shared=old&new
+        removed=sorted(old-new)
+        retargeted=sorted(key for key in shared if not isinstance(candidates[key],dict) or
+                         type(candidates[key].get('sense')) is not int or candidates[key]['sense']!=self.v2[key]['sense'])
+        changed=sorted(key for key in shared if key not in retargeted and
+                       encode(candidates[key],sort_keys=True)!=encode(self.v2[key],sort_keys=True))
+        occupied={(eid,value['sense']) for (eid,_),value in self.v2.items()}
+        conflicts=sorted(key for key in new-old if isinstance(candidates[key],dict) and type(candidates[key].get('sense')) is int and
+                         (key[0],candidates[key].get('sense')) in occupied)
+        report={'retained':len(shared),'added':len(new-old),'removed':len(removed),
+                'retargeted':len(retargeted),'evidence_changed':len(changed),'new_target_conflicts':len(conflicts)}
+        require(not (removed or retargeted or changed or conflicts),
+                'published v2 candidates changed or their targets were reused: '+str(report)+
+                '; keys='+str((removed+retargeted+changed+conflicts)[:12]))
+        return report
+
     def verify(self,rows,manifest_count):
+        self.verified=False
         actual={};seen=set()
         for row in rows:
             require(type(row['id']) is int and row['id']>0,'invalid candidate entry identity')
@@ -291,6 +499,7 @@ class MatchingAudit:
                 seen.add(key)
                 if 'candidate' in ref:actual[key]=ref['candidate']
         require(seen==self.reference_keys,'candidate reference source missing')
+        versus_v2=self.ensure_v2_preserved(actual) if self.policy!=LEGACY else None
         mismatched=sorted(key for key in actual.keys()|self.expected.keys()
                           if encode(actual.get(key),sort_keys=True)!=encode(self.expected.get(key),sort_keys=True))
         require(not mismatched,'published candidates differ from complete independent policy reconstruction: '+
@@ -305,6 +514,8 @@ class MatchingAudit:
                 'retargeted':sum(self.expected[k]['sense']!=self.legacy[k]['sense'] for k in self.expected.keys()&self.legacy.keys()),
                 'inputs_sha256':self.inputs_sha256,'expected_candidates_sha256':hashlib.sha256(encode(self.records(self.expected))).hexdigest(),
                 'legacy_count':len(self.legacy),'legacy_candidates_sha256':hashlib.sha256(encode(self.records(self.legacy))).hexdigest(),
+                'v2_candidates':len(self.v2),'v2_candidates_sha256':hashlib.sha256(encode(self.records(self.v2))).hexdigest(),
+                'vs_v2':versus_v2,
                 'changes':[{'id':key[0],'sourceSense':key[1],'before':self.legacy.get(key),'after':self.expected.get(key)} for key in changed]}
 
     def restore_candidates(self,rows):

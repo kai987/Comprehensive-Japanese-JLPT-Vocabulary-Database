@@ -104,6 +104,34 @@ try{
   await page.screenshot({path:resolve(out,'metadata-candidate-mobile.png'),fullPage:true});
   checks.push({entry:1276110,sense:1,method:'metadata_review',review_label_visible:true,same_typography:true,before_english:true,mobile_no_overflow:true});
 
+  await open(1424270,'中国・中國');
+  await candidateAt(2,'metadata_review','中国地区（本州西部地区','英文释义一致，词性／用法标记待审校');
+  assert.equal(await page.locator('.sense[data-sense-id="1"] [data-chinese-candidate]').count(),0);
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+  await page.screenshot({path:resolve(out,'metadata-region-mobile.png'),fullPage:true});
+  checks.push({entry:1424270,sense:2,method:'metadata_review',region_not_country:true,same_typography:true,before_english:true,mobile_no_overflow:true});
+
+  await page.setViewportSize({width:1400,height:1050});
+  await open(1143850,'ルームサービス');
+  const spelling=await candidateAt(1,'spelling_review','客房服务','英文拼写形式对应，待审校');
+  assert.equal(await page.locator('[data-unassigned-references]').count(),0);
+  await page.screenshot({path:resolve(out,'spelling-candidate-desktop.png'),fullPage:true});
+  await page.setViewportSize({width:390,height:844});await spelling.scrollIntoViewIfNeeded();
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+  await page.screenshot({path:resolve(out,'spelling-candidate-mobile.png'),fullPage:true});
+  checks.push({entry:1143850,sense:1,method:'spelling_review',review_label_visible:true,same_typography:true,before_english:true,mobile_no_overflow:true});
+
+  await open(1104090,'ヒューマンインタフェース');
+  await candidateAt(1,'spelling_review','人机界面','英文拼写形式对应，待审校');
+  checks.push({entry:1104090,sense:1,method:'spelling_review',unchanged_anchor_preserved:true});
+
+  await open(5743419,'孫子の兵法');
+  await candidateAt(1,'spelling_review','《孙子兵法》','英文拼写形式对应，待审校');
+  assert.ok((await page.locator('.sense[data-sense-id="1"] [data-original-gloss]').innerText()).includes('ca. 5th century BCE'));
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+  await page.screenshot({path:resolve(out,'spelling-date-mobile.png'),fullPage:true});
+  checks.push({entry:5743419,sense:1,method:'spelling_review',century_and_era_preserved:true,same_typography:true,before_english:true,mobile_no_overflow:true});
+
   await open(1597790,'付き合う・つき合う・付きあう・付合う');
   assert.equal(await page.locator('[data-chinese-candidate]').count(),0);
   const split=page.locator('[data-unassigned-references] [data-chinese-reference]');await split.first().waitFor();
