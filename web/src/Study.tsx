@@ -4,8 +4,8 @@ import type {Grade} from 'ts-fsrs';
 import {detail} from './catalog-client.ts';
 import type {Entry,Manifest} from './catalog.ts';
 import {studyMeaning} from './study-meaning.ts';
-import {loadCards,dueCards,scheduleCards,dueFromSchedule,preview,appendReview,bindingStatus,rebind,signature,updateCard,importCards} from './review.ts';
-import type {StudyCard} from './review.ts';
+import {loadCards,createStudySession,dueFromSchedule,preview,appendReview,bindingStatus,rebind,signature,updateCard,importCards} from './review.ts';
+import type {StudyCard,StudySnapshot} from './review.ts';
 import {createLatestRequest} from './request-queue.ts';
 import {createBackupVolumes,readBackupFile} from './study-backup.ts';
 
@@ -13,19 +13,37 @@ const grades:Record<number,string>={[Rating.Again]:'忘记',[Rating.Hard]:'困�
 const date=(n:number)=>new Date(n).toLocaleString('zh-CN',{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'});
 type Active={card:StudyCard;entry?:Entry;sig?:string;status:'ready'|'changed'|'unavailable'};
 export function StudyPanel({meta}:{meta:Manifest}){
- const [cards,setCards]=useState<StudyCard[]>([]),[active,setActive]=useState<Active>(),[reveal,setReveal]=useState(false),[busy,setBusy]=useState(false),[message,setMessage]=useState(''),[now,setNow]=useState(Date.now());
+ const [session]=useState(createStudySession),[snapshot,setSnapshot]=useState<StudySnapshot>({cards:[],schedule:[]});
+ const [active,setActive]=useState<Active>(),[reveal,setReveal]=useState(false),[busy,setBusy]=useState(false),[message,setMessage]=useState(''),[now,setNow]=useState(Date.now());
+ const {cards,schedule}=snapshot;
  const [downloads,setDownloads]=useState<{filename:string;url:string}[]>([]);
- const skipped=useRef(new Set<string>()),token=useRef(0),lock=useRef(false),requests=useRef(createLatestRequest());
- async function refresh(){const rows=await loadCards();setCards(rows);setNow(Date.now());return rows}
- useEffect(()=>{void refresh().catch(e=>setMessage(String(e)));const timer=window.setInterval(()=>setNow(Date.now()),30000);return()=>{window.clearInterval(timer);++token.current;requests.current.cancel()}},[]);
+ const skipped=useRef(new Set<string>()),token=useRef(0),lock=useRef(false),foregroundPending=useRef(false),requests=useRef(createLatestRequest());
+ async function refresh(){
+  const current=await session.read();setSnapshot(current);setNow(Date.now());
+  setActive(previous=>previous&&!current.cards.some(card=>card.key===previous.card.key&&JSON.stringify(card)===JSON.stringify(previous.card))?undefined:previous);
+  return current;
+ }
+ function release(){
+  lock.current=false;setBusy(false);
+  if(foregroundPending.current){foregroundPending.current=false;void refresh().catch(e=>setMessage(String(e)))}
+ }
+ useEffect(()=>{
+  const foreground=()=>{
+   if(document.visibilityState==='hidden')return;
+   if(lock.current)foregroundPending.current=true;
+   else void refresh().catch(e=>setMessage(String(e)));
+  };
+  void refresh().catch(e=>setMessage(String(e)));const timer=window.setInterval(()=>setNow(Date.now()),30000);
+  window.addEventListener('focus',foreground);document.addEventListener('visibilitychange',foreground);
+  return()=>{window.clearInterval(timer);window.removeEventListener('focus',foreground);document.removeEventListener('visibilitychange',foreground);++token.current;requests.current.cancel()};
+ },[]);
  useEffect(()=>()=>{for(const file of downloads)URL.revokeObjectURL(file.url)},[downloads]);
- const schedule=useMemo(()=>scheduleCards(cards),[cards]);
  const queue=useMemo(()=>dueFromSchedule(schedule,now),[schedule,now]);
  const reviewCount=useMemo(()=>cards.reduce((n,c)=>n+c.reviews.length,0),[cards]);
- async function next(rows?:StudyCard[]){
+ async function next(current?:StudySnapshot){
   if(lock.current)return;lock.current=true;const id=++token.current;const signal=requests.current.start();setBusy(true);setReveal(false);setMessage('');setActive(undefined);
   try{
-   const list=rows??await refresh(),c=dueCards(list).find(x=>!skipped.current.has(x.key));
+   const loaded=current??await refresh(),c=dueFromSchedule(loaded.schedule).find(x=>!skipped.current.has(x.key));
    if(!c){if(id===token.current)setMessage('当前复习队列已完成，稍后可刷新到期卡片。');return}
    let e:Entry;try{e=await detail(meta,c.entryId,signal)}catch(err){if(id===token.current){setActive({card:c,status:'unavailable'});setMessage('无法获取当前词条（可能已移除或网络错误），原卡片不变：'+String(err))}return}
    if(id!==token.current)return;
@@ -37,20 +55,20 @@ export function StudyPanel({meta}:{meta:Manifest}){
    if(bound!==c){await updateCard(c,bound);await refresh()}
    if(id===token.current)setActive({card:bound,entry:e,sig,status:'ready'});
   }catch(e){if(id===token.current)setMessage(String(e))}
-  finally{lock.current=false;if(id===token.current)setBusy(false)}
+  finally{if(id===token.current)release();else lock.current=false}
  }
  async function rate(grade:Grade){
   if(!active||active.status!=='ready'||!reveal||lock.current)return;
   lock.current=true;setBusy(true);
   try{await updateCard(active.card,appendReview(active.card,grade));const rows=await refresh();lock.current=false;await next(rows)}
   catch(e){setMessage(String(e));setActive(undefined)}
-  finally{lock.current=false;setBusy(false)}
+  finally{release()}
  }
  async function approve(){
   if(!active?.entry||!active.sig||active.status!=='changed'||lock.current)return;
   lock.current=true;setBusy(true);
   try{const c=await updateCard(active.card,rebind(active.card,active.entry,meta.snapshot,active.sig,true));await refresh();setActive({...active,card:c,status:'ready'});setReveal(false);setMessage('已确认同一学习词条，历史保留')}
-  catch(e){setMessage(String(e))}finally{lock.current=false;setBusy(false)}
+  catch(e){setMessage(String(e))}finally{release()}
  }
  async function download(){
   if(lock.current)return;lock.current=true;setBusy(true);
@@ -60,12 +78,12 @@ export function StudyPanel({meta}:{meta:Manifest}){
    setDownloads(files);
    if(files.length===1){const a=document.createElement('a');a.href=files[0]!.url;a.download=files[0]!.filename;a.click();setMessage('备份已生成，可使用下方链接再次下载。')}
    else setMessage('备份已分为 '+files.length+' 卷。请保存下方全部文件；恢复时逐卷导入，每卷都会安全合并。');
-  }catch(e){setMessage(String(e))}finally{lock.current=false;setBusy(false)}
+  }catch(e){setMessage(String(e))}finally{release()}
  }
  async function restore(file?:File){
   if(!file||lock.current)return;lock.current=true;setBusy(true);let imported=false;
   try{const n=await importCards(await readBackupFile(file));imported=true;await refresh();setActive(undefined);setMessage('备份合并成功，共 '+n+' 张卡片；如有其他分卷，请继续导入。')}
-  catch(e){setMessage((imported?'备份已合并，但列表刷新失败，请重新加载：':'未修改原记录：')+String(e))}finally{lock.current=false;setBusy(false)}
+  catch(e){setMessage((imported?'备份已合并，但列表刷新失败，请重新加载：':'未修改原记录：')+String(e))}finally{release()}
  }
  const current=active?.card,e=active?.entry;
  const meaning=studyMeaning(e,current);

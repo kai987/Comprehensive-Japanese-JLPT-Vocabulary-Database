@@ -34,9 +34,10 @@ export function replay(c:StudyCard){
  }return state;
 }
 export type ScheduledCard={card:StudyCard;due:number};
+const compareScheduled=(a:ScheduledCard,b:ScheduledCard)=>a.due-b.due||a.card.key.localeCompare(b.card.key);
 /** A fresh schedule for an immutable UI card list. No global mutable-history cache. */
 export function scheduleCards(cards:readonly StudyCard[]):ScheduledCard[]{
- return cards.map(card=>({card,due:replay(card).due.getTime()})).sort((a,b)=>a.due-b.due||a.card.key.localeCompare(b.card.key));
+ return cards.map(card=>({card,due:replay(card).due.getTime()})).sort(compareScheduled);
 }
 export function dueFromSchedule(schedule:readonly ScheduledCard[],now=Date.now()){
  let lo=0,hi=schedule.length;
@@ -67,7 +68,7 @@ export function rebind(c:StudyCard,entry:Entry,snapshot:string,sig:string,manual
  if(status==='current')return c;
  return {...c,bindings:[...c.bindings,{snapshot,signature:sig,at,reason:status==='changed'?'manual':'unchanged'}]};
 }
-function record(value:unknown):StudyCard{
+function recordFields(value:unknown):StudyCard{
  if(!value||typeof value!=='object')throw new Error('备份词条格式无效');
  const c=value as StudyCard;
  if(!Number.isSafeInteger(c.entryId)||c.entryId<=0||!validText(c.form)||!validText(c.reading)||c.key!==cardKey(c.entryId,c.form,c.reading)||!validTime(c.createdAt)||!Array.isArray(c.bindings)||!c.bindings.length||c.bindings.length>10000||!Array.isArray(c.reviews)||c.reviews.length>100000)throw new Error('备份词条字段无效');
@@ -77,8 +78,9 @@ function record(value:unknown):StudyCard{
   prior=b.at;return {snapshot:b.snapshot,signature:b.signature,at:b.at,reason:b.reason};
  });
  const reviews=c.reviews.map(r=>{if(!r||!validTime(r.at)||![1,2,3,4].includes(r.grade))throw new Error('复习记录无效');return {at:r.at,grade:r.grade}});
- const out:StudyCard={key:c.key,entryId:c.entryId,form:c.form,reading:c.reading,createdAt:c.createdAt,bindings,reviews};replay(out);return out;
+ return {key:c.key,entryId:c.entryId,form:c.form,reading:c.reading,createdAt:c.createdAt,bindings,reviews};
 }
+function record(value:unknown):StudyCard{const card=recordFields(value);replay(card);return card}
 export function backup(cards:StudyCard[]):Backup{return {format:'jlpt-study',schema:1,engine:ENGINE,cards}}
 export function parseBackup(input:unknown):StudyCard[]{
  if(!input||typeof input!=='object')throw new Error('备份格式无效');
@@ -130,6 +132,56 @@ async function tx<T>(mode:IDBTransactionMode,run:(s:IDBObjectStore)=>Promise<T>)
  finally{d.close()}
 }
 export async function loadCards(){return tx('readonly',async s=>(await req(s.getAll())).map(record))}
+
+export type StudySnapshot={cards:readonly StudyCard[];schedule:readonly ScheduledCard[]};
+type CheckedCard={encoded:string;scheduled:ScheduledCard};
+function immutableCard(card:StudyCard){
+ for(const binding of card.bindings)Object.freeze(binding);
+ for(const review of card.reviews)Object.freeze(review);
+ Object.freeze(card.bindings);Object.freeze(card.reviews);Object.freeze(card);return card;
+}
+
+/** A panel-local cache. Every refresh still reads current IndexedDB records.
+ * Only identical, previously validated histories reuse an FSRS result. This
+ * catches other tabs/imports without relying on change-notification delivery.
+ */
+export function createStudySession(readRecords:()=>Promise<unknown[]>=()=>tx('readonly',async s=>req(s.getAll()))){
+ let checked=new Map<string,CheckedCard>();
+ let snapshot:StudySnapshot=Object.freeze({cards:Object.freeze([]),schedule:Object.freeze([])});
+ let sequence=0,latest:Promise<StudySnapshot>|undefined;
+ function reconcile(rows:unknown[]):StudySnapshot{
+  const next=new Map<string,CheckedCard>(),cards:StudyCard[]=[],changed:ScheduledCard[]=[];
+  for(const raw of rows){
+   const card=recordFields(raw),encoded=JSON.stringify(card),previous=checked.get(card.key);
+   if(next.has(card.key))throw new Error('存储中有重复词条');
+   const item=previous?.encoded===encoded?previous:{encoded,scheduled:Object.freeze({card:immutableCard(card),due:replay(card).due.getTime()})};
+   next.set(card.key,item);cards.push(item.scheduled.card);
+   if(item!==previous)changed.push(item.scheduled);
+  }
+  if(cards.length===snapshot.cards.length&&cards.every((card,i)=>card===snapshot.cards[i]))return snapshot;
+  const retained=snapshot.schedule.filter(item=>next.get(item.card.key)?.scheduled===item);
+  changed.sort(compareScheduled);
+  const schedule:ScheduledCard[]=[];let i=0,j=0;
+  while(i<retained.length||j<changed.length){
+   if(j>=changed.length||(i<retained.length&&compareScheduled(retained[i]!,changed[j]!)<=0))schedule.push(retained[i++]!);
+   else schedule.push(changed[j++]!);
+  }
+  // Publish only after every changed record validated successfully. Failed
+  // reads never replace the last known-good in-memory view or database.
+  checked=next;snapshot=Object.freeze({cards:Object.freeze(cards),schedule:Object.freeze(schedule)});return snapshot;
+ }
+ function read():Promise<StudySnapshot>{
+  const id=++sequence;
+  const pending=(async()=>{
+   const rows=await readRecords();
+   // An earlier read must not overwrite a later refresh after an import/write.
+   if(id!==sequence)return latest!;
+   return reconcile(rows);
+  })();
+  latest=pending;return pending;
+ }
+ return {read};
+}
 export async function saveNew(c:StudyCard){
  record(c);return tx('readwrite',async s=>{if(await req(s.get(c.key)))return false;await req(s.add(c));return true});
 }

@@ -7,7 +7,9 @@ from scripts.frozen_validation import load_lock,validate_lock
 
 BUNDLE='catalog.tar.zst'
 MAX_ARCHIVE_BYTES=pc.MAX_BYTES+2*1024*1024
-MAX_MEMBERS=2048
+# The full paged catalog has about 2,800 files/directories. Keep bounded
+# headroom for dictionary growth; semantic validation still allowlists paths.
+MAX_MEMBERS=4096
 
 def pack(root,archive,producer,today=None,*,frozen=None):
     root,archive=Path(root),Path(archive)

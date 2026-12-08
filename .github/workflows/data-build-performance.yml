@@ -2,7 +2,33 @@ name: Production dictionary build equivalence
 on:
   pull_request:
     branches: [main]
-    paths: ['scripts/**','requirements*.txt','requirements*.lock','pyproject.toml','uv.lock','poetry.lock','ci/frozen*','ci/catalog_transport.py','ci/build_summary.py','benchmarks/data-build-performance.py','benchmarks/chinese_correction_audit.py','benchmarks/chinese_matching_audit.py','.github/workflows/data-build-performance.yml']
+    paths:
+      - 'scripts/**'
+      - 'requirements*.txt'
+      - 'requirements*.lock'
+      - 'pyproject.toml'
+      - 'uv.lock'
+      - 'poetry.lock'
+      - 'ci/frozen*'
+      - 'ci/catalog_transport.py'
+      - 'ci/build_summary.py'
+      - 'web/src/**'
+      - 'web/public/sdk/**'
+      - 'web/package*.json'
+      - 'web/index.html'
+      - 'web/tsconfig*.json'
+      - 'web/vite.config.*'
+      - 'benchmarks/data-build-performance.py'
+      - 'benchmarks/chinese_correction_audit.py'
+      - 'benchmarks/chinese_matching_audit.py'
+      - 'benchmarks/paged_catalog_audit.py'
+      - 'benchmarks/historical_context.py'
+      - 'benchmarks/chinese-reference-layout.mjs'
+      - 'benchmarks/dictionary-navigation.mjs'
+      - 'benchmarks/study-reliability.mjs'
+      - 'benchmarks/study-scheduling.mjs'
+      - 'benchmarks/paged-browser-performance.mjs'
+      - '.github/workflows/data-build-performance.yml'
   workflow_dispatch:
   workflow_call:
 permissions:
@@ -101,6 +127,10 @@ jobs:
           pid=$!; trap 'kill "$pid" 2>/dev/null || true' EXIT
           for i in $(seq 1 20); do if curl -fsS http://127.0.0.1:8765/ >/dev/null; then break; fi; sleep 1; done
           node benchmarks/chinese-reference-layout.mjs http://127.0.0.1:8765/ "$RUNNER_TEMP/build-report" --require-supplement --require-corrections --require-matching
+          node benchmarks/dictionary-navigation.mjs http://127.0.0.1:8765/ "$RUNNER_TEMP/build-report/dictionary-navigation.json"
+          node benchmarks/study-reliability.mjs http://127.0.0.1:8765/ "$RUNNER_TEMP/build-report"
+          node benchmarks/paged-browser-performance.mjs http://127.0.0.1:8765/ "$RUNNER_TEMP/build-report"
+          node --experimental-strip-types benchmarks/study-scheduling.mjs "$RUNNER_TEMP/build-report/study-scheduling.json"
       - uses: actions/upload-artifact@v4
         if: always()
         with:

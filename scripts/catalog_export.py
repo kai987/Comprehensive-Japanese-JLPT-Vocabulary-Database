@@ -17,6 +17,8 @@ try:
     from .chinese_supplements import Supplements,load as load_supplements,DATA as SUPPLEMENT_DATA,FILENAME as SUPPLEMENT_FILE
     from .chinese_corrections import DATA as CORRECTION_DATA
     from .catalog_identity import producer_fingerprint
+    from .browse_index import write_browse_index,SCHEMA as BROWSE_SCHEMA,BLOCK_SIZE as BROWSE_BLOCK_SIZE
+    from .chinese_buckets import write_chinese_buckets,SCHEMA as CHINESE_BUCKET_SCHEMA,BUCKET_COUNT as CHINESE_BUCKET_COUNT
 except ImportError:
     from frequencies import ro, digest
     from chinese import lookup_many as chinese_lookup_many
@@ -29,6 +31,8 @@ except ImportError:
     from chinese_supplements import Supplements,load as load_supplements,DATA as SUPPLEMENT_DATA,FILENAME as SUPPLEMENT_FILE
     from chinese_corrections import DATA as CORRECTION_DATA
     from catalog_identity import producer_fingerprint
+    from browse_index import write_browse_index,SCHEMA as BROWSE_SCHEMA,BLOCK_SIZE as BROWSE_BLOCK_SIZE
+    from chinese_buckets import write_chinese_buckets,SCHEMA as CHINESE_BUCKET_SCHEMA,BUCKET_COUNT as CHINESE_BUCKET_COUNT
 
 def export(master,output,examples=None,tomoshi=None):
     """Whitelist-only public derivative; never accepts exams, frequencies or private scores."""
@@ -54,6 +58,7 @@ def write_public_indices(db,root,levels,pos_tags=None):
         (root/'kana'/shard_name(group)).write_text(js([(*r,levels.get(r[0],'')) for r in rows]),encoding='utf-8')
     kana_counts={g:len(rows) for g,rows in kana_rows.items()}
     pos_counts=write_pos_index(root,kana_rows,pos_tags,levels)
+    write_browse_index(root,kana_rows,pos_tags,levels)
     return covered,kana_counts,pos_counts
 
 def prepare_public_indices(master,root,levels):
@@ -132,6 +137,7 @@ def _export(master,output,examples=None,tomoshi=None,*,prepared_chinese=None,ind
                 covered,kana_counts,pos_counts=write_public_indices(m,root,levels,pos_tags)
             if covered!=count:raise ValueError('kana index does not cover all dictionary entries')
             manifest=dict(posIndex=True,posCounts=pos_counts,kanaIndex=True,kanaCounts=kana_counts,mode='public',snapshot=md['sha256'],created=md['created'],version=version,entries=count,levelCount=len(levels),chineseCount=chinese_count,exampleCount=ex_count,sources=sources,credits={k:CREDITS[k] for k in sources},license=LICENSE,modifications='Restructured into JSON shards; selected languages, aligned example and Chinese senses, filtered unresolved links, indexed form/reading and source POS; no official JLPT data.')
+            manifest.update(browseIndex=BROWSE_SCHEMA,browseBlockSize=BROWSE_BLOCK_SIZE)
             if z is not None:
                 (root/REFERENCE_FILE).write_text(js(references),encoding='utf-8')
                 manifest.update(chineseReferenceCount=len(references),chineseReferenceOnlyCount=reference_only,
@@ -139,6 +145,8 @@ def _export(master,output,examples=None,tomoshi=None,*,prepared_chinese=None,ind
                 published=supplements.finish()
                 (root/SUPPLEMENT_FILE).write_text(js(published),encoding='utf-8')
                 manifest.update(chineseSupplementCount=len(published),chineseSupplementEntryCount=len({r['id'] for r in published}))
+                write_chinese_buckets(root,references,published)
+                manifest.update(chineseIndex=CHINESE_BUCKET_SCHEMA,chineseBucketCount=CHINESE_BUCKET_COUNT)
                 if any(supplements.skipped.values()):print('Chinese supplements skipped: '+js(dict(supplements.skipped)),file=sys.stderr)
             (tmp/'manifest.json').write_text(js(manifest),encoding='utf-8')
         (tmp/'chinese.sqlite').unlink(missing_ok=True)
