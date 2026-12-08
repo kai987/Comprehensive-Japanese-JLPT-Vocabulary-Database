@@ -2,7 +2,7 @@
   "version": "1.9.2",
   "date": "2026-12-09",
   "timezone": "Asia/Tokyo",
-  "status": "merged_deployment_in_progress",
+  "status": "published_and_verified",
   "scope": [
     "Explicit public word priorities before preferred community JLPT level",
     "Deterministic bounded top-k over the complete catalog",
@@ -26,7 +26,8 @@
     "missingBatchItems": 0,
     "atomicCliSmokeItems": 2,
     "originalBatchUnchanged": true,
-    "reportSecurityRegression": "forged re-sealed archived sense ID rejected; all output escaped; schemas closed"
+    "reportSecurityRegression": "forged re-sealed archived sense ID rejected; all output escaped; schemas closed",
+    "provenance": "Local validation using the complete pinned source archives; pythonTests/pythonSkipped describe the local suite. Formal feature-head CI, main deployment, and public verification are recorded separately under fullSourceCI and release."
   },
   "evaluation": {
     "fixtureId": "japanese-review-evaluation-v1",
@@ -140,12 +141,123 @@
       "web": 48149986858
     },
     "allPrGates": "success",
-    "mainDeployment": "in_progress",
-    "onlineVerification": "pending",
+    "mainDeployment": "success",
+    "onlineVerification": "passed",
     "productionComparisonArtifact": {
       "id": 16213310000,
       "bytes": 8170233,
       "sha256": "8a13fdebb7135812ce9ab217719e428b214a53de6130071503b4ff111f8e30da"
+    },
+    "online": {
+      "status": "passed",
+      "mainCommit": "b8b731c70715f302b3263220fde8c4c05f95e31c",
+      "run": 48154957646,
+      "artifact": 16211544178,
+      "artifactSha256": "e6142550965449aef6348875f774e5e0dfeed99ee539a5a07a929b28ccebe66d",
+      "checkedAt": "2026-12-08T20:36:32.377567+00:00",
+      "files": [
+        {
+          "path": "index.html",
+          "bytes": 749,
+          "sha256": "9c6fa605f83eb2e6dded0baa13835415908592a464122e3bee18e28f6c43497e",
+          "matchesOfficialArtifact": true
+        },
+        {
+          "path": "favicon.ico",
+          "bytes": 5430,
+          "sha256": "83d35fc7b65c1c6d4dedf63272640d7a2f210c95794e61736a818629f91be050",
+          "matchesOfficialArtifact": true
+        },
+        {
+          "path": "favicon.svg",
+          "bytes": 436,
+          "sha256": "0930c8d835e1861ca09cca0cc6c0d3b4c8f92b14456ffd2a6d6dd3a758558abb",
+          "matchesOfficialArtifact": true
+        },
+        {
+          "path": "assets/Study-C5mIWhzP.js",
+          "bytes": 10699,
+          "sha256": "aa49947700038dc6645d12fc7f7b518a16bca5bd84a96db53f0dd9d9f435fb9a",
+          "matchesOfficialArtifact": true
+        },
+        {
+          "path": "assets/index-9YiRO8J0.js",
+          "bytes": 267024,
+          "sha256": "dd20b7981a8b0ce81a277a5e012d3a4e3504ab7b7563751e71104bcbbff65d59",
+          "matchesOfficialArtifact": true
+        },
+        {
+          "path": "assets/index-BEK9-2X5.css",
+          "bytes": 13638,
+          "sha256": "3bcabd619e292a990bd8aebdf26780d47313c6a4f0d9abc994770054bc8f7e03",
+          "matchesOfficialArtifact": true
+        },
+        {
+          "path": "assets/review-CckxXYpm.js",
+          "bytes": 28070,
+          "sha256": "04ca0908a3dcb859b211ec8fb17234d0b8a6d14a4773884d3261c9e3c2c9050d",
+          "matchesOfficialArtifact": true
+        },
+        {
+          "path": "assets/catalog.worker-T50dOBKB.js",
+          "bytes": 31089,
+          "sha256": "23093835b979363e07d5b7baf47353455594503f0241ac4e4b6418576bd2fb38",
+          "matchesOfficialArtifact": true
+        },
+        {
+          "path": "sdk/v1/lexical.mjs",
+          "bytes": 9477,
+          "sha256": "3ce5dfe5bdb3b26a07b252da9558d51bfbc52f1a54863855976a0b8a0a8a3347",
+          "matchesOfficialArtifact": true
+        },
+        {
+          "path": "sdk/v1/client.mjs",
+          "bytes": 26587,
+          "sha256": "7d4d447436e7375a6e52543b33ba50a8a59fb779e25b7801751bc611e7fccc38",
+          "matchesOfficialArtifact": true
+        },
+        {
+          "path": "sdk/v1/client.d.mts",
+          "bytes": 3611,
+          "sha256": "3ffec22be393ff0d0ef54517f13d2322587cc3bad483341bf11c01ca804d5cfd",
+          "matchesOfficialArtifact": true
+        },
+        {
+          "path": "sdk/v1/lexical.d.mts",
+          "bytes": 2350,
+          "sha256": "5fc8703879920e54086439690e8dce395ce4a302973989dd09024eba38e7d829",
+          "matchesOfficialArtifact": true
+        },
+        {
+          "path": "sdk/v1/extension-data.mjs",
+          "bytes": 18471,
+          "sha256": "0e5efea0669ceccf648f186d4815448d0c59ae1978a5f50ae32a21828b0ab898",
+          "matchesOfficialArtifact": true
+        },
+        {
+          "path": "sdk/v1/context-data.mjs",
+          "bytes": 13536,
+          "sha256": "bfd08fafedced2974efd7e4ed625d67d7c71695bf79f8e5ba459001197ba8169",
+          "matchesOfficialArtifact": true
+        }
+      ],
+      "manifest": {
+        "version": "0a03b7e51c3cc37de0b2",
+        "snapshot": "18bcfffb78a3d3d00b2d54280aa9569bceb712dd251e4cf1b0214f03c392df66",
+        "sha256": "fc9adea131dc95bf2b933a77d96edd217480c50bd9a3e9d79fb1bb50f43f94a0"
+      },
+      "liveBrowser": {
+        "status": "passed",
+        "checkedAt": "2026-12-08T20:43:20.523249+00:00",
+        "url": "https://kai987.github.io/Comprehensive-Japanese-JLPT-Vocabulary-Database/?entry=1279700",
+        "checks": [
+          "構える loads from deployed catalog",
+          "Japanese priority displays 7 readable senses and source labels",
+          "11 unavailable senses are grouped behind one disclosure",
+          "Chinese language switch displays the aligned Chinese senses",
+          "Returned to Japanese priority and preserved entry identity"
+        ]
+      }
     }
   },
   "fullSourceCI": {

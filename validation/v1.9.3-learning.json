@@ -2,7 +2,7 @@
   "version": "1.9.3",
   "date": "2026-12-09",
   "timezone": "Asia/Tokyo",
-  "status": "implementation_validated_pending_release_ci",
+  "status": "published_and_verified",
   "scope": {
     "publicCoursePriorityWords": 30,
     "userRequestedExistingWord": "構える",
@@ -48,7 +48,7 @@
     "typecheck": "passed",
     "sdkCrossRuntime": "passed: 31 entries / 54 notes, 54 target and parent hashes, 52 ordered translations",
     "sourceAndLearningIndependentAudits": "passed",
-    "browser": "requires CI; local bundled browser absent and normal CDN download unavailable; no local execution success claimed",
+    "browser": "Not executed locally: bundled browser absent and normal CDN download unavailable. Final CI browser checks and public live UI passed separately; see v1.9.3-learning-ci.json and v1.9.3-learning-live.json.",
     "build": "passed",
     "localCatalogApi": {
       "entriesChecked": 31,
@@ -94,14 +94,54 @@
     "AI and synthetic evaluation strata remain separate from human judgments"
   ],
   "release": {
-    "pr": "pending",
-    "fullSourceCI": "pending",
-    "coreDeployment": "pending",
-    "n1Deployment": "pending",
-    "itDeployment": "pending",
-    "onlineVerification": "pending"
+    "pr": 55,
+    "featureHead": "b59d3092251357b3aa4815af4f25be3e2447e772",
+    "merge": "21e91f9a884bc15c7d043c9e791d5205a49c5536",
+    "tree": "908bf6dff9c1dc733f229bc604920629257ff0ea",
+    "fullSourceCI": {
+      "status": "success",
+      "runId": 48161047444,
+      "attempt": 1,
+      "nineBuildCount": 9,
+      "candidateAudits": 8,
+      "artifactId": 16219759008,
+      "artifactSha256": "7abcef01256f0fcbb20fa53e2438a95894ef0f4812061ed563e2254307329822"
+    },
+    "coreDeployment": {
+      "status": "success",
+      "commit": "21e91f9a884bc15c7d043c9e791d5205a49c5536",
+      "runId": 48166396189,
+      "attempt": 1,
+      "uiSdkFilesVerified": 14,
+      "learningEntriesVerified": 31,
+      "learningNotesVerified": 54
+    },
+    "n1Deployment": {
+      "status": "success",
+      "pr": 67,
+      "commit": "38099569d5e78813fc5ea5919b158ac5eaf7ca0f",
+      "runId": 48168549996,
+      "attempt": 1,
+      "onlineFilesVerified": 388,
+      "lessons": 99
+    },
+    "itDeployment": {
+      "status": "success",
+      "pr": 53,
+      "commit": "7970fcce817441cd5cfda0cdad8c9fc01ac8f274",
+      "runId": 48170437948,
+      "attempt": 1,
+      "snapshotArtifactId": 16222906337,
+      "officialSnapshotAndBilingualReportsVerified": true,
+      "dictionaryJavascriptAndCssVerified": true
+    },
+    "onlineVerification": "passed",
+    "liveBrowserSites": 3,
+    "ciEvidence": "v1.9.3-learning-ci.json",
+    "liveEvidence": "v1.9.3-learning-live.json",
+    "scope": "Feature PR gates, actual main deployments and public-site validation are completed. The documentation-only follow-up commit does not replace the deployed source identities recorded here."
   },
-  "independentAudit": {
+  "localIndependentAudit": {
     "source": {
       "file_count": 258,
       "bytes": 139497734,
@@ -148,7 +188,8 @@
       "project_credit_sha256": "de202fa400c2e67628dab798037aa2ee25b12cdc57dd7754356cf8a60479e568",
       "definition_bindings_sha256": "965f6f0fb833e65392216ec232c45cae4ed2efb8eda729420ae265404a6fb0fc",
       "scope": "Exact project-authored registry text; independent JMdict target and Japanese editorial fingerprints; actual pair restrictions and complete ordered example translations; AI-assisted, human-reviewed count zero."
-    }
+    },
+    "provenance": "Local complete pinned production catalog ee2f456c7aebc34b245f. Official final CI independently repeats these audits; see v1.9.3-learning-ci.json."
   },
   "sdk": {
     "sourceCommit": "7a8587e6715283f7b9f96e8e9104b53fc7a7e238",
@@ -203,7 +244,9 @@
       "japaneseLearningStatus": "unsupported",
       "requests": 6,
       "learningRequests": 0
-    }
+    },
+    "resultProvenance": "Local actual SDK verification against local production ee2f456c7aebc34b245f; public HTTPS SDK verification is recorded separately in v1.9.3-learning-live.json.",
+    "requestsProvenance": "Local production SDK requests, not browser measurements. The final public HTTPS SDK independently confirms the same opt-in boundary."
   },
   "previousLocalBuild": {
     "version": "203d01d7796da6b1cef4",
@@ -233,7 +276,7 @@
       "resultSha256": "c0982953307f2b2fee4b37e95113ee67b954a0cb6af4564c4bc214a96ccf7ca9",
       "provenance": "Public cases are AI assessed, not human gold or a population accuracy estimate."
     },
-    "note": "Pre-local-API-fix evidence retained with its original identity. Final full-source/cache equivalence and evaluation are rechecked by CI."
+    "note": "Pre-local-API-fix evidence retained with its original identity. Final full-source/cache equivalence and evaluation were rechecked by successful CI; see v1.9.3-learning-ci.json."
   },
   "localEvidenceSha256": {
     "v193-final-production-build.json": "459820d3b0c85839a75a0a2748dfa62f095aad601aa3a76e9724357ec5cb86c3",
@@ -241,5 +284,49 @@
     "v193-final-sdk-learning-check.json": "de40c3d11b1ab395b211a38eb51b47e7836532dfe8415ba4ac180d904d22a174",
     "v193-final-local-api.json": "9ec88114fa395130586d9a61484d0fee197d3fd91b336b99ebacb6faf0b0f380",
     "v193-final-python-tests.log": "227eca337502bcccd7a8b5a8753925276a94ef5909f0bd859e80cf04f739fe33"
+  },
+  "officialProduction": {
+    "schema": 1,
+    "repository": "kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database",
+    "pr": 55,
+    "head": "b59d3092251357b3aa4815af4f25be3e2447e772",
+    "tree": "908bf6dff9c1dc733f229bc604920629257ff0ea",
+    "runId": 48161047444,
+    "runAttempt": 1,
+    "runConclusion": "success",
+    "artifactId": 16219759008,
+    "artifactSha256": "7abcef01256f0fcbb20fa53e2438a95894ef0f4812061ed563e2254307329822",
+    "version": "72483193710daa1fc963",
+    "producer": "6ac37901b7b8333129e2db4cff26ca2b3f2823e2965357849bee8a5af5a10154",
+    "snapshot": "18bcfffb78a3d3d00b2d54280aa9569bceb712dd251e4cf1b0214f03c392df66",
+    "entries": 219427,
+    "manifestSha256": "dfc10467e92c4e4c22ea6be25fefde5923ac1ca7a4fa032f64b774839ff263ae",
+    "manifestBytes": 2303,
+    "inventorySha256": "7dd15f278eaa38a9b263be151b0a8b78d933e975ae55b90ad36c57ad90ebd431",
+    "inventoryBytes": 417264,
+    "inventorySha256Provenance": "derived_from_official_artifact",
+    "inventoryDerivation": "Official full-build-evidence candidate.public_files plus official evaluation.evidence.evaluatedCatalog.producer, canonical seal serialization with one trailing newline.",
+    "inventoryDirectObservationMatches": [
+      "japanese-review-evaluation.json:evidence.evaluatedCatalog.inventory_sha256",
+      "paged-browser-performance.json:catalog.inventory.sha256"
+    ],
+    "manifestDirectObservationMatches": [
+      "full-build-evidence.json:candidate.public_files.manifest.json.sha256",
+      "paged-browser-performance.json:catalog.manifest.sha256"
+    ],
+    "localSerializationOnlyChecked": true,
+    "learningFile": {
+      "bytes": 63182,
+      "sha256": "c5eb1ff4d9ff151d3f5e5f2a08ef152bba0aaae042298365da15f50f06fe3f9e"
+    },
+    "allSixChecksSucceeded": true,
+    "scope": "Only successful final PR CI evidence is used for these expected publication bytes. No local catalog hash is substituted."
+  },
+  "supersededFailure": {
+    "head": "66a9d46c602ab3438dc6f0d7681985edae08ac01",
+    "runId": 48156051090,
+    "conclusion": "failure",
+    "artifactSha256": "b086da9588d3c3d7acfb515b7127dfe1d16eb5487367b66940dbb618f955bd9f",
+    "cause": "The earlier paged-browser expected detail request model omitted the new advertised optional learning file. The final head added that file to the shared detail and equal-capability model helper, retaining exact request count, inventory, hash, bytes and browse checks."
   }
 }
