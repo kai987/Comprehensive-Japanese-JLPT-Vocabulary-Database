@@ -127,7 +127,12 @@ try{
 
   await open(5743419,'孫子の兵法');
   await candidateAt(1,'spelling_review','《孙子兵法》','英文拼写形式对应，待审校');
-  assert.ok((await page.locator('.sense[data-sense-id="1"] [data-original-gloss]').innerText()).includes('ca. 5th century BCE'));
+  const original=page.locator('.sense[data-sense-id="1"] [data-original-gloss]');
+  const disclosure=page.locator('.sense[data-sense-id="1"] .original-definition');
+  // Japanese/Chinese display keeps the English original behind a disclosure.
+  if(await disclosure.count()&&await disclosure.getAttribute('open')===null)await disclosure.locator('summary').click();
+  await original.waitFor({state:'visible'});
+  assert.ok((await original.innerText()).includes('ca. 5th century BCE'));
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
   await page.screenshot({path:resolve(out,'spelling-date-mobile.png'),fullPage:true});
   checks.push({entry:5743419,sense:1,method:'spelling_review',century_and_era_preserved:true,same_typography:true,before_english:true,mobile_no_overflow:true});
