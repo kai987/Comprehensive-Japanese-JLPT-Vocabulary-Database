@@ -1,0 +1,1422 @@
+{
+  "schema": 1,
+  "version": "1.9.3",
+  "date": "2026-12-09",
+  "timezone": "Asia/Tokyo",
+  "status": "published_and_verified",
+  "scope": "Final actual-main deployment evidence and independent public HTTPS/live browser verification. Official artifact identities and same-tree local JS/CSS reference bytes are explicitly distinguished; local implementation evidence is separate.",
+  "core": {
+    "repository": "kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database",
+    "pr": 55,
+    "commit": "21e91f9a884bc15c7d043c9e791d5205a49c5536",
+    "gates": {
+      "schema": 1,
+      "mainCommit": "21e91f9a884bc15c7d043c9e791d5205a49c5536",
+      "runs": [
+        {
+          "id": 48166396189,
+          "name": "Public vocabulary Pages",
+          "head_sha": "21e91f9a884bc15c7d043c9e791d5205a49c5536",
+          "head_branch": "main",
+          "status": "completed",
+          "conclusion": "success",
+          "run_attempt": 1,
+          "run_number": 71,
+          "html_url": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/48166396189",
+          "created_at": "2026-12-08T21:32:44Z",
+          "updated_at": "2026-12-08T21:35:24Z"
+        },
+        {
+          "id": 48166396142,
+          "name": "Vocabulary web CI",
+          "head_sha": "21e91f9a884bc15c7d043c9e791d5205a49c5536",
+          "head_branch": "main",
+          "status": "completed",
+          "conclusion": "success",
+          "run_attempt": 1,
+          "run_number": 99,
+          "html_url": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/48166396142",
+          "created_at": "2026-12-08T21:32:44Z",
+          "updated_at": "2026-12-08T21:33:40Z"
+        },
+        {
+          "id": 48166396179,
+          "name": "Vocabulary infrastructure CI",
+          "head_sha": "21e91f9a884bc15c7d043c9e791d5205a49c5536",
+          "head_branch": "main",
+          "status": "completed",
+          "conclusion": "success",
+          "run_attempt": 1,
+          "run_number": 135,
+          "html_url": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/48166396179",
+          "created_at": "2026-12-08T21:32:44Z",
+          "updated_at": "2026-12-08T21:33:28Z"
+        }
+      ],
+      "pagesJobs": [
+        {
+          "id": 147832328965,
+          "name": "catalog",
+          "status": "completed",
+          "conclusion": "success",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Derive catalog cache identity",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Restore public catalog candidate",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Inspect cache and freshness",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6
+            },
+            {
+              "name": "Install data-build dependencies",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 7
+            },
+            {
+              "name": "Restore pinned Tomoshi archive",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 8
+            },
+            {
+              "name": "Restore validated EDRDG source pair",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 9
+            },
+            {
+              "name": "Acquire and verify public sources",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 10
+            },
+            {
+              "name": "Prepare verified inputs and exact layer identities",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 11
+            },
+            {
+              "name": "Restore exact master database layer",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 12
+            },
+            {
+              "name": "Restore exact examples database layer",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 13
+            },
+            {
+              "name": "Restore exact chinese database layer",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 14
+            },
+            {
+              "name": "Restore exact stable JSON export",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 15
+            },
+            {
+              "name": "Build and seal fresh public catalog",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 16
+            },
+            {
+              "name": "Recover from last verified deployed snapshot",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 17
+            },
+            {
+              "name": "Save validated EDRDG source pair",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 18
+            },
+            {
+              "name": "Check newly built or recovered catalog integrity",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 19
+            },
+            {
+              "name": "Save verified master database layer",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 20
+            },
+            {
+              "name": "Save verified examples database layer",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 21
+            },
+            {
+              "name": "Save verified chinese database layer",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 22
+            },
+            {
+              "name": "Save verified stable JSON export",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 23
+            },
+            {
+              "name": "Save verified Tomoshi archive",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 24
+            },
+            {
+              "name": "Save new verified catalog",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 25
+            },
+            {
+              "name": "Pack verified catalog for publishing",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 26
+            },
+            {
+              "name": "Transfer catalog to publishing job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 27
+            },
+            {
+              "name": "Catalog summary",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 28
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 55
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 56
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 57
+            }
+          ]
+        },
+        {
+          "id": 147832329452,
+          "name": "frontend",
+          "status": "completed",
+          "conclusion": "success",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Run actions/setup-node@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Run npm ci --prefer-offline --no-audit --no-fund --fetch-retries=1 --fetch-timeout=60000",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Run npm test && npm run build",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5
+            },
+            {
+              "name": "Verify clean frontend",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6
+            },
+            {
+              "name": "Run actions/upload-artifact@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 7
+            },
+            {
+              "name": "Post Run actions/setup-node@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 13
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 14
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 15
+            }
+          ]
+        },
+        {
+          "id": 147832332226,
+          "name": "validate",
+          "status": "completed",
+          "conclusion": "skipped",
+          "steps": []
+        },
+        {
+          "id": 147833596636,
+          "name": "deploy",
+          "status": "completed",
+          "conclusion": "success",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Run actions/download-artifact@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Run actions/download-artifact@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Verify and restore assembled site",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5
+            },
+            {
+              "name": "Run actions/configure-pages@v5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6
+            },
+            {
+              "name": "Run actions/upload-pages-artifact@v3",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 7
+            },
+            {
+              "name": "Wait for uploaded Pages artifact metadata",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 8
+            },
+            {
+              "name": "Deploy",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 9
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 18
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 19
+            }
+          ]
+        }
+      ],
+      "status": "success",
+      "sourceValidationScope": "The conditional validate job is skipped on main; complete full-source nine-build/evaluation/browser gate was already successful on the exact merged PR head in run48161047444."
+    },
+    "ui": {
+      "status": "passed",
+      "mainCommit": "21e91f9a884bc15c7d043c9e791d5205a49c5536",
+      "run": 48166396189,
+      "artifact": 16220725018,
+      "artifactSha256": "214a9ce502a27b2b9deb985d64c92b0f5e4b03bef602b4e634a6ff49a9da042f",
+      "checkedAt": "2026-12-08T21:36:24.086492+00:00",
+      "files": [
+        {
+          "path": "index.html",
+          "bytes": 749,
+          "sha256": "c080e850e105c79319e96287290c01812a0501c5341e645d564ddee58a697753",
+          "matchesOfficialArtifact": true
+        },
+        {
+          "path": "favicon.ico",
+          "bytes": 5430,
+          "sha256": "83d35fc7b65c1c6d4dedf63272640d7a2f210c95794e61736a818629f91be050",
+          "matchesOfficialArtifact": true
+        },
+        {
+          "path": "favicon.svg",
+          "bytes": 436,
+          "sha256": "0930c8d835e1861ca09cca0cc6c0d3b4c8f92b14456ffd2a6d6dd3a758558abb",
+          "matchesOfficialArtifact": true
+        },
+        {
+          "path": "assets/catalog.worker-Cgw_kzib.js",
+          "bytes": 35907,
+          "sha256": "5e34ff4d5a2fde01da8e1e633bddec46a321be1516e3f3959fb10fef2ee2b9d2",
+          "matchesOfficialArtifact": true
+        },
+        {
+          "path": "assets/review-Cs24bho2.js",
+          "bytes": 28070,
+          "sha256": "2517a22c0dacafa8431614bb2f2cc5f8574610c64e9da9b85a984a9c86bc0dfe",
+          "matchesOfficialArtifact": true
+        },
+        {
+          "path": "assets/index-B-9LntT5.css",
+          "bytes": 14039,
+          "sha256": "6f8ca4997336989586ee9977bccd87d6ae5153deb053c31efa05c0c9e659af2f",
+          "matchesOfficialArtifact": true
+        },
+        {
+          "path": "assets/index-DXNbRJEQ.js",
+          "bytes": 275050,
+          "sha256": "f4a1066da8a7449671983b543cb270cca176003d22b0270d97f61bca1f2e05a4",
+          "matchesOfficialArtifact": true
+        },
+        {
+          "path": "assets/Study-6Hnz1nMn.js",
+          "bytes": 10699,
+          "sha256": "bed9bde9098b1fdb6f745329db5d6504f86a11b5a98b1da99ccff39d56f1db5f",
+          "matchesOfficialArtifact": true
+        },
+        {
+          "path": "sdk/v1/lexical.mjs",
+          "bytes": 9477,
+          "sha256": "3ce5dfe5bdb3b26a07b252da9558d51bfbc52f1a54863855976a0b8a0a8a3347",
+          "matchesOfficialArtifact": true
+        },
+        {
+          "path": "sdk/v1/client.mjs",
+          "bytes": 33147,
+          "sha256": "643bce7790fb4d6c89a4b215be25fed721269f67eff68102572ff3105a4fde84",
+          "matchesOfficialArtifact": true
+        },
+        {
+          "path": "sdk/v1/client.d.mts",
+          "bytes": 4463,
+          "sha256": "e07db8bba1b4076e58a5693b57cd9963ba2c25ee778e1ced00b4bf37449ba6bc",
+          "matchesOfficialArtifact": true
+        },
+        {
+          "path": "sdk/v1/lexical.d.mts",
+          "bytes": 2350,
+          "sha256": "5fc8703879920e54086439690e8dce395ce4a302973989dd09024eba38e7d829",
+          "matchesOfficialArtifact": true
+        },
+        {
+          "path": "sdk/v1/extension-data.mjs",
+          "bytes": 18471,
+          "sha256": "0e5efea0669ceccf648f186d4815448d0c59ae1978a5f50ae32a21828b0ab898",
+          "matchesOfficialArtifact": true
+        },
+        {
+          "path": "sdk/v1/context-data.mjs",
+          "bytes": 13536,
+          "sha256": "bfd08fafedced2974efd7e4ed625d67d7c71695bf79f8e5ba459001197ba8169",
+          "matchesOfficialArtifact": true
+        }
+      ],
+      "manifest": {
+        "version": "72483193710daa1fc963",
+        "snapshot": "18bcfffb78a3d3d00b2d54280aa9569bceb712dd251e4cf1b0214f03c392df66",
+        "sha256": "dfc10467e92c4e4c22ea6be25fefde5923ac1ca7a4fa032f64b774839ff263ae"
+      },
+      "liveBrowser": {
+        "status": "passed",
+        "checkedAt": "2026-12-08T21:40:28.988228+00:00",
+        "provider": "cloud_browser",
+        "providerReason": "Connected extension was unavailable; documented cloud-browser fallback completed the UI checks.",
+        "entries": [
+          {
+            "id": 1279700,
+            "url": "https://kai987.github.io/Comprehensive-Japanese-JLPT-Vocabulary-Database/?entry=1279700",
+            "form": "構える",
+            "reading": "かまえる",
+            "learningNotesVisible": 7,
+            "bilingualExamplesVisible": 5,
+            "languageModesChecked": [
+              "ja",
+              "zh",
+              "en"
+            ],
+            "restoredJapanese": true,
+            "usageCollocationsAndDistinctionExpanded": true,
+            "sourceAndUnreviewedLabelsVisible": true
+          },
+          {
+            "id": 1266730,
+            "url": "https://kai987.github.io/Comprehensive-Japanese-JLPT-Vocabulary-Database/?entry=1266730",
+            "form": "固有",
+            "reading": "こゆう",
+            "learningSense": 1,
+            "bilingualExampleVisible": true,
+            "sourceReferencesSeparate": true,
+            "sourceReferenceCount": 7,
+            "candidateCount": 4,
+            "sourceAndUnreviewedLabelsVisible": true
+          }
+        ],
+        "scope": "Actual public page and user-facing interactions. Request-count and injected-fault checks are from CI, not this live browser smoke."
+      }
+    },
+    "sdk": {
+      "schema": 1,
+      "status": "passed",
+      "checkedAt": "2026-12-08T21:43:49.756Z",
+      "baseUrl": "https://kai987.github.io/Comprehensive-Japanese-JLPT-Vocabulary-Database/",
+      "scope": "Public HTTPS bytes, deployed SDK 1.2, sealed file hashes, all 31 bounded entries and 54 learning notes. Browser verification is recorded separately.",
+      "sdk": {
+        "version": "1.2.0",
+        "files": {
+          "client.mjs": {
+            "bytes": 33147,
+            "sha256": "643bce7790fb4d6c89a4b215be25fed721269f67eff68102572ff3105a4fde84"
+          },
+          "client.d.mts": {
+            "bytes": 4463,
+            "sha256": "e07db8bba1b4076e58a5693b57cd9963ba2c25ee778e1ced00b4bf37449ba6bc"
+          },
+          "lexical.mjs": {
+            "bytes": 9477,
+            "sha256": "3ce5dfe5bdb3b26a07b252da9558d51bfbc52f1a54863855976a0b8a0a8a3347"
+          },
+          "lexical.d.mts": {
+            "bytes": 2350,
+            "sha256": "5fc8703879920e54086439690e8dce395ce4a302973989dd09024eba38e7d829"
+          },
+          "extension-data.mjs": {
+            "bytes": 18471,
+            "sha256": "0e5efea0669ceccf648f186d4815448d0c59ae1978a5f50ae32a21828b0ab898"
+          },
+          "context-data.mjs": {
+            "bytes": 13536,
+            "sha256": "bfd08fafedced2974efd7e4ed625d67d7c71695bf79f8e5ba459001197ba8169"
+          }
+        }
+      },
+      "catalog": {
+        "version": "72483193710daa1fc963",
+        "snapshot": "18bcfffb78a3d3d00b2d54280aa9569bceb712dd251e4cf1b0214f03c392df66",
+        "producer": "6ac37901b7b8333129e2db4cff26ca2b3f2823e2965357849bee8a5af5a10154",
+        "manifestSha256": "dfc10467e92c4e4c22ea6be25fefde5923ac1ca7a4fa032f64b774839ff263ae",
+        "inventorySha256": "7dd15f278eaa38a9b263be151b0a8b78d933e975ae55b90ad36c57ad90ebd431",
+        "learningSha256": "c5eb1ff4d9ff151d3f5e5f2a08ef152bba0aaae042298365da15f50f06fe3f9e"
+      },
+      "result": {
+        "entries": 31,
+        "notes": 54,
+        "verifiedTargetHashes": 54,
+        "verifiedParentHashes": 54,
+        "translatedExamples": 52,
+        "collocations": 108,
+        "humanReviewed": 0,
+        "coreIdentityUnchanged": true
+      },
+      "requests": {
+        "count": 67,
+        "defaultLearningRequests": 0,
+        "japaneseOnlyLearningRequests": 0,
+        "learningFileRequests": 1,
+        "sealedFilesVerified": 66
+      },
+      "files": [
+        {
+          "path": "data/manifest.json",
+          "bytes": 2303,
+          "sha256": "dfc10467e92c4e4c22ea6be25fefde5923ac1ca7a4fa032f64b774839ff263ae"
+        },
+        {
+          "path": "data/catalog-integrity.json",
+          "bytes": 417264,
+          "sha256": "7dd15f278eaa38a9b263be151b0a8b78d933e975ae55b90ad36c57ad90ebd431"
+        },
+        {
+          "path": "data/72483193710daa1fc963/entries/724.json",
+          "bytes": 495298,
+          "sha256": "7d2a16783da54a7f6d865b00fe63d1ff423114a03fe8cdac2d84db552787f1a2"
+        },
+        {
+          "path": "data/72483193710daa1fc963/japanese/index.json",
+          "bytes": 3412,
+          "sha256": "18cdbc23dedd6f82804d2031f578ff3fe74c20d186d0b6e837f8417d67d1b767"
+        },
+        {
+          "path": "data/72483193710daa1fc963/japanese/sources.json",
+          "bytes": 6617,
+          "sha256": "7b07388eb1d6bd8c33c63b73dd6f2f1532ef69b20002fc864359b665bb28379e"
+        },
+        {
+          "path": "data/72483193710daa1fc963/japanese/entries/212.json",
+          "bytes": 984129,
+          "sha256": "0d71d5eb0f472edac6b86dea15a3bfdd891041aa71501ccd4d96d080c235c7f2"
+        },
+        {
+          "path": "data/72483193710daa1fc963/japanese-learning.json",
+          "bytes": 63182,
+          "sha256": "c5eb1ff4d9ff151d3f5e5f2a08ef152bba0aaae042298365da15f50f06fe3f9e"
+        },
+        {
+          "path": "data/72483193710daa1fc963/entries/330.json",
+          "bytes": 439832,
+          "sha256": "2d78a72d5d67ae2e8120f5287dbf83730f9fced9f6d2181dfe21bc359bae10ed"
+        },
+        {
+          "path": "data/72483193710daa1fc963/japanese/entries/74.json",
+          "bytes": 995267,
+          "sha256": "28b0614c43ae69d90c1a455e69977640c8cc8c18925d597e8079abb65124ebe6"
+        },
+        {
+          "path": "data/72483193710daa1fc963/entries/918.json",
+          "bytes": 472891,
+          "sha256": "4bb18e242b22fadfed760a6d0138e6d5c12dffbbbbc14fb3daece1d0938737e4"
+        },
+        {
+          "path": "data/72483193710daa1fc963/japanese/entries/150.json",
+          "bytes": 1104791,
+          "sha256": "6d9b4760ae9b42c882cac6c840df357878288e8ebb6c5ce94c17106ea6103c25"
+        },
+        {
+          "path": "data/72483193710daa1fc963/entries/476.json",
+          "bytes": 469336,
+          "sha256": "51f7abc85ec5e493c4ae9b3677f5a58081383c80e7625943dd956962ad10bc00"
+        },
+        {
+          "path": "data/72483193710daa1fc963/japanese/entries/220.json",
+          "bytes": 954170,
+          "sha256": "c03d06f95d710a4de87d37c2917700ba79232c66a26fcfcd5b06f5fcc9b48166"
+        },
+        {
+          "path": "data/72483193710daa1fc963/entries/536.json",
+          "bytes": 551102,
+          "sha256": "4b85d46717ed5f99b35cd3911bf0947727d8c69cd712d26610afa267cb0345f1"
+        },
+        {
+          "path": "data/72483193710daa1fc963/japanese/entries/24.json",
+          "bytes": 1125864,
+          "sha256": "4cc7ec2e1206c4d95090180bc7cb2922094b6a2bdebcd0a8d6d771bf53ce9fd4"
+        },
+        {
+          "path": "data/72483193710daa1fc963/entries/434.json",
+          "bytes": 519956,
+          "sha256": "999b43385e784eb97962e06818281bb2be78809d78122760bb9b28866409a37c"
+        },
+        {
+          "path": "data/72483193710daa1fc963/japanese/entries/178.json",
+          "bytes": 1275452,
+          "sha256": "d90eb5c90288346903ccd67b9a4c7cf5d7645ab7e7ac5ff6206b97cae4aeaa78"
+        },
+        {
+          "path": "data/72483193710daa1fc963/entries/316.json",
+          "bytes": 477446,
+          "sha256": "4e5637e674d569bd6c003c19ab4a8f8b8eec31c3ea0f89816ac5732c1d4ef1c9"
+        },
+        {
+          "path": "data/72483193710daa1fc963/japanese/entries/60.json",
+          "bytes": 1045067,
+          "sha256": "f7179a56c15ce48c94f327483567f411da22fde385b2c5dd7bc8a09395ce5c05"
+        },
+        {
+          "path": "data/72483193710daa1fc963/entries/248.json",
+          "bytes": 476369,
+          "sha256": "f23203976d6a8fae9ad6a9ca9716149073a8abf60b5eda1a233a28ac671d8342"
+        },
+        {
+          "path": "data/72483193710daa1fc963/japanese/entries/248.json",
+          "bytes": 1044932,
+          "sha256": "9b6206d28ca5ff14306daf6faadf6f856f2b430bf6c00897bffd4875d972182c"
+        },
+        {
+          "path": "data/72483193710daa1fc963/entries/42.json",
+          "bytes": 457066,
+          "sha256": "411ec41fa7a900ce76ffed2baf156eccfcd85e4921ce3b95b33412b50f4bd9f1"
+        },
+        {
+          "path": "data/72483193710daa1fc963/japanese/entries/42.json",
+          "bytes": 1060768,
+          "sha256": "0d84884f53a1f85ca29120241df07ebe0e291dd4c5eb7f4bf29817fc585a3b95"
+        },
+        {
+          "path": "data/72483193710daa1fc963/entries/24.json",
+          "bytes": 487544,
+          "sha256": "255c35bacc0ea0234af3df8b28beca6ea30bc885654026025abe221b6d6dd4d3"
+        },
+        {
+          "path": "data/72483193710daa1fc963/japanese/entries/24.json",
+          "bytes": 1125864,
+          "sha256": "4cc7ec2e1206c4d95090180bc7cb2922094b6a2bdebcd0a8d6d771bf53ce9fd4"
+        },
+        {
+          "path": "data/72483193710daa1fc963/entries/724.json",
+          "bytes": 495298,
+          "sha256": "7d2a16783da54a7f6d865b00fe63d1ff423114a03fe8cdac2d84db552787f1a2"
+        },
+        {
+          "path": "data/72483193710daa1fc963/japanese/entries/212.json",
+          "bytes": 984129,
+          "sha256": "0d71d5eb0f472edac6b86dea15a3bfdd891041aa71501ccd4d96d080c235c7f2"
+        },
+        {
+          "path": "data/72483193710daa1fc963/entries/696.json",
+          "bytes": 457753,
+          "sha256": "cb6f3c07d35b2a887b5f79c006d14acbf0ff0dc1fb4f9e7484684cfbf12588da"
+        },
+        {
+          "path": "data/72483193710daa1fc963/japanese/entries/184.json",
+          "bytes": 887519,
+          "sha256": "52b9a651a1d893db4c688df6253cf6ce0725fa6caff6eaf351e9b8f732898ab0"
+        },
+        {
+          "path": "data/72483193710daa1fc963/entries/268.json",
+          "bytes": 487306,
+          "sha256": "9028e83af39202840f917d009dc3b4a8682334a22b382c3b79b53f866f7b607b"
+        },
+        {
+          "path": "data/72483193710daa1fc963/japanese/entries/12.json",
+          "bytes": 992171,
+          "sha256": "3dc41aa26f3c2cca841b177f3403aec9c802824cac3c80c88ed8737b5c4fd647"
+        },
+        {
+          "path": "data/72483193710daa1fc963/entries/456.json",
+          "bytes": 477954,
+          "sha256": "58ca7e2910c5096e149211767707526f56212ebf56643154ef52bee8717e3de6"
+        },
+        {
+          "path": "data/72483193710daa1fc963/japanese/entries/200.json",
+          "bytes": 1196602,
+          "sha256": "6bb9513ca7c27668b31fb97e743b7a7c32e48d6bde93589fcb5b9a864651e7a9"
+        },
+        {
+          "path": "data/72483193710daa1fc963/entries/706.json",
+          "bytes": 499698,
+          "sha256": "95180bed4b393ef0b82bee076f4ecc592d18c742cbab81ad2c422e564cf1dfd6"
+        },
+        {
+          "path": "data/72483193710daa1fc963/japanese/entries/194.json",
+          "bytes": 973355,
+          "sha256": "f66fc7dee6dd1f5facbbdb598c5fcedda72a441d6a9307c34b56f225dce257a3"
+        },
+        {
+          "path": "data/72483193710daa1fc963/entries/866.json",
+          "bytes": 538113,
+          "sha256": "530a556aa1e29d253dca70d76f7101890a11b6e9cd34b70ef1adafac34f84594"
+        },
+        {
+          "path": "data/72483193710daa1fc963/japanese/entries/98.json",
+          "bytes": 1141998,
+          "sha256": "e5094688fc73e98a1116e4226f5799c33b7ccd0577afb6950c89d604157ff0d2"
+        },
+        {
+          "path": "data/72483193710daa1fc963/entries/110.json",
+          "bytes": 407476,
+          "sha256": "fcede72356a6ee2318544dbbee475ce84a903e8285e5a866108c1cfc229d9ce2"
+        },
+        {
+          "path": "data/72483193710daa1fc963/japanese/entries/110.json",
+          "bytes": 1009701,
+          "sha256": "6024f10fecaa5624434b778a4347a0fe121a901e9b571ea85c8ea323f6931b61"
+        },
+        {
+          "path": "data/72483193710daa1fc963/entries/252.json",
+          "bytes": 453977,
+          "sha256": "239b0e7dce6596027e7fda3d7bed57d5ed1986ec8edb5c1ef91356fb2fa06c08"
+        },
+        {
+          "path": "data/72483193710daa1fc963/japanese/entries/252.json",
+          "bytes": 1018087,
+          "sha256": "49bbb8fde6c0583fc8a63be1b2841b7ec9dc25ddda31cc4d6501897b8f1c300e"
+        },
+        {
+          "path": "data/72483193710daa1fc963/entries/348.json",
+          "bytes": 481036,
+          "sha256": "c97da3cc77e32ac9608838cda87e55290ecf70c1da14dd9b441d1cc27dcb5612"
+        },
+        {
+          "path": "data/72483193710daa1fc963/japanese/entries/92.json",
+          "bytes": 1050368,
+          "sha256": "6fb075ddc27be70f16ca1b9581d045c038d64b85e734063c7fba48b3c067cef5"
+        },
+        {
+          "path": "data/72483193710daa1fc963/entries/876.json",
+          "bytes": 473171,
+          "sha256": "b35a9d3f70ee753ca0311e8d609741b82f2022c08f699307beb4a8de18e7eea7"
+        },
+        {
+          "path": "data/72483193710daa1fc963/japanese/entries/108.json",
+          "bytes": 979606,
+          "sha256": "82d9fc79e4d55813ba8d4b9833cd00ae01db0df2f66c04fcc193c36849df1dc5"
+        },
+        {
+          "path": "data/72483193710daa1fc963/entries/908.json",
+          "bytes": 528434,
+          "sha256": "39ec8840e5bed2349a21b7dd95dfba5c9f2530ae5dbe6660c4acdf6d5806e59b"
+        },
+        {
+          "path": "data/72483193710daa1fc963/japanese/entries/140.json",
+          "bytes": 1023816,
+          "sha256": "40c42e2ace4ce9b347f037ca3fcdccef124ac028d5f4edaf0ddd95784f6cee77"
+        },
+        {
+          "path": "data/72483193710daa1fc963/entries/24.json",
+          "bytes": 487544,
+          "sha256": "255c35bacc0ea0234af3df8b28beca6ea30bc885654026025abe221b6d6dd4d3"
+        },
+        {
+          "path": "data/72483193710daa1fc963/japanese/entries/24.json",
+          "bytes": 1125864,
+          "sha256": "4cc7ec2e1206c4d95090180bc7cb2922094b6a2bdebcd0a8d6d771bf53ce9fd4"
+        },
+        {
+          "path": "data/72483193710daa1fc963/entries/142.json",
+          "bytes": 472764,
+          "sha256": "d4bb03196da378e157eacd808a4947e8d3c638cd5051b1623ee62f91a436fea3"
+        },
+        {
+          "path": "data/72483193710daa1fc963/japanese/entries/142.json",
+          "bytes": 929985,
+          "sha256": "2cd9614aa08f0618daee346aa3da7f12f6a67ad5acbc11a10fb4c339adbe550a"
+        },
+        {
+          "path": "data/72483193710daa1fc963/entries/586.json",
+          "bytes": 478415,
+          "sha256": "ac4dd596a411f493c91b8eccd931ffb2b086dbd043b9682d33145a7d312f3450"
+        },
+        {
+          "path": "data/72483193710daa1fc963/japanese/entries/74.json",
+          "bytes": 995267,
+          "sha256": "28b0614c43ae69d90c1a455e69977640c8cc8c18925d597e8079abb65124ebe6"
+        },
+        {
+          "path": "data/72483193710daa1fc963/entries/928.json",
+          "bytes": 505346,
+          "sha256": "5dbb4af35fa6bc1d27e713f17e06f9f17f0c58ac1f5599fe3ab9e4bdf37be0fb"
+        },
+        {
+          "path": "data/72483193710daa1fc963/japanese/entries/160.json",
+          "bytes": 984184,
+          "sha256": "83d3e3f2aacd623db7b3cbc03c2f68f54297847ab7bc125b535906d597cfd14d"
+        },
+        {
+          "path": "data/72483193710daa1fc963/entries/278.json",
+          "bytes": 447051,
+          "sha256": "feefd399d5918839070c889eff3e1d697b39cc3f45e21c7b944ad4b7647dbe7a"
+        },
+        {
+          "path": "data/72483193710daa1fc963/japanese/entries/22.json",
+          "bytes": 1051045,
+          "sha256": "c5542d9dd356a727c3d7a597a9d5e75a09e5d803f3882c0c1f9d32aba9319139"
+        },
+        {
+          "path": "data/72483193710daa1fc963/entries/224.json",
+          "bytes": 453775,
+          "sha256": "58d68e4be1c7e1b0f263d2355bb42706285ee8ea2416283266e70e530afece29"
+        },
+        {
+          "path": "data/72483193710daa1fc963/japanese/entries/224.json",
+          "bytes": 1000622,
+          "sha256": "59f1a240c1c0f5178412253d14f35e44a967168296f1b87f7193a3bd9a0d30f3"
+        },
+        {
+          "path": "data/72483193710daa1fc963/entries/430.json",
+          "bytes": 534024,
+          "sha256": "42fa532f79b2529e53e325124ca9a3884cd529eb09f837c12c1651faf6eb0f13"
+        },
+        {
+          "path": "data/72483193710daa1fc963/japanese/entries/174.json",
+          "bytes": 1004287,
+          "sha256": "5bc967dbaa5ce17905a15ef8fdb3eb32387af0944bd823646e024c0f373a045b"
+        },
+        {
+          "path": "data/72483193710daa1fc963/entries/212.json",
+          "bytes": 492854,
+          "sha256": "d1d2e6a19c8afaf79ba82ca97bc9e140614a23b539365cc8781578441c6b10e0"
+        },
+        {
+          "path": "data/72483193710daa1fc963/japanese/entries/212.json",
+          "bytes": 984129,
+          "sha256": "0d71d5eb0f472edac6b86dea15a3bfdd891041aa71501ccd4d96d080c235c7f2"
+        },
+        {
+          "path": "data/72483193710daa1fc963/entries/732.json",
+          "bytes": 465219,
+          "sha256": "62a57e3f316c64174521a9f6d5d9dff5756dae1ad0b75199597bf36f46d79496"
+        },
+        {
+          "path": "data/72483193710daa1fc963/japanese/entries/220.json",
+          "bytes": 954170,
+          "sha256": "c03d06f95d710a4de87d37c2917700ba79232c66a26fcfcd5b06f5fcc9b48166"
+        },
+        {
+          "path": "data/72483193710daa1fc963/entries/478.json",
+          "bytes": 579594,
+          "sha256": "c04ed0f733366d4b36db2ddd88e3ce41d359b99f2cea799268f7d9aa2710414e"
+        },
+        {
+          "path": "data/72483193710daa1fc963/japanese/entries/222.json",
+          "bytes": 1158954,
+          "sha256": "e30827458cc2138c86000476907ae8318b69c4b7276b7e8ba650d0779c47eff2"
+        }
+      ]
+    },
+    "browser": {
+      "status": "passed",
+      "checkedAt": "2026-12-08T21:40:28.988228+00:00",
+      "provider": "cloud_browser",
+      "providerReason": "Connected extension was unavailable; documented cloud-browser fallback completed the UI checks.",
+      "entries": [
+        {
+          "id": 1279700,
+          "url": "https://kai987.github.io/Comprehensive-Japanese-JLPT-Vocabulary-Database/?entry=1279700",
+          "form": "構える",
+          "reading": "かまえる",
+          "learningNotesVisible": 7,
+          "bilingualExamplesVisible": 5,
+          "languageModesChecked": [
+            "ja",
+            "zh",
+            "en"
+          ],
+          "restoredJapanese": true,
+          "usageCollocationsAndDistinctionExpanded": true,
+          "sourceAndUnreviewedLabelsVisible": true
+        },
+        {
+          "id": 1266730,
+          "url": "https://kai987.github.io/Comprehensive-Japanese-JLPT-Vocabulary-Database/?entry=1266730",
+          "form": "固有",
+          "reading": "こゆう",
+          "learningSense": 1,
+          "bilingualExampleVisible": true,
+          "sourceReferencesSeparate": true,
+          "sourceReferenceCount": 7,
+          "candidateCount": 4,
+          "sourceAndUnreviewedLabelsVisible": true
+        }
+      ],
+      "scope": "Actual public page and user-facing interactions. Request-count and injected-fault checks are from CI, not this live browser smoke."
+    }
+  },
+  "n1": {
+    "schema": 1,
+    "status": "published_and_verified",
+    "checkedAt": "2026-12-08T21:51:11.062332+00:00",
+    "completedAt": "2026-12-08T21:56:55.276214+00:00",
+    "repository": "kai987/Japanese-N1-Immersive-Sparring-Partner",
+    "pullRequest": 67,
+    "mainCommit": "38099569d5e78813fc5ea5919b158ac5eaf7ca0f",
+    "tree": "e8b2c00e362aed7db7603d38d7711a602818872c",
+    "parents": [
+      "08b528bccf43d2a2f34e144174973cb4d17a2713",
+      "f08c61a6b9886819e24e304b2d9c9dcd1adea0b6"
+    ],
+    "sameTreeAsPrValidation": true,
+    "run": {
+      "id": 48168549996,
+      "head_sha": "38099569d5e78813fc5ea5919b158ac5eaf7ca0f",
+      "head_branch": "main",
+      "event": "push",
+      "run_attempt": 1,
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/kai987/Japanese-N1-Immersive-Sparring-Partner/actions/runs/48168549996",
+      "created_at": "2026-12-08T21:44:14Z",
+      "updated_at": "2026-12-08T21:49:18Z"
+    },
+    "tests": {
+      "nodePassed": 429,
+      "pythonPassed": 28,
+      "automationContractPassed": 9,
+      "browserPassed": 434,
+      "browserUnexpected": 0,
+      "browserFlaky": 0,
+      "browserSkipped": 0,
+      "browserCountSource": "Six exact-main successful Playwright job summaries; full PR JSON proof retained for the identical source tree."
+    },
+    "featureWorktreeUnchanged": true,
+    "jobs": [
+      {
+        "id": 147839957871,
+        "name": "build",
+        "conclusion": "success"
+      },
+      {
+        "id": 147840758260,
+        "name": "browser (6)",
+        "conclusion": "success"
+      },
+      {
+        "id": 147840758304,
+        "name": "browser (4)",
+        "conclusion": "success"
+      },
+      {
+        "id": 147840758309,
+        "name": "browser (3)",
+        "conclusion": "success"
+      },
+      {
+        "id": 147840758348,
+        "name": "browser (2)",
+        "conclusion": "success"
+      },
+      {
+        "id": 147840758425,
+        "name": "browser (5)",
+        "conclusion": "success"
+      },
+      {
+        "id": 147840758459,
+        "name": "browser (1)",
+        "conclusion": "success"
+      },
+      {
+        "id": 147842318374,
+        "name": "deploy",
+        "conclusion": "success"
+      },
+      {
+        "id": 147843262118,
+        "name": "performance_storage",
+        "conclusion": "skipped"
+      },
+      {
+        "id": 147843262736,
+        "name": "performance",
+        "conclusion": "skipped"
+      }
+    ],
+    "officialArtifact": {
+      "artifactId": 16222045794,
+      "runId": 48168549996,
+      "attempt": 1,
+      "head": "38099569d5e78813fc5ea5919b158ac5eaf7ca0f",
+      "bytes": 29440,
+      "sha256": "6e77b3699c94e636fbf8a625fe2ff283373278fbcdf37d6b7eccd9da475fe754",
+      "githubDigest": "sha256:6e77b3699c94e636fbf8a625fe2ff283373278fbcdf37d6b7eccd9da475fe754",
+      "digestMatches": true,
+      "crcPassed": true,
+      "manifestSha256": "3a1b04876b427f8ca9ed5e90c8c9b16e084e8dd2ecee1a184197ea61789a6c46",
+      "files": 388,
+      "lessons": 99,
+      "latestDate": "2026-12-06",
+      "studySnapshotCommit": "f850711049dc0609110756d877d341ffc2e2ce0a",
+      "entryPoints": [
+        "assets/index-CBCkNoxX.js"
+      ],
+      "archiveName": "n1-deployment-verification.zip",
+      "manifestName": "n1-release.json"
+    },
+    "ciLiveVerification": {
+      "jobId": 147842318374,
+      "verification": {
+        "status": "published_release_verified",
+        "manifestSha256": "3a1b04876b427f8ca9ed5e90c8c9b16e084e8dd2ecee1a184197ea61789a6c46",
+        "verifiedFiles": 388,
+        "latestDate": "2026-12-06",
+        "targetDate": "2026-12-06"
+      },
+      "lines": [
+        "2026-12-08T21:49:15.0085867Z {\"status\":\"published_release_verified\",\"manifestSha256\":\"3a1b04876b427f8ca9ed5e90c8c9b16e084e8dd2ecee1a184197ea61789a6c46\",\"verifiedFiles\":388,\"latestDate\":\"2026-12-06\",\"targetDate\":\"2026-12-06\"}"
+      ],
+      "requiredStep": {
+        "name": "Verify live target date and exact release assets",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 6,
+        "started_at": "2026-12-08T21:49:03Z",
+        "completed_at": "2026-12-08T21:49:15Z"
+      }
+    },
+    "independentLiveVerification": {
+      "runId": 48168549996,
+      "attempt": 1,
+      "releaseCommit": "38099569d5e78813fc5ea5919b158ac5eaf7ca0f",
+      "startedAt": "2026-12-08T21:49:50.629116+00:00",
+      "completedAt": "2026-12-08T21:50:17.618882+00:00",
+      "durationSeconds": 26.99,
+      "exitCode": 0,
+      "manifestSha256": "3a1b04876b427f8ca9ed5e90c8c9b16e084e8dd2ecee1a184197ea61789a6c46",
+      "verification": {
+        "status": "published_release_verified",
+        "manifestSha256": "3a1b04876b427f8ca9ed5e90c8c9b16e084e8dd2ecee1a184197ea61789a6c46",
+        "verifiedFiles": 388,
+        "latestDate": "2026-12-06",
+        "targetDate": "2026-12-06"
+      },
+      "verifier": "scripts/verify-deployment.mjs at the actual main commit, using original n1-release.json bytes from the same-run official artifact and the committed sync request."
+    },
+    "browser": {
+      "status": "passed",
+      "observedAtUtc": "2026-12-08T21:53:52Z",
+      "method": "interactive cloud Chrome UI on public production site",
+      "url": "https://kai987.github.io/Japanese-N1-Immersive-Sparring-Partner/",
+      "releaseCommit": "38099569d5e78813fc5ea5919b158ac5eaf7ca0f",
+      "catalogVersion": "72483193710daa1fc963",
+      "navigation": [
+        "N1 語彙",
+        "五十音・詞性別学習 / 共通词库",
+        "展开手动查词"
+      ],
+      "query": {
+        "form": "構える",
+        "reading": "かまえる",
+        "entryId": 1279700
+      },
+      "japanese": {
+        "readableSenses": 7,
+        "learningNotes": 7,
+        "translatedExamples": 5,
+        "collapsedEmptySenses": 11,
+        "originalJapaneseExamplesVisible": true
+      },
+      "usage": {
+        "sense": 2,
+        "expanded": true,
+        "collocations": [
+          "カメラを構える",
+          "マイクを構える"
+        ],
+        "distinctionAgainst": "持つ",
+        "verifiedVisible": true
+      },
+      "chinese": {
+        "learningNotes": 7,
+        "translatedExamples": 5,
+        "japaneseAndChineseExamplePairsVisible": true,
+        "sourceChineseUnreviewedLabelVisible": true
+      },
+      "english": {
+        "originalEnglishVisible": true,
+        "learningNotes": 0
+      },
+      "provenance": {
+        "projectAuthoredLabelVisible": true,
+        "aiAssistedUnreviewedLabelVisible": true,
+        "sourceLinkVisible": true,
+        "ccBySa40LinkVisible": true
+      },
+      "restoredJapanese": true,
+      "deliverableTabMarked": true,
+      "scope": "Live UI smoke only; complete automated cases and file integrity are recorded separately. No learner progress or review cards were changed."
+    },
+    "coreReleasePrerequisite": {
+      "status": "passed",
+      "mainCommit": "21e91f9a884bc15c7d043c9e791d5205a49c5536",
+      "evidence": "core section in this document"
+    },
+    "cleanup": {
+      "status": "inspection_complete_recycling_deferred_linux_no_macos_trash",
+      "previousDeferredRechecked": true,
+      "summary": {
+        "worktrees": 5,
+        "pathDecisions": {
+          "retain": 9,
+          "defer_recycling": 11
+        },
+        "officialArchives": 14,
+        "extractedFilesCompared": 56,
+        "extractedAllMatch": true,
+        "extractedDeferred": 54,
+        "uniqueEvidenceFilesRetained": 62,
+        "moved": 0,
+        "deleted": 0
+      },
+      "permanentDeletion": false,
+      "localRecordSha256": "9c85f8888e41f985721ed94048105e3ca2c30155b49a7b8260ad9d25332a3707",
+      "scope": "Release-owned temporary paths and previous deferred records inspected. Shared dependencies, unique evidence and worktrees with unmerged changes retained. Eligible recycling deferred because the required macOS Trash is unavailable on this Linux host; no file was moved or deleted."
+    }
+  },
+  "it": {
+    "schema": 1,
+    "status": "published_and_verified",
+    "release": "v1.9.3",
+    "repository": "kai987/japan-it-ai-daily",
+    "website": "https://kai987.github.io/japan-it-ai-daily/",
+    "pullRequest": {
+      "number": 53,
+      "url": "https://github.com/kai987/japan-it-ai-daily/pull/53"
+    },
+    "releaseCommit": "7970fcce817441cd5cfda0cdad8c9fc01ac8f274",
+    "releaseTree": "133fbdc920ff3141b89c80adb4cbc1892a8de98d",
+    "parents": [
+      "435757488caaa32a91436b8ee0e6e91e86959c22",
+      "71c55c209beaad12ee2ed2bab38509f290e3aa3a"
+    ],
+    "featureHead": "71c55c209beaad12ee2ed2bab38509f290e3aa3a",
+    "verifiedAtUtc": "2026-12-08T22:00:37.546Z",
+    "workflow": {
+      "runId": 48170437948,
+      "url": "https://github.com/kai987/japan-it-ai-daily/actions/runs/48170437948",
+      "event": "push",
+      "branch": "main",
+      "attempt": 1,
+      "status": "completed",
+      "conclusion": "success",
+      "buildJobId": 147846645772,
+      "deployJobId": 147849083315,
+      "finalPublicationVerification": "success"
+    },
+    "mainValidation": {
+      "unit": {
+        "filesPassed": 38,
+        "testsPassed": 355
+      },
+      "browserSuite": {
+        "executed": true,
+        "passed": 97
+      },
+      "speechSmoke": {
+        "separateInvocationPassed": 4,
+        "note": "Separate smoke run; do not add this to the full browser suite as unique test coverage."
+      },
+      "typecheck": {
+        "files": 190,
+        "errors": 0,
+        "warnings": 0,
+        "existingHints": 13
+      },
+      "builtPages": 500,
+      "cspHtmlFiles": 500
+    },
+    "productionExpected": {
+      "version": 1,
+      "commit": "7970fcce817441cd5cfda0cdad8c9fc01ac8f274",
+      "date": "2026-12-08",
+      "snapshotHash": "83bc91ca18965c9ad1c26fda07072ad95cb682190491337d1664b30f9adcae14",
+      "pages": [
+        {
+          "path": "daily/2026-12-08/",
+          "sha256": "c68c1a11a6e555ef943ff7a9e7472f92421aba2aa438265254d6a56a0002d7db"
+        },
+        {
+          "path": "ja/daily/2026-12-08/",
+          "sha256": "6d2fdf50185a6dbc11070609eb9c6a400c07933303d3cd2698c67748a8aea0b0"
+        }
+      ],
+      "provenance": "Final actual-main deploy job EXPECTED_RELEASE; not the pull-request synthetic merge or local snapshot"
+    },
+    "officialSnapshotArtifact": {
+      "id": 16222906337,
+      "name": "it-study-snapshot",
+      "url": "https://api.github.com/repos/kai987/japan-it-ai-daily/actions/artifacts/16222906337",
+      "workflowRunId": 48170437948,
+      "headSha": "7970fcce817441cd5cfda0cdad8c9fc01ac8f274",
+      "zipBytes": 1935806,
+      "zipSha256": "f341f4bf89c532c5670cad2f0743bf2359ff959ec96f1749b26b93bfd50a0de4",
+      "matchesGitHubDigest": true,
+      "safePathsChecked": true,
+      "snapshotBytes": 12625836,
+      "snapshotSha256": "83bc91ca18965c9ad1c26fda07072ad95cb682190491337d1664b30f9adcae14",
+      "sourceCommit": "7970fcce817441cd5cfda0cdad8c9fc01ac8f274",
+      "lastDate": "2026-12-08",
+      "matchesFinalExpected": true
+    },
+    "independentPublicHttpVerification": {
+      "status": "passed",
+      "attempt": 1,
+      "uniqueFiles": 5,
+      "snapshot": {
+        "url": "https://kai987.github.io/japan-it-ai-daily/study-index.json",
+        "sourceCommit": "7970fcce817441cd5cfda0cdad8c9fc01ac8f274",
+        "lastDate": "2026-12-08",
+        "totalDays": 119,
+        "bytes": 12625836,
+        "sha256": "83bc91ca18965c9ad1c26fda07072ad95cb682190491337d1664b30f9adcae14",
+        "byteIdenticalToOfficialMainArtifact": true
+      },
+      "pages": [
+        {
+          "url": "https://kai987.github.io/japan-it-ai-daily/daily/2026-12-08/",
+          "sha256": "c68c1a11a6e555ef943ff7a9e7472f92421aba2aa438265254d6a56a0002d7db",
+          "bytes": 335438,
+          "dictionaryAssets": [
+            "/japan-it-ai-daily/_astro/DictionaryLookup.BtL61uS3.css",
+            "/japan-it-ai-daily/_astro/DictionaryLookup.astro_astro_type_script_index_0_lang.C7GyJpNz.js"
+          ],
+          "hasDictionaryDisclosure": true
+        },
+        {
+          "url": "https://kai987.github.io/japan-it-ai-daily/ja/daily/2026-12-08/",
+          "sha256": "6d2fdf50185a6dbc11070609eb9c6a400c07933303d3cd2698c67748a8aea0b0",
+          "bytes": 334786,
+          "dictionaryAssets": [
+            "/japan-it-ai-daily/_astro/DictionaryLookup.BtL61uS3.css",
+            "/japan-it-ai-daily/_astro/DictionaryLookup.astro_astro_type_script_index_0_lang.C7GyJpNz.js"
+          ],
+          "hasDictionaryDisclosure": true
+        }
+      ]
+    },
+    "staticResourceVerification": {
+      "status": "passed",
+      "method": "Resources actually referenced by production HTML were compared byte-for-byte with a locally verified build of the identical Git tree. These are additional static-resource checks, distinct from the official snapshot artifact.",
+      "referenceTree": "133fbdc920ff3141b89c80adb4cbc1892a8de98d",
+      "referenceFeatureHead": "71c55c209beaad12ee2ed2bab38509f290e3aa3a",
+      "assets": [
+        {
+          "url": "https://kai987.github.io/japan-it-ai-daily/_astro/DictionaryLookup.BtL61uS3.css",
+          "path": "_astro/DictionaryLookup.BtL61uS3.css",
+          "bytes": 5371,
+          "sha256": "7edb9df337e8bc9cecbf71d8e6b6fb2c2c5c674aa8e0b3db44e54990e6488944",
+          "contentType": "text/css; charset=utf-8",
+          "matchesSameTreeLocalReference": true,
+          "featureMarkers": {
+            "dictionary-learning": true,
+            "dictionary-learning-example": true,
+            "dictionary-learning-usage": true
+          }
+        },
+        {
+          "url": "https://kai987.github.io/japan-it-ai-daily/_astro/DictionaryLookup.astro_astro_type_script_index_0_lang.C7GyJpNz.js",
+          "path": "_astro/DictionaryLookup.astro_astro_type_script_index_0_lang.C7GyJpNz.js",
+          "bytes": 67575,
+          "sha256": "be287573c48c5b5d908baca1fe722cee9068213587861eb5ad360a455c903c80",
+          "contentType": "application/javascript; charset=utf-8",
+          "matchesSameTreeLocalReference": true,
+          "featureMarkers": {
+            "japaneseLearningStatus": true,
+            "项目原创学习补充": true,
+            "重试学习补充": true,
+            "dictionary-learning-usage": true
+          }
+        }
+      ]
+    },
+    "liveBrowserVerification": {
+      "status": "passed",
+      "performedBy": "root agent",
+      "observedAtUtc": "2026-12-08T21:59:47.651487+00:00",
+      "method": "interactive cloud Chrome UI on public production site",
+      "url": "https://kai987.github.io/japan-it-ai-daily/ja/japanese/2026-12-03/",
+      "releaseCommit": "7970fcce817441cd5cfda0cdad8c9fc01ac8f274",
+      "courseDate": "2026-12-03",
+      "entry": {
+        "id": 1266730,
+        "form": "固有",
+        "reading": "こゆう"
+      },
+      "japanese": {
+        "readableSenses": 2,
+        "learningNotes": 1,
+        "learningSense": 1,
+        "translatedExamples": 1,
+        "sourceReferences": 7,
+        "unconfirmedCandidates": 4,
+        "collapsedEmptySenses": 9,
+        "exactOriginalJapaneseDefinitionVisible": true
+      },
+      "usage": {
+        "expanded": true,
+        "collocations": [
+          "地域に固有の文化",
+          "固有の性質"
+        ],
+        "distinctions": [
+          "特有",
+          "独自"
+        ],
+        "mathematicalPrefixExcludedFromLearningNote": true
+      },
+      "chinese": {
+        "learningNotes": 1,
+        "japaneseAndChineseExamplePairVisible": true,
+        "sourceUnreviewedLabelVisible": true
+      },
+      "english": {
+        "originalEnglishVisible": true,
+        "learningNotes": 0
+      },
+      "provenance": {
+        "projectAuthoredLabelVisible": true,
+        "aiAssistedUnreviewedLabelVisible": true,
+        "sourceLinkVisible": true,
+        "ccBySa40Visible": true
+      },
+      "lessonMeaningPreserved": true,
+      "restoredJapanese": true,
+      "scope": "Live UI smoke on the Japanese-language course page; complete automated cases and release byte checks recorded separately. No learner progress or review cards were changed."
+    },
+    "evidenceFiles": {
+      "mainEvidence": "v193-it-main-evidence.json",
+      "httpEvidence": "v193-it-live-verification.json",
+      "interactiveBrowserEvidence": "v193-it-live-browser.json"
+    }
+  }
+}

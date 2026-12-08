@@ -60,8 +60,8 @@ recorded separately.
 ## Accepted follow-up releases
 
 The user authorized sequential development, validation and deployment through
-V1.9.3 on 2026-12-09 (Asia/Tokyo). Each version completes its existing release
-gates before the next version is published.
+V1.9.3 on 2026-12-09 (Asia/Tokyo). All three versions are published and verified;
+each version completed its existing release gates before the next was published.
 
 | Version | Deliverable | Validation focus |
 | --- | --- | --- |
@@ -90,7 +90,11 @@ false positives and misses, and the full-source CI evaluates the same fixture
 against the complete sealed production candidate.
 Private frozen sample rows and membership links remain outside the repository.
 
-## V1.9.3 implemented content and release gate
+V1.9.2 was merged through PR #54, deployed from main commit
+`b8b731c70715f302b3263220fde8c4c05f95e31c`, and verified against all 14 official
+UI/SDK files plus live language switching. See [the release evidence](../validation/v1.9.2-review.json).
+
+## V1.9.3 published content and verification
 
 The initial bounded registry adds 47 original Japanese explanations and examples
 to the seven retained 構える records. Its 54 learning notes cover 31 entries, with
@@ -109,6 +113,12 @@ contract in [the learning guide](japanese-learning.md), and final release status
 in [the V1.9.3 validation record](../validation/v1.9.3-learning.json).
 
 Full-source comparison, original-source and learning audits, fixed evaluation,
-browser behavior, consumer CI and independent online artifact verification
-remain release requirements. Local implementation completion does not by itself
-mean these deployment gates have completed.
+browser behavior, consumer CI and independent online artifact verification have
+passed. The final core CI compared nine builds, with independent Japanese-source
+and learning audits for all eight candidate builds. The deployed SDK verified
+all 31 entries, 54 bound notes and 52 ordered translations against sealed public
+HTTPS files. N1 and IT consumer releases completed their own main deployment and
+live UI checks. Local builds, final feature-head CI, and actual main/public-site
+evidence are recorded separately in [the release record](v1.9.3-release.md),
+[CI evidence](../validation/v1.9.3-learning-ci.json), and
+[production verification](../validation/v1.9.3-learning-live.json).

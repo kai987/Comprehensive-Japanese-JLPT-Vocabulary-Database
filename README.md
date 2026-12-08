@@ -70,7 +70,7 @@ python scripts/vocab.py coverage data/processed/dictionary.sqlite data/private/s
 
 ## V1.9 日文释义与多语言显示
 
-正式版本、三站部署和核验记录见 [V1.9.0 发布说明](docs/japanese-definitions-release.md)及[机器可读验收报告](validation/v1.9.0-japanese.json)。
+当前版本的三站部署和核验记录见 [V1.9.1–V1.9.3 发布说明](docs/v1.9.3-release.md)、[正式 CI](validation/v1.9.3-learning-ci.json)及[线上验收](validation/v1.9.3-learning-live.json)。最初的日文释义接入记录保留于 [V1.9.0 发布说明](docs/japanese-definitions-release.md)及[验收报告](validation/v1.9.0-japanese.json)。
 
 引入 Japanese WordNet 2.1 和国立国语研究所《基本動詞ハンドブック》开放数据。来源许可、下载校验和导入边界见 [日文来源说明](docs/japanese-sources.md)；固定 N1 样本的来源覆盖与实际发布覆盖分开记录于 [覆盖率汇总](docs/japanese-coverage.json)。
 
@@ -117,4 +117,4 @@ python -m scripts.japanese_review evaluate tests/fixtures/japanese-review-evalua
 
 新文件 `japanese-learning.json` 与父日文补充、目标上下文及原例句逐条绑定，并加入公开完整性清单。SDK 1.2 通过 `getEntry(id, { japanese: true, learning: true })` 显式加载；旧调用没有额外学习文件请求。学习资料失败时保留可用词典释义，允许重试；日文、中文和英文切换不会改变原学习记录。
 
-数据字段、维护及独立审计见[学习说明规范](docs/japanese-learning.md)，首批选词与语义边界见[内容批次说明](docs/japanese-learning-batch-001.md)，验证进度见[验收记录](validation/v1.9.3-learning.json)。
+数据字段、维护及独立审计见[学习说明规范](docs/japanese-learning.md)，首批选词与语义边界见[内容批次说明](docs/japanese-learning-batch-001.md)，正式验收见[发布记录](docs/v1.9.3-release.md)及[机器可读报告](validation/v1.9.3-learning.json)。
