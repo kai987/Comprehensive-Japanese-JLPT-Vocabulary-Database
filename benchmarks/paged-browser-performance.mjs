@@ -50,7 +50,10 @@ function pathsForBrowse(scope,level,total){
 async function japanesePaths(id){
  if(meta.japaneseIndex!==1)return [];
  const prefix=meta.version+'/japanese/',index=await source(prefix+'index.json');
- return [prefix+'index.json',prefix+'sources.json',...(index[id%256][1]?[prefix+'entries/'+id%256+'.json']:[])];
+ // Both detail expectations and the retained-file byte model include the same
+ // explicitly advertised learning capability. Browse still loads neither layer.
+ return [prefix+'index.json',prefix+'sources.json',...(index[id%256][1]?[prefix+'entries/'+id%256+'.json']:[]),
+  ...(meta.japaneseLearning===1?[meta.version+'/japanese-learning.json']:[])];
 }
 async function pathsForDetail(id){
  const bucket=id%64,index=await source(meta.version+'/chinese/index.json');
