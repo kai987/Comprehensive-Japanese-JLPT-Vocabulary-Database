@@ -1,6 +1,6 @@
 # Comprehensive Japanese JLPT Vocabulary Database
 
-独立的日语词汇数据基础设施。以 N1 为首期学习场景，面向 N1–N5、通用日语、其他学习应用。当前开发版本 V1.9.0：独立词汇库、IT 日报及 N1 沉浸式陪练共享词汇服务。
+独立的日语词汇数据基础设施。以 N1 为首期学习场景，面向 N1–N5、通用日语、其他学习应用。当前版本 V1.9.0：独立词汇库、IT 日报及 N1 沉浸式陪练共享词汇服务。
 
 ## 快速开始
 
@@ -69,6 +69,8 @@ python scripts/vocab.py coverage data/processed/dictionary.sqlite data/private/s
 
 
 ## V1.9 日文释义与多语言显示
+
+正式版本、三站部署和核验记录见 [V1.9.0 发布说明](docs/japanese-definitions-release.md)及[机器可读验收报告](validation/v1.9.0-japanese.json)。
 
 引入 Japanese WordNet 2.1 和国立国语研究所《基本動詞ハンドブック》开放数据。来源许可、下载校验和导入边界见 [日文来源说明](docs/japanese-sources.md)；固定 N1 样本的来源覆盖与实际发布覆盖分开记录于 [覆盖率汇总](docs/japanese-coverage.json)。
 

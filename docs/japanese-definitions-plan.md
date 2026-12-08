@@ -41,6 +41,18 @@ closed legacy entry schema.
 
 ## Release evidence
 
-Implementation, source statistics, coverage aggregates, test results, consumer
-commit pins and deployment verification are recorded as they become available.
-No part of this plan is a claim that every stage has already shipped.
+All six engineering delivery stages were completed and published on 2026-12-09
+(Asia/Tokyo). This includes source pins and licenses, aggregate coverage,
+conservative matching, the optional Japanese sidecar and language controls,
+original supplements with an explicit review queue, and both consumer releases.
+
+The seven original 構える supplements remain AI-assisted and unreviewed. The
+human-reviewed count is zero; completing the review tooling does not mean that
+candidates or supplements have received human approval.
+
+See the [release record](japanese-definitions-release.md),
+[release validation](../validation/v1.9.0-japanese.json),
+[final CI evidence](../validation/v1.9.0-japanese-ci.json), and
+[production verification](../validation/v1.9.0-japanese-live.json). Historical
+local-build evidence, final CI artifacts and exact deployed versions are
+recorded separately.
