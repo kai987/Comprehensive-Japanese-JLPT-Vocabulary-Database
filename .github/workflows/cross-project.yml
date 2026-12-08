@@ -53,13 +53,13 @@ jobs:
         continue-on-error: true
         with:
           path: ${{ runner.temp }}/public-catalog
-          key: public-catalog-v3-${{ runner.os }}-${{ hashFiles('requirements.txt','scripts/*.py','scripts/*.sh') }}-registry-${{ github.run_id }}
+          key: public-catalog-v3-${{ runner.os }}-${{ hashFiles('requirements.txt','scripts/*.py','scripts/*.sh','scripts/chinese-supplements.json') }}-registry-${{ github.run_id }}
           restore-keys: |
-            public-catalog-v3-${{ runner.os }}-${{ hashFiles('requirements.txt','scripts/*.py','scripts/*.sh') }}-
+            public-catalog-v3-${{ runner.os }}-${{ hashFiles('requirements.txt','scripts/*.py','scripts/*.sh','scripts/chinese-supplements.json') }}-
       - name: Verify or recover public catalog artifact
         env:
           GH_TOKEN: ${{ github.token }}
-          PRODUCER: ${{ hashFiles('requirements.txt','scripts/*.py','scripts/*.sh') }}
+          PRODUCER: ${{ hashFiles('requirements.txt','scripts/*.py','scripts/*.sh','scripts/chinese-supplements.json') }}
         run: |
           set -euo pipefail
           dest="$RUNNER_TEMP/public-catalog"

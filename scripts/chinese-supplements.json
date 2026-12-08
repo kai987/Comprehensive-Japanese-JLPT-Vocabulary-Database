@@ -1,0 +1,35 @@
+[
+  {
+    "id": 1400800,
+    "source": {
+      "forms": [
+        "相"
+      ],
+      "readings": [
+        "あい"
+      ],
+      "sense": {
+        "id": 2,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "adds a nuance of solemnity or formality",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "pref"
+        ],
+        "restrictions": [],
+        "notes": [
+          "&form;"
+        ]
+      }
+    },
+    "glosses": [
+      "增添庄重、郑重或正式的语气"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  }
+]

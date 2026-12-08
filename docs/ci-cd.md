@@ -49,3 +49,7 @@ Pages 命中经过校验的缓存时不重复计算同一目录的 SHA-256，构
 ## 中文参考释义与 JMdict 标签
 
 从已验证的 Tomoshi 公开中文层仅导出词条 ID、表记/读音身份已匹配、但义项状态为 unmatched/ambiguous/restricted_review 的非空译文。参考译文使用独立版本化 chinese-references.json 文件，纳入现有 SHA-256 清单与封存验证；不修改原有 entries、translations、senses 或共享 SDK 的严格字段契约。manifest 单独记录参考词条及仅有参考译文的词条数，原 chineseCount 仍只统计已对齐译文。浏览器单独展示来源、未匹配状态，不绑定任何新义项；复习界面仅在没有对齐译文时注明参考性质。身份冲突、缺失词条和空译文不展示。数据版本升级到 catalog-5-zh-references。JMdict DTD 用法标签只在展示层转为中文，不修改签名。完整源构建验证原有文件内容和数据库指纹，并独立从中文数据库核对新增文件的全部记录；缓存场景对照新版完整输出。
+
+## 义项级中文补译（JMdict）
+
+独立输入 scripts/chinese-supplements.json，记录原始 forms/readings/完整 sense、中文译文、翻译方式与审校状态。构建仅在原始身份和完整义项完全相同、且没有原生或已对齐中文时发布；若源词典变化或后续取得对齐译文，旧补译自动跳过。补译单独封存在版本化 chinese-supplements.json 文件中，原 entries、Tomoshi 对齐数据、SDK 签名不变。SHA-256 绑定源义项，封存校验再次核查。数据文件纳入 producer 缓存指纹与版本标识。首条是相 #1400800 义项 2 的 AI 辅助补译，待独立审校。批量队列命令 python -m scripts.chinese_supplements <sealed-catalog> <output.json> --level N1 --limit 200 统计全库义项缺口、导出优先无候选的翻译任务。填入实际翻译并核对原义后，才可将任务记录合并至输入文件；构建不会调用外部翻译服务，也不会发布空白译文。reviewed 仅用于确实完成独立审校的记录。
