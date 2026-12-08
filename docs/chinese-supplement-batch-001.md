@@ -7,3 +7,7 @@ Source: sealed JMdict NG/Tomoshi public snapshot, production run 47999541701; ex
 The audit reports 271 eligible N1 gaps before supplementing; 25,290 missing senses includes senses without usable exported English/Japanese definitions, so it is not a translation workload count. This batch targets only eligible senses. The frozen production build must publish every input record, preserve old database/index/entry fingerprints, and verify layout in Chromium. Do not merge on failure.
 
 Cross-project reading occurrences now point to daily reports because the user explicitly removed the reading-vocabulary block from lesson pages; regular learning cards continue to point to learning pages. No change to consumer source files.
+
+## Batch 002: finish currently eligible N1 senses
+
+Extraction run 48001603429 / job 147257797817 supplied the remaining 70 exact source records, including nine candidate-reference senses. Added 70 translations, no duplicate IDs; total 271 supplements across 143 distinct N1 entries. Both senses of 相 now have distinct JMdict-derived supplemental translations; the original Tomoshi reference remains available separately and does not supersede either supplement. Frozen-source acceptance requires all 271 records, original catalog equality and a subsequent missing-sense audit. These AI-assisted translations are still pending independent review. Empty or unsupported-language senses remain outside the translation queue.

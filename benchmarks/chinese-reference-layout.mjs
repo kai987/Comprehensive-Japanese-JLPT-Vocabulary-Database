@@ -20,7 +20,7 @@ try{
  await open(1400800,'相');
  const refs=page.locator('[data-chinese-reference]');await refs.first().waitFor();
  const candidate=page.locator('.sense[data-sense-id="1"] [data-chinese-candidate]');
- if(flag==='--require-candidate'||flag==='--require-supplement')assert.equal(await candidate.count(),1);
+ if(flag==='--require-candidate')assert.equal(await candidate.count(),1);
  const reference=(await candidate.count())?candidate:refs.first();
  assert.ok((await reference.innerText()).includes('互；相；共；同'));
  assert.equal(await page.locator('.info[data-chinese-reference]').count(),0);
@@ -37,7 +37,12 @@ try{
   assert.ok((await supplement.innerText()).includes('JMdict 补充译文 · AI 辅助 · 待审校'));
   assert.deepEqual(await supplement.evaluate(e=>({fontSize:getComputedStyle(e).fontSize,fontWeight:getComputedStyle(e).fontWeight,color:getComputedStyle(e).color})),font);
   assert.ok(await supplement.evaluate(e=>Boolean(e.compareDocumentPosition(e.closest('.sense').querySelector('[data-original-gloss]'))&Node.DOCUMENT_POSITION_FOLLOWING)));
-  assert.equal(await page.locator('.sense[data-sense-id="1"] [data-chinese-supplement]').count(),0);
+  const first=page.locator('.sense[data-sense-id="1"] [data-chinese-supplement]');await first.waitFor();
+  assert.equal(await first.count(),1);assert.ok((await first.innerText()).includes('相互；共同；彼此；同等地'));
+  assert.deepEqual(await first.evaluate(e=>({fontSize:getComputedStyle(e).fontSize,fontWeight:getComputedStyle(e).fontWeight,color:getComputedStyle(e).color})),font);
+  assert.ok(await first.evaluate(e=>Boolean(e.compareDocumentPosition(e.closest('.sense').querySelector('[data-original-gloss]'))&Node.DOCUMENT_POSITION_FOLLOWING)));
+  assert.equal(await candidate.count(),0);
+  assert.equal(await page.locator('[data-unassigned-references] [data-chinese-reference]').count(),1);
  }
  assert.ok((await page.locator('.detail').innerText()).includes('正式、郑重用语'));
  await page.screenshot({path:resolve(out,'reference-desktop.png'),fullPage:true});
@@ -46,6 +51,6 @@ try{
  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
  await page.screenshot({path:resolve(out,'reference-mobile.png'),fullPage:true});
  assert.deepEqual(errors,[]);
- const report={supplement_in_sense_2:flag==='--require-supplement',url:page.url(),candidate_in_sense_1:!!(await candidate.count()),same_typography_as_aligned:font,reference_after_section_heading:true,reference_before_english:!!(await candidate.count()),no_top_reference_panel:true,no_reference_in_sense_2:true,mobile_no_overflow:true,pageErrors:errors};
+ const report={supplement_in_sense_1:flag==='--require-supplement',supplement_in_sense_2:flag==='--require-supplement',url:page.url(),candidate_in_sense_1:!!(await candidate.count()),same_typography_as_aligned:font,reference_after_section_heading:true,reference_before_english:!!(await candidate.count()),no_top_reference_panel:true,no_reference_in_sense_2:true,mobile_no_overflow:true,pageErrors:errors};
  writeFileSync(resolve(out,'chinese-reference-layout.json'),JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify(report,null,2));
 }finally{await browser.close()}

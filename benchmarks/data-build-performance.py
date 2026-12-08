@@ -92,7 +92,9 @@ def single(repo,source,tomoshi,work,producer,layer_cache=None):
                 source_bytes=json.dumps({'id':r['id'],'source':r['source']},ensure_ascii=False,sort_keys=True,separators=(',',':')).encode('utf-8')
                 expected[key]={'id':key[0],'sense':key[1],'sourceHash':hashlib.sha256(source_bytes).hexdigest(),'glosses':r['glosses'],'source':'JMdict','method':r['method'],'reviewStatus':r['reviewStatus']}
             if len(expected)!=len(approved) or rows!=[expected[k] for k in sorted(expected)]:raise ValueError('frozen supplement input not fully published')
-            evidence['chinese_supplements']={'count':len(rows),'entries':len({r['id'] for r in rows}),'sha256':hashlib.sha256(encode(rows)).hexdigest(),'sample':sample}
+            first=next((r for r in rows if r['id']==1400800 and r['sense']==1),None)
+            if not first or first['glosses']!=['相互；共同；彼此；同等地']:raise ValueError('相 sense 1 supplement absent')
+            evidence['chinese_supplements']={'count':len(rows),'entries':len({r['id'] for r in rows}),'sha256':hashlib.sha256(encode(rows)).hexdigest(),'sample':sample,'sample_sense1':first}
         checks=[]
         for _ in range(3):
             t=time.perf_counter()

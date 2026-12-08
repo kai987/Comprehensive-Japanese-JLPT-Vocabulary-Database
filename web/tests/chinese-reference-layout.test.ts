@@ -20,3 +20,9 @@ test('legacy references, invalid targets, restricted senses and existing aligned
   const {bySense,unassigned}=groupChineseReferences(input);assert.equal(bySense.size,0);assert.deepEqual(unassigned,input.chineseReferences);
  }
 });
+
+test('a source-bound supplemental translation takes priority over an unreviewed candidate',()=>{
+ const supplement={id:1400800,sense:1,sourceHash:'a'.repeat(64),glosses:['相互；共同；彼此；同等地'],source:'JMdict' as const,method:'ai_assisted' as const,reviewStatus:'unreviewed' as const};
+ const {bySense,unassigned}=groupChineseReferences({...entry,chineseSupplements:[supplement]});
+ assert.equal(bySense.size,0);assert.deepEqual(unassigned,[reference]);
+});
