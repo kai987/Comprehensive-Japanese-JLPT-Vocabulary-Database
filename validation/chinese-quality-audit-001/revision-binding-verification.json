@@ -1,0 +1,25 @@
+{
+  "inputRecords": 208,
+  "publishedRecords": 208,
+  "entries": 208,
+  "skipped": {
+    "entry_missing": 0
+  },
+  "sourceBindingsVerified": 208,
+  "originalEntryShardsUnchanged": 1024,
+  "inputSha256": "1476f418ed89c773ac8d4e99d9ac7a1dc3f7528c6b11828572f0d796154a1140",
+  "categories": {
+    "duplicate_cleanup": 177,
+    "semantic": 34,
+    "unicode_corruption": 3
+  },
+  "pureFormatting": 171,
+  "levels": {
+    "unclassified": 158,
+    "N1": 26,
+    "N2": 4,
+    "N4": 7,
+    "N3": 9,
+    "N5": 4
+  }
+}

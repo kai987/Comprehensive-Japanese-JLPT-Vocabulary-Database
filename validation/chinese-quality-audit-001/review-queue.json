@@ -1,0 +1,311 @@
+{
+  "appliedNow": 208,
+  "sourceReviewQueue": [
+    {
+      "id": 1240200,
+      "sense": 1,
+      "source_id": "1240200",
+      "source_sense": 0,
+      "old": [
+        "极其；非常；决定性地"
+      ],
+      "new": [
+        "极其；非常；极为；（古语）一定、必定"
+      ],
+      "reason": "“决定性地”不符合可核实的日语用法。日文辞书列现代程度副词，以及古语的确定、必定义；但冻结英文还含 decisively，无法仅靠这一英文词判定它拟表达古语义还是原英文误写，故须先复核 source 语义再决定最终中文，不建议机械替换后标为已确认。",
+      "severity": "medium",
+      "status": "needs_source_review",
+      "evidenceURLs": [
+        "https://kotobank.jp/word/%E6%A5%B5%E3%82%81%E3%81%A6-480681"
+      ],
+      "sourceEvidence": "exceedingly; extremely; decisively",
+      "reviewStatus": "source_unreviewed"
+    },
+    {
+      "key": "1148100:reference:0",
+      "id": 1148100,
+      "sense": null,
+      "candidateSense": 1,
+      "sourceSense": 0,
+      "original": [
+        "萝莉控；对幼女的性兴趣；被幼女吸引的男性"
+      ],
+      "sourceNotes": "occ. used self-referentially",
+      "masterNotes": [],
+      "status": "reference_remains_unaligned",
+      "noteDifferenceAloneIsTranslationError": false,
+      "eligibleForAlignedRevision": false,
+      "reason": "删自称用法本身不造成错译。但旧 English 是 man，主候选已是 someone，原中文“男性”不能不经修订直接用于更宽新义；保留参考层并列源范围复核。",
+      "evidenceURLs": [
+        "frozen-audit/0fd932df976523b7c1f0/entries/196.json",
+        "frozen-audit/tomoshi.db"
+      ],
+      "review_method": "ai_assisted",
+      "review_status": "source_unreviewed",
+      "category": "source_scope_change_not_translation_error",
+      "proposed": null,
+      "sourceReviewNeeded": true
+    },
+    {
+      "key": "1599920:reference:0",
+      "id": 1599920,
+      "sense": null,
+      "candidateSense": 1,
+      "sourceSense": 0,
+      "original": [
+        "突然的；急促的；意外的；即刻的；仓促的；临时的；即兴的；随意的"
+      ],
+      "sourceNotes": null,
+      "masterNotes": [
+        "occ. written 遽か"
+      ],
+      "status": "reference_remains_unaligned",
+      "noteDifferenceAloneIsTranslationError": false,
+      "eligibleForAlignedRevision": false,
+      "reason": "新增遽か表记不是中文错译。旧源一义包含突然与仓促/即兴两组，主源已经拆为 sense 1 和 2；不能把整条参考中文贴到 candidate sense 1。",
+      "evidenceURLs": [
+        "frozen-audit/0fd932df976523b7c1f0/entries/432.json",
+        "frozen-audit/tomoshi.db"
+      ],
+      "review_method": "ai_assisted",
+      "review_status": "source_unreviewed",
+      "category": "source_scope_change_not_translation_error",
+      "proposed": null,
+      "sourceReviewNeeded": true
+    },
+    {
+      "key": "2028990:reference:1",
+      "id": 2028990,
+      "sense": null,
+      "candidateSense": 2,
+      "sourceSense": 1,
+      "original": [
+        "向；朝；到；成为"
+      ],
+      "sourceNotes": null,
+      "masterNotes": [
+        "indicates direction"
+      ],
+      "status": "reference_remains_unaligned",
+      "noteDifferenceAloneIsTranslationError": false,
+      "eligibleForAlignedRevision": false,
+      "reason": "补方向限定；旧源 to(direction,state) 的“成为”在主源另有 change/result sense 6，不能将整条直接贴到仅方向的 candidate sense 2。",
+      "evidenceURLs": [
+        "frozen-audit/0fd932df976523b7c1f0/entries/446.json",
+        "frozen-audit/tomoshi.db"
+      ],
+      "review_method": "ai_assisted",
+      "review_status": "source_unreviewed",
+      "category": "source_scope_change_not_translation_error",
+      "proposed": null,
+      "sourceReviewNeeded": true
+    },
+    {
+      "key": "1436570:7:6",
+      "id": 1436570,
+      "level": "N5",
+      "sense": 7,
+      "source_sense": 6,
+      "old": [
+        "宰杀；杀死（鱼、家禽等）"
+      ],
+      "category": "source_pos_metadata",
+      "status": "needs_source_metadata_review",
+      "method": "ai_assisted",
+      "reviewStatus": "unreviewed",
+      "reason": "締める的宰杀义中文与源英文 to kill 一致，不能把中文改为自动词。样本源 POS 为 v1, vi，但权威日文资料把家畜、鱼的屠杀用法列为他动词；应核查核心词性来源或继承规则，原中文和原核心暂不改。",
+      "sourceEvidence": {
+        "id": 7,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "to kill (fish, poultry, etc.)",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "v1",
+          "vi"
+        ],
+        "restrictions": [],
+        "notes": []
+      },
+      "evidenceURLs": [
+        "https://www2.ninjal.ac.jp/verbhandbook/headwords/%E7%B7%A0%E3%82%81%E3%82%8B%E3%83%BB%E9%96%89%E3%82%81%E3%82%8B%E3%83%BB%E7%B5%9E%E3%82%81%E3%82%8B.html"
+      ],
+      "evidenceSummary": "国立国语研究所《基本動詞ハンドブック》第 13 义“屠殺”明标他動詞，说明家畜或鱼被人杀死，并展示“締めた鶏”和用刀締める鱼的用例。",
+      "recommendedAction": "仅建立源词性核实队列；不计入中文确错，不修改 native/core。"
+    }
+  ],
+  "referenceDedupDeferred": [
+    {
+      "key": "2150740:reference:0",
+      "id": 2150740,
+      "sense": null,
+      "source_id": "2150740",
+      "sourceSense": 0,
+      "source_sense": 0,
+      "layer": "reference",
+      "candidateId": "955230ac3f2933a6b2452178",
+      "path": "chineseReferences[0].glosses[0]",
+      "forms": [],
+      "readings": [
+        "ざっくり",
+        "ざくり"
+      ],
+      "original": "粗略地；大致；粗略地",
+      "evidenceURLs": [
+        "frozen-audit/0fd932df976523b7c1f0/entries/340.json",
+        "frozen-audit/tomoshi.db"
+      ],
+      "disposition": "reference_formatting_only_deferred",
+      "proposed": null,
+      "suggestedFormattingOnly": "粗略地；大致",
+      "eligibleForAlignedRevision": false,
+      "reason": "完全相同分号片段可保序去重，但本条属于未对齐参考层；保留原参考记录，不自动推断 masterSense，不应用 aligned 修订。",
+      "semanticErrorEstablished": false
+    },
+    {
+      "key": "2424410:reference:0",
+      "id": 2424410,
+      "sense": null,
+      "source_id": "2424410",
+      "sourceSense": 0,
+      "source_sense": 0,
+      "layer": "reference",
+      "candidateId": "b2becbe056afbe5070f50a01",
+      "path": "chineseReferences[0].glosses[0]",
+      "forms": [
+        "奴め"
+      ],
+      "readings": [
+        "やつめ",
+        "しゃつめ"
+      ],
+      "original": "家伙；小子；家伙",
+      "evidenceURLs": [
+        "frozen-audit/0fd932df976523b7c1f0/entries/602.json",
+        "frozen-audit/tomoshi.db"
+      ],
+      "disposition": "reference_formatting_only_deferred",
+      "proposed": null,
+      "suggestedFormattingOnly": "家伙；小子",
+      "eligibleForAlignedRevision": false,
+      "reason": "完全相同分号片段可保序去重，但本条属于未对齐参考层；保留原参考记录，不自动推断 masterSense，不应用 aligned 修订。",
+      "semanticErrorEstablished": false
+    },
+    {
+      "key": "1414950:reference:0",
+      "id": 1414950,
+      "sense": null,
+      "source_id": "1414950",
+      "sourceSense": 0,
+      "source_sense": 0,
+      "layer": "reference",
+      "candidateId": "be8d7cbc0ea0d0df98252626",
+      "path": "chineseReferences[0].glosses[0]",
+      "forms": [
+        "大文字"
+      ],
+      "readings": [
+        "おおもじ",
+        "だいもんじ"
+      ],
+      "original": "大写字母；大写字母",
+      "evidenceURLs": [
+        "frozen-audit/0fd932df976523b7c1f0/entries/806.json",
+        "frozen-audit/tomoshi.db"
+      ],
+      "disposition": "reference_formatting_only_deferred",
+      "proposed": null,
+      "suggestedFormattingOnly": "大写字母",
+      "eligibleForAlignedRevision": false,
+      "reason": "完全相同分号片段可保序去重，但本条属于未对齐参考层；保留原参考记录，不自动推断 masterSense，不应用 aligned 修订。",
+      "semanticErrorEstablished": false
+    }
+  ],
+  "optionalClarityNotApplied": [
+    {
+      "key": "1212670:3",
+      "id": 1212670,
+      "sense": 3,
+      "sourceSense": 2,
+      "source_id": "1212670",
+      "original": "驯服；驯化",
+      "proposed": "变得驯服；被驯化",
+      "reason": "自动词 to become tame/domesticated 可显式注明主体发生变化；原“驯服”可作状态，不按已确认误译处理。",
+      "status": "optional_clarity_not_confirmed_error",
+      "eligibleForAutomaticRevision": false,
+      "evidenceURLs": [
+        "frozen-audit/0fd932df976523b7c1f0/entries/254.json",
+        "frozen-audit/tomoshi.db"
+      ]
+    },
+    {
+      "key": "1257240:2",
+      "id": 1257240,
+      "sense": 2,
+      "sourceSense": 1,
+      "source_id": "1257240",
+      "original": "倾向；带有…的意味；些许",
+      "proposed": "有……之嫌；带有……的意味；略有……的倾向（通常带负面含义）",
+      "reason": "可将“些许”与负面倾向绑定，避免读成独立数量词；主源备注已提供负面限制，此项为可选明确化。",
+      "status": "optional_clarity_not_confirmed_error",
+      "eligibleForAutomaticRevision": false,
+      "evidenceURLs": [
+        "frozen-audit/0fd932df976523b7c1f0/entries/792.json",
+        "frozen-audit/tomoshi.db"
+      ]
+    },
+    {
+      "key": "2028990:8",
+      "id": 2028990,
+      "sense": 8,
+      "sourceSense": 4,
+      "source_id": "2028990",
+      "original": "被；由",
+      "proposed": "被；由；从……（表示动作的来源或出发处）",
+      "reason": "可补 from 的“从……”说明；不能把 by 对应的“被”仅凭新备注删除。",
+      "status": "optional_clarity_not_confirmed_error",
+      "eligibleForAutomaticRevision": false,
+      "evidenceURLs": [
+        "frozen-audit/0fd932df976523b7c1f0/entries/446.json",
+        "frozen-audit/tomoshi.db"
+      ]
+    },
+    {
+      "key": "2036940:1",
+      "id": 2036940,
+      "sense": 1,
+      "sourceSense": 0,
+      "source_id": "2036940",
+      "original": "积攒；储蓄；储蓄",
+      "proposed": "（钱财）积存；积攒起来",
+      "reason": "to be saved up 是自动发生的积存，可明确钱财为主语；原“积攒/储蓄”本身尚不足证明语义错误。",
+      "status": "optional_clarity_not_confirmed_error",
+      "eligibleForAutomaticRevision": false,
+      "evidenceURLs": [
+        "frozen-audit/0fd932df976523b7c1f0/entries/204.json",
+        "frozen-audit/tomoshi.db"
+      ]
+    },
+    {
+      "key": "1429060:1",
+      "id": 1429060,
+      "sense": 1,
+      "sourceSense": 0,
+      "source_id": "1429060",
+      "original": "查阅；查阅；核查；感知；研究；询问；搜索",
+      "proposed": "检查；查阅；调查；核查；感知；研究；询问；搜索",
+      "reason": "可补 examine/investigate 的检查、调查表述，但原核查/研究已有覆盖，不将同义表达的精细展开认定为确错。",
+      "status": "optional_clarity_not_confirmed_error",
+      "eligibleForAutomaticRevision": false,
+      "evidenceURLs": [
+        "frozen-audit/0fd932df976523b7c1f0/entries/580.json",
+        "frozen-audit/tomoshi.db"
+      ]
+    }
+  ],
+  "reviewStatus": "unreviewed",
+  "note": "今夏已补充日语辞典证据后应用；原候选报告中的未解决状态由 root-semantic-findings.json 记录的决定取代。"
+}

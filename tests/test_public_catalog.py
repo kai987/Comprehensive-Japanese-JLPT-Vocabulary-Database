@@ -14,7 +14,7 @@ class PublicCatalogTests(unittest.TestCase):
         self.today=date(2026,12,7);self.producer='a'*64;self.version='b'*20
         self.m={'mode':'public','snapshot':'c'*64,'version':self.version,'created':self.today.isoformat(),'entries':1,'levelCount':1,'chineseCount':1,'exampleCount':1,'sources':sorted(pc.SOURCES),'kanaIndex':True,'kanaCounts':{g:int(g=='か') for g in GROUPS},'posIndex':True,'posCounts':{g:int(g in ('all','other')) for g in POS_KEYS}}
         self.write('manifest.json',self.m)
-        self.write(self.version+'/entries/1.json',[{'id':1,'forms':['紙'],'readings':['かみ'],'pairs':[{'form':'紙','reading':'かみ'}],'senses':[],'levels':[{'level':'N1'}],'translations':[{}],'examples':[{}]}])
+        self.write(self.version+'/entries/1.json',[{'id':1,'forms':['紙'],'readings':['かみ'],'pairs':[{'form':'紙','reading':'かみ'}],'senses':[{'id':1,'pos':[],'restrictions':[],'notes':[],'glosses':[{'lang':'eng','text':'paper','kind':None}]}],'levels':[{'level':'N1'}],'translations':[{'master_sense':1,'source_id':'1','source_sense':0,'glosses':[{'text':'纸'}],'review_status':'source_unreviewed'}],'examples':[{}]}])
         self.write(self.version+'/search/1.json',[['かみ',1,'紙','かみ','かみ','N1']])
         for i in range(1,6):self.write(self.version+f'/levels/N{i}.json',[[1,'紙','かみ']] if i==1 else [])
         for g in GROUPS:self.write(self.version+'/kana/'+shard_name(g),[[1,'紙','かみ','N1']] if g=='か' else [])
@@ -57,7 +57,7 @@ class PublicCatalogTests(unittest.TestCase):
         self.m.update(entries=2,levelCount=2,chineseCount=2,exampleCount=2)
         self.m['kanaCounts']['き']=1;self.m['posCounts']['all']=2;self.m['posCounts']['verb']=1
         self.write('manifest.json',self.m)
-        self.write(self.version+'/entries/2.json',[{'id':2,'forms':['切る'],'readings':['きる'],'pairs':[{'form':'切る','reading':'きる'}],'senses':[{'pos':['v5r']}],'levels':[{'level':'N2'}],'translations':[{}],'examples':[{}]}])
+        self.write(self.version+'/entries/2.json',[{'id':2,'forms':['切る'],'readings':['きる'],'pairs':[{'form':'切る','reading':'きる'}],'senses':[{'id':1,'pos':['v5r'],'restrictions':[],'notes':[],'glosses':[{'lang':'eng','text':'to cut','kind':None}]}],'levels':[{'level':'N2'}],'translations':[{'master_sense':1,'source_id':'2','source_sense':0,'glosses':[{'text':'切'}],'review_status':'source_unreviewed'}],'examples':[{}]}])
         self.write(self.version+'/kana/'+shard_name('き'),[[2,'切る','きる','N2']])
         self.write(self.version+'/pos/all.json',[[1,'紙','かみ','N1'],[2,'切る','きる','N2']])
         self.write(self.version+'/pos/verb.json',[[2,'切る','きる','N2']])
@@ -152,18 +152,18 @@ class PublicCatalogTests(unittest.TestCase):
         self.write('manifest.json',self.m)
         entry=self.version+'/entries/1.json'
         rows=pc.read_json(self.root/entry)
-        rows[0]['senses']=[{'id':1,'pos':[],'restrictions':[],'glosses':[{'lang':'eng','text':'a'},{'lang':'eng','text':'b'}]}]
+        rows[0]['senses'].append({'id':2,'pos':[],'restrictions':[],'glosses':[{'lang':'eng','text':'a'},{'lang':'eng','text':'b'}]})
         self.write(entry,rows)
         path=self.version+'/chinese-references.json'
-        candidate={'sense':1,'method':'overlap_review','sharedGlosses':['a','b']}
-        refs=[{'id':1,'references':[{'sourceSense':0,'status':'unmatched','glosses':['参考'],'candidate':candidate}]}]
+        candidate={'sense':2,'method':'overlap_review','sharedGlosses':['a','b']}
+        refs=[{'id':1,'references':[{'sourceSense':1,'status':'unmatched','glosses':['参考'],'candidate':candidate}]}]
         self.write(path,refs)
         self.assertEqual(self.seal(),self.check())
         (self.root/pc.INVENTORY).unlink()
-        candidate['sense']=2;self.write(path,refs)
+        candidate['sense']=3;self.write(path,refs)
         with self.assertRaisesRegex(ValueError,'candidate targets'):self.seal()
-        candidate['sense']=1;self.write(path,refs)
-        rows[0]['senses'][0]['restrictions']=['reading'];self.write(entry,rows)
+        candidate['sense']=2;self.write(path,refs)
+        rows[0]['senses'][1]['restrictions']=['reading'];self.write(entry,rows)
         with self.assertRaisesRegex(ValueError,'candidate targets'):self.seal()
 
     def test_supplement_seal_and_source_fingerprint(self):
@@ -172,13 +172,98 @@ class PublicCatalogTests(unittest.TestCase):
         self.write('manifest.json',self.m)
         rel=self.version+'/entries/1.json'
         row=pc.read_json(self.root/rel)[0]
-        row['senses']=[{'id':2,'pos':[],'restrictions':[],'notes':[],'glosses':[{'lang':'eng','text':'paper','kind':None}]}]
-        row['translations']=[{'master_sense':1,'glosses':[{'text':'纸'}]}]
+        row['senses'].append({'id':2,'pos':[],'restrictions':[],'notes':[],'glosses':[{'lang':'eng','text':'sheet of paper','kind':None}]})
         self.write(rel,[row])
         path=self.version+'/chinese-supplements.json'
-        supplement={'id':1,'sense':2,'sourceHash':cs.source_hash(1,cs.source_of(row,row['senses'][0])),
+        supplement={'id':1,'sense':2,'sourceHash':cs.source_hash(1,cs.source_of(row,row['senses'][1])),
                     'glosses':['纸张'],'source':'JMdict','method':'ai_assisted','reviewStatus':'unreviewed'}
         self.write(path,[supplement]);self.assertEqual(self.seal(),self.check())
         (self.root/pc.INVENTORY).unlink()
         supplement['sourceHash']='0'*64;self.write(path,[supplement])
         with self.assertRaisesRegex(ValueError,'supplement target'):self.seal()
+
+    def test_aligned_chinese_rejects_invalid_target_source_and_text(self):
+        rel=self.version+'/entries/1.json';original=pc.read_json(self.root/rel)[0]
+        cases=[('master_sense',2,'aligned target'),('master_sense',True,'aligned target'),
+               ('source_id','2','source identity'),('source_sense',-1,'source identity'),
+               ('source_sense',True,'source identity'),('glosses',[],'translation text'),
+               ('glosses',[{'text':'  '}],'translation text'),('glosses',[{'text':None}],'translation text')]
+        for field,value,error in cases:
+            with self.subTest(field=field,value=value):
+                row=json.loads(json.dumps(original));row['translations'][0][field]=value
+                self.write(rel,[row])
+                with self.assertRaisesRegex(ValueError,error):self.seal()
+                self.assertFalse((self.root/pc.INVENTORY).exists())
+        row=json.loads(json.dumps(original));row['senses'][0]['restrictions']=[{'type':'stagr','value':'かみ'}]
+        self.write(rel,[row])
+        with self.assertRaisesRegex(ValueError,'aligned target'):self.seal()
+        row=json.loads(json.dumps(original));row['translations'].append(dict(row['translations'][0]))
+        self.write(rel,[row])
+        with self.assertRaisesRegex(ValueError,'duplicate Chinese aligned source'):self.seal()
+
+    def test_distinct_source_senses_can_share_aligned_target(self):
+        rel=self.version+'/entries/1.json';row=pc.read_json(self.root/rel)[0]
+        row['translations'].append({**row['translations'][0],'source_sense':1,'glosses':[{'text':'纸张'}]})
+        self.write(rel,[row])
+        self.assertEqual(self.seal(),self.check())
+
+    def add_revision(self,eid=1):
+        from scripts import chinese_revisions as cr
+        row=pc.read_json(self.root/self.version/'entries'/f'{eid}.json')[0]
+        sense,translation=row['senses'][0],row['translations'][0]
+        revision={'id':eid,'sense':sense['id'],'sourceId':str(eid),'sourceSense':translation['source_sense'],
+                  'sourceHash':cr.source_hash(eid,cr.source_of(row,sense,translation)),
+                  'originalGlosses':[g['text'] for g in translation['glosses']],
+                  'glosses':['修订释义'],'source':'Tomoshi','method':'ai_assisted','reviewStatus':'unreviewed',
+                  'reason':'Clarify the source meaning','evidence':['https://www.edrdg.org/']}
+        self.m.update(chineseRevisionCount=1,chineseRevisionEntryCount=1);self.write('manifest.json',self.m)
+        path=self.version+'/'+cr.FILENAME;self.write(path,[revision])
+        return path,revision
+
+    def test_revision_seal_binds_source_and_original_chinese(self):
+        path,revision=self.add_revision();entry=self.version+'/entries/1.json'
+        original=(self.root/entry).read_bytes()
+        self.assertEqual(self.seal(),self.check());self.assertEqual((self.root/entry).read_bytes(),original)
+        self.write(path,[{**revision,'sourceHash':'0'*64}])
+        with self.assertRaisesRegex(ValueError,'checksum mismatch'):self.check()
+        (self.root/pc.INVENTORY).unlink()
+        with self.assertRaisesRegex(ValueError,'revision target'):self.seal()
+        self.write(path,[revision]);rows=json.loads(original);rows[0]['translations'][0]['glosses']=[{'text':'changed source'}]
+        self.write(entry,rows)
+        with self.assertRaisesRegex(ValueError,'revision target'):self.seal()
+        self.assertFalse((self.root/pc.INVENTORY).exists())
+
+    def test_revision_counts_and_unknown_entry_rejected(self):
+        path,revision=self.add_revision()
+        for count,entries in [(2,1),(1,0)]:
+            with self.subTest(count=count,entries=entries):
+                self.m.update(chineseRevisionCount=count,chineseRevisionEntryCount=entries);self.write('manifest.json',self.m)
+                with self.assertRaisesRegex(ValueError,'revision count mismatch'):self.seal()
+        self.m.update(chineseRevisionCount=1,chineseRevisionEntryCount=1);self.write('manifest.json',self.m)
+        self.write(path,[{**revision,'id':2,'sourceId':'2'}])
+        with self.assertRaisesRegex(ValueError,'revision contains unknown entry'):self.seal()
+
+    def test_revision_manifest_and_required_sidecar(self):
+        path,revision=self.add_revision()
+        valid=dict(self.m)
+        for changes in [{'chineseRevisionCount':True},{'chineseRevisionEntryCount':-1},{'chineseRevisionEntryCount':2}]:
+            with self.subTest(changes=changes):
+                self.write('manifest.json',{**valid,**changes})
+                with self.assertRaisesRegex(ValueError,'invalid Chinese revision counts'):self.seal()
+        missing_pair=dict(valid);del missing_pair['chineseRevisionEntryCount'];self.write('manifest.json',missing_pair)
+        with self.assertRaisesRegex(ValueError,'invalid Chinese revision counts'):self.seal()
+        self.write('manifest.json',valid);(self.root/path).unlink()
+        with self.assertRaisesRegex(ValueError,'missing required catalog files'):self.seal()
+        self.write(path,[revision]);legacy={k:v for k,v in valid.items() if not k.startswith('chineseRevision')}
+        self.write('manifest.json',legacy)
+        with self.assertRaisesRegex(ValueError,'unexpected public file'):self.seal()
+        self.m.update(chineseRevisionCount=0,chineseRevisionEntryCount=0);self.write('manifest.json',self.m);self.write(path,[])
+        self.assertEqual(self.seal(),self.check())
+
+    def test_parallel_worker_validates_revision_source(self):
+        self.add_second_entry();path,revision=self.add_revision(2)
+        self.assertEqual(pc.seal(self.root,self.producer,self.today,workers=2),self.check())
+        (self.root/pc.INVENTORY).unlink();self.write(path,[{**revision,'sourceHash':'0'*64}])
+        with self.assertRaisesRegex(ValueError,'revision target'):
+            pc.seal(self.root,self.producer,self.today,workers=2)
+        self.assertFalse((self.root/pc.INVENTORY).exists())

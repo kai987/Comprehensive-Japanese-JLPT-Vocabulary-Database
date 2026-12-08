@@ -51,6 +51,10 @@ export async function openPublicManifest(base:string):Promise<Manifest>{
   const n=value.chineseSupplementCount,e=value.chineseSupplementEntryCount;
   require(typeof n==='number'&&Number.isSafeInteger(n)&&n>=0&&typeof e==='number'&&Number.isSafeInteger(e)&&e>=0&&e<=n&&e<=Number(value.entries),'中文补充译文数量无效');
  }
+ if('chineseRevisionCount' in value||'chineseRevisionEntryCount' in value){
+  const n=value.chineseRevisionCount,e=value.chineseRevisionEntryCount;
+  require(typeof n==='number'&&Number.isSafeInteger(n)&&n>=0&&typeof e==='number'&&Number.isSafeInteger(e)&&e>=0&&e<=n&&e<=Number(value.entries),'中文修订译文数量无效');
+ }
  const integrityHash=await sha(rawInventory);
  await inventoryCache.get(inventoryKey(base,integrityHash),async()=>inv);
  return {...value,integrityHash} as unknown as Manifest;

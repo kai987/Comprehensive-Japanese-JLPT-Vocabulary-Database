@@ -13,11 +13,13 @@ try:
     from .pos_index import POS_KEYS,entry_groups
     from .chinese_references import FILENAME as REFERENCE_FILE,validate as validate_references
     from .chinese_supplements import FILENAME as SUPPLEMENT_FILE,validate as validate_supplements,validate_entry as validate_supplement_entry
+    from .chinese_revisions import FILENAME as REVISION_FILE,validate as validate_revisions,validate_entry as validate_revision_entry
 except ImportError:
     from kana_index import GROUPS, group_for, shard_name
     from pos_index import POS_KEYS,entry_groups
     from chinese_references import FILENAME as REFERENCE_FILE,validate as validate_references
     from chinese_supplements import FILENAME as SUPPLEMENT_FILE,validate as validate_supplements,validate_entry as validate_supplement_entry
+    from chinese_revisions import FILENAME as REVISION_FILE,validate as validate_revisions,validate_entry as validate_revision_entry
 
 MIN_COUNTS={'entries':200000,'levelCount':7000,'chineseCount':190000,'exampleCount':25000}
 MAX_AGE_DAYS=31
@@ -63,6 +65,9 @@ def manifest(root,today=None):
     if 'chineseSupplementCount' in m or 'chineseSupplementEntryCount' in m:
         n,e=m.get('chineseSupplementCount'),m.get('chineseSupplementEntryCount')
         require(natural(n) and natural(e) and e<=min(n,m['entries']),'invalid Chinese supplement counts')
+    if 'chineseRevisionCount' in m or 'chineseRevisionEntryCount' in m:
+        n,e=m.get('chineseRevisionCount'),m.get('chineseRevisionEntryCount')
+        require(natural(n) and natural(e) and e<=min(n,m['chineseCount']),'invalid Chinese revision counts')
     require(m.get('kanaIndex') is True,'kana index missing')
     counts=m.get('kanaCounts')
     require(isinstance(counts,dict) and set(counts)==set(GROUPS),'invalid kana groups')
@@ -95,6 +100,7 @@ def file_inventory(root,m,*,workers=1):
     pos_files={f'{version}/pos/{g}.json' for g in POS_KEYS}
     reference_files={f'{version}/{REFERENCE_FILE}'} if 'chineseReferenceCount' in m else set()
     if 'chineseSupplementCount' in m:reference_files.add(f'{version}/{SUPPLEMENT_FILE}')
+    if 'chineseRevisionCount' in m:reference_files.add(f'{version}/{REVISION_FILE}')
     for p in sorted(root.rglob('*')):
         rel=p.relative_to(root).as_posix()
         require(not p.is_symlink(),f'symlink not allowed: {rel}')
@@ -127,7 +133,28 @@ def file_inventory(root,m,*,workers=1):
     require(total<=MAX_BYTES,'public catalog exceeds size budget')
     return files
 
-def validate_entry_chunk(root,rels,reference_ids=frozenset(),candidate_targets=None,supplements=None):
+def validate_aligned_translations(entry):
+    """Check existing Chinese links independently of the exporter's alignment."""
+    rows=entry.get('translations',[])
+    require(isinstance(rows,list),'invalid Chinese aligned translations')
+    if not rows:return
+    senses={s['id']:s for s in entry['senses'] if isinstance(s,dict) and natural(s.get('id')) and s['id']>0}
+    seen=set()
+    for row in rows:
+        require(isinstance(row,dict),'invalid Chinese aligned translation')
+        no=row.get('master_sense')
+        require(natural(no) and no>0 and no in senses and not senses[no].get('restrictions'),
+                'Chinese aligned target missing or restricted')
+        sid,source_sense=row.get('source_id'),row.get('source_sense')
+        require(sid==str(entry['id']) and natural(source_sense),'invalid Chinese aligned source identity')
+        key=(sid,source_sense)
+        require(key not in seen,'duplicate Chinese aligned source sense');seen.add(key)
+        glosses=row.get('glosses')
+        require(isinstance(glosses,list) and bool(glosses) and
+                all(isinstance(g,dict) and isinstance(g.get('text'),str) for g in glosses) and
+                any(g['text'].strip() for g in glosses),'invalid Chinese aligned translation text')
+
+def validate_entry_chunk(root,rels,reference_ids=frozenset(),candidate_targets=None,supplements=None,revisions=None):
     """Validate independent entry buckets; return only IDs, POS and counts."""
     entries={};tagged=chinese=examples=reference_only=0
     for rel in rels:
@@ -139,11 +166,13 @@ def validate_entry_chunk(root,rels,reference_ids=frozenset(),candidate_targets=N
             require(natural(eid) and eid>0 and eid%1024==bucket and eid not in entries,'invalid/duplicate entry ID')
             for k in ('forms','readings','pairs','senses'):
                 require(isinstance(r.get(k),list),f'missing entry field: {k}')
+            validate_aligned_translations(r)
             if candidate_targets and eid in candidate_targets:
                 eligible={s['id'] for s in r['senses'] if not s.get('restrictions') and any(g.get('lang')=='eng' for g in s.get('glosses',[]))}
                 reserved={t.get('master_sense') for t in r.get('translations',[])}
                 require(candidate_targets[eid]<=(eligible-reserved),'Chinese candidate targets missing, restricted or already aligned sense')
             if supplements and eid in supplements:validate_supplement_entry(r,supplements[eid])
+            if revisions and eid in revisions:validate_revision_entry(r,revisions[eid])
             entries[eid]=entry_groups(r)
             tagged+=bool(r.get('levels'));chinese+=bool(r.get('translations'));examples+=bool(r.get('examples'))
             reference_only+=eid in reference_ids and not r.get('translations')
@@ -156,6 +185,8 @@ def validate_rows(root,m,files,*,workers=1):
     reference_ids=frozenset(validate_references(references))
     supplements=validate_supplements(read_json(root/version/SUPPLEMENT_FILE)) if 'chineseSupplementCount' in m else {}
     require(sum(map(len,supplements.values()))==m.get('chineseSupplementCount',0) and len(supplements)==m.get('chineseSupplementEntryCount',0),'Chinese supplement count mismatch')
+    revisions=validate_revisions(read_json(root/version/REVISION_FILE)) if 'chineseRevisionCount' in m else {}
+    require(sum(map(len,revisions.values()))==m.get('chineseRevisionCount',0) and len(revisions)==m.get('chineseRevisionEntryCount',0),'Chinese revision count mismatch')
     candidate_targets={row['id']:{ref['candidate']['sense'] for ref in row['references'] if 'candidate' in ref} for row in references if any('candidate' in ref for ref in row['references'])}
     require(sum(map(len,candidate_targets.values()))==m.get('chineseCandidateCount',0),'Chinese candidate count mismatch')
     require(len(reference_ids)==m.get('chineseReferenceCount',0),'Chinese reference count mismatch')
@@ -164,18 +195,19 @@ def validate_rows(root,m,files,*,workers=1):
         # A spawned interpreter receives paths only and independently parses
         # each original JSON shard. Never reuse exporter metadata as evidence.
         with ProcessPoolExecutor(max_workers=1,mp_context=multiprocessing.get_context('spawn')) as pool:
-            future=pool.submit(validate_entry_chunk,root,rels[1::2],reference_ids,candidate_targets,supplements)
-            entries,counts=validate_entry_chunk(root,rels[::2],reference_ids,candidate_targets,supplements)
+            future=pool.submit(validate_entry_chunk,root,rels[1::2],reference_ids,candidate_targets,supplements,revisions)
+            entries,counts=validate_entry_chunk(root,rels[::2],reference_ids,candidate_targets,supplements,revisions)
             other,other_counts=future.result()
         require(entries.keys().isdisjoint(other.keys()),'invalid/duplicate entry ID')
         entries.update(other);del other
         counts=tuple(a+b for a,b in zip(counts,other_counts))
     else:
-        entries,counts=validate_entry_chunk(root,rels,reference_ids,candidate_targets,supplements)
+        entries,counts=validate_entry_chunk(root,rels,reference_ids,candidate_targets,supplements,revisions)
     require(len(entries)==m['entries'],'entry count mismatch')
     require(counts==(m['levelCount'],m['chineseCount'],m['exampleCount'],m.get('chineseReferenceOnlyCount',0)),'entry feature count mismatch')
     require(reference_ids<=entries.keys(),'Chinese reference contains unknown entry')
     require(supplements.keys()<=entries.keys(),'Chinese supplement contains unknown entry')
+    require(revisions.keys()<=entries.keys(),'Chinese revision contains unknown entry')
     covered=set();expected={g:[] for g in POS_KEYS}
     for group in GROUPS:
         rows=read_json(root/version/'kana'/shard_name(group))

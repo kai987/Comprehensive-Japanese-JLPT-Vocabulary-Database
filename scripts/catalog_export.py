@@ -15,6 +15,7 @@ try:
     from .public_tomoshi import open_tomoshi
     from .chinese_references import collect as collect_references,FILENAME as REFERENCE_FILE
     from .chinese_supplements import Supplements,load as load_supplements,DATA as SUPPLEMENT_DATA,FILENAME as SUPPLEMENT_FILE
+    from .chinese_revisions import Revisions,load as load_revisions,DATA as REVISION_DATA,FILENAME as REVISION_FILE
 except ImportError:
     from frequencies import ro, digest
     from chinese import lookup_many as chinese_lookup_many
@@ -25,6 +26,7 @@ except ImportError:
     from public_tomoshi import open_tomoshi
     from chinese_references import collect as collect_references,FILENAME as REFERENCE_FILE
     from chinese_supplements import Supplements,load as load_supplements,DATA as SUPPLEMENT_DATA,FILENAME as SUPPLEMENT_FILE
+    from chinese_revisions import Revisions,load as load_revisions,DATA as REVISION_DATA,FILENAME as REVISION_FILE
 
 def export(master,output,examples=None,tomoshi=None):
     """Whitelist-only public derivative; never accepts exams, frequencies or private scores."""
@@ -86,8 +88,10 @@ def _export(master,output,examples=None,tomoshi=None,*,prepared_chinese=None,ind
             references=collect_references(z,m,stack.enter_context(closing(ro(tomoshi)))) if z is not None else []
             reference_ids={r['id'] for r in references};reference_only=0
             supplements=Supplements(load_supplements()) if z is not None else None
-            version_parts=[md['sha256'],*extra_hashes,'catalog-7-zh-supplements' if z is not None else 'catalog-4-pos']
+            revisions=Revisions(load_revisions()) if z is not None else None
+            version_parts=[md['sha256'],*extra_hashes,'catalog-8-zh-revisions' if z is not None else 'catalog-4-pos']
             if supplements is not None:version_parts.append(digest(SUPPLEMENT_DATA))
+            if revisions is not None:version_parts.append(digest(REVISION_DATA))
             version=hashlib.sha256(js(version_parts).encode()).hexdigest()[:20]
             root=tmp/version; (root/'entries').mkdir(parents=True); (root/'search').mkdir(); (root/'levels').mkdir(); (root/'kana').mkdir()
             future=None
@@ -112,6 +116,7 @@ def _export(master,output,examples=None,tomoshi=None,*,prepared_chinese=None,ind
                         chinese_count+=bool(row['translations'])
                         reference_only+=eid in reference_ids and not row['translations']
                         supplements.match(row)
+                        revisions.match(row)
                     if eid in levels:
                         level=levels[eid];row['levels']=[dict(source='Tomoshi/community',level=level)]
                         level_rows[level].append([eid,(row['forms'] or row['readings'])[0],row['readings'][0]])
@@ -132,6 +137,10 @@ def _export(master,output,examples=None,tomoshi=None,*,prepared_chinese=None,ind
                 (root/SUPPLEMENT_FILE).write_text(js(published),encoding='utf-8')
                 manifest.update(chineseSupplementCount=len(published),chineseSupplementEntryCount=len({r['id'] for r in published}))
                 if any(supplements.skipped.values()):print('Chinese supplements skipped: '+js(dict(supplements.skipped)),file=sys.stderr)
+                revised=revisions.finish()
+                (root/REVISION_FILE).write_text(js(revised),encoding='utf-8')
+                manifest.update(chineseRevisionCount=len(revised),chineseRevisionEntryCount=len({r['id'] for r in revised}))
+                if any(revisions.skipped.values()):print('Chinese revisions skipped: '+js(dict(revisions.skipped)),file=sys.stderr)
             (tmp/'manifest.json').write_text(js(manifest),encoding='utf-8')
         (tmp/'chinese.sqlite').unlink(missing_ok=True)
         size=sum(p.stat().st_size for p in tmp.rglob('*') if p.is_file())
