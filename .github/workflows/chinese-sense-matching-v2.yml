@@ -1,0 +1,47 @@
+name: Real Chinese sense matching v2 audit
+on:
+  push:
+    branches: [experiment/chinese-sense-matching-v2]
+    paths: ['benchmarks/chinese_sense_match_v2.py','benchmarks/chinese-sense-matching-v2.py','benchmarks/test_chinese_sense_match_v2.py','.github/workflows/chinese-sense-matching-v2.yml']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --timeout 30 --retries 2 -r requirements.txt
+      - run: python benchmarks/test_chinese_sense_match_v2.py
+      - uses: actions/cache/restore@v4
+        with:
+          path: ${{ runner.temp }}/catalog-layers/master/24da71592e693d172938738545fc26ada4276b8c59f6cf32c8c9c12c386863db
+          key: public-db-layer-v1-Linux-master-24da71592e693d172938738545fc26ada4276b8c59f6cf32c8c9c12c386863db
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          path: ${{ runner.temp }}/catalog-layers/chinese/7b7c3eebace442d734682aaab67ede6a665cbf55439337cba552051368fd5ea8
+          key: public-db-layer-v1-Linux-chinese-7b7c3eebace442d734682aaab67ede6a665cbf55439337cba552051368fd5ea8
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          path: ${{ runner.temp }}/vocab/tomoshi.db.zst
+          key: tomoshi-v2026-11-16-793d26a8-Linux
+          fail-on-cache-miss: true
+      - name: Verify pinned original archive
+        run: |
+          echo '793d26a8963bff8b4dc39e83190d6f1608449f25aa5a8b5f9163c44e8c39b684  '"$RUNNER_TEMP/vocab/tomoshi.db.zst" | sha256sum -c -
+          zstd -d --force "$RUNNER_TEMP/vocab/tomoshi.db.zst" -o "$RUNNER_TEMP/vocab/tomoshi.db"
+      - name: Evaluate all unmatched senses and positive controls
+        run: python benchmarks/chinese-sense-matching-v2.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: chinese-sense-matching-v2
+          path: ${{ runner.temp }}/matching-v2
+          retention-days: 30
+          if-no-files-found: error
