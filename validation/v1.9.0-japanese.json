@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "release": "1.9.0",
-  "status": "implementation-verified-awaiting-ci-and-deployment",
+  "status": "released-and-verified",
   "date_jst": "2026-12-09",
   "snapshot": "18bcfffb78a3d3d00b2d54280aa9569bceb712dd251e4cf1b0214f03c392df66",
   "local_build": {
@@ -350,8 +350,122 @@
       "definitions": 253958,
       "failures": 0
     },
-    "browser": "Pending existing GitHub Actions browser gates; local Chromium binary unavailable."
+    "browser": {
+      "status": "passed",
+      "source": "v1.9.0-japanese-ci.json",
+      "full_catalog_run": 48120231984,
+      "japanese_checks": 9,
+      "chinese_matching_cases": 10,
+      "page_errors": 0
+    },
+    "consumers": {
+      "n1": {
+        "node_unit_passed": 422,
+        "python_unit_passed": 28,
+        "browser_passed": 422,
+        "browser_skipped": 0,
+        "browser_flaky": 0
+      },
+      "it_daily": {
+        "unit_passed": 350,
+        "browser_passed": 86,
+        "speech_smoke_passed": 4
+      }
+    }
   },
   "scope": "Japanese definitions source availability and publication correctness; no claim of independent human-reviewed sense accuracy. No private sample rows included.",
-  "deployment": null
+  "deployment": {
+    "core": {
+      "status": "verified",
+      "merge_sha": "05dfd883b4e348a01dc4c59ba36ca27826d57a7a",
+      "run_id": 48128197270,
+      "run_attempt": 2,
+      "catalog_version": "111ea95b775894e4ef1e"
+    },
+    "n1": {
+      "status": "verified",
+      "merge_sha": "0c601af1ff0b99844f2ee20d12eeef7b9b4481b7",
+      "merge_tree": "9122c18a50af4e8c304a6f1d6a9eb40e00180974",
+      "run_id": 48129542207,
+      "run_attempt": 1,
+      "manifest_sha256": "e4def40a5aa83f249fcaccfeb8d5f652e2908320e630fe3ff7926ce9ae76d408",
+      "verified_files": 385,
+      "browser_passed": 422
+    },
+    "it_daily": {
+      "status": "verified",
+      "merge_sha": "addb98ba2b52b25ef780fcb9259c214622bcbaa0",
+      "merge_tree": "bd0638bc8cf9b3ba5a772235307594e079bd8bfe",
+      "run_id": 48129553707,
+      "run_attempt": 1,
+      "snapshot_sha256": "baf57fdaad3b24e443c34a31a1faf40178699bce21bdeec93e91c39c0a3233c5",
+      "bilingual_report_hashes_match": true,
+      "dictionary_asset_hashes_match": true,
+      "browser_passed": 86
+    },
+    "evidence": "v1.9.0-japanese-live.json"
+  },
+  "ci": {
+    "status": "passed",
+    "head_sha": "1bdd7a0c6267a14d034402da4a1eda52a99e9523",
+    "runs": [
+      {
+        "id": 48120234380,
+        "name": "SDK performance and historical equivalence",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/48120234380"
+      },
+      {
+        "id": 48120231872,
+        "name": "Catalog memory and browser performance",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/48120231872"
+      },
+      {
+        "id": 48120231866,
+        "name": "Vocabulary web CI",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/48120231866"
+      },
+      {
+        "id": 48120231958,
+        "name": "Verified catalog transport integration",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/48120231958"
+      },
+      {
+        "id": 48120232087,
+        "name": "Public vocabulary Pages",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/48120232087"
+      },
+      {
+        "id": 48120232084,
+        "name": "Vocabulary infrastructure CI",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/48120232084"
+      },
+      {
+        "id": 48120231984,
+        "name": "Production dictionary build equivalence",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/48120231984"
+      }
+    ],
+    "evidence": "v1.9.0-japanese-ci.json"
+  },
+  "completed_at_utc": "2026-12-08T18:32:48.075513+00:00",
+  "evidence_scopes": {
+    "local_build": "Historical local full build; identity differs from CI/Pages but snapshot and content checks match.",
+    "independent_source_audit": "Historical local audit, preserved without rewriting version paths or its file-list hash.",
+    "ci": "Final successful feature-head workflows and independent raw-source audit; see v1.9.0-japanese-ci.json.",
+    "deployment": "Final main workflows, exact online byte verification and production browser checks; see v1.9.0-japanese-live.json."
+  }
 }

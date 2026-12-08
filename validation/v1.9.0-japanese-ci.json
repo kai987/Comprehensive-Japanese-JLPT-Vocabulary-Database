@@ -1,0 +1,525 @@
+{
+  "schema": 1,
+  "checked_at_utc": "2026-12-08T18:23:02.011542+00:00",
+  "repository": "kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database",
+  "pr": 51,
+  "head_sha": "1bdd7a0c6267a14d034402da4a1eda52a99e9523",
+  "status": "all_pr_checks_passed_success_artifact_verified",
+  "ci_runs": [
+    {
+      "id": 48120234380,
+      "name": "SDK performance and historical equivalence",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/48120234380"
+    },
+    {
+      "id": 48120231872,
+      "name": "Catalog memory and browser performance",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/48120231872"
+    },
+    {
+      "id": 48120231866,
+      "name": "Vocabulary web CI",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/48120231866"
+    },
+    {
+      "id": 48120231958,
+      "name": "Verified catalog transport integration",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/48120231958"
+    },
+    {
+      "id": 48120232087,
+      "name": "Public vocabulary Pages",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/48120232087"
+    },
+    {
+      "id": 48120232084,
+      "name": "Vocabulary infrastructure CI",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/48120232084"
+    },
+    {
+      "id": 48120231984,
+      "name": "Production dictionary build equivalence",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/48120231984"
+    }
+  ],
+  "complete_run": {
+    "id": 48120231984,
+    "url": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/48120231984",
+    "job_id": 147668493204,
+    "conclusion": "success",
+    "all_required_steps_success": true
+  },
+  "artifact": {
+    "id": 16196944472,
+    "name": "production-build-comparison",
+    "size_in_bytes": 8542865,
+    "sha256": "0d9567ffa5965dccc06007a428d32c6bce88adc6ede8bc4b9d481b9e26f5c352",
+    "archive_verified": true,
+    "file_count": 38,
+    "safe_extraction": true,
+    "contents": "38 files retained in the linked GitHub Actions artifact; report file hashes listed below."
+  },
+  "production_build": {
+    "equivalent": true,
+    "differences": [],
+    "scope": "exact rows, schemas and public bytes after independently verified Chinese revisions and candidate-policy changes are reversed; actual evidence retained; additional paging files independently proved against retained legacy rows; Japanese files independently checked against pinned original sources, target pairs and editorial records",
+    "build_count": 9,
+    "scenarios": [
+      {
+        "group": "runs",
+        "name": "baseline",
+        "build_seconds": 58.996,
+        "layer_reuse": {
+          "master": false,
+          "examples": false,
+          "chinese": false
+        },
+        "export_cache_reuse": null,
+        "public_summary": {
+          "created": "2026-12-07",
+          "snapshot": "18bcfffb78a3d3d00b2d54280aa9569bceb712dd251e4cf1b0214f03c392df66",
+          "entries": 219427,
+          "version": "0fd932df976523b7c1f0",
+          "files": 1352,
+          "bytes": 352008955
+        },
+        "exact_evidence_matches_uncached": null
+      },
+      {
+        "group": "runs",
+        "name": "candidate",
+        "build_seconds": 118.817,
+        "layer_reuse": {
+          "master": false,
+          "examples": false,
+          "chinese": false
+        },
+        "export_cache_reuse": false,
+        "public_summary": {
+          "created": "2026-12-07",
+          "snapshot": "18bcfffb78a3d3d00b2d54280aa9569bceb712dd251e4cf1b0214f03c392df66",
+          "entries": 219427,
+          "version": "111ea95b775894e4ef1e",
+          "files": 3038,
+          "bytes": 541864007
+        },
+        "exact_evidence_matches_uncached": null
+      },
+      {
+        "group": "layer_cache_scenarios",
+        "name": "seed",
+        "build_seconds": 120.006,
+        "layer_reuse": {
+          "master": false,
+          "examples": false,
+          "chinese": false
+        },
+        "export_cache_reuse": false,
+        "public_summary": {
+          "created": "2026-12-07",
+          "snapshot": "18bcfffb78a3d3d00b2d54280aa9569bceb712dd251e4cf1b0214f03c392df66",
+          "entries": 219427,
+          "version": "111ea95b775894e4ef1e",
+          "files": 3038,
+          "bytes": 541864007
+        },
+        "exact_evidence_matches_uncached": null
+      },
+      {
+        "group": "layer_cache_scenarios",
+        "name": "warm",
+        "build_seconds": 85.762,
+        "layer_reuse": {
+          "master": true,
+          "examples": true,
+          "chinese": true
+        },
+        "export_cache_reuse": false,
+        "public_summary": {
+          "created": "2026-12-07",
+          "snapshot": "18bcfffb78a3d3d00b2d54280aa9569bceb712dd251e4cf1b0214f03c392df66",
+          "entries": 219427,
+          "version": "111ea95b775894e4ef1e",
+          "files": 3038,
+          "bytes": 541864007
+        },
+        "exact_evidence_matches_uncached": null
+      },
+      {
+        "group": "layer_cache_scenarios",
+        "name": "partial",
+        "build_seconds": 93.428,
+        "layer_reuse": {
+          "master": true,
+          "examples": false,
+          "chinese": true
+        },
+        "export_cache_reuse": false,
+        "public_summary": {
+          "created": "2026-12-07",
+          "snapshot": "18bcfffb78a3d3d00b2d54280aa9569bceb712dd251e4cf1b0214f03c392df66",
+          "entries": 219427,
+          "version": "111ea95b775894e4ef1e",
+          "files": 3038,
+          "bytes": 541864007
+        },
+        "exact_evidence_matches_uncached": null
+      },
+      {
+        "group": "export_cache_scenarios",
+        "name": "seed",
+        "build_seconds": 87.381,
+        "layer_reuse": {
+          "master": true,
+          "examples": true,
+          "chinese": true
+        },
+        "export_cache_reuse": false,
+        "public_summary": {
+          "created": "2026-12-07",
+          "snapshot": "18bcfffb78a3d3d00b2d54280aa9569bceb712dd251e4cf1b0214f03c392df66",
+          "entries": 219427,
+          "version": "111ea95b775894e4ef1e",
+          "files": 3038,
+          "bytes": 541864007
+        },
+        "exact_evidence_matches_uncached": true
+      },
+      {
+        "group": "export_cache_scenarios",
+        "name": "warm",
+        "build_seconds": 71.259,
+        "layer_reuse": {
+          "master": true,
+          "examples": true,
+          "chinese": true
+        },
+        "export_cache_reuse": true,
+        "public_summary": {
+          "created": "2026-12-07",
+          "snapshot": "18bcfffb78a3d3d00b2d54280aa9569bceb712dd251e4cf1b0214f03c392df66",
+          "entries": 219427,
+          "version": "111ea95b775894e4ef1e",
+          "files": 3038,
+          "bytes": 541864007
+        },
+        "exact_evidence_matches_uncached": true
+      },
+      {
+        "group": "export_cache_scenarios",
+        "name": "missing",
+        "build_seconds": 87.901,
+        "layer_reuse": {
+          "master": true,
+          "examples": true,
+          "chinese": true
+        },
+        "export_cache_reuse": false,
+        "public_summary": {
+          "created": "2026-12-07",
+          "snapshot": "18bcfffb78a3d3d00b2d54280aa9569bceb712dd251e4cf1b0214f03c392df66",
+          "entries": 219427,
+          "version": "111ea95b775894e4ef1e",
+          "files": 3038,
+          "bytes": 541864007
+        },
+        "exact_evidence_matches_uncached": true
+      },
+      {
+        "group": "export_cache_scenarios",
+        "name": "corrupt",
+        "build_seconds": 87.421,
+        "layer_reuse": {
+          "master": true,
+          "examples": true,
+          "chinese": true
+        },
+        "export_cache_reuse": false,
+        "public_summary": {
+          "created": "2026-12-07",
+          "snapshot": "18bcfffb78a3d3d00b2d54280aa9569bceb712dd251e4cf1b0214f03c392df66",
+          "entries": 219427,
+          "version": "111ea95b775894e4ef1e",
+          "files": 3038,
+          "bytes": 541864007
+        },
+        "exact_evidence_matches_uncached": true
+      }
+    ],
+    "normalized_evidence_sha256": "4577dca3e2e6705966521899caefab680cbf60f0296287e39e81de7fd6c73e3e",
+    "export_cache_all_exact_evidence_matches_uncached": true
+  },
+  "japanese_source_audit": {
+    "file_count": 258,
+    "bytes": 139464256,
+    "files_sha256": "5aeec567727c80245f39abdf50baaec5d09da02ed67b722cec77205d0316392c",
+    "counts": {
+      "entry": 68090,
+      "definition": 253958,
+      "candidate": 62537,
+      "supplement": 7,
+      "reviewed": 0
+    },
+    "core_entries_checked": 219427,
+    "source_records_checked": 150123,
+    "source_records_sha256": "72763ba9ed7b268fad8a8273912a4c8bcd7d4e2a2a2252061692afa917fdee3c",
+    "credits_sha256": "fbdcbb1041e14303f8b94da30dababca17d412721a4c3391e8a4e25fee31841f",
+    "editorial_registry": {
+      "bytes": 2560,
+      "sha256": "eeffe1c203aef6f0286e210b256b8e7ceb5d0ebda2a3908c87d17024e1eacc5e"
+    },
+    "raw_source_provenance": [
+      {
+        "id": "verb_handbook",
+        "version": "2023-12-04",
+        "filename": "handbook-xml.zip",
+        "url": "https://repository.ninjal.ac.jp/record/2000145/files/xml.zip",
+        "bytes": 2469130,
+        "sha256": "0de03462b7ec86d3e934c70931172cd69b107cb8e42394afefff28a50130d4d9"
+      },
+      {
+        "id": "wordnet",
+        "version": "2.1",
+        "filename": "wordnet-2.1.tar.xz",
+        "url": "https://github.com/bond-lab/wnja/releases/download/v2.1/wnja-2.1.tar.xz",
+        "bytes": 4563920,
+        "sha256": "e6f141db243a78c729f5ef29a0dd2bdf434087dae170ad49b01034f19d9ff584"
+      },
+      {
+        "id": "wordnet_english",
+        "version": "2.0",
+        "filename": "omw-en-2.0.tar.xz",
+        "url": "https://github.com/omwn/omw-data/releases/download/v2.0/omw-en-2.0.tar.xz",
+        "bytes": 11288332,
+        "sha256": "0e09dfb7f096bc3f10b9de68ffecf13839fa22ae46fd9b227cec890d204ca1dc"
+      }
+    ],
+    "raw_source_provenance_sha256": "99992de26dd0edcbc3660d4a172c68893be6bf0092e9c60d333915a6fa091826"
+  },
+  "browser_checks": {
+    "japanese": {
+      "scope": "Built Chromium UI against the full sealed catalog; final 503 fault case deliberately intercepts only the Japanese bucket.",
+      "catalog": {
+        "version": "111ea95b775894e4ef1e",
+        "snapshot": "18bcfffb78a3d3d00b2d54280aa9569bceb712dd251e4cf1b0214f03c392df66",
+        "entries": 219427,
+        "japaneseEntryCount": 68090,
+        "japaneseDefinitionCount": 253958
+      },
+      "kamaeru": {
+        "id": 1279700,
+        "supplements": 7,
+        "humanReviewed": 0
+      },
+      "referenceEntry": 1000660,
+      "missingEntry": 1033940,
+      "checks": [
+        "exact source-bound Japanese text",
+        "unreviewed provenance",
+        "three display languages",
+        "no requests during language switching",
+        "study database names and versions unchanged",
+        "mobile layout",
+        "references outside formal senses",
+        "missing fallback",
+        "optional-sidecar failure fallback"
+      ],
+      "browser": "153.0.8010.12",
+      "pageErrors": []
+    },
+    "chinese_reference": {
+      "report": "chinese-reference-layout.json",
+      "mobile_no_overflow": true,
+      "original_century_and_era_preserved": true,
+      "matching_case_count": 10,
+      "page_errors": [],
+      "note": "Expected negative conditions, including candidate_in_sense_1=false and reference_before_english=false, are preserved in the original report."
+    },
+    "dictionary_navigation": {
+      "checks": {
+        "selected_entry_url_and_reload": true,
+        "back_forward_restores_view": true,
+        "filters_and_page_round_trip": true,
+        "same_document_handoff_verified": true,
+        "changed_handoff_rejected": true,
+        "same_document_review_home": true,
+        "mobile_direct_entry_revealed": true
+      },
+      "page_errors": []
+    },
+    "study_reliability": {
+      "case_count": 4,
+      "page_errors": [],
+      "lifecycle_scope": "Synthetic lifecycle only: explicitly dispatched window focus after another tab adds a card, and document visibilitychange after another tab rates it. Both documents remain visible under Playwright focus emulation. Event counters, application DOM, and real shared IndexedDB writes are checked; native OS/browser tab activation is not measured."
+    },
+    "study_scheduling": {
+      "card_counts": [
+        250,
+        1000,
+        2000
+      ],
+      "schedules_and_due_order_equal": true,
+      "scope": "Same-process Node function elapsed-time comparison of CPU-bound computation (performance.now, not process CPU accounting) with synthetic valid histories. Existing loadCards validation is represented by parseBackup (same record/replay, plus duplicate-key validation); old next and render replay complete schedules. The new panel-local session rereads injected raw records and reuses validated unchanged schedules. IndexedDB I/O, structured-clone transfer, DOM, and network are excluded. Browser correctness is separately checked by benchmarks/study-reliability.mjs."
+    },
+    "paged_browser": {
+      "case_count": 6,
+      "cases": [
+        "default-n1-a",
+        "n1-all",
+        "all-all",
+        "detail-supplement",
+        "detail-revised",
+        "detail-candidate"
+      ],
+      "all_decoded_bytes_below_capability_disabled_model": true,
+      "page_errors": [],
+      "scope": "Actual built Chromium UI and full sealed catalog on the supplied localhost/CI server. Each case has a fresh browser context and worker cache; server/OS caches are not reset. One observation per route, not WAN latency or a statistical speed claim. No data interception or API fixture is used."
+    }
+  },
+  "report_files": [
+    {
+      "path": "chinese-source-screening.json",
+      "bytes": 1195,
+      "sha256": "69dd457e2be0543ed568d7c8ebbff899038167eac709c91814d7947067600cc7"
+    },
+    {
+      "path": "chinese-reference-layout.json",
+      "bytes": 2599,
+      "sha256": "624a7d331e53a16494813e5e1fcc6f87e5fb95095d32eaf0531c28c0fcc65850"
+    },
+    {
+      "path": "chinese-translation-queue.json",
+      "bytes": 1401,
+      "sha256": "c8e22de742cee13e78737db52fc60f4afbaf65f4cc7171ce10eb9796d43714b2"
+    },
+    {
+      "path": "dictionary-navigation.json",
+      "bytes": 597,
+      "sha256": "1e990e34f89c25ef334e35023d20fea7393f009cf63292ff05cfb9400afed36e"
+    },
+    {
+      "path": "full-build-evidence.json",
+      "bytes": 2953189,
+      "sha256": "4577dca3e2e6705966521899caefab680cbf60f0296287e39e81de7fd6c73e3e"
+    },
+    {
+      "path": "full-build.json",
+      "bytes": 1338827,
+      "sha256": "584df941da2f6eccf25d0115c6390c521e346a76d5c0462d575d56d5d3b49ae5"
+    },
+    {
+      "path": "japanese-definitions.json",
+      "bytes": 906,
+      "sha256": "cf1a0cf79c99e0e1839334943fa8aa198e8e1f8d100d99dc2835a37f30ae0110"
+    },
+    {
+      "path": "paged-browser-performance.json",
+      "bytes": 25048,
+      "sha256": "8c64612f2da387f16706176606bc4bc5c6e0bc47b62c8b46813c135816d7740e"
+    },
+    {
+      "path": "source-pair.json",
+      "bytes": 372,
+      "sha256": "45261e29c3400ca3023059840bc5bec8a4844d33986ad982821b27eb4e67ed4d"
+    },
+    {
+      "path": "study-reliability.json",
+      "bytes": 5915,
+      "sha256": "b1c51773b13f7fb905ccdb2d6ee4dffd1006bc9ef987d4b7be20a569b442404c"
+    },
+    {
+      "path": "study-scheduling.json",
+      "bytes": 4140,
+      "sha256": "b0a5d795d55b3d4bbefdc3bce09ad3820855a92e14863a27584330b0ae881d6d"
+    }
+  ],
+  "deployment_separate_from_pr_ci": {
+    "merge_sha": "05dfd883b4e348a01dc4c59ba36ca27826d57a7a",
+    "pages_run_id": 48128197270,
+    "attempt_1": {
+      "catalog": "success",
+      "frontend": "success",
+      "assembled_site_integrity": "success",
+      "deploy": "failure",
+      "reason": "deploy-pages@v4 did not see freshly uploaded github-pages-1 although preceding named artifact metadata check succeeded; API subsequently returned all 3 artifacts",
+      "pages_artifact_id": 16197909634,
+      "pages_artifact_sha256": "3f7b980e6bd8edecaac0d31fe920218350e79012095d9721320e05ce24660837"
+    },
+    "final": {
+      "run": {
+        "id": 48128197270,
+        "head_sha": "05dfd883b4e348a01dc4c59ba36ca27826d57a7a",
+        "run_attempt": 2,
+        "status": "completed",
+        "conclusion": "success",
+        "html_url": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/48128197270",
+        "updated_at": "2026-12-08T18:21:57Z"
+      },
+      "jobs": [
+        {
+          "id": 147700364177,
+          "name": "deploy",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 147700366802,
+          "name": "validate",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "id": 147700368891,
+          "name": "catalog",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 147700477073,
+          "name": "frontend",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "artifact": {
+        "id": 16198791784,
+        "name": "github-pages-2",
+        "size_in_bytes": 119936905,
+        "url": "https://api.github.com/repos/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/artifacts/16198791784",
+        "archive_download_url": "https://api.github.com/repos/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/artifacts/16198791784/zip",
+        "expired": false,
+        "created_at": "2026-12-08T18:21:41Z",
+        "expires_at": "2026-12-09T18:21:32Z",
+        "updated_at": "2026-12-08T18:21:41Z",
+        "digest": "sha256:f0e9462a3c4502593512a920c1ded6ecc4f6833258b062767261a98b7997bb51",
+        "workflow_run": {
+          "id": 48128197270,
+          "repository_id": 1486475376,
+          "head_repository_id": 1486475376,
+          "head_branch": "main",
+          "head_sha": "05dfd883b4e348a01dc4c59ba36ca27826d57a7a"
+        }
+      },
+      "live_verification": {
+        "status": "passed",
+        "evidence": "v1.9.0-japanese-live.json",
+        "section": "core",
+        "workflow_result_distinct_from_live_checks": true
+      }
+    }
+  }
+}

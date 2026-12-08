@@ -1,0 +1,638 @@
+{
+  "core": {
+    "status": "passed",
+    "startedAt": "2026-12-08T18:22:38.554Z",
+    "baseUrl": "https://kai987.github.io/Comprehensive-Japanese-JLPT-Vocabulary-Database/",
+    "mode": "live-read-only",
+    "sdkVersion": "1.1.0",
+    "expected": {
+      "snapshot": "18bcfffb78a3d3d00b2d54280aa9569bceb712dd251e4cf1b0214f03c392df66",
+      "version": "bfb0f1beb92031841665",
+      "counts": {
+        "entries": 219427,
+        "japaneseIndex": 1,
+        "japaneseBucketCount": 256,
+        "japaneseEntryCount": 68090,
+        "japaneseDefinitionCount": 253958,
+        "japaneseCandidateCount": 62537,
+        "japaneseSupplementCount": 7,
+        "japaneseReviewedCount": 0
+      },
+      "sourceIds": [
+        "jmdict_ja_supplement",
+        "verb_handbook",
+        "wordnet",
+        "wordnet_english"
+      ],
+      "senseIds": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "localSourceLock": {
+        "sha256": "cd693f10d6acca230b6a76009342f9156c9934701b5999dbaaf8b0c9431ef338",
+        "cachedFilesVerified": true,
+        "files": [
+          {
+            "id": "wordnet",
+            "filename": "wordnet-2.1.tar.xz",
+            "bytes": 4563920,
+            "sha256": "e6f141db243a78c729f5ef29a0dd2bdf434087dae170ad49b01034f19d9ff584"
+          },
+          {
+            "id": "wordnet_english",
+            "filename": "omw-en-2.0.tar.xz",
+            "bytes": 11288332,
+            "sha256": "0e09dfb7f096bc3f10b9de68ffecf13839fa22ae46fd9b227cec890d204ca1dc"
+          },
+          {
+            "id": "verb_handbook",
+            "filename": "handbook-xml.zip",
+            "bytes": 2469130,
+            "sha256": "0de03462b7ec86d3e934c70931172cd69b107cb8e42394afefff28a50130d4d9"
+          }
+        ]
+      },
+      "sdkFiles": [
+        {
+          "name": "client.d.mts",
+          "bytes": 3611,
+          "sha256": "3ffec22be393ff0d0ef54517f13d2322587cc3bad483341bf11c01ca804d5cfd"
+        },
+        {
+          "name": "client.mjs",
+          "bytes": 26587,
+          "sha256": "7d4d447436e7375a6e52543b33ba50a8a59fb779e25b7801751bc611e7fccc38"
+        },
+        {
+          "name": "context-data.mjs",
+          "bytes": 13536,
+          "sha256": "bfd08fafedced2974efd7e4ed625d67d7c71695bf79f8e5ba459001197ba8169"
+        },
+        {
+          "name": "extension-data.mjs",
+          "bytes": 18471,
+          "sha256": "0e5efea0669ceccf648f186d4815448d0c59ae1978a5f50ae32a21828b0ab898"
+        },
+        {
+          "name": "lexical.d.mts",
+          "bytes": 2350,
+          "sha256": "5fc8703879920e54086439690e8dce395ce4a302973989dd09024eba38e7d829"
+        },
+        {
+          "name": "lexical.mjs",
+          "bytes": 9477,
+          "sha256": "3ce5dfe5bdb3b26a07b252da9558d51bfbc52f1a54863855976a0b8a0a8a3347"
+        }
+      ]
+    },
+    "live": {
+      "version": "111ea95b775894e4ef1e",
+      "snapshot": "18bcfffb78a3d3d00b2d54280aa9569bceb712dd251e4cf1b0214f03c392df66",
+      "counts": {
+        "entries": 219427,
+        "japaneseIndex": 1,
+        "japaneseBucketCount": 256,
+        "japaneseEntryCount": 68090,
+        "japaneseDefinitionCount": 253958,
+        "japaneseCandidateCount": 62537,
+        "japaneseSupplementCount": 7,
+        "japaneseReviewedCount": 0
+      }
+    },
+    "sameSnapshot": true,
+    "countPolicy": "Strict comparison with the local baseline; snapshot matches.",
+    "catalogRequests": [
+      "data/manifest.json",
+      "data/catalog-integrity.json",
+      "data/111ea95b775894e4ef1e/entries/724.json",
+      "data/111ea95b775894e4ef1e/japanese/index.json",
+      "data/111ea95b775894e4ef1e/japanese/sources.json",
+      "data/111ea95b775894e4ef1e/japanese/entries/212.json"
+    ],
+    "entry": {
+      "id": 1279700,
+      "japaneseStatus": "available",
+      "definitionCount": 7,
+      "senses": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "statuses": [
+        "supplement"
+      ],
+      "methods": [
+        "ai_assisted"
+      ],
+      "reviewStatuses": [
+        "unreviewed"
+      ],
+      "sourceAndTargetHashesVerified": true,
+      "actualPairScopesVerified": true,
+      "coreUnchangedByJapanese": true,
+      "coreMatchesLocalBaseline": true,
+      "englishMatchesLocalBaseline": true,
+      "coreSenseCount": 18,
+      "englishSenseCount": 7,
+      "englishGlossCount": 22
+    },
+    "sourceCredits": [
+      {
+        "id": "jmdict_ja_supplement",
+        "version": "1",
+        "license": "CC BY-SA 4.0",
+        "licenseTextSha256": "3652c98c7dad26843bc2c378bffc8aa12e1aeee384e82f82cfffc6dc62213d4a",
+        "attributionSha256": "01b57078db5964ba2ce50cf8115d25ae5c145f80396bb791092a6f25be6c8333",
+        "completeRecordMatchesBaseline": true
+      },
+      {
+        "id": "verb_handbook",
+        "version": "2023-12-04",
+        "license": "CC-BY-SA-4.0",
+        "licenseTextSha256": "85ea8238a4dcb76d332383463156dee64d7078402e03f172c2c5a7205d7bfefa",
+        "attributionSha256": "9f1c26fc15743d834050f11847a86a6da573cc8d453c502af6049878e270bc17",
+        "completeRecordMatchesBaseline": true
+      },
+      {
+        "id": "wordnet",
+        "version": "2.1",
+        "license": "Japanese WordNet License",
+        "licenseTextSha256": "6db402a0e02a4f28313d5e49af791ba1a1a80f70c175ac3310aeefd3c3e8c761",
+        "attributionSha256": "58b957988cc33ab949311d387744f41405b39bfc3544814b461abe47d49ac777",
+        "completeRecordMatchesBaseline": true
+      },
+      {
+        "id": "wordnet_english",
+        "version": "2.0",
+        "license": "Princeton WordNet 3.0 License",
+        "licenseTextSha256": "7731175a77952e259390b496fab905e57118b8d19ad3a8383c67eee724ff443f",
+        "attributionSha256": "7f542a4e421b78788fa8d37615315d7eceaa207d319aefcb10ca2e38e72470e6",
+        "completeRecordMatchesBaseline": true
+      }
+    ],
+    "manifestInventoryAndJapaneseIndexVerified": true,
+    "sdkFiles": [
+      {
+        "name": "client.d.mts",
+        "bytes": 3611,
+        "sha256": "3ffec22be393ff0d0ef54517f13d2322587cc3bad483341bf11c01ca804d5cfd",
+        "exactMatch": true
+      },
+      {
+        "name": "client.mjs",
+        "bytes": 26587,
+        "sha256": "7d4d447436e7375a6e52543b33ba50a8a59fb779e25b7801751bc611e7fccc38",
+        "exactMatch": true
+      },
+      {
+        "name": "context-data.mjs",
+        "bytes": 13536,
+        "sha256": "bfd08fafedced2974efd7e4ed625d67d7c71695bf79f8e5ba459001197ba8169",
+        "exactMatch": true
+      },
+      {
+        "name": "extension-data.mjs",
+        "bytes": 18471,
+        "sha256": "0e5efea0669ceccf648f186d4815448d0c59ae1978a5f50ae32a21828b0ab898",
+        "exactMatch": true
+      },
+      {
+        "name": "lexical.d.mts",
+        "bytes": 2350,
+        "sha256": "5fc8703879920e54086439690e8dce395ce4a302973989dd09024eba38e7d829",
+        "exactMatch": true
+      },
+      {
+        "name": "lexical.mjs",
+        "bytes": 9477,
+        "sha256": "3ce5dfe5bdb3b26a07b252da9558d51bfbc52f1a54863855976a0b8a0a8a3347",
+        "exactMatch": true
+      }
+    ],
+    "message": "Single-entry live verification passed; all 6 served SDK files match the trusted local revision.",
+    "finishedAt": "2026-12-08T18:22:51.088Z",
+    "browser": {
+      "site": "https://kai987.github.io/Comprehensive-Japanese-JLPT-Vocabulary-Database/?entry=1279700",
+      "status": "passed",
+      "scope": "Read-only production Chrome UI inspection and language preference switching; no review cards or learning records changed.",
+      "japaneseDefaultSelected": true,
+      "unreviewedAiSupplementLabels": 7,
+      "chineseSwitch": true,
+      "englishSwitch": true,
+      "restoredJapanese": true,
+      "originalExampleLinksPresent": true,
+      "consoleObservations": {
+        "listenerChannelErrors": 2,
+        "message": "A listener indicated an asynchronous response by returning true, but the message channel closed before a response was received",
+        "attribution": "Unattributed browser messaging errors; all observed UI operations passed. CI browser reports separately record zero pageErrors."
+      }
+    }
+  },
+  "n1": {
+    "repository": "kai987/Japanese-N1-Immersive-Sparring-Partner",
+    "status": "published_and_independently_verified",
+    "mergeCommit": "0c601af1ff0b99844f2ee20d12eeef7b9b4481b7",
+    "mergeParents": [
+      "0813f92d0248a84b3b8786c093075453bf54b983",
+      "d1177b1297324d1d96bcd92a96cc61616e761819"
+    ],
+    "mergeTree": "9122c18a50af4e8c304a6f1d6a9eb40e00180974",
+    "matchesLocallyValidatedTree": true,
+    "run": {
+      "id": 48129542207,
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "0c601af1ff0b99844f2ee20d12eeef7b9b4481b7",
+      "run_attempt": 1,
+      "head_branch": "main",
+      "event": "push",
+      "html_url": "https://github.com/kai987/Japanese-N1-Immersive-Sparring-Partner/actions/runs/48129542207"
+    },
+    "observedAt": "2026-12-08T18:28:57.914834+00:00",
+    "mainAfterLiveVerification": "0c601af1ff0b99844f2ee20d12eeef7b9b4481b7",
+    "browserSummary": {
+      "tests": 422,
+      "passed": 422,
+      "unexpected": 0,
+      "flaky": 0,
+      "skipped": 0,
+      "shards": [
+        {
+          "jobId": 147702468433,
+          "name": "browser (1)",
+          "conclusion": "success",
+          "lines": [
+            "2026-12-08T18:25:55.1838181Z Tests: 71; passed/expected: 71; unexpected: 0; flaky: 0; skipped: 0; elapsed: 51.0s."
+          ]
+        },
+        {
+          "jobId": 147702468421,
+          "name": "browser (2)",
+          "conclusion": "success",
+          "lines": [
+            "2026-12-08T18:26:12.4232591Z Tests: 71; passed/expected: 71; unexpected: 0; flaky: 0; skipped: 0; elapsed: 84.5s."
+          ]
+        },
+        {
+          "jobId": 147702468461,
+          "name": "browser (3)",
+          "conclusion": "success",
+          "lines": [
+            "2026-12-08T18:25:52.4395781Z Tests: 70; passed/expected: 70; unexpected: 0; flaky: 0; skipped: 0; elapsed: 57.8s."
+          ]
+        },
+        {
+          "jobId": 147702468367,
+          "name": "browser (4)",
+          "conclusion": "success",
+          "lines": [
+            "2026-12-08T18:26:13.9705492Z Tests: 70; passed/expected: 70; unexpected: 0; flaky: 0; skipped: 0; elapsed: 91.1s."
+          ]
+        },
+        {
+          "jobId": 147702468794,
+          "name": "browser (5)",
+          "conclusion": "success",
+          "lines": [
+            "2026-12-08T18:26:19.8572079Z Tests: 70; passed/expected: 70; unexpected: 0; flaky: 0; skipped: 0; elapsed: 85.6s."
+          ]
+        },
+        {
+          "jobId": 147702469604,
+          "name": "browser (6)",
+          "conclusion": "success",
+          "lines": [
+            "2026-12-08T18:26:14.2639139Z Tests: 70; passed/expected: 70; unexpected: 0; flaky: 0; skipped: 0; elapsed: 89.1s."
+          ],
+          "japaneseTestCases": [
+            "2026-12-08T18:25:58.0687086Z [58/70] tests/shared-japanese.spec.ts:4:1 › Japanese explanations are scoped, attributed, switchable and preserve the source lesson and handoff",
+            "2026-12-08T18:25:58.5602285Z [59/70] tests/shared-japanese.spec.ts:38:49 › Japanese missing retains core Chinese and English definitions",
+            "2026-12-08T18:25:59.7288651Z [60/70] tests/shared-japanese.spec.ts:38:49 › Japanese error retains core Chinese and English definitions"
+          ]
+        }
+      ]
+    },
+    "ciLiveVerificationLog": [
+      "2026-12-08T18:26:44.0084739Z {\"status\":\"published_release_verified\",\"manifestSha256\":\"e4def40a5aa83f249fcaccfeb8d5f652e2908320e630fe3ff7926ce9ae76d408\",\"verifiedFiles\":385,\"latestDate\":\"2026-12-06\",\"targetDate\":\"2026-12-06\"}"
+    ],
+    "liveUrl": "https://kai987.github.io/Japanese-N1-Immersive-Sparring-Partner/",
+    "ciRerunsPerformed": 0,
+    "jobs": [
+      {
+        "id": 147701677747,
+        "name": "build",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 147702468367,
+        "name": "browser (4)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 147702468421,
+        "name": "browser (2)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 147702468433,
+        "name": "browser (1)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 147702468461,
+        "name": "browser (3)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 147702468794,
+        "name": "browser (5)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 147702469604,
+        "name": "browser (6)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 147703987518,
+        "name": "deploy",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 147704254463,
+        "name": "performance",
+        "status": "completed",
+        "conclusion": "skipped"
+      },
+      {
+        "id": 147704254677,
+        "name": "performance_storage",
+        "status": "completed",
+        "conclusion": "skipped"
+      }
+    ],
+    "artifact": {
+      "runId": 48129542207,
+      "runAttempt": 1,
+      "commit": "0c601af1ff0b99844f2ee20d12eeef7b9b4481b7",
+      "artifactId": 16198492851,
+      "artifactName": "n1-deployment-verification",
+      "archiveSha256": "20d6a219b402a707c6d714a3716124457287129d49356b9a49dce587135bf812",
+      "archiveBytes": 29243,
+      "manifestSha256": "e4def40a5aa83f249fcaccfeb8d5f652e2908320e630fe3ff7926ce9ae76d408",
+      "manifestBytes": 89961,
+      "manifestFileCount": 385,
+      "latestDate": "2026-12-06",
+      "studySnapshotCommit": "f850711049dc0609110756d877d341ffc2e2ce0a",
+      "studySnapshotCommitMeaning": "Pinned upstream lesson snapshot, not N1 release commit",
+      "entryPoints": [
+        "assets/index-CNw6w5eu.js"
+      ]
+    },
+    "independentLiveVerification": {
+      "status": "published_release_verified",
+      "manifestSha256": "e4def40a5aa83f249fcaccfeb8d5f652e2908320e630fe3ff7926ce9ae76d408",
+      "verifiedFiles": 385,
+      "latestDate": "2026-12-06",
+      "targetDate": "2026-12-06",
+      "exitCode": 0,
+      "durationSeconds": 28.99,
+      "attempt": 2,
+      "manifestRunId": 48129542207,
+      "releaseCommit": "0c601af1ff0b99844f2ee20d12eeef7b9b4481b7",
+      "verifier": "scripts/verify-deployment.mjs with the n1-release.json retained by this exact main run and its locked .github/n1-sync-request.json"
+    },
+    "independentFirstAttempt": {
+      "exitCode": 1,
+      "issue": "HTTP 503 retrieving n1-release.json; second identical read-only command succeeded"
+    },
+    "productionBrowser": {
+      "site": "https://kai987.github.io/Japanese-N1-Immersive-Sparring-Partner/",
+      "status": "passed",
+      "scope": "Production Chrome UI; manual dictionary lookup and language switching only. No learning-state, review or notebook write actions taken.",
+      "term": "構える",
+      "reading": "かまえる",
+      "entry_id": 1279700,
+      "japaneseDefaultSelected": true,
+      "unreviewedAiSupplementLabels": 7,
+      "originalExamplesPresent": true,
+      "sourceLinksPresent": true,
+      "chineseSwitch": true,
+      "englishSwitch": true,
+      "restoredJapanese": true,
+      "fullDictionaryLink": "https://kai987.github.io/Comprehensive-Japanese-JLPT-Vocabulary-Database/?entry=1279700",
+      "learningHandoffLinkPresent": true
+    }
+  },
+  "it_daily": {
+    "observedAt": "2026-12-08T18:29:31.503Z",
+    "repository": "kai987/japan-it-ai-daily",
+    "pr": 51,
+    "featureHead": "65445e35308405d673511a0d46da7aef7e2a6c34",
+    "releaseCommit": "addb98ba2b52b25ef780fcb9259c214622bcbaa0",
+    "releaseTree": "bd0638bc8cf9b3ba5a772235307594e079bd8bfe",
+    "website": "https://kai987.github.io/japan-it-ai-daily/",
+    "workflow": {
+      "observedAt": "2026-12-08T18:29:17.666Z",
+      "repository": "kai987/japan-it-ai-daily",
+      "runId": 48129553707,
+      "url": "https://github.com/kai987/japan-it-ai-daily/actions/runs/48129553707",
+      "status": "completed",
+      "conclusion": "success",
+      "event": "push",
+      "headBranch": "main",
+      "headSha": "addb98ba2b52b25ef780fcb9259c214622bcbaa0",
+      "tree": "bd0638bc8cf9b3ba5a772235307594e079bd8bfe",
+      "runAttempt": 1,
+      "buildJob": {
+        "id": 147701717132,
+        "url": "https://github.com/kai987/japan-it-ai-daily/actions/runs/48129553707/job/147701717132",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      "deployJob": {
+        "id": 147704419939,
+        "url": "https://github.com/kai987/japan-it-ai-daily/actions/runs/48129553707/job/147704419939",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      "publicationVerificationStep": {
+        "name": "Verify published snapshot and bilingual report bytes",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 5
+      },
+      "productionBuildTests": {
+        "unitFiles": 38,
+        "unitTests": 350,
+        "speechSmoke": 4,
+        "browserTests": 86,
+        "logLines": [
+          "2026-12-08T18:24:17.6913663Z  Test Files  38 passed (38)",
+          "2026-12-08T18:24:17.6915030Z       Tests  350 passed (350)",
+          "2026-12-08T18:25:21.1979884Z   4 passed (3.9s)",
+          "2026-12-08T18:26:48.5693956Z   86 passed (1.4m)"
+        ]
+      },
+      "publicationVerificationLog": [
+        "2026-12-08T18:28:04.6728916Z Published release verified: addb98ba2b52b25ef780fcb9259c214622bcbaa0 / 2026-12-08; snapshot and both report hashes match (attempt 1/8)."
+      ],
+      "artifacts": [
+        {
+          "id": 16198564888,
+          "name": "learning-ui-verification",
+          "sizeInBytes": 3482526,
+          "digest": "sha256:48f37b31222a8e2830a7735b8ae1ba738928303c505b7bb4f3d7895ecde78e28",
+          "headSha": "addb98ba2b52b25ef780fcb9259c214622bcbaa0"
+        },
+        {
+          "id": 16198393221,
+          "name": "github-pages",
+          "sizeInBytes": 30647402,
+          "digest": "sha256:219ff79d871a14c5e1bd18760a1037563990e36f7f42d99e4423d7c32f0d1e86",
+          "headSha": "addb98ba2b52b25ef780fcb9259c214622bcbaa0"
+        },
+        {
+          "id": 16197579470,
+          "name": "it-study-snapshot",
+          "sizeInBytes": 1935806,
+          "digest": "sha256:fd45f774e9d94d80ec3f49a8899d30d024a36e879a043d463b9029961925a1b9",
+          "headSha": "addb98ba2b52b25ef780fcb9259c214622bcbaa0"
+        }
+      ]
+    },
+    "productionExpected": {
+      "version": 1,
+      "commit": "addb98ba2b52b25ef780fcb9259c214622bcbaa0",
+      "date": "2026-12-08",
+      "snapshotHash": "baf57fdaad3b24e443c34a31a1faf40178699bce21bdeec93e91c39c0a3233c5",
+      "pages": [
+        {
+          "path": "daily/2026-12-08/",
+          "sha256": "4b79aa8634bec2467e4247e987333f535e05c6cef7f8dbb326183addf3af6520"
+        },
+        {
+          "path": "ja/daily/2026-12-08/",
+          "sha256": "13f57431483b10293ca55f7408e1e8a5518d809973573cedaebb9ad2d559aa3c"
+        }
+      ],
+      "provenance": "Expected release JSON from the exact final main deploy job EXPECTED_RELEASE environment in its public log"
+    },
+    "formalIndependentVerifier": {
+      "commit": "addb98ba2b52b25ef780fcb9259c214622bcbaa0",
+      "date": "2026-12-08",
+      "attempt": 1
+    },
+    "verificationLogs": [
+      "Published release verified: addb98ba2b52b25ef780fcb9259c214622bcbaa0 / 2026-12-08; snapshot and both report hashes match (attempt 1/3)."
+    ],
+    "snapshot": {
+      "url": "https://kai987.github.io/japan-it-ai-daily/study-index.json",
+      "sourceCommit": "addb98ba2b52b25ef780fcb9259c214622bcbaa0",
+      "lastDate": "2026-12-08",
+      "totalDays": 119,
+      "sha256": "baf57fdaad3b24e443c34a31a1faf40178699bce21bdeec93e91c39c0a3233c5",
+      "matchesFinalMainArtifactHash": true
+    },
+    "pages": [
+      {
+        "url": "https://kai987.github.io/japan-it-ai-daily/daily/2026-12-08/",
+        "sha256": "4b79aa8634bec2467e4247e987333f535e05c6cef7f8dbb326183addf3af6520",
+        "bytes": 335438,
+        "dictionaryAssets": [
+          "/japan-it-ai-daily/_astro/DictionaryLookup.BVSMshqN.css",
+          "/japan-it-ai-daily/_astro/DictionaryLookup.astro_astro_type_script_index_0_lang.COb5ZlXl.js"
+        ],
+        "hasDictionaryDisclosure": true
+      },
+      {
+        "url": "https://kai987.github.io/japan-it-ai-daily/ja/daily/2026-12-08/",
+        "sha256": "13f57431483b10293ca55f7408e1e8a5518d809973573cedaebb9ad2d559aa3c",
+        "bytes": 334786,
+        "dictionaryAssets": [
+          "/japan-it-ai-daily/_astro/DictionaryLookup.BVSMshqN.css",
+          "/japan-it-ai-daily/_astro/DictionaryLookup.astro_astro_type_script_index_0_lang.COb5ZlXl.js"
+        ],
+        "hasDictionaryDisclosure": true
+      }
+    ],
+    "assets": [
+      {
+        "url": "https://kai987.github.io/japan-it-ai-daily/_astro/DictionaryLookup.BVSMshqN.css",
+        "bytes": 4724,
+        "sha256": "11e439d5c88efda03467879dc5e92dd6e91a294daf1b40f4c7d120f14d5a0077",
+        "contentType": "text/css; charset=utf-8",
+        "matchesSameTreeLocalFeatureBuild": true,
+        "markerChecks": {
+          "dictionary-language-choice": true,
+          "dictionary-japanese": true,
+          "dictionary-source-references": true
+        }
+      },
+      {
+        "url": "https://kai987.github.io/japan-it-ai-daily/_astro/DictionaryLookup.astro_astro_type_script_index_0_lang.COb5ZlXl.js",
+        "bytes": 59332,
+        "sha256": "ea0cea1de46aea2e236285f91536a6c0d0f5ff06a3c5a914b76c8a783279109c",
+        "contentType": "application/javascript; charset=utf-8",
+        "matchesSameTreeLocalFeatureBuild": true,
+        "markerChecks": {
+          "jlpt-dictionary-language-v1": true,
+          "日本語": true,
+          "中文": true,
+          "English": true,
+          "未確認": true,
+          "candidate": true
+        }
+      }
+    ],
+    "localReference": {
+      "head": "65445e35308405d673511a0d46da7aef7e2a6c34",
+      "tree": "bd0638bc8cf9b3ba5a772235307594e079bd8bfe",
+      "role": "Additional UI asset comparison only; local study-index is not used for production release identity"
+    },
+    "scope": "Read-only remote API and HTTP verification; no remote writes, reruns, daily/audio/schedule changes. Browser interactions are verified by the production workflow and separately by the parent.",
+    "finalBranchCheck": {
+      "observedAt": "2026-12-08T18:30:13.650987+00:00",
+      "main": "addb98ba2b52b25ef780fcb9259c214622bcbaa0",
+      "matchesReleaseCommit": true
+    },
+    "status": "published_and_independently_verified",
+    "productionBrowser": {
+      "site": "https://kai987.github.io/japan-it-ai-daily/ja/japanese/2026-12-08/",
+      "status": "passed",
+      "scope": "Production Chrome UI in the existing lesson dictionary disclosure; language switching and source credits only. No learning or audio controls activated.",
+      "term": "認識",
+      "reading": "にんしき",
+      "entry_id": 1467550,
+      "japaneseDefaultSelected": true,
+      "sourceReferencesSeparated": true,
+      "candidatesSeparated": true,
+      "explicitChineseFallbackForUnconfirmedSense": true,
+      "wordnetLicenseVisible": true,
+      "originalLessonPreserved": true,
+      "chineseSwitch": true,
+      "englishSwitch": true,
+      "restoredJapanese": true
+    }
+  },
+  "status": "all-three-sites-published-and-verified",
+  "date_jst": "2026-12-09",
+  "completed_at_utc": "2026-12-08T18:32:48.075513+00:00"
+}
