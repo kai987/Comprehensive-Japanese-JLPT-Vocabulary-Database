@@ -47,6 +47,8 @@ python scripts/vocab.py coverage data/processed/dictionary.sqlite data/private/s
 
 保守对齐 Tomoshi 中文源义项，保留原始使用说明及数据许可。见 [docs/chinese.md](docs/chinese.md)、[validation/v1.5.json](validation/v1.5.json)。
 
+2026-12-08 完成既有中文的全量格式筛查及 N1–N5 逐项 AI 复核，修订保留原文和精确来源绑定。检查范围、逐条修改及未完成人工审校的说明见 [中文释义复核记录](docs/chinese-source-review-20261208.md)。
+
 ## V1.6 词汇检索与学习界面
 
 提供公开分片数据学习网页、本地六层数据 API，以及 GitHub Pages 构建配置。参见 [使用说明与许可边界](docs/v1.6-web.md)。

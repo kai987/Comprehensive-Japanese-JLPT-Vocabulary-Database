@@ -15,6 +15,7 @@ try:
     from .public_tomoshi import open_tomoshi
     from .chinese_references import collect as collect_references,FILENAME as REFERENCE_FILE
     from .chinese_supplements import Supplements,load as load_supplements,DATA as SUPPLEMENT_DATA,FILENAME as SUPPLEMENT_FILE
+    from .chinese_corrections import DATA as CORRECTION_DATA
 except ImportError:
     from frequencies import ro, digest
     from chinese import lookup_many as chinese_lookup_many
@@ -25,6 +26,7 @@ except ImportError:
     from public_tomoshi import open_tomoshi
     from chinese_references import collect as collect_references,FILENAME as REFERENCE_FILE
     from chinese_supplements import Supplements,load as load_supplements,DATA as SUPPLEMENT_DATA,FILENAME as SUPPLEMENT_FILE
+    from chinese_corrections import DATA as CORRECTION_DATA
 
 def export(master,output,examples=None,tomoshi=None):
     """Whitelist-only public derivative; never accepts exams, frequencies or private scores."""
@@ -86,8 +88,8 @@ def _export(master,output,examples=None,tomoshi=None,*,prepared_chinese=None,ind
             references=collect_references(z,m,stack.enter_context(closing(ro(tomoshi)))) if z is not None else []
             reference_ids={r['id'] for r in references};reference_only=0
             supplements=Supplements(load_supplements()) if z is not None else None
-            version_parts=[md['sha256'],*extra_hashes,'catalog-7-zh-supplements' if z is not None else 'catalog-4-pos']
-            if supplements is not None:version_parts.append(digest(SUPPLEMENT_DATA))
+            version_parts=[md['sha256'],*extra_hashes,'catalog-8-zh-corrections' if z is not None else 'catalog-4-pos']
+            if supplements is not None:version_parts.extend([digest(SUPPLEMENT_DATA),digest(CORRECTION_DATA)])
             version=hashlib.sha256(js(version_parts).encode()).hexdigest()[:20]
             root=tmp/version; (root/'entries').mkdir(parents=True); (root/'search').mkdir(); (root/'levels').mkdir(); (root/'kana').mkdir()
             future=None

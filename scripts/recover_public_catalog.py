@@ -5,10 +5,12 @@ try:
     from .kana_index import collect_kana,shard_name
     from .pos_index import entry_groups,write_pos_index
     from .public_catalog import seal,check,MAX_BYTES,require,hash_file
+    from .chinese_corrections import load as load_corrections
 except ImportError:
     from kana_index import collect_kana,shard_name
     from pos_index import entry_groups,write_pos_index
     from public_catalog import seal,check,MAX_BYTES,require,hash_file
+    from chinese_corrections import load as load_corrections
 
 # From the successful deployment log and Actions artifact API (2026-12-07).
 SEED_RUN=47755180492
@@ -73,6 +75,10 @@ def reindex(root,producer,today=None):
 def recover(seed,output,producer):
     seed,output=Path(seed),Path(output)
     if output.exists():raise FileExistsError(output)
+    # This fixed legacy artifact predates correction provenance. Reindexing it
+    # cannot establish that the currently registered Chinese revisions applied.
+    # Fail before staging/sealing instead of relabelling old glosses as current.
+    require(not load_corrections(),'Legacy seed recovery cannot apply registered Chinese revisions; rebuild from verified sources or a matching catalog cache. The last successful deployment remains unchanged.')
     output.parent.mkdir(parents=True,exist_ok=True)
     temp=Path(tempfile.mkdtemp(prefix='recover-',dir=output.parent))
     try:

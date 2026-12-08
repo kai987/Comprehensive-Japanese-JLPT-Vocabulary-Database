@@ -52,5 +52,19 @@ try{
  await page.screenshot({path:resolve(out,'reference-mobile.png'),fullPage:true});
  assert.deepEqual(errors,[]);
  const report={supplement_in_sense_1:flag==='--require-supplement',supplement_in_sense_2:flag==='--require-supplement',url:page.url(),candidate_in_sense_1:!!(await candidate.count()),same_typography_as_aligned:font,reference_after_section_heading:true,reference_before_english:!!(await candidate.count()),no_top_reference_panel:true,no_reference_in_sense_2:true,mobile_no_overflow:true,pageErrors:errors};
+ if(process.argv.includes('--require-corrections')){
+  await open(1325680,'主人公');
+  const revised=page.locator('.sense[data-sense-id="1"] .zh').first();await revised.waitFor();
+  const text=await revised.innerText();assert.ok(text.includes('男主角'));assert.ok(!text.includes('英雄'));
+  assert.ok(text.includes('AI复核修订，未人工审校'));
+  await page.screenshot({path:resolve(out,'revised-aligned-mobile.png'),fullPage:true});
+  await open(1348370,'小数');
+  const revisedRef=page.locator('[data-chinese-reference]').filter({hasText:'AI复核修订'});await revisedRef.first().waitFor();
+  const refText=await revisedRef.innerText();assert.ok(refText.includes('小数'));assert.ok(!refText.includes('分数'));assert.ok(refText.includes('待审校')||refText.includes('未人工审校'));
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+  await page.screenshot({path:resolve(out,'revised-reference-mobile.png'),fullPage:true});
+  assert.deepEqual(errors,[]);
+  report.corrections={aligned_entry:1325680,reference_entry:1348370,revised_glosses:true,ai_unreviewed_labels:true,mobile_no_overflow:true};
+ }
  writeFileSync(resolve(out,'chinese-reference-layout.json'),JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify(report,null,2));
 }finally{await browser.close()}

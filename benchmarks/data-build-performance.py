@@ -1,8 +1,10 @@
 """Paired production cold-build comparison on the same pinned source inputs.
-All logical SQLite rows, schemas, status summaries and public shard bytes must match.
+All rows, schemas and public bytes match after independently verified, exactly
+registered Chinese revisions are reversed in a separate comparison copy.
 """
 import argparse, hashlib, json, resource, shutil, statistics, subprocess, sys, time
 from pathlib import Path
+from chinese_correction_audit import CorrectionAudit
 
 BASELINE='a2e4f96befb3c9918cda204f42cfcbfebc776d61'
 SOURCE_SHA='18bcfffb78a3d3d00b2d54280aa9569bceb712dd251e4cf1b0214f03c392df66'
@@ -36,6 +38,8 @@ def single(repo,source,tomoshi,work,producer,layer_cache=None):
     work.mkdir(parents=True,exist_ok=False)
     master=work/'master.sqlite';example=work/'examples.sqlite';output=work/'public'
     phase={};evidence={}; validation_seconds=0.0
+    correction_path=repo/'scripts'/'chinese-corrections.json'
+    correction_audit=CorrectionAudit(tomoshi,correction_path) if correction_path.is_file() else None
     if (repo/'scripts'/'production_build.py').is_file():
         from scripts import production_build
         expected_references=None
@@ -44,15 +48,23 @@ def single(repo,source,tomoshi,work,producer,layer_cache=None):
             nonlocal expected_references,reference_only
             for name,path in [('master',m),('examples',x),('chinese_sidecar',z)]:
                 with closing(sqlite3.connect(path)) as db:evidence[name]=validate_db(db)
+            if correction_audit is not None:
+                with closing(sqlite3.connect(z)) as db:
+                    normalized,proof=correction_audit.verify_sidecar(db,fingerprint)
+                evidence['chinese_sidecar_normalized']=normalized
+                evidence['chinese_corrections']=proof
             # Independently reconstruct the allowed entry-level references
             # from the verified sidecar, not from the exporter's collector.
             if (repo/'scripts'/'chinese_references.py').is_file():
                 grouped={}
                 with closing(sqlite3.connect(z)) as db:
-                    for eid,sid,method,no,master_sense,status,raw in db.execute("SELECT l.ent_seq,l.source_id,l.method,t.source_sense,t.master_sense,t.status,t.glosses_json FROM translations t JOIN entry_links l USING(source_id) ORDER BY l.ent_seq,t.source_sense"):
+                    for eid,sid,method,no,master_sense,status,raw,review_status in db.execute("SELECT l.ent_seq,l.source_id,l.method,t.source_sense,t.master_sense,t.status,t.glosses_json,t.review_status FROM translations t JOIN entry_links l USING(source_id) ORDER BY l.ent_seq,t.source_sense"):
                         if method!='id_and_form' or eid is None or str(eid)!=sid or master_sense is not None or status not in ('unmatched','ambiguous','restricted_review'):continue
                         texts=[g['text'] for g in json.loads(raw) if g['text'].strip()]
-                        if texts:grouped.setdefault(eid,[]).append({'sourceSense':no,'status':status,'glosses':texts})
+                        if texts:
+                            reference={'sourceSense':no,'status':status,'glosses':texts}
+                            if review_status=='ai_revised_unreviewed':reference['reviewStatus']=review_status
+                            grouped.setdefault(eid,[]).append(reference)
                     aligned={r[0] for r in db.execute("SELECT DISTINCT l.ent_seq FROM translations t JOIN entry_links l USING(source_id) WHERE t.status='aligned_candidate'")}
                 expected_references=[{'id':eid,'references':refs} for eid,refs in grouped.items()]
                 reference_only=len(grouped.keys()-aligned)
@@ -95,6 +107,17 @@ def single(repo,source,tomoshi,work,producer,layer_cache=None):
             first=next((r for r in rows if r['id']==1400800 and r['sense']==1),None)
             if not first or first['glosses']!=['相互；共同；彼此；同等地']:raise ValueError('相 sense 1 supplement absent')
             evidence['chinese_supplements']={'count':len(rows),'entries':len({r['id'] for r in rows}),'sha256':hashlib.sha256(encode(rows)).hexdigest(),'sample':sample,'sample_sense1':first}
+        if correction_audit is not None:
+            normalized,proof=correction_audit.normalize_public(output,inventory['files'])
+            evidence['public_files_normalized']=normalized
+            evidence['chinese_corrections']['public']=proof
+            if 'chinese_references' in evidence:
+                restored=correction_audit.normalized_references
+                if restored is not None:
+                    stripped=[{'id':row['id'],'references':[{k:v for k,v in ref.items() if k!='candidate'} for ref in row['references']]} for row in restored]
+                    evidence['chinese_references_normalized']={**evidence['chinese_references'],
+                        'sha256':hashlib.sha256(encode(stripped)).hexdigest(),'sample':next(r for r in stripped if r['id']==1400800)}
+                else:evidence['chinese_references_normalized']=evidence['chinese_references']
         checks=[]
         for _ in range(3):
             t=time.perf_counter()
@@ -168,6 +191,16 @@ def invoke(root,source,tomoshi,work,producer,layer_cache=None,retain_public=None
     shutil.rmtree(work)
     return result
 
+def comparison_evidence(evidence):
+    """Use proved comparison copies without overwriting the actual evidence."""
+    result=dict(evidence)
+    for actual,normalized in [('chinese_sidecar','chinese_sidecar_normalized'),
+                              ('public_files','public_files_normalized'),
+                              ('chinese_references','chinese_references_normalized')]:
+        if normalized in result:result[actual]=result.pop(normalized)
+    result.pop('chinese_corrections',None)
+    return result
+
 def main():
     if len(sys.argv)>1 and sys.argv[1]=='--single':
         _,_,root,source,tomoshi,work,producer,out,*cache=sys.argv
@@ -188,11 +221,11 @@ def main():
     for mode,root,producer in [('baseline',a.baseline,a.baseline_producer),('candidate',a.candidate,a.candidate_producer)]:
         results[mode]=invoke(root.resolve(),a.source.resolve(),a.tomoshi.resolve(),(a.work/mode).resolve(),producer,retain_public=a.retain_candidate if mode=='candidate' else None)
     reference=results['baseline'].pop('evidence');candidate=results['candidate'].pop('evidence')
-    # The only intentional public-format extension in this release is the
-    # separately verified reference sidecar. Existing entry/index bytes and
-    # every logical database fingerprint must still match.
+    # Preserve actual evidence and independently verified comparison copies.
+    # Every unregistered row/schema/file change remains an equivalence failure.
+    reference_comparison=comparison_evidence(reference);candidate_comparison=comparison_evidence(candidate)
     def core(e):
-        result=dict(e);manifest=dict(result['public_manifest']);version=manifest['version']
+        result=comparison_evidence(e);manifest=dict(result['public_manifest']);version=manifest['version']
         result['public_files']={k.removeprefix(version+'/'):v for k,v in result['public_files'].items() if k not in ('manifest.json',version+'/chinese-references.json',version+'/chinese-supplements.json')}
         for k in ('version','bytes','chineseReferenceCount','chineseReferenceOnlyCount','chineseCandidateCount','chineseSupplementCount','chineseSupplementEntryCount'):manifest.pop(k,None)
         result['public_manifest']=manifest
@@ -203,12 +236,23 @@ def main():
     extension='chinese_references' not in reference and 'chinese_references' in candidate
     candidate_extension='chinese_candidates' not in reference and 'chinese_candidates' in candidate
     supplement_extension='chinese_supplements' not in reference and 'chinese_supplements' in candidate
-    left,right=(core(reference),core(candidate)) if extension or candidate_extension or supplement_extension else (reference,candidate)
+    correction_extension='chinese_corrections' in candidate or 'chinese_corrections' in reference
+    left,right=(core(reference),core(candidate)) if extension or candidate_extension or supplement_extension or correction_extension else (reference_comparison,candidate_comparison)
     if supplement_extension:
         for k in ('chinese_references','chinese_candidates'):
-            if reference.get(k)!=candidate.get(k):raise ValueError('existing Chinese data changed: '+k)
-    if candidate_extension and reference.get('chinese_references')!=candidate.get('chinese_references'):
+            if reference_comparison.get(k)!=candidate_comparison.get(k):raise ValueError('existing Chinese data changed: '+k)
+    if candidate_extension and reference_comparison.get('chinese_references')!=candidate_comparison.get('chinese_references'):
         raise ValueError('existing reference glosses changed')
+    if correction_extension:
+        for key in ('chinese_references','chinese_candidates','chinese_supplements'):
+            if key in reference_comparison and reference_comparison[key]!=candidate_comparison.get(key):
+                raise ValueError('unregistered existing Chinese change: '+key)
+        for filename in ('chinese-references.json','chinese-supplements.json'):
+            old_path=reference_comparison['public_manifest']['version']+'/'+filename
+            new_path=candidate_comparison['public_manifest']['version']+'/'+filename
+            if old_path in reference_comparison['public_files'] and not (filename=='chinese-references.json' and candidate_extension):
+                if reference_comparison['public_files'][old_path]!=candidate_comparison['public_files'].get(new_path):
+                    raise ValueError('unregistered Chinese public bytes changed: '+filename)
     different=[k for k in left.keys()|right.keys() if left.get(k)!=right.get(k)]
     equivalent=not different and results['baseline']['sqlite_source_id']==results['candidate']['sqlite_source_id']
     changes={k:round(100*(results['baseline']['phase_seconds'][k]-results['candidate']['phase_seconds'][k])/results['baseline']['phase_seconds'][k],2)
@@ -216,8 +260,11 @@ def main():
     report={'scope':'one paired full production cold build on the same runner, identical source archives; network and CI deployment excluded; candidate uses actual parallel production entry point',
             'baseline_commit':BASELINE,'source_sha256':SOURCE_SHA,'examples_sha256':EXAMPLES_SHA,
             'python':sys.version,'equivalent':equivalent,'different':different,'runs':results,'reduction_percent':changes,
-            'public_file_count':len(reference['public_files']),'candidate_public_file_count':len(candidate['public_files']),'reference_extension':candidate.get('chinese_references'),'candidate_extension':candidate.get('chinese_candidates'),'supplement_extension':candidate.get('chinese_supplements'),'comparison_scope':'existing entry/index bytes and DB fingerprints unchanged; intentional reference extension independently verified' if extension or candidate_extension or supplement_extension else 'exact full public and DB equality','master':reference['master'],'examples':reference['examples'],
+            'public_file_count':len(reference['public_files']),'candidate_public_file_count':len(candidate['public_files']),'reference_extension':candidate.get('chinese_references'),'candidate_extension':candidate.get('chinese_candidates'),'supplement_extension':candidate.get('chinese_supplements'),'correction_verification':candidate.get('chinese_corrections'),'comparison_scope':'exact rows, schemas and public bytes after independently verified registered Chinese revisions are reversed; actual evidence retained' if correction_extension else 'existing entry/index bytes and DB fingerprints unchanged; intentional reference extension independently verified' if extension or candidate_extension or supplement_extension else 'exact full public and DB equality','master':reference['master'],'examples':reference['examples'],
             'chinese_sidecar':reference['chinese_sidecar'],'translation_statuses':reference['translation_statuses'],'note_statuses':reference['note_statuses']}
+    evidence_file=a.output.with_name(a.output.stem+'-evidence.json')
+    evidence_file.write_text(json.dumps({'baseline':reference,'candidate':candidate},ensure_ascii=False,indent=2)+'\n')
+    report['actual_and_normalized_evidence']={'file':evidence_file.name,'sha256':hashlib.sha256(evidence_file.read_bytes()).hexdigest()}
     if (a.candidate/'scripts'/'layer_cache.py').is_file() and equivalent:
         layers=(a.work/'layers').resolve()
         scenarios={}
