@@ -21,16 +21,25 @@ def render(report):
               ('v2 candidates retained', matching.get('vs_v2', {}).get('retained', '—')),
               ('v2 candidates removed', matching.get('vs_v2', {}).get('removed', '—')),
               ('v2 candidates retargeted', matching.get('vs_v2', {}).get('retargeted', '—'))]
+    paging = report.get('paging_verification') or {}
+    if paging:
+        counts += [('Verified browse combinations', paging.get('combinations', 0)),
+                   ('Verified indexed rows', paging.get('indexed_rows', 0)),
+                   ('Additional paging files', paging.get('file_count', 0))]
     lines.extend(f'| {name} | {value} |' for name, value in counts)
     lines += ['', '| Build | Total (s) | Export (s) | Seal (s) |', '| --- | ---: | ---: | ---: |']
-    runs = dict(report.get('runs', {}))
-    runs.update(report.get('layer_cache_scenarios', {}))
-    for name in ('baseline', 'candidate', 'populate', 'warm', 'partial'):
-        if name not in runs:
-            continue
-        times = runs[name].get('phase_seconds', {})
+    runs = [(name, result) for name, result in report.get('runs', {}).items()]
+    for prefix, field in [('DB cache', 'layer_cache_scenarios'), ('JSON cache', 'export_cache_scenarios')]:
+        runs += [(prefix + ' / ' + name, result) for name, result in report.get(field, {}).items()]
+    for name, result in runs:
+        times = result.get('phase_seconds', {})
         lines.append(f'| {name} | {times.get("cold_build_total", "—")} | '
                      f'{times.get("public_export_excluding_tomoshi", "—")} | {times.get("seal", "—")} |')
+    if report.get('export_cache_scenarios'):
+        checked = all(value.get('exact_evidence_matches_uncached') is True
+                      for value in report['export_cache_scenarios'].values())
+        lines += ['', 'JSON cache scenarios: **' + ('exact evidence equal' if checked else 'incomplete — inspect evidence') + '**. '
+                  'Timings exclude remote cache upload/download.']
     lines += ['', 'Source SHA-256:', '',
               '- JMdict: `' + str(report.get('source_sha256', '—')) + '`',
               '- Examples: `' + str(report.get('examples_sha256', '—')) + '`', '']

@@ -126,6 +126,7 @@ jobs:
           set -euo pipefail
           bash scripts/prepare_public_inputs.sh "$SOURCE_DIR"
           python -m scripts.layer_cache "$SOURCE_DIR/edrdg-pair" "$SOURCE_DIR/tomoshi.db" --github-output "$GITHUB_OUTPUT"
+          python -m scripts.export_cache "$SOURCE_DIR/edrdg-pair" "$SOURCE_DIR/tomoshi.db" --github-output "$GITHUB_OUTPUT"
       - name: Restore exact master database layer
         id: layer_master
         if: steps.inspect.outputs.reuse != 'true' && steps.acquire.outputs.ready == 'true' && github.event_name != 'schedule' && !(github.event_name == 'workflow_dispatch' && inputs.refresh_catalog)
@@ -150,9 +151,19 @@ jobs:
         with:
           path: ${{ runner.temp }}/catalog-layers/chinese/${{ steps.layers.outputs.chinese }}
           key: public-db-layer-v1-${{ runner.os }}-chinese-${{ steps.layers.outputs.chinese }}
+      # The stable JSON core has a separate identity. Candidate/reference-only
+      # changes can reuse these bytes after exact hashes and final full sealing.
+      - name: Restore exact stable JSON export
+        id: export_core
+        if: steps.inspect.outputs.reuse != 'true' && steps.acquire.outputs.ready == 'true' && github.event_name != 'schedule' && !(github.event_name == 'workflow_dispatch' && inputs.refresh_catalog)
+        uses: actions/cache/restore@v4
+        continue-on-error: true
+        with:
+          path: ${{ runner.temp }}/catalog-export/${{ steps.layers.outputs.core }}
+          key: public-json-core-v1-${{ runner.os }}-${{ steps.layers.outputs.core }}
       - name: Build and seal fresh public catalog
         if: steps.inspect.outputs.reuse != 'true' && steps.acquire.outputs.ready == 'true'
-        run: python -m scripts.production_build "$SOURCE_DIR/edrdg-pair" "$SOURCE_DIR/tomoshi.db" "$SOURCE_DIR" "$CATALOG_DIR" "$PRODUCER" --layer-cache "$RUNNER_TEMP/catalog-layers"
+        run: python -m scripts.production_build "$SOURCE_DIR/edrdg-pair" "$SOURCE_DIR/tomoshi.db" "$SOURCE_DIR" "$CATALOG_DIR" "$PRODUCER" --layer-cache "$RUNNER_TEMP/catalog-layers" --export-cache "$RUNNER_TEMP/catalog-export"
       - name: Recover from last verified deployed snapshot
         if: steps.inspect.outputs.reuse != 'true' && steps.acquire.outputs.ready == 'false' && github.event_name != 'schedule' && !(github.event_name == 'workflow_dispatch' && inputs.refresh_catalog)
         env:
@@ -192,6 +203,13 @@ jobs:
         with:
           path: ${{ runner.temp }}/catalog-layers/chinese/${{ steps.layers.outputs.chinese }}
           key: public-db-layer-v1-${{ runner.os }}-chinese-${{ steps.layers.outputs.chinese }}
+      - name: Save verified stable JSON export
+        if: steps.inspect.outputs.reuse != 'true' && steps.acquire.outputs.ready == 'true' && steps.export_core.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        continue-on-error: true
+        with:
+          path: ${{ runner.temp }}/catalog-export/${{ steps.layers.outputs.core }}
+          key: public-json-core-v1-${{ runner.os }}-${{ steps.layers.outputs.core }}
       - name: Save verified Tomoshi archive
         if: steps.inspect.outputs.reuse != 'true' && steps.acquire.outputs.ready == 'true' && steps.tomoshi.outputs.cache-hit != 'true'
         uses: actions/cache/save@v4

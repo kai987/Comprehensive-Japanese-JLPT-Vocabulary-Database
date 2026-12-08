@@ -3,7 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import patch
-from scripts import catalog_identity as identity,catalog_export
+from scripts import catalog_identity as identity,catalog_export,catalog_core
 from tests import test_catalog
 
 
@@ -38,7 +38,7 @@ class CatalogIdentityTests(unittest.TestCase):
         source_hash=hashlib.sha256(fixture.master.read_bytes()).hexdigest()
         with patch.object(identity,'ROOT',self.root):
             before=catalog_export.export(fixture.master,fixture.root/'first')
-            original=catalog_export.base_entries
+            original=catalog_core.base_entries
             def changed(*args,**kwargs):
                 for entry in original(*args,**kwargs):
                     entry['senses'][0]['glosses'][0]['text']+=' transformed'
@@ -46,7 +46,7 @@ class CatalogIdentityTests(unittest.TestCase):
             # Only the assembly source and its output behavior change. Source
             # data, output schema marker and all other inputs stay identical.
             (self.root/'scripts'/'catalog_common.py').write_text('assembly = 2\n')
-            with patch.object(catalog_export,'base_entries',changed):
+            with patch.object(catalog_core,'base_entries',changed):
                 after=catalog_export.export(fixture.master,fixture.root/'second')
         self.assertNotEqual(before['version'],after['version'])
         self.assertEqual(source_hash,hashlib.sha256(fixture.master.read_bytes()).hexdigest())
