@@ -52,3 +52,19 @@ class RecoveryTests(unittest.TestCase):
     def test_wrong_archive_digest(self):
         f=self.root/'bad.zip';f.write_bytes(b'not the verified artifact')
         with self.assertRaisesRegex(ValueError,'digest mismatch'):rc.extract(f,self.root/'out')
+    def test_legacy_recovery_never_seals_old_glosses_under_a_revised_producer(self):
+        seed=self.root/'seed.zip';seed.write_bytes(b'old artifact')
+        output=self.root/'staging'/'catalog'
+        before=(self.root/'manifest.json').read_bytes()
+        revision={'id':1,'sourceSense':0,'sourceHash':'a'*64,'glosses':['修订'],
+                  'reason':'meaning correction','method':'ai_assisted','reviewStatus':'unreviewed'}
+        with patch.object(rc,'load_corrections',return_value=[revision]),patch.object(rc,'extract') as extract,patch.object(rc,'seal') as seal:
+            with self.assertRaisesRegex(ValueError,'cannot apply registered Chinese revisions'):
+                rc.recover(seed,output,'b'*64)
+            extract.assert_not_called();seal.assert_not_called()
+        self.assertFalse(output.parent.exists())
+        self.assertEqual((self.root/'manifest.json').read_bytes(),before)
+        # Empty registries still follow the existing archive integrity gate.
+        with patch.object(rc,'load_corrections',return_value=[]):
+            with self.assertRaisesRegex(ValueError,'digest mismatch'):rc.recover(seed,output,'b'*64)
+        self.assertFalse(output.exists())

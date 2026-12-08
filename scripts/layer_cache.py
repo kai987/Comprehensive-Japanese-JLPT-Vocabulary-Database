@@ -38,7 +38,8 @@ def identities(source,tomoshi):
     example={**common,'layer':'examples','master':parent,'master_source':master['source'],
              'source':vocab.digest(source/'JMdict_e_NG_examp.gz'),'code':code('examples.py')}
     chinese={**common,'layer':'chinese','master':parent,'master_source':master['source'],
-             'source':vocab.digest(tomoshi),'code':code('chinese.py','frequencies.py','priority.py','public_tomoshi.py','production_build.py')}
+             'source':vocab.digest(tomoshi),'corrections':vocab.digest(ROOT/'scripts'/'chinese-corrections.json'),
+             'code':code('chinese.py','chinese_corrections.py','frequencies.py','priority.py','public_tomoshi.py','production_build.py')}
     return dict(zip(LAYERS,(master,example,chinese)))
 
 def require(condition,message):

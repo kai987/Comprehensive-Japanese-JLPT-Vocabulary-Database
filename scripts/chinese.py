@@ -9,10 +9,12 @@ try:
     from .frequencies import digest, ro
     from .vocab import norm
     from .priority import tomoshi_pairs
+    from .chinese_corrections import CorrectionSet, load as load_corrections
 except ImportError:
     from frequencies import digest, ro
     from vocab import norm
     from priority import tomoshi_pairs
+    from chinese_corrections import CorrectionSet, load as load_corrections
 
 NOTE_TABLES=('zh_variant_note','word_relations_analysis','verb_pairs_note','cn_contrast')
 DDL='''
@@ -21,6 +23,7 @@ CREATE TABLE source_tables(name TEXT PRIMARY KEY,license TEXT NOT NULL,source_db
 CREATE TABLE entry_links(source_id TEXT PRIMARY KEY,ent_seq INTEGER,method TEXT NOT NULL);
 CREATE TABLE translations(source_id TEXT NOT NULL REFERENCES entry_links,source_sense INTEGER NOT NULL,master_sense INTEGER,status TEXT NOT NULL,candidate_senses_json TEXT NOT NULL,glosses_json TEXT NOT NULL,source_json TEXT NOT NULL,review_status TEXT NOT NULL DEFAULT 'source_unreviewed',PRIMARY KEY(source_id,source_sense));
 CREATE INDEX translation_master ON translations(source_id,master_sense);
+CREATE TABLE correction_audit(source_id TEXT NOT NULL,source_sense INTEGER NOT NULL,status TEXT NOT NULL CHECK(status IN ('applied','stale_source','identity_unresolved','missing_source')),expected_hash TEXT NOT NULL,actual_hash TEXT,reason TEXT NOT NULL,method TEXT NOT NULL,review_status TEXT NOT NULL,PRIMARY KEY(source_id,source_sense));
 CREATE TABLE notes(id INTEGER PRIMARY KEY,source_table TEXT NOT NULL REFERENCES source_tables,source_key TEXT NOT NULL,locale TEXT NOT NULL,source_json TEXT NOT NULL,review_status TEXT NOT NULL DEFAULT 'source_unreviewed',UNIQUE(source_table,source_key,locale));
 CREATE TABLE note_links(note_id INTEGER NOT NULL REFERENCES notes,ordinal INTEGER NOT NULL,source_entry_id TEXT NOT NULL,ent_seq INTEGER,method TEXT NOT NULL,PRIMARY KEY(note_id,ordinal));
 CREATE INDEX note_master ON note_links(ent_seq);
@@ -94,8 +97,9 @@ def identity_from_pairs(eid,data,pairs):
     if canonical_pairs(pairs)&canonical_pairs(tomoshi_pairs(data)): return eid,'id_and_form'
     return None,'identity_conflict'
 
-def import_translations(db,m,t,*,batch_entries=ALIGN_BATCH_ENTRIES):
+def import_translations(db,m,t,*,batch_entries=ALIGN_BATCH_ENTRIES,correction_rows=None):
     if type(batch_entries) is not int or not 1<=batch_entries<=256:raise ValueError('invalid alignment batch size')
+    corrections=CorrectionSet(load_corrections() if correction_rows is None else correction_rows)
     codes={'&'+k+';':v for k,v in m.execute('SELECT code,description FROM entity_codes')}; links={}; counts=Counter(); statuses=Counter(); seen=0
     source=t.execute("SELECT e.id,e.data,z.data FROM entries e LEFT JOIN zh_defs z ON e.id=z.entry_id AND z.locale='zh-CN' ORDER BY e.id")
     while chunk:=list(islice(source,batch_entries)):
@@ -114,13 +118,15 @@ def import_translations(db,m,t,*,batch_entries=ALIGN_BATCH_ENTRIES):
             for i,s in enumerate(senses):
                 sig,pos=source_signature(s,pos); tr=translated[str(i)]; glosses=tr.get('glosses',[])
                 if not isinstance(glosses,list) or any(not isinstance(g,dict) or not isinstance(g.get('text'),str) for g in glosses): raise ValueError(f'unsupported gloss: {sid}/{i}')
+                glosses,review_status=corrections.apply(data,i,tr,eid is not None and method=='id_and_form')
                 status,no,cands=align(sig,target) if eid is not None else (method,None,[])
                 if not any(g['text'].strip() for g in glosses): status,no='empty_translation',None
                 statuses[status]+=1
-                translation_rows.append((sid,i,no,status,js(cands) if cands else '[]',js(glosses),js(tr)))
+                translation_rows.append((sid,i,no,status,js(cands) if cands else '[]',js(glosses),js(tr),review_status))
         db.executemany('INSERT INTO entry_links VALUES(?,?,?)',entry_rows)
-        db.executemany('INSERT INTO translations(source_id,source_sense,master_sense,status,candidate_senses_json,glosses_json,source_json) VALUES(?,?,?,?,?,?,?)',translation_rows)
+        db.executemany('INSERT INTO translations(source_id,source_sense,master_sense,status,candidate_senses_json,glosses_json,source_json,review_status) VALUES(?,?,?,?,?,?,?,?)',translation_rows)
     if seen!=t.execute("SELECT count(*) FROM zh_defs WHERE locale='zh-CN'").fetchone()[0]: raise ValueError('Chinese source entry count mismatch')
+    db.executemany('INSERT INTO correction_audit VALUES(?,?,?,?,?,?,?,?)',corrections.finish())
     return links,dict(counts),dict(statuses)
 
 def import_notes(db,m,t,links):

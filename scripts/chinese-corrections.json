@@ -1,0 +1,4171 @@
+[
+  {
+    "id": 1002320,
+    "sourceSense": 0,
+    "sourceHash": "95075059d2f60455189c19a4cf693c54fb784da762ba62d6482e42ab0a94af6c",
+    "glosses": [
+      "祖父；外祖父；爷爷；外公"
+    ],
+    "reason": "日语おじいさん不区分父系、母系；原译只覆盖父系祖父。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1006570,
+    "sourceSense": 0,
+    "sourceHash": "12ddb065590a89e1fb87d143cc276f27708ae05b6ab95a69d5da93498b8d360e",
+    "glosses": [
+      "至少；哪怕只是……也好（表示退一步的最低限度愿望）"
+    ],
+    "reason": "源英文 at most 依赖后续条件；中文独立释义最多会反转通常用法，按日中辞典明确最低愿望。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1007220,
+    "sourceSense": 0,
+    "sourceHash": "3bff438e9d7439064040e3357312e98d5cba75a0772a3cd6dcb55e3ea8062a1a",
+    "glosses": [
+      "退缩；畏缩；后退"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1009610,
+    "sourceSense": 0,
+    "sourceHash": "9021f0ac22ed0a6be86accdf0bcd720dce0a963a66fb36d1a86d839716030a6a",
+    "glosses": [
+      "也；也不；同样；甚至"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1011100,
+    "sourceSense": 0,
+    "sourceHash": "3bddcf312a5cbad248ea677a58bcbc89038e895b206c60c976a32771869f2aa8",
+    "glosses": [
+      "丰富；充足；充裕；大量"
+    ],
+    "reason": "lavish 在此指数量丰富、使用不吝惜，译成“奢华”引入豪华义。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1012470,
+    "sourceSense": 0,
+    "sourceHash": "64ba7e98a6ce0f8b53321b8d0010b9f9e84de8bd4f10d909f99d42bd511091af",
+    "glosses": [
+      "显著地；明显地；大为（多指状态或程度发生明显变化）"
+    ],
+    "reason": "visibly/perceptibly 指状态变化明显，不是表达或理解得明白。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1012490,
+    "sourceSense": 0,
+    "sourceHash": "d21410ed5e39bdb890df01cf73d561cc9039c0706a2cdf27dd54136a402bf010",
+    "glosses": [
+      "挣扎；扭动身体；手脚乱动"
+    ],
+    "reason": "squirm 指扭动挣扎，“蜷缩”误成收拢身体的姿势。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1037670,
+    "sourceSense": 0,
+    "sourceHash": "72a33236d62eee0d33d7be2e6a3b9db6d249e0eab7171ecb41090facc699ebd1",
+    "glosses": [
+      "杯子；量杯；罩杯；奖杯"
+    ],
+    "reason": "brassiere 语境的 cup 是文胸的罩杯，不是整件文胸。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1077550,
+    "sourceSense": 4,
+    "sourceHash": "5caa464d362dec61b23690ab80dab5332c103b75f70b25a94ded0e5b918bb7b2",
+    "glosses": [
+      "支票"
+    ],
+    "reason": "check / cheque 在此是支票，不能把解释性的 bill of exchange 泛译为汇票并与支票并列。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1093920,
+    "sourceSense": 1,
+    "sourceHash": "6a58d81a1e6276c9a7018deac4c4d2b7bee4cd5610a396063bff4a8e97710055",
+    "glosses": [
+      "（棒球）击球供守备练习；守备击球练习"
+    ],
+    "reason": "ノック包括各类打球供守备练习，不专指击高飞球；避免误限于高飞球练习。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1120690,
+    "sourceSense": 1,
+    "sourceHash": "e6fc299185cedcba9fa81bef914aaeda10930bb1cc55390f8938aca06e05cbb8",
+    "glosses": [
+      "双人单桨赛艇（两名划手各划一支桨）"
+    ],
+    "reason": "原译“双桨艇”混淆 pair 与 sculling；此处是两人各一桨的赛艇艇种。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1151260,
+    "sourceSense": 7,
+    "sourceHash": "9c8d4acf9a96b16c91ea4c34677ed39d6a6fee9ff53c9e58a8c09b1ebd2a6216",
+    "glosses": [
+      "对不起；是我的错；不可原谅"
+    ],
+    "reason": "my bad 是承认自己有错的表达，不能直译为我的不好。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1152090,
+    "sourceSense": 0,
+    "sourceHash": "0cc50ffce634ecfbed9fa633b64836bd73c68ead1d41bb896764b9d31de0729b",
+    "glosses": [
+      "恶性肿瘤；恶性肿块；癌症"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1155180,
+    "sourceSense": 0,
+    "sourceHash": "8bf067836d4b6d133afd4329643a49f71c8d7faf2738fd5ae82daaaea519d855",
+    "glosses": [
+      "以内；在……之内（数量表达通常包括所述界限，个别语境可不包含）"
+    ],
+    "reason": "明确通常包含界限，并保留日本国语大辞典记录的少数不含界限用法，避免把少于无条件并列。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1158450,
+    "sourceSense": 0,
+    "sourceHash": "370e9e497790c212c0f74ca6e1e7f1c172cae3f5d6490c362638877f77807f87",
+    "glosses": [
+      "维持；保持"
+    ],
+    "reason": "原译“改善”来自源英文 improvement，但維持是保持原有状态，并不表示改进。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1165790,
+    "sourceSense": 1,
+    "sourceHash": "2849fdf4c038116fc1c1529c0e26b4216ab7fde95fb93bc2e2b4fedf4939d937",
+    "glosses": [
+      "普通；一般；常见；非名人的"
+    ],
+    "reason": "average 在此是普通、一般，不是统计上的平均。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1167130,
+    "sourceSense": 0,
+    "sourceHash": "0dfe8cad73caa3b17ab6111e8a1a4d4842d2b43629d9870aaed9ea6154597f4b",
+    "glosses": [
+      "一样的；相同的；一致的；均一的"
+    ],
+    "reason": "equal 在此是同样、均一，不是权利或地位上的“平等”。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1170280,
+    "sourceSense": 0,
+    "sourceHash": "d3fe2e8e143f42e2c63b5042f0fa0f9dc4a54e57aae48dc7363daa595534dfe3",
+    "glosses": [
+      "阴沉；沉闷；阴郁；忧郁"
+    ],
+    "reason": "miserable 在此描述阴郁气氛或性格，不是遭遇悲惨。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1176510,
+    "sourceSense": 0,
+    "sourceHash": "c26fd70913625d2fe4e32a0163093962830831870a4962d35dee1717f13e1b50",
+    "glosses": [
+      "延长；拉长；延伸"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1185170,
+    "sourceSense": 0,
+    "sourceHash": "ae251ad23c2f888dea32afa949e6165aeb68246f371fdf7ae2e2fa450b1ceb7f",
+    "glosses": [
+      "下车；下（车）"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1190510,
+    "sourceSense": 0,
+    "sourceHash": "5b7c911776d2bdebf63fd03c3191ffa48697ca8ed0708f2b1e5458f4480668d1",
+    "glosses": [
+      "额外配给米"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1192910,
+    "sourceSense": 0,
+    "sourceHash": "dd3e4c76e1461e805766f00dbba0b8406feb75a619619244cc95abd69df07d36",
+    "glosses": [
+      "结束；完结；耗尽"
+    ],
+    "reason": "exhausted 在该义项指用尽、穷尽；“精疲力竭”属于疲れ果てる等复合表达，源条目另列接尾义。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1198230,
+    "sourceSense": 0,
+    "sourceHash": "49f4af6a9110916934e0df8e77886d2e3d0237329b7ce8c4bccee491a1ec59d0",
+    "glosses": [
+      "会员；成员"
+    ],
+    "reason": "the membership 在此集合性指会员群体；“会籍”是资格，不是会員本身。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1198360,
+    "sourceSense": 0,
+    "sourceHash": "aaf18c9528ae4867826f48f76aa9262c47cd428cf8ea73aa15e00b5037da3861",
+    "glosses": [
+      "会议；集会；大会；议事会议；代表大会"
+    ],
+    "reason": "congress 在此指大会，国会是议会机构；council 在本义应保留会议语义。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1199580,
+    "sourceSense": 0,
+    "sourceHash": "a39f897ee87a9f12ac36c796e38bb6f46de72b0f18a5df658cc2b929cadea561",
+    "glosses": [
+      "线路规程"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1206530,
+    "sourceSense": 0,
+    "sourceHash": "8d694eac03ed76aca25d3b8b6c7b106962ea6ba179cb32d5620f0ea8cefebf7a",
+    "glosses": [
+      "学习；修习"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1206610,
+    "sourceSense": 0,
+    "sourceHash": "7df8dbf6e1049790c032780481e6bc288332f0a5b343ed65d44d68d7e145d331",
+    "glosses": [
+      "学会；学术团体；学术会议；学术研讨会"
+    ],
+    "reason": "academy误译学院",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1210750,
+    "sourceSense": 2,
+    "sourceHash": "dd5ded8fb8eaaa5075f2e148dab73375ee43e8ab13e63371d8f0a1e103e43974",
+    "glosses": [
+      "考虑；估计；顾及；计入考虑"
+    ],
+    "reason": "consideration、allowance 在此为将因素考虑在内，“体谅；照顾”误成对人的关怀。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1212360,
+    "sourceSense": 0,
+    "sourceHash": "d407dbc403b3b24ab882810e58aeb95966bb82c11cff6a9290b9f747d6aa13ab",
+    "glosses": [
+      "感激；深受感动；感动；激动"
+    ],
+    "reason": "激励、深刻印象不是此处自身情感",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1212570,
+    "sourceSense": 0,
+    "sourceHash": "9320077ced844cf084ac22d1889374ad3ca5355f2733436065fc9262ac403237",
+    "glosses": [
+      "感动；深受感动；激动；深切的感受"
+    ],
+    "reason": "inspiration 在此属受感动、受鼓舞；“灵感”把词义变成创作构思，热情和强烈印象也不能单独替代感动。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1216300,
+    "sourceSense": 2,
+    "sourceHash": "9b67d7a69979d4c66a1f3ad337fd9cd15207004be89d17c344b1cc2ebf892165",
+    "glosses": [
+      "舍入；取近似值（如四舍五入、舍去或进位）"
+    ],
+    "reason": "round 在此是数值舍入总称；只译“四舍五入”遗漏向下和向上舍入。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1219020,
+    "sourceSense": 0,
+    "sourceHash": "0cbbf206d73b696d31d94ceb8d49812648eafc6ed2a42092f6e8a5788d1511a0",
+    "glosses": [
+      "基金；为特定目的筹集或积存的资金"
+    ],
+    "reason": "本义项指资金或财产基础，不宜一般等同基金会这一组织机构；不据此否定个别机构专名的习惯译法。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1221770,
+    "sourceSense": 1,
+    "sourceHash": "69b6789e8dc2725f83bc11b0aaa13a971081bea0f74bc99fdee43870ae0203e6",
+    "glosses": [
+      "对不起；过意不去；遗憾；可惜"
+    ],
+    "reason": "“不可饶恕”误把表示歉意的词变成对过错的强烈谴责；源 unpardonable 也有问题。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1224760,
+    "sourceSense": 0,
+    "sourceHash": "05b34875e7cea4b028ce76bf70d79586858ca9173f29d42804b3b2bf1a6d8e39",
+    "glosses": [
+      "仪式；典礼；礼拜"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1224820,
+    "sourceSense": 0,
+    "sourceHash": "81f8f6c6aff901b3c853cdc49f33010956a9c1d5c9705670011f87352bc4e0cd",
+    "glosses": [
+      "礼仪；礼节；形式"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1226480,
+    "sourceSense": 3,
+    "sourceHash": "cb9ae9edf3171c907b36a7404292195f973bc67c1f0e319977f257e2b43e0dbb",
+    "glosses": [
+      "陷入困境；困窘；难以应付；窘于"
+    ],
+    "reason": "pressed for错译被某事逼迫",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1227610,
+    "sourceSense": 0,
+    "sourceHash": "6aae8685111e1d0124676255a38c2ed2b0310d90b246fcc82abf526829883cee",
+    "glosses": [
+      "假期；休假；休息日；请假"
+    ],
+    "reason": "furlough 在此泛指准许离岗的假期；“留职停薪假”无端限定了停薪属性。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1236070,
+    "sourceSense": 1,
+    "sourceHash": "bef9430f607863dc3a6ca837408553cfac0563a3445de6f5cbba8251403bcaa8",
+    "glosses": [
+      "强壮；魁梧；有力；健壮"
+    ],
+    "reason": "rugged 与 healthy、brawny 同属强健身体的意义，不是性情或外貌风格粗犷。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1236500,
+    "sourceSense": 1,
+    "sourceHash": "1dc8c205309959e8f1b5e40e25f122a22eb0a1ad79bc053f7b5ed68413011d13",
+    "glosses": [
+      "抢劫；行抢"
+    ],
+    "reason": "“入室盗窃”不能与強盗同义；该词指强行劫取。源 burglary 过宽。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1237270,
+    "sourceSense": 0,
+    "sourceHash": "5803efb5ada2a96038cd6a8cb9bae6af8c79aa163b9a36691932459cd954aa76",
+    "glosses": [
+      "讲台"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1239040,
+    "sourceSense": 0,
+    "sourceHash": "b157dbfd2e018235e3d88357a64b3bc2fa9b1e2bd47b27db9f3b76e17da66565",
+    "glosses": [
+      "凝结；凝固；硬化；凝块"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1239540,
+    "sourceSense": 0,
+    "sourceHash": "d30dbc93a35b0f805bc7ad441772fcb1392291306fc40ac312085b9c8710a02a",
+    "glosses": [
+      "业务；工作；事务；服务；职责"
+    ],
+    "reason": "operations 在此指业务活动，“操作”易使人理解为机器或技术操作。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1240200,
+    "sourceSense": 0,
+    "sourceHash": "952c1f275044176d6c3aeb0eab3803d0efc2b4f065dc0f434badcb540f99b301",
+    "glosses": [
+      "极其；非常；（旧用法）确实；必定"
+    ],
+    "reason": "decisively 机械译成“决定性地”不合日语；辞典保留古义きっと、必ず，因此明确标注旧用法而不直接删掉该语义。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1241750,
+    "sourceSense": 12,
+    "sourceHash": "7df0a5f24c2d31cb2a0add222c01b4b38ecefc8d9dc71c300857ad5f33bc172a",
+    "glosses": [
+      "（将棋）纵列；纵线"
+    ],
+    "reason": "筋泛指棋盘的纵列，并非专指第九列；源 ninth vertical line 明显有误。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1249900,
+    "sourceSense": 1,
+    "sourceHash": "3b1597e46e0b1811944ee0306572a3163d73ef8d3dc20415fcf1c460c8edb23a",
+    "glosses": [
+      "大伯子；大舅子；姐夫（配偶的哥哥或姐姐的丈夫）"
+    ],
+    "reason": "保留原亲属范围，补全妻子哥哥的大舅子称谓。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1250750,
+    "sourceSense": 0,
+    "sourceHash": "cdb99bea57c10ec189cee1fada3ceeac633158a67882fc70597d9efd26c085a3",
+    "glosses": [
+      "敬语；敬辞；礼貌表达"
+    ],
+    "reason": "把敬語直接等同其子类尊敬語会混淆日语术语体系。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1251750,
+    "sourceSense": 2,
+    "sourceHash": "5aec1f4de067bc69848a616203ab45a7fd9ef96766465cc6ed7a72ed6b536b0b",
+    "glosses": [
+      "添加（炭等）；补充；续添；接着说；换气；喘口气"
+    ],
+    "reason": "gather one’s breath / 息を継ぐ 是换气、喘息，不是“鼓（气）”。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1253800,
+    "sourceSense": 0,
+    "sourceHash": "94da5efdbd262b5181647bea9f40536bb1c01c0f436918cc403af76f1f22505c",
+    "glosses": [
+      "梁；横梁；大梁；桁条；（帆船的）帆桁；（算盘的）立柱"
+    ],
+    "reason": "原译“柱”未限定为算盘立柱，易误解为建筑柱；查证后保留该罕见义并加限定，而非删掉。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1254760,
+    "sourceSense": 2,
+    "sourceHash": "8de4f3480b4d53658a006a57860bb09b35a158ff39f0ff8c1c0c5e8b3b4e4814",
+    "glosses": [
+      "不需要了；已经够了；不用了，谢谢"
+    ],
+    "reason": "此义明确为婉拒；可以及单独的谢谢使其与接受义混淆。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1254760,
+    "sourceSense": 4,
+    "sourceHash": "db8204c7dd9fb477e4f15bce9bc0057c37dbb349642b2940d3af38b937c403aa",
+    "glosses": [
+      "结构；构造；框架；布局"
+    ],
+    "reason": "architecture 在结构义项中指组织构造，不是建筑物或建筑活动。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1260670,
+    "sourceSense": 4,
+    "sourceHash": "b0bd2b2aa45d965c09fecf6e94bbda369d58a1245bcd5272f3796047b79fbe76",
+    "glosses": [
+      "（某人的）身边；所在之处"
+    ],
+    "reason": "one’s side 指某人身边或所在处，“己方”误读为对立阵营的一方。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1263630,
+    "sourceSense": 0,
+    "sourceHash": "9bd11769a9a21860328784d6fa710e8727838848de5e06b96f5e2e5eab135c84",
+    "glosses": [
+      "现行；正在实行的"
+    ],
+    "reason": "in operation 在此指正在实施、实行；“现役”混入军职或现职义。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1264090,
+    "sourceSense": 0,
+    "sourceHash": "b132007167fced3aa39a9fba11af9908bfb4892c5aa8228f9d7905e93ccb866d",
+    "glosses": [
+      "传播（谣言等）；散布"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1269880,
+    "sourceSense": 0,
+    "sourceHash": "d48f4b22d095879717a2f464c5734efcd737ddc58b8807b232fd0e91ea9a39b0",
+    "glosses": [
+      "撤退；后退；倒退；倒车"
+    ],
+    "reason": "moving backwards 指向后移动；“逆行”通常是违背规定方向行进。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1272730,
+    "sourceSense": 0,
+    "sourceHash": "4368b728402366a06a91b46fd00dcdd6287dfc2ca9fb71ea158af2837ea07cea",
+    "glosses": [
+      "候选人；候补人；候选项；选项；有望胜出者"
+    ],
+    "reason": "候補是被考虑选择的人或物，不是名单本身；源 list 容易造成误译。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1273110,
+    "sourceSense": 0,
+    "sourceHash": "0f1c7825b0df9e52b2ee217c1f2fa0a9e286f362edbb155d5232f0c1f2a702ee",
+    "glosses": [
+      "电费、燃气费及煤油等燃料费（用于照明、供暖、烹饪等）"
+    ],
+    "reason": "原译将水费并入光熱費；水费是水道光熱費中的水道部分。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1274190,
+    "sourceSense": 0,
+    "sourceHash": "3ea311169e6a4112f3bdc49f94d1418c4636247d8b6af2cef7a3084659969d93",
+    "glosses": [
+      "公开；公然；明目张胆"
+    ],
+    "reason": "official 在此为公然公开的语境，单列“正式”会错误引入正式手续或身份义。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1282100,
+    "sourceSense": 0,
+    "sourceHash": "02930e20ebb8eb3e90f968485ad69b99d48b1e8e24bd1dc2d79cc372096b1084",
+    "glosses": [
+      "行动；举动；行为；活动"
+    ],
+    "reason": "原译“动员”来自源 mobilization，但行動指行动或活动，并非组织调动人员。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1283060,
+    "sourceSense": 0,
+    "sourceHash": "ebb8a4492ed3c80150fb902a77cfd1cb700acb33c08b92b8335007a9cc0f3249",
+    "glosses": [
+      "香水"
+    ],
+    "reason": "scent液体香水而非泛指香气",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1288790,
+    "sourceSense": 3,
+    "sourceHash": "eafa44acc9697082eff4c22c28d746a1b7c90932441be128087f7a7136f2f3b0",
+    "glosses": [
+      "笼罩；遮蔽；遮挡"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1288940,
+    "sourceSense": 0,
+    "sourceHash": "cd6844bf7c494c8645cec9ec35ac9ed54d2b3be8ee6bb84856de678aac71d65c",
+    "glosses": [
+      "不久；即将；早晚；至今；直到现在"
+    ],
+    "reason": "even now 在此为直到现在仍然，并非“即使在当下”的让步条件。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1289060,
+    "sourceSense": 0,
+    "sourceHash": "77f317231e1c2bc2afb5a69b5466bd3b6562ecb6587efd9ae507426e39e08e35",
+    "glosses": [
+      "今年夏天；今夏（可指今年尚未来临或已过去的夏天）"
+    ],
+    "reason": "next/last summer 在该词条的时间语境不应机械改成明年或去年；同时删除重复今夏。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1291690,
+    "sourceSense": 0,
+    "sourceHash": "d28195060eabb11622f7ada9c9e0ed6de157bd898aca639c70dcbd32d4b2d0ba",
+    "glosses": [
+      "欺诈；诈骗；欺骗；骗术；骗局"
+    ],
+    "reason": "graft 误引入“贪污”；詐欺的核心是欺骗、诈骗，作弊在这里只能按广义欺骗理解。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1294780,
+    "sourceSense": 0,
+    "sourceHash": "6b9e453171d5fcdccebbe7c8a347caa699957efad2ea9c281bebd371ba65f950",
+    "glosses": [
+      "收支核算；盈亏；是否合算"
+    ],
+    "reason": "原英文 profit 及其中文利润过窄；依据日语和日中辞典改正中文语义，原英文源记录保留。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1303630,
+    "sourceSense": 0,
+    "sourceHash": "d35ef9c999bf60d1f061caf4b1b2f9834fed6b541f0c84cbcb4e9ed67d342b40",
+    "glosses": [
+      "模糊；散漫；心不在焉；松散；不认真；分散"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1306680,
+    "sourceSense": 0,
+    "sourceHash": "6bb8c4edd819895639278499751e09f194dadb458835056d3e4bf730bbd01b02",
+    "glosses": [
+      "司法；司法审判"
+    ],
+    "reason": "administration of justice 指司法活动，不是作为独立概念的“司法行政”。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1310950,
+    "sourceSense": 0,
+    "sourceHash": "4bb0583304e2a6871e63285a273175c04ce732881ff7621eb523b2aa12ef4a97",
+    "glosses": [
+      "死亡；死"
+    ],
+    "reason": "mortality 此处是死亡本身；“死亡率”需要日语死亡率，不能直接等同死亡。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1311060,
+    "sourceSense": 0,
+    "sourceHash": "a6190eb148c36cd73812bf59d6588badeaa8c0e2979b62bfc0e34e701c3f5510",
+    "glosses": [
+      "姓名；姓和名"
+    ],
+    "reason": "identity误译身份",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1315130,
+    "sourceSense": 2,
+    "sourceHash": "3b81578a615a923767a059b57510596b32f4b379293c544ed280e1e813867fa7",
+    "glosses": [
+      "（用「～の字」）以开头的字代指某个人或事；某字眼"
+    ],
+    "reason": "日语の字可接词首的假名或汉字；以首字母指代把英语 L word 的示例套成了日语规则。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1321530,
+    "sourceSense": 0,
+    "sourceHash": "ee643b104065f82f7b4550510e032983b1769ba91dc4f3edb9defa65ded5fdda",
+    "glosses": [
+      "实力；真实能力；本领；胜任力"
+    ],
+    "reason": "efficiency误译效率",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1322920,
+    "sourceSense": 0,
+    "sourceHash": "a42abfdd52264cc3d2c4c64eb6aa0ad8760f3f96a641dbc02d2158aa663f58cc",
+    "glosses": [
+      "公司总裁；总经理；社长"
+    ],
+    "reason": "社長是公司的最高经营负责人之一，director 在此不能无条件译成普通董事。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1323560,
+    "sourceSense": 1,
+    "sourceHash": "c4998a8ebc0d772c81fbd2e9730515ec41981d2acaf38b1cb7baeedfc585bde4",
+    "glosses": [
+      "租借；租用"
+    ],
+    "reason": "hire 在与 rent 并列的义项中表示租用物品；雇用误带入雇佣人员义。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1325680,
+    "sourceSense": 0,
+    "sourceHash": "b34616e0f0498712cbb6504d478b5618fb03b85c9384c63719d7c2376d824014",
+    "glosses": [
+      "主角；主人公；男主角；女主角"
+    ],
+    "reason": "hero 在该义项指故事男主角，译“英雄”误引入品德或事迹评价。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1328990,
+    "sourceSense": 0,
+    "sourceHash": "938f6a701b65e210610b18a1863d556ad6b11d70610a1835126089b8a116d8e2",
+    "glosses": [
+      "意思；要点；大意；主旨"
+    ],
+    "reason": "effect 在此指话语的含意、要旨，不是产生的“效果”。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1329340,
+    "sourceSense": 0,
+    "sourceHash": "fb9a2e112d3e7435a871b6249bfd962fb64214c564a8cfe55a7fcb40c5988ad9",
+    "glosses": [
+      "首都；国都；京城"
+    ],
+    "reason": "metropolis 在此须取首都义，“大都会”会错误覆盖普通大城市。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1330170,
+    "sourceSense": 0,
+    "sourceHash": "dba4e80776e0bc733a0d90cf8716a9eea687c80822b10a9f76be9ff8731b9a42",
+    "glosses": [
+      "祝贺；祝福"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1330240,
+    "sourceSense": 0,
+    "sourceHash": "a3d6d1dd7aa6494c4eedccaf9ca812440c2686d3f4a304c419595adae530f9c0",
+    "glosses": [
+      "寿命；生命的持续时间"
+    ],
+    "reason": "life/lifetime 在此是生命持续的时长；原译终身会变为时间范围修饰语，生命也过于宽泛。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1330510,
+    "sourceSense": 0,
+    "sourceHash": "7b7b0b75df2f4968f2b60587f471a1f75c6763a9cf4497d8991c7adfca7cfda6",
+    "glosses": [
+      "收获；收割；收成；收获物"
+    ],
+    "reason": "crop 在此指收成或收获物；“庄稼”通常是地里种植的作物，错置所指。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1333510,
+    "sourceSense": 0,
+    "sourceHash": "07da2d430714e6317ea4c66c47428a56241ee448a1de6fc3cf58f0795ba504a3",
+    "glosses": [
+      "周报"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1335480,
+    "sourceSense": 1,
+    "sourceHash": "ad76060c20d456be1dabe8161f8a913be55e9c1ad5e8b90af3f36ca441ad1727",
+    "glosses": [
+      "柔韧体操；拉伸练习"
+    ],
+    "reason": "柔軟是柔軟体操的略称；calisthenics 不能在此译成重节奏有氧练习的“健美操”。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1335540,
+    "sourceSense": 0,
+    "sourceHash": "7006beb2db46de485ae61d6818d292db8c3cea5b59b5da54ef26e60545894b4f",
+    "glosses": [
+      "涩；苦涩；涩口"
+    ],
+    "reason": "tart 被译为“酸”，混淆酸味与涩味。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1338820,
+    "sourceSense": 0,
+    "sourceHash": "d4caa402b5c290ec1fea9c75b4ba6fb05ba263e4d015fcddd4f7f103e2573223",
+    "glosses": [
+      "出现；涌现；到来；露面；产生"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1339460,
+    "sourceSense": 0,
+    "sourceHash": "74a8ff7516498183240dab0cba58882b571e542d458bfe94bd6ed082e5ba3be1",
+    "glosses": [
+      "出席；到场"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1344750,
+    "sourceSense": 0,
+    "sourceHash": "184f7c050d59182c4aedde0a38e6de661e0202b2059ab933a40be4aacb0549ef",
+    "glosses": [
+      "（日语语法）助动词（有活用变化的附属词）"
+    ],
+    "reason": "“附属于用言”不当限制接续对象；日语助动词也可附于体言、其他助动词等。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1347830,
+    "sourceSense": 1,
+    "sourceHash": "2bb2c9c420213a73a9e84e7bc9087b00d7545d4653e403806f475ff58f0af3c1",
+    "glosses": [
+      "小剧场；临时剧棚；马戏帐篷；演出棚"
+    ],
+    "reason": "该义是用于演出或展示的建筑，booth 被误限定为售票亭。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1348370,
+    "sourceSense": 0,
+    "sourceHash": "7917ce7d76af89648a0b63efb0974e96da21f3c1a105faa00d1ac269e6503f63",
+    "glosses": [
+      "小数"
+    ],
+    "reason": "decimal fraction误译为泛指分数",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1352030,
+    "sourceSense": 0,
+    "sourceHash": "9ddd6209d4227f5cb29cfb53d5c64731779341bedd97b84aa962815e437e6be1",
+    "glosses": [
+      "钟；大钟；钟声"
+    ],
+    "reason": "chime误为编钟，需核实钟声释义",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1356730,
+    "sourceSense": 0,
+    "sourceHash": "2f4fb21360b00297152a22b1b32fe2a9c6424494f8b5211317230b909f8dd8dd",
+    "glosses": [
+      "状态；状况；情况；样子；境况"
+    ],
+    "reason": "condition 在此是状况，不是前提或要求意义的“条件”。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1357210,
+    "sourceSense": 2,
+    "sourceHash": "118c7e8dc28f78ca3dcad549be3d8aa556cf1cf1df524c37e9598e0b426edd55",
+    "glosses": [
+      "为（某个日子等）增光；装点（头版）；为（封面）增色"
+    ],
+    "reason": "mark the day with a victory 表示用胜利为当天增光；标志某天是脱离搭配的直译。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1357980,
+    "sourceSense": 0,
+    "sourceHash": "f9c7ee1694fedee5cc7e7ff002d15ebb278e02aed841d9b1274e0b3f4a913928",
+    "glosses": [
+      "触摸；摸；碰"
+    ],
+    "reason": "to feel 在此为用手摸，不是心理上的感触，原译也混淆动词与名词。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1358180,
+    "sourceSense": 1,
+    "sourceHash": "294b48744d693a3eac5385e8277f51cd42ae57dee59f72cea611455dcafe944c",
+    "glosses": [
+      "蚕食；侵蚀；侵占；渗透（如市场）；突破（如排名）；占用（如时间、储蓄）"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1360010,
+    "sourceSense": 5,
+    "sourceHash": "df080a4f649d1edea2a29b741eac9dc2fec51fec3104996c61aa7d00df5b476d",
+    "glosses": [
+      "闲置；未被使用（如资金、库存商品等）"
+    ],
+    "reason": "stock 在库存滞销、资金闲置语境中指库存商品，不是证券股票。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1360910,
+    "sourceSense": 2,
+    "sourceHash": "d93421d2ebfcae7a17966625d25d4b86bbd6788b1b9d326e360d92eddff8e63b",
+    "glosses": [
+      "代理；暂代（某职务）"
+    ],
+    "reason": "deputy 在心得这一职称用法中表示代理任职，“副”容易误解为常设副职。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1361850,
+    "sourceSense": 0,
+    "sourceHash": "6b71ebfd0642c668466e7643947eee1d5d213cbbc2ed4b57f6dab303773feeff",
+    "glosses": [
+      "新作；新制作；新创作；新作品"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1364780,
+    "sourceSense": 0,
+    "sourceHash": "508cf38b8c20f2818ad6b66ae442d656edcfaa4411863021d75a6265fc88a3d0",
+    "glosses": [
+      "神童；天才儿童"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1364900,
+    "sourceSense": 0,
+    "sourceHash": "be0540bfe60df20cd1b7b3cb06b46990b87bbf4c72b3f150fc05345db77aea58",
+    "glosses": [
+      "温顺；安静；谦虚；忠实；顺从"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1364940,
+    "sourceSense": 0,
+    "sourceHash": "cf19851a6bbda9011ab1d46c2eee9310513de84f080a2a23c71fc97f231ba51e",
+    "glosses": [
+      "神话；神话传说"
+    ],
+    "reason": "mythology误译神话学",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1365850,
+    "sourceSense": 0,
+    "sourceHash": "ec796bd469b37909e5b0bc6ffd25a0ee9d745a2e9b0eb61f6a0ad45c5e256ada",
+    "glosses": [
+      "辛辣；辣"
+    ],
+    "reason": "辛い仅表示辣味，麻辣额外加入花椒等带来的麻感。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1370760,
+    "sourceSense": 1,
+    "sourceHash": "166bf64bba17f2e29e7b14e6b446fcb65c9c208128b17584b4f7f84b74b3e913",
+    "glosses": [
+      "吹气；呼气；吹（热茶、蜡烛等）"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1373810,
+    "sourceSense": 0,
+    "sourceHash": "5ba779e7669825b11130dc31805e341491979a844b1d37444c4d702ceb2b3a96",
+    "glosses": [
+      "尺寸；大小；规格；长短"
+    ],
+    "reason": "dimension误译维度",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1377290,
+    "sourceSense": 0,
+    "sourceHash": "e0d15be90bf266f7f9b9742586219e7a889e76a77b64f7602e9366e2cc0add05",
+    "glosses": [
+      "正式的；正规的；合乎正式程序的"
+    ],
+    "reason": "按辞典明确正式、正规和程序符合之义；源英文 legal 不应一般引入合法性，official 也不直接等同官方机构。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1378180,
+    "sourceSense": 1,
+    "sourceHash": "90df705ebb631145cbce25421eb3b64f91010af5d35deb333058b0dc3d105307",
+    "glosses": [
+      "纯洁；清廉；天真无邪；柏拉图式的；贞洁"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1379530,
+    "sourceSense": 1,
+    "sourceHash": "80c01157a112e43eba62267c50fa23a9fd395bb30c53a117b0a92003fe3785f6",
+    "glosses": [
+      "职业生命；职业生涯；从事某项活动的生涯"
+    ],
+    "reason": "working life 指职业活动得以延续的生涯；“工作经历”会误导为履历或过往工作经验。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1380210,
+    "sourceSense": 0,
+    "sourceHash": "99c858b1697738d2a4975d1d1729ed1aa0347ed5ff61b95f139d85bf0c6bce70",
+    "glosses": [
+      "精力；活力"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1384860,
+    "sourceSense": 8,
+    "sourceHash": "d8223a0c3a170922734435ddb2d7ac2478632f9b92b240842b61428965f99bc0",
+    "glosses": [
+      "（刀刃等）锋利；切得快"
+    ],
+    "reason": "将不自然的切割锋利、名词性快刀利刃改为刀刃锋利的性质状态。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1384980,
+    "sourceSense": 0,
+    "sourceHash": "639e3e3e50bce799886278bd867810c8b3571e451af5564766e0a7a2d09c6c58",
+    "glosses": [
+      "切开；切开手术"
+    ],
+    "reason": "section 在切开手术语境中指切开，不是切面的物体表面。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1385450,
+    "sourceSense": 0,
+    "sourceHash": "9b03d858310b8fca5283cee4e5e280abc62a450b3c4ee38bacd93e2d3c2081ea",
+    "glosses": [
+      "接触；触碰"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1388410,
+    "sourceSense": 0,
+    "sourceHash": "4c51789b0998d617f2e0f4d7f99e82b77cdaa18318647976323be2d7ac11a5d6",
+    "glosses": [
+      "前辈；资历较深的人；学长；年长者"
+    ],
+    "reason": "先輩以入学、入职、经验等先后为基准，不等于职位上的上级或已离任的前任。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1392570,
+    "sourceSense": 0,
+    "sourceHash": "0ecd6eccb7c55997e2cee327447a7f8f77fcfbce22a1cbe7743df040417c48e4",
+    "glosses": [
+      "前；上一个；前任；旧"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1395110,
+    "sourceSense": 0,
+    "sourceHash": "751e13c2568a9728e7abebc64c000bdd4a228fe72500f35212eb0b126448fd35",
+    "glosses": [
+      "全权"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1395410,
+    "sourceSense": 0,
+    "sourceHash": "a35aa604cbe2cabda4cc63e86b33d5f5c8979937f0b62ae0f3bee46c2343fea7",
+    "glosses": [
+      "全身；整个身体；（肖像等）全身的"
+    ],
+    "reason": "full-length误译全长",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1396160,
+    "sourceSense": 0,
+    "sourceHash": "173cab737c6bbd2cfc36fa46c129197aa579a4b83a20577c300ec9f06e6296b0",
+    "glosses": [
+      "全部的；全心全意的；最大限度的；一切的"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1396550,
+    "sourceSense": 0,
+    "sourceHash": "1e272d52f42ab32c28d9c07ee8e51ce533c854a44d758f193523a100e2870c6a",
+    "glosses": [
+      "瞄准；瞄准的方向"
+    ],
+    "reason": "aim误译准星",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1396840,
+    "sourceSense": 0,
+    "sourceHash": "cd87eb67b42e15d58aa95f2870e69f25d2dc9581a32db4296b88c876c2a1d499",
+    "glosses": [
+      "祖父；外祖父；爷爷；外公"
+    ],
+    "reason": "日语祖父可以指父方或母方祖父，原译遗漏外祖父。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1404040,
+    "sourceSense": 0,
+    "sourceHash": "fb6bf85a544ac5a4a6c4d15b9180525efc923fb1703234de9fcbc344c40559d4",
+    "glosses": [
+      "侧面；侧翼；侧面轮廓"
+    ],
+    "reason": "sidelight 被按摄影侧光误译，lateral 被无条件扩成横向；日语该义指物体侧面。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1407370,
+    "sourceSense": 0,
+    "sourceHash": "4c35d8140edbc6640a5d9aba1c2e47b0414881e12f383fb099e6dca9f9be7151",
+    "glosses": [
+      "一方；另一方；一个方向；另一个方向；一侧；另一侧"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1408180,
+    "sourceSense": 0,
+    "sourceHash": "6cc5213ef642d348429897a84a39dc83978a0c70a24ff0f6af0ec701f93c12b1",
+    "glosses": [
+      "粗；粗壮；肥胖"
+    ],
+    "reason": "thick 在太い中指直径、宽度较大，厚度厚通常对应厚い。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1411070,
+    "sourceSense": 1,
+    "sourceHash": "25bca744276929f004bd834db9337e4f2f8669ba5554053c9cf04c249f8d367f",
+    "glosses": [
+      "（柑橘等果实的）果囊；包住果瓣的内皮"
+    ],
+    "reason": "该义是包着果瓣的薄膜；笼统“果皮；橘皮”易被理解为外层厚皮。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1411110,
+    "sourceSense": 1,
+    "sourceHash": "5d268ee01c2a2d6d6ea1f0bafbe805253c1175ee896821aa4134124073899c62",
+    "glosses": [
+      "给予别人的恩惠；别人欠自己的人情；人情债"
+    ],
+    "reason": "貸し从施恩或借出的一方说，不能无条件译为自身的债务或义务。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1412400,
+    "sourceSense": 0,
+    "sourceHash": "41a6e97f50457ae4faa5455343f48ec554b5c29c726cbca5689eda171d935ed8",
+    "glosses": [
+      "代理；代理权"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1412560,
+    "sourceSense": 4,
+    "sourceHash": "7dc8afdcfcff57b2db40c6b563530a8f2d559af338cbee76f99349a12c735048",
+    "glosses": [
+      "（接在整数后）……多；……这一数值范围；（年龄的）……多岁，如20台指20至29岁"
+    ],
+    "reason": "“……岁上下”意味着可能低于基准年龄；台表示该位数起至下一位数之前的范围。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1413180,
+    "sourceSense": 0,
+    "sourceHash": "a5af12f9009f4cc5d654f3165d8a7ec7aa311baafd41613723cd0fc63b828fa4",
+    "glosses": [
+      "大会；大型集会；大型会议"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1414950,
+    "sourceSense": 0,
+    "sourceHash": "ac0bfef8c6b1d68283766298bc28bea285d7099aae6ceb9ec7fabfdf4f243432",
+    "glosses": [
+      "大写字母"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1416000,
+    "sourceSense": 0,
+    "sourceHash": "5baeabe7836ce332204a948bd67bdd6968c630ee75160f89e8dea5adaa4cec6f",
+    "glosses": [
+      "同意或拒绝；可否；接受或推辞；赞成或反对"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1417020,
+    "sourceSense": 0,
+    "sourceHash": "d07bf001f7f27a988741787e18cc4b221c0e12074ee344ac16835e35d1e5d421",
+    "glosses": [
+      "仅仅；只不过；单纯的"
+    ],
+    "reason": "sheer 此处表示仅仅、纯然，而“十足的”偏向程度很高，与単なる的限制语气不同。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1418460,
+    "sourceSense": 0,
+    "sourceHash": "a839dc2d292d13418bcf05713541d89029f77706467afae49243d1fe4848e8fc",
+    "glosses": [
+      "淡水；含盐量很低的水"
+    ],
+    "reason": "not saltwater不代表不含盐分",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1418630,
+    "sourceSense": 0,
+    "sourceHash": "fc588e384757dd050e370729cce7e94c3a7564623dcf80e999f4439f60364a2d",
+    "glosses": [
+      "短歌（通常按五、七、五、七、七排列，共三十一拍的日本诗歌）"
+    ],
+    "reason": "mora 是拍而非音节，两者在日语音韵学中不等同。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1419740,
+    "sourceSense": 0,
+    "sourceHash": "532305c1d4f180fd2bd5120743792681cf850f76334a9712775c2545fffd01b8",
+    "glosses": [
+      "断定；认定；下定论"
+    ],
+    "reason": "declaration与decision误译声明决定，失去肯定判断核心",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1420730,
+    "sourceSense": 4,
+    "sourceHash": "927ae07b83bcc0493526e0d801fc6e0e69424c22f2cf3243d903aa676bafbe73",
+    "glosses": [
+      "地；地大（佛教五大元素之一）"
+    ],
+    "reason": "five elements 在此对应地、水、火、风、空的五大，原译“五行”混入木火土金水体系。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1421290,
+    "sourceSense": 0,
+    "sourceHash": "62b9cc21c4ecac457bd29b8b221ca9b9fc6c59917c278b2a89a470cd07f134be",
+    "glosses": [
+      "地图；地图册；平面图"
+    ],
+    "reason": "chart 在地图语境中也是地理图，不是一般统计图表。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1424710,
+    "sourceSense": 0,
+    "sourceHash": "cebdd3547d0e51d7335a27c653b15b0a00651ef272d51cf1143f3a120aaa5619",
+    "glosses": [
+      "中性（如化学、电学中的中性）；性质居中"
+    ],
+    "reason": "化学电气中立错误",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1427070,
+    "sourceSense": 0,
+    "sourceHash": "b67c2c57fb76afbdcadd26876612b3bf945cad5809d91b667ae1ac5283983003",
+    "glosses": [
+      "显著的；明显的；程度很大的"
+    ],
+    "reason": "remarkable 这里表示显著，卓越错误加入优秀的褒义。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1429060,
+    "sourceSense": 0,
+    "sourceHash": "d20ebafb2482a2c123ecfc26ee4e6eef72b613b07169a59d26db86845ffbebdf",
+    "glosses": [
+      "调查；检查；查阅；核查；研究；询问；搜索"
+    ],
+    "reason": "源英文 to sense 使中文误成感知；按日中辞典澄清调查、检查含义，同时删除重复查阅。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1429110,
+    "sourceSense": 0,
+    "sourceHash": "cedba5a9b19516cc862b897988f676d8b5e11fc0934f2870f0040298d4c1034f",
+    "glosses": [
+      "混合；配制；调配；调制"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1429120,
+    "sourceSense": 0,
+    "sourceHash": "939ed6873f7927c7cc0f739ec27ea4d0ed7ea12503fa64346a94d15f87b63b11",
+    "glosses": [
+      "调查；审查；询问"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1429160,
+    "sourceSense": 0,
+    "sourceHash": "f53c9a281dae23cf04e32929fb57a50f2a50447f6bb539937459fb8d32cc51d4",
+    "glosses": [
+      "配药；调制"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1429340,
+    "sourceSense": 3,
+    "sourceHash": "9af6cbd71f73c01bfa1008746689626c2a6679661054f4c3bb19686da955c2a5",
+    "glosses": [
+      "超过；多于（不包括所述数值本身）"
+    ],
+    "reason": "after an amount 的超为严格超过；以上会包括等于基准数值。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1431540,
+    "sourceSense": 0,
+    "sourceHash": "a0faf3dca53b8d26a27338c65f0a915e164d4851d85998ba8cb8b466b037463f",
+    "glosses": [
+      "面对；面临"
+    ],
+    "reason": "confrontation 这里是直面某种情况，不等同对峙或对抗。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1432460,
+    "sourceSense": 0,
+    "sourceHash": "078cec1b46d20e5fbe9eea9e2b28db643a2ff8c9a17fa8c7bad8f840dd0eaa9f",
+    "glosses": [
+      "添加；补充；增补；附加"
+    ],
+    "reason": "appendix误译附录",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1432880,
+    "sourceSense": 6,
+    "sourceHash": "a59f7b91cc3a202ab914780e30bd9a1deacb04a40c034074beaf3e3bc6d73562",
+    "glosses": [
+      "私通；有私情；发生不正当的男女关系"
+    ],
+    "reason": "liaison、intimate 在该义指男女私通；原译“建立联系；有来往；亲密”漏掉核心限定。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1433650,
+    "sourceSense": 1,
+    "sourceHash": "48df5e9c525ed80a703022ba20631ba288f2e81399bc46b9b159815be6516e44",
+    "glosses": [
+      "获得；获取；得到；赢得；抓住（机会等）"
+    ],
+    "reason": "capture 在此是取得，不是占领地方；“占领”过度转成军事意义。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1434180,
+    "sourceSense": 0,
+    "sourceHash": "a15d38530546dc1753d7b5e04967a2042bcc56cb0f22545059122cbeac6012ca",
+    "glosses": [
+      "低；等级低；程度低；价值低；含量低；质量低"
+    ],
+    "reason": "content 是某成分的含量，不能译成内容低。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1435020,
+    "sourceSense": 0,
+    "sourceHash": "1b078180f046111d7d859aea332fc70b49c0e8903495509665de43246c0d981e",
+    "glosses": [
+      "停电；断电；停止供电"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1435740,
+    "sourceSense": 0,
+    "sourceHash": "ef19c6dbb2212a52c35928a937cfd120cad9a7b3f395f2329d62ae1778079cae",
+    "glosses": [
+      "规定的退休年龄；任职年龄上限"
+    ],
+    "reason": "定年可以由组织或公司规定，原译法定不当地限定为法律规定。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1435740,
+    "sourceSense": 1,
+    "sourceHash": "f27fa8a02814ac8f04164970c479424e33fefd595f3e0b2b6b89ad6255ac7ea5",
+    "glosses": [
+      "达到规定退休年龄后退休；按规定到龄退休"
+    ],
+    "reason": "mandatory 不是 statutory，法定退休加入原文没有的法律限定。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1437290,
+    "sourceSense": 0,
+    "sourceHash": "e70978b19196ff119e208a36ea3d3e7e49895ba16e3f4572e9283f7ad5140b07",
+    "glosses": [
+      "准确；精确；恰当"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1438080,
+    "sourceSense": 0,
+    "sourceHash": "a6949ce772aa2d25df62d3706da222b7949ae2eaa7bde877d5824081a462b6f6",
+    "glosses": [
+      "典型；典范；范例；原型；有代表性的例子"
+    ],
+    "reason": "type、pattern 在此是代表性范型，不是泛指类型、样式；补回最直接的中文典型。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1440640,
+    "sourceSense": 0,
+    "sourceHash": "c4f30eaeac99a99f947785338eb9f839ecfdf1c8483272842f7e4347782c7107",
+    "glosses": [
+      "展望；前景"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1440970,
+    "sourceSense": 0,
+    "sourceHash": "427a0e756407d5bb0d3f1da3497b7c15f4393832135e403119767e3a11422760",
+    "glosses": [
+      "贴附；粘贴"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1445360,
+    "sourceSense": 2,
+    "sourceHash": "d5ca145aaddcbe6aadea9312f32bb92fd4457b47694131733f61dcb0dd9a89ce",
+    "glosses": [
+      "（反讽）不受欢迎的“礼物”（如旅途中染上的病）；带回来的麻烦"
+    ],
+    "reason": "disservice 在此为带回的不良结果，原译“帮倒忙”误成一种帮助行为。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1445660,
+    "sourceSense": 0,
+    "sourceHash": "66e0987c21f20e7e4742e40e369caacd2daf7ac09d61c0a16f56c4bb3b98a832",
+    "glosses": [
+      "使...生气；激怒；惹恼"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1445790,
+    "sourceSense": 6,
+    "sourceHash": "c86988b242be56e487f68b9c44485bd061b933b6d998f5f6c29a1b1e02953aa8",
+    "glosses": [
+      "倒台；被推翻；失去政权"
+    ],
+    "reason": "倒れる为自动词，此义指政权倒台，不是主动推翻另一个政权。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1446420,
+    "sourceSense": 0,
+    "sourceHash": "9743e60197b6fcb0aa3af804224f8ab0b50138969cbc13c4a44d388ace6ecce1",
+    "glosses": [
+      "刀；日本刀（尤指日本的单刃长刀）"
+    ],
+    "reason": "sword 包括英语分类下的日本刀，不能机械译成中文双刃意义的剑；“日本单刃剑”应为单刃刀。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1447300,
+    "sourceSense": 0,
+    "sourceHash": "5393f805c6f4784a76a19cd687c1e14000ff113999b3a272f3e6e47dbd41d929",
+    "glosses": [
+      "投入；插入；放入（如选票）"
+    ],
+    "reason": "deposit a ballot 是投入选票；存入（如投票）误用存款语义且把选票译成行为。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1448860,
+    "sourceSense": 1,
+    "sourceHash": "22908bc0f63231aa2271db8663a34941ba31e7765716c207d2a6759b5d327580",
+    "glosses": [
+      "使接触（阳光、风、雨等）；照射；晒；使吹到（风）或淋到（雨）"
+    ],
+    "reason": "expose 在此是使接触光风雨等；原译“暴露；曝光”缺乏对象，容易误解为揭露或媒体曝光。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1448890,
+    "sourceSense": 0,
+    "sourceHash": "16e1e448d7542dd0e2192fcfd792e0a0be60b4f2b5c749889cd82b1f0a30b508",
+    "glosses": [
+      "借用汉字表音而不取其字义的用字；借音字；音译用字"
+    ],
+    "reason": "汉字在此是借字音表音，不是国际音标式的音标；音标字容易误解。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1449670,
+    "sourceSense": 0,
+    "sourceHash": "6ee2b31dfc46b83711a50e8792864781f11284430cb1f977b312a0fc363ddf0c",
+    "glosses": [
+      "统一；合并；一致；统一化"
+    ],
+    "reason": "compatible误译兼容",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1449790,
+    "sourceSense": 0,
+    "sourceHash": "0aa5693eaea6775c13dc591806b76faec35fa13ed729dffda09a57f79fb540df",
+    "glosses": [
+      "统治；治理；施政"
+    ],
+    "reason": "government 这里是治理行为，政府是机构，混淆词义。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1451350,
+    "sourceSense": 2,
+    "sourceHash": "98230f3ba774f346b44b5957a69093cb230a8d9e23ad67be7162f3467c11d777",
+    "glosses": [
+      "（机器、软件等的）运行；工作；运转"
+    ],
+    "reason": "operation误译操作，动作主体是机器软件",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1455810,
+    "sourceSense": 0,
+    "sourceHash": "668459840de561ca59b2ef479930b4695d1f47d6d8cf3f244859dfb317204d06",
+    "glosses": [
+      "独创的；独特的；特有的"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1456260,
+    "sourceSense": 1,
+    "sourceHash": "5ce4d2e99f338ddc41fae65b68e539ab70b73142f23ecace91d9554c89c92de0",
+    "glosses": [
+      "读完；从头到尾读完"
+    ],
+    "reason": "read through 表示阅读完毕，不保证理解通透。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1467530,
+    "sourceSense": 5,
+    "sourceHash": "b66e2b430e8425b749e9adde94cad027d17bbdf37548995718ae7eef0ba204b0",
+    "glosses": [
+      "赏识；认可；承认（价值、才能等）"
+    ],
+    "reason": "“使闻名”来自异常源英文 to renown；此义是认可其价值或才能。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1470330,
+    "sourceSense": 1,
+    "sourceHash": "93634cc0069bdefb4ae2c4d785e09095ec6052a6fa805247ee520ac0d3b64b0c",
+    "glosses": [
+      "（物理）矩（如力矩、磁矩、电偶极矩等）"
+    ],
+    "reason": "moment不只是力矩",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1471200,
+    "sourceSense": 3,
+    "sourceHash": "bc3b0e54bbda4203717d9182676d33c4e4215e6a3aa6f10d08a39385e04cd35e",
+    "glosses": [
+      "打破；破坏；扰乱；毁坏"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1472380,
+    "sourceSense": 0,
+    "sourceHash": "8c59faab16cfeaef48b4679f11d5679f0d85214a17e12674b6f9d1fc3fee0fae",
+    "glosses": [
+      "排水；用泵抽排水；污水排放"
+    ],
+    "reason": "排水是排出水，不等同污水处理；pumping out不限定抽排积水。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1473030,
+    "sourceSense": 0,
+    "sourceHash": "fe4add3d4d622cd7b2ec72e71710f4a8c5c99dfdd4e67e6b2d88121f05d3bfd6",
+    "glosses": [
+      "分配；分发（如粮食）；发行（如电影）"
+    ],
+    "reason": "电影的 distribution 应译发行，分发电影不准确；保留与下一义配给的划分。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1473460,
+    "sourceSense": 0,
+    "sourceHash": "2032b972999a8ffc232ad05a03d3feed1a555f1aabc5812d36dd9028f4d8eacf",
+    "glosses": [
+      "梅（Prunus mume）；梅树；梅子"
+    ],
+    "reason": "Japanese apricot、Japanese plum 是梅的英语俗名；机械译成日本杏、日本李会混淆不同植物。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1478080,
+    "sourceSense": 0,
+    "sourceHash": "74a3d915ddb48ceaaf945aab0b533fb789e2f4e4655aeea6799b2b3b4527ab99",
+    "glosses": [
+      "惩罚；处罚；责罚；处分"
+    ],
+    "reason": "penalize 泛指处罚；“处以罚款”无端限制为金钱处罚。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1478750,
+    "sourceSense": 1,
+    "sourceHash": "295eba7d9ae301c0cbc5ef303edb6b7144053a1aca75567602b1177c4817e0f3",
+    "glosses": [
+      "……点半（整点过后30分钟）"
+    ],
+    "reason": "half-past 是时刻后缀，例如六时半；半点、半时不能准确表达该时刻义。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1483200,
+    "sourceSense": 0,
+    "sourceHash": "6281aa67225cca4caa8df71e482677a30e62672e619353665dcfe2f344a4542a",
+    "glosses": [
+      "感到悲伤；哀悼；惋惜"
+    ],
+    "reason": "regret 在此是为某事悲伤、惋惜，不是后悔自己做错了事。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1483380,
+    "sourceSense": 0,
+    "sourceHash": "51de5a6714698f49fa50c21b74b8320a5bd5f87cc85fabd8c6c20251f002e693",
+    "glosses": [
+      "门；开口"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1483390,
+    "sourceSense": 0,
+    "sourceHash": "f93652ca3e10dbb6f9460b78b2e9c7ca4c5c1b9d5f1956c308037bd64caf3761",
+    "glosses": [
+      "批准"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1486050,
+    "sourceSense": 0,
+    "sourceHash": "42e45118ab20c81e2cd7683f82e5eda92c42483783aaa71eb950d851e2168e5b",
+    "glosses": [
+      "微尘；微粒；细小的碎片"
+    ],
+    "reason": "atom 此处取极细小的东西的普通义，不是物理学原子。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1486670,
+    "sourceSense": 1,
+    "sourceHash": "a03cbe2faa6399de9f392e84fe3c17a1272a7302944dfae84728465f13214abf",
+    "glosses": [
+      "美容；美容护理；化妆；美化容貌"
+    ],
+    "reason": "beauty culture误译美容文化，cosmetics此处为化妆术",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1487570,
+    "sourceSense": 0,
+    "sourceHash": "0459480ab00bd7f1953c96d1638663c9e9506e3399f2eddde08621e51c31f47f",
+    "glosses": [
+      "必然的；确定的；肯定的"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1487980,
+    "sourceSense": 0,
+    "sourceHash": "382e9beac1dcd1926c378bac4d62f7e0a30540009f015ad71b43e932eb2b5535",
+    "glosses": [
+      "纽带；联系；密切关系"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1488710,
+    "sourceSense": 0,
+    "sourceHash": "eaa1f2507c101c302b58d9e20414fbb4e21aaddee4bbc9a0a33857496555c9c8",
+    "glosses": [
+      "标准；准则；规范；典范；基准"
+    ],
+    "reason": "mark误译标记",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1489350,
+    "sourceSense": 1,
+    "sourceHash": "e11998bdbb764c4a1243488ef8cf857ae65f305e96ebfe6978d4fd4b629e978d",
+    "glosses": [
+      "奏表；呈给皇帝的奏疏"
+    ],
+    "reason": "memorial to an emperor 的受文者是皇帝；皇帝奏疏容易把皇帝误当作上奏者。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1490670,
+    "sourceSense": 0,
+    "sourceHash": "94dbfe0a416be70b78ea8050907b10a47c3ea6d99fc5a229d6f948177a316110",
+    "glosses": [
+      "商品；物品；货物"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1490740,
+    "sourceSense": 1,
+    "sourceHash": "a776eb6b607555b90cc7139557c4a15886e710f55def865b7de9b543c8d34be0",
+    "glosses": [
+      "缺乏；不足；稀少；微薄"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1492680,
+    "sourceSense": 2,
+    "sourceHash": "408136d2d97f8c7bcfa7f7325759e6223ebdd99d96dfd8ee158b132f46402a10",
+    "glosses": [
+      "（身心功能）受限；残疾；障碍；（语言）不流利"
+    ],
+    "reason": "inability 在此为身体、功能或语言运用受限，无能会误指一般能力低下。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1495700,
+    "sourceSense": 0,
+    "sourceHash": "d7feefd459fc9fc7d9b6565bc918aa751d3a7e93986cb2393fb939bfdd8938e2",
+    "glosses": [
+      "陪同；侍候；伴随；护送"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1496730,
+    "sourceSense": 0,
+    "sourceHash": "92b186d39080d65c585c0b87a609766b8455f31208d1dc08bac704591b664fc5",
+    "glosses": [
+      "财富；资产"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1499460,
+    "sourceSense": 0,
+    "sourceHash": "b815bc1529651a929c1f5a4f92f18f0d1dc93753e2cf5e48da5283518e09ae18",
+    "glosses": [
+      "部门主管；部长；部门负责人"
+    ],
+    "reason": "部長对应部门负责人；科长、课长会与通常对应課長的职级混淆。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1502500,
+    "sourceSense": 0,
+    "sourceHash": "bbfdcbe6e1619d73f931c45c3ea36d64d94fa4e0d8b3d1e64558d0048d054270",
+    "glosses": [
+      "好奇；好事；异想天开；古怪的爱好"
+    ],
+    "reason": "idle curiosity 是无事好奇或好事，闲适误译了 idle 并添入怡然意味。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1502860,
+    "sourceSense": 4,
+    "sourceHash": "c5daa98080c4056bd2a3ad72a4fd53c7d0f73f768394bad55a28b461d9d2a321",
+    "glosses": [
+      "状态；情形；程度"
+    ],
+    "reason": "rate 的示例是 at this rate，指照这样的情况，而非数值比率。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1504090,
+    "sourceSense": 0,
+    "sourceHash": "0dae662de772b3bf9eee8f3b428b2331b57302571ddd9bf2fee407da7c33028a",
+    "glosses": [
+      "分配；分割；共享；分发；传播"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1510380,
+    "sourceSense": 0,
+    "sourceHash": "589cb442552cb266a26cf7b2b71b5eb01fc080494fef2362c3d9f60ca4d8f97c",
+    "glosses": [
+      "偏见；成见；片面的看法"
+    ],
+    "reason": "bias 指看法的偏颇；偏差易误为数值误差或一般偏离。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1512130,
+    "sourceSense": 4,
+    "sourceHash": "71be575f4cd488bb25540b6501999bc86a8233e476002e68520870e9942a3612",
+    "glosses": [
+      "……回来；回……（如回嘴、扔回）"
+    ],
+    "reason": "接续动词连用形表示反向回做；反扔不成立，应以扔回等词说明。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1514110,
+    "sourceSense": 3,
+    "sourceHash": "0c3f3e165f7898037ab12af546b676004242cec835208508bc3f7abaeac2c8bb",
+    "glosses": [
+      "被缠住；被拦住；被拖住"
+    ],
+    "reason": "to be detained by 在此是被朋友等拦住而走不开，拘留或扣留误加入执法或扣押义；被捕已另有义项。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1517030,
+    "sourceSense": 0,
+    "sourceHash": "e49f80bbeb2d805aa817b0e88431c6dcb9e54e80ba19e18dbc77f90293117c82",
+    "glosses": [
+      "方式；形式；方法；既定的程序"
+    ],
+    "reason": "formula 在此是方式或既定做法；公式会误导为数学等式。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1517060,
+    "sourceSense": 0,
+    "sourceHash": "e3fa8392959211e084c3537c0e0b3b05a153f091c54fad8039d19026918caaae",
+    "glosses": [
+      "方程；方程式；（比喻）解决问题的固定方法"
+    ],
+    "reason": "区分数学方程与比喻用法；原公式过泛，但不能删掉有辞典依据的解决问题之固定方法义。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1517400,
+    "sourceSense": 0,
+    "sourceHash": "f36274ac1edf1f750b7bb5c277b12e08f63a891baafe30e17f5339ed35359d98",
+    "glosses": [
+      "法庭；审判庭"
+    ],
+    "reason": "法廷是审判场所或开庭的法庭；法院通常对应裁判所，不能把 court 机构义无条件带入。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1517480,
+    "sourceSense": 0,
+    "sourceHash": "6160e75d4333131662b85a6fff570757b9552bf8555052c2df2b8b2578002f4f",
+    "glosses": [
+      "法律；成文法"
+    ],
+    "reason": "act 指已经成立的法律，法案通常对应法律案；legislation 在此指法律而非立法行为。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1522310,
+    "sourceSense": 0,
+    "sourceHash": "931ab9f0411d833ebf71df89e0ff10d07788dc6b6f86077140148e6ccba10a77",
+    "glosses": [
+      "正规的方式；正统的做法；本来的规范"
+    ],
+    "reason": "original 指本来的正规规范，原始程序误导为最初或原始的过程，原汁原味过度口语且义偏。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1522910,
+    "sourceSense": 0,
+    "sourceHash": "9e42e57f77778ba3a43626b19a7e6ccab44f90c25157908e459799c17ae36bc7",
+    "glosses": [
+      "本草学；（研究中药来源的）植物、矿物和动物学；生药学"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1523060,
+    "sourceSense": 1,
+    "sourceHash": "30f9632ab999ce17ee48967595b49fd0f582b7007b889b76771080115b5be849",
+    "glosses": [
+      "正确的；恰当的；正式的"
+    ],
+    "reason": "official 在这里与 proper、right 并列，不能无条件添入属于官方机构的意思。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1523060,
+    "sourceSense": 2,
+    "sourceHash": "b0e047c71a292e79c932aca2316fa3922e40a2d659fe0fdb763a0592ad5bee6f",
+    "glosses": [
+      "真正的；真实的；真品；名副其实的"
+    ],
+    "reason": "natural 在该组指真正、本来的性质或亲生关系，不能泛译成自然的。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1523270,
+    "sourceSense": 2,
+    "sourceHash": "29309827cc1056539cf5fc21aae6609fab674bb666ff341aeb7115db4258bb84",
+    "glosses": [
+      "本来的；应有的；正常的；理所当然的"
+    ],
+    "reason": "源英文 legal 的机械翻译引入合法性；日语该义表达应然或本来应有的状态，保留原源记录供追溯。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1524750,
+    "sourceSense": 1,
+    "sourceHash": "168693ce558909ea6b1e6ea356a0c46cbc191d9b4f2c02136af24fc329b89e3c",
+    "glosses": [
+      "幕（戏剧中的段落单位）"
+    ],
+    "reason": "act 为幕，scene 才是场；原说明戏剧的一场混淆分幕与分场。辞典有三幕六场的对照例。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1526720,
+    "sourceSense": 0,
+    "sourceHash": "608b8d98df51682f9bb32d612c00723f343b0b2be04299699efada5512048915",
+    "glosses": [
+      "满员；客满；名额已满；满座；挤满（人）"
+    ],
+    "reason": "standing room only误译立票",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1527010,
+    "sourceSense": 2,
+    "sourceHash": "7ef820b3c67330a6dd2ecd2a1681494d881b2921f03a855b9d1c9380f3f15fe0",
+    "glosses": [
+      "经历；体验；尝到（某种滋味）"
+    ],
+    "reason": "taste experience误译尝试",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1529270,
+    "sourceSense": 0,
+    "sourceHash": "338b08552438675ff3bf8ec5d310478e0aec497aa45e0c507c8703fced59743e",
+    "glosses": [
+      "民歌；民间歌曲；（广义）俗谣、流行歌谣"
+    ],
+    "reason": "为广义加限定，保留国语辞典支持的俗谣和流行歌谣，避免误作只限传统民歌。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1532880,
+    "sourceSense": 0,
+    "sourceHash": "9d9836b3f7de311d5c01193c5e8626247e489d9c7f5e222739c8c7e32fb6c96a",
+    "glosses": [
+      "使发出声音；鸣响；敲响；（鼻子）哼出声；打响指；使关节咯咯作响"
+    ],
+    "reason": "崩关节和喷鼻为生硬误译",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1538850,
+    "sourceSense": 0,
+    "sourceHash": "714a892ffb67787090cede8a60372832e1d95a3d7e1f7025e18b8a712bd29389",
+    "glosses": [
+      "运输；运送；输送"
+    ],
+    "reason": "transit误译中转，conveyance误译运输方式",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1544590,
+    "sourceSense": 1,
+    "sourceHash": "e18bb31eeb6e50e2432efb83280a947d3db132a56ffbe97fce014f46f1519749",
+    "glosses": [
+      "从容；镇定；沉着；泰然自若"
+    ],
+    "reason": "日语精神上的余裕指从容镇定，源 complacency 的自满译法带入骄傲自足的评价。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1546940,
+    "sourceSense": 2,
+    "sourceHash": "eaa22e60834342a77d5d44e32668f455e4b4d25a063f8135835b44ee8aca4b51",
+    "glosses": [
+      "很久以前"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1547170,
+    "sourceSense": 0,
+    "sourceHash": "177ca8cbc94cac8dae03fe1342d6b4c8bdeebd0d04153f2a4539e6d42c743131",
+    "glosses": [
+      "养女"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1547220,
+    "sourceSense": 0,
+    "sourceHash": "fa8939dbd09aeb7d4ef13d4790b2f73ce89c3e6cb805be074ed42876e77213ec",
+    "glosses": [
+      "养父"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1547230,
+    "sourceSense": 0,
+    "sourceHash": "6a1ca0e53dc7941aa49985bb69c9564e5ce4a8c03bf82b204ac8e46f238c7908",
+    "glosses": [
+      "养母"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1547530,
+    "sourceSense": 2,
+    "sourceHash": "cb1b83e169c516308869fa5fd725374c0dcc447ceb7e3c6266030204996661a7",
+    "glosses": [
+      "（古语）计算鸟或鸟翼的量词"
+    ],
+    "reason": "原译对（鸟翅）额外规定成双计数，源文及日语辞典只说明用来数鸟或鸟翼。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1551790,
+    "sourceSense": 2,
+    "sourceHash": "ea4e2054626335b23ed8df8abe9bc3b03b0d32e873206be7542474d83f52611c",
+    "glosses": [
+      "合法的；正当的"
+    ],
+    "reason": "lawful 是合法，statutory 才是法律规定的法定；原译增加法定之义。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1552120,
+    "sourceSense": 3,
+    "sourceHash": "52144f68927a7abc13abb6c05a007a1d39167fb89ff53000b8632c74561ef315",
+    "glosses": [
+      "播放；播送；输送"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1552120,
+    "sourceSense": 7,
+    "sourceHash": "9f83b9ed431dfc8415a67e7e2c4e844b75df75ce6b040366243b4535ded520ac",
+    "glosses": [
+      "使典当物品成为死当；不赎回当物"
+    ],
+    "reason": "pawn 在此是典当物品，不是棋子；質草を流す指不赎回当物。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1552230,
+    "sourceSense": 0,
+    "sourceHash": "9236d0d65ead7ec4e0746a049784f37e5ee473d11339f4ed366280172a898aec",
+    "glosses": [
+      "流域；集水区；汇水区"
+    ],
+    "reason": "国土交通省将流域定义为降水汇入同一河流的区域；源英文 valley 及中文河谷不应与整个集水范围等同。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1553380,
+    "sourceSense": 0,
+    "sourceHash": "f45f4f6bca142f1857999466389e50e526822e18862d824be87a4a2ae5473efc",
+    "glosses": [
+      "僚机"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1557170,
+    "sourceSense": 0,
+    "sourceHash": "bbf94a7b329e710707fc4fb9fb8909bc6b0e0ae8b20933b6b2f8cca54e9dda97",
+    "glosses": [
+      "冷冻；冷冻保存；（工程）制冷"
+    ],
+    "reason": "区分食品冷冻和工程制冷；保留工程义的广泛冷却含义，避免将全部用法缩成结冰。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1559600,
+    "sourceSense": 0,
+    "sourceHash": "c2c8624ecc086f89c26c5c1aa80968ac0f5a419677f852c6b1309a90b04907fc",
+    "glosses": [
+      "联想；由某事想起另一事"
+    ],
+    "reason": "suggestion 在心理联想语境不是一般提示；关联也需保留由一事想到另一事的心理活动。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1562190,
+    "sourceSense": 0,
+    "sourceHash": "c0ba1e6c9d03bcdf8212caca9deea6bbf88daca0c8e008f2be8db7b540e4bfa3",
+    "glosses": [
+      "和服；日本传统服装；和式服装"
+    ],
+    "reason": "明确日本服装指传统和式服装，避免误解为日本生产或销售的一切服装。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1562510,
+    "sourceSense": 1,
+    "sourceHash": "ba20cbd5057077541d88a716e42b91e0320e5cf8daf95246c9d288ded7791fc3",
+    "glosses": [
+      "供给饭食；负责供餐"
+    ],
+    "reason": "board 在此为伙食；膳宿增加了提供住宿，而该义只有供餐。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1566210,
+    "sourceSense": 2,
+    "sourceHash": "2adf8206db8f81a049fe62457b41ffef5d031b0508eef86294248c1a416e3dbd",
+    "glosses": [
+      "无论如何；总之"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1567660,
+    "sourceSense": 2,
+    "sourceHash": "6e243c69d57832394dd537da78d75730f8d6236e4c77ecb14a3b486dbce4b1e0",
+    "glosses": [
+      "刷掉；清除；去除"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1569170,
+    "sourceSense": 0,
+    "sourceHash": "e3dabbbcee8978ecb1eb6b0ed5e0a50820305fc13df14b0e74d7d12ccb45cd5d",
+    "glosses": [
+      "（皮肤、黏膜等）发炎；糜烂；溃烂"
+    ],
+    "reason": "bleary 在此涉及眼部发炎、溃烂等外观，不能等同视物模糊；同时删除重复片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1571470,
+    "sourceSense": 0,
+    "sourceHash": "8d074e8955bc854d687afa814a5dcbddd878d4c0314aa52597f601d766a38bbd",
+    "glosses": [
+      "水煮；煮熟；焯烫"
+    ],
+    "reason": "煮沸液体与水煮食物混淆",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1572650,
+    "sourceSense": 0,
+    "sourceHash": "62b5fa79d5a5d4da278749c222ec78a48bb761d6ac00248ff0a94d73856d12cf",
+    "glosses": [
+      "诡辩"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1576150,
+    "sourceSense": 1,
+    "sourceHash": "f288f54381c9ce72c89ba8ba0bf97d84081e16c5ce2ad68f9daaf6a49ff49a73",
+    "glosses": [
+      "独自一人；孤身"
+    ],
+    "reason": "本义指一个人独处，独身会混入本词另一个未婚义项。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1578800,
+    "sourceSense": 0,
+    "sourceHash": "d2dbd6828d09fecc1a11aab2bec6a0d77862d32f41ac8fdbe93da8b5c23b7275",
+    "glosses": [
+      "互相错过；擦肩而过；走岔；（信件等）在对方收到前交错寄出"
+    ],
+    "reason": "书信行き違い是双方信件交错，错投会错误指向邮递员投错地址。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1579980,
+    "sourceSense": 0,
+    "sourceHash": "bd00e11c458e7493bb7bfaa12494adb508c7d50f54eb2082e13413f3f9dd6de6",
+    "glosses": [
+      "重复；反复；重叠；冗余"
+    ],
+    "reason": "源英文 restoration 疑似误混入；日中辞典不支持恢复义，修订中文并保留源记录供追溯。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1580600,
+    "sourceSense": 0,
+    "sourceHash": "3092c042f764c69e50b9dabbb867a2700d7eba022ae82b60d89b13a8017f56d7",
+    "glosses": [
+      "笔直；径直；竖直；直立"
+    ],
+    "reason": "笔立是生硬或错误的中文词形；直立准确表达 upright / erect。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1581630,
+    "sourceSense": 1,
+    "sourceHash": "445177c1b42255b640008b18dfe58946becd5b3eef8f82bed23ee52059437b73",
+    "glosses": [
+      "价值；优点"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1582120,
+    "sourceSense": 0,
+    "sourceHash": "e01fdca112d46774b51a2a51a6ba8f3e8e549f2c0616c3cd509b72e8414927a1",
+    "glosses": [
+      "店铺；商店；营业场所；餐馆"
+    ],
+    "reason": "establishment 在商店语境指营业场所，不是一般机构。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1582360,
+    "sourceSense": 0,
+    "sourceHash": "8bfe76ef78b6bab8c1ca8c1e3584e06d5b7d837a8283bdcf4ce42bbaaadbd167",
+    "glosses": [
+      "同胞；兄弟；同国人"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1583230,
+    "sourceSense": 0,
+    "sourceHash": "30b45a0f78b3e726602fc5fbecc7757829267d8895fafd35e2bbbe639cf88c8a",
+    "glosses": [
+      "帆船；风帆船"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1584530,
+    "sourceSense": 1,
+    "sourceHash": "b7673fa74fbc7b455d72326b6e00224aacd00730cd9094b320b0b7db4189c32b",
+    "glosses": [
+      "全能；万能；无所不能；多面手"
+    ],
+    "reason": "omnipotent 仅表示全能，没有 omniscient 的全知之义。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1584800,
+    "sourceSense": 2,
+    "sourceHash": "759c2e6a7e94a54d0802943c2743db31abfb95f8887ee58abf1d2b5e2dad2172",
+    "glosses": [
+      "（生物分类）门"
+    ],
+    "reason": "field 明确为 biology；phylum 和 division 在此均为分类阶元门，不是部。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1584930,
+    "sourceSense": 5,
+    "sourceHash": "74142d7b752cf687d428b135ab4dbb8ac19efd0486c731b56bd68df2b783c9c3",
+    "glosses": [
+      "……余；……多；超过"
+    ],
+    "reason": "作为数量后缀表示严格多于基数；以上可能包括基数本身。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1586420,
+    "sourceSense": 0,
+    "sourceHash": "7d72a1fc37aa535d07d38e9555b39ff68e9b8c15cdb3edf6aae618fd0efc508b",
+    "glosses": [
+      "温暖；暖和；温热"
+    ],
+    "reason": "warm / mild 及 pleasantly hot 表示舒适温热，炎热把程度加强成酷热。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1587290,
+    "sourceSense": 3,
+    "sourceHash": "fd9fe43e2047d70cf775a38130bdbf58d46420e11da4c8392e50b70f32c29ab2",
+    "glosses": [
+      "拥戴（某人）为领袖；在（统治者）治下生活；推举（某人）为首脑"
+    ],
+    "reason": "頂く是尊奉、拥戴某人为首领；president 可为会长，任命为总统把职务和行为都不当限定。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1588550,
+    "sourceSense": 0,
+    "sourceHash": "e973021fd0156308f5a2f921aa7dbfbb9424da9a67d7e29620460218956b2834",
+    "glosses": [
+      "销售区；售货处；柜台；卖场"
+    ],
+    "reason": "department 和 sales floor 指店内销售区域，不能泛译为组织部门或商场整个楼层。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1589600,
+    "sourceSense": 0,
+    "sourceHash": "01fed4c3530a1b7246a577f1e4f0e4acd562648c44cb86eeb4a042acdd382a07",
+    "glosses": [
+      "结束；完结；终止"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1589840,
+    "sourceSense": 0,
+    "sourceHash": "90737f8fbbb5fc449971acb874663c9ea6447861c584aaf7fbf21be90daf7b75",
+    "glosses": [
+      "负责；职责；负责人；经办人员；职员"
+    ],
+    "reason": "official 在此指负责某项事务的工作人员，不能无条件泛译为官员。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1594050,
+    "sourceSense": 0,
+    "sourceHash": "15d50fff36dec8a46f17a53561f21fe4575e7721bd4c1d66d6b5fd6d03ccc702",
+    "glosses": [
+      "大后天；三天后（标准语）"
+    ],
+    "reason": "源英文明确为三天后，原译后天的后天变成四天后；注明标准语，避免否定部分方言的不同计日法。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1595010,
+    "sourceSense": 0,
+    "sourceHash": "7c57c1c000cf9fc38c90b420d0a44b0eccf5457c5dcf82a7af4768cbe85f40ef",
+    "glosses": [
+      "承认；同意；服从；顺从；承诺"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1595750,
+    "sourceSense": 1,
+    "sourceHash": "4fd93b9293189e21efff3926246357bfedd61ade4bc6009b44550e7e1da677dc",
+    "glosses": [
+      "居住；生活"
+    ],
+    "reason": "living不是生计",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1596090,
+    "sourceSense": 2,
+    "sourceHash": "9fa9d88233e0fee1fe308386a3ba1706e37cf3341e9ae989445d222c6aa49c4a",
+    "glosses": [
+      "难得的（好意、盛情等）；特意的"
+    ],
+    "reason": "kind、generous 在此指对方特意付出的心意或盛情；“善良”会误当作一般性格评价。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1596960,
+    "sourceSense": 0,
+    "sourceHash": "a88e1e2f37f83da58cdb70217a02327c9c00526573615a34d84d314609e97f7b",
+    "glosses": [
+      "与……交战；与……作战；与……搏斗"
+    ],
+    "reason": "to make/wage/go to war 表示作战，不等于正式宣布战争；宣战加入了独立行为。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1598690,
+    "sourceSense": 0,
+    "sourceHash": "08d2219bc62d14282be1a6ec8cdca59be3c901533b47a40d154f4324dc7f5bc8",
+    "glosses": [
+      "中断；结束；被打断；暂停"
+    ],
+    "reason": "cut short 在此为中断，不能直译为被打短。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1598750,
+    "sourceSense": 1,
+    "sourceHash": "09ba2a41d36a9d099e72bf3efbd2eb5b411a25e5ad76a0fa8516f66f125e9493",
+    "glosses": [
+      "（相扑）年寄；亲方（退役后持年寄名号、留在相扑协会工作的力士）"
+    ],
+    "reason": "年寄不等于协会理事；协会官方将理事与其他年寄职级区分，源英文 trustee 导致原中文过于具体。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1599580,
+    "sourceSense": 4,
+    "sourceHash": "825f4f720bcd083e653d245bc2dfba459c6e123ee572b95141af4eaca447b8e8",
+    "glosses": [
+      "不；哪里的话；没什么；好了好了（用于否定或打消对方的顾虑）"
+    ],
+    "reason": "此处 please 为安抚、否定对方顾虑的感叹词，机械译“请”使其变为请求。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1600290,
+    "sourceSense": 0,
+    "sourceHash": "52f5ee7850e41919c25d85b2185fd923212a66b96bf27a551e80d57fb7f0eb94",
+    "glosses": [
+      "留长（头发、指甲等）；使长长"
+    ],
+    "reason": "伸ばす为他动词，头发长长本身是自动变化，通常对应伸びる；此处是主动留长。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1601300,
+    "sourceSense": 0,
+    "sourceHash": "046b64ce691d1869d0cbd5f67a89af4716ea9cd13ae054f7b32072b74f65016c",
+    "glosses": [
+      "妖怪；幽灵；怪物；鬼魂；幻影"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1601890,
+    "sourceSense": 0,
+    "sourceHash": "d46f8d5390062639b5c29f624cd1924add0afcc8c7765f4610a726e4e15fd9d0",
+    "glosses": [
+      "拼命的；竭尽全力的；不顾一切的"
+    ],
+    "reason": "必死的本义是拼死、尽全力；frantic/frenetic 不能机械译成表示失去理智的疯狂、狂乱。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1603930,
+    "sourceSense": 1,
+    "sourceHash": "ca05d7f1a82fb8a54ac882f108f556e40cd72bbb4f228adbeb1693025ce4bbd9",
+    "glosses": [
+      "交往；相往来；参与；加入"
+    ],
+    "reason": "source to interest 疑有源英文问题；日语此义为加入、交往，不是感兴趣。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1604540,
+    "sourceSense": 3,
+    "sourceHash": "831a54b148ea7c7c3e2502ec520f98509bbb08d998fa1fcc531e62c14219d321",
+    "glosses": [
+      "（期限）届满；到期；期满"
+    ],
+    "reason": "mature 在期限语境为到期，不是一般生长成熟；日语辞典明确为一定期间结束。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1605320,
+    "sourceSense": 5,
+    "sourceHash": "b186a2321a74e090b2ac9c7c001443cf60b3c972fe08db5d0d86dd80fb3b2712",
+    "glosses": [
+      "漏做；没能做；错过；忘记做"
+    ],
+    "reason": "疏忽做 是不成立的汉语表达；后缀义表示漏做或没有完成。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1607070,
+    "sourceSense": 0,
+    "sourceHash": "f94742ea414eaf92d718f4209ff4d026f345ea2af88924791b4079d289ed6839",
+    "glosses": [
+      "伯父；叔父；舅父；姑父；姨父"
+    ],
+    "reason": "日语おじ还包括父母姐妹的丈夫；原译缺失姑父、姨父。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1611730,
+    "sourceSense": 0,
+    "sourceHash": "0a4d9cc5bd4927ec36e19d6b115be15e1594fb132bab7fa2f126d8dc8a12faf2",
+    "glosses": [
+      "陌生的；不熟悉的"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1612920,
+    "sourceSense": 0,
+    "sourceHash": "b5c8ca3ed7805a6ee4c8cd8a956dd074d40aee495fdf55c59c6cc11829b625c6",
+    "glosses": [
+      "用车辆碾过；轧过；撞倒"
+    ],
+    "reason": "轢く不必导致死亡；原译轧死擅自加入结果，辞典也举被车撞后住院的例子。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1628340,
+    "sourceSense": 0,
+    "sourceHash": "e7e455354620512121577415db597b53ee36d5a87c4c321314ac7cdbeee4dabc",
+    "glosses": [
+      "老龄化社会"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1632290,
+    "sourceSense": 0,
+    "sourceHash": "3f1f1be5c96ccf4837f42e5150493e36b5e0eafc3bbd2acd3e68841e646b8076",
+    "glosses": [
+      "坡度平缓的；平缓；缓和"
+    ],
+    "reason": "gradual误为逐渐",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1633260,
+    "sourceSense": 0,
+    "sourceHash": "9403fcae26d589b262d6612bd13cdc569703500af7a45f9d1aad1bada22cac9e",
+    "glosses": [
+      "数量；数额；数目；金额"
+    ],
+    "reason": "volume 在此是数量、业务量等，不是几何物理体积。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1643970,
+    "sourceSense": 0,
+    "sourceHash": "37aaa74b6e3aef7bfb666e72dbb51461de404debf5a8e766ee8b4418afa7b06a",
+    "glosses": [
+      "滥造；粗制滥造"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1654670,
+    "sourceSense": 0,
+    "sourceHash": "d944873d490a0f338235b0b80c1b1c208b34255b61ce4fc74cfaf1589aa4bab8",
+    "glosses": [
+      "证明；证实"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1660440,
+    "sourceSense": 0,
+    "sourceHash": "907906ad8a01b4dae883a30ddb9ffd76de2883987750fb1355ed04b4bf8e3df5",
+    "glosses": [
+      "小册子"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1755500,
+    "sourceSense": 0,
+    "sourceHash": "5d0d03576f4ad48740509d7b44a1dc2f7010476cc201860cf2089730681d007a",
+    "glosses": [
+      "山风暴"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1763360,
+    "sourceSense": 1,
+    "sourceHash": "7f0eb26f7960eca48bd433d59463a25157c81690bcb379477e42783651ae6780",
+    "glosses": [
+      "日本血吸虫病；东方血吸虫病"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1796730,
+    "sourceSense": 0,
+    "sourceHash": "1aa67d93c6b8f8e162f2bad4ba6b6c447f54339b8bc16386d16b925021c01fab",
+    "glosses": [
+      "药师如来（能够治愈一切疾病的佛）"
+    ],
+    "reason": "补齐原译缺失的右括号，不改词义。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1805230,
+    "sourceSense": 0,
+    "sourceHash": "39fa4ab03cc539cabcab6255456bcaa1ae3c91bc827959416e6672ab3988bde5",
+    "glosses": [
+      "法律行为"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1807830,
+    "sourceSense": 0,
+    "sourceHash": "58d20eb8dc8fa4aa41a66921113ea67c8b1cb7f12c343fe5cda491508d856807",
+    "glosses": [
+      "眨眼拉袖示意"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1809720,
+    "sourceSense": 0,
+    "sourceHash": "934aaef23c90cd49e7b34c708a2ef56cfaef97f1b8738a2b60cd1b96a9f47aad",
+    "glosses": [
+      "栏杆；扶手"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1864180,
+    "sourceSense": 0,
+    "sourceHash": "20d19c1e2fcd67c2a352c7d284fcf37168ce0ecfd1558c765b3f312beb92faff",
+    "glosses": [
+      "含铅汽油"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1928190,
+    "sourceSense": 0,
+    "sourceHash": "5c61d6c7e6bd4c7aefca7049d360f45dcb165bc88c796a57fa5c685f20045843",
+    "glosses": [
+      "鮟鱇肝"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1943340,
+    "sourceSense": 0,
+    "sourceHash": "e65f881e2828956f315a8b9252e56567348d9e545b08e459219e13126b218653",
+    "glosses": [
+      "柜台销售"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1943880,
+    "sourceSense": 0,
+    "sourceHash": "ecaf651026af4637af0be5eeba10dfd14a2e4aba7c6fddf4fba9e9feb99b6100",
+    "glosses": [
+      "投票总数"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1955970,
+    "sourceSense": 0,
+    "sourceHash": "da578932bd0c9da62cc2c5dab4376c5ecaa68bae4e97fd2aa04721a37782a56f",
+    "glosses": [
+      "感觉；感受；情感；印象"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1960900,
+    "sourceSense": 0,
+    "sourceHash": "308e84725882ad18913fb9885e45a2564393756ea523aefb3f350106e94339a6",
+    "glosses": [
+      "阿伏伽德罗定律"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 2002150,
+    "sourceSense": 0,
+    "sourceHash": "800c215ee4ac2cca4cd3a13399e2ac57fbd6a798c85d74be28a92fa37e03d79b",
+    "glosses": [
+      "短裤"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 2013900,
+    "sourceSense": 5,
+    "sourceHash": "f14652565d3c394c2503e1d9303bd50286e2db88cf3d6db77bab76fa1c273103",
+    "glosses": [
+      "完全的；彻底的；十足的；明显的"
+    ],
+    "reason": "perfect 在此同 complete、total 表示程度完整，如赤の他人；完美错误加入无缺点的褒义。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 2029260,
+    "sourceSense": 0,
+    "sourceHash": "83ede1ceac9574e779b20d58744c724ab0d2391427a8205071b2c652814eb872",
+    "glosses": [
+      "辞职；放弃；让开；退出；退休；离开；后靠；后退；抽身"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 2031030,
+    "sourceSense": 0,
+    "sourceHash": "ca0ac5ebd4a2babe5c82e8c7620ed3a98d9e32a86f7a162ad359fb0c1df06fbd",
+    "glosses": [
+      "深深的遗憾；痛苦的失望；懊恼"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 2036940,
+    "sourceSense": 0,
+    "sourceHash": "44e7ff5fe9ca42f5f5d40775741592390f53a3eca3dbbe91fce2846415a2ec74",
+    "glosses": [
+      "积攒；储蓄"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 2045820,
+    "sourceSense": 0,
+    "sourceHash": "7acd54b1786d5d56a05cc6f278dbc8230cccf517a0187794cdb49f96e50318f7",
+    "glosses": [
+      "自我实现"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 2045830,
+    "sourceSense": 0,
+    "sourceHash": "ecea5ff23c76d6096989ce159e12a357a3a5b7999080ea42036b406bb1b94c38",
+    "glosses": [
+      "自恋；自我陶醉"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 2045860,
+    "sourceSense": 0,
+    "sourceHash": "65c55ff34aee0c5dc24e56ab053ddcd775bc1274c0d845860f480e35f00d8f9e",
+    "glosses": [
+      "自我膨胀"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 2055050,
+    "sourceSense": 0,
+    "sourceHash": "06c4562c2fb06798519bc01499d1bca33f2fe67aaf8d07f543b03b7428214bba",
+    "glosses": [
+      "禀议制度；（政府机关和企业中）由主管人员起草提案并传阅审议，经指定官员或高管最终批准的制度"
+    ],
+    "reason": "统一括号，并将 circulated 表达为传阅审议。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 2057030,
+    "sourceSense": 0,
+    "sourceHash": "cb63d0857117f1d8a416c1f38f741e34c3b7ed1859519c654efbb512e4cdbeae",
+    "glosses": [
+      "翻译；译文；译本"
+    ],
+    "reason": "version 在英译版本的语境指翻译形成的文本或译本，不是任意版本。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 2060640,
+    "sourceSense": 0,
+    "sourceHash": "0e8b0fac8a32a659f2a9a4f46bf2b3759d9a05af746f8dc2454ec306b03f9758",
+    "glosses": [
+      "压制；压住；压制技术（尤指柔道）；制服"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 2061500,
+    "sourceSense": 0,
+    "sourceHash": "c4381ed9348457cf12b92af61b6b4e80b4f64974467046ce4268e0883a48c4ba",
+    "glosses": [
+      "嬉戏；玩耍；开玩笑"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 2066260,
+    "sourceSense": 1,
+    "sourceHash": "fb74d1bfaa9a7ab10dca8cef3f4eebc45e5b8623889efd2bfd7984a78bd29dd9",
+    "glosses": [
+      "罗汉柏"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 2069250,
+    "sourceSense": 0,
+    "sourceHash": "8c8a2381c3fa7bc7533030eff9730fdaad3a7b35770cb9e5e6b225c6ac24e73a",
+    "glosses": [
+      "手枪"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 2103380,
+    "sourceSense": 0,
+    "sourceHash": "937de62b2887f4122037a8491f89c57f1a803eda757730292c41d7c6abbde2d2",
+    "glosses": [
+      "幼稚的；孩子气的；不成熟的"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 2122200,
+    "sourceSense": 0,
+    "sourceHash": "a7331820a6723ec689d8b62b92ee34d32dc3512b525578c7fd8371109aacb2c3",
+    "glosses": [
+      "苎麻"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 2150740,
+    "sourceSense": 0,
+    "sourceHash": "1f05e7dbddd95b2286abe902fcfd7451b6743df2a19ec0b83df52f7024906bc6",
+    "glosses": [
+      "粗略地；大致"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 2154590,
+    "sourceSense": 0,
+    "sourceHash": "846f0eaa4a3d0e6e3c746e07caee76f58637f32fc5cdaf12b274684b088a85b3",
+    "glosses": [
+      "热分解；热裂解"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 2154640,
+    "sourceSense": 0,
+    "sourceHash": "ee7e648bbb87f2d9026f6eb2c8fc600e5635d91dd9be14c2837152d40a7ae882",
+    "glosses": [
+      "墨西哥蓟罂粟"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 2186010,
+    "sourceSense": 0,
+    "sourceHash": "c12e5a41a4ad57871b55826a5860d91488ff04412c527cd06b8d78793d9a0502",
+    "glosses": [
+      "韩式辣椒酱"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 2193460,
+    "sourceSense": 0,
+    "sourceHash": "38ca177479ad6db15bf7f0392828053a5c5182f17258e158789fb552ad1ef6c1",
+    "glosses": [
+      "鳃盖"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 2208180,
+    "sourceSense": 0,
+    "sourceHash": "29cc57bb1461557ecf7700ff6f65f715ed460194090ff2dcb60504ffae1cdf09",
+    "glosses": [
+      "表明态度；表明立场；表态"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 2222740,
+    "sourceSense": 0,
+    "sourceHash": "fea58e9a56cc948bdf035a6aacdb7befc1014f93c821ad1c346498cfb7bbeed2",
+    "glosses": [
+      "中篇小说"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 2261490,
+    "sourceSense": 0,
+    "sourceHash": "90f4d085f6f43404c70d9a1b1b615ac8ebe225757e2de14dc004bf28d25d2849",
+    "glosses": [
+      "伯父；叔父；舅父；姑父；姨父"
+    ],
+    "reason": "亲属义おじさん并非仅父亲兄弟，也包括母亲兄弟和父母姐妹的丈夫。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 2297940,
+    "sourceSense": 0,
+    "sourceHash": "699cc2c7a9ff151b843c763df455ae3d652d248c2f4e68759920b389691faf94",
+    "glosses": [
+      "计算环境"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 2376240,
+    "sourceSense": 0,
+    "sourceHash": "25aa274fa39bf0e919b2292784ae6dec2af3bfb58664820e7e7fb2a32a4ba23c",
+    "glosses": [
+      "通信费；通信费用"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 2382800,
+    "sourceSense": 0,
+    "sourceHash": "f85a916db238664d76fa4334d0cf19e099556b11be27aa5a29689e27fee2b2da",
+    "glosses": [
+      "非析取；或非运算"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 2395490,
+    "sourceSense": 0,
+    "sourceHash": "dfeec93bcaa1c9271d6a82fcaf7af579ab8dc2e494e54c488c7fd00219718f0f",
+    "glosses": [
+      "尽管如此；然而；但即便这样；不过"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 2399270,
+    "sourceSense": 0,
+    "sourceHash": "e77f215e222919b46ddf87753af36b3adff6f40f2d7be07c8524f0e32234d16f",
+    "glosses": [
+      "妈妈；妈；妈咪"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 2405460,
+    "sourceSense": 0,
+    "sourceHash": "33c0fe9b8c465e8d33c5b535c7ed3f2d07729c3d5acaa55919907b4522389b8c",
+    "glosses": [
+      "国际贸易"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 2409000,
+    "sourceSense": 0,
+    "sourceHash": "7a07edc63c17b7381795ecb90020d65453c3a56d2cb9691b8e1222b2b1d0a753",
+    "glosses": [
+      "国家主权"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 2413210,
+    "sourceSense": 0,
+    "sourceHash": "459ea91ad41ed66386eb12b5a229761cd6350e4983d1f8b04e49c282d5885287",
+    "glosses": [
+      "暴行；残暴"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 2424410,
+    "sourceSense": 0,
+    "sourceHash": "c11dcfca7aa4eb96ccc24f396404890529cd51d10ff8cee4e9a1806abf855317",
+    "glosses": [
+      "家伙；小子"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 2427120,
+    "sourceSense": 0,
+    "sourceHash": "5c534ae99325ed6b7288f60ebfdf8c2eb367f427b250be176dc1a4a52dd1d380",
+    "glosses": [
+      "私营企业；私营公司；私营部门企业"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 2444790,
+    "sourceSense": 0,
+    "sourceHash": "e7a96b85f111fd4d54dd3d889b6fd5f58c7817e4f216cb067d7f471e67878ed3",
+    "glosses": [
+      "美洲狮"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 2456740,
+    "sourceSense": 0,
+    "sourceHash": "ef77e5edd23bd573bf2ebf6c515754f8e839bd425ca5bbf9b84f67bd8bb3f8e4",
+    "glosses": [
+      "热情；热忱"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 2500780,
+    "sourceSense": 0,
+    "sourceHash": "c04cf4b21c6cfa0494ff6818ad76ded88aee729ec1f0ea9701745ae248fb8f26",
+    "glosses": [
+      "腰包；腰间包"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 2524270,
+    "sourceSense": 1,
+    "sourceHash": "6d06f17e8b25954e551aa3ec2f19a5e657c1a2516a5a6fc6cad839d353d4bf2f",
+    "glosses": [
+      "表示轻微感叹的助词"
+    ],
+    "reason": "句末こと表示感叹或情感流露；温和热情是把 mild enthusiasm 逐词译成了性格描述。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 2532830,
+    "sourceSense": 0,
+    "sourceHash": "db872ec8941ac7b73fb6a87d04e81d08b16f9b6656287a977689d7e557d4eb7f",
+    "glosses": [
+      "解放运动"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 2548690,
+    "sourceSense": 0,
+    "sourceHash": "f265ebcb4c07297f5e0a1250e6ea66622d0c9317f0f546268cff3de28b853ccb",
+    "glosses": [
+      "腹斑侏儒鰕虎鱼"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 2548740,
+    "sourceSense": 0,
+    "sourceHash": "85d47b815dfb342383bda9fe4843fc9b2a0eb0990552c18a8d0bcc03091dbd66",
+    "glosses": [
+      "细鳍侏儒鰕虎鱼"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 2558540,
+    "sourceSense": 1,
+    "sourceHash": "38107c3a00525fc02e3f7ac8d4e3da70c612b4efc48e6b80f50d8c414ecaef78",
+    "glosses": [
+      "煤袋"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 2569160,
+    "sourceSense": 0,
+    "sourceHash": "3c65f78b56fb1f250f13d6259cb044d529e6954e9f48d0fd4d136279230388b3",
+    "glosses": [
+      "信号强度"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 2578110,
+    "sourceSense": 0,
+    "sourceHash": "9c7ce333dfc9557babf765946aeb7f6bcb07a5f9a4e705bf90b9d0e48504a51d",
+    "glosses": [
+      "箭杆"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 2618120,
+    "sourceSense": 0,
+    "sourceHash": "e8ec7095de77ea44493890e96e0c83a057dba7c3ab320b50b37228ad9b4519bd",
+    "glosses": [
+      "股票期货交易"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 2620070,
+    "sourceSense": 0,
+    "sourceHash": "71598506590b5abfabe04d1f8bfc9ec90ba0240e4e668ea244e3de200bcb75cc",
+    "glosses": [
+      "烹饪学校；烹饪学院"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 2623580,
+    "sourceSense": 0,
+    "sourceHash": "11e0d33c7d3ebb4d4ade7ed4b74d839589cd10f26984314636b0c6a4cdb27b13",
+    "glosses": [
+      "职业群体；专业集团"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 2660890,
+    "sourceSense": 0,
+    "sourceHash": "c8ef676d56b5b924516f43f0381c8aaf56b3af021f139992bc665b93ffba8c96",
+    "glosses": [
+      "石油资源"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 2660900,
+    "sourceSense": 0,
+    "sourceHash": "d5ab7c0c697b48bc8bd00d8eec36f4ec55eb8d4610df288c282c8ba8f21ceffe",
+    "glosses": [
+      "使竞争；使争夺"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 2692950,
+    "sourceSense": 0,
+    "sourceHash": "d448ada6b485b1566b757bcc0c745f260a4b116faacba27b0601317cec5a7bfd",
+    "glosses": [
+      "妊娠糖尿病；妊娠期糖尿病"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 2694490,
+    "sourceSense": 0,
+    "sourceHash": "76e3da153f0ce5f3dfa23632957864535d7d6d567d2e7d2eb1a2e69b72aa2fd9",
+    "glosses": [
+      "单亲家庭"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 2695200,
+    "sourceSense": 0,
+    "sourceHash": "40f6ea0c649e20b2879e92a561d7c0aa482cfd7ad27e939d6ce423129cc2ada8",
+    "glosses": [
+      "颅内"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 2721440,
+    "sourceSense": 0,
+    "sourceHash": "ccdf503d5cb13d92db83c1a10e73476e558f5455f67e45c11a3d88454726cdaf",
+    "glosses": [
+      "管理能力"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 2749810,
+    "sourceSense": 0,
+    "sourceHash": "3d0acd0c4bc7be02a2c78b0dac6a042cde31e78871b66edfce68276c7aeddbcb",
+    "glosses": [
+      "多能性"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 2750130,
+    "sourceSense": 1,
+    "sourceHash": "60a1404ef484c34019f68100ddeb945b6dd4e9eafb9a5b984001fd028237f3a7",
+    "glosses": [
+      "不可以；不应该"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 2754160,
+    "sourceSense": 0,
+    "sourceHash": "1453da5450e30bb7a7ec099f94acaddf5fbb6883a962d05516d996b99405a27a",
+    "glosses": [
+      "红脸鸬鹚；紫鸬鹚"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 2757210,
+    "sourceSense": 0,
+    "sourceHash": "f966fd986d18ef8796325dab0af2b6f228c83ccf60b795320583fbe9392a7fca",
+    "glosses": [
+      "错误"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 2764970,
+    "sourceSense": 0,
+    "sourceHash": "a4b769646b617c3abb3b417be120d581cf1e6fe5d0f5cf9a969ff3cc9d70f27b",
+    "glosses": [
+      "减少；变少"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 2770920,
+    "sourceSense": 0,
+    "sourceHash": "55b346e503b9a5ee057d72f00b5f2f4c5372826a423be4a7f39858898b87ae25",
+    "glosses": [
+      "加油；坚持；努力"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 2782490,
+    "sourceSense": 0,
+    "sourceHash": "a18c49a22d274bbc9d1ab57e86da03c7e3c864384fa41d5c5dac31bcdfada62c",
+    "glosses": [
+      "鼻腔冲洗器"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 2783710,
+    "sourceSense": 0,
+    "sourceHash": "1a1400cf3feac958e8f1cbada8dd77878cd554652910adc8e6f840637c2c8d7e",
+    "glosses": [
+      "北极红点鲑"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 2807690,
+    "sourceSense": 0,
+    "sourceHash": "24de12239c539932ce853349e231afb3a36d7b34822c65f556b3ad8b674ce67c",
+    "glosses": [
+      "肥大细胞"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 2808060,
+    "sourceSense": 0,
+    "sourceHash": "e77e04d26b77d1da7e5aff7fbbd13e1e514b92202b1e28f2d09501420523da93",
+    "glosses": [
+      "糖尿病患者；糖尿病人"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 2811910,
+    "sourceSense": 1,
+    "sourceHash": "b413337aeb591fc15e60aecb6245d51f9da311de1e8a8cffa39b603bc9f24945",
+    "glosses": [
+      "究竟；到底"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 2826153,
+    "sourceSense": 0,
+    "sourceHash": "902e33e87f399c19f764cd0b73e6f19527d206348d944e4b19d74595b7f7b463",
+    "glosses": [
+      "美式咖啡"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 2828179,
+    "sourceSense": 0,
+    "sourceHash": "b3d62d5513224db577cfb0a0b4e76acaeb66f47c76c4381d584e308326352126",
+    "glosses": [
+      "百叶窗"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 2828181,
+    "sourceSense": 0,
+    "sourceHash": "275d02f9484e66c36305b11a8e376b1120325a454c50f8ca4ea99f6d112b320e",
+    "glosses": [
+      "百叶窗"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 2829144,
+    "sourceSense": 0,
+    "sourceHash": "416ab22a43965112f206137091c50951211368ab6e2ecdcb08dc4e6b96aee771",
+    "glosses": [
+      "宏观理论；宏观经济理论"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 2830898,
+    "sourceSense": 0,
+    "sourceHash": "cb212ccaf2aa4243db21811a569c8c2f2807377152b4c745d2eac12a0e15b6f5",
+    "glosses": [
+      "侏儒河豚；马拉巴河豚；豌豆河豚"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 2831771,
+    "sourceSense": 1,
+    "sourceHash": "56733f1506cd75e93466676c2b521eb15d31a3eb1918187c0ad862a1b4b6e1a9",
+    "glosses": [
+      "严格的；严厉的；严密的"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 2831918,
+    "sourceSense": 0,
+    "sourceHash": "aa5d6d87e6d18279740b1b9e4cfb51213ef7b80630dffad930801350e3d32508",
+    "glosses": [
+      "承重墙"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 2833496,
+    "sourceSense": 0,
+    "sourceHash": "0d4dc1fe14aaf0b61c76a637183af6b3ca4c9ad865fb1865c48adcff4120d85d",
+    "glosses": [
+      "火海；熊熊烈火"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 2833503,
+    "sourceSense": 0,
+    "sourceHash": "a3110df6d74feea789445bd762448880ee0e2c108337ee5ebce4d4e395a42d05",
+    "glosses": [
+      "竹夫人"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 2833504,
+    "sourceSense": 0,
+    "sourceHash": "5764a18fdb273485646d50ce0d963782f952dc0cbe11efe0131f73d9d4192c05",
+    "glosses": [
+      "竹夫人"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 2834656,
+    "sourceSense": 0,
+    "sourceHash": "130b225fb6a1e6e38361fde3fd575eca1d46399f0dfd6734f1f5ba1cea4202ba",
+    "glosses": [
+      "无力者徒然愤怒、懊恼；字面义：小鱼干咬牙切齿"
+    ],
+    "reason": "修复乱码，区分惯用比喻与源记录的字面义。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 2836242,
+    "sourceSense": 1,
+    "sourceHash": "de74a678eb78ccae573969b113d693aa36df6b75264d9ce2953079b87e005769",
+    "glosses": [
+      "价值；优点"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 2837493,
+    "sourceSense": 0,
+    "sourceHash": "a516556dd2d394db0b01979e56b4b3d7e9276f254f8fd817e27e8a887cff9664",
+    "glosses": [
+      "环壕聚落"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 2838902,
+    "sourceSense": 0,
+    "sourceHash": "46e933f17e3e4c0dfbfe7f66b304157a025bebbc3ff29a20d5398c7b96940207",
+    "glosses": [
+      "一次性相机"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 2841786,
+    "sourceSense": 0,
+    "sourceHash": "02f7f6e6afd39971d9c3446d6807bdd88a2c1f14e6544d840736b60f0647f3c1",
+    "glosses": [
+      "噼啪声；火花四溅"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 2845331,
+    "sourceSense": 0,
+    "sourceHash": "fd593c737f3ca84fd8488c73fb45fa788cfca5eb8a4bff8184909c986eb76d67",
+    "glosses": [
+      "京畿道"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 2846149,
+    "sourceSense": 0,
+    "sourceHash": "f9c59e90a52b27fa674e587a1574eb270db1090e9f098a317b0b1a6a5bca37be",
+    "glosses": [
+      "追究责任；查明过错"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 2846527,
+    "sourceSense": 0,
+    "sourceHash": "1af9fd050da4b2269f89d87ce5748cfb5f9359cc2ce96239fa705b50b571680a",
+    "glosses": [
+      "校对员"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 2849560,
+    "sourceSense": 0,
+    "sourceHash": "daa73b950de93f187fbecbf1411c1f03a70b3ef5560cbeaaa55885bf0ebcd839",
+    "glosses": [
+      "林地"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 2850662,
+    "sourceSense": 0,
+    "sourceHash": "5ad48aaaee0778d26569b8648c04cfdc3a77cf89a187ba3b756039e0e545d34f",
+    "glosses": [
+      "捣矿机；捣碎机"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 2851156,
+    "sourceSense": 0,
+    "sourceHash": "7f74958c91adaa37704efcf5400781d831885f92a5624cb1a38406296364ee70",
+    "glosses": [
+      "机械故障；机械问题"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 2851157,
+    "sourceSense": 0,
+    "sourceHash": "551efe6f1f6e57de62402aefec0f720ebd961b9b454c191acb39d11e9b21ee8d",
+    "glosses": [
+      "机械故障；机械问题"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 2852654,
+    "sourceSense": 0,
+    "sourceHash": "5af126fe8e5481e5a0a71a760cc0feb4a77e80363d6b4acd7abdb92172443db0",
+    "glosses": [
+      "有害气体；有毒气体"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 2852973,
+    "sourceSense": 0,
+    "sourceHash": "6ccefbdbbb3ae69afc1b02bba15220bbd2a7ca52cf462aa12707bea17b42e831",
+    "glosses": [
+      "福娘（十日戎祭期间临时在神社奉仕、授予福笹等的巫女）"
+    ],
+    "reason": "修复乱码，并根据神社官方说明还原十日戎祭与巫女的含义。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 2854616,
+    "sourceSense": 0,
+    "sourceHash": "330610096f48f84cdc98975ee651cd72689ef5035cdb8f03610a3d6842bb64f6",
+    "glosses": [
+      "单胎妊娠"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 2855107,
+    "sourceSense": 0,
+    "sourceHash": "28fc7702496a93c4ef61463246269444b614d5c604caf7741917ae5aeb4f3b3c",
+    "glosses": [
+      "《盂兰盆经》"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 2855992,
+    "sourceSense": 0,
+    "sourceHash": "a329c64babd8d02ced3db888d91774fc6883a24f222061b657731e0b72395d98",
+    "glosses": [
+      "纳米机器；分子机器；纳米机器人；纳米机器虫"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 2856321,
+    "sourceSense": 0,
+    "sourceHash": "aed9526f91d71360043b71a5048291e0aaa33df6e8f502f207189d6bed49dc7b",
+    "glosses": [
+      "（动作或进展等）慢吞吞而令人着急；（说明等）绕圈子、啰嗦而令人厌烦"
+    ],
+    "reason": "修复乱码，并按原义区分迟缓和表达迂回。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 2856941,
+    "sourceSense": 0,
+    "sourceHash": "0411dd5faa693c216cf1f883683a5606ec3ec32600d1929b869afa1cbf39f7bd",
+    "glosses": [
+      "预期收益率"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 2858625,
+    "sourceSense": 0,
+    "sourceHash": "2c7531c3dbf36e7a8d225a7d38b72aa5cfcde055a615957075bce49874e80a84",
+    "glosses": [
+      "超过……；多于……（不包括所述数值本身）"
+    ],
+    "reason": "exceeding/over/above 表示严格超过；中文以上通常包含基准值。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 2862811,
+    "sourceSense": 0,
+    "sourceHash": "cfc3f7fe8232918d391292587e8bc4c5ec023a27a465a44d0a1e20396b005b58",
+    "glosses": [
+      "找到；发现；偶遇"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 2863051,
+    "sourceSense": 1,
+    "sourceHash": "05ca32e4f6dc3f349cd2c349ecc79032bcf7a0e18128546a89c5b0837fdd93fa",
+    "glosses": [
+      "晚会；夜间的集会（常用于活动名称）"
+    ],
+    "reason": "此义是音乐之夜等活动名称里的晚会，不只是一个特殊活动发生的夜晚。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 2869183,
+    "sourceSense": 0,
+    "sourceHash": "3a9e0bba88a7932b5c3c048b8cbc69bb37aeab6a9d71fd0d66a6c851de13cffb",
+    "glosses": [
+      "冲浪板"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 2869971,
+    "sourceSense": 0,
+    "sourceHash": "a16a0018ec7594684ecb8930433b7a20fce1fcb0dcf13dbda081fe8e8d727dcf",
+    "glosses": [
+      "昼夜节律睡眠障碍"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 2870857,
+    "sourceSense": 1,
+    "sourceHash": "a62e681da531275e275268610549314e549163f09501b388072bd9e4166d6519",
+    "glosses": [
+      "过度用力；过分努力"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 5093626,
+    "sourceSense": 0,
+    "sourceHash": "73057b0b330bcb8221e5290c03460cb0829529c62ba62985b141b9167dd98168",
+    "glosses": [
+      "拉班"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 5139813,
+    "sourceSense": 0,
+    "sourceHash": "df4c429a2c60201754b90a93653cecc6652f7b3591a99ded18cc7cc3261aa760",
+    "glosses": [
+      "特别空勤团"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 5222066,
+    "sourceSense": 0,
+    "sourceHash": "dbbdeb8c71d892849e17195b619e0301458891f4e81070a42d2cb285c1271ee9",
+    "glosses": [
+      "教育改革国民会议；教育改革国民委员会；教育改革全国大会"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 5745212,
+    "sourceSense": 0,
+    "sourceHash": "08dfd8096549ff9e3c7f32cb859a664438a91387ce596bbc0b1b0ce9d68abeb4",
+    "glosses": [
+      "百度百科"
+    ],
+    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  }
+]

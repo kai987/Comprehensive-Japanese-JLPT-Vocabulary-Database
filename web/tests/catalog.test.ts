@@ -101,3 +101,17 @@ test('entry references remain separate and do not alter cached base entry',async
   assert.deepEqual(result.senses,row.senses);
  }finally{globalThis.fetch=original}
 });
+test('revised references retain their provenance and reject unsupported review labels',async()=>{
+ const {detail}=await import('../src/catalog.ts');
+ const original=globalThis.fetch,base={mode:'public' as const,snapshot:'a'.repeat(64),created:'2026-12-07',entries:1,sources:[],credits:{},license:'test',chineseReferenceCount:1};
+ const row={id:1400800,forms:['相'],readings:['あい'],senses:[],translations:[]};
+ try{
+  for(const [index,status] of ['ai_revised_unreviewed','reviewed','human',null].entries()){
+   const refs=[{id:1400800,references:[{sourceSense:0,status:'unmatched',glosses:['修订译文'],reviewStatus:status}]}];
+   globalThis.fetch=async url=>new Response(JSON.stringify(String(url).includes('chinese-references.json')?refs:[row]));
+   const manifest={...base,version:String(index+1).repeat(20)};
+   if(status==='ai_revised_unreviewed')assert.equal((await detail(manifest,1400800)).chineseReferences?.[0].reviewStatus,status);
+   else await assert.rejects(detail(manifest,1400800),/审校标记无效/);
+  }
+ }finally{globalThis.fetch=original}
+});

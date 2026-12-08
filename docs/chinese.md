@@ -14,3 +14,19 @@ python scripts/chinese.py lookup data/processed/chinese.sqlite 1215660
 notes 保存已有异写、近义/语体、中日辨析和自他动词搭配资料；entry-level 说明不视为具体义项结论。中日辨析子项要求明确的 ID、表记与读音匹配才建立关联；未链接的原始资料保留。全部初始 review_status=source_unreviewed。主词典和考试侧库必须使用同一快照。
 
 本次实际导入 251,699 个源义项、60,846 条辅助资料，样本中 572/579 至少有一个带中文释义的候选，558/579 有唯一词条且有可对齐释义。详细限制和统计见 validation/v1.5.json。
+
+## 既有译文的精确来源绑定修订
+
+2026-12-08 对全部源中文做格式筛查，并逐项复核全部带 N1–N5 社区标签的中文义项。范围、原译/新译、词义依据、保留的边界用法与统计见 [本轮复核记录](chinese-source-review-20261208.md) 和 [机器可读报告](../validation/chinese-source-review-20261208.json)。这属于 AI 辅助复核，未标记为人工审校。
+
+`scripts/chinese-corrections.json` 保存已有 Tomoshi 译文的修订，区别于为缺失中文新增内容的 `chinese-supplements.json`。每项包含 `id`、从 0 开始的 `sourceSense`、完整来源的 `sourceHash`、新 `glosses`、`reason`、`method: ai_assisted` 和 `reviewStatus: unreviewed`。来源哈希包括原词条表记/读音、原义项与原中文记录；不要把该源义项序号当作主库义项编号。
+
+导入时只有词条身份已核实且完整来源哈希一致才应用修订，原 `source_json` 保留。`correction_audit` 逐条记录生效、来源变化、身份未解决或来源缺失；来源改变后不会将旧修订套到新义项。生效译文及参考译文显示 `ai_revised_unreviewed`，前端说明“AI复核修订，未人工审校”。登记变化同时进入中文数据库层和公开目录的缓存身份。
+
+复现格式筛查：
+
+```sh
+python -m scripts.chinese_audit data/raw/tomoshi.sqlite /tmp/chinese-source-screening.json
+```
+
+完整生产验收独立验证每条登记、原文保留与发布位置；仅在比较副本中还原已验证的修订，再检查其余数据库和公开文件相等。完整真实证据仍用于冷缓存、热缓存、部分缓存的重复构建一致性检查。

@@ -1,0 +1,7946 @@
+{
+  "date": "2026-12-08",
+  "timezone": "Asia/Tokyo",
+  "scope": {
+    "original_source_entries": 217506,
+    "original_source_senses": 251699,
+    "semantic_review_entries": 7777,
+    "semantic_review_senses": 16264,
+    "semantic_review_levels": {
+      "N1": {
+        "entries": 3054,
+        "source_senses": 5284
+      },
+      "N2": {
+        "entries": 1737,
+        "source_senses": 3162
+      },
+      "N3": {
+        "entries": 1648,
+        "source_senses": 3826
+      },
+      "N4": {
+        "entries": 646,
+        "source_senses": 1770
+      },
+      "N5": {
+        "entries": 692,
+        "source_senses": 2222
+      }
+    },
+    "unclassified_source_senses": 235435,
+    "unclassified_scope": "Complete structural screening; flagged candidates checked. No claim of complete semantic review."
+  },
+  "provenance": {
+    "source": "Tomoshi v2026-11-16",
+    "source_url": "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16",
+    "archive_sha256": "793d26a8963bff8b4dc39e83190d6f1608449f25aa5a8b5f9163c44e8c39b684",
+    "sqlite_sha256": "86d95f8f0760ce6cc8505c467c6b5613010a3ba8a0ea4c9e9427eb521f0e29bc",
+    "published_baseline_commit": "4436e1356704b41343940784db107ce414f6aa64",
+    "published_baseline_version": "34d32376e5b86f36ebd0",
+    "jmdict_snapshot_sha256": "18bcfffb78a3d3d00b2d54280aa9569bceb712dd251e4cf1b0214f03c392df66"
+  },
+  "review": {
+    "method": "ai_assisted",
+    "review_status": "unreviewed",
+    "human_reviewed": false,
+    "method_detail": "All community-tagged N1-N5 source senses read against original Japanese entry, English sense and original Chinese. Suspect meanings checked against cited dictionaries or primary subject sources. Selected high-risk changes independently cross-reviewed."
+  },
+  "corrections": {
+    "senses": 379,
+    "entries": 375,
+    "categories": {
+      "corruption": 3,
+      "duplicate": 179,
+      "punctuation": 2,
+      "semantic": 175,
+      "source_semantics": 17,
+      "wording": 3
+    },
+    "by_source_level": {
+      "N1": 63,
+      "N2": 47,
+      "N3": 64,
+      "N4": 18,
+      "N5": 29,
+      "unclassified": 158
+    },
+    "registry_sha256": "4ae8284917e31f0a1ce529b87e3ecd3519245e54be381d2c41f2a4279264a59e",
+    "all_source_hashes_match": true,
+    "all_located_in_frozen_public_catalog": true,
+    "frozen_public_placements": {
+      "translation": 364,
+      "reference": 15
+    }
+  },
+  "structural_screening": {
+    "source_sha256": "86d95f8f0760ce6cc8505c467c6b5613010a3ba8a0ea4c9e9427eb521f0e29bc",
+    "scope": "All zh-CN source senses; correction matching here checks the source only. Production additionally requires verified entry identity.",
+    "counts": {
+      "entries": 217506,
+      "senses": 251699,
+      "invalid_sense_keys": 0,
+      "invalid_glosses": 0
+    },
+    "senses_by_level": {
+      "unclassified": 235435,
+      "N1": 5284,
+      "N5": 2222,
+      "N4": 1770,
+      "N3": 3826,
+      "N2": 3162
+    },
+    "flags_before": {
+      "empty": 0,
+      "replacement_character": 3,
+      "entity_residue": 0,
+      "control_character": 0,
+      "html_markup": 0,
+      "repeated_segment": 183,
+      "unbalanced_punctuation": 2,
+      "ascii_only": 73,
+      "placeholder": 2
+    },
+    "flags_after": {
+      "empty": 0,
+      "replacement_character": 0,
+      "entity_residue": 0,
+      "control_character": 0,
+      "html_markup": 0,
+      "repeated_segment": 0,
+      "unbalanced_punctuation": 0,
+      "ascii_only": 73,
+      "placeholder": 2
+    },
+    "corrections": {
+      "source_matched": 379,
+      "source_changed": 0,
+      "missing_source": 0
+    },
+    "note": "Screening flags require review. Passing these rules does not establish semantic accuracy."
+  },
+  "local_validation": {
+    "python_tests": {
+      "passed": 114
+    },
+    "web_tests": {
+      "passed": 39
+    },
+    "integration_tests": {
+      "passed": 10
+    },
+    "typescript_and_production_web_build": "passed",
+    "python_compileall": "passed"
+  },
+  "production_acceptance": {
+    "required_workflow": "Production dictionary build equivalence",
+    "evidence_artifact": "production-build-comparison",
+    "checks": [
+      "Independent registry/source/audit verification",
+      "Exact database equivalence after reversing only verified registered revisions in a comparison copy",
+      "Exact public data comparison outside registered revisions",
+      "Full raw evidence equality across cold/warm/partial layer-cache builds",
+      "Real-data browser layout regression"
+    ],
+    "status": "See the pull request check and its full-build.json / full-build-evidence.json artifacts; this static report does not replace CI evidence."
+  },
+  "records": [
+    {
+      "id": 1002320,
+      "sourceSense": 0,
+      "forms": [
+        "お祖父さん",
+        "お爺さん",
+        "御爺さん",
+        "御祖父さん"
+      ],
+      "readings": [
+        "おじいさん"
+      ],
+      "before": [
+        "祖父；爷爷"
+      ],
+      "after": [
+        "祖父；外祖父；爷爷；外公"
+      ],
+      "reason": "日语おじいさん不区分父系、母系；原译只覆盖父系祖父。",
+      "category": "semantic",
+      "sources": [
+        "https://kotobank.jp/jazhword/祖父"
+      ]
+    },
+    {
+      "id": 1006570,
+      "sourceSense": 0,
+      "forms": [],
+      "readings": [
+        "せめて"
+      ],
+      "before": [
+        "至少；最多；哪怕只是"
+      ],
+      "after": [
+        "至少；哪怕只是……也好（表示退一步的最低限度愿望）"
+      ],
+      "reason": "源英文 at most 依赖后续条件；中文独立释义最多会反转通常用法，按日中辞典明确最低愿望。",
+      "category": "semantic",
+      "sources": [
+        "https://kotobank.jp/jazhword/せめて"
+      ]
+    },
+    {
+      "id": 1007220,
+      "sourceSense": 0,
+      "forms": [],
+      "readings": [
+        "たじろぐ"
+      ],
+      "before": [
+        "退缩；畏缩；后退；畏缩"
+      ],
+      "after": [
+        "退缩；畏缩；后退"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 1009610,
+      "sourceSense": 0,
+      "forms": [],
+      "readings": [
+        "にも"
+      ],
+      "before": [
+        "也；也；也不；同样；甚至"
+      ],
+      "after": [
+        "也；也不；同样；甚至"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 1011100,
+      "sourceSense": 0,
+      "forms": [],
+      "readings": [
+        "ふんだん"
+      ],
+      "before": [
+        "丰富；充足；充裕；奢华"
+      ],
+      "after": [
+        "丰富；充足；充裕；大量"
+      ],
+      "reason": "lavish 在此指数量丰富、使用不吝惜，译成“奢华”引入豪华义。",
+      "category": "semantic",
+      "sources": [
+        "https://kotobank.jp/jazhword/ふんだん"
+      ]
+    },
+    {
+      "id": 1012470,
+      "sourceSense": 0,
+      "forms": [],
+      "readings": [
+        "めっきり"
+      ],
+      "before": [
+        "显著地；明显地；明白地；相当地；大为"
+      ],
+      "after": [
+        "显著地；明显地；大为（多指状态或程度发生明显变化）"
+      ],
+      "reason": "visibly/perceptibly 指状态变化明显，不是表达或理解得明白。",
+      "category": "semantic",
+      "sources": [
+        "https://kotobank.jp/word/めつきり-3219640"
+      ]
+    },
+    {
+      "id": 1012490,
+      "sourceSense": 0,
+      "forms": [
+        "藻掻く",
+        "踠く",
+        "藻搔く"
+      ],
+      "readings": [
+        "もがく"
+      ],
+      "before": [
+        "挣扎；扭动；蠕动；蜷缩"
+      ],
+      "after": [
+        "挣扎；扭动身体；手脚乱动"
+      ],
+      "reason": "squirm 指扭动挣扎，“蜷缩”误成收拢身体的姿势。",
+      "category": "semantic",
+      "sources": [
+        "https://kotobank.jp/word/踠く-645215"
+      ]
+    },
+    {
+      "id": 1037670,
+      "sourceSense": 0,
+      "forms": [],
+      "readings": [
+        "カップ"
+      ],
+      "before": [
+        "杯子；量杯；文胸；奖杯"
+      ],
+      "after": [
+        "杯子；量杯；罩杯；奖杯"
+      ],
+      "reason": "brassiere 语境的 cup 是文胸的罩杯，不是整件文胸。",
+      "category": "semantic",
+      "sources": [
+        "https://kotobank.jp/jazhword/カップ"
+      ]
+    },
+    {
+      "id": 1077550,
+      "sourceSense": 4,
+      "forms": [],
+      "readings": [
+        "チェック"
+      ],
+      "before": [
+        "汇票；支票"
+      ],
+      "after": [
+        "支票"
+      ],
+      "reason": "check / cheque 在此是支票，不能把解释性的 bill of exchange 泛译为汇票并与支票并列。",
+      "category": "semantic",
+      "sources": [
+        "https://kotobank.jp/jazhword/チェック"
+      ]
+    },
+    {
+      "id": 1093920,
+      "sourceSense": 1,
+      "forms": [],
+      "readings": [
+        "ノック"
+      ],
+      "before": [
+        "击球守备练习；击高飞球练习"
+      ],
+      "after": [
+        "（棒球）击球供守备练习；守备击球练习"
+      ],
+      "reason": "ノック包括各类打球供守备练习，不专指击高飞球；避免误限于高飞球练习。",
+      "category": "semantic",
+      "sources": [
+        "https://kotobank.jp/jazhword/ノック"
+      ]
+    },
+    {
+      "id": 1120690,
+      "sourceSense": 1,
+      "forms": [],
+      "readings": [
+        "ペア",
+        "ペアー"
+      ],
+      "before": [
+        "双桨艇"
+      ],
+      "after": [
+        "双人单桨赛艇（两名划手各划一支桨）"
+      ],
+      "reason": "原译“双桨艇”混淆 pair 与 sculling；此处是两人各一桨的赛艇艇种。",
+      "category": "semantic",
+      "sources": [
+        "https://kotobank.jp/word/ぺあ-3186466"
+      ]
+    },
+    {
+      "id": 1151260,
+      "sourceSense": 7,
+      "forms": [
+        "悪い",
+        "惡い"
+      ],
+      "readings": [
+        "わるい"
+      ],
+      "before": [
+        "对不起；我的不好；不可原谅"
+      ],
+      "after": [
+        "对不起；是我的错；不可原谅"
+      ],
+      "reason": "my bad 是承认自己有错的表达，不能直译为我的不好。",
+      "category": "semantic",
+      "sources": [
+        "https://kotobank.jp/jazhword/悪い"
+      ]
+    },
+    {
+      "id": 1152090,
+      "sourceSense": 0,
+      "forms": [
+        "悪性腫瘍"
+      ],
+      "readings": [
+        "あくせいしゅよう"
+      ],
+      "before": [
+        "恶性肿瘤；恶性肿瘤；恶性肿块；癌症"
+      ],
+      "after": [
+        "恶性肿瘤；恶性肿块；癌症"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 1155180,
+      "sourceSense": 0,
+      "forms": [
+        "以内"
+      ],
+      "readings": [
+        "いない"
+      ],
+      "before": [
+        "以内；范围内；少于"
+      ],
+      "after": [
+        "以内；在……之内（数量表达通常包括所述界限，个别语境可不包含）"
+      ],
+      "reason": "明确通常包含界限，并保留日本国语大辞典记录的少数不含界限用法，避免把少于无条件并列。",
+      "category": "semantic",
+      "sources": [
+        "https://kotobank.jp/word/以内-435061"
+      ]
+    },
+    {
+      "id": 1158450,
+      "sourceSense": 0,
+      "forms": [
+        "維持"
+      ],
+      "readings": [
+        "いじ"
+      ],
+      "before": [
+        "维持；保持；改善"
+      ],
+      "after": [
+        "维持；保持"
+      ],
+      "reason": "原译“改善”来自源英文 improvement，但維持是保持原有状态，并不表示改进。",
+      "category": "source_semantics",
+      "sources": [
+        "https://kotobank.jp/jazhword/維持"
+      ]
+    },
+    {
+      "id": 1165790,
+      "sourceSense": 1,
+      "forms": [
+        "一般"
+      ],
+      "readings": [
+        "いっぱん"
+      ],
+      "before": [
+        "普通；平均；常见；非名人"
+      ],
+      "after": [
+        "普通；一般；常见；非名人的"
+      ],
+      "reason": "average 在此是普通、一般，不是统计上的平均。",
+      "category": "semantic",
+      "sources": [
+        "https://kotobank.jp/jazhword/一般"
+      ]
+    },
+    {
+      "id": 1167130,
+      "sourceSense": 0,
+      "forms": [
+        "一様"
+      ],
+      "readings": [
+        "いちよう"
+      ],
+      "before": [
+        "统一的；平等的；均匀的；相同的；一致的"
+      ],
+      "after": [
+        "一样的；相同的；一致的；均一的"
+      ],
+      "reason": "equal 在此是同样、均一，不是权利或地位上的“平等”。",
+      "category": "semantic",
+      "sources": [
+        "https://kotobank.jp/jazhword/一様"
+      ]
+    },
+    {
+      "id": 1170280,
+      "sourceSense": 0,
+      "forms": [
+        "陰気"
+      ],
+      "readings": [
+        "いんき"
+      ],
+      "before": [
+        "阴沉；沉闷；悲惨；忧郁"
+      ],
+      "after": [
+        "阴沉；沉闷；阴郁；忧郁"
+      ],
+      "reason": "miserable 在此描述阴郁气氛或性格，不是遭遇悲惨。",
+      "category": "semantic",
+      "sources": [
+        "https://kotobank.jp/jazhword/陰気"
+      ]
+    },
+    {
+      "id": 1176510,
+      "sourceSense": 0,
+      "forms": [
+        "延長"
+      ],
+      "readings": [
+        "えんちょう"
+      ],
+      "before": [
+        "延长；拉长；延伸；延长"
+      ],
+      "after": [
+        "延长；拉长；延伸"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 1185170,
+      "sourceSense": 0,
+      "forms": [
+        "下車"
+      ],
+      "readings": [
+        "げしゃ"
+      ],
+      "before": [
+        "下车；下车；下（车）"
+      ],
+      "after": [
+        "下车；下（车）"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 1190510,
+      "sourceSense": 0,
+      "forms": [
+        "加配米"
+      ],
+      "readings": [
+        "かはいまい"
+      ],
+      "before": [
+        "额外配给米；额外配给米"
+      ],
+      "after": [
+        "额外配给米"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 1192910,
+      "sourceSense": 0,
+      "forms": [
+        "果てる"
+      ],
+      "readings": [
+        "はてる"
+      ],
+      "before": [
+        "结束；完结；精疲力竭"
+      ],
+      "after": [
+        "结束；完结；耗尽"
+      ],
+      "reason": "exhausted 在该义项指用尽、穷尽；“精疲力竭”属于疲れ果てる等复合表达，源条目另列接尾义。",
+      "category": "semantic",
+      "sources": [
+        "https://kotobank.jp/jazhword/果てる"
+      ]
+    },
+    {
+      "id": 1198230,
+      "sourceSense": 0,
+      "forms": [
+        "会員"
+      ],
+      "readings": [
+        "かいいん"
+      ],
+      "before": [
+        "会员；会籍"
+      ],
+      "after": [
+        "会员；成员"
+      ],
+      "reason": "the membership 在此集合性指会员群体；“会籍”是资格，不是会員本身。",
+      "category": "semantic",
+      "sources": [
+        "https://kotobank.jp/jazhword/会員"
+      ]
+    },
+    {
+      "id": 1198360,
+      "sourceSense": 0,
+      "forms": [
+        "会議"
+      ],
+      "readings": [
+        "かいぎ"
+      ],
+      "before": [
+        "会议；集会；大会；理事会；代表大会；国会"
+      ],
+      "after": [
+        "会议；集会；大会；议事会议；代表大会"
+      ],
+      "reason": "congress 在此指大会，国会是议会机构；council 在本义应保留会议语义。",
+      "category": "semantic",
+      "sources": [
+        "https://kotobank.jp/jazhword/会議"
+      ]
+    },
+    {
+      "id": 1199580,
+      "sourceSense": 0,
+      "forms": [
+        "回線制御規則"
+      ],
+      "readings": [
+        "かいせんせいぎょきそく"
+      ],
+      "before": [
+        "线路规程；线路规程"
+      ],
+      "after": [
+        "线路规程"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 1206530,
+      "sourceSense": 0,
+      "forms": [
+        "学ぶ",
+        "學ぶ"
+      ],
+      "readings": [
+        "まなぶ"
+      ],
+      "before": [
+        "学习；学习；修习"
+      ],
+      "after": [
+        "学习；修习"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 1206610,
+      "sourceSense": 0,
+      "forms": [
+        "学会"
+      ],
+      "readings": [
+        "がっかい"
+      ],
+      "before": [
+        "学术团体；科学学会；学院；学术会议；学术研讨会"
+      ],
+      "after": [
+        "学会；学术团体；学术会议；学术研讨会"
+      ],
+      "reason": "academy误译学院",
+      "category": "semantic",
+      "sources": [
+        "https://kotobank.jp/jazhword/学会"
+      ]
+    },
+    {
+      "id": 1210750,
+      "sourceSense": 2,
+      "forms": [
+        "勘定"
+      ],
+      "readings": [
+        "かんじょう"
+      ],
+      "before": [
+        "体谅；照顾；考虑"
+      ],
+      "after": [
+        "考虑；估计；顾及；计入考虑"
+      ],
+      "reason": "consideration、allowance 在此为将因素考虑在内，“体谅；照顾”误成对人的关怀。",
+      "category": "semantic",
+      "sources": [
+        "https://kotobank.jp/jazhword/勘定"
+      ]
+    },
+    {
+      "id": 1212360,
+      "sourceSense": 0,
+      "forms": [
+        "感激"
+      ],
+      "readings": [
+        "かんげき"
+      ],
+      "before": [
+        "深受感动；感动；深刻印象；激励"
+      ],
+      "after": [
+        "感激；深受感动；感动；激动"
+      ],
+      "reason": "激励、深刻印象不是此处自身情感",
+      "category": "semantic",
+      "sources": [
+        "https://kotobank.jp/jazhword/感激"
+      ]
+    },
+    {
+      "id": 1212570,
+      "sourceSense": 0,
+      "forms": [
+        "感動"
+      ],
+      "readings": [
+        "かんどう"
+      ],
+      "before": [
+        "深受感动；激动；热情；灵感；深切感动；强烈印象"
+      ],
+      "after": [
+        "感动；深受感动；激动；深切的感受"
+      ],
+      "reason": "inspiration 在此属受感动、受鼓舞；“灵感”把词义变成创作构思，热情和强烈印象也不能单独替代感动。",
+      "category": "semantic",
+      "sources": [
+        "https://kotobank.jp/jazhword/感動"
+      ]
+    },
+    {
+      "id": 1216300,
+      "sourceSense": 2,
+      "forms": [
+        "丸める"
+      ],
+      "readings": [
+        "まるめる"
+      ],
+      "before": [
+        "四舍五入"
+      ],
+      "after": [
+        "舍入；取近似值（如四舍五入、舍去或进位）"
+      ],
+      "reason": "round 在此是数值舍入总称；只译“四舍五入”遗漏向下和向上舍入。",
+      "category": "semantic",
+      "sources": [
+        "https://kotobank.jp/word/丸める-636377"
+      ]
+    },
+    {
+      "id": 1219020,
+      "sourceSense": 0,
+      "forms": [
+        "基金"
+      ],
+      "readings": [
+        "ききん"
+      ],
+      "before": [
+        "基金；基金会"
+      ],
+      "after": [
+        "基金；为特定目的筹集或积存的资金"
+      ],
+      "reason": "本义项指资金或财产基础，不宜一般等同基金会这一组织机构；不据此否定个别机构专名的习惯译法。",
+      "category": "semantic",
+      "sources": [
+        "https://kotobank.jp/word/基金-472888"
+      ]
+    },
+    {
+      "id": 1221770,
+      "sourceSense": 1,
+      "forms": [
+        "気の毒",
+        "気のどく"
+      ],
+      "readings": [
+        "きのどく"
+      ],
+      "before": [
+        "不可饶恕；遗憾；可惜"
+      ],
+      "after": [
+        "对不起；过意不去；遗憾；可惜"
+      ],
+      "reason": "“不可饶恕”误把表示歉意的词变成对过错的强烈谴责；源 unpardonable 也有问题。",
+      "category": "source_semantics",
+      "sources": [
+        "https://kotobank.jp/jazhword/気の毒"
+      ]
+    },
+    {
+      "id": 1224760,
+      "sourceSense": 0,
+      "forms": [
+        "儀典"
+      ],
+      "readings": [
+        "ぎてん"
+      ],
+      "before": [
+        "仪式；典礼；仪式；礼拜"
+      ],
+      "after": [
+        "仪式；典礼；礼拜"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 1224820,
+      "sourceSense": 0,
+      "forms": [
+        "儀礼"
+      ],
+      "readings": [
+        "ぎれい"
+      ],
+      "before": [
+        "礼仪；礼节；形式；礼节"
+      ],
+      "after": [
+        "礼仪；礼节；形式"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 1226480,
+      "sourceSense": 3,
+      "forms": [
+        "詰まる",
+        "詰る"
+      ],
+      "readings": [
+        "つまる"
+      ],
+      "before": [
+        "陷入困境；（对某事）感到茫然；（被某事）逼迫"
+      ],
+      "after": [
+        "陷入困境；困窘；难以应付；窘于"
+      ],
+      "reason": "pressed for错译被某事逼迫",
+      "category": "semantic",
+      "sources": [
+        "https://kotobank.jp/jazhword/詰まる"
+      ]
+    },
+    {
+      "id": 1227610,
+      "sourceSense": 0,
+      "forms": [
+        "休暇"
+      ],
+      "readings": [
+        "きゅうか"
+      ],
+      "before": [
+        "假期；休假；休息日；请假；留职停薪假"
+      ],
+      "after": [
+        "假期；休假；休息日；请假"
+      ],
+      "reason": "furlough 在此泛指准许离岗的假期；“留职停薪假”无端限定了停薪属性。",
+      "category": "semantic",
+      "sources": [
+        "https://kotobank.jp/jazhword/休暇"
+      ]
+    },
+    {
+      "id": 1236070,
+      "sourceSense": 1,
+      "forms": [
+        "強い",
+        "勁い",
+        "剛い"
+      ],
+      "readings": [
+        "つよい"
+      ],
+      "before": [
+        "强壮；魁梧；有力；健壮；粗犷"
+      ],
+      "after": [
+        "强壮；魁梧；有力；健壮"
+      ],
+      "reason": "rugged 与 healthy、brawny 同属强健身体的意义，不是性情或外貌风格粗犷。",
+      "category": "semantic",
+      "sources": [
+        "https://kotobank.jp/jazhword/強い"
+      ]
+    },
+    {
+      "id": 1236500,
+      "sourceSense": 1,
+      "forms": [
+        "強盗"
+      ],
+      "readings": [
+        "ごうとう"
+      ],
+      "before": [
+        "抢劫；入室盗窃"
+      ],
+      "after": [
+        "抢劫；行抢"
+      ],
+      "reason": "“入室盗窃”不能与強盗同义；该词指强行劫取。源 burglary 过宽。",
+      "category": "source_semantics",
+      "sources": [
+        "https://kotobank.jp/jazhword/強盗"
+      ]
+    },
+    {
+      "id": 1237270,
+      "sourceSense": 0,
+      "forms": [
+        "教壇"
+      ],
+      "readings": [
+        "きょうだん"
+      ],
+      "before": [
+        "讲台；讲台；讲台"
+      ],
+      "after": [
+        "讲台"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 1239040,
+      "sourceSense": 0,
+      "forms": [
+        "凝り固まる",
+        "こり固まる",
+        "凝固まる"
+      ],
+      "readings": [
+        "こりかたまる"
+      ],
+      "before": [
+        "凝结；凝固；硬化；凝块；凝结"
+      ],
+      "after": [
+        "凝结；凝固；硬化；凝块"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 1239540,
+      "sourceSense": 0,
+      "forms": [
+        "業務"
+      ],
+      "readings": [
+        "ぎょうむ"
+      ],
+      "before": [
+        "业务；工作；操作；服务；职责"
+      ],
+      "after": [
+        "业务；工作；事务；服务；职责"
+      ],
+      "reason": "operations 在此指业务活动，“操作”易使人理解为机器或技术操作。",
+      "category": "semantic",
+      "sources": [
+        "https://kotobank.jp/jazhword/業務"
+      ]
+    },
+    {
+      "id": 1240200,
+      "sourceSense": 0,
+      "forms": [
+        "極めて"
+      ],
+      "readings": [
+        "きわめて"
+      ],
+      "before": [
+        "极其；非常；决定性地"
+      ],
+      "after": [
+        "极其；非常；（旧用法）确实；必定"
+      ],
+      "reason": "decisively 机械译成“决定性地”不合日语；辞典保留古义きっと、必ず，因此明确标注旧用法而不直接删掉该语义。",
+      "category": "semantic",
+      "sources": [
+        "https://kotobank.jp/word/極めて-480681"
+      ]
+    },
+    {
+      "id": 1241750,
+      "sourceSense": 12,
+      "forms": [
+        "筋",
+        "条"
+      ],
+      "readings": [
+        "すじ",
+        "スジ"
+      ],
+      "before": [
+        "（将棋）第九纵线"
+      ],
+      "after": [
+        "（将棋）纵列；纵线"
+      ],
+      "reason": "筋泛指棋盘的纵列，并非专指第九列；源 ninth vertical line 明显有误。",
+      "category": "source_semantics",
+      "sources": [
+        "https://www.jti.co.jp/culture/shogi/guide/01/index.html"
+      ]
+    },
+    {
+      "id": 1249900,
+      "sourceSense": 1,
+      "forms": [
+        "兄"
+      ],
+      "readings": [
+        "あに"
+      ],
+      "before": [
+        "大伯子；姐夫（配偶的兄长或姐姐的丈夫）"
+      ],
+      "after": [
+        "大伯子；大舅子；姐夫（配偶的哥哥或姐姐的丈夫）"
+      ],
+      "reason": "保留原亲属范围，补全妻子哥哥的大舅子称谓。",
+      "category": "wording",
+      "sources": [
+        "https://kotobank.jp/jazhword/兄"
+      ]
+    },
+    {
+      "id": 1250750,
+      "sourceSense": 0,
+      "forms": [
+        "敬語"
+      ],
+      "readings": [
+        "けいご"
+      ],
+      "before": [
+        "敬语；敬辞；尊敬语；礼貌表达"
+      ],
+      "after": [
+        "敬语；敬辞；礼貌表达"
+      ],
+      "reason": "把敬語直接等同其子类尊敬語会混淆日语术语体系。",
+      "category": "semantic",
+      "sources": [
+        "https://kotobank.jp/jazhword/敬語"
+      ]
+    },
+    {
+      "id": 1251750,
+      "sourceSense": 2,
+      "forms": [
+        "継ぐ",
+        "嗣ぐ",
+        "続ぐ",
+        "襲ぐ"
+      ],
+      "readings": [
+        "つぐ",
+        "ツぐ"
+      ],
+      "before": [
+        "添加（炭等）；补充；续添；接着说；鼓（气）"
+      ],
+      "after": [
+        "添加（炭等）；补充；续添；接着说；换气；喘口气"
+      ],
+      "reason": "gather one’s breath / 息を継ぐ 是换气、喘息，不是“鼓（气）”。",
+      "category": "semantic",
+      "sources": [
+        "https://kotobank.jp/word/息を継ぐ-431116"
+      ]
+    },
+    {
+      "id": 1253800,
+      "sourceSense": 0,
+      "forms": [
+        "桁"
+      ],
+      "readings": [
+        "けた"
+      ],
+      "before": [
+        "柱；梁；横梁；大梁；桁条；（帆船的）帆桁"
+      ],
+      "after": [
+        "梁；横梁；大梁；桁条；（帆船的）帆桁；（算盘的）立柱"
+      ],
+      "reason": "原译“柱”未限定为算盘立柱，易误解为建筑柱；查证后保留该罕见义并加限定，而非删掉。",
+      "category": "semantic",
+      "sources": [
+        "https://kotobank.jp/jazhword/桁"
+      ]
+    },
+    {
+      "id": 1254760,
+      "sourceSense": 2,
+      "forms": [
+        "結構"
+      ],
+      "readings": [
+        "けっこう"
+      ],
+      "before": [
+        "不需要；已经够了；可以；谢谢"
+      ],
+      "after": [
+        "不需要了；已经够了；不用了，谢谢"
+      ],
+      "reason": "此义明确为婉拒；可以及单独的谢谢使其与接受义混淆。",
+      "category": "semantic",
+      "sources": [
+        "https://kotobank.jp/jazhword/結構"
+      ]
+    },
+    {
+      "id": 1254760,
+      "sourceSense": 4,
+      "forms": [
+        "結構"
+      ],
+      "readings": [
+        "けっこう"
+      ],
+      "before": [
+        "结构；构造；框架；建筑"
+      ],
+      "after": [
+        "结构；构造；框架；布局"
+      ],
+      "reason": "architecture 在结构义项中指组织构造，不是建筑物或建筑活动。",
+      "category": "semantic",
+      "sources": [
+        "https://kotobank.jp/jazhword/結構"
+      ]
+    },
+    {
+      "id": 1260670,
+      "sourceSense": 4,
+      "forms": [
+        "元",
+        "本",
+        "素",
+        "基",
+        "因"
+      ],
+      "readings": [
+        "もと"
+      ],
+      "before": [
+        "己方；自己一边"
+      ],
+      "after": [
+        "（某人的）身边；所在之处"
+      ],
+      "reason": "one’s side 指某人身边或所在处，“己方”误读为对立阵营的一方。",
+      "category": "semantic",
+      "sources": [
+        "https://kotobank.jp/word/下-75323"
+      ]
+    },
+    {
+      "id": 1263630,
+      "sourceSense": 0,
+      "forms": [
+        "現行"
+      ],
+      "readings": [
+        "げんこう"
+      ],
+      "before": [
+        "现行；现行制度；现役"
+      ],
+      "after": [
+        "现行；正在实行的"
+      ],
+      "reason": "in operation 在此指正在实施、实行；“现役”混入军职或现职义。",
+      "category": "semantic",
+      "sources": [
+        "https://kotobank.jp/jazhword/現行"
+      ]
+    },
+    {
+      "id": 1264090,
+      "sourceSense": 0,
+      "forms": [
+        "言いふらす",
+        "言い触らす",
+        "言触らす"
+      ],
+      "readings": [
+        "いいふらす"
+      ],
+      "before": [
+        "传播（谣言等）；散布；散布"
+      ],
+      "after": [
+        "传播（谣言等）；散布"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 1269880,
+      "sourceSense": 0,
+      "forms": [
+        "後退"
+      ],
+      "readings": [
+        "こうたい"
+      ],
+      "before": [
+        "撤退；后退；倒车；逆行"
+      ],
+      "after": [
+        "撤退；后退；倒退；倒车"
+      ],
+      "reason": "moving backwards 指向后移动；“逆行”通常是违背规定方向行进。",
+      "category": "semantic",
+      "sources": [
+        "https://kotobank.jp/jazhword/後退"
+      ]
+    },
+    {
+      "id": 1272730,
+      "sourceSense": 0,
+      "forms": [
+        "候補",
+        "侯補"
+      ],
+      "readings": [
+        "こうほ"
+      ],
+      "before": [
+        "候选人；竞争者；候选项；选项；名单"
+      ],
+      "after": [
+        "候选人；候补人；候选项；选项；有望胜出者"
+      ],
+      "reason": "候補是被考虑选择的人或物，不是名单本身；源 list 容易造成误译。",
+      "category": "source_semantics",
+      "sources": [
+        "https://kotobank.jp/word/候補-497405"
+      ]
+    },
+    {
+      "id": 1273110,
+      "sourceSense": 0,
+      "forms": [
+        "光熱費"
+      ],
+      "readings": [
+        "こうねつひ"
+      ],
+      "before": [
+        "燃料和照明费用；热力和电力费用；能源账单；水电煤气等公用事业费"
+      ],
+      "after": [
+        "电费、燃气费及煤油等燃料费（用于照明、供暖、烹饪等）"
+      ],
+      "reason": "原译将水费并入光熱費；水费是水道光熱費中的水道部分。",
+      "category": "semantic",
+      "sources": [
+        "https://kotobank.jp/word/光熱費-62992",
+        "https://www.mhlw.go.jp/content/11130500/001547772.pdf#page=2"
+      ]
+    },
+    {
+      "id": 1274190,
+      "sourceSense": 0,
+      "forms": [
+        "公然"
+      ],
+      "readings": [
+        "こうぜん"
+      ],
+      "before": [
+        "公开；公然；正式；明目张胆"
+      ],
+      "after": [
+        "公开；公然；明目张胆"
+      ],
+      "reason": "official 在此为公然公开的语境，单列“正式”会错误引入正式手续或身份义。",
+      "category": "semantic",
+      "sources": [
+        "https://kotobank.jp/jazhword/公然"
+      ]
+    },
+    {
+      "id": 1282100,
+      "sourceSense": 0,
+      "forms": [
+        "行動"
+      ],
+      "readings": [
+        "こうどう"
+      ],
+      "before": [
+        "行动；举动；行为；动员"
+      ],
+      "after": [
+        "行动；举动；行为；活动"
+      ],
+      "reason": "原译“动员”来自源 mobilization，但行動指行动或活动，并非组织调动人员。",
+      "category": "source_semantics",
+      "sources": [
+        "https://kotobank.jp/jazhword/行動"
+      ]
+    },
+    {
+      "id": 1283060,
+      "sourceSense": 0,
+      "forms": [
+        "香水"
+      ],
+      "readings": [
+        "こうすい"
+      ],
+      "before": [
+        "香水；香气"
+      ],
+      "after": [
+        "香水"
+      ],
+      "reason": "scent液体香水而非泛指香气",
+      "category": "semantic",
+      "sources": [
+        "https://kotobank.jp/jazhword/香水"
+      ]
+    },
+    {
+      "id": 1288790,
+      "sourceSense": 3,
+      "forms": [
+        "込める",
+        "籠める",
+        "篭める",
+        "罩める"
+      ],
+      "readings": [
+        "こめる"
+      ],
+      "before": [
+        "笼罩；遮蔽；笼罩；遮挡"
+      ],
+      "after": [
+        "笼罩；遮蔽；遮挡"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 1288940,
+      "sourceSense": 0,
+      "forms": [
+        "今に"
+      ],
+      "readings": [
+        "いまに"
+      ],
+      "before": [
+        "不久；即将；即使在当下"
+      ],
+      "after": [
+        "不久；即将；早晚；至今；直到现在"
+      ],
+      "reason": "even now 在此为直到现在仍然，并非“即使在当下”的让步条件。",
+      "category": "semantic",
+      "sources": [
+        "https://kotobank.jp/jazhword/今に"
+      ]
+    },
+    {
+      "id": 1289060,
+      "sourceSense": 0,
+      "forms": [
+        "今夏"
+      ],
+      "readings": [
+        "こんか"
+      ],
+      "before": [
+        "今年夏天；明年夏天；去年夏天；今夏；今夏"
+      ],
+      "after": [
+        "今年夏天；今夏（可指今年尚未来临或已过去的夏天）"
+      ],
+      "reason": "next/last summer 在该词条的时间语境不应机械改成明年或去年；同时删除重复今夏。",
+      "category": "semantic",
+      "sources": [
+        "https://kotobank.jp/word/今夏-505830"
+      ]
+    },
+    {
+      "id": 1291690,
+      "sourceSense": 0,
+      "forms": [
+        "詐欺"
+      ],
+      "readings": [
+        "さぎ"
+      ],
+      "before": [
+        "欺诈；诈骗；贪污；作弊；骗术；骗局"
+      ],
+      "after": [
+        "欺诈；诈骗；欺骗；骗术；骗局"
+      ],
+      "reason": "graft 误引入“贪污”；詐欺的核心是欺骗、诈骗，作弊在这里只能按广义欺骗理解。",
+      "category": "semantic",
+      "sources": [
+        "https://kotobank.jp/jazhword/詐欺"
+      ]
+    },
+    {
+      "id": 1294780,
+      "sourceSense": 0,
+      "forms": [
+        "採算"
+      ],
+      "readings": [
+        "さいさん"
+      ],
+      "before": [
+        "利润；收益"
+      ],
+      "after": [
+        "收支核算；盈亏；是否合算"
+      ],
+      "reason": "原英文 profit 及其中文利润过窄；依据日语和日中辞典改正中文语义，原英文源记录保留。",
+      "category": "source_semantics",
+      "sources": [
+        "https://kotobank.jp/jazhword/採算"
+      ]
+    },
+    {
+      "id": 1303630,
+      "sourceSense": 0,
+      "forms": [
+        "散漫"
+      ],
+      "readings": [
+        "さんまん"
+      ],
+      "before": [
+        "模糊；散漫；心不在焉；松散；不认真；散漫；分散"
+      ],
+      "after": [
+        "模糊；散漫；心不在焉；松散；不认真；分散"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 1306680,
+      "sourceSense": 0,
+      "forms": [
+        "司法"
+      ],
+      "readings": [
+        "しほう"
+      ],
+      "before": [
+        "司法；司法行政"
+      ],
+      "after": [
+        "司法；司法审判"
+      ],
+      "reason": "administration of justice 指司法活动，不是作为独立概念的“司法行政”。",
+      "category": "semantic",
+      "sources": [
+        "https://kotobank.jp/jazhword/司法"
+      ]
+    },
+    {
+      "id": 1310950,
+      "sourceSense": 0,
+      "forms": [
+        "死亡",
+        "ﾀﾋ亡"
+      ],
+      "readings": [
+        "しぼう"
+      ],
+      "before": [
+        "死亡；死；死亡率"
+      ],
+      "after": [
+        "死亡；死"
+      ],
+      "reason": "mortality 此处是死亡本身；“死亡率”需要日语死亡率，不能直接等同死亡。",
+      "category": "semantic",
+      "sources": [
+        "https://kotobank.jp/jazhword/死亡"
+      ]
+    },
+    {
+      "id": 1311060,
+      "sourceSense": 0,
+      "forms": [
+        "氏名"
+      ],
+      "readings": [
+        "しめい",
+        "うじな"
+      ],
+      "before": [
+        "姓名；身份"
+      ],
+      "after": [
+        "姓名；姓和名"
+      ],
+      "reason": "identity误译身份",
+      "category": "semantic",
+      "sources": [
+        "https://kotobank.jp/jazhword/氏名"
+      ]
+    },
+    {
+      "id": 1315130,
+      "sourceSense": 2,
+      "forms": [
+        "字"
+      ],
+      "readings": [
+        "じ"
+      ],
+      "before": [
+        "（用「～の字」）以首字母代指某个不便明说的词；某字眼"
+      ],
+      "after": [
+        "（用「～の字」）以开头的字代指某个人或事；某字眼"
+      ],
+      "reason": "日语の字可接词首的假名或汉字；以首字母指代把英语 L word 的示例套成了日语规则。",
+      "category": "semantic",
+      "sources": [
+        "https://kotobank.jp/word/字-24958"
+      ]
+    },
+    {
+      "id": 1321530,
+      "sourceSense": 0,
+      "forms": [
+        "実力"
+      ],
+      "readings": [
+        "じつりょく"
+      ],
+      "before": [
+        "实力；真实能力；本领；效率；胜任力"
+      ],
+      "after": [
+        "实力；真实能力；本领；胜任力"
+      ],
+      "reason": "efficiency误译效率",
+      "category": "source_semantics",
+      "sources": [
+        "https://kotobank.jp/jazhword/実力"
+      ]
+    },
+    {
+      "id": 1322920,
+      "sourceSense": 0,
+      "forms": [
+        "社長"
+      ],
+      "readings": [
+        "しゃちょう"
+      ],
+      "before": [
+        "公司总裁；经理；董事"
+      ],
+      "after": [
+        "公司总裁；总经理；社长"
+      ],
+      "reason": "社長是公司的最高经营负责人之一，director 在此不能无条件译成普通董事。",
+      "category": "semantic",
+      "sources": [
+        "https://kotobank.jp/jazhword/社長"
+      ]
+    },
+    {
+      "id": 1323560,
+      "sourceSense": 1,
+      "forms": [
+        "借りる",
+        "貸りる"
+      ],
+      "readings": [
+        "かりる"
+      ],
+      "before": [
+        "租借；租用；雇用"
+      ],
+      "after": [
+        "租借；租用"
+      ],
+      "reason": "hire 在与 rent 并列的义项中表示租用物品；雇用误带入雇佣人员义。",
+      "category": "semantic",
+      "sources": [
+        "https://kotobank.jp/jazhword/借りる"
+      ]
+    },
+    {
+      "id": 1325680,
+      "sourceSense": 0,
+      "forms": [
+        "主人公"
+      ],
+      "readings": [
+        "しゅじんこう"
+      ],
+      "before": [
+        "主角；主人公；英雄；女主角"
+      ],
+      "after": [
+        "主角；主人公；男主角；女主角"
+      ],
+      "reason": "hero 在该义项指故事男主角，译“英雄”误引入品德或事迹评价。",
+      "category": "semantic",
+      "sources": [
+        "https://kotobank.jp/word/主人公-528622"
+      ]
+    },
+    {
+      "id": 1328990,
+      "sourceSense": 0,
+      "forms": [
+        "趣旨",
+        "主旨"
+      ],
+      "readings": [
+        "しゅし"
+      ],
+      "before": [
+        "意思；要点；大意；效果"
+      ],
+      "after": [
+        "意思；要点；大意；主旨"
+      ],
+      "reason": "effect 在此指话语的含意、要旨，不是产生的“效果”。",
+      "category": "semantic",
+      "sources": [
+        "https://kotobank.jp/jazhword/趣旨"
+      ]
+    },
+    {
+      "id": 1329340,
+      "sourceSense": 0,
+      "forms": [
+        "首都"
+      ],
+      "readings": [
+        "しゅと"
+      ],
+      "before": [
+        "首都；国都；京城；大都会"
+      ],
+      "after": [
+        "首都；国都；京城"
+      ],
+      "reason": "metropolis 在此须取首都义，“大都会”会错误覆盖普通大城市。",
+      "category": "semantic",
+      "sources": [
+        "https://kotobank.jp/jazhword/首都"
+      ]
+    },
+    {
+      "id": 1330170,
+      "sourceSense": 0,
+      "forms": [
+        "寿",
+        "壽"
+      ],
+      "readings": [
+        "ことぶき"
+      ],
+      "before": [
+        "祝贺；祝贺；祝福"
+      ],
+      "after": [
+        "祝贺；祝福"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 1330240,
+      "sourceSense": 0,
+      "forms": [
+        "寿命"
+      ],
+      "readings": [
+        "じゅみょう"
+      ],
+      "before": [
+        "寿命；生命；终身"
+      ],
+      "after": [
+        "寿命；生命的持续时间"
+      ],
+      "reason": "life/lifetime 在此是生命持续的时长；原译终身会变为时间范围修饰语，生命也过于宽泛。",
+      "category": "semantic",
+      "sources": [
+        "https://kotobank.jp/jazhword/寿命"
+      ]
+    },
+    {
+      "id": 1330510,
+      "sourceSense": 0,
+      "forms": [
+        "収穫"
+      ],
+      "readings": [
+        "しゅうかく"
+      ],
+      "before": [
+        "收获；庄稼；收成"
+      ],
+      "after": [
+        "收获；收割；收成；收获物"
+      ],
+      "reason": "crop 在此指收成或收获物；“庄稼”通常是地里种植的作物，错置所指。",
+      "category": "semantic",
+      "sources": [
+        "https://kotobank.jp/jazhword/収穫"
+      ]
+    },
+    {
+      "id": 1333510,
+      "sourceSense": 0,
+      "forms": [
+        "週報"
+      ],
+      "readings": [
+        "しゅうほう"
+      ],
+      "before": [
+        "周报；周报"
+      ],
+      "after": [
+        "周报"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 1335480,
+      "sourceSense": 1,
+      "forms": [
+        "柔軟"
+      ],
+      "readings": [
+        "じゅうなん"
+      ],
+      "before": [
+        "柔软体操；健美操"
+      ],
+      "after": [
+        "柔韧体操；拉伸练习"
+      ],
+      "reason": "柔軟是柔軟体操的略称；calisthenics 不能在此译成重节奏有氧练习的“健美操”。",
+      "category": "semantic",
+      "sources": [
+        "https://kotobank.jp/word/柔軟体操-77282"
+      ]
+    },
+    {
+      "id": 1335540,
+      "sourceSense": 0,
+      "forms": [
+        "渋い",
+        "澁い"
+      ],
+      "readings": [
+        "しぶい"
+      ],
+      "before": [
+        "涩；苦涩；涩口；粗涩；酸"
+      ],
+      "after": [
+        "涩；苦涩；涩口"
+      ],
+      "reason": "tart 被译为“酸”，混淆酸味与涩味。",
+      "category": "semantic",
+      "sources": [
+        "https://kotobank.jp/jazhword/渋い"
+      ]
+    },
+    {
+      "id": 1338820,
+      "sourceSense": 0,
+      "forms": [
+        "出現"
+      ],
+      "readings": [
+        "しゅつげん"
+      ],
+      "before": [
+        "出现；涌现；出现；到来；露面；产生"
+      ],
+      "after": [
+        "出现；涌现；到来；露面；产生"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 1339460,
+      "sourceSense": 0,
+      "forms": [
+        "出席"
+      ],
+      "readings": [
+        "しゅっせき"
+      ],
+      "before": [
+        "出席；到场；出席"
+      ],
+      "after": [
+        "出席；到场"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 1344750,
+      "sourceSense": 0,
+      "forms": [
+        "助動詞"
+      ],
+      "readings": [
+        "じょどうし"
+      ],
+      "before": [
+        "（日语语法）助动词（附属于用言的活用词）"
+      ],
+      "after": [
+        "（日语语法）助动词（有活用变化的附属词）"
+      ],
+      "reason": "“附属于用言”不当限制接续对象；日语助动词也可附于体言、其他助动词等。",
+      "category": "semantic",
+      "sources": [
+        "https://kotobank.jp/word/助動詞-80527"
+      ]
+    },
+    {
+      "id": 1347830,
+      "sourceSense": 1,
+      "forms": [
+        "小屋"
+      ],
+      "readings": [
+        "こや",
+        "しょうおく"
+      ],
+      "before": [
+        "小剧场；临时剧棚；马戏帐篷；售票亭"
+      ],
+      "after": [
+        "小剧场；临时剧棚；马戏帐篷；演出棚"
+      ],
+      "reason": "该义是用于演出或展示的建筑，booth 被误限定为售票亭。",
+      "category": "semantic",
+      "sources": [
+        "https://kotobank.jp/jazhword/小屋"
+      ]
+    },
+    {
+      "id": 1348370,
+      "sourceSense": 0,
+      "forms": [
+        "小数"
+      ],
+      "readings": [
+        "しょうすう"
+      ],
+      "before": [
+        "小数；分数"
+      ],
+      "after": [
+        "小数"
+      ],
+      "reason": "decimal fraction误译为泛指分数",
+      "category": "semantic",
+      "sources": [
+        "https://kotobank.jp/jazhword/小数"
+      ]
+    },
+    {
+      "id": 1352030,
+      "sourceSense": 0,
+      "forms": [
+        "鐘"
+      ],
+      "readings": [
+        "かね"
+      ],
+      "before": [
+        "钟；大钟；编钟"
+      ],
+      "after": [
+        "钟；大钟；钟声"
+      ],
+      "reason": "chime误为编钟，需核实钟声释义",
+      "category": "semantic",
+      "sources": [
+        "https://kotobank.jp/jazhword/鐘"
+      ]
+    },
+    {
+      "id": 1356730,
+      "sourceSense": 0,
+      "forms": [
+        "状態",
+        "情態"
+      ],
+      "readings": [
+        "じょうたい"
+      ],
+      "before": [
+        "状态；条件；情况；样子；境况"
+      ],
+      "after": [
+        "状态；状况；情况；样子；境况"
+      ],
+      "reason": "condition 在此是状况，不是前提或要求意义的“条件”。",
+      "category": "semantic",
+      "sources": [
+        "https://kotobank.jp/jazhword/状態"
+      ]
+    },
+    {
+      "id": 1357210,
+      "sourceSense": 2,
+      "forms": [
+        "飾る",
+        "餝る",
+        "錺る",
+        "荘る"
+      ],
+      "readings": [
+        "かざる"
+      ],
+      "before": [
+        "标志（某天）；装点（头版）；为（封面）增色"
+      ],
+      "after": [
+        "为（某个日子等）增光；装点（头版）；为（封面）增色"
+      ],
+      "reason": "mark the day with a victory 表示用胜利为当天增光；标志某天是脱离搭配的直译。",
+      "category": "semantic",
+      "sources": [
+        "https://kotobank.jp/jazhword/飾る"
+      ]
+    },
+    {
+      "id": 1357980,
+      "sourceSense": 0,
+      "forms": [
+        "触る"
+      ],
+      "readings": [
+        "さわる"
+      ],
+      "before": [
+        "触摸；感触；摸"
+      ],
+      "after": [
+        "触摸；摸；碰"
+      ],
+      "reason": "to feel 在此为用手摸，不是心理上的感触，原译也混淆动词与名词。",
+      "category": "semantic",
+      "sources": [
+        "https://kotobank.jp/jazhword/触る"
+      ]
+    },
+    {
+      "id": 1358180,
+      "sourceSense": 1,
+      "forms": [
+        "食い込む",
+        "食込む"
+      ],
+      "readings": [
+        "くいこむ"
+      ],
+      "before": [
+        "蚕食；侵蚀；侵占；渗透（如市场）；突破（如排名）；侵蚀；占用（如时间、储蓄）"
+      ],
+      "after": [
+        "蚕食；侵蚀；侵占；渗透（如市场）；突破（如排名）；占用（如时间、储蓄）"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 1360010,
+      "sourceSense": 5,
+      "forms": [
+        "寝る",
+        "寐る"
+      ],
+      "readings": [
+        "ねる"
+      ],
+      "before": [
+        "闲置；未被使用（如资金、股票等）"
+      ],
+      "after": [
+        "闲置；未被使用（如资金、库存商品等）"
+      ],
+      "reason": "stock 在库存滞销、资金闲置语境中指库存商品，不是证券股票。",
+      "category": "semantic",
+      "sources": [
+        "https://kotobank.jp/jazhword/寝る"
+      ]
+    },
+    {
+      "id": 1360910,
+      "sourceSense": 2,
+      "forms": [
+        "心得"
+      ],
+      "readings": [
+        "こころえ"
+      ],
+      "before": [
+        "副；代理"
+      ],
+      "after": [
+        "代理；暂代（某职务）"
+      ],
+      "reason": "deputy 在心得这一职称用法中表示代理任职，“副”容易误解为常设副职。",
+      "category": "semantic",
+      "sources": [
+        "https://kotobank.jp/jazhword/心得"
+      ]
+    },
+    {
+      "id": 1361850,
+      "sourceSense": 0,
+      "forms": [
+        "新作"
+      ],
+      "readings": [
+        "しんさく"
+      ],
+      "before": [
+        "新作；新制作；新创作；新作品；新作"
+      ],
+      "after": [
+        "新作；新制作；新创作；新作品"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 1364780,
+      "sourceSense": 0,
+      "forms": [
+        "神童"
+      ],
+      "readings": [
+        "しんどう"
+      ],
+      "before": [
+        "神童；天才儿童；神童"
+      ],
+      "after": [
+        "神童；天才儿童"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 1364900,
+      "sourceSense": 0,
+      "forms": [
+        "神妙"
+      ],
+      "readings": [
+        "しんみょう",
+        "しんびょう"
+      ],
+      "before": [
+        "温顺；安静；温顺；谦虚；忠实；顺从"
+      ],
+      "after": [
+        "温顺；安静；谦虚；忠实；顺从"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 1364940,
+      "sourceSense": 0,
+      "forms": [
+        "神話"
+      ],
+      "readings": [
+        "しんわ"
+      ],
+      "before": [
+        "神话；神话学"
+      ],
+      "after": [
+        "神话；神话传说"
+      ],
+      "reason": "mythology误译神话学",
+      "category": "semantic",
+      "sources": [
+        "https://kotobank.jp/jazhword/神話"
+      ]
+    },
+    {
+      "id": 1365850,
+      "sourceSense": 0,
+      "forms": [
+        "辛い"
+      ],
+      "readings": [
+        "からい"
+      ],
+      "before": [
+        "辛辣；麻辣"
+      ],
+      "after": [
+        "辛辣；辣"
+      ],
+      "reason": "辛い仅表示辣味，麻辣额外加入花椒等带来的麻感。",
+      "category": "semantic",
+      "sources": [
+        "https://kotobank.jp/jazhword/辛い"
+      ]
+    },
+    {
+      "id": 1370760,
+      "sourceSense": 1,
+      "forms": [
+        "吹く"
+      ],
+      "readings": [
+        "ふく"
+      ],
+      "before": [
+        "吹气；呼气；吹（热茶、蜡烛等）；吹气"
+      ],
+      "after": [
+        "吹气；呼气；吹（热茶、蜡烛等）"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 1373810,
+      "sourceSense": 0,
+      "forms": [
+        "寸法"
+      ],
+      "readings": [
+        "すんぽう"
+      ],
+      "before": [
+        "尺寸；规格；大小；范围；维度"
+      ],
+      "after": [
+        "尺寸；大小；规格；长短"
+      ],
+      "reason": "dimension误译维度",
+      "category": "semantic",
+      "sources": [
+        "https://kotobank.jp/jazhword/寸法"
+      ]
+    },
+    {
+      "id": 1377290,
+      "sourceSense": 0,
+      "forms": [
+        "正式"
+      ],
+      "readings": [
+        "せいしき"
+      ],
+      "before": [
+        "正式的；官方的；正规的；合乎手续的；合法的"
+      ],
+      "after": [
+        "正式的；正规的；合乎正式程序的"
+      ],
+      "reason": "按辞典明确正式、正规和程序符合之义；源英文 legal 不应一般引入合法性，official 也不直接等同官方机构。",
+      "category": "source_semantics",
+      "sources": [
+        "https://kotobank.jp/jazhword/正式",
+        "https://kotobank.jp/word/正式-545243"
+      ]
+    },
+    {
+      "id": 1378180,
+      "sourceSense": 1,
+      "forms": [
+        "清らか"
+      ],
+      "readings": [
+        "きよらか"
+      ],
+      "before": [
+        "纯洁；清廉；清廉；天真无邪；柏拉图式的；贞洁"
+      ],
+      "after": [
+        "纯洁；清廉；天真无邪；柏拉图式的；贞洁"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 1379530,
+      "sourceSense": 1,
+      "forms": [
+        "生命"
+      ],
+      "readings": [
+        "せいめい"
+      ],
+      "before": [
+        "（一生的）工作经历；职业生涯"
+      ],
+      "after": [
+        "职业生命；职业生涯；从事某项活动的生涯"
+      ],
+      "reason": "working life 指职业活动得以延续的生涯；“工作经历”会误导为履历或过往工作经验。",
+      "category": "semantic",
+      "sources": [
+        "https://kotobank.jp/jazhword/生命"
+      ]
+    },
+    {
+      "id": 1380210,
+      "sourceSense": 0,
+      "forms": [
+        "精力"
+      ],
+      "readings": [
+        "せいりょく"
+      ],
+      "before": [
+        "精力；活力；活力"
+      ],
+      "after": [
+        "精力；活力"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 1384860,
+      "sourceSense": 8,
+      "forms": [
+        "切れる"
+      ],
+      "readings": [
+        "きれる"
+      ],
+      "before": [
+        "切割锋利；快刀利刃"
+      ],
+      "after": [
+        "（刀刃等）锋利；切得快"
+      ],
+      "reason": "将不自然的切割锋利、名词性快刀利刃改为刀刃锋利的性质状态。",
+      "category": "wording",
+      "sources": [
+        "https://kotobank.jp/jazhword/切れる"
+      ]
+    },
+    {
+      "id": 1384980,
+      "sourceSense": 0,
+      "forms": [
+        "切開"
+      ],
+      "readings": [
+        "せっかい"
+      ],
+      "before": [
+        "切开；手术；切面"
+      ],
+      "after": [
+        "切开；切开手术"
+      ],
+      "reason": "section 在切开手术语境中指切开，不是切面的物体表面。",
+      "category": "semantic",
+      "sources": [
+        "https://kotobank.jp/jazhword/切開"
+      ]
+    },
+    {
+      "id": 1385450,
+      "sourceSense": 0,
+      "forms": [
+        "接触"
+      ],
+      "readings": [
+        "せっしょく"
+      ],
+      "before": [
+        "接触；触碰；接触"
+      ],
+      "after": [
+        "接触；触碰"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 1388410,
+      "sourceSense": 0,
+      "forms": [
+        "先輩"
+      ],
+      "readings": [
+        "せんぱい"
+      ],
+      "before": [
+        "前辈；上级；年长者；前任"
+      ],
+      "after": [
+        "前辈；资历较深的人；学长；年长者"
+      ],
+      "reason": "先輩以入学、入职、经验等先后为基准，不等于职位上的上级或已离任的前任。",
+      "category": "semantic",
+      "sources": [
+        "https://kotobank.jp/jazhword/先輩"
+      ]
+    },
+    {
+      "id": 1392570,
+      "sourceSense": 0,
+      "forms": [
+        "前"
+      ],
+      "readings": [
+        "ぜん"
+      ],
+      "before": [
+        "前；上一个；前任；前；旧"
+      ],
+      "after": [
+        "前；上一个；前任；旧"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 1395110,
+      "sourceSense": 0,
+      "forms": [
+        "全権"
+      ],
+      "readings": [
+        "ぜんけん"
+      ],
+      "before": [
+        "全权；全权"
+      ],
+      "after": [
+        "全权"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 1395410,
+      "sourceSense": 0,
+      "forms": [
+        "全身"
+      ],
+      "readings": [
+        "ぜんしん"
+      ],
+      "before": [
+        "全身；全长（如全身像）"
+      ],
+      "after": [
+        "全身；整个身体；（肖像等）全身的"
+      ],
+      "reason": "full-length误译全长",
+      "category": "semantic",
+      "sources": [
+        "https://kotobank.jp/jazhword/全身"
+      ]
+    },
+    {
+      "id": 1396160,
+      "sourceSense": 0,
+      "forms": [
+        "全幅"
+      ],
+      "readings": [
+        "ぜんぷく"
+      ],
+      "before": [
+        "全部的；全心全意的；最大限度的；全部的；一切的"
+      ],
+      "after": [
+        "全部的；全心全意的；最大限度的；一切的"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 1396550,
+      "sourceSense": 0,
+      "forms": [
+        "狙い"
+      ],
+      "readings": [
+        "ねらい"
+      ],
+      "before": [
+        "（枪、弓等的）瞄准；准星"
+      ],
+      "after": [
+        "瞄准；瞄准的方向"
+      ],
+      "reason": "aim误译准星",
+      "category": "semantic",
+      "sources": [
+        "https://kotobank.jp/jazhword/狙い"
+      ]
+    },
+    {
+      "id": 1396840,
+      "sourceSense": 0,
+      "forms": [
+        "祖父"
+      ],
+      "readings": [
+        "そふ",
+        "じじ",
+        "じい",
+        "おおじ",
+        "おじ",
+        "そぶ"
+      ],
+      "before": [
+        "祖父；爷爷"
+      ],
+      "after": [
+        "祖父；外祖父；爷爷；外公"
+      ],
+      "reason": "日语祖父可以指父方或母方祖父，原译遗漏外祖父。",
+      "category": "semantic",
+      "sources": [
+        "https://kotobank.jp/jazhword/祖父"
+      ]
+    },
+    {
+      "id": 1404040,
+      "sourceSense": 0,
+      "forms": [
+        "側面"
+      ],
+      "readings": [
+        "そくめん"
+      ],
+      "before": [
+        "侧面；侧翼；轮廓；侧光；横向"
+      ],
+      "after": [
+        "侧面；侧翼；侧面轮廓"
+      ],
+      "reason": "sidelight 被按摄影侧光误译，lateral 被无条件扩成横向；日语该义指物体侧面。",
+      "category": "semantic",
+      "sources": [
+        "https://kotobank.jp/jazhword/側面"
+      ]
+    },
+    {
+      "id": 1407370,
+      "sourceSense": 0,
+      "forms": [
+        "他方"
+      ],
+      "readings": [
+        "たほう"
+      ],
+      "before": [
+        "一方；另一方；一个方向；另一个方向；一侧；另一侧；一方；另一方"
+      ],
+      "after": [
+        "一方；另一方；一个方向；另一个方向；一侧；另一侧"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 1408180,
+      "sourceSense": 0,
+      "forms": [
+        "太い"
+      ],
+      "readings": [
+        "ふとい"
+      ],
+      "before": [
+        "肥胖；粗；厚"
+      ],
+      "after": [
+        "粗；粗壮；肥胖"
+      ],
+      "reason": "thick 在太い中指直径、宽度较大，厚度厚通常对应厚い。",
+      "category": "semantic",
+      "sources": [
+        "https://kotobank.jp/jazhword/太い"
+      ]
+    },
+    {
+      "id": 1411070,
+      "sourceSense": 1,
+      "forms": [
+        "袋",
+        "嚢"
+      ],
+      "readings": [
+        "ふくろ"
+      ],
+      "before": [
+        "果皮；橘皮"
+      ],
+      "after": [
+        "（柑橘等果实的）果囊；包住果瓣的内皮"
+      ],
+      "reason": "该义是包着果瓣的薄膜；笼统“果皮；橘皮”易被理解为外层厚皮。",
+      "category": "semantic",
+      "sources": [
+        "https://kotobank.jp/jazhword/袋"
+      ]
+    },
+    {
+      "id": 1411110,
+      "sourceSense": 1,
+      "forms": [
+        "貸し",
+        "貸"
+      ],
+      "readings": [
+        "かし"
+      ],
+      "before": [
+        "人情；恩惠；债务；义务"
+      ],
+      "after": [
+        "给予别人的恩惠；别人欠自己的人情；人情债"
+      ],
+      "reason": "貸し从施恩或借出的一方说，不能无条件译为自身的债务或义务。",
+      "category": "semantic",
+      "sources": [
+        "https://kotobank.jp/jazhword/貸し"
+      ]
+    },
+    {
+      "id": 1412400,
+      "sourceSense": 0,
+      "forms": [
+        "代理"
+      ],
+      "readings": [
+        "だいり"
+      ],
+      "before": [
+        "代理；代理权；代理"
+      ],
+      "after": [
+        "代理；代理权"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 1412560,
+      "sourceSense": 4,
+      "forms": [
+        "台"
+      ],
+      "readings": [
+        "だい"
+      ],
+      "before": [
+        "（价格等的）水平；档；幅度；（年龄的）…岁上下"
+      ],
+      "after": [
+        "（接在整数后）……多；……这一数值范围；（年龄的）……多岁，如20台指20至29岁"
+      ],
+      "reason": "“……岁上下”意味着可能低于基准年龄；台表示该位数起至下一位数之前的范围。",
+      "category": "semantic",
+      "sources": [
+        "https://kotobank.jp/jazhword/台"
+      ]
+    },
+    {
+      "id": 1413180,
+      "sourceSense": 0,
+      "forms": [
+        "大会"
+      ],
+      "readings": [
+        "たいかい"
+      ],
+      "before": [
+        "大会；大型集会；大型会议；大型集会"
+      ],
+      "after": [
+        "大会；大型集会；大型会议"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 1414950,
+      "sourceSense": 0,
+      "forms": [
+        "大文字"
+      ],
+      "readings": [
+        "おおもじ",
+        "だいもんじ"
+      ],
+      "before": [
+        "大写字母；大写字母"
+      ],
+      "after": [
+        "大写字母"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 1416000,
+      "sourceSense": 0,
+      "forms": [
+        "諾否"
+      ],
+      "readings": [
+        "だくひ"
+      ],
+      "before": [
+        "同意或拒绝；可否；接受或推辞；赞成或反对；可否"
+      ],
+      "after": [
+        "同意或拒绝；可否；接受或推辞；赞成或反对"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 1417020,
+      "sourceSense": 0,
+      "forms": [
+        "単なる"
+      ],
+      "readings": [
+        "たんなる"
+      ],
+      "before": [
+        "仅仅；单纯；十足的"
+      ],
+      "after": [
+        "仅仅；只不过；单纯的"
+      ],
+      "reason": "sheer 此处表示仅仅、纯然，而“十足的”偏向程度很高，与単なる的限制语气不同。",
+      "category": "semantic",
+      "sources": [
+        "https://kotobank.jp/jazhword/単なる"
+      ]
+    },
+    {
+      "id": 1418460,
+      "sourceSense": 0,
+      "forms": [
+        "淡水"
+      ],
+      "readings": [
+        "たんすい"
+      ],
+      "before": [
+        "淡水；不含盐分的水"
+      ],
+      "after": [
+        "淡水；含盐量很低的水"
+      ],
+      "reason": "not saltwater不代表不含盐分",
+      "category": "semantic",
+      "sources": [
+        "https://kotobank.jp/word/淡水-564223"
+      ]
+    },
+    {
+      "id": 1418630,
+      "sourceSense": 0,
+      "forms": [
+        "短歌"
+      ],
+      "readings": [
+        "たんか",
+        "みじかうた"
+      ],
+      "before": [
+        "短歌；三十一音节日本诗"
+      ],
+      "after": [
+        "短歌（通常按五、七、五、七、七排列，共三十一拍的日本诗歌）"
+      ],
+      "reason": "mora 是拍而非音节，两者在日语音韵学中不等同。",
+      "category": "semantic",
+      "sources": [
+        "https://kotobank.jp/word/短歌-94882"
+      ]
+    },
+    {
+      "id": 1419740,
+      "sourceSense": 0,
+      "forms": [
+        "断定"
+      ],
+      "readings": [
+        "だんてい"
+      ],
+      "before": [
+        "结论；判断；决定；声明"
+      ],
+      "after": [
+        "断定；认定；下定论"
+      ],
+      "reason": "declaration与decision误译声明决定，失去肯定判断核心",
+      "category": "semantic",
+      "sources": [
+        "https://kotobank.jp/jazhword/断定"
+      ]
+    },
+    {
+      "id": 1420730,
+      "sourceSense": 4,
+      "forms": [
+        "地"
+      ],
+      "readings": [
+        "ち"
+      ],
+      "before": [
+        "地（五行之一）"
+      ],
+      "after": [
+        "地；地大（佛教五大元素之一）"
+      ],
+      "reason": "five elements 在此对应地、水、火、风、空的五大，原译“五行”混入木火土金水体系。",
+      "category": "semantic",
+      "sources": [
+        "https://kotobank.jp/word/五大-65026"
+      ]
+    },
+    {
+      "id": 1421290,
+      "sourceSense": 0,
+      "forms": [
+        "地図"
+      ],
+      "readings": [
+        "ちず"
+      ],
+      "before": [
+        "地图；地图册；图表；平面图"
+      ],
+      "after": [
+        "地图；地图册；平面图"
+      ],
+      "reason": "chart 在地图语境中也是地理图，不是一般统计图表。",
+      "category": "semantic",
+      "sources": [
+        "https://kotobank.jp/jazhword/地図"
+      ]
+    },
+    {
+      "id": 1424710,
+      "sourceSense": 0,
+      "forms": [
+        "中性"
+      ],
+      "readings": [
+        "ちゅうせい"
+      ],
+      "before": [
+        "中性；（包括化学、电气等的）中立；不偏不倚"
+      ],
+      "after": [
+        "中性（如化学、电学中的中性）；性质居中"
+      ],
+      "reason": "化学电气中立错误",
+      "category": "semantic",
+      "sources": [
+        "https://kotobank.jp/jazhword/中性"
+      ]
+    },
+    {
+      "id": 1427070,
+      "sourceSense": 0,
+      "forms": [
+        "著しい"
+      ],
+      "readings": [
+        "いちじるしい",
+        "いちぢるしい"
+      ],
+      "before": [
+        "显著的；卓越的；相当大的"
+      ],
+      "after": [
+        "显著的；明显的；程度很大的"
+      ],
+      "reason": "remarkable 这里表示显著，卓越错误加入优秀的褒义。",
+      "category": "semantic",
+      "sources": [
+        "https://kotobank.jp/jazhword/著しい"
+      ]
+    },
+    {
+      "id": 1429060,
+      "sourceSense": 0,
+      "forms": [
+        "調べる"
+      ],
+      "readings": [
+        "しらべる"
+      ],
+      "before": [
+        "查阅；查阅；核查；感知；研究；询问；搜索"
+      ],
+      "after": [
+        "调查；检查；查阅；核查；研究；询问；搜索"
+      ],
+      "reason": "源英文 to sense 使中文误成感知；按日中辞典澄清调查、检查含义，同时删除重复查阅。",
+      "category": "source_semantics",
+      "sources": [
+        "https://kotobank.jp/jazhword/調べる"
+      ]
+    },
+    {
+      "id": 1429110,
+      "sourceSense": 0,
+      "forms": [
+        "調合"
+      ],
+      "readings": [
+        "ちょうごう"
+      ],
+      "before": [
+        "混合；配制；调配；配制；调制"
+      ],
+      "after": [
+        "混合；配制；调配；调制"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 1429120,
+      "sourceSense": 0,
+      "forms": [
+        "調査"
+      ],
+      "readings": [
+        "ちょうさ"
+      ],
+      "before": [
+        "调查；审查；询问；调查"
+      ],
+      "after": [
+        "调查；审查；询问"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 1429160,
+      "sourceSense": 0,
+      "forms": [
+        "調剤"
+      ],
+      "readings": [
+        "ちょうざい"
+      ],
+      "before": [
+        "配药；配药；调制"
+      ],
+      "after": [
+        "配药；调制"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 1429340,
+      "sourceSense": 3,
+      "forms": [
+        "超",
+        "走召"
+      ],
+      "readings": [
+        "ちょう",
+        "チョー"
+      ],
+      "before": [
+        "超过；超出；以上"
+      ],
+      "after": [
+        "超过；多于（不包括所述数值本身）"
+      ],
+      "reason": "after an amount 的超为严格超过；以上会包括等于基准数值。",
+      "category": "semantic",
+      "sources": [
+        "https://www.bunka.go.jp/seisaku/bunkashingikai/kokugo/kokugo_kadai/iinkai_40/pdf/92786101_02.pdf"
+      ]
+    },
+    {
+      "id": 1431540,
+      "sourceSense": 0,
+      "forms": [
+        "直面"
+      ],
+      "readings": [
+        "ちょくめん"
+      ],
+      "before": [
+        "对峙；对抗"
+      ],
+      "after": [
+        "面对；面临"
+      ],
+      "reason": "confrontation 这里是直面某种情况，不等同对峙或对抗。",
+      "category": "semantic",
+      "sources": [
+        "https://kotobank.jp/jazhword/直面"
+      ]
+    },
+    {
+      "id": 1432460,
+      "sourceSense": 0,
+      "forms": [
+        "追加"
+      ],
+      "readings": [
+        "ついか"
+      ],
+      "before": [
+        "添加；补充；附加；附录"
+      ],
+      "after": [
+        "添加；补充；增补；附加"
+      ],
+      "reason": "appendix误译附录",
+      "category": "semantic",
+      "sources": [
+        "https://kotobank.jp/jazhword/追加"
+      ]
+    },
+    {
+      "id": 1432880,
+      "sourceSense": 6,
+      "forms": [
+        "通じる"
+      ],
+      "readings": [
+        "つうじる"
+      ],
+      "before": [
+        "建立联系；有来往；亲密"
+      ],
+      "after": [
+        "私通；有私情；发生不正当的男女关系"
+      ],
+      "reason": "liaison、intimate 在该义指男女私通；原译“建立联系；有来往；亲密”漏掉核心限定。",
+      "category": "semantic",
+      "sources": [
+        "https://kotobank.jp/jazhword/通じる"
+      ]
+    },
+    {
+      "id": 1433650,
+      "sourceSense": 1,
+      "forms": [
+        "掴む",
+        "摑む",
+        "攫む",
+        "把む",
+        "捉む"
+      ],
+      "readings": [
+        "つかむ"
+      ],
+      "before": [
+        "获得；获取；得到；赢得；占领"
+      ],
+      "after": [
+        "获得；获取；得到；赢得；抓住（机会等）"
+      ],
+      "reason": "capture 在此是取得，不是占领地方；“占领”过度转成军事意义。",
+      "category": "semantic",
+      "sources": [
+        "https://kotobank.jp/word/掴む-570887"
+      ]
+    },
+    {
+      "id": 1434180,
+      "sourceSense": 0,
+      "forms": [
+        "低い"
+      ],
+      "readings": [
+        "ひくい",
+        "ひっくい"
+      ],
+      "before": [
+        "低；等级低；程度低；价值低；内容低；质量低"
+      ],
+      "after": [
+        "低；等级低；程度低；价值低；含量低；质量低"
+      ],
+      "reason": "content 是某成分的含量，不能译成内容低。",
+      "category": "semantic",
+      "sources": [
+        "https://kotobank.jp/jazhword/低い"
+      ]
+    },
+    {
+      "id": 1435020,
+      "sourceSense": 0,
+      "forms": [
+        "停電"
+      ],
+      "readings": [
+        "ていでん"
+      ],
+      "before": [
+        "停电；断电；停止供电；停电"
+      ],
+      "after": [
+        "停电；断电；停止供电"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 1435740,
+      "sourceSense": 0,
+      "forms": [
+        "定年",
+        "停年"
+      ],
+      "readings": [
+        "ていねん"
+      ],
+      "before": [
+        "法定退休年龄；退休年龄限制"
+      ],
+      "after": [
+        "规定的退休年龄；任职年龄上限"
+      ],
+      "reason": "定年可以由组织或公司规定，原译法定不当地限定为法律规定。",
+      "category": "semantic",
+      "sources": [
+        "https://kotobank.jp/jazhword/定年"
+      ]
+    },
+    {
+      "id": 1435740,
+      "sourceSense": 1,
+      "forms": [
+        "定年",
+        "停年"
+      ],
+      "readings": [
+        "ていねん"
+      ],
+      "before": [
+        "（达到退休年龄的）强制退休；法定退休"
+      ],
+      "after": [
+        "达到规定退休年龄后退休；按规定到龄退休"
+      ],
+      "reason": "mandatory 不是 statutory，法定退休加入原文没有的法律限定。",
+      "category": "semantic",
+      "sources": [
+        "https://kotobank.jp/jazhword/定年"
+      ]
+    },
+    {
+      "id": 1437290,
+      "sourceSense": 0,
+      "forms": [
+        "的確",
+        "適確"
+      ],
+      "readings": [
+        "てきかく",
+        "てっかく"
+      ],
+      "before": [
+        "准确；精确；恰当；恰当"
+      ],
+      "after": [
+        "准确；精确；恰当"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 1438080,
+      "sourceSense": 0,
+      "forms": [
+        "典型"
+      ],
+      "readings": [
+        "てんけい"
+      ],
+      "before": [
+        "类型；样式；模式；典范；范例；原型；完美示例"
+      ],
+      "after": [
+        "典型；典范；范例；原型；有代表性的例子"
+      ],
+      "reason": "type、pattern 在此是代表性范型，不是泛指类型、样式；补回最直接的中文典型。",
+      "category": "semantic",
+      "sources": [
+        "https://kotobank.jp/word/典型-102276"
+      ]
+    },
+    {
+      "id": 1440640,
+      "sourceSense": 0,
+      "forms": [
+        "展望"
+      ],
+      "readings": [
+        "てんぼう"
+      ],
+      "before": [
+        "展望；前景；展望"
+      ],
+      "after": [
+        "展望；前景"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 1440970,
+      "sourceSense": 0,
+      "forms": [
+        "貼り付け",
+        "張り付け",
+        "貼付け",
+        "はり付け",
+        "張付け"
+      ],
+      "readings": [
+        "はりつけ"
+      ],
+      "before": [
+        "贴附；粘贴；粘贴"
+      ],
+      "after": [
+        "贴附；粘贴"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 1445360,
+      "sourceSense": 2,
+      "forms": [
+        "土産"
+      ],
+      "readings": [
+        "みやげ"
+      ],
+      "before": [
+        "（反讽）不受欢迎的「礼物」（如旅途中染上的病）；帮倒忙"
+      ],
+      "after": [
+        "（反讽）不受欢迎的“礼物”（如旅途中染上的病）；带回来的麻烦"
+      ],
+      "reason": "disservice 在此为带回的不良结果，原译“帮倒忙”误成一种帮助行为。",
+      "category": "semantic",
+      "sources": [
+        "https://kotobank.jp/word/土産-583333"
+      ]
+    },
+    {
+      "id": 1445660,
+      "sourceSense": 0,
+      "forms": [
+        "怒らす"
+      ],
+      "readings": [
+        "おこらす",
+        "いからす"
+      ],
+      "before": [
+        "使...生气；激怒；惹恼；激怒"
+      ],
+      "after": [
+        "使...生气；激怒；惹恼"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 1445790,
+      "sourceSense": 6,
+      "forms": [
+        "倒れる",
+        "斃れる",
+        "仆れる",
+        "殪れる"
+      ],
+      "readings": [
+        "たおれる"
+      ],
+      "before": [
+        "推翻；被推翻；失去政权"
+      ],
+      "after": [
+        "倒台；被推翻；失去政权"
+      ],
+      "reason": "倒れる为自动词，此义指政权倒台，不是主动推翻另一个政权。",
+      "category": "semantic",
+      "sources": [
+        "https://kotobank.jp/jazhword/倒れる"
+      ]
+    },
+    {
+      "id": 1446420,
+      "sourceSense": 0,
+      "forms": [
+        "刀"
+      ],
+      "readings": [
+        "かたな",
+        "とう"
+      ],
+      "before": [
+        "剑；刀（尤指日本单刃剑）；日本刀"
+      ],
+      "after": [
+        "刀；日本刀（尤指日本的单刃长刀）"
+      ],
+      "reason": "sword 包括英语分类下的日本刀，不能机械译成中文双刃意义的剑；“日本单刃剑”应为单刃刀。",
+      "category": "semantic",
+      "sources": [
+        "https://kotobank.jp/jazhword/刀"
+      ]
+    },
+    {
+      "id": 1447300,
+      "sourceSense": 0,
+      "forms": [
+        "投入"
+      ],
+      "readings": [
+        "とうにゅう"
+      ],
+      "before": [
+        "投入；插入；存入（如投票）"
+      ],
+      "after": [
+        "投入；插入；放入（如选票）"
+      ],
+      "reason": "deposit a ballot 是投入选票；存入（如投票）误用存款语义且把选票译成行为。",
+      "category": "semantic",
+      "sources": [
+        "https://kotobank.jp/jazhword/投入"
+      ]
+    },
+    {
+      "id": 1448860,
+      "sourceSense": 1,
+      "forms": [
+        "当てる"
+      ],
+      "readings": [
+        "あてる"
+      ],
+      "before": [
+        "暴露；曝光"
+      ],
+      "after": [
+        "使接触（阳光、风、雨等）；照射；晒；使吹到（风）或淋到（雨）"
+      ],
+      "reason": "expose 在此是使接触光风雨等；原译“暴露；曝光”缺乏对象，容易误解为揭露或媒体曝光。",
+      "category": "semantic",
+      "sources": [
+        "https://kotobank.jp/jazhword/当てる"
+      ]
+    },
+    {
+      "id": 1448890,
+      "sourceSense": 0,
+      "forms": [
+        "当て字",
+        "宛字",
+        "あて字",
+        "宛て字",
+        "当字"
+      ],
+      "readings": [
+        "あてじ"
+      ],
+      "before": [
+        "借用汉字作为音标的字；音标字；代用字；日语中的当て字"
+      ],
+      "after": [
+        "借用汉字表音而不取其字义的用字；借音字；音译用字"
+      ],
+      "reason": "汉字在此是借字音表音，不是国际音标式的音标；音标字容易误解。",
+      "category": "semantic",
+      "sources": [
+        "https://kotobank.jp/jazhword/当て字"
+      ]
+    },
+    {
+      "id": 1449670,
+      "sourceSense": 0,
+      "forms": [
+        "統一"
+      ],
+      "readings": [
+        "とういつ"
+      ],
+      "before": [
+        "统一；合并；一致；统一化；兼容"
+      ],
+      "after": [
+        "统一；合并；一致；统一化"
+      ],
+      "reason": "compatible误译兼容",
+      "category": "source_semantics",
+      "sources": [
+        "https://kotobank.jp/jazhword/統一"
+      ]
+    },
+    {
+      "id": 1449790,
+      "sourceSense": 0,
+      "forms": [
+        "統治"
+      ],
+      "readings": [
+        "とうち",
+        "とうじ"
+      ],
+      "before": [
+        "统治；统领；政府；施政"
+      ],
+      "after": [
+        "统治；治理；施政"
+      ],
+      "reason": "government 这里是治理行为，政府是机构，混淆词义。",
+      "category": "semantic",
+      "sources": [
+        "https://kotobank.jp/jazhword/統治"
+      ]
+    },
+    {
+      "id": 1451350,
+      "sourceSense": 2,
+      "forms": [
+        "動作"
+      ],
+      "readings": [
+        "どうさ"
+      ],
+      "before": [
+        "（机器、软件等的）运行；工作；操作；运转"
+      ],
+      "after": [
+        "（机器、软件等的）运行；工作；运转"
+      ],
+      "reason": "operation误译操作，动作主体是机器软件",
+      "category": "semantic",
+      "sources": [
+        "https://kotobank.jp/jazhword/動作"
+      ]
+    },
+    {
+      "id": 1455810,
+      "sourceSense": 0,
+      "forms": [
+        "独自"
+      ],
+      "readings": [
+        "どくじ"
+      ],
+      "before": [
+        "独创的；独特的；特有的；特有的"
+      ],
+      "after": [
+        "独创的；独特的；特有的"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 1456260,
+      "sourceSense": 1,
+      "forms": [
+        "読み上げる",
+        "読上げる"
+      ],
+      "readings": [
+        "よみあげる"
+      ],
+      "before": [
+        "读完；读透"
+      ],
+      "after": [
+        "读完；从头到尾读完"
+      ],
+      "reason": "read through 表示阅读完毕，不保证理解通透。",
+      "category": "semantic",
+      "sources": [
+        "https://kotobank.jp/jazhword/読み上げる"
+      ]
+    },
+    {
+      "id": 1467530,
+      "sourceSense": 5,
+      "forms": [
+        "認める"
+      ],
+      "readings": [
+        "みとめる"
+      ],
+      "before": [
+        "使闻名；欣赏；承认"
+      ],
+      "after": [
+        "赏识；认可；承认（价值、才能等）"
+      ],
+      "reason": "“使闻名”来自异常源英文 to renown；此义是认可其价值或才能。",
+      "category": "source_semantics",
+      "sources": [
+        "https://kotobank.jp/jazhword/認める"
+      ]
+    },
+    {
+      "id": 1470330,
+      "sourceSense": 1,
+      "forms": [
+        "能率"
+      ],
+      "readings": [
+        "のうりつ"
+      ],
+      "before": [
+        "力矩"
+      ],
+      "after": [
+        "（物理）矩（如力矩、磁矩、电偶极矩等）"
+      ],
+      "reason": "moment不只是力矩",
+      "category": "semantic",
+      "sources": [
+        "https://kotobank.jp/word/もーめんと-3173578"
+      ]
+    },
+    {
+      "id": 1471200,
+      "sourceSense": 3,
+      "forms": [
+        "破る"
+      ],
+      "readings": [
+        "やぶる"
+      ],
+      "before": [
+        "打破；破坏；扰乱；破坏；毁坏"
+      ],
+      "after": [
+        "打破；破坏；扰乱；毁坏"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 1472380,
+      "sourceSense": 0,
+      "forms": [
+        "排水"
+      ],
+      "readings": [
+        "はいすい"
+      ],
+      "before": [
+        "排水；抽水；污水处理"
+      ],
+      "after": [
+        "排水；用泵抽排水；污水排放"
+      ],
+      "reason": "排水是排出水，不等同污水处理；pumping out不限定抽排积水。",
+      "category": "semantic",
+      "sources": [
+        "https://kotobank.jp/jazhword/排水"
+      ]
+    },
+    {
+      "id": 1473030,
+      "sourceSense": 0,
+      "forms": [
+        "配給"
+      ],
+      "readings": [
+        "はいきゅう"
+      ],
+      "before": [
+        "分配；分发（如电影、粮食等）"
+      ],
+      "after": [
+        "分配；分发（如粮食）；发行（如电影）"
+      ],
+      "reason": "电影的 distribution 应译发行，分发电影不准确；保留与下一义配给的划分。",
+      "category": "semantic",
+      "sources": [
+        "https://kotobank.jp/jazhword/配給"
+      ]
+    },
+    {
+      "id": 1473460,
+      "sourceSense": 0,
+      "forms": [
+        "梅",
+        "楳"
+      ],
+      "readings": [
+        "うめ",
+        "むめ",
+        "ウメ"
+      ],
+      "before": [
+        "梅；日本杏；日本李；中国梅"
+      ],
+      "after": [
+        "梅（Prunus mume）；梅树；梅子"
+      ],
+      "reason": "Japanese apricot、Japanese plum 是梅的英语俗名；机械译成日本杏、日本李会混淆不同植物。",
+      "category": "semantic",
+      "sources": [
+        "https://kotobank.jp/jazhword/梅"
+      ]
+    },
+    {
+      "id": 1478080,
+      "sourceSense": 0,
+      "forms": [
+        "罰する"
+      ],
+      "readings": [
+        "ばっする"
+      ],
+      "before": [
+        "惩罚；处罚；处以罚款"
+      ],
+      "after": [
+        "惩罚；处罚；责罚；处分"
+      ],
+      "reason": "penalize 泛指处罚；“处以罚款”无端限制为金钱处罚。",
+      "category": "semantic",
+      "sources": [
+        "https://kotobank.jp/jazhword/罰する"
+      ]
+    },
+    {
+      "id": 1478750,
+      "sourceSense": 1,
+      "forms": [
+        "半"
+      ],
+      "readings": [
+        "はん"
+      ],
+      "before": [
+        "半点；半时"
+      ],
+      "after": [
+        "……点半（整点过后30分钟）"
+      ],
+      "reason": "half-past 是时刻后缀，例如六时半；半点、半时不能准确表达该时刻义。",
+      "category": "semantic",
+      "sources": [
+        "https://kotobank.jp/word/半-605946"
+      ]
+    },
+    {
+      "id": 1483200,
+      "sourceSense": 0,
+      "forms": [
+        "悲しむ",
+        "哀しむ"
+      ],
+      "readings": [
+        "かなしむ"
+      ],
+      "before": [
+        "感到悲伤；哀悼；后悔"
+      ],
+      "after": [
+        "感到悲伤；哀悼；惋惜"
+      ],
+      "reason": "regret 在此是为某事悲伤、惋惜，不是后悔自己做错了事。",
+      "category": "semantic",
+      "sources": [
+        "https://kotobank.jp/jazhword/悲しむ"
+      ]
+    },
+    {
+      "id": 1483380,
+      "sourceSense": 0,
+      "forms": [
+        "扉",
+        "闔"
+      ],
+      "readings": [
+        "とびら"
+      ],
+      "before": [
+        "门；门；开口"
+      ],
+      "after": [
+        "门；开口"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 1483390,
+      "sourceSense": 0,
+      "forms": [
+        "批准"
+      ],
+      "readings": [
+        "ひじゅん"
+      ],
+      "before": [
+        "批准；批准"
+      ],
+      "after": [
+        "批准"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 1486050,
+      "sourceSense": 0,
+      "forms": [
+        "微塵"
+      ],
+      "readings": [
+        "みじん",
+        "びじん"
+      ],
+      "before": [
+        "微粒；原子；碎片"
+      ],
+      "after": [
+        "微尘；微粒；细小的碎片"
+      ],
+      "reason": "atom 此处取极细小的东西的普通义，不是物理学原子。",
+      "category": "semantic",
+      "sources": [
+        "https://kotobank.jp/jazhword/微塵"
+      ]
+    },
+    {
+      "id": 1486670,
+      "sourceSense": 1,
+      "forms": [
+        "美容"
+      ],
+      "readings": [
+        "びよう"
+      ],
+      "before": [
+        "美化；美容护理；美容文化；化妆品"
+      ],
+      "after": [
+        "美容；美容护理；化妆；美化容貌"
+      ],
+      "reason": "beauty culture误译美容文化，cosmetics此处为化妆术",
+      "category": "semantic",
+      "sources": [
+        "https://kotobank.jp/jazhword/美容"
+      ]
+    },
+    {
+      "id": 1487570,
+      "sourceSense": 0,
+      "forms": [
+        "必然"
+      ],
+      "readings": [
+        "ひつぜん"
+      ],
+      "before": [
+        "必然的；必然的；确定的；肯定的"
+      ],
+      "after": [
+        "必然的；确定的；肯定的"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 1487980,
+      "sourceSense": 0,
+      "forms": [
+        "紐帯"
+      ],
+      "readings": [
+        "ちゅうたい",
+        "じゅうたい"
+      ],
+      "before": [
+        "纽带；联系；密切关系；纽带"
+      ],
+      "after": [
+        "纽带；联系；密切关系"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 1488710,
+      "sourceSense": 0,
+      "forms": [
+        "標準"
+      ],
+      "readings": [
+        "ひょうじゅん"
+      ],
+      "before": [
+        "标准；准则；规范；典范；标记"
+      ],
+      "after": [
+        "标准；准则；规范；典范；基准"
+      ],
+      "reason": "mark误译标记",
+      "category": "semantic",
+      "sources": [
+        "https://kotobank.jp/jazhword/標準"
+      ]
+    },
+    {
+      "id": 1489350,
+      "sourceSense": 1,
+      "forms": [
+        "表"
+      ],
+      "readings": [
+        "ひょう"
+      ],
+      "before": [
+        "奏表；皇帝奏疏"
+      ],
+      "after": [
+        "奏表；呈给皇帝的奏疏"
+      ],
+      "reason": "memorial to an emperor 的受文者是皇帝；皇帝奏疏容易把皇帝误当作上奏者。",
+      "category": "semantic",
+      "sources": [
+        "https://kotobank.jp/word/表-7902"
+      ]
+    },
+    {
+      "id": 1490670,
+      "sourceSense": 0,
+      "forms": [
+        "品物",
+        "品もの"
+      ],
+      "readings": [
+        "しなもの"
+      ],
+      "before": [
+        "商品；物品；货物；商品"
+      ],
+      "after": [
+        "商品；物品；货物"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 1490740,
+      "sourceSense": 1,
+      "forms": [
+        "貧しい"
+      ],
+      "readings": [
+        "まずしい"
+      ],
+      "before": [
+        "缺乏；不足；稀少；微薄；不足"
+      ],
+      "after": [
+        "缺乏；不足；稀少；微薄"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 1492680,
+      "sourceSense": 2,
+      "forms": [
+        "不自由"
+      ],
+      "readings": [
+        "ふじゆう"
+      ],
+      "before": [
+        "无能；残疾；障碍；不流利"
+      ],
+      "after": [
+        "（身心功能）受限；残疾；障碍；（语言）不流利"
+      ],
+      "reason": "inability 在此为身体、功能或语言运用受限，无能会误指一般能力低下。",
+      "category": "semantic",
+      "sources": [
+        "https://kotobank.jp/jazhword/不自由"
+      ]
+    },
+    {
+      "id": 1495700,
+      "sourceSense": 0,
+      "forms": [
+        "付き添う",
+        "付添う"
+      ],
+      "readings": [
+        "つきそう"
+      ],
+      "before": [
+        "陪同；侍候；伴随；护送；陪同"
+      ],
+      "after": [
+        "陪同；侍候；伴随；护送"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 1496730,
+      "sourceSense": 0,
+      "forms": [
+        "富",
+        "富み"
+      ],
+      "readings": [
+        "とみ"
+      ],
+      "before": [
+        "财富；财富；资产"
+      ],
+      "after": [
+        "财富；资产"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 1499460,
+      "sourceSense": 0,
+      "forms": [
+        "部長"
+      ],
+      "readings": [
+        "ぶちょう"
+      ],
+      "before": [
+        "部门主管；科长；课长"
+      ],
+      "after": [
+        "部门主管；部长；部门负责人"
+      ],
+      "reason": "部長对应部门负责人；科长、课长会与通常对应課長的职级混淆。",
+      "category": "semantic",
+      "sources": [
+        "https://kotobank.jp/jazhword/部長"
+      ]
+    },
+    {
+      "id": 1502500,
+      "sourceSense": 0,
+      "forms": [
+        "物好き",
+        "もの好き",
+        "物数奇"
+      ],
+      "readings": [
+        "ものずき"
+      ],
+      "before": [
+        "闲适的好奇心；异想天开；怪癖；古怪的爱好"
+      ],
+      "after": [
+        "好奇；好事；异想天开；古怪的爱好"
+      ],
+      "reason": "idle curiosity 是无事好奇或好事，闲适误译了 idle 并添入怡然意味。",
+      "category": "semantic",
+      "sources": [
+        "https://kotobank.jp/jazhword/物好き"
+      ]
+    },
+    {
+      "id": 1502860,
+      "sourceSense": 4,
+      "forms": [
+        "分"
+      ],
+      "readings": [
+        "ぶん"
+      ],
+      "before": [
+        "状态；情形；程度；比率"
+      ],
+      "after": [
+        "状态；情形；程度"
+      ],
+      "reason": "rate 的示例是 at this rate，指照这样的情况，而非数值比率。",
+      "category": "semantic",
+      "sources": [
+        "https://kotobank.jp/jazhword/分"
+      ]
+    },
+    {
+      "id": 1504090,
+      "sourceSense": 0,
+      "forms": [
+        "分配"
+      ],
+      "readings": [
+        "ぶんぱい"
+      ],
+      "before": [
+        "分配；分割；共享；分发；传播；分配"
+      ],
+      "after": [
+        "分配；分割；共享；分发；传播"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 1510380,
+      "sourceSense": 0,
+      "forms": [
+        "偏見"
+      ],
+      "readings": [
+        "へんけん"
+      ],
+      "before": [
+        "偏见；偏差；歪曲的看法"
+      ],
+      "after": [
+        "偏见；成见；片面的看法"
+      ],
+      "reason": "bias 指看法的偏颇；偏差易误为数值误差或一般偏离。",
+      "category": "semantic",
+      "sources": [
+        "https://kotobank.jp/jazhword/偏見"
+      ]
+    },
+    {
+      "id": 1512130,
+      "sourceSense": 4,
+      "forms": [
+        "返す",
+        "反す"
+      ],
+      "readings": [
+        "かえす"
+      ],
+      "before": [
+        "反向做……（如反驳；反扔）"
+      ],
+      "after": [
+        "……回来；回……（如回嘴、扔回）"
+      ],
+      "reason": "接续动词连用形表示反向回做；反扔不成立，应以扔回等词说明。",
+      "category": "semantic",
+      "sources": [
+        "https://kotobank.jp/jazhword/返す"
+      ]
+    },
+    {
+      "id": 1514110,
+      "sourceSense": 3,
+      "forms": [
+        "捕まる",
+        "掴まる",
+        "捉まる",
+        "摑まる"
+      ],
+      "readings": [
+        "つかまる"
+      ],
+      "before": [
+        "被拘留；被扣留"
+      ],
+      "after": [
+        "被缠住；被拦住；被拖住"
+      ],
+      "reason": "to be detained by 在此是被朋友等拦住而走不开，拘留或扣留误加入执法或扣押义；被捕已另有义项。",
+      "category": "semantic",
+      "sources": [
+        "https://kotobank.jp/jazhword/捕まる"
+      ]
+    },
+    {
+      "id": 1517030,
+      "sourceSense": 0,
+      "forms": [
+        "方式"
+      ],
+      "readings": [
+        "ほうしき"
+      ],
+      "before": [
+        "形式；方法；制度；公式"
+      ],
+      "after": [
+        "方式；形式；方法；既定的程序"
+      ],
+      "reason": "formula 在此是方式或既定做法；公式会误导为数学等式。",
+      "category": "semantic",
+      "sources": [
+        "https://kotobank.jp/jazhword/方式"
+      ]
+    },
+    {
+      "id": 1517060,
+      "sourceSense": 0,
+      "forms": [
+        "方程式"
+      ],
+      "readings": [
+        "ほうていしき"
+      ],
+      "before": [
+        "方程式；公式"
+      ],
+      "after": [
+        "方程；方程式；（比喻）解决问题的固定方法"
+      ],
+      "reason": "区分数学方程与比喻用法；原公式过泛，但不能删掉有辞典依据的解决问题之固定方法义。",
+      "category": "semantic",
+      "sources": [
+        "https://kotobank.jp/word/方程式-628259"
+      ]
+    },
+    {
+      "id": 1517400,
+      "sourceSense": 0,
+      "forms": [
+        "法廷"
+      ],
+      "readings": [
+        "ほうてい"
+      ],
+      "before": [
+        "法庭；法院"
+      ],
+      "after": [
+        "法庭；审判庭"
+      ],
+      "reason": "法廷是审判场所或开庭的法庭；法院通常对应裁判所，不能把 court 机构义无条件带入。",
+      "category": "semantic",
+      "sources": [
+        "https://kotobank.jp/jazhword/法廷"
+      ]
+    },
+    {
+      "id": 1517480,
+      "sourceSense": 0,
+      "forms": [
+        "法律"
+      ],
+      "readings": [
+        "ほうりつ"
+      ],
+      "before": [
+        "法律；立法；法案"
+      ],
+      "after": [
+        "法律；成文法"
+      ],
+      "reason": "act 指已经成立的法律，法案通常对应法律案；legislation 在此指法律而非立法行为。",
+      "category": "semantic",
+      "sources": [
+        "https://kotobank.jp/jazhword/法律"
+      ]
+    },
+    {
+      "id": 1522310,
+      "sourceSense": 0,
+      "forms": [
+        "本格"
+      ],
+      "readings": [
+        "ほんかく"
+      ],
+      "before": [
+        "正宗方法；原始程序；原汁原味的做法"
+      ],
+      "after": [
+        "正规的方式；正统的做法；本来的规范"
+      ],
+      "reason": "original 指本来的正规规范，原始程序误导为最初或原始的过程，原汁原味过度口语且义偏。",
+      "category": "semantic",
+      "sources": [
+        "https://kotobank.jp/jazhword/本格"
+      ]
+    },
+    {
+      "id": 1522910,
+      "sourceSense": 0,
+      "forms": [
+        "本草学"
+      ],
+      "readings": [
+        "ほんぞうがく"
+      ],
+      "before": [
+        "本草学；（研究中药来源的）植物、矿物和动物学；本草学；生药学"
+      ],
+      "after": [
+        "本草学；（研究中药来源的）植物、矿物和动物学；生药学"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 1523060,
+      "sourceSense": 1,
+      "forms": [
+        "本当",
+        "本當"
+      ],
+      "readings": [
+        "ほんとう",
+        "ほんと",
+        "ホントー",
+        "ホント",
+        "ホントウ"
+      ],
+      "before": [
+        "正确；恰当；官方的；正式的"
+      ],
+      "after": [
+        "正确的；恰当的；正式的"
+      ],
+      "reason": "official 在这里与 proper、right 并列，不能无条件添入属于官方机构的意思。",
+      "category": "semantic",
+      "sources": [
+        "https://kotobank.jp/jazhword/本当"
+      ]
+    },
+    {
+      "id": 1523060,
+      "sourceSense": 2,
+      "forms": [
+        "本当",
+        "本當"
+      ],
+      "readings": [
+        "ほんとう",
+        "ほんと",
+        "ホントー",
+        "ホント",
+        "ホントウ"
+      ],
+      "before": [
+        "真正的；真实的；真品；自然的；名副其实的"
+      ],
+      "after": [
+        "真正的；真实的；真品；名副其实的"
+      ],
+      "reason": "natural 在该组指真正、本来的性质或亲生关系，不能泛译成自然的。",
+      "category": "semantic",
+      "sources": [
+        "https://kotobank.jp/jazhword/本当"
+      ]
+    },
+    {
+      "id": 1523270,
+      "sourceSense": 2,
+      "forms": [
+        "本来"
+      ],
+      "readings": [
+        "ほんらい"
+      ],
+      "before": [
+        "正当的；合法的；正规的；通常的"
+      ],
+      "after": [
+        "本来的；应有的；正常的；理所当然的"
+      ],
+      "reason": "源英文 legal 的机械翻译引入合法性；日语该义表达应然或本来应有的状态，保留原源记录供追溯。",
+      "category": "source_semantics",
+      "sources": [
+        "https://kotobank.jp/jazhword/本来"
+      ]
+    },
+    {
+      "id": 1524750,
+      "sourceSense": 1,
+      "forms": [
+        "幕"
+      ],
+      "readings": [
+        "まく"
+      ],
+      "before": [
+        "幕（戏剧的一场）"
+      ],
+      "after": [
+        "幕（戏剧中的段落单位）"
+      ],
+      "reason": "act 为幕，scene 才是场；原说明戏剧的一场混淆分幕与分场。辞典有三幕六场的对照例。",
+      "category": "semantic",
+      "sources": [
+        "https://kotobank.jp/jazhword/幕"
+      ]
+    },
+    {
+      "id": 1526720,
+      "sourceSense": 0,
+      "forms": [
+        "満員"
+      ],
+      "readings": [
+        "まんいん"
+      ],
+      "before": [
+        "满员；客满；售罄；立票；挤满；拥挤"
+      ],
+      "after": [
+        "满员；客满；名额已满；满座；挤满（人）"
+      ],
+      "reason": "standing room only误译立票",
+      "category": "semantic",
+      "sources": [
+        "https://kotobank.jp/jazhword/満員"
+      ]
+    },
+    {
+      "id": 1527010,
+      "sourceSense": 2,
+      "forms": [
+        "味わう"
+      ],
+      "readings": [
+        "あじわう"
+      ],
+      "before": [
+        "经历；体验；尝试"
+      ],
+      "after": [
+        "经历；体验；尝到（某种滋味）"
+      ],
+      "reason": "taste experience误译尝试",
+      "category": "semantic",
+      "sources": [
+        "https://kotobank.jp/jazhword/味わう"
+      ]
+    },
+    {
+      "id": 1529270,
+      "sourceSense": 0,
+      "forms": [
+        "民謡"
+      ],
+      "readings": [
+        "みんよう"
+      ],
+      "before": [
+        "民间歌曲；民歌；通俗歌曲"
+      ],
+      "after": [
+        "民歌；民间歌曲；（广义）俗谣、流行歌谣"
+      ],
+      "reason": "为广义加限定，保留国语辞典支持的俗谣和流行歌谣，避免误作只限传统民歌。",
+      "category": "semantic",
+      "sources": [
+        "https://kotobank.jp/word/民謡-140184"
+      ]
+    },
+    {
+      "id": 1532880,
+      "sourceSense": 0,
+      "forms": [
+        "鳴らす"
+      ],
+      "readings": [
+        "ならす"
+      ],
+      "before": [
+        "鸣响；敲；打；喷（鼻）；弹（手指）；崩（关节）"
+      ],
+      "after": [
+        "使发出声音；鸣响；敲响；（鼻子）哼出声；打响指；使关节咯咯作响"
+      ],
+      "reason": "崩关节和喷鼻为生硬误译",
+      "category": "semantic",
+      "sources": [
+        "https://kotobank.jp/jazhword/鳴らす"
+      ]
+    },
+    {
+      "id": 1538850,
+      "sourceSense": 0,
+      "forms": [
+        "輸送"
+      ],
+      "readings": [
+        "ゆそう"
+      ],
+      "before": [
+        "运输；运送；中转；运输方式"
+      ],
+      "after": [
+        "运输；运送；输送"
+      ],
+      "reason": "transit误译中转，conveyance误译运输方式",
+      "category": "semantic",
+      "sources": [
+        "https://kotobank.jp/jazhword/輸送"
+      ]
+    },
+    {
+      "id": 1544590,
+      "sourceSense": 1,
+      "forms": [
+        "余裕",
+        "余猶"
+      ],
+      "readings": [
+        "よゆう"
+      ],
+      "before": [
+        "从容；镇定；沉着；泰然自若；自满"
+      ],
+      "after": [
+        "从容；镇定；沉着；泰然自若"
+      ],
+      "reason": "日语精神上的余裕指从容镇定，源 complacency 的自满译法带入骄傲自足的评价。",
+      "category": "semantic",
+      "sources": [
+        "https://kotobank.jp/jazhword/余裕"
+      ]
+    },
+    {
+      "id": 1546940,
+      "sourceSense": 2,
+      "forms": [
+        "遥かに",
+        "遙かに"
+      ],
+      "readings": [
+        "はるかに"
+      ],
+      "before": [
+        "很久以前；很久以前"
+      ],
+      "after": [
+        "很久以前"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 1547170,
+      "sourceSense": 0,
+      "forms": [
+        "養女"
+      ],
+      "readings": [
+        "ようじょ"
+      ],
+      "before": [
+        "养女；养女"
+      ],
+      "after": [
+        "养女"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 1547220,
+      "sourceSense": 0,
+      "forms": [
+        "養父"
+      ],
+      "readings": [
+        "ようふ"
+      ],
+      "before": [
+        "养父；养父"
+      ],
+      "after": [
+        "养父"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 1547230,
+      "sourceSense": 0,
+      "forms": [
+        "養母"
+      ],
+      "readings": [
+        "ようぼ"
+      ],
+      "before": [
+        "养母；养母"
+      ],
+      "after": [
+        "养母"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 1547530,
+      "sourceSense": 2,
+      "forms": [
+        "翼"
+      ],
+      "readings": [
+        "つばさ",
+        "よく"
+      ],
+      "before": [
+        "只（鸟类）；对（鸟翅）"
+      ],
+      "after": [
+        "（古语）计算鸟或鸟翼的量词"
+      ],
+      "reason": "原译对（鸟翅）额外规定成双计数，源文及日语辞典只说明用来数鸟或鸟翼。",
+      "category": "semantic",
+      "sources": [
+        "https://kotobank.jp/word/翼-99404"
+      ]
+    },
+    {
+      "id": 1551790,
+      "sourceSense": 2,
+      "forms": [
+        "立派"
+      ],
+      "readings": [
+        "りっぱ"
+      ],
+      "before": [
+        "合法的；正当的；法定的"
+      ],
+      "after": [
+        "合法的；正当的"
+      ],
+      "reason": "lawful 是合法，statutory 才是法律规定的法定；原译增加法定之义。",
+      "category": "semantic",
+      "sources": [
+        "https://kotobank.jp/jazhword/立派"
+      ]
+    },
+    {
+      "id": 1552120,
+      "sourceSense": 3,
+      "forms": [
+        "流す"
+      ],
+      "readings": [
+        "ながす"
+      ],
+      "before": [
+        "播放；播送；播送；输送"
+      ],
+      "after": [
+        "播放；播送；输送"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 1552120,
+      "sourceSense": 7,
+      "forms": [
+        "流す"
+      ],
+      "readings": [
+        "ながす"
+      ],
+      "before": [
+        "弃子"
+      ],
+      "after": [
+        "使典当物品成为死当；不赎回当物"
+      ],
+      "reason": "pawn 在此是典当物品，不是棋子；質草を流す指不赎回当物。",
+      "category": "semantic",
+      "sources": [
+        "https://kotobank.jp/jazhword/流す"
+      ]
+    },
+    {
+      "id": 1552230,
+      "sourceSense": 0,
+      "forms": [
+        "流域"
+      ],
+      "readings": [
+        "りゅういき"
+      ],
+      "before": [
+        "流域；集水区；汇水盆地；河谷"
+      ],
+      "after": [
+        "流域；集水区；汇水区"
+      ],
+      "reason": "国土交通省将流域定义为降水汇入同一河流的区域；源英文 valley 及中文河谷不应与整个集水范围等同。",
+      "category": "source_semantics",
+      "sources": [
+        "https://www.ktr.mlit.go.jp/arajo/arajo00593.html",
+        "https://kotobank.jp/jazhword/流域"
+      ]
+    },
+    {
+      "id": 1553380,
+      "sourceSense": 0,
+      "forms": [
+        "僚機"
+      ],
+      "readings": [
+        "りょうき"
+      ],
+      "before": [
+        "僚机；僚机"
+      ],
+      "after": [
+        "僚机"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 1557170,
+      "sourceSense": 0,
+      "forms": [
+        "冷凍"
+      ],
+      "readings": [
+        "れいとう"
+      ],
+      "before": [
+        "冷冻；冷藏；冷冻保存"
+      ],
+      "after": [
+        "冷冻；冷冻保存；（工程）制冷"
+      ],
+      "reason": "区分食品冷冻和工程制冷；保留工程义的广泛冷却含义，避免将全部用法缩成结冰。",
+      "category": "semantic",
+      "sources": [
+        "https://kotobank.jp/word/冷凍-151319"
+      ]
+    },
+    {
+      "id": 1559600,
+      "sourceSense": 0,
+      "forms": [
+        "連想",
+        "聯想"
+      ],
+      "readings": [
+        "れんそう"
+      ],
+      "before": [
+        "联想；关联；提示"
+      ],
+      "after": [
+        "联想；由某事想起另一事"
+      ],
+      "reason": "suggestion 在心理联想语境不是一般提示；关联也需保留由一事想到另一事的心理活动。",
+      "category": "semantic",
+      "sources": [
+        "https://kotobank.jp/jazhword/連想"
+      ]
+    },
+    {
+      "id": 1562190,
+      "sourceSense": 0,
+      "forms": [
+        "和服"
+      ],
+      "readings": [
+        "わふく"
+      ],
+      "before": [
+        "日本服装；和式服装"
+      ],
+      "after": [
+        "和服；日本传统服装；和式服装"
+      ],
+      "reason": "明确日本服装指传统和式服装，避免误解为日本生产或销售的一切服装。",
+      "category": "wording",
+      "sources": [
+        "https://kotobank.jp/jazhword/和服"
+      ]
+    },
+    {
+      "id": 1562510,
+      "sourceSense": 1,
+      "forms": [
+        "賄う"
+      ],
+      "readings": [
+        "まかなう"
+      ],
+      "before": [
+        "供给饭食；提供膳宿"
+      ],
+      "after": [
+        "供给饭食；负责供餐"
+      ],
+      "reason": "board 在此为伙食；膳宿增加了提供住宿，而该义只有供餐。",
+      "category": "semantic",
+      "sources": [
+        "https://kotobank.jp/jazhword/賄う"
+      ]
+    },
+    {
+      "id": 1566210,
+      "sourceSense": 2,
+      "forms": [
+        "何れ",
+        "孰れ"
+      ],
+      "readings": [
+        "いずれ",
+        "いづれ"
+      ],
+      "before": [
+        "无论如何；总之；总之"
+      ],
+      "after": [
+        "无论如何；总之"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 1567660,
+      "sourceSense": 2,
+      "forms": [
+        "絡め取る",
+        "絡めとる",
+        "からめ取る",
+        "搦め捕る",
+        "からめ捕る",
+        "絡め捕る",
+        "搦め取る",
+        "搦めとる",
+        "搦捕る"
+      ],
+      "readings": [
+        "からめとる"
+      ],
+      "before": [
+        "刷掉；清除；去除；去除"
+      ],
+      "after": [
+        "刷掉；清除；去除"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 1569170,
+      "sourceSense": 0,
+      "forms": [
+        "爛れる"
+      ],
+      "readings": [
+        "ただれる"
+      ],
+      "before": [
+        "溃烂；发炎；眼睛模糊；溃烂"
+      ],
+      "after": [
+        "（皮肤、黏膜等）发炎；糜烂；溃烂"
+      ],
+      "reason": "bleary 在此涉及眼部发炎、溃烂等外观，不能等同视物模糊；同时删除重复片段。",
+      "category": "semantic",
+      "sources": [
+        "https://kotobank.jp/jazhword/爛れる"
+      ]
+    },
+    {
+      "id": 1571470,
+      "sourceSense": 0,
+      "forms": [
+        "茹でる",
+        "煠でる"
+      ],
+      "readings": [
+        "ゆでる",
+        "うでる"
+      ],
+      "before": [
+        "煮沸；水煮"
+      ],
+      "after": [
+        "水煮；煮熟；焯烫"
+      ],
+      "reason": "煮沸液体与水煮食物混淆",
+      "category": "semantic",
+      "sources": [
+        "https://kotobank.jp/jazhword/茹でる"
+      ]
+    },
+    {
+      "id": 1572650,
+      "sourceSense": 0,
+      "forms": [
+        "詭弁",
+        "詭辯",
+        "奇弁",
+        "危弁"
+      ],
+      "readings": [
+        "きべん"
+      ],
+      "before": [
+        "诡辩；诡辩"
+      ],
+      "after": [
+        "诡辩"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 1576150,
+      "sourceSense": 1,
+      "forms": [
+        "一人",
+        "１人",
+        "独り"
+      ],
+      "readings": [
+        "ひとり",
+        "いちにん"
+      ],
+      "before": [
+        "独身；孤身"
+      ],
+      "after": [
+        "独自一人；孤身"
+      ],
+      "reason": "本义指一个人独处，独身会混入本词另一个未婚义项。",
+      "category": "semantic",
+      "sources": [
+        "https://kotobank.jp/jazhword/一人"
+      ]
+    },
+    {
+      "id": 1578800,
+      "sourceSense": 0,
+      "forms": [
+        "行き違い",
+        "行違い"
+      ],
+      "readings": [
+        "いきちがい",
+        "ゆきちがい"
+      ],
+      "before": [
+        "错过；擦肩而过；（信件等）错投；走岔"
+      ],
+      "after": [
+        "互相错过；擦肩而过；走岔；（信件等）在对方收到前交错寄出"
+      ],
+      "reason": "书信行き違い是双方信件交错，错投会错误指向邮递员投错地址。",
+      "category": "semantic",
+      "sources": [
+        "https://kotobank.jp/jazhword/行き違い"
+      ]
+    },
+    {
+      "id": 1579980,
+      "sourceSense": 0,
+      "forms": [
+        "重複",
+        "重復"
+      ],
+      "readings": [
+        "ちょうふく",
+        "じゅうふく"
+      ],
+      "before": [
+        "重复；反复；重叠；冗余；恢复"
+      ],
+      "after": [
+        "重复；反复；重叠；冗余"
+      ],
+      "reason": "源英文 restoration 疑似误混入；日中辞典不支持恢复义，修订中文并保留源记录供追溯。",
+      "category": "source_semantics",
+      "sources": [
+        "https://kotobank.jp/jazhword/重複"
+      ]
+    },
+    {
+      "id": 1580600,
+      "sourceSense": 0,
+      "forms": [
+        "真っ直ぐ",
+        "真っすぐ",
+        "真っ直",
+        "真直ぐ",
+        "真すぐ"
+      ],
+      "readings": [
+        "まっすぐ"
+      ],
+      "before": [
+        "笔直；直接；竖直；笔立"
+      ],
+      "after": [
+        "笔直；径直；竖直；直立"
+      ],
+      "reason": "笔立是生硬或错误的中文词形；直立准确表达 upright / erect。",
+      "category": "semantic",
+      "sources": [
+        "https://kotobank.jp/jazhword/真っ直ぐ"
+      ]
+    },
+    {
+      "id": 1581630,
+      "sourceSense": 1,
+      "forms": [
+        "値",
+        "価",
+        "價"
+      ],
+      "readings": [
+        "あたい"
+      ],
+      "before": [
+        "价值；价值；优点"
+      ],
+      "after": [
+        "价值；优点"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 1582120,
+      "sourceSense": 0,
+      "forms": [
+        "店",
+        "見世"
+      ],
+      "readings": [
+        "みせ"
+      ],
+      "before": [
+        "店铺；商店；机构；餐馆"
+      ],
+      "after": [
+        "店铺；商店；营业场所；餐馆"
+      ],
+      "reason": "establishment 在商店语境指营业场所，不是一般机构。",
+      "category": "semantic",
+      "sources": [
+        "https://kotobank.jp/jazhword/店"
+      ]
+    },
+    {
+      "id": 1582360,
+      "sourceSense": 0,
+      "forms": [
+        "同胞"
+      ],
+      "readings": [
+        "どうほう",
+        "どうぼう",
+        "はらから"
+      ],
+      "before": [
+        "同胞；兄弟；同国人；同胞"
+      ],
+      "after": [
+        "同胞；兄弟；同国人"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 1583230,
+      "sourceSense": 0,
+      "forms": [
+        "帆船"
+      ],
+      "readings": [
+        "はんせん",
+        "ほぶね"
+      ],
+      "before": [
+        "帆船；帆船；风帆船"
+      ],
+      "after": [
+        "帆船；风帆船"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 1584530,
+      "sourceSense": 1,
+      "forms": [
+        "万能"
+      ],
+      "readings": [
+        "ばんのう",
+        "まんのう"
+      ],
+      "before": [
+        "全能；万能；全知全能；多面手"
+      ],
+      "after": [
+        "全能；万能；无所不能；多面手"
+      ],
+      "reason": "omnipotent 仅表示全能，没有 omniscient 的全知之义。",
+      "category": "semantic",
+      "sources": [
+        "https://kotobank.jp/jazhword/万能"
+      ]
+    },
+    {
+      "id": 1584800,
+      "sourceSense": 2,
+      "forms": [
+        "門"
+      ],
+      "readings": [
+        "もん"
+      ],
+      "before": [
+        "门；部"
+      ],
+      "after": [
+        "（生物分类）门"
+      ],
+      "reason": "field 明确为 biology；phylum 和 division 在此均为分类阶元门，不是部。",
+      "category": "semantic",
+      "sources": [
+        "https://kotobank.jp/jazhword/門"
+      ]
+    },
+    {
+      "id": 1584930,
+      "sourceSense": 5,
+      "forms": [
+        "余り",
+        "餘り",
+        "剰り"
+      ],
+      "readings": [
+        "あまり",
+        "あんまり"
+      ],
+      "before": [
+        "以上；超过"
+      ],
+      "after": [
+        "……余；……多；超过"
+      ],
+      "reason": "作为数量后缀表示严格多于基数；以上可能包括基数本身。",
+      "category": "semantic",
+      "sources": [
+        "https://kotobank.jp/jazhword/余り"
+      ]
+    },
+    {
+      "id": 1586420,
+      "sourceSense": 0,
+      "forms": [
+        "暖かい",
+        "温かい",
+        "暖い"
+      ],
+      "readings": [
+        "あたたかい",
+        "あったかい",
+        "あったけー"
+      ],
+      "before": [
+        "温暖；温和；（令人舒适的）炎热"
+      ],
+      "after": [
+        "温暖；暖和；温热"
+      ],
+      "reason": "warm / mild 及 pleasantly hot 表示舒适温热，炎热把程度加强成酷热。",
+      "category": "semantic",
+      "sources": [
+        "https://kotobank.jp/jazhword/暖かい"
+      ]
+    },
+    {
+      "id": 1587290,
+      "sourceSense": 3,
+      "forms": [
+        "頂く",
+        "戴く"
+      ],
+      "readings": [
+        "いただく"
+      ],
+      "before": [
+        "拥戴为首领；在…统治下生活；任命为总统"
+      ],
+      "after": [
+        "拥戴（某人）为领袖；在（统治者）治下生活；推举（某人）为首脑"
+      ],
+      "reason": "頂く是尊奉、拥戴某人为首领；president 可为会长，任命为总统把职务和行为都不当限定。",
+      "category": "semantic",
+      "sources": [
+        "https://kotobank.jp/jazhword/頂く"
+      ]
+    },
+    {
+      "id": 1588550,
+      "sourceSense": 0,
+      "forms": [
+        "売り場",
+        "売場"
+      ],
+      "readings": [
+        "うりば"
+      ],
+      "before": [
+        "销售区；柜台；（商场的）楼层；部门"
+      ],
+      "after": [
+        "销售区；售货处；柜台；卖场"
+      ],
+      "reason": "department 和 sales floor 指店内销售区域，不能泛译为组织部门或商场整个楼层。",
+      "category": "semantic",
+      "sources": [
+        "https://kotobank.jp/jazhword/売り場"
+      ]
+    },
+    {
+      "id": 1589600,
+      "sourceSense": 0,
+      "forms": [
+        "終わる",
+        "終る",
+        "了る",
+        "卒る",
+        "畢る",
+        "竟る"
+      ],
+      "readings": [
+        "おわる"
+      ],
+      "before": [
+        "结束；完结；终止；完结"
+      ],
+      "after": [
+        "结束；完结；终止"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 1589840,
+      "sourceSense": 0,
+      "forms": [
+        "係",
+        "係り"
+      ],
+      "readings": [
+        "かかり"
+      ],
+      "before": [
+        "负责；职责；负责人；官员；职员"
+      ],
+      "after": [
+        "负责；职责；负责人；经办人员；职员"
+      ],
+      "reason": "official 在此指负责某项事务的工作人员，不能无条件泛译为官员。",
+      "category": "semantic",
+      "sources": [
+        "https://kotobank.jp/jazhword/係"
+      ]
+    },
+    {
+      "id": 1594050,
+      "sourceSense": 0,
+      "forms": [
+        "明々後日",
+        "明明後日"
+      ],
+      "readings": [
+        "しあさって",
+        "みょうみょうごにち"
+      ],
+      "before": [
+        "三天后；后天的后天"
+      ],
+      "after": [
+        "大后天；三天后（标准语）"
+      ],
+      "reason": "源英文明确为三天后，原译后天的后天变成四天后；注明标准语，避免否定部分方言的不同计日法。",
+      "category": "semantic",
+      "sources": [
+        "https://kotobank.jp/word/明明後日-515366"
+      ]
+    },
+    {
+      "id": 1595010,
+      "sourceSense": 0,
+      "forms": [
+        "承服",
+        "承伏"
+      ],
+      "readings": [
+        "しょうふく"
+      ],
+      "before": [
+        "承认；同意；服从；顺从；承诺；同意"
+      ],
+      "after": [
+        "承认；同意；服从；顺从；承诺"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 1595750,
+      "sourceSense": 1,
+      "forms": [
+        "住まい",
+        "住い",
+        "住居"
+      ],
+      "readings": [
+        "すまい"
+      ],
+      "before": [
+        "生活；生计"
+      ],
+      "after": [
+        "居住；生活"
+      ],
+      "reason": "living不是生计",
+      "category": "semantic",
+      "sources": [
+        "https://kotobank.jp/jazhword/住まい"
+      ]
+    },
+    {
+      "id": 1596090,
+      "sourceSense": 2,
+      "forms": [
+        "折角",
+        "切角"
+      ],
+      "readings": [
+        "せっかく"
+      ],
+      "before": [
+        "亲切；慷慨；善良"
+      ],
+      "after": [
+        "难得的（好意、盛情等）；特意的"
+      ],
+      "reason": "kind、generous 在此指对方特意付出的心意或盛情；“善良”会误当作一般性格评价。",
+      "category": "semantic",
+      "sources": [
+        "https://kotobank.jp/jazhword/折角"
+      ]
+    },
+    {
+      "id": 1596960,
+      "sourceSense": 0,
+      "forms": [
+        "戦う",
+        "闘う",
+        "斗う",
+        "戰う",
+        "鬪う"
+      ],
+      "readings": [
+        "たたかう"
+      ],
+      "before": [
+        "与…交战；向…宣战；与…作战；与…搏斗"
+      ],
+      "after": [
+        "与……交战；与……作战；与……搏斗"
+      ],
+      "reason": "to make/wage/go to war 表示作战，不等于正式宣布战争；宣战加入了独立行为。",
+      "category": "semantic",
+      "sources": [
+        "https://kotobank.jp/jazhword/戦う"
+      ]
+    },
+    {
+      "id": 1598690,
+      "sourceSense": 0,
+      "forms": [
+        "途切れる",
+        "跡切れる"
+      ],
+      "readings": [
+        "とぎれる"
+      ],
+      "before": [
+        "中断；结束；被打断；被打短；暂停"
+      ],
+      "after": [
+        "中断；结束；被打断；暂停"
+      ],
+      "reason": "cut short 在此为中断，不能直译为被打短。",
+      "category": "semantic",
+      "sources": [
+        "https://kotobank.jp/jazhword/途切れる"
+      ]
+    },
+    {
+      "id": 1598750,
+      "sourceSense": 1,
+      "forms": [
+        "年寄り",
+        "年寄",
+        "年より"
+      ],
+      "readings": [
+        "としより"
+      ],
+      "before": [
+        "相扑协会理事；退役高级力士教练"
+      ],
+      "after": [
+        "（相扑）年寄；亲方（退役后持年寄名号、留在相扑协会工作的力士）"
+      ],
+      "reason": "年寄不等于协会理事；协会官方将理事与其他年寄职级区分，源英文 trustee 导致原中文过于具体。",
+      "category": "source_semantics",
+      "sources": [
+        "https://sumo.or.jp/IrohaKyokai/rijikai/"
+      ]
+    },
+    {
+      "id": 1599580,
+      "sourceSense": 4,
+      "forms": [
+        "何々",
+        "何何"
+      ],
+      "readings": [
+        "なになに"
+      ],
+      "before": [
+        "不；哦（一点也不）；请；好了好了"
+      ],
+      "after": [
+        "不；哪里的话；没什么；好了好了（用于否定或打消对方的顾虑）"
+      ],
+      "reason": "此处 please 为安抚、否定对方顾虑的感叹词，机械译“请”使其变为请求。",
+      "category": "semantic",
+      "sources": [
+        "https://kotobank.jp/word/何何-589295"
+      ]
+    },
+    {
+      "id": 1600290,
+      "sourceSense": 0,
+      "forms": [
+        "伸ばす",
+        "延ばす"
+      ],
+      "readings": [
+        "のばす"
+      ],
+      "before": [
+        "（头发、指甲等）长长"
+      ],
+      "after": [
+        "留长（头发、指甲等）；使长长"
+      ],
+      "reason": "伸ばす为他动词，头发长长本身是自动变化，通常对应伸びる；此处是主动留长。",
+      "category": "semantic",
+      "sources": [
+        "https://kotobank.jp/jazhword/伸ばす"
+      ]
+    },
+    {
+      "id": 1601300,
+      "sourceSense": 0,
+      "forms": [
+        "化け物",
+        "化物",
+        "化けもの",
+        "化けもん"
+      ],
+      "readings": [
+        "ばけもの",
+        "ばけもん",
+        "バケモノ"
+      ],
+      "before": [
+        "妖怪；幽灵；怪物；鬼魂；幻影；幽灵"
+      ],
+      "after": [
+        "妖怪；幽灵；怪物；鬼魂；幻影"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 1601890,
+      "sourceSense": 0,
+      "forms": [
+        "必死"
+      ],
+      "readings": [
+        "ひっし"
+      ],
+      "before": [
+        "疯狂的；狂乱的；拼命的"
+      ],
+      "after": [
+        "拼命的；竭尽全力的；不顾一切的"
+      ],
+      "reason": "必死的本义是拼死、尽全力；frantic/frenetic 不能机械译成表示失去理智的疯狂、狂乱。",
+      "category": "semantic",
+      "sources": [
+        "https://kotobank.jp/jazhword/必死"
+      ]
+    },
+    {
+      "id": 1603930,
+      "sourceSense": 1,
+      "forms": [
+        "混じる",
+        "交じる",
+        "雑じる",
+        "交る",
+        "混る"
+      ],
+      "readings": [
+        "まじる"
+      ],
+      "before": [
+        "交往；相往来；参与；感兴趣"
+      ],
+      "after": [
+        "交往；相往来；参与；加入"
+      ],
+      "reason": "source to interest 疑有源英文问题；日语此义为加入、交往，不是感兴趣。",
+      "category": "source_semantics",
+      "sources": [
+        "https://kotobank.jp/word/混じる-506174"
+      ]
+    },
+    {
+      "id": 1604540,
+      "sourceSense": 3,
+      "forms": [
+        "満ちる",
+        "充ちる",
+        "盈ちる"
+      ],
+      "readings": [
+        "みちる"
+      ],
+      "before": [
+        "（期限）届满；到期；成熟"
+      ],
+      "after": [
+        "（期限）届满；到期；期满"
+      ],
+      "reason": "mature 在期限语境为到期，不是一般生长成熟；日语辞典明确为一定期间结束。",
+      "category": "semantic",
+      "sources": [
+        "https://kotobank.jp/jazhword/満ちる"
+      ]
+    },
+    {
+      "id": 1605320,
+      "sourceSense": 5,
+      "forms": [
+        "漏らす",
+        "洩らす"
+      ],
+      "readings": [
+        "もらす"
+      ],
+      "before": [
+        "疏忽做；错过；漏做；忘记做"
+      ],
+      "after": [
+        "漏做；没能做；错过；忘记做"
+      ],
+      "reason": "疏忽做 是不成立的汉语表达；后缀义表示漏做或没有完成。",
+      "category": "semantic",
+      "sources": [
+        "https://kotobank.jp/jazhword/漏らす"
+      ]
+    },
+    {
+      "id": 1607070,
+      "sourceSense": 0,
+      "forms": [
+        "叔父",
+        "伯父"
+      ],
+      "readings": [
+        "おじ",
+        "はくふ",
+        "しゅくふ"
+      ],
+      "before": [
+        "叔父；伯父；舅父"
+      ],
+      "after": [
+        "伯父；叔父；舅父；姑父；姨父"
+      ],
+      "reason": "日语おじ还包括父母姐妹的丈夫；原译缺失姑父、姨父。",
+      "category": "semantic",
+      "sources": [
+        "https://kotobank.jp/jazhword/伯父"
+      ]
+    },
+    {
+      "id": 1611730,
+      "sourceSense": 0,
+      "forms": [
+        "見ず知らず"
+      ],
+      "readings": [
+        "みずしらず"
+      ],
+      "before": [
+        "陌生的；不熟悉的；陌生的"
+      ],
+      "after": [
+        "陌生的；不熟悉的"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 1612920,
+      "sourceSense": 0,
+      "forms": [
+        "轢く"
+      ],
+      "readings": [
+        "ひく"
+      ],
+      "before": [
+        "用车辆碾过；轧死；撞倒"
+      ],
+      "after": [
+        "用车辆碾过；轧过；撞倒"
+      ],
+      "reason": "轢く不必导致死亡；原译轧死擅自加入结果，辞典也举被车撞后住院的例子。",
+      "category": "semantic",
+      "sources": [
+        "https://kotobank.jp/jazhword/轢く"
+      ]
+    },
+    {
+      "id": 1628340,
+      "sourceSense": 0,
+      "forms": [
+        "高齢化社会"
+      ],
+      "readings": [
+        "こうれいかしゃかい"
+      ],
+      "before": [
+        "老龄化社会；老龄化社会"
+      ],
+      "after": [
+        "老龄化社会"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 1632290,
+      "sourceSense": 0,
+      "forms": [],
+      "readings": [
+        "なだらか"
+      ],
+      "before": [
+        "缓坡；平缓；逐渐"
+      ],
+      "after": [
+        "坡度平缓的；平缓；缓和"
+      ],
+      "reason": "gradual误为逐渐",
+      "category": "semantic",
+      "sources": [
+        "https://kotobank.jp/jazhword/なだらか"
+      ]
+    },
+    {
+      "id": 1633260,
+      "sourceSense": 0,
+      "forms": [
+        "高"
+      ],
+      "readings": [
+        "たか",
+        "だか"
+      ],
+      "before": [
+        "数量；数额；体积；数目；金额"
+      ],
+      "after": [
+        "数量；数额；数目；金额"
+      ],
+      "reason": "volume 在此是数量、业务量等，不是几何物理体积。",
+      "category": "semantic",
+      "sources": [
+        "https://kotobank.jp/jazhword/高"
+      ]
+    },
+    {
+      "id": 1643970,
+      "sourceSense": 0,
+      "forms": [
+        "濫造",
+        "乱造"
+      ],
+      "readings": [
+        "らんぞう"
+      ],
+      "before": [
+        "滥造；粗制滥造；粗制滥造"
+      ],
+      "after": [
+        "滥造；粗制滥造"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 1654670,
+      "sourceSense": 0,
+      "forms": [
+        "証拠だてる",
+        "証拠立てる"
+      ],
+      "readings": [
+        "しょうこだてる"
+      ],
+      "before": [
+        "证明；证实；证实"
+      ],
+      "after": [
+        "证明；证实"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 1660440,
+      "sourceSense": 0,
+      "forms": [
+        "小冊子"
+      ],
+      "readings": [
+        "しょうさっし"
+      ],
+      "before": [
+        "小册子；小册子"
+      ],
+      "after": [
+        "小册子"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 1755500,
+      "sourceSense": 0,
+      "forms": [
+        "山嵐"
+      ],
+      "readings": [
+        "やまあらし"
+      ],
+      "before": [
+        "山风暴；山风暴"
+      ],
+      "after": [
+        "山风暴"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 1763360,
+      "sourceSense": 1,
+      "forms": [
+        "地方病"
+      ],
+      "readings": [
+        "ちほうびょう"
+      ],
+      "before": [
+        "日本血吸虫病；东方血吸虫病；日本血吸虫病"
+      ],
+      "after": [
+        "日本血吸虫病；东方血吸虫病"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 1796730,
+      "sourceSense": 0,
+      "forms": [
+        "薬師如来"
+      ],
+      "readings": [
+        "やくしにょらい"
+      ],
+      "before": [
+        "药师如来（能够治愈一切疾病的佛"
+      ],
+      "after": [
+        "药师如来（能够治愈一切疾病的佛）"
+      ],
+      "reason": "补齐原译缺失的右括号，不改词义。",
+      "category": "punctuation",
+      "sources": []
+    },
+    {
+      "id": 1805230,
+      "sourceSense": 0,
+      "forms": [
+        "法律行為"
+      ],
+      "readings": [
+        "ほうりつこうい"
+      ],
+      "before": [
+        "法律行为；法律行为"
+      ],
+      "after": [
+        "法律行为"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 1807830,
+      "sourceSense": 0,
+      "forms": [
+        "目引き袖引き"
+      ],
+      "readings": [
+        "めひきそでひき"
+      ],
+      "before": [
+        "眨眼拉袖示意；眨眼拉袖示意"
+      ],
+      "after": [
+        "眨眼拉袖示意"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 1809720,
+      "sourceSense": 0,
+      "forms": [
+        "高欄",
+        "勾欄",
+        "鉤欄"
+      ],
+      "readings": [
+        "こうらん"
+      ],
+      "before": [
+        "栏杆；扶手；栏杆"
+      ],
+      "after": [
+        "栏杆；扶手"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 1864180,
+      "sourceSense": 0,
+      "forms": [
+        "加鉛ガソリン"
+      ],
+      "readings": [
+        "かえんガソリン"
+      ],
+      "before": [
+        "含铅汽油；含铅汽油"
+      ],
+      "after": [
+        "含铅汽油"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 1928190,
+      "sourceSense": 0,
+      "forms": [
+        "あん肝",
+        "鮟肝"
+      ],
+      "readings": [
+        "あんきも"
+      ],
+      "before": [
+        "鮟鱇肝；鮟鱇肝"
+      ],
+      "after": [
+        "鮟鱇肝"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 1943340,
+      "sourceSense": 0,
+      "forms": [
+        "店頭販売"
+      ],
+      "readings": [
+        "てんとうはんばい"
+      ],
+      "before": [
+        "柜台销售；柜台销售"
+      ],
+      "after": [
+        "柜台销售"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 1943880,
+      "sourceSense": 0,
+      "forms": [
+        "投票総数"
+      ],
+      "readings": [
+        "とうひょうそうすう"
+      ],
+      "before": [
+        "投票总数；投票总数"
+      ],
+      "after": [
+        "投票总数"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 1955970,
+      "sourceSense": 0,
+      "forms": [
+        "感"
+      ],
+      "readings": [
+        "かん"
+      ],
+      "before": [
+        "感觉；感受；情感；感受；印象"
+      ],
+      "after": [
+        "感觉；感受；情感；印象"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 1960900,
+      "sourceSense": 0,
+      "forms": [
+        "アボガドロの法則"
+      ],
+      "readings": [
+        "アボガドロのほうそく"
+      ],
+      "before": [
+        "阿伏伽德罗定律；阿伏伽德罗定律"
+      ],
+      "after": [
+        "阿伏伽德罗定律"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 2002150,
+      "sourceSense": 0,
+      "forms": [
+        "短パン"
+      ],
+      "readings": [
+        "たんパン"
+      ],
+      "before": [
+        "短裤；短裤"
+      ],
+      "after": [
+        "短裤"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 2013900,
+      "sourceSense": 5,
+      "forms": [
+        "赤",
+        "紅",
+        "朱",
+        "緋"
+      ],
+      "readings": [
+        "あか"
+      ],
+      "before": [
+        "完全的；彻底的；完美的；明显的"
+      ],
+      "after": [
+        "完全的；彻底的；十足的；明显的"
+      ],
+      "reason": "perfect 在此同 complete、total 表示程度完整，如赤の他人；完美错误加入无缺点的褒义。",
+      "category": "semantic",
+      "sources": [
+        "https://kotobank.jp/jazhword/赤"
+      ]
+    },
+    {
+      "id": 2029260,
+      "sourceSense": 0,
+      "forms": [
+        "身を引く"
+      ],
+      "readings": [
+        "みをひく"
+      ],
+      "before": [
+        "辞职；放弃；让开；退出；退休；离开；后靠；后退；抽身；退出"
+      ],
+      "after": [
+        "辞职；放弃；让开；退出；退休；离开；后靠；后退；抽身"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 2031030,
+      "sourceSense": 0,
+      "forms": [
+        "残念無念"
+      ],
+      "readings": [
+        "ざんねんむねん"
+      ],
+      "before": [
+        "深深的遗憾；痛苦的失望；懊恼；懊恼"
+      ],
+      "after": [
+        "深深的遗憾；痛苦的失望；懊恼"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 2036940,
+      "sourceSense": 0,
+      "forms": [
+        "貯まる"
+      ],
+      "readings": [
+        "たまる"
+      ],
+      "before": [
+        "积攒；储蓄；储蓄"
+      ],
+      "after": [
+        "积攒；储蓄"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 2045820,
+      "sourceSense": 0,
+      "forms": [
+        "自己実現"
+      ],
+      "readings": [
+        "じこじつげん"
+      ],
+      "before": [
+        "自我实现；自我实现；自我实现"
+      ],
+      "after": [
+        "自我实现"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 2045830,
+      "sourceSense": 0,
+      "forms": [
+        "自己陶酔"
+      ],
+      "readings": [
+        "じことうすい"
+      ],
+      "before": [
+        "自恋；自我陶醉；自我陶醉"
+      ],
+      "after": [
+        "自恋；自我陶醉"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 2045860,
+      "sourceSense": 0,
+      "forms": [
+        "自己肥大"
+      ],
+      "readings": [
+        "じこひだい"
+      ],
+      "before": [
+        "自我膨胀；自我膨胀；自我膨胀"
+      ],
+      "after": [
+        "自我膨胀"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 2055050,
+      "sourceSense": 0,
+      "forms": [
+        "稟議制度"
+      ],
+      "readings": [
+        "りんぎせいど"
+      ],
+      "before": [
+        "禀议制度；(政府机关和企业中）由主管人员起草提案并循环征求意见、经指定官员或高管最终批准的制度"
+      ],
+      "after": [
+        "禀议制度；（政府机关和企业中）由主管人员起草提案并传阅审议，经指定官员或高管最终批准的制度"
+      ],
+      "reason": "统一括号，并将 circulated 表达为传阅审议。",
+      "category": "punctuation",
+      "sources": []
+    },
+    {
+      "id": 2057030,
+      "sourceSense": 0,
+      "forms": [
+        "訳"
+      ],
+      "readings": [
+        "やく"
+      ],
+      "before": [
+        "翻译；版本"
+      ],
+      "after": [
+        "翻译；译文；译本"
+      ],
+      "reason": "version 在英译版本的语境指翻译形成的文本或译本，不是任意版本。",
+      "category": "semantic",
+      "sources": [
+        "https://kotobank.jp/jazhword/訳"
+      ]
+    },
+    {
+      "id": 2060640,
+      "sourceSense": 0,
+      "forms": [
+        "押さえ込み",
+        "抑え込み"
+      ],
+      "readings": [
+        "おさえこみ"
+      ],
+      "before": [
+        "压制；压住；压制技术（尤指柔道）；压制；制服"
+      ],
+      "after": [
+        "压制；压住；压制技术（尤指柔道）；制服"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 2061500,
+      "sourceSense": 0,
+      "forms": [
+        "戯る"
+      ],
+      "readings": [
+        "たわむる"
+      ],
+      "before": [
+        "嬉戏；玩耍；玩耍；嬉戏；开玩笑"
+      ],
+      "after": [
+        "嬉戏；玩耍；开玩笑"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 2066260,
+      "sourceSense": 1,
+      "forms": [
+        "檜葉",
+        "桧葉"
+      ],
+      "readings": [
+        "ひば",
+        "ヒバ"
+      ],
+      "before": [
+        "罗汉柏；罗汉柏"
+      ],
+      "after": [
+        "罗汉柏"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 2069250,
+      "sourceSense": 0,
+      "forms": [],
+      "readings": [
+        "チャカ",
+        "ちゃか"
+      ],
+      "before": [
+        "手枪；手枪"
+      ],
+      "after": [
+        "手枪"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 2103380,
+      "sourceSense": 0,
+      "forms": [
+        "子供っぽい",
+        "子どもっぽい"
+      ],
+      "readings": [
+        "こどもっぽい"
+      ],
+      "before": [
+        "幼稚的；孩子气的；不成熟的；幼稚的"
+      ],
+      "after": [
+        "幼稚的；孩子气的；不成熟的"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 2122200,
+      "sourceSense": 0,
+      "forms": [
+        "苧",
+        "苧麻",
+        "真麻",
+        "真苧"
+      ],
+      "readings": [
+        "からむし",
+        "むし",
+        "ちょま",
+        "まお",
+        "カラムシ"
+      ],
+      "before": [
+        "苎麻；苎麻"
+      ],
+      "after": [
+        "苎麻"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 2150740,
+      "sourceSense": 0,
+      "forms": [],
+      "readings": [
+        "ざっくり",
+        "ざくり"
+      ],
+      "before": [
+        "粗略地；大致；粗略地"
+      ],
+      "after": [
+        "粗略地；大致"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 2154590,
+      "sourceSense": 0,
+      "forms": [
+        "熱分解"
+      ],
+      "readings": [
+        "ねつぶんかい"
+      ],
+      "before": [
+        "热分解；热裂解；热裂解"
+      ],
+      "after": [
+        "热分解；热裂解"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 2154640,
+      "sourceSense": 0,
+      "forms": [
+        "薊芥子"
+      ],
+      "readings": [
+        "あざみげし",
+        "アザミゲシ"
+      ],
+      "before": [
+        "墨西哥蓟罂粟；墨西哥蓟罂粟"
+      ],
+      "after": [
+        "墨西哥蓟罂粟"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 2186010,
+      "sourceSense": 0,
+      "forms": [],
+      "readings": [
+        "コチュジャン",
+        "コチジャン"
+      ],
+      "before": [
+        "韩式辣椒酱；韩式辣椒酱"
+      ],
+      "after": [
+        "韩式辣椒酱"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 2193460,
+      "sourceSense": 0,
+      "forms": [
+        "鰓蓋",
+        "エラ蓋",
+        "えら蓋"
+      ],
+      "readings": [
+        "えらぶた",
+        "さいがい",
+        "エラぶた",
+        "エラブタ"
+      ],
+      "before": [
+        "鳃盖；鳃盖"
+      ],
+      "after": [
+        "鳃盖"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 2208180,
+      "sourceSense": 0,
+      "forms": [
+        "態度を取る",
+        "態度をとる"
+      ],
+      "readings": [
+        "たいどをとる"
+      ],
+      "before": [
+        "表明态度；表明立场；表态；表态"
+      ],
+      "after": [
+        "表明态度；表明立场；表态"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 2222740,
+      "sourceSense": 0,
+      "forms": [
+        "中編小説",
+        "中篇小説"
+      ],
+      "readings": [
+        "ちゅうへんしょうせつ"
+      ],
+      "before": [
+        "中篇小说；中篇小说"
+      ],
+      "after": [
+        "中篇小说"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 2261490,
+      "sourceSense": 0,
+      "forms": [
+        "伯父さん",
+        "叔父さん",
+        "小父さん"
+      ],
+      "readings": [
+        "おじさん",
+        "オジサン",
+        "オジさん"
+      ],
+      "before": [
+        "伯父；叔父"
+      ],
+      "after": [
+        "伯父；叔父；舅父；姑父；姨父"
+      ],
+      "reason": "亲属义おじさん并非仅父亲兄弟，也包括母亲兄弟和父母姐妹的丈夫。",
+      "category": "semantic",
+      "sources": [
+        "https://kotobank.jp/jazhword/伯父"
+      ]
+    },
+    {
+      "id": 2297940,
+      "sourceSense": 0,
+      "forms": [
+        "コンピューティング環境"
+      ],
+      "readings": [
+        "コンピューティングかんきょう"
+      ],
+      "before": [
+        "计算环境；计算环境"
+      ],
+      "after": [
+        "计算环境"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 2376240,
+      "sourceSense": 0,
+      "forms": [
+        "通信料金"
+      ],
+      "readings": [
+        "つうしんりょうきん"
+      ],
+      "before": [
+        "通信费；通信费用；通信费用"
+      ],
+      "after": [
+        "通信费；通信费用"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 2382800,
+      "sourceSense": 0,
+      "forms": [
+        "否定和"
+      ],
+      "readings": [
+        "ひていわ"
+      ],
+      "before": [
+        "非析取；或非运算；或非运算"
+      ],
+      "after": [
+        "非析取；或非运算"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 2395490,
+      "sourceSense": 0,
+      "forms": [],
+      "readings": [
+        "なのに"
+      ],
+      "before": [
+        "尽管如此；然而；但即便这样；不过；然而；尽管如此"
+      ],
+      "after": [
+        "尽管如此；然而；但即便这样；不过"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 2399270,
+      "sourceSense": 0,
+      "forms": [
+        "母ちゃん"
+      ],
+      "readings": [
+        "かあちゃん",
+        "かーちゃん"
+      ],
+      "before": [
+        "妈妈；妈；妈咪；妈妈"
+      ],
+      "after": [
+        "妈妈；妈；妈咪"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 2405460,
+      "sourceSense": 0,
+      "forms": [
+        "国際貿易"
+      ],
+      "readings": [
+        "こくさいぼうえき"
+      ],
+      "before": [
+        "国际贸易；国际贸易"
+      ],
+      "after": [
+        "国际贸易"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 2409000,
+      "sourceSense": 0,
+      "forms": [
+        "国家主権"
+      ],
+      "readings": [
+        "こっかしゅけん"
+      ],
+      "before": [
+        "国家主权；国家主权"
+      ],
+      "after": [
+        "国家主权"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 2413210,
+      "sourceSense": 0,
+      "forms": [
+        "大悪"
+      ],
+      "readings": [
+        "だいあく"
+      ],
+      "before": [
+        "暴行；暴行；残暴"
+      ],
+      "after": [
+        "暴行；残暴"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 2424410,
+      "sourceSense": 0,
+      "forms": [
+        "奴め"
+      ],
+      "readings": [
+        "やつめ",
+        "しゃつめ"
+      ],
+      "before": [
+        "家伙；小子；家伙"
+      ],
+      "after": [
+        "家伙；小子"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 2427120,
+      "sourceSense": 0,
+      "forms": [
+        "民間企業"
+      ],
+      "readings": [
+        "みんかんきぎょう"
+      ],
+      "before": [
+        "私营企业；私营公司；私营企业；私营部门企业；私营部门企业"
+      ],
+      "after": [
+        "私营企业；私营公司；私营部门企业"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 2444790,
+      "sourceSense": 0,
+      "forms": [],
+      "readings": [
+        "クーガー"
+      ],
+      "before": [
+        "美洲狮；美洲狮"
+      ],
+      "after": [
+        "美洲狮"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 2456740,
+      "sourceSense": 0,
+      "forms": [
+        "気込み"
+      ],
+      "readings": [
+        "きごみ"
+      ],
+      "before": [
+        "热情；热忱；热忱"
+      ],
+      "after": [
+        "热情；热忱"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 2500780,
+      "sourceSense": 0,
+      "forms": [],
+      "readings": [
+        "ウエストポーチ",
+        "ウェストポーチ",
+        "ウエスト・ポーチ",
+        "ウェスト・ポーチ"
+      ],
+      "before": [
+        "腰包；腰包；腰间包"
+      ],
+      "after": [
+        "腰包；腰间包"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 2524270,
+      "sourceSense": 1,
+      "forms": [],
+      "readings": [
+        "こと"
+      ],
+      "before": [
+        "表示温和热情的助词"
+      ],
+      "after": [
+        "表示轻微感叹的助词"
+      ],
+      "reason": "句末こと表示感叹或情感流露；温和热情是把 mild enthusiasm 逐词译成了性格描述。",
+      "category": "semantic",
+      "sources": [
+        "https://kotobank.jp/jazhword/こと"
+      ]
+    },
+    {
+      "id": 2532830,
+      "sourceSense": 0,
+      "forms": [
+        "解放運動"
+      ],
+      "readings": [
+        "かいほううんどう"
+      ],
+      "before": [
+        "解放运动；解放运动"
+      ],
+      "after": [
+        "解放运动"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 2548690,
+      "sourceSense": 0,
+      "forms": [],
+      "readings": [
+        "キンホシイソハゼ"
+      ],
+      "before": [
+        "腹斑侏儒鰕虎鱼；腹斑侏儒鰕虎鱼"
+      ],
+      "after": [
+        "腹斑侏儒鰕虎鱼"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 2548740,
+      "sourceSense": 0,
+      "forms": [],
+      "readings": [
+        "アオイソハゼ"
+      ],
+      "before": [
+        "细鳍侏儒鰕虎鱼；细鳍侏儒鰕虎鱼"
+      ],
+      "after": [
+        "细鳍侏儒鰕虎鱼"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 2558540,
+      "sourceSense": 1,
+      "forms": [
+        "石炭袋"
+      ],
+      "readings": [
+        "せきたんぶくろ"
+      ],
+      "before": [
+        "煤袋；煤袋"
+      ],
+      "after": [
+        "煤袋"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 2569160,
+      "sourceSense": 0,
+      "forms": [
+        "信号強度"
+      ],
+      "readings": [
+        "しんごうきょうど"
+      ],
+      "before": [
+        "信号强度；信号强度"
+      ],
+      "after": [
+        "信号强度"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 2578110,
+      "sourceSense": 0,
+      "forms": [
+        "箆",
+        "篦"
+      ],
+      "readings": [
+        "の"
+      ],
+      "before": [
+        "箭杆；箭杆"
+      ],
+      "after": [
+        "箭杆"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 2618120,
+      "sourceSense": 0,
+      "forms": [
+        "株式先物取引"
+      ],
+      "readings": [
+        "かぶしきさきものとりひき"
+      ],
+      "before": [
+        "股票期货交易；股票期货交易"
+      ],
+      "after": [
+        "股票期货交易"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 2620070,
+      "sourceSense": 0,
+      "forms": [
+        "料理学校"
+      ],
+      "readings": [
+        "りょうりがっこう"
+      ],
+      "before": [
+        "烹饪学校；烹饪学院；烹饪学校"
+      ],
+      "after": [
+        "烹饪学校；烹饪学院"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 2623580,
+      "sourceSense": 0,
+      "forms": [
+        "職業集団"
+      ],
+      "readings": [
+        "しょくぎょうしゅうだん"
+      ],
+      "before": [
+        "职业群体；专业集团；职业群体"
+      ],
+      "after": [
+        "职业群体；专业集团"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 2660890,
+      "sourceSense": 0,
+      "forms": [
+        "石油資源"
+      ],
+      "readings": [
+        "せきゆしげん"
+      ],
+      "before": [
+        "石油资源；石油资源"
+      ],
+      "after": [
+        "石油资源"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 2660900,
+      "sourceSense": 0,
+      "forms": [
+        "戦わす",
+        "闘わす"
+      ],
+      "readings": [
+        "たたかわす"
+      ],
+      "before": [
+        "使竞争；使争夺；使竞争"
+      ],
+      "after": [
+        "使竞争；使争夺"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 2692950,
+      "sourceSense": 0,
+      "forms": [
+        "妊娠糖尿病"
+      ],
+      "readings": [
+        "にんしんとうにょうびょう"
+      ],
+      "before": [
+        "妊娠糖尿病；妊娠期糖尿病；妊娠糖尿病"
+      ],
+      "after": [
+        "妊娠糖尿病；妊娠期糖尿病"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 2694490,
+      "sourceSense": 0,
+      "forms": [
+        "ひとり親家庭",
+        "一人親家庭"
+      ],
+      "readings": [
+        "ひとりおやかてい"
+      ],
+      "before": [
+        "单亲家庭；单亲家庭"
+      ],
+      "after": [
+        "单亲家庭"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 2695200,
+      "sourceSense": 0,
+      "forms": [
+        "頭蓋内"
+      ],
+      "readings": [
+        "ずがいない"
+      ],
+      "before": [
+        "颅内；颅内"
+      ],
+      "after": [
+        "颅内"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 2721440,
+      "sourceSense": 0,
+      "forms": [
+        "管理能力"
+      ],
+      "readings": [
+        "かんりのうりょく"
+      ],
+      "before": [
+        "管理能力；管理能力"
+      ],
+      "after": [
+        "管理能力"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 2749810,
+      "sourceSense": 0,
+      "forms": [
+        "多能性"
+      ],
+      "readings": [
+        "たのうせい"
+      ],
+      "before": [
+        "多能性；多能性"
+      ],
+      "after": [
+        "多能性"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 2750130,
+      "sourceSense": 1,
+      "forms": [],
+      "readings": [
+        "いけん"
+      ],
+      "before": [
+        "不可以；不应该；不应该"
+      ],
+      "after": [
+        "不可以；不应该"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 2754160,
+      "sourceSense": 0,
+      "forms": [
+        "千島鵜烏",
+        "千島鵜鴉"
+      ],
+      "readings": [
+        "ちしまうがらす",
+        "チシマウガラス"
+      ],
+      "before": [
+        "红脸鸬鹚；红脸鸬鹚；紫鸬鹚"
+      ],
+      "after": [
+        "红脸鸬鹚；紫鸬鹚"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 2757210,
+      "sourceSense": 0,
+      "forms": [
+        "誤"
+      ],
+      "readings": [
+        "ご"
+      ],
+      "before": [
+        "错误；错误"
+      ],
+      "after": [
+        "错误"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 2764970,
+      "sourceSense": 0,
+      "forms": [
+        "少なくなる",
+        "少なく成る"
+      ],
+      "readings": [
+        "すくなくなる"
+      ],
+      "before": [
+        "减少；减少；减少；变少"
+      ],
+      "after": [
+        "减少；变少"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 2770920,
+      "sourceSense": 0,
+      "forms": [
+        "加油"
+      ],
+      "readings": [
+        "ジャーユー",
+        "ジャーヨウ",
+        "ジャヨウ"
+      ],
+      "before": [
+        "加油；坚持；努力；加油"
+      ],
+      "after": [
+        "加油；坚持；努力"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 2782490,
+      "sourceSense": 0,
+      "forms": [
+        "鼻洗浄器"
+      ],
+      "readings": [
+        "はなせんじょうき"
+      ],
+      "before": [
+        "鼻腔冲洗器；鼻腔冲洗器"
+      ],
+      "after": [
+        "鼻腔冲洗器"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 2783710,
+      "sourceSense": 0,
+      "forms": [
+        "アルプス岩魚"
+      ],
+      "readings": [
+        "アルプスいわな",
+        "アルプスイワナ"
+      ],
+      "before": [
+        "北极红点鲑；北极红点鲑"
+      ],
+      "after": [
+        "北极红点鲑"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 2807690,
+      "sourceSense": 0,
+      "forms": [
+        "マスト細胞"
+      ],
+      "readings": [
+        "マストさいぼう"
+      ],
+      "before": [
+        "肥大细胞；肥大细胞"
+      ],
+      "after": [
+        "肥大细胞"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 2808060,
+      "sourceSense": 0,
+      "forms": [
+        "糖尿病患者"
+      ],
+      "readings": [
+        "とうにょうびょうかんじゃ"
+      ],
+      "before": [
+        "糖尿病患者；糖尿病人；糖尿病患者"
+      ],
+      "after": [
+        "糖尿病患者；糖尿病人"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 2811910,
+      "sourceSense": 1,
+      "forms": [
+        "平更"
+      ],
+      "readings": [
+        "ひらさら"
+      ],
+      "before": [
+        "究竟；到底；到底"
+      ],
+      "after": [
+        "究竟；到底"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 2826153,
+      "sourceSense": 0,
+      "forms": [],
+      "readings": [
+        "アメリカーノ",
+        "アメリカノ"
+      ],
+      "before": [
+        "美式咖啡；美式咖啡"
+      ],
+      "after": [
+        "美式咖啡"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 2828179,
+      "sourceSense": 0,
+      "forms": [
+        "ジャロジー窓"
+      ],
+      "readings": [
+        "ジャロジーまど"
+      ],
+      "before": [
+        "百叶窗；百叶窗"
+      ],
+      "after": [
+        "百叶窗"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 2828181,
+      "sourceSense": 0,
+      "forms": [
+        "ルーバー窓"
+      ],
+      "readings": [
+        "ルーバーまど"
+      ],
+      "before": [
+        "百叶窗；百叶窗"
+      ],
+      "after": [
+        "百叶窗"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 2829144,
+      "sourceSense": 0,
+      "forms": [
+        "マクロ理論"
+      ],
+      "readings": [
+        "マクロりろん"
+      ],
+      "before": [
+        "宏观理论；宏观经济理论；宏观理论"
+      ],
+      "after": [
+        "宏观理论；宏观经济理论"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 2830898,
+      "sourceSense": 0,
+      "forms": [],
+      "readings": [
+        "アベニーパファー",
+        "アベニー・パファー"
+      ],
+      "before": [
+        "侏儒河豚；马拉巴河豚；豌豆河豚；侏儒河豚"
+      ],
+      "after": [
+        "侏儒河豚；马拉巴河豚；豌豆河豚"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 2831771,
+      "sourceSense": 1,
+      "forms": [
+        "厳めしい",
+        "厳しい"
+      ],
+      "readings": [
+        "いかめしい"
+      ],
+      "before": [
+        "严格的；严厉的；严密的；严格的"
+      ],
+      "after": [
+        "严格的；严厉的；严密的"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 2831918,
+      "sourceSense": 0,
+      "forms": [
+        "耐力壁"
+      ],
+      "readings": [
+        "たいりょくへき",
+        "たいりょくかべ"
+      ],
+      "before": [
+        "承重墙；承重墙"
+      ],
+      "after": [
+        "承重墙"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 2833496,
+      "sourceSense": 0,
+      "forms": [
+        "火の海"
+      ],
+      "readings": [
+        "ひのうみ"
+      ],
+      "before": [
+        "火海；火海；熊熊烈火"
+      ],
+      "after": [
+        "火海；熊熊烈火"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 2833503,
+      "sourceSense": 0,
+      "forms": [
+        "竹夫人",
+        "竹婦人"
+      ],
+      "readings": [
+        "ちくふじん"
+      ],
+      "before": [
+        "竹夫人；竹夫人"
+      ],
+      "after": [
+        "竹夫人"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 2833504,
+      "sourceSense": 0,
+      "forms": [
+        "抱き籠",
+        "抱籠",
+        "抱き篭",
+        "抱篭"
+      ],
+      "readings": [
+        "だきかご"
+      ],
+      "before": [
+        "竹夫人；竹夫人"
+      ],
+      "after": [
+        "竹夫人"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 2834656,
+      "sourceSense": 0,
+      "forms": [
+        "ごまめの歯軋り",
+        "鱓の歯軋り"
+      ],
+      "readings": [
+        "ごまめのはぎしり"
+      ],
+      "before": [
+        "无力的愤怒（因无力而无法采取行动的愤怒）；干�的磨牙"
+      ],
+      "after": [
+        "无力者徒然愤怒、懊恼；字面义：小鱼干咬牙切齿"
+      ],
+      "reason": "修复乱码，区分惯用比喻与源记录的字面义。",
+      "category": "corruption",
+      "sources": [
+        "https://kotobank.jp/word/鱓の歯軋り-504486"
+      ]
+    },
+    {
+      "id": 2836242,
+      "sourceSense": 1,
+      "forms": [
+        "値",
+        "直"
+      ],
+      "readings": [
+        "ね"
+      ],
+      "before": [
+        "价值；价值；优点"
+      ],
+      "after": [
+        "价值；优点"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 2837493,
+      "sourceSense": 0,
+      "forms": [
+        "環濠集落"
+      ],
+      "readings": [
+        "かんごうしゅうらく"
+      ],
+      "before": [
+        "环壕聚落；环壕聚落"
+      ],
+      "after": [
+        "环壕聚落"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 2838902,
+      "sourceSense": 0,
+      "forms": [
+        "使い切りカメラ"
+      ],
+      "readings": [
+        "つかいきりカメラ"
+      ],
+      "before": [
+        "一次性相机；一次性相机"
+      ],
+      "after": [
+        "一次性相机"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 2841786,
+      "sourceSense": 0,
+      "forms": [],
+      "readings": [
+        "バチバチ",
+        "ばちばち"
+      ],
+      "before": [
+        "噼啪声；噼啪声；噼啪声；火花四溅"
+      ],
+      "after": [
+        "噼啪声；火花四溅"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 2845331,
+      "sourceSense": 0,
+      "forms": [
+        "京畿道"
+      ],
+      "readings": [
+        "キョンギド",
+        "けいきどう"
+      ],
+      "before": [
+        "京畿道；京畿道"
+      ],
+      "after": [
+        "京畿道"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 2846149,
+      "sourceSense": 0,
+      "forms": [
+        "責任追及"
+      ],
+      "readings": [
+        "せきにんついきゅう"
+      ],
+      "before": [
+        "追究责任；查明过错；追究责任"
+      ],
+      "after": [
+        "追究责任；查明过错"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 2846527,
+      "sourceSense": 0,
+      "forms": [
+        "校正員"
+      ],
+      "readings": [
+        "こうせいいん"
+      ],
+      "before": [
+        "校对员；校对员"
+      ],
+      "after": [
+        "校对员"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 2849560,
+      "sourceSense": 0,
+      "forms": [
+        "林地"
+      ],
+      "readings": [
+        "りんち"
+      ],
+      "before": [
+        "林地；林地"
+      ],
+      "after": [
+        "林地"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 2850662,
+      "sourceSense": 0,
+      "forms": [
+        "搗鉱機"
+      ],
+      "readings": [
+        "とうこうき"
+      ],
+      "before": [
+        "捣矿机；捣碎机；捣矿机"
+      ],
+      "after": [
+        "捣矿机；捣碎机"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 2851156,
+      "sourceSense": 0,
+      "forms": [
+        "機械トラブル"
+      ],
+      "readings": [
+        "きかいトラブル"
+      ],
+      "before": [
+        "机械故障；机械问题；机械问题"
+      ],
+      "after": [
+        "机械故障；机械问题"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 2851157,
+      "sourceSense": 0,
+      "forms": [],
+      "readings": [
+        "マシントラブル",
+        "マシン・トラブル"
+      ],
+      "before": [
+        "机械故障；机械问题；机械问题"
+      ],
+      "after": [
+        "机械故障；机械问题"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 2852654,
+      "sourceSense": 0,
+      "forms": [
+        "有害ガス"
+      ],
+      "readings": [
+        "ゆうがいガス"
+      ],
+      "before": [
+        "有害气体；有毒气体；有害气体"
+      ],
+      "after": [
+        "有害气体；有毒气体"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 2852973,
+      "sourceSense": 0,
+      "forms": [
+        "福娘"
+      ],
+      "readings": [
+        "ふくむすめ"
+      ],
+      "before": [
+        "福娘（�的惠比寿祭临时雇用的女性助手）"
+      ],
+      "after": [
+        "福娘（十日戎祭期间临时在神社奉仕、授予福笹等的巫女）"
+      ],
+      "reason": "修复乱码，并根据神社官方说明还原十日戎祭与巫女的含义。",
+      "category": "corruption",
+      "sources": [
+        "https://www.imamiya-ebisu.jp/archives/4301"
+      ]
+    },
+    {
+      "id": 2854616,
+      "sourceSense": 0,
+      "forms": [
+        "単胎"
+      ],
+      "readings": [
+        "たんたい"
+      ],
+      "before": [
+        "单胎妊娠；单胎妊娠"
+      ],
+      "after": [
+        "单胎妊娠"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 2855107,
+      "sourceSense": 0,
+      "forms": [
+        "盂蘭盆経"
+      ],
+      "readings": [
+        "うらぼんきょう"
+      ],
+      "before": [
+        "《盂兰盆经》；《盂兰盆经》"
+      ],
+      "after": [
+        "《盂兰盆经》"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 2855992,
+      "sourceSense": 0,
+      "forms": [],
+      "readings": [
+        "ナノマシン"
+      ],
+      "before": [
+        "纳米机器；分子机器；纳米机器人；纳米机器虫；纳米机器人"
+      ],
+      "after": [
+        "纳米机器；分子机器；纳米机器人；纳米机器虫"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 2856321,
+      "sourceSense": 0,
+      "forms": [],
+      "readings": [
+        "まどろっこい",
+        "まどろこい"
+      ],
+      "before": [
+        "令人恼火的缓慢；冗长乏味；迂回�啰嗦；令人厌烦"
+      ],
+      "after": [
+        "（动作或进展等）慢吞吞而令人着急；（说明等）绕圈子、啰嗦而令人厌烦"
+      ],
+      "reason": "修复乱码，并按原义区分迟缓和表达迂回。",
+      "category": "corruption",
+      "sources": [
+        "https://kotobank.jp/word/まどろこい-388477"
+      ]
+    },
+    {
+      "id": 2856941,
+      "sourceSense": 0,
+      "forms": [
+        "期待収益率"
+      ],
+      "readings": [
+        "きたいしゅうえきりつ"
+      ],
+      "before": [
+        "预期收益率；预期收益率"
+      ],
+      "after": [
+        "预期收益率"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 2858625,
+      "sourceSense": 0,
+      "forms": [
+        "超え"
+      ],
+      "readings": [
+        "ごえ"
+      ],
+      "before": [
+        "超过……；……以上；……以上"
+      ],
+      "after": [
+        "超过……；多于……（不包括所述数值本身）"
+      ],
+      "reason": "exceeding/over/above 表示严格超过；中文以上通常包含基准值。",
+      "category": "semantic",
+      "sources": [
+        "https://openjicareport.jica.go.jp/pdf/10748788.pdf"
+      ]
+    },
+    {
+      "id": 2862811,
+      "sourceSense": 0,
+      "forms": [],
+      "readings": [
+        "みっける"
+      ],
+      "before": [
+        "找到；发现；偶遇；发现"
+      ],
+      "after": [
+        "找到；发现；偶遇"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 2863051,
+      "sourceSense": 1,
+      "forms": [
+        "夕べ",
+        "夕"
+      ],
+      "readings": [
+        "ゆうべ"
+      ],
+      "before": [
+        "（特殊活动的）夜晚"
+      ],
+      "after": [
+        "晚会；夜间的集会（常用于活动名称）"
+      ],
+      "reason": "此义是音乐之夜等活动名称里的晚会，不只是一个特殊活动发生的夜晚。",
+      "category": "semantic",
+      "sources": [
+        "https://kotobank.jp/jazhword/夕べ"
+      ]
+    },
+    {
+      "id": 2869183,
+      "sourceSense": 0,
+      "forms": [
+        "波乗り板"
+      ],
+      "readings": [
+        "なみのりいた"
+      ],
+      "before": [
+        "冲浪板；冲浪板"
+      ],
+      "after": [
+        "冲浪板"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 2869971,
+      "sourceSense": 0,
+      "forms": [
+        "概日リズム睡眠障害"
+      ],
+      "readings": [
+        "がいじつリズムすいみんしょうがい"
+      ],
+      "before": [
+        "昼夜节律睡眠障碍；昼夜节律睡眠障碍"
+      ],
+      "after": [
+        "昼夜节律睡眠障碍"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 2870857,
+      "sourceSense": 1,
+      "forms": [
+        "力み"
+      ],
+      "readings": [
+        "りきみ"
+      ],
+      "before": [
+        "过度用力；过度用力；过分努力"
+      ],
+      "after": [
+        "过度用力；过分努力"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 5093626,
+      "sourceSense": 0,
+      "forms": [],
+      "readings": [
+        "レイバン"
+      ],
+      "before": [
+        "拉班；拉班"
+      ],
+      "after": [
+        "拉班"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 5139813,
+      "sourceSense": 0,
+      "forms": [
+        "英国陸軍特殊空挺部隊"
+      ],
+      "readings": [
+        "えいこくりくぐんとくしゅくうていぶたい"
+      ],
+      "before": [
+        "特别空勤团；特别空勤团"
+      ],
+      "after": [
+        "特别空勤团"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 5222066,
+      "sourceSense": 0,
+      "forms": [
+        "教育改革国民会議"
+      ],
+      "readings": [
+        "きょういくかいかくこくみんかいぎ"
+      ],
+      "before": [
+        "教育改革国民会议；教育改革国民委员会；教育改革全国大会；教育改革国民委员会"
+      ],
+      "after": [
+        "教育改革国民会议；教育改革国民委员会；教育改革全国大会"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    },
+    {
+      "id": 5745212,
+      "sourceSense": 0,
+      "forms": [
+        "百度百科"
+      ],
+      "readings": [
+        "ひゃくどひゃっか",
+        "バイドゥひゃっか"
+      ],
+      "before": [
+        "百度百科；百度百科"
+      ],
+      "after": [
+        "百度百科"
+      ],
+      "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+      "category": "duplicate",
+      "sources": []
+    }
+  ]
+}
