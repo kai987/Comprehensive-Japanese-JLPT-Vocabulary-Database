@@ -14,6 +14,7 @@ test('legacy references, invalid targets, restricted senses and existing aligned
   {...entry,chineseReferences:[{...reference,candidate:undefined}]},
   {...entry,chineseReferences:[{...reference,candidate:{...reference.candidate!,sense:3}}]},
   {...entry,translations:[{master_sense:1,glosses:[{text:'原译文'}],review_status:'source_unreviewed'}]},
+  {...entry,senses:[{...entry.senses[0]!,glosses:[...entry.senses[0]!.glosses,{lang:'zho',kind:null,text:'原生中文'}]},entry.senses[1]!]},
   {...entry,senses:[{...entry.senses[0]!,restrictions:[{type:'stagr',value:'あい'}]},entry.senses[1]!]},
   {...entry,chineseReferences:[reference,{...reference,sourceSense:1}]}
  ]){

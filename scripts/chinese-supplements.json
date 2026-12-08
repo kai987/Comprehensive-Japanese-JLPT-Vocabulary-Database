@@ -1839,7 +1839,7 @@
       }
     },
     "glosses": [
-      "动作姿势；挥拍或投掷的动作规范"
+      "动作姿势（如挥拍、投掷时的姿势）"
     ],
     "method": "ai_assisted",
     "reviewStatus": "unreviewed"
@@ -2495,7 +2495,7 @@
       }
     },
     "glosses": [
-      "火势减弱；火渐渐熄灭"
+      "火势减弱；火势渐衰"
     ],
     "method": "ai_assisted",
     "reviewStatus": "unreviewed"
@@ -5677,7 +5677,7 @@
       }
     },
     "glosses": [
-      "垂部；包围汉字左上部的部首"
+      "从汉字上方垂向左侧的部首（如「广」「厂」）"
     ],
     "method": "ai_assisted",
     "reviewStatus": "unreviewed"
@@ -6423,7 +6423,7 @@
       }
     },
     "glosses": [
-      "预计冠军的主要竞争者；第二热门选手（赛跑等）"
+      "夺冠热门的主要竞争者；预测中的次选（赛马等竞技）"
     ],
     "method": "ai_assisted",
     "reviewStatus": "unreviewed"
@@ -8591,7 +8591,7 @@
       }
     },
     "glosses": [
-      "余地；回旋空间；重新考虑或怀疑的余地；幅度"
+      "余地（如重新考虑、怀疑等）；回旋余地"
     ],
     "method": "ai_assisted",
     "reviewStatus": "unreviewed"
@@ -8716,7 +8716,7 @@
       }
     },
     "glosses": [
-      "凹陷下去；变得中空"
+      "凹陷；塌陷下去"
     ],
     "method": "ai_assisted",
     "reviewStatus": "unreviewed"
@@ -9864,7 +9864,7 @@
       }
     },
     "glosses": [
-      "铁线莲（Clematis patens）"
+      "转子莲（Clematis patens，铁线莲属攀援植物）"
     ],
     "method": "ai_assisted",
     "reviewStatus": "unreviewed"
@@ -9947,7 +9947,7 @@
       }
     },
     "glosses": [
-      "偿还；补足（债务、亏空等得到填补）"
+      "（债务等）得到偿还；（亏空等）得到填补"
     ],
     "method": "ai_assisted",
     "reviewStatus": "unreviewed"
@@ -11390,3 +11390,4 @@
     "reviewStatus": "unreviewed"
   }
 ]
+

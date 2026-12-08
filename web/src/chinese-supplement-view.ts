@@ -2,7 +2,7 @@ import type {Entry,ChineseSupplement} from './catalog.ts';
 export function visibleSupplements(entry:Entry|undefined){
  const result=new Map<number,ChineseSupplement>();
  if(!entry)return result;
- const reserved=new Set(entry.translations?.map(t=>t.master_sense)??[]);
+ const reserved=new Set(entry.translations?.filter(t=>t.glosses.some(g=>g.text.trim())).map(t=>t.master_sense)??[]);
  const eligible=new Set(entry.senses.filter(s=>!s.glosses.some(g=>g.lang==='zho'&&g.text.trim())&&s.glosses.some(g=>['eng','jpn'].includes(g.lang)&&g.text.trim())).map(s=>s.id));
  for(const s of entry.chineseSupplements??[])if(s.id===entry.id&&eligible.has(s.sense)&&!reserved.has(s.sense)&&!result.has(s.sense))result.set(s.sense,s);
  return result;

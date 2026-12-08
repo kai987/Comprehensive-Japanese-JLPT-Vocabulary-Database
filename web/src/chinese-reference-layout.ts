@@ -6,7 +6,7 @@ export function groupChineseReferences(entry:Entry|undefined){
  const bySense=new Map<number,ChineseReference[]>(),unassigned:ChineseReference[]=[];
  if(!entry)return {bySense,unassigned};
  const eligible=new Set(entry.senses.filter(s=>!s.restrictions.length&&s.glosses.some(g=>g.lang==='eng'&&g.text.trim())).map(s=>s.id));
- const reserved=new Set([...(entry.translations?.map(t=>t.master_sense)??[]),...visibleSupplements(entry).keys()]);
+ const reserved=new Set([...entry.senses.filter(s=>s.glosses.some(g=>g.lang==='zho'&&g.text.trim())).map(s=>s.id),...(entry.translations?.filter(t=>t.glosses.some(g=>g.text.trim())).map(t=>t.master_sense)??[]),...visibleSupplements(entry).keys()]);
  const refs=entry.chineseReferences??[];
  const uses=new Map<number,number>();
  for(const r of refs)if(r.candidate)uses.set(r.candidate.sense,(uses.get(r.candidate.sense)??0)+1);

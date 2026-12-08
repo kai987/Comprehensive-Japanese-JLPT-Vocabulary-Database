@@ -11,3 +11,7 @@ Cross-project reading occurrences now point to daily reports because the user ex
 ## Batch 002: finish currently eligible N1 senses
 
 Extraction run 48001603429 / job 147257797817 supplied the remaining 70 exact source records, including nine candidate-reference senses. Added 70 translations, no duplicate IDs; total 271 supplements across 143 distinct N1 entries. Both senses of 相 now have distinct JMdict-derived supplemental translations; the original Tomoshi reference remains available separately and does not supersede either supplement. Frozen-source acceptance requires all 271 records, original catalog equality and a subsequent missing-sense audit. These AI-assisted translations are still pending independent review. Empty or unsupported-language senses remain outside the translation queue.
+
+## Follow-up linguistic review
+
+All 271 supplemental senses were rechecked against their frozen source records. Eight Chinese glosses were refined; source identity, restrictions, provenance and review status are unchanged. See [the review record](chinese-supplement-review-001.md) for before/after translations and supporting sources. The study card now gives native/aligned Chinese and source-bound supplements priority over unassigned references, matching the detail view policy.
