@@ -1,5 +1,5 @@
 """Whitelist-only public JSON export and independent index construction."""
-import sqlite3, tempfile, shutil, hashlib, multiprocessing
+import sqlite3, tempfile, shutil, hashlib, multiprocessing, sys
 from concurrent.futures import ProcessPoolExecutor
 from contextlib import closing, ExitStack
 from collections import defaultdict
@@ -131,7 +131,7 @@ def _export(master,output,examples=None,tomoshi=None,*,prepared_chinese=None,ind
                 published=supplements.finish()
                 (root/SUPPLEMENT_FILE).write_text(js(published),encoding='utf-8')
                 manifest.update(chineseSupplementCount=len(published),chineseSupplementEntryCount=len({r['id'] for r in published}))
-                if any(supplements.skipped.values()):print('Chinese supplements skipped: '+js(dict(supplements.skipped)),file=__import__('sys').stderr)
+                if any(supplements.skipped.values()):print('Chinese supplements skipped: '+js(dict(supplements.skipped)),file=sys.stderr)
             (tmp/'manifest.json').write_text(js(manifest),encoding='utf-8')
         (tmp/'chinese.sqlite').unlink(missing_ok=True)
         size=sum(p.stat().st_size for p in tmp.rglob('*') if p.is_file())

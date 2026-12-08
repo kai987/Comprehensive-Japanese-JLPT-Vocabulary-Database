@@ -165,3 +165,20 @@ class PublicCatalogTests(unittest.TestCase):
         candidate['sense']=1;self.write(path,refs)
         rows[0]['senses'][0]['restrictions']=['reading'];self.write(entry,rows)
         with self.assertRaisesRegex(ValueError,'candidate targets'):self.seal()
+
+    def test_supplement_seal_and_source_fingerprint(self):
+        from scripts import chinese_supplements as cs
+        self.m.update(chineseSupplementCount=1,chineseSupplementEntryCount=1)
+        self.write('manifest.json',self.m)
+        rel=self.version+'/entries/1.json'
+        row=pc.read_json(self.root/rel)[0]
+        row['senses']=[{'id':2,'pos':[],'restrictions':[],'notes':[],'glosses':[{'lang':'eng','text':'paper','kind':None}]}]
+        row['translations']=[{'master_sense':1,'glosses':[{'text':'纸'}]}]
+        self.write(rel,[row])
+        path=self.version+'/chinese-supplements.json'
+        supplement={'id':1,'sense':2,'sourceHash':cs.source_hash(1,cs.source_of(row,row['senses'][0])),
+                    'glosses':['纸张'],'source':'JMdict','method':'ai_assisted','reviewStatus':'unreviewed'}
+        self.write(path,[supplement]);self.assertEqual(self.seal(),self.check())
+        (self.root/pc.INVENTORY).unlink()
+        supplement['sourceHash']='0'*64;self.write(path,[supplement])
+        with self.assertRaisesRegex(ValueError,'supplement target'):self.seal()
