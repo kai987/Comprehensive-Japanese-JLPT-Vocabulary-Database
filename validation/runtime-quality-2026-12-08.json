@@ -1,0 +1,1105 @@
+{
+  "tested_head": "9b7097c8dfea2cef9700de43f5ddf2a9837e3dc2",
+  "merged_main": "6b4dc8ff0bc77a9adcbd4e31de088e05ec3ce114",
+  "baseline": "81a90dfed9fcadbc422eebbb2ec3755f714e4a99",
+  "run_ids": [
+    47904112840,
+    47904112568,
+    47904112400,
+    47904112382,
+    47904112302,
+    47904112198
+  ],
+  "job_ids": [
+    146924271887,
+    146924272208,
+    146924273238,
+    146924272711,
+    146929335768,
+    146924272987
+  ],
+  "gate": {
+    "python-regression": "success",
+    "full-production-equivalence": "success",
+    "real-browser-equivalence": "success",
+    "sdk-historical-equivalence": "success",
+    "stress": "success"
+  },
+  "local_api": {
+    "baseline": "81a90dfed9fcadbc422eebbb2ec3755f714e4a99",
+    "scope": "real JMdict master, priority fixture derived from verified public community levels, 1200 deterministic mixed browse/search requests, eight concurrent callers",
+    "equivalent": true,
+    "result_digest": "20995edbe6b02e25511fa408f173cb23255499dc9ca74658bd90a7188458e882",
+    "runs": {
+      "baseline": {
+        "queries": 1200,
+        "threads": 8,
+        "warm_index_seconds": 3.55,
+        "wall_seconds": 21.668,
+        "median_ms": 93.097,
+        "p95_ms": 445.432,
+        "peak_rss_mib": 307.35
+      },
+      "candidate": {
+        "queries": 1200,
+        "threads": 8,
+        "warm_index_seconds": 3.536,
+        "wall_seconds": 3.755,
+        "median_ms": 1.659,
+        "p95_ms": 147.378,
+        "peak_rss_mib": 235.02
+      }
+    },
+    "wall_reduction_percent": 82.67
+  },
+  "runtime": {
+    "scope": "real public dictionary SDK prefix experiment; synthetic 2000 cards x 8 reviews; fake IndexedDB; bounded request queue",
+    "equivalent": true,
+    "review": {
+      "cards": 2000,
+      "events": 16000,
+      "ticks": 12,
+      "queue_baseline_ms": 466.48,
+      "queue_candidate_ms": 54.18,
+      "preview_baseline_ms": 6.25,
+      "preview_candidate_ms": 7.44,
+      "import_first_ms": 90.47,
+      "import_unchanged_ms": 135.7
+    },
+    "request_queue": {
+      "submitted": 1250,
+      "obsolete_cancelled": 1200,
+      "executed": 125,
+      "peak_active": 3,
+      "final_queue": {
+        "active": 0,
+        "queued": 0
+      }
+    },
+    "sdk": {
+      "queries": 192,
+      "equivalent": true,
+      "cold_ms": [
+        272.27,
+        276.39
+      ],
+      "warm_ms": [
+        [
+          38.3,
+          42.67,
+          38.27
+        ],
+        [
+          43.28,
+          30.39,
+          30.22
+        ]
+      ],
+      "median_ms": [
+        38.3,
+        30.39
+      ],
+      "production_sdk_changed": false
+    }
+  },
+  "production": {
+    "scope": "one paired full production cold build on the same runner, identical source archives; network and CI deployment excluded; candidate uses actual parallel production entry point",
+    "baseline_commit": "81a90dfed9fcadbc422eebbb2ec3755f714e4a99",
+    "source_sha256": "18bcfffb78a3d3d00b2d54280aa9569bceb712dd251e4cf1b0214f03c392df66",
+    "examples_sha256": "0c27a0f4e78d48dc5951664859caf95e7ed8ac51f764497b86305f94e0d89d20",
+    "python": "3.12.16 (main, Oct 26 2026, 02:48:44) [GCC 15.2.0]",
+    "equivalent": true,
+    "different": [],
+    "runs": {
+      "baseline": {
+        "phase_seconds": {
+          "master_build": 23.016,
+          "examples_build": 9.196,
+          "tomoshi_total": 16.209,
+          "examples_and_tomoshi_wall": 16.324,
+          "public_export_excluding_tomoshi": 15.567,
+          "seal": 4.621,
+          "cold_build_total": 59.528,
+          "cache_check_median": 0.279
+        },
+        "workers": 2,
+        "cache_check_runs_seconds": [
+          0.284,
+          0.278,
+          0.279
+        ],
+        "layer_reuse": {
+          "master": false,
+          "examples": false,
+          "chinese": false
+        },
+        "peak_process_rss_including_validation_mib": 324.7,
+        "peak_child_rss_mib": 249.41,
+        "sqlite_source_id": "2024-08-13 09:16:08 c9c2ab54ba1f5f46360f1b4f35d849cd3f080e6fc2b6c60e91b16c63f69aalt1",
+        "public_summary": {
+          "created": "2026-12-07",
+          "snapshot": "18bcfffb78a3d3d00b2d54280aa9569bceb712dd251e4cf1b0214f03c392df66",
+          "entries": 219427,
+          "version": "834854b66761feeff3bc",
+          "files": 1351,
+          "bytes": 351643141
+        }
+      },
+      "candidate": {
+        "phase_seconds": {
+          "master_build": 23.42,
+          "examples_build": 9.211,
+          "tomoshi_total": 16.506,
+          "examples_and_tomoshi_wall": 16.629,
+          "public_export_excluding_tomoshi": 16.324,
+          "seal": 4.694,
+          "cold_build_total": 61.067,
+          "cache_check_median": 0.279
+        },
+        "workers": 2,
+        "cache_check_runs_seconds": [
+          0.279,
+          0.278,
+          0.279
+        ],
+        "layer_reuse": {
+          "master": false,
+          "examples": false,
+          "chinese": false
+        },
+        "peak_process_rss_including_validation_mib": 323.17,
+        "peak_child_rss_mib": 246.6,
+        "sqlite_source_id": "2024-08-13 09:16:08 c9c2ab54ba1f5f46360f1b4f35d849cd3f080e6fc2b6c60e91b16c63f69aalt1",
+        "public_summary": {
+          "created": "2026-12-07",
+          "snapshot": "18bcfffb78a3d3d00b2d54280aa9569bceb712dd251e4cf1b0214f03c392df66",
+          "entries": 219427,
+          "version": "834854b66761feeff3bc",
+          "files": 1351,
+          "bytes": 351643141
+        }
+      }
+    },
+    "reduction_percent": {
+      "master_build": -1.76,
+      "examples_build": -0.16,
+      "tomoshi_total": -1.83,
+      "examples_and_tomoshi_wall": -1.87,
+      "public_export_excluding_tomoshi": -4.86,
+      "seal": -1.58,
+      "cold_build_total": -2.59,
+      "cache_check_median": 0
+    },
+    "public_file_count": 1351,
+    "master": {
+      "schema_sha256": "d404e05c66ef53d312bfe2bac34e023a744ec9af31a867b6d8a30f50b846c9ac",
+      "tables": {
+        "annotations": {
+          "rows": 583165,
+          "sha256": "d0a34dbf010d7f994fef1cdb70a12130c6d34659e76153c12aa52427e36f809f"
+        },
+        "entity_codes": {
+          "rows": 266,
+          "sha256": "e83cf91abcc6c8ac00458c7e1cb58d2c98243ac0ae5f2df21519ae14c403aaca"
+        },
+        "entries": {
+          "rows": 219427,
+          "sha256": "c4c3824e648b2a93b48ad4a410e57142057d3b08ec50e48b3bf9adb72d36d0eb"
+        },
+        "forms": {
+          "rows": 234269,
+          "sha256": "d437cf0e69565e596e2e30725baf003255c86042b6b9ecefd06098f3ee98940a"
+        },
+        "glosses": {
+          "rows": 1462231,
+          "sha256": "edd94eb3f3e2b674ad694855c36623b6c732b04fa5d02aec7dede7ce5a9a581f"
+        },
+        "metadata": {
+          "rows": 6,
+          "sha256": "775f64b64bdeb99f67561746c1f9f171c492584032f6a3ee460c9eef87f8c157"
+        },
+        "readings": {
+          "rows": 266493,
+          "sha256": "ddaea37422480f9dc88980d67cda3d846681211d10df2d885c02ccbdd9abdb39"
+        },
+        "search_pairs": {
+          "rows": 516989,
+          "sha256": "5b58aaa794f8045ee2a3d3064b330ae9acbecafd5f7aca303aac1ebb2a3f2b1d"
+        },
+        "senses": {
+          "rows": 680123,
+          "sha256": "07624e63fa3a5d1cf9362157fbf90194b847eebff6a7459bb548147cc19efc2a"
+        },
+        "xrefs": {
+          "rows": 38379,
+          "sha256": "d8089fa0c6b36878ee07d85e1eddd2588ffeea3287d656a18818c6774ed162ab"
+        }
+      }
+    },
+    "examples": {
+      "schema_sha256": "2e8d5c6cd6dc8bd83e600b6dc1ab353eae58b55a642540bb0be996fdc860bb33",
+      "tables": {
+        "examples": {
+          "rows": 29399,
+          "sha256": "af6106f432eee9d6ee124eb3dce17a95f6d4e7349e6354d88771bbc52467c694"
+        },
+        "metadata": {
+          "rows": 5,
+          "sha256": "1e15c3996e66aa87cffd55e00f75ddcf747c6a1350bf903400148c809f7a5bf6"
+        },
+        "sense_examples": {
+          "rows": 36016,
+          "sha256": "74234ebfd5799870f08d51cfb5e8d9323cbfeb84f8d89e449b83666c178f63a2"
+        }
+      }
+    },
+    "chinese_sidecar": {
+      "schema_sha256": "fcecf502b6b37119d84fda4cfa6b9322672791258e8b315ad246dba1ec70af2a",
+      "tables": {
+        "entry_links": {
+          "rows": 217506,
+          "sha256": "818e8bec056ee313261bff664011ade771fc36076b36d363f869c80de9cf8c8b"
+        },
+        "metadata": {
+          "rows": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "note_links": {
+          "rows": 77527,
+          "sha256": "40e7ed0c4dbe53ca153763c4877593de9e00cea467e93bccf7e0249d067eb4f7"
+        },
+        "notes": {
+          "rows": 60846,
+          "sha256": "975865ca0314c0d67b9a578f02862a2afd09b1e8779d247ee7572642b07f28c7"
+        },
+        "public_levels": {
+          "rows": 7777,
+          "sha256": "b350ed2c61576376d63818af83aa163668dccbc5822071ce846dbb71a35e60d0"
+        },
+        "source_tables": {
+          "rows": 7,
+          "sha256": "69d0c94ab24e20db8d5003c8db2560aababd0b11c6ed9f93805a2e98b5771388"
+        },
+        "translations": {
+          "rows": 251699,
+          "sha256": "883e52501c76a4e08f51d745bd95dd97f3ca546310dd14f75be14db62493e27d"
+        }
+      }
+    },
+    "translation_statuses": {
+      "entry_links": {
+        "id_and_form": 217464,
+        "identity_conflict": 20,
+        "missing_entry": 22
+      },
+      "sense_statuses": {
+        "aligned_candidate": 248523,
+        "restricted_review": 1635,
+        "unmatched": 1495,
+        "ambiguous": 2,
+        "identity_conflict": 22,
+        "missing_entry": 22
+      }
+    },
+    "note_statuses": {
+      "counts": {
+        "zh_variant_note": 35610,
+        "word_relations_analysis": 14397,
+        "verb_pairs_note": 929,
+        "cn_contrast": 9910
+      },
+      "links": {
+        "zh_variant_note": 35603,
+        "word_relations_analysis": 14397,
+        "verb_pairs_note": 929,
+        "cn_contrast": 26494
+      }
+    },
+    "layer_cache_scenarios": {
+      "seed": {
+        "phase_seconds": {
+          "master_build": 23.979,
+          "examples_build": 9.503,
+          "tomoshi_total": 18.16,
+          "examples_and_tomoshi_wall": 18.288,
+          "public_export_excluding_tomoshi": 17.21,
+          "seal": 4.911,
+          "cold_build_total": 65.04,
+          "cache_check_median": 0.281
+        },
+        "workers": 2,
+        "cache_check_runs_seconds": [
+          0.289,
+          0.28,
+          0.281
+        ],
+        "layer_reuse": {
+          "master": false,
+          "examples": false,
+          "chinese": false
+        },
+        "peak_process_rss_including_validation_mib": 323.82,
+        "peak_child_rss_mib": 246.23,
+        "sqlite_source_id": "2024-08-13 09:16:08 c9c2ab54ba1f5f46360f1b4f35d849cd3f080e6fc2b6c60e91b16c63f69aalt1",
+        "public_summary": {
+          "created": "2026-12-07",
+          "snapshot": "18bcfffb78a3d3d00b2d54280aa9569bceb712dd251e4cf1b0214f03c392df66",
+          "entries": 219427,
+          "version": "834854b66761feeff3bc",
+          "files": 1351,
+          "bytes": 351643141
+        }
+      },
+      "warm": {
+        "phase_seconds": {
+          "master_build": 3.409,
+          "examples_build": 0.166,
+          "tomoshi_total": 0.928,
+          "examples_and_tomoshi_wall": 1.062,
+          "public_export_excluding_tomoshi": 16.966,
+          "seal": 4.826,
+          "cold_build_total": 26.91,
+          "cache_check_median": 0.276
+        },
+        "workers": 2,
+        "cache_check_runs_seconds": [
+          0.277,
+          0.276,
+          0.276
+        ],
+        "layer_reuse": {
+          "master": true,
+          "examples": true,
+          "chinese": true
+        },
+        "peak_process_rss_including_validation_mib": 330.89,
+        "peak_child_rss_mib": 246.54,
+        "sqlite_source_id": "2024-08-13 09:16:08 c9c2ab54ba1f5f46360f1b4f35d849cd3f080e6fc2b6c60e91b16c63f69aalt1",
+        "public_summary": {
+          "created": "2026-12-07",
+          "snapshot": "18bcfffb78a3d3d00b2d54280aa9569bceb712dd251e4cf1b0214f03c392df66",
+          "entries": 219427,
+          "version": "834854b66761feeff3bc",
+          "files": 1351,
+          "bytes": 351643141
+        }
+      },
+      "partial": {
+        "phase_seconds": {
+          "master_build": 3.34,
+          "examples_build": 9.164,
+          "tomoshi_total": 0.899,
+          "examples_and_tomoshi_wall": 9.185,
+          "public_export_excluding_tomoshi": 15.57,
+          "seal": 4.333,
+          "cold_build_total": 33.073,
+          "cache_check_median": 0.276
+        },
+        "workers": 2,
+        "cache_check_runs_seconds": [
+          0.277,
+          0.275,
+          0.276
+        ],
+        "layer_reuse": {
+          "master": true,
+          "examples": false,
+          "chinese": true
+        },
+        "peak_process_rss_including_validation_mib": 320.71,
+        "peak_child_rss_mib": 246.22,
+        "sqlite_source_id": "2024-08-13 09:16:08 c9c2ab54ba1f5f46360f1b4f35d849cd3f080e6fc2b6c60e91b16c63f69aalt1",
+        "public_summary": {
+          "created": "2026-12-07",
+          "snapshot": "18bcfffb78a3d3d00b2d54280aa9569bceb712dd251e4cf1b0214f03c392df66",
+          "entries": 219427,
+          "version": "834854b66761feeff3bc",
+          "files": 1351,
+          "bytes": 351643141
+        }
+      }
+    },
+    "layer_cache_bytes": {
+      "master": 391332858,
+      "examples": 22283454,
+      "chinese": 157501235
+    },
+    "layer_cache_reduction_percent": {
+      "seed": -6.51,
+      "warm": 55.93,
+      "partial": 45.84
+    },
+    "layer_cache_scope": "local content-addressed layers on same runner; includes hashing and SQLite checks; excludes Actions remote cache upload/download; fresh public export every scenario"
+  },
+  "production_independent_repeat": {
+    "scope": "one paired full production cold build on the same runner, identical source archives; network and CI deployment excluded; candidate uses actual parallel production entry point",
+    "baseline_commit": "81a90dfed9fcadbc422eebbb2ec3755f714e4a99",
+    "source_sha256": "18bcfffb78a3d3d00b2d54280aa9569bceb712dd251e4cf1b0214f03c392df66",
+    "examples_sha256": "0c27a0f4e78d48dc5951664859caf95e7ed8ac51f764497b86305f94e0d89d20",
+    "python": "3.12.16 (main, Oct 26 2026, 02:48:44) [GCC 15.2.0]",
+    "equivalent": true,
+    "different": [],
+    "runs": {
+      "baseline": {
+        "phase_seconds": {
+          "master_build": 22.871,
+          "examples_build": 9.266,
+          "tomoshi_total": 16.011,
+          "examples_and_tomoshi_wall": 16.125,
+          "public_export_excluding_tomoshi": 15.337,
+          "seal": 4.322,
+          "cold_build_total": 58.656,
+          "cache_check_median": 0.277
+        },
+        "workers": 2,
+        "cache_check_runs_seconds": [
+          0.278,
+          0.275,
+          0.277
+        ],
+        "layer_reuse": {
+          "master": false,
+          "examples": false,
+          "chinese": false
+        },
+        "peak_process_rss_including_validation_mib": 322.73,
+        "peak_child_rss_mib": 249.13,
+        "sqlite_source_id": "2024-08-13 09:16:08 c9c2ab54ba1f5f46360f1b4f35d849cd3f080e6fc2b6c60e91b16c63f69aalt1",
+        "public_summary": {
+          "created": "2026-12-07",
+          "snapshot": "18bcfffb78a3d3d00b2d54280aa9569bceb712dd251e4cf1b0214f03c392df66",
+          "entries": 219427,
+          "version": "834854b66761feeff3bc",
+          "files": 1351,
+          "bytes": 351643141
+        }
+      },
+      "candidate": {
+        "phase_seconds": {
+          "master_build": 22.758,
+          "examples_build": 9.336,
+          "tomoshi_total": 15.956,
+          "examples_and_tomoshi_wall": 16.071,
+          "public_export_excluding_tomoshi": 15.249,
+          "seal": 4.332,
+          "cold_build_total": 58.41,
+          "cache_check_median": 0.278
+        },
+        "workers": 2,
+        "cache_check_runs_seconds": [
+          0.278,
+          0.277,
+          0.284
+        ],
+        "layer_reuse": {
+          "master": false,
+          "examples": false,
+          "chinese": false
+        },
+        "peak_process_rss_including_validation_mib": 323.47,
+        "peak_child_rss_mib": 246.29,
+        "sqlite_source_id": "2024-08-13 09:16:08 c9c2ab54ba1f5f46360f1b4f35d849cd3f080e6fc2b6c60e91b16c63f69aalt1",
+        "public_summary": {
+          "created": "2026-12-07",
+          "snapshot": "18bcfffb78a3d3d00b2d54280aa9569bceb712dd251e4cf1b0214f03c392df66",
+          "entries": 219427,
+          "version": "834854b66761feeff3bc",
+          "files": 1351,
+          "bytes": 351643141
+        }
+      }
+    },
+    "reduction_percent": {
+      "master_build": 0.49,
+      "examples_build": -0.76,
+      "tomoshi_total": 0.34,
+      "examples_and_tomoshi_wall": 0.33,
+      "public_export_excluding_tomoshi": 0.57,
+      "seal": -0.23,
+      "cold_build_total": 0.42,
+      "cache_check_median": -0.36
+    },
+    "public_file_count": 1351,
+    "master": {
+      "schema_sha256": "d404e05c66ef53d312bfe2bac34e023a744ec9af31a867b6d8a30f50b846c9ac",
+      "tables": {
+        "annotations": {
+          "rows": 583165,
+          "sha256": "d0a34dbf010d7f994fef1cdb70a12130c6d34659e76153c12aa52427e36f809f"
+        },
+        "entity_codes": {
+          "rows": 266,
+          "sha256": "e83cf91abcc6c8ac00458c7e1cb58d2c98243ac0ae5f2df21519ae14c403aaca"
+        },
+        "entries": {
+          "rows": 219427,
+          "sha256": "c4c3824e648b2a93b48ad4a410e57142057d3b08ec50e48b3bf9adb72d36d0eb"
+        },
+        "forms": {
+          "rows": 234269,
+          "sha256": "d437cf0e69565e596e2e30725baf003255c86042b6b9ecefd06098f3ee98940a"
+        },
+        "glosses": {
+          "rows": 1462231,
+          "sha256": "edd94eb3f3e2b674ad694855c36623b6c732b04fa5d02aec7dede7ce5a9a581f"
+        },
+        "metadata": {
+          "rows": 6,
+          "sha256": "775f64b64bdeb99f67561746c1f9f171c492584032f6a3ee460c9eef87f8c157"
+        },
+        "readings": {
+          "rows": 266493,
+          "sha256": "ddaea37422480f9dc88980d67cda3d846681211d10df2d885c02ccbdd9abdb39"
+        },
+        "search_pairs": {
+          "rows": 516989,
+          "sha256": "5b58aaa794f8045ee2a3d3064b330ae9acbecafd5f7aca303aac1ebb2a3f2b1d"
+        },
+        "senses": {
+          "rows": 680123,
+          "sha256": "07624e63fa3a5d1cf9362157fbf90194b847eebff6a7459bb548147cc19efc2a"
+        },
+        "xrefs": {
+          "rows": 38379,
+          "sha256": "d8089fa0c6b36878ee07d85e1eddd2588ffeea3287d656a18818c6774ed162ab"
+        }
+      }
+    },
+    "examples": {
+      "schema_sha256": "2e8d5c6cd6dc8bd83e600b6dc1ab353eae58b55a642540bb0be996fdc860bb33",
+      "tables": {
+        "examples": {
+          "rows": 29399,
+          "sha256": "af6106f432eee9d6ee124eb3dce17a95f6d4e7349e6354d88771bbc52467c694"
+        },
+        "metadata": {
+          "rows": 5,
+          "sha256": "1e15c3996e66aa87cffd55e00f75ddcf747c6a1350bf903400148c809f7a5bf6"
+        },
+        "sense_examples": {
+          "rows": 36016,
+          "sha256": "74234ebfd5799870f08d51cfb5e8d9323cbfeb84f8d89e449b83666c178f63a2"
+        }
+      }
+    },
+    "chinese_sidecar": {
+      "schema_sha256": "fcecf502b6b37119d84fda4cfa6b9322672791258e8b315ad246dba1ec70af2a",
+      "tables": {
+        "entry_links": {
+          "rows": 217506,
+          "sha256": "818e8bec056ee313261bff664011ade771fc36076b36d363f869c80de9cf8c8b"
+        },
+        "metadata": {
+          "rows": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "note_links": {
+          "rows": 77527,
+          "sha256": "40e7ed0c4dbe53ca153763c4877593de9e00cea467e93bccf7e0249d067eb4f7"
+        },
+        "notes": {
+          "rows": 60846,
+          "sha256": "975865ca0314c0d67b9a578f02862a2afd09b1e8779d247ee7572642b07f28c7"
+        },
+        "public_levels": {
+          "rows": 7777,
+          "sha256": "b350ed2c61576376d63818af83aa163668dccbc5822071ce846dbb71a35e60d0"
+        },
+        "source_tables": {
+          "rows": 7,
+          "sha256": "69d0c94ab24e20db8d5003c8db2560aababd0b11c6ed9f93805a2e98b5771388"
+        },
+        "translations": {
+          "rows": 251699,
+          "sha256": "883e52501c76a4e08f51d745bd95dd97f3ca546310dd14f75be14db62493e27d"
+        }
+      }
+    },
+    "translation_statuses": {
+      "entry_links": {
+        "id_and_form": 217464,
+        "identity_conflict": 20,
+        "missing_entry": 22
+      },
+      "sense_statuses": {
+        "aligned_candidate": 248523,
+        "restricted_review": 1635,
+        "unmatched": 1495,
+        "ambiguous": 2,
+        "identity_conflict": 22,
+        "missing_entry": 22
+      }
+    },
+    "note_statuses": {
+      "counts": {
+        "zh_variant_note": 35610,
+        "word_relations_analysis": 14397,
+        "verb_pairs_note": 929,
+        "cn_contrast": 9910
+      },
+      "links": {
+        "zh_variant_note": 35603,
+        "word_relations_analysis": 14397,
+        "verb_pairs_note": 929,
+        "cn_contrast": 26494
+      }
+    },
+    "layer_cache_scenarios": {
+      "seed": {
+        "phase_seconds": {
+          "master_build": 22.847,
+          "examples_build": 9.232,
+          "tomoshi_total": 16.961,
+          "examples_and_tomoshi_wall": 17.08,
+          "public_export_excluding_tomoshi": 14.852,
+          "seal": 4.271,
+          "cold_build_total": 59.7,
+          "cache_check_median": 0.276
+        },
+        "workers": 2,
+        "cache_check_runs_seconds": [
+          0.28,
+          0.276,
+          0.276
+        ],
+        "layer_reuse": {
+          "master": false,
+          "examples": false,
+          "chinese": false
+        },
+        "peak_process_rss_including_validation_mib": 324,
+        "peak_child_rss_mib": 246.43,
+        "sqlite_source_id": "2024-08-13 09:16:08 c9c2ab54ba1f5f46360f1b4f35d849cd3f080e6fc2b6c60e91b16c63f69aalt1",
+        "public_summary": {
+          "created": "2026-12-07",
+          "snapshot": "18bcfffb78a3d3d00b2d54280aa9569bceb712dd251e4cf1b0214f03c392df66",
+          "entries": 219427,
+          "version": "834854b66761feeff3bc",
+          "files": 1351,
+          "bytes": 351643141
+        }
+      },
+      "warm": {
+        "phase_seconds": {
+          "master_build": 3.319,
+          "examples_build": 0.162,
+          "tomoshi_total": 0.897,
+          "examples_and_tomoshi_wall": 1.019,
+          "public_export_excluding_tomoshi": 14.868,
+          "seal": 4.334,
+          "cold_build_total": 24.191,
+          "cache_check_median": 0.275
+        },
+        "workers": 2,
+        "cache_check_runs_seconds": [
+          0.277,
+          0.273,
+          0.275
+        ],
+        "layer_reuse": {
+          "master": true,
+          "examples": true,
+          "chinese": true
+        },
+        "peak_process_rss_including_validation_mib": 318.8,
+        "peak_child_rss_mib": 246.41,
+        "sqlite_source_id": "2024-08-13 09:16:08 c9c2ab54ba1f5f46360f1b4f35d849cd3f080e6fc2b6c60e91b16c63f69aalt1",
+        "public_summary": {
+          "created": "2026-12-07",
+          "snapshot": "18bcfffb78a3d3d00b2d54280aa9569bceb712dd251e4cf1b0214f03c392df66",
+          "entries": 219427,
+          "version": "834854b66761feeff3bc",
+          "files": 1351,
+          "bytes": 351643141
+        }
+      },
+      "partial": {
+        "phase_seconds": {
+          "master_build": 3.381,
+          "examples_build": 9.151,
+          "tomoshi_total": 0.901,
+          "examples_and_tomoshi_wall": 9.171,
+          "public_export_excluding_tomoshi": 14.95,
+          "seal": 4.289,
+          "cold_build_total": 32.44,
+          "cache_check_median": 0.278
+        },
+        "workers": 2,
+        "cache_check_runs_seconds": [
+          0.278,
+          0.276,
+          0.278
+        ],
+        "layer_reuse": {
+          "master": true,
+          "examples": false,
+          "chinese": true
+        },
+        "peak_process_rss_including_validation_mib": 322.35,
+        "peak_child_rss_mib": 246.56,
+        "sqlite_source_id": "2024-08-13 09:16:08 c9c2ab54ba1f5f46360f1b4f35d849cd3f080e6fc2b6c60e91b16c63f69aalt1",
+        "public_summary": {
+          "created": "2026-12-07",
+          "snapshot": "18bcfffb78a3d3d00b2d54280aa9569bceb712dd251e4cf1b0214f03c392df66",
+          "entries": 219427,
+          "version": "834854b66761feeff3bc",
+          "files": 1351,
+          "bytes": 351643141
+        }
+      }
+    },
+    "layer_cache_bytes": {
+      "master": 391332858,
+      "examples": 22283454,
+      "chinese": 157501235
+    },
+    "layer_cache_reduction_percent": {
+      "seed": -2.21,
+      "warm": 58.58,
+      "partial": 44.46
+    },
+    "layer_cache_scope": "local content-addressed layers on same runner; includes hashing and SQLite checks; excludes Actions remote cache upload/download; fresh public export every scenario"
+  },
+  "browser_reports": [
+    {
+      "scope": "actual public entry and search shard serialization; not end-to-end raw SQLite export",
+      "equal_bytes": true,
+      "baseline": {
+        "records": 736416,
+        "files": 1280,
+        "seconds": 13.014,
+        "peak_rss_mib": 1428.16,
+        "source_byte_matches": 1280
+      },
+      "stream": {
+        "records": 736416,
+        "files": 1280,
+        "seconds": 8.801,
+        "peak_rss_mib": 38.33,
+        "source_byte_matches": 1280
+      }
+    },
+    {
+      "scope": "synthetic JMdict NG SQLite build, profiled; no Rust implementation timed",
+      "entries": 20000,
+      "counts": {
+        "entries": 20000,
+        "forms": 20000,
+        "readings": 20000,
+        "senses": 20000,
+        "glosses": 40000,
+        "annotations": 20000,
+        "xrefs": 0,
+        "search_pairs": 40000,
+        "entity_codes": 0
+      },
+      "elapsed_seconds": 1.294,
+      "profiled_self_seconds": 1.294,
+      "sqlite_native_self_seconds": 0.483,
+      "sqlite_native_share": 0.3732,
+      "peak_rss_mib": 40.11,
+      "top": [
+        {
+          "function": "insert",
+          "calls": 20000,
+          "self_seconds": 0.4943
+        },
+        {
+          "function": "<method 'executemany' of 'sqlite3.Connection' objects>",
+          "calls": 68,
+          "self_seconds": 0.2091
+        },
+        {
+          "function": "<method 'executescript' of 'sqlite3.Connection' objects>",
+          "calls": 2,
+          "self_seconds": 0.1102
+        },
+        {
+          "function": "<built-in method _sqlite3.connect>",
+          "calls": 1,
+          "self_seconds": 0.0826
+        },
+        {
+          "function": "<method 'execute' of 'sqlite3.Connection' objects>",
+          "calls": 12,
+          "self_seconds": 0.0807
+        },
+        {
+          "function": "entry_events",
+          "calls": 40003,
+          "self_seconds": 0.0645
+        },
+        {
+          "function": "add_entry_groups",
+          "calls": 20000,
+          "self_seconds": 0.0394
+        },
+        {
+          "function": "parse_source",
+          "calls": 1,
+          "self_seconds": 0.0376
+        },
+        {
+          "function": "<method 'translate' of 'str' objects>",
+          "calls": 40000,
+          "self_seconds": 0.0345
+        },
+        {
+          "function": "norm",
+          "calls": 40000,
+          "self_seconds": 0.0204
+        },
+        {
+          "function": "<method 'append' of 'list' objects>",
+          "calls": 140008,
+          "self_seconds": 0.0195
+        },
+        {
+          "function": "<method 'extend' of 'list' objects>",
+          "calls": 140005,
+          "self_seconds": 0.0162
+        }
+      ],
+      "recommendation": "Defer Rust rewrite until an actual full-source profile and an equivalent Rust implementation demonstrate net benefit; SQLite native work is not removed by changing host language."
+    },
+    {
+      "scope": "real Chromium UI against identical verified public catalog on localhost; not WAN performance",
+      "equivalent": true,
+      "iterations": 3,
+      "summary": {
+        "baseline": {
+          "entryJsBytes": 221268,
+          "entryJsGzipBytes": 70831,
+          "median": {
+            "cold": 148.27,
+            "warm": 88.42,
+            "all": 197.29,
+            "filtered": 56.83,
+            "next": 66.31,
+            "detail": 66.21,
+            "review": 69.12,
+            "longTasks": 0,
+            "longTaskMs": 0,
+            "catalogRequests": 4
+          },
+          "runs": [
+            {
+              "cold": 155.5,
+              "warm": 86.59,
+              "all": 195.38,
+              "filtered": 55.82,
+              "next": 66.31,
+              "detail": 66.78,
+              "review": 68.65,
+              "longTasks": 0,
+              "longTaskMs": 0,
+              "catalogRequests": 4
+            },
+            {
+              "cold": 148.27,
+              "warm": 88.42,
+              "all": 197.93,
+              "filtered": 56.9,
+              "next": 82.14,
+              "detail": 64.22,
+              "review": 70.96,
+              "longTasks": 0,
+              "longTaskMs": 0,
+              "catalogRequests": 4
+            },
+            {
+              "cold": 146.47,
+              "warm": 88.97,
+              "all": 197.29,
+              "filtered": 56.83,
+              "next": 64.11,
+              "detail": 66.21,
+              "review": 69.12,
+              "longTasks": 0,
+              "longTaskMs": 0,
+              "catalogRequests": 4
+            }
+          ]
+        },
+        "candidate": {
+          "entryJsBytes": 226494,
+          "entryJsGzipBytes": 72641,
+          "median": {
+            "cold": 146.25,
+            "warm": 86.15,
+            "all": 197.79,
+            "filtered": 55.67,
+            "next": 64.42,
+            "detail": 63.38,
+            "review": 67.05,
+            "longTasks": 0,
+            "longTaskMs": 0,
+            "catalogRequests": 6
+          },
+          "runs": [
+            {
+              "cold": 146.01,
+              "warm": 86.48,
+              "all": 198.37,
+              "filtered": 55.67,
+              "next": 68.58,
+              "detail": 63.38,
+              "review": 64.79,
+              "longTasks": 0,
+              "longTaskMs": 0,
+              "catalogRequests": 6
+            },
+            {
+              "cold": 146.25,
+              "warm": 86.15,
+              "all": 197.79,
+              "filtered": 55.59,
+              "next": 64.37,
+              "detail": 63.38,
+              "review": 67.05,
+              "longTasks": 0,
+              "longTaskMs": 0,
+              "catalogRequests": 6
+            },
+            {
+              "cold": 148.98,
+              "warm": 83.55,
+              "all": 195.9,
+              "filtered": 56.42,
+              "next": 64.42,
+              "detail": 64.31,
+              "review": 67.18,
+              "longTasks": 0,
+              "longTaskMs": 0,
+              "catalogRequests": 6
+            }
+          ]
+        }
+      },
+      "stress": {
+        "rapid_filter_changes": 60,
+        "final_results_equal": true,
+        "corrupted_shards_rejected": 1,
+        "page_errors": 0
+      }
+    }
+  ],
+  "sdk_historical_reports": [
+    {
+      "schema": 1,
+      "source": {
+        "snapshot": "18bcfffb78a3d3d00b2d54280aa9569bceb712dd251e4cf1b0214f03c392df66",
+        "version": "834854b66761feeff3bc"
+      },
+      "occurrences": 4125,
+      "distinctQueries": 1515,
+      "referenceChecks": 1230,
+      "lexicalCases": 294,
+      "repetitions": 3,
+      "matchedOutputs": true,
+      "environment": {
+        "node": "v24.22.3",
+        "platform": "linux",
+        "arch": "x64"
+      },
+      "metrics": {
+        "batch": {
+          "baseline": {
+            "medianMs": 4849.59,
+            "requests": 1414,
+            "bytes": 348599140,
+            "allMs": [
+              5200.41,
+              4812.64,
+              4849.59
+            ]
+          },
+          "optimized": {
+            "medianMs": 3549.7,
+            "requests": 930,
+            "bytes": 212040016,
+            "allMs": [
+              3549.7,
+              3519,
+              3583.31
+            ]
+          }
+        },
+        "warm": {
+          "baseline": {
+            "medianMs": 275.96,
+            "requests": 0,
+            "bytes": 0,
+            "allMs": [
+              283.55,
+              272.61,
+              275.96
+            ]
+          },
+          "optimized": {
+            "medianMs": 0.42,
+            "requests": 0,
+            "bytes": 0,
+            "allMs": [
+              0.42,
+              0.4,
+              0.53
+            ]
+          }
+        },
+        "references": {
+          "baseline": {
+            "medianMs": 2421.82,
+            "requests": 480,
+            "bytes": 226445124,
+            "allMs": [
+              2478.63,
+              2386.22,
+              2421.82
+            ]
+          },
+          "optimized": {
+            "medianMs": 2509.4,
+            "requests": 480,
+            "bytes": 226445124,
+            "allMs": [
+              2514.58,
+              2439.97,
+              2509.4
+            ]
+          }
+        },
+        "lexical": {
+          "baseline": {
+            "medianMs": 2922.49,
+            "requests": 626,
+            "bytes": 213051030,
+            "allMs": [
+              3124.29,
+              2922.49,
+              2917.09
+            ]
+          },
+          "optimized": {
+            "medianMs": 2800.51,
+            "requests": 626,
+            "bytes": 213051030,
+            "allMs": [
+              2789.26,
+              2800.51,
+              2844.94
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "sdk_historical_workflow": "success",
+  "notes": [
+    "SDK prefix prototype is not deployed.",
+    "Local fake IndexedDB timings are not real browser disk I/O. First and unchanged imports are different workloads, not a paired baseline.",
+    "Both production pairs pass all DB and public file fingerprints; the cold-build timing differs by runner; report all paired results.",
+    "No network/CDN latency inference from localhost measurements. The verified site adds two catalog requests.",
+    "Archived structured JSON parsed from successful CI logs; SDK historical workflow status also verified. Raw reports remain available in Actions artifacts."
+  ]
+}
