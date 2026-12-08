@@ -1,9 +1,21 @@
-"""Entry-level Chinese references. Never assign an unresolved source sense to a master sense."""
-import json
+"""Chinese references with explicit, review-only sense placement evidence."""
+import json,re
 from collections import defaultdict
+try:
+    from .chinese_sense_match import METHODS, normalize_gloss, normalize_notes
+except ImportError:
+    from chinese_sense_match import METHODS, normalize_gloss, normalize_notes
 
 FILENAME='chinese-references.json'
 STATUSES=('unmatched','ambiguous','restricted_review')
+DIALECT=re.compile(r'^&(bra|hob|ksb|ktb|kyb|kyu|nab|osb|rkb|thb|tsb|tsug);$')
+
+def matching_contexts(master,eid):
+    result=defaultdict(lambda:{'notes':[],'dial':[],'restrictions':[]})
+    for no,tag,value in master.execute("SELECT ordinal,tag,value FROM annotations WHERE ent_seq=? AND scope='sense' AND tag IN ('s_inf','dial','stagk','stagr') ORDER BY ordinal,rowid",(eid,)):
+        if tag in ('stagk','stagr'):result[no]['restrictions'].append({'type':tag,'value':value})
+        else:result[no]['notes' if tag=='s_inf' else 'dial'].append(value)
+    return dict(result)
 
 def collect(db,master=None,source=None):
     if (master is None)!=(source is None):raise ValueError('candidate matching requires both sources')
@@ -31,7 +43,6 @@ def collect(db,master=None,source=None):
             from chinese_sense_match import proposals
         codes={'&'+k+';':v for k,v in master.execute('SELECT code,description FROM entity_codes')}
         for eid,refs in groups.items():
-            if not any(r['status']=='unmatched' for r in refs):continue
             sid=str(eid)
             raw=source.execute('SELECT data FROM entries WHERE id=?',(sid,)).fetchone()
             if raw is None:raise ValueError('missing candidate source')
@@ -42,13 +53,17 @@ def collect(db,master=None,source=None):
             senses=[];pos=[]
             for s in data['senses']:
                 sig,pos=ch.source_signature(s,pos);senses.append((s,sig))
-            found=proposals(senses,ch.master_signatures(master,eid,codes),previous)
+            found=proposals(senses,ch.master_signatures(master,eid,codes),previous,
+                contexts=matching_contexts(master,eid),source_entry=data,
+                master_pairs=master.execute('SELECT form,reading FROM search_pairs WHERE ent_seq=?',(eid,)).fetchall())
             for ref in refs:
                 p=found.get(ref['sourceSense'])
                 if p is None:continue
                 shared=sorted(set(p.get('sharedGlosses',p['sourceGlosses'])))
                 if len(shared)<(2 if p['tier']=='overlap_review' else 1):continue
                 ref['candidate']={'sense':p['target'],'method':p['tier'],'sharedGlosses':shared}
+                for key in ('restrictions','sourcePairs','sharedNotes'):
+                    if key in p:ref['candidate'][key]=p[key]
     return [{'id':eid,'references':refs} for eid,refs in groups.items()]
 
 def validate(rows):
@@ -68,10 +83,50 @@ def validate(rows):
             if not isinstance(texts,list) or not texts or not all(isinstance(t,str) and t.strip() for t in texts):raise ValueError('invalid Chinese reference gloss')
             if 'candidate' in ref:
                 c=ref['candidate']
-                if ref['status']!='unmatched' or not isinstance(c,dict) or set(c)!={'sense','method','sharedGlosses'}:raise ValueError('invalid Chinese candidate fields')
+                if not isinstance(c,dict) or not {'sense','method','sharedGlosses'}<=set(c):raise ValueError('invalid Chinese candidate fields')
                 target,method,shared=c['sense'],c['method'],c['sharedGlosses']
-                if type(target) is not int or target<=0 or target in targets or method not in ('normalized_equal','overlap_review'):raise ValueError('invalid Chinese candidate target')
-                if not isinstance(shared,list) or not all(isinstance(t,str) and t.strip() for t in shared) or shared!=sorted(set(shared)) or len(shared)<(2 if method=='overlap_review' else 1):raise ValueError('invalid Chinese candidate evidence')
+                if type(target) is not int or target<=0 or target in targets or not isinstance(method,str) or method not in METHODS:raise ValueError('invalid Chinese candidate target')
+                extra={'restrictions','sourcePairs'} if method=='restricted_exact' else {'sharedNotes'} if method=='notes_equal' else set()
+                valid_status=('restricted_review','unmatched') if method=='restricted_exact' else ('ambiguous',) if method=='notes_equal' else ('unmatched',)
+                if set(c)!={'sense','method','sharedGlosses'}|extra or ref['status'] not in valid_status:raise ValueError('invalid Chinese candidate fields')
+                if not normalized_strings(shared) or len(shared)<(2 if method=='overlap_review' else 1):raise ValueError('invalid Chinese candidate evidence')
+                if method=='notes_equal' and not normalized_strings(c['sharedNotes']):raise ValueError('invalid Chinese candidate notes')
+                if method=='restricted_exact' and not valid_scope(c):raise ValueError('invalid Chinese candidate restrictions')
                 targets.add(target)
             last=sense
     return ids
+
+def normalized_strings(values):
+    return (isinstance(values,list) and bool(values) and
+            all(isinstance(t,str) and t and t==normalize_gloss(t) for t in values) and
+            values==sorted(set(values)))
+
+def valid_scope(candidate):
+    restrictions,pairs=candidate.get('restrictions'),candidate.get('sourcePairs')
+    if not isinstance(restrictions,list) or not restrictions or not isinstance(pairs,list) or not pairs:return False
+    if any(not isinstance(r,dict) or set(r)!={'type','value'} or r['type'] not in ('stagk','stagr') or not isinstance(r['value'],str) or not r['value'].strip() for r in restrictions):return False
+    if len({(r['type'],r['value']) for r in restrictions})!=len(restrictions):return False
+    if any(not isinstance(p,dict) or set(p)!={'form','reading'} or any(not isinstance(p[k],str) or not p[k].strip() for k in ('form','reading')) for p in pairs):return False
+    actual=[(p['form'],p['reading']) for p in pairs]
+    if actual!=sorted(set(actual)):return False
+    forms={r['value'] for r in restrictions if r['type']=='stagk'}
+    readings={r['value'] for r in restrictions if r['type']=='stagr'}
+    return (all((not forms or f in forms) and (not readings or r in readings) for f,r in actual) and
+            forms<={f for f,_ in actual} and readings<={r for _,r in actual})
+
+def candidate_fits_entry(candidate,sense,entry):
+    """Validate published scope against the actual target, independent of UI."""
+    english={normalize_gloss(g.get('text','')) for g in sense.get('glosses',[]) if g.get('lang')=='eng' and g.get('text','').strip()}
+    if not english or not set(candidate['sharedGlosses'])<=english:return False
+    if candidate['method'] in ('normalized_equal','metadata_review','restricted_exact','notes_equal') and set(candidate['sharedGlosses'])!=english:return False
+    if any(DIALECT.fullmatch(note) for note in sense.get('notes',[])):return False
+    if candidate['method']=='restricted_exact':
+        if not valid_scope(candidate) or candidate['restrictions']!=sense.get('restrictions',[]):return False
+        known={(p['form'],p['reading']) for p in entry.get('pairs',[])}
+        return all((p['form'],p['reading']) in known for p in candidate['sourcePairs'])
+    if sense.get('restrictions'):return False
+    if candidate['method']=='notes_equal':
+        # All entity-coded annotations are separate from the usage-note proof.
+        notes=[s for s in sense.get('notes',[]) if not (s.startswith('&') and s.endswith(';'))]
+        return normalize_notes(notes)==tuple(candidate['sharedNotes'])
+    return True

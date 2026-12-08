@@ -1,10 +1,11 @@
 """Paired production cold-build comparison on the same pinned source inputs.
-All rows, schemas and public bytes match after independently verified, exactly
-registered Chinese revisions are reversed in a separate comparison copy.
+All rows, schemas and public bytes match after independently verified Chinese
+revisions and candidate-policy changes are reversed in a comparison copy.
 """
 import argparse, hashlib, json, resource, shutil, statistics, subprocess, sys, time
 from pathlib import Path
 from chinese_correction_audit import CorrectionAudit
+from chinese_matching_audit import MatchingAudit,LEGACY,CURRENT
 
 BASELINE='a2e4f96befb3c9918cda204f42cfcbfebc776d61'
 SOURCE_SHA='18bcfffb78a3d3d00b2d54280aa9569bceb712dd251e4cf1b0214f03c392df66'
@@ -30,7 +31,13 @@ def validate_db(db):
         raise ValueError('database integrity failed')
     return fingerprint(db)
 
-def single(repo,source,tomoshi,work,producer,layer_cache=None):
+def candidate_summary(rows):
+    candidates=[(row['id'],ref['sourceSense'],ref['candidate']) for row in rows for ref in row['references'] if 'candidate' in ref]
+    return {'count':len(candidates),'entries':len({r[0] for r in candidates}),
+            'sha256':hashlib.sha256(encode(candidates)).hexdigest(),
+            'sample':next((p for eid,i,p in candidates if eid==1400800 and i==0),None)}
+
+def single(repo,source,tomoshi,work,producer,layer_cache=None,matching_policy=CURRENT):
     sys.path.insert(0,str(repo.resolve()))
     from scripts import vocab,examples,catalog,public_catalog
     from contextlib import closing
@@ -44,8 +51,9 @@ def single(repo,source,tomoshi,work,producer,layer_cache=None):
         from scripts import production_build
         expected_references=None
         reference_only=None
+        matching_audit=None
         def observe(m,x,z):
-            nonlocal expected_references,reference_only
+            nonlocal expected_references,reference_only,matching_audit
             for name,path in [('master',m),('examples',x),('chinese_sidecar',z)]:
                 with closing(sqlite3.connect(path)) as db:evidence[name]=validate_db(db)
             if correction_audit is not None:
@@ -56,6 +64,7 @@ def single(repo,source,tomoshi,work,producer,layer_cache=None):
             # Independently reconstruct the allowed entry-level references
             # from the verified sidecar, not from the exporter's collector.
             if (repo/'scripts'/'chinese_references.py').is_file():
+                matching_audit=MatchingAudit(m,tomoshi,z,matching_policy)
                 grouped={}
                 with closing(sqlite3.connect(z)) as db:
                     for eid,sid,method,no,master_sense,status,raw,review_status in db.execute("SELECT l.ent_seq,l.source_id,l.method,t.source_sense,t.master_sense,t.status,t.glosses_json,t.review_status FROM translations t JOIN entry_links l USING(source_id) ORDER BY l.ent_seq,t.source_sense"):
@@ -83,15 +92,8 @@ def single(repo,source,tomoshi,work,producer,layer_cache=None):
             evidence['chinese_references']={'count':len(actual),'reference_only':reference_only,
                  'sha256':hashlib.sha256(encode(stripped)).hexdigest(),'sample':next(r for r in stripped if r['id']==1400800)}
             if 'chineseCandidateCount' in manifest:
-                candidates=[(row['id'],ref['sourceSense'],ref['candidate']) for row in actual for ref in row['references'] if 'candidate' in ref]
-                # The independently run frozen-source audit found 174 proposals
-                # across 168 entries; none were automatically aligned.
-                if len(candidates)!=manifest['chineseCandidateCount'] or len(candidates)!=174 or len({r[0] for r in candidates})!=168:
-                    raise ValueError('candidate count differs from frozen independent audit')
-                sample=next((p for eid,i,p in candidates if eid==1400800 and i==0),None)
-                if sample!={'sense':1,'method':'overlap_review','sharedGlosses':['mutually','together']}:
-                    raise ValueError('相 candidate differs from audit')
-                evidence['chinese_candidates']={'count':len(candidates),'entries':len({r[0] for r in candidates}),'sha256':hashlib.sha256(encode(candidates)).hexdigest(),'sample':sample}
+                evidence['chinese_matching']=matching_audit.verify(actual,manifest['chineseCandidateCount'])
+                evidence['chinese_candidates']=candidate_summary(actual)
         if 'chineseSupplementCount' in manifest:
             rows=json.loads((output/manifest['version']/'chinese-supplements.json').read_text())
             if len(rows)!=manifest['chineseSupplementCount'] or len({r['id'] for r in rows})!=manifest['chineseSupplementEntryCount']:raise ValueError('supplement counts differ')
@@ -118,6 +120,22 @@ def single(repo,source,tomoshi,work,producer,layer_cache=None):
                     evidence['chinese_references_normalized']={**evidence['chinese_references'],
                         'sha256':hashlib.sha256(encode(stripped)).hexdigest(),'sample':next(r for r in stripped if r['id']==1400800)}
                 else:evidence['chinese_references_normalized']=evidence['chinese_references']
+        if 'chinese_matching' in evidence:
+            # Correction verification keeps its own proof and actual evidence.
+            # Compose only the already verified candidate-field reversal with
+            # its restored references; every other public byte stays compared.
+            corrected=correction_audit.normalized_references if correction_audit is not None else None
+            restored=matching_audit.restore_candidates(corrected if corrected is not None else actual)
+            files=dict(evidence.get('public_files_normalized',inventory['files']))
+            reference_path=manifest['version']+'/chinese-references.json'
+            raw=encode(restored)
+            files[reference_path]={'bytes':len(raw),'sha256':hashlib.sha256(raw).hexdigest()}
+            evidence['public_files_normalized']=files
+            evidence['chinese_candidates_normalized']=candidate_summary(restored)
+            stripped=[{'id':row['id'],'references':[{k:v for k,v in ref.items() if k!='candidate'} for ref in row['references']]} for row in restored]
+            evidence['chinese_references_normalized']={**evidence['chinese_references'],
+                'sha256':hashlib.sha256(encode(stripped)).hexdigest(),'sample':next(r for r in stripped if r['id']==1400800)}
+            evidence['chinese_matching']['normalized_references_sha256']=files[reference_path]['sha256']
         checks=[]
         for _ in range(3):
             t=time.perf_counter()
@@ -179,9 +197,9 @@ def single(repo,source,tomoshi,work,producer,layer_cache=None):
             'sqlite_source_id':sqlite3.connect(':memory:').execute('select sqlite_source_id()').fetchone()[0],
             'public_summary':seal,'evidence':evidence}
 
-def invoke(root,source,tomoshi,work,producer,layer_cache=None,retain_public=None):
+def invoke(root,source,tomoshi,work,producer,layer_cache=None,retain_public=None,matching_policy=CURRENT):
     path=work.with_suffix('.result.json')
-    args=[sys.executable,__file__,'--single',str(root),str(source),str(tomoshi),str(work),producer,str(path)]
+    args=[sys.executable,__file__,'--single',str(root),str(source),str(tomoshi),str(work),producer,str(path),matching_policy]
     if layer_cache is not None:args.append(str(layer_cache))
     subprocess.run(args,check=True)
     result=json.loads(path.read_text());path.unlink()
@@ -196,15 +214,17 @@ def comparison_evidence(evidence):
     result=dict(evidence)
     for actual,normalized in [('chinese_sidecar','chinese_sidecar_normalized'),
                               ('public_files','public_files_normalized'),
-                              ('chinese_references','chinese_references_normalized')]:
+                              ('chinese_references','chinese_references_normalized'),
+                              ('chinese_candidates','chinese_candidates_normalized')]:
         if normalized in result:result[actual]=result.pop(normalized)
     result.pop('chinese_corrections',None)
+    result.pop('chinese_matching',None)
     return result
 
 def main():
     if len(sys.argv)>1 and sys.argv[1]=='--single':
-        _,_,root,source,tomoshi,work,producer,out,*cache=sys.argv
-        r=single(Path(root),Path(source),Path(tomoshi),Path(work),producer,Path(cache[0]) if cache else None)
+        _,_,root,source,tomoshi,work,producer,out,matching_policy,*cache=sys.argv
+        r=single(Path(root),Path(source),Path(tomoshi),Path(work),producer,Path(cache[0]) if cache else None,matching_policy)
         Path(out).write_text(json.dumps(r,ensure_ascii=False))
         print('Completed',root,json.dumps(r['phase_seconds']),flush=True)
         return
@@ -219,7 +239,7 @@ def main():
             if hashlib.file_digest(f,'sha256').hexdigest()!=expected:raise ValueError('unexpected frozen source: '+name)
     results={}
     for mode,root,producer in [('baseline',a.baseline,a.baseline_producer),('candidate',a.candidate,a.candidate_producer)]:
-        results[mode]=invoke(root.resolve(),a.source.resolve(),a.tomoshi.resolve(),(a.work/mode).resolve(),producer,retain_public=a.retain_candidate if mode=='candidate' else None)
+        results[mode]=invoke(root.resolve(),a.source.resolve(),a.tomoshi.resolve(),(a.work/mode).resolve(),producer,retain_public=a.retain_candidate if mode=='candidate' else None,matching_policy=LEGACY if mode=='baseline' else CURRENT)
     reference=results['baseline'].pop('evidence');candidate=results['candidate'].pop('evidence')
     # Preserve actual evidence and independently verified comparison copies.
     # Every unregistered row/schema/file change remains an equivalence failure.
@@ -237,13 +257,14 @@ def main():
     candidate_extension='chinese_candidates' not in reference and 'chinese_candidates' in candidate
     supplement_extension='chinese_supplements' not in reference and 'chinese_supplements' in candidate
     correction_extension='chinese_corrections' in candidate or 'chinese_corrections' in reference
-    left,right=(core(reference),core(candidate)) if extension or candidate_extension or supplement_extension or correction_extension else (reference_comparison,candidate_comparison)
+    matching_extension='chinese_matching' in candidate or 'chinese_matching' in reference
+    left,right=(core(reference),core(candidate)) if extension or candidate_extension or supplement_extension or correction_extension or matching_extension else (reference_comparison,candidate_comparison)
     if supplement_extension:
         for k in ('chinese_references','chinese_candidates'):
             if reference_comparison.get(k)!=candidate_comparison.get(k):raise ValueError('existing Chinese data changed: '+k)
     if candidate_extension and reference_comparison.get('chinese_references')!=candidate_comparison.get('chinese_references'):
         raise ValueError('existing reference glosses changed')
-    if correction_extension:
+    if correction_extension or matching_extension:
         for key in ('chinese_references','chinese_candidates','chinese_supplements'):
             if key in reference_comparison and reference_comparison[key]!=candidate_comparison.get(key):
                 raise ValueError('unregistered existing Chinese change: '+key)
@@ -260,7 +281,7 @@ def main():
     report={'scope':'one paired full production cold build on the same runner, identical source archives; network and CI deployment excluded; candidate uses actual parallel production entry point',
             'baseline_commit':BASELINE,'source_sha256':SOURCE_SHA,'examples_sha256':EXAMPLES_SHA,
             'python':sys.version,'equivalent':equivalent,'different':different,'runs':results,'reduction_percent':changes,
-            'public_file_count':len(reference['public_files']),'candidate_public_file_count':len(candidate['public_files']),'reference_extension':candidate.get('chinese_references'),'candidate_extension':candidate.get('chinese_candidates'),'supplement_extension':candidate.get('chinese_supplements'),'correction_verification':candidate.get('chinese_corrections'),'comparison_scope':'exact rows, schemas and public bytes after independently verified registered Chinese revisions are reversed; actual evidence retained' if correction_extension else 'existing entry/index bytes and DB fingerprints unchanged; intentional reference extension independently verified' if extension or candidate_extension or supplement_extension else 'exact full public and DB equality','master':reference['master'],'examples':reference['examples'],
+            'public_file_count':len(reference['public_files']),'candidate_public_file_count':len(candidate['public_files']),'reference_extension':candidate.get('chinese_references'),'candidate_extension':candidate.get('chinese_candidates'),'supplement_extension':candidate.get('chinese_supplements'),'correction_verification':candidate.get('chinese_corrections'),'matching_verification':candidate.get('chinese_matching'),'comparison_scope':'exact rows, schemas and public bytes after independently verified Chinese revisions and candidate-policy changes are reversed; actual evidence retained' if correction_extension or matching_extension else 'existing entry/index bytes and DB fingerprints unchanged; intentional reference extension independently verified' if extension or candidate_extension or supplement_extension else 'exact full public and DB equality','master':reference['master'],'examples':reference['examples'],
             'chinese_sidecar':reference['chinese_sidecar'],'translation_statuses':reference['translation_statuses'],'note_statuses':reference['note_statuses']}
     evidence_file=a.output.with_name(a.output.stem+'-evidence.json')
     evidence_file.write_text(json.dumps({'baseline':reference,'candidate':candidate},ensure_ascii=False,indent=2)+'\n')

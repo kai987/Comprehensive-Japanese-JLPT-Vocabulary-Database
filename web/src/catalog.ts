@@ -4,7 +4,13 @@ export type Manifest={mode:'local'|'public';kanaIndex?:boolean;kanaCounts?:Recor
 export type Hit={id:number;form:string;reading:string;tier?:string;score?:number};
 export type IndexRow=[string,number,string,string,string,string];
 export type Sense={id:number;glosses:{lang:string;text:string;kind:string|null}[];pos:string[];restrictions:{type:string;value:string}[];notes:string[]};
-export type ChineseReference={sourceSense:number;status:'unmatched'|'ambiguous'|'restricted_review';glosses:string[];reviewStatus?:'ai_revised_unreviewed';candidate?:{sense:number;method:'normalized_equal'|'overlap_review';sharedGlosses:string[]}};
+export type ChineseRestriction={type:'stagk'|'stagr';value:string};
+export type ChineseCandidate={sense:number;sharedGlosses:string[]}&(
+ {method:'normalized_equal'|'metadata_review'|'gloss_subset_review'|'overlap_review';restrictions?:never;sourcePairs?:never;sharedNotes?:never}|
+ {method:'restricted_exact';restrictions:ChineseRestriction[];sourcePairs:{form:string;reading:string}[];sharedNotes?:never}|
+ {method:'notes_equal';sharedNotes:string[];restrictions?:never;sourcePairs?:never}
+);
+export type ChineseReference={sourceSense:number;status:'unmatched'|'ambiguous'|'restricted_review';glosses:string[];reviewStatus?:'ai_revised_unreviewed';candidate?:ChineseCandidate};
 export type ChineseSupplement={id:number;sense:number;sourceHash:string;glosses:string[];source:'JMdict';method:'ai_assisted'|'human';reviewStatus:'unreviewed'|'reviewed'};
 export type Entry={chineseSupplements?:ChineseSupplement[];chineseReferences?:ChineseReference[];id:number;forms:string[];readings:string[];pairs?:{form:string;reading:string}[];senses:Sense[];levels?:{source:string;level:string}[];translations?:{master_sense:number;glosses:{text:string}[];review_status:string}[];examples?:{sense:number;source_type:string;source_id:string;ja:string;en:string;target:string}[];notes?:{id:number;source_table:string;source_key:string;locale:string;data:unknown;review_status:string}[];frequencies?:Record<string,{lemma:string;reading:string;pos:string;rank:number;frequency:number;pmw:number}[]>;priority?:{tier:string;score:number;features:unknown};examEvidence?:{word_id:string;lemma:string;session:string;role:string;evidence_class:string;review_status:string;candidates:number}[]};
 export function norm(s:string){return s.trim().normalize('NFKC').replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-96))}
@@ -18,6 +24,38 @@ function compareKeys(a:string,b:string):number{
   i+=x>0xffff?2:1;j+=y>0xffff?2:1;
  }
  return a.length-i-(b.length-j);
+}
+/** Matching evidence uses NFC and whitespace only; spelling and case stay significant. */
+export function normalizeChineseEvidence(value:string){return value.normalize('NFC').replace(/\s+/gu,' ').trim()}
+function record(value:unknown):value is Record<string,unknown>{return !!value&&typeof value==='object'&&!Array.isArray(value)}
+function exactKeys(value:Record<string,unknown>,keys:string[]){return Object.keys(value).length===keys.length&&keys.every(key=>Object.hasOwn(value,key))}
+function evidenceTexts(value:unknown,minimum=1):value is string[]{
+ return Array.isArray(value)&&value.length>=minimum&&value.every((text,i)=>typeof text==='string'&&!!text.trim()&&text===normalizeChineseEvidence(text)&&(i===0||compareKeys(value[i-1],text)<0));
+}
+/** Validate the sidecar contract before any candidate is considered for placement. */
+export function isChineseCandidate(value:unknown,status:unknown):value is ChineseCandidate{
+ if(!record(value)||!Number.isSafeInteger(value.sense)||(value.sense as number)<=0||!['normalized_equal','metadata_review','gloss_subset_review','overlap_review','restricted_exact','notes_equal'].includes(value.method as string))return false;
+ const keys=['sense','method','sharedGlosses'];
+ if(value.method==='restricted_exact')keys.push('restrictions','sourcePairs');
+ if(value.method==='notes_equal')keys.push('sharedNotes');
+ if(!exactKeys(value,keys)||!evidenceTexts(value.sharedGlosses,value.method==='overlap_review'?2:1))return false;
+ if(value.method==='notes_equal')return status==='ambiguous'&&evidenceTexts(value.sharedNotes)&&value.sharedNotes.every(note=>!(note.startsWith('&')&&note.endsWith(';')));
+ if(value.method!=='restricted_exact')return status==='unmatched';
+ if(!['restricted_review','unmatched'].includes(status as string)||!Array.isArray(value.restrictions)||!value.restrictions.length||!Array.isArray(value.sourcePairs)||!value.sourcePairs.length)return false;
+ const restrictions=new Set<string>();
+ for(const restriction of value.restrictions){
+  if(!record(restriction)||!exactKeys(restriction,['type','value'])||!['stagk','stagr'].includes(restriction.type as string)||typeof restriction.value!=='string'||!restriction.value.trim())return false;
+  const key=JSON.stringify([restriction.type,restriction.value]);if(restrictions.has(key))return false;restrictions.add(key);
+ }
+ let prior:{form:string;reading:string}|undefined;
+ for(const pair of value.sourcePairs){
+  if(!record(pair)||!exactKeys(pair,['form','reading'])||typeof pair.form!=='string'||!pair.form.trim()||typeof pair.reading!=='string'||!pair.reading.trim())return false;
+  if(prior&&(compareKeys(prior.form,pair.form)||compareKeys(prior.reading,pair.reading))>=0)return false;
+  prior={form:pair.form,reading:pair.reading};
+ }
+ const scope=value.restrictions as ChineseRestriction[],pairs=value.sourcePairs as {form:string;reading:string}[];
+ const forms=scope.filter(r=>r.type==='stagk').map(r=>r.value),readings=scope.filter(r=>r.type==='stagr').map(r=>r.value);
+ return pairs.every(pair=>(!forms.length||forms.includes(pair.form))&&(!readings.length||readings.includes(pair.reading)))&&forms.every(form=>pairs.some(p=>p.form===form))&&readings.every(reading=>pairs.some(p=>p.reading===reading));
 }
 type SearchShard={rows:IndexRow[];sorted:boolean};
 /** Check once per cached immutable shard; legacy/unsorted data uses the original scan. */
@@ -68,12 +106,16 @@ async function chineseReferences(m:Manifest){
  return referenceCache.get(shardKey(m,path),async()=>{
   const rows=await shardJson<{id:number;references:ChineseReference[]}[]>(m,path);
   const refs=new Map<number,ChineseReference[]>();
+  if(!Array.isArray(rows))throw new Error('中文参考释义格式无效');
   for(const row of rows){
    if(!Number.isSafeInteger(row.id)||row.id<=0||refs.has(row.id)||!Array.isArray(row.references)||!row.references.length||row.references.some(r=>!Number.isSafeInteger(r.sourceSense)||r.sourceSense<0||!['unmatched','ambiguous','restricted_review'].includes(r.status)||!Array.isArray(r.glosses)||!r.glosses.length||r.glosses.some(g=>typeof g!=='string'||!g.trim())))throw new Error('中文参考释义格式无效');
+   const sourceSenses=new Set<number>(),candidateSenses=new Set<number>();
    for(const r of row.references){
+    if(sourceSenses.has(r.sourceSense))throw new Error('中文参考释义格式无效');sourceSenses.add(r.sourceSense);
     if(r.reviewStatus!==undefined&&r.reviewStatus!=='ai_revised_unreviewed')throw new Error('中文参考释义审校标记无效');
     const p=r.candidate;
-    if(p!==undefined&&(r.status!=='unmatched'||!p||!Number.isSafeInteger(p.sense)||p.sense<=0||!['normalized_equal','overlap_review'].includes(p.method)||!Array.isArray(p.sharedGlosses)||p.sharedGlosses.length<(p.method==='overlap_review'?2:1)||p.sharedGlosses.some(g=>typeof g!=='string'||!g.trim())))throw new Error('中文候选义项格式无效');
+    if(p!==undefined&&!isChineseCandidate(p,r.status))throw new Error('中文候选义项格式无效');
+    if(p){if(candidateSenses.has(p.sense))throw new Error('中文候选义项重复');candidateSenses.add(p.sense)}
    }
    refs.set(row.id,row.references);
   }

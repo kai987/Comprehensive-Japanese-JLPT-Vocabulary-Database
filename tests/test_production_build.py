@@ -119,6 +119,21 @@ class ProductionBuildTests(unittest.TestCase):
         self.assertEqual(report['manifest']['chineseCount'],4)
         refs=json.loads((root/'chinese-references.json').read_text())
         self.assertEqual(refs,[{'id':1,'references':[{'sourceSense':0,'status':'unmatched','glosses':['词1']}]}])
+
+    def test_restricted_proposal_exports_proof_without_promoting_alignment(self):
+        path=self.source/'JMdict_NG.gz'
+        with gzip.open(path,'rt') as f:xml=f.read()
+        with gzip.open(path,'wt') as f:f.write(xml.replace('<gloss>word 1</gloss>','<stagr>ご1</stagr><gloss>word 1</gloss>',1))
+        report,_=self.build(1,'scoped-reference')
+        manifest=report['manifest'];root=self.root/'scoped-reference'/manifest['version']
+        self.assertEqual(report['translation_statuses']['sense_statuses'],{'restricted_review':1,'aligned_candidate':4})
+        self.assertEqual((manifest['chineseCount'],manifest['chineseReferenceOnlyCount'],manifest['chineseCandidateCount']),(4,1,1))
+        ref=json.loads((root/'chinese-references.json').read_text())[0]['references'][0]
+        self.assertEqual(ref['status'],'restricted_review');self.assertEqual(ref['candidate']['method'],'restricted_exact')
+        self.assertEqual(ref['candidate']['restrictions'],[{'type':'stagr','value':'ご1'}])
+        entry=json.loads((root/'entries/1.json').read_text())[0]
+        self.assertEqual(entry['translations'],[])
+        self.assertEqual(ref['candidate']['sourcePairs'],[{'form':'ご1','reading':'ご1'},{'form':'語1','reading':'ご1'}])
         entry=json.loads((root/'entries/1.json').read_text())[0]
         self.assertEqual(entry['translations'],[])
         self.assertNotIn('chineseReferences',entry)
