@@ -1,0 +1,1518 @@
+{
+  "date": "2026-12-08",
+  "policy": "candidates-v3",
+  "baselineCommit": "8d42aba9a38e01f109f03bf66adde7c09b18018e",
+  "reviewStatus": "ai_assisted_unreviewed",
+  "scope": "Review-only Chinese sense candidates; source translation text and exact alignments are unchanged.",
+  "fixedInputs": {
+    "jmdictSha256": "18bcfffb78a3d3d00b2d54280aa9569bceb712dd251e4cf1b0214f03c392df66",
+    "exampleSha256": "0c27a0f4e78d48dc5951664859caf95e7ed8ac51f764497b86305f94e0d89d20",
+    "tomoshiArchiveSha256": "793d26a8963bff8b4dc39e83190d6f1608449f25aa5a8b5f9163c44e8c39b684",
+    "masterEntries": 219427
+  },
+  "frozenProjection": {
+    "kind": "published_projection_not_raw_master",
+    "referenceEntries": 2503,
+    "referenceSenses": 3132,
+    "exactSourceSensesVerified": 5150,
+    "v2Candidates": 1841,
+    "v3Candidates": 1869,
+    "candidateEntries": 1461,
+    "withoutCandidate": 1263,
+    "methods": {
+      "restricted_exact": 1626,
+      "gloss_subset_review": 120,
+      "metadata_review": 50,
+      "notes_equal": 2,
+      "overlap_review": 59,
+      "spelling_review": 12
+    },
+    "vsV2": {
+      "retained": 1841,
+      "added": 28,
+      "removed": 0,
+      "retargeted": 0,
+      "evidence_changed": 0,
+      "new_target_conflicts": 0
+    },
+    "v2CandidatesSha256": "2f83942a7f02899724741ffa13441fb2be8450ec327c4afe0b58abf6f649d62d",
+    "v3CandidatesSha256": "fcc11f6a596299ba798e671f015d7ecd191928494d6a7d7f52b96b03ada7ffff",
+    "independentProductionObjectDifferences": 0,
+    "limitations": [
+      "Only matcher-visible public fields are reconstructed; this is not original JMdict XML.",
+      "Full production CI independently reconstructs every candidate from pinned original inputs."
+    ]
+  },
+  "display": {
+    "v2": {
+      "candidates": 1841,
+      "candidateEntries": 1434,
+      "visiblePlacements": 1723,
+      "visibleEntries": 1355,
+      "unassignedReferences": 1409,
+      "hiddenCandidates": 118,
+      "hiddenByReason": {
+        "visible_supplement": 118
+      },
+      "byMethod": {
+        "restricted_exact": 1626,
+        "gloss_subset_review": 120,
+        "notes_equal": 2,
+        "overlap_review": 59,
+        "metadata_review": 34
+      },
+      "visibleByMethod": {
+        "restricted_exact": 1517,
+        "gloss_subset_review": 116,
+        "notes_equal": 2,
+        "overlap_review": 56,
+        "metadata_review": 32
+      },
+      "invalidSchema": 0,
+      "ineligible": 0,
+      "placementErrors": 0
+    },
+    "v3": {
+      "candidates": 1869,
+      "candidateEntries": 1461,
+      "visiblePlacements": 1751,
+      "visibleEntries": 1382,
+      "unassignedReferences": 1381,
+      "hiddenCandidates": 118,
+      "hiddenByReason": {
+        "visible_supplement": 118
+      },
+      "byMethod": {
+        "restricted_exact": 1626,
+        "gloss_subset_review": 120,
+        "metadata_review": 50,
+        "notes_equal": 2,
+        "overlap_review": 59,
+        "spelling_review": 12
+      },
+      "visibleByMethod": {
+        "restricted_exact": 1517,
+        "gloss_subset_review": 116,
+        "metadata_review": 48,
+        "notes_equal": 2,
+        "overlap_review": 56,
+        "spelling_review": 12
+      },
+      "invalidSchema": 0,
+      "ineligible": 0,
+      "placementErrors": 0
+    },
+    "added": {
+      "candidates": 28,
+      "visiblePlacements": 28,
+      "visibleByMethod": {
+        "metadata_review": 16,
+        "spelling_review": 12
+      },
+      "hiddenBySupplementPriority": 0,
+      "hiddenByOtherReasons": 0
+    },
+    "unchanged": {
+      "checkedEntries": 2503,
+      "learningSignaturesEqual": 2503,
+      "sourceSensesEqual": 2503,
+      "formalTranslationsEqual": 2503,
+      "baseEntryDataEqual": 2503,
+      "supplementPriorityEqual": 2503,
+      "referencePayloadEqual": 2503,
+      "failures": []
+    }
+  },
+  "preserved": {
+    "alignedTranslations": 248523,
+    "sourceBoundCorrections": 379,
+    "supplements": 271,
+    "formalAlignmentPromotions": 0,
+    "masterSensesChanged": 0
+  },
+  "aiReview": {
+    "metadataCandidatesIndividuallyRead": 16,
+    "spellingCandidatesIndividuallyRead": 12,
+    "humanReviewed": false,
+    "fullOriginalChineseAccuracyClaim": false
+  },
+  "crossLanguageValidation": {
+    "pythonModuleSha256": "c3b1aff33ee375d8780cc8e0b7a1daf697640b85f1fdb4d5aa660205c717f0f6",
+    "jsModuleSha256": "1758fd9785fa64f3fd917ede9b1881d3c98d8dc258ddebb3fe913d53194f112f",
+    "canonicalStringParityCases": 163,
+    "pairEvidenceValidationParityCases": 54,
+    "actualCandidatesMatched": 12,
+    "rejectedRealCanonicalCollisions": 3,
+    "emptySharedGlossesAcceptedOnlyForSpelling": true,
+    "unicodeBoundaryCoverage": [
+      "Unicode letters",
+      "combining marks",
+      "numbers",
+      "astral letters/numbers",
+      "dash punctuation",
+      "underscore",
+      "straight/curly apostrophe"
+    ],
+    "normalizationCoverage": [
+      "NFC decomposition",
+      "tabs/newlines",
+      "Python-only whitespace U+001C..U+001F/U+0085",
+      "JS-only whitespace U+FEFF",
+      "NBSP and Unicode spaces"
+    ],
+    "mismatches": 0
+  },
+  "localTests": {
+    "python": 176,
+    "frontend": 53,
+    "integration": 10,
+    "typescriptAndVite": "passed",
+    "pythonCompileAll": "passed",
+    "diffCheck": "passed"
+  },
+  "fullProductionGate": {
+    "workflow": ".github/workflows/data-build-performance.yml",
+    "auditor": "benchmarks/chinese_matching_audit.py",
+    "requirements": [
+      "Independently reconstruct exact sidecar state and complete v1/v2/v3 candidate objects from original fixed inputs.",
+      "Require published v2 digest for the known source pair and preserve every full v2 candidate object.",
+      "Never manufacture preservation by unioning old candidates into the new result.",
+      "Verify true candidates before restoring only proved candidate changes and registered revisions in comparison copies.",
+      "Preserve exact database rows, entry shards, indices, notes and supplements.",
+      "Compare complete actual evidence across cold, warm and partial cache builds.",
+      "Run real Chromium desktop/mobile checks, including metadata region, spelling and approximate-date candidates."
+    ]
+  },
+  "codeSha256": {
+    "scripts/chinese_sense_match.py": "dec786b98f69eaae2b32f6a9d1095ea1419eed6419097ba2b8e09bc7f08c1e37",
+    "scripts/chinese_gloss_variants.py": "c3b1aff33ee375d8780cc8e0b7a1daf697640b85f1fdb4d5aa660205c717f0f6",
+    "scripts/chinese_references.py": "3bdc3916e7f4e79874a9ba698a31e13bca2c6740cfb1b390abdd570ad6b70328",
+    "web/src/catalog.ts": "393f5d160b6cbdb078e3cfbc35a359412162e51831e2204e95813679d2c94212",
+    "web/src/chinese-gloss-variants.ts": "1758fd9785fa64f3fd917ede9b1881d3c98d8dc258ddebb3fe913d53194f112f",
+    "web/src/chinese-reference-layout.ts": "7759e589cac72918c84611f021709c2296bd80b3d55f4e11f0140bd4474facb4",
+    "benchmarks/chinese_matching_audit.py": "b08586475668cc70864c0139a92662ef3de945be2059b0f7916abf204fe9e79e",
+    "benchmarks/data-build-performance.py": "c4b5af7700de6301d8cf8391d95fc670372a79ef53216a33788f9d02b31217d0"
+  },
+  "addedCandidates": [
+    {
+      "id": 1001500,
+      "headword": "おまんこ",
+      "sourceSense": 1,
+      "chinese": [
+        "性交；做爱；性爱"
+      ],
+      "candidate": {
+        "sense": 2,
+        "method": "metadata_review",
+        "sharedGlosses": [
+          "fucking",
+          "screwing",
+          "sex"
+        ]
+      },
+      "reviewStatus": "ai_assisted_unreviewed",
+      "rule": "n_preserved_vs_change",
+      "metadataDelta": {
+        "pos": {
+          "removed": [],
+          "added": [
+            "noun or participle which takes the aux. verb suru"
+          ]
+        },
+        "field": {
+          "removed": [],
+          "added": []
+        },
+        "misc": {
+          "removed": [],
+          "added": []
+        }
+      },
+      "sourceEnglish": [
+        {
+          "kind": "",
+          "text": "fucking"
+        },
+        {
+          "kind": "",
+          "text": "screwing"
+        },
+        {
+          "kind": "",
+          "text": "sex"
+        }
+      ],
+      "targetEnglish": [
+        {
+          "kind": "",
+          "text": "fucking"
+        },
+        {
+          "kind": "",
+          "text": "screwing"
+        },
+        {
+          "kind": "",
+          "text": "sex"
+        }
+      ],
+      "sourceNotes": null,
+      "targetNotes": []
+    },
+    {
+      "id": 1103260,
+      "headword": "パンチラ",
+      "sourceSense": 0,
+      "chinese": [
+        "（偶然）一瞥女性内裤；走光"
+      ],
+      "candidate": {
+        "sense": 1,
+        "method": "metadata_review",
+        "sharedGlosses": [
+          "brief glimpse of a woman's underwear"
+        ]
+      },
+      "reviewStatus": "ai_assisted_unreviewed",
+      "rule": "n_preserved_vs_change",
+      "metadataDelta": {
+        "pos": {
+          "removed": [
+            "noun or participle which takes the aux. verb suru"
+          ],
+          "added": []
+        },
+        "field": {
+          "removed": [],
+          "added": []
+        },
+        "misc": {
+          "removed": [],
+          "added": []
+        }
+      },
+      "sourceEnglish": [
+        {
+          "kind": "",
+          "text": "brief glimpse of a woman's underwear"
+        }
+      ],
+      "targetEnglish": [
+        {
+          "kind": "",
+          "text": "brief glimpse of a woman's underwear"
+        }
+      ],
+      "sourceNotes": "from パンツをちらり",
+      "targetNotes": [
+        "from パンツをちらり"
+      ]
+    },
+    {
+      "id": 1104090,
+      "headword": "ヒューマンインタフェース",
+      "sourceSense": 0,
+      "chinese": [
+        "人机界面；计算机人机界面"
+      ],
+      "candidate": {
+        "sense": 1,
+        "method": "spelling_review",
+        "sharedGlosses": [
+          "CHI"
+        ],
+        "glossPairs": [
+          {
+            "kind": "",
+            "source": "CHI",
+            "target": "CHI",
+            "rule": "exact"
+          },
+          {
+            "kind": "",
+            "source": "computer human interface",
+            "target": "computer-human interface",
+            "rule": "hyphen_phrase"
+          }
+        ]
+      },
+      "reviewStatus": "ai_assisted_unreviewed",
+      "metadataUnchanged": true,
+      "sourceNotes": null,
+      "targetNotes": []
+    },
+    {
+      "id": 1143850,
+      "headword": "ルームサービス",
+      "sourceSense": 0,
+      "chinese": [
+        "客房服务"
+      ],
+      "candidate": {
+        "sense": 1,
+        "method": "spelling_review",
+        "sharedGlosses": [],
+        "glossPairs": [
+          {
+            "kind": "",
+            "source": "room-service",
+            "target": "room service",
+            "rule": "hyphen_phrase"
+          }
+        ]
+      },
+      "reviewStatus": "ai_assisted_unreviewed",
+      "metadataUnchanged": true,
+      "sourceNotes": null,
+      "targetNotes": []
+    },
+    {
+      "id": 1154040,
+      "headword": "安全保障条約",
+      "sourceSense": 0,
+      "chinese": [
+        "美日安全保障条约"
+      ],
+      "candidate": {
+        "sense": 2,
+        "method": "metadata_review",
+        "sharedGlosses": [
+          "US-Japan Security Treaty"
+        ]
+      },
+      "reviewStatus": "ai_assisted_unreviewed",
+      "rule": "abbreviation",
+      "metadataDelta": {
+        "pos": {
+          "removed": [],
+          "added": []
+        },
+        "field": {
+          "removed": [],
+          "added": []
+        },
+        "misc": {
+          "removed": [],
+          "added": [
+            "abbreviation"
+          ]
+        }
+      },
+      "sourceEnglish": [
+        {
+          "kind": "",
+          "text": "US-Japan Security Treaty"
+        }
+      ],
+      "targetEnglish": [
+        {
+          "kind": "",
+          "text": "US-Japan Security Treaty"
+        }
+      ],
+      "sourceNotes": null,
+      "targetNotes": []
+    },
+    {
+      "id": 1331510,
+      "headword": "就いては",
+      "sourceSense": 0,
+      "chinese": [
+        "按照这一点；因此；所以；既然如此；在这方面；关于这一点"
+      ],
+      "candidate": {
+        "sense": 1,
+        "method": "metadata_review",
+        "sharedGlosses": [
+          "consequently",
+          "in line with this",
+          "in that regard",
+          "in this connection",
+          "so",
+          "such being the case",
+          "therefore"
+        ]
+      },
+      "reviewStatus": "ai_assisted_unreviewed",
+      "rule": "exp_with_shared_core",
+      "metadataDelta": {
+        "pos": {
+          "removed": [],
+          "added": [
+            "expressions (phrases, clauses, etc.)"
+          ]
+        },
+        "field": {
+          "removed": [],
+          "added": []
+        },
+        "misc": {
+          "removed": [],
+          "added": []
+        }
+      },
+      "sourceEnglish": [
+        {
+          "kind": "",
+          "text": "consequently"
+        },
+        {
+          "kind": "",
+          "text": "in line with this"
+        },
+        {
+          "kind": "",
+          "text": "in that regard"
+        },
+        {
+          "kind": "",
+          "text": "in this connection"
+        },
+        {
+          "kind": "",
+          "text": "so"
+        },
+        {
+          "kind": "",
+          "text": "such being the case"
+        },
+        {
+          "kind": "",
+          "text": "therefore"
+        }
+      ],
+      "targetEnglish": [
+        {
+          "kind": "",
+          "text": "consequently"
+        },
+        {
+          "kind": "",
+          "text": "in line with this"
+        },
+        {
+          "kind": "",
+          "text": "in that regard"
+        },
+        {
+          "kind": "",
+          "text": "in this connection"
+        },
+        {
+          "kind": "",
+          "text": "so"
+        },
+        {
+          "kind": "",
+          "text": "such being the case"
+        },
+        {
+          "kind": "",
+          "text": "therefore"
+        }
+      ],
+      "sourceNotes": null,
+      "targetNotes": []
+    },
+    {
+      "id": 1401920,
+      "headword": "草の根",
+      "sourceSense": 1,
+      "chinese": [
+        "草根阶层；基层民众"
+      ],
+      "candidate": {
+        "sense": 2,
+        "method": "metadata_review",
+        "sharedGlosses": [
+          "grassroots (e.g. of a political party)",
+          "rank and file"
+        ]
+      },
+      "reviewStatus": "ai_assisted_unreviewed",
+      "rule": "idiomatic expression",
+      "metadataDelta": {
+        "pos": {
+          "removed": [],
+          "added": []
+        },
+        "field": {
+          "removed": [],
+          "added": []
+        },
+        "misc": {
+          "removed": [],
+          "added": [
+            "idiomatic expression"
+          ]
+        }
+      },
+      "sourceEnglish": [
+        {
+          "kind": "",
+          "text": "grassroots (e.g. of a political party)"
+        },
+        {
+          "kind": "",
+          "text": "rank and file"
+        }
+      ],
+      "targetEnglish": [
+        {
+          "kind": "",
+          "text": "grassroots (e.g. of a political party)"
+        },
+        {
+          "kind": "",
+          "text": "rank and file"
+        }
+      ],
+      "sourceNotes": null,
+      "targetNotes": []
+    },
+    {
+      "id": 1424270,
+      "headword": "中国・中國",
+      "sourceSense": 1,
+      "chinese": [
+        "中国地区（本州西部地区，包括冈山、广岛、山口、鸟取、岛根五县）"
+      ],
+      "candidate": {
+        "sense": 2,
+        "method": "metadata_review",
+        "sharedGlosses": [
+          "Chūgoku region (western part of Honshu comprising the prefectures of Okayama, Hiroshima, Yamaguchi, Tottori and Shimane)"
+        ]
+      },
+      "reviewStatus": "ai_assisted_unreviewed",
+      "rule": "abbreviation",
+      "metadataDelta": {
+        "pos": {
+          "removed": [],
+          "added": []
+        },
+        "field": {
+          "removed": [],
+          "added": []
+        },
+        "misc": {
+          "removed": [],
+          "added": [
+            "abbreviation"
+          ]
+        }
+      },
+      "sourceEnglish": [
+        {
+          "kind": "",
+          "text": "Chūgoku region (western part of Honshu comprising the prefectures of Okayama, Hiroshima, Yamaguchi, Tottori and Shimane)"
+        }
+      ],
+      "targetEnglish": [
+        {
+          "kind": "",
+          "text": "Chūgoku region (western part of Honshu comprising the prefectures of Okayama, Hiroshima, Yamaguchi, Tottori and Shimane)"
+        }
+      ],
+      "sourceNotes": null,
+      "targetNotes": []
+    },
+    {
+      "id": 1517520,
+      "headword": "泡を食う・泡を喰う・あわを食う・泡をくう・あわを喰う",
+      "sourceSense": 0,
+      "chinese": [
+        "惊慌失措；手足无措；慌张不安"
+      ],
+      "candidate": {
+        "sense": 1,
+        "method": "metadata_review",
+        "sharedGlosses": [
+          "to be confused",
+          "to be flurried",
+          "to lose one's head"
+        ]
+      },
+      "reviewStatus": "ai_assisted_unreviewed",
+      "rule": "idiomatic expression",
+      "metadataDelta": {
+        "pos": {
+          "removed": [],
+          "added": []
+        },
+        "field": {
+          "removed": [],
+          "added": []
+        },
+        "misc": {
+          "removed": [],
+          "added": [
+            "idiomatic expression"
+          ]
+        }
+      },
+      "sourceEnglish": [
+        {
+          "kind": "",
+          "text": "to be confused"
+        },
+        {
+          "kind": "",
+          "text": "to be flurried"
+        },
+        {
+          "kind": "",
+          "text": "to lose one's head"
+        }
+      ],
+      "targetEnglish": [
+        {
+          "kind": "",
+          "text": "to be confused"
+        },
+        {
+          "kind": "",
+          "text": "to be flurried"
+        },
+        {
+          "kind": "",
+          "text": "to lose one's head"
+        }
+      ],
+      "sourceNotes": null,
+      "targetNotes": []
+    },
+    {
+      "id": 1521220,
+      "headword": "北斗七星",
+      "sourceSense": 0,
+      "chinese": [
+        "北斗七星；北斗星"
+      ],
+      "candidate": {
+        "sense": 1,
+        "method": "metadata_review",
+        "sharedGlosses": [
+          "the Big Dipper (asterism)",
+          "the Plough",
+          "the Plow"
+        ]
+      },
+      "reviewStatus": "ai_assisted_unreviewed",
+      "rule": "yojijukugo",
+      "metadataDelta": {
+        "pos": {
+          "removed": [],
+          "added": []
+        },
+        "field": {
+          "removed": [],
+          "added": []
+        },
+        "misc": {
+          "removed": [
+            "yojijukugo"
+          ],
+          "added": []
+        }
+      },
+      "sourceEnglish": [
+        {
+          "kind": "",
+          "text": "the Big Dipper (asterism)"
+        },
+        {
+          "kind": "",
+          "text": "the Plough"
+        },
+        {
+          "kind": "",
+          "text": "the Plow"
+        }
+      ],
+      "targetEnglish": [
+        {
+          "kind": "",
+          "text": "the Big Dipper (asterism)"
+        },
+        {
+          "kind": "",
+          "text": "the Plough"
+        },
+        {
+          "kind": "",
+          "text": "the Plow"
+        }
+      ],
+      "sourceNotes": null,
+      "targetNotes": []
+    },
+    {
+      "id": 2227910,
+      "headword": "水に流す",
+      "sourceSense": 0,
+      "chinese": [
+        "原谅并忘却；既往不咎；不再追究；一笔勾销"
+      ],
+      "candidate": {
+        "sense": 1,
+        "method": "metadata_review",
+        "sharedGlosses": [
+          "to forgive and forget",
+          "to let bygones be bygones",
+          "to sweep under the carpet",
+          "to wipe the slate clean"
+        ]
+      },
+      "reviewStatus": "ai_assisted_unreviewed",
+      "rule": "idiomatic expression",
+      "metadataDelta": {
+        "pos": {
+          "removed": [],
+          "added": []
+        },
+        "field": {
+          "removed": [],
+          "added": []
+        },
+        "misc": {
+          "removed": [],
+          "added": [
+            "idiomatic expression"
+          ]
+        }
+      },
+      "sourceEnglish": [
+        {
+          "kind": "",
+          "text": "to forgive and forget"
+        },
+        {
+          "kind": "",
+          "text": "to let bygones be bygones"
+        },
+        {
+          "kind": "",
+          "text": "to sweep under the carpet"
+        },
+        {
+          "kind": "",
+          "text": "to wipe the slate clean"
+        }
+      ],
+      "targetEnglish": [
+        {
+          "kind": "",
+          "text": "to forgive and forget"
+        },
+        {
+          "kind": "",
+          "text": "to let bygones be bygones"
+        },
+        {
+          "kind": "",
+          "text": "to sweep under the carpet"
+        },
+        {
+          "kind": "",
+          "text": "to wipe the slate clean"
+        }
+      ],
+      "sourceNotes": null,
+      "targetNotes": []
+    },
+    {
+      "id": 2537350,
+      "headword": "ＢＬ",
+      "sourceSense": 0,
+      "chinese": [
+        "面向年轻女性的男同性恋漫画/小说；BL"
+      ],
+      "candidate": {
+        "sense": 1,
+        "method": "metadata_review",
+        "sharedGlosses": [
+          "BL",
+          "comics or novels about male homosexuality, targeted at young women"
+        ]
+      },
+      "reviewStatus": "ai_assisted_unreviewed",
+      "rule": "abbreviation",
+      "metadataDelta": {
+        "pos": {
+          "removed": [],
+          "added": []
+        },
+        "field": {
+          "removed": [],
+          "added": []
+        },
+        "misc": {
+          "removed": [
+            "abbreviation"
+          ],
+          "added": []
+        }
+      },
+      "sourceEnglish": [
+        {
+          "kind": "",
+          "text": "BL"
+        },
+        {
+          "kind": "",
+          "text": "comics or novels about male homosexuality, targeted at young women"
+        }
+      ],
+      "targetEnglish": [
+        {
+          "kind": "",
+          "text": "BL"
+        },
+        {
+          "kind": "",
+          "text": "comics or novels about male homosexuality, targeted at young women"
+        }
+      ],
+      "sourceNotes": "from the 和製英語 boys love",
+      "targetNotes": [
+        "from the 和製英語 boys love"
+      ]
+    },
+    {
+      "id": 2551780,
+      "headword": "サンタ",
+      "sourceSense": 0,
+      "chinese": [
+        "圣诞老人；圣诞节老人"
+      ],
+      "candidate": {
+        "sense": 1,
+        "method": "metadata_review",
+        "sharedGlosses": [
+          "Santa",
+          "Santa Claus"
+        ]
+      },
+      "reviewStatus": "ai_assisted_unreviewed",
+      "rule": "abbreviation",
+      "metadataDelta": {
+        "pos": {
+          "removed": [],
+          "added": []
+        },
+        "field": {
+          "removed": [],
+          "added": []
+        },
+        "misc": {
+          "removed": [],
+          "added": [
+            "abbreviation"
+          ]
+        }
+      },
+      "sourceEnglish": [
+        {
+          "kind": "",
+          "text": "Santa"
+        },
+        {
+          "kind": "",
+          "text": "Santa Claus"
+        }
+      ],
+      "targetEnglish": [
+        {
+          "kind": "",
+          "text": "Santa"
+        },
+        {
+          "kind": "",
+          "text": "Santa Claus"
+        }
+      ],
+      "sourceNotes": null,
+      "targetNotes": []
+    },
+    {
+      "id": 2745070,
+      "headword": "ババヘラ",
+      "sourceSense": 0,
+      "chinese": [
+        "秋田县特色冰淇淋甜筒"
+      ],
+      "candidate": {
+        "sense": 1,
+        "method": "spelling_review",
+        "sharedGlosses": [],
+        "glossPairs": [
+          {
+            "kind": "",
+            "source": "icecream cone popular in Akita Prefecture",
+            "target": "ice cream cone popular in Akita Prefecture",
+            "rule": "ice_cream"
+          }
+        ]
+      },
+      "reviewStatus": "ai_assisted_unreviewed",
+      "metadataUnchanged": true,
+      "sourceNotes": "from 婆 and 箆",
+      "targetNotes": [
+        "from 婆 and 箆"
+      ]
+    },
+    {
+      "id": 2757130,
+      "headword": "問うに落ちず語るに落ちる",
+      "sourceSense": 0,
+      "chinese": [
+        "问而不答，谈而自露；有意隐瞒，无意泄露"
+      ],
+      "candidate": {
+        "sense": 1,
+        "method": "metadata_review",
+        "sharedGlosses": [
+          "to keep a secret when asked about it, but let it slip inadvertently when chatting on another occasion"
+        ]
+      },
+      "reviewStatus": "ai_assisted_unreviewed",
+      "rule": "proverb",
+      "metadataDelta": {
+        "pos": {
+          "removed": [],
+          "added": []
+        },
+        "field": {
+          "removed": [],
+          "added": []
+        },
+        "misc": {
+          "removed": [],
+          "added": [
+            "proverb"
+          ]
+        }
+      },
+      "sourceEnglish": [
+        {
+          "kind": "",
+          "text": "to keep a secret when asked about it, but let it slip inadvertently when chatting on another occasion"
+        }
+      ],
+      "targetEnglish": [
+        {
+          "kind": "",
+          "text": "to keep a secret when asked about it, but let it slip inadvertently when chatting on another occasion"
+        }
+      ],
+      "sourceNotes": null,
+      "targetNotes": []
+    },
+    {
+      "id": 2785820,
+      "headword": "ハニートースト",
+      "sourceSense": 0,
+      "chinese": [
+        "厚片吐司配蜂蜜；蜂蜜吐司"
+      ],
+      "candidate": {
+        "sense": 1,
+        "method": "spelling_review",
+        "sharedGlosses": [],
+        "glossPairs": [
+          {
+            "kind": "",
+            "source": "thick toast with honey (and often with fruit, icecream, etc.)",
+            "target": "thick toast with honey (and often with fruit, ice cream, etc.)",
+            "rule": "ice_cream"
+          }
+        ]
+      },
+      "reviewStatus": "ai_assisted_unreviewed",
+      "metadataUnchanged": true,
+      "sourceNotes": null,
+      "targetNotes": []
+    },
+    {
+      "id": 2785830,
+      "headword": "ハニ塔",
+      "sourceSense": 0,
+      "chinese": [
+        "蜂蜜厚吐司；蜂蜜吐司"
+      ],
+      "candidate": {
+        "sense": 1,
+        "method": "spelling_review",
+        "sharedGlosses": [],
+        "glossPairs": [
+          {
+            "kind": "",
+            "source": "thick toast with honey (and often with fruit, icecream, etc.)",
+            "target": "thick toast with honey (and often with fruit, ice cream, etc.)",
+            "rule": "ice_cream"
+          }
+        ]
+      },
+      "reviewStatus": "ai_assisted_unreviewed",
+      "metadataUnchanged": true,
+      "sourceNotes": null,
+      "targetNotes": []
+    },
+    {
+      "id": 2841097,
+      "headword": "ＮＨＫ",
+      "sourceSense": 0,
+      "chinese": [
+        "日本放送协会；NHK"
+      ],
+      "candidate": {
+        "sense": 1,
+        "method": "metadata_review",
+        "sharedGlosses": [
+          "Japan Broadcasting Corporation",
+          "NHK"
+        ]
+      },
+      "reviewStatus": "ai_assisted_unreviewed",
+      "rule": "abbreviation",
+      "metadataDelta": {
+        "pos": {
+          "removed": [],
+          "added": []
+        },
+        "field": {
+          "removed": [],
+          "added": []
+        },
+        "misc": {
+          "removed": [
+            "abbreviation"
+          ],
+          "added": []
+        }
+      },
+      "sourceEnglish": [
+        {
+          "kind": "",
+          "text": "Japan Broadcasting Corporation"
+        },
+        {
+          "kind": "",
+          "text": "NHK"
+        }
+      ],
+      "targetEnglish": [
+        {
+          "kind": "",
+          "text": "Japan Broadcasting Corporation"
+        },
+        {
+          "kind": "",
+          "text": "NHK"
+        }
+      ],
+      "sourceNotes": null,
+      "targetNotes": []
+    },
+    {
+      "id": 2859402,
+      "headword": "目を皿のようにする・目を皿の様にする・眼を皿のようにする・目をさらのようにする",
+      "sourceSense": 0,
+      "chinese": [
+        "睁大眼睛；目不转睛"
+      ],
+      "candidate": {
+        "sense": 1,
+        "method": "metadata_review",
+        "sharedGlosses": [
+          "to open one's eyes wide"
+        ]
+      },
+      "reviewStatus": "ai_assisted_unreviewed",
+      "rule": "idiomatic expression",
+      "metadataDelta": {
+        "pos": {
+          "removed": [],
+          "added": []
+        },
+        "field": {
+          "removed": [],
+          "added": []
+        },
+        "misc": {
+          "removed": [],
+          "added": [
+            "idiomatic expression"
+          ]
+        }
+      },
+      "sourceEnglish": [
+        {
+          "kind": "",
+          "text": "to open one's eyes wide"
+        }
+      ],
+      "targetEnglish": [
+        {
+          "kind": "",
+          "text": "to open one's eyes wide"
+        }
+      ],
+      "sourceNotes": null,
+      "targetNotes": []
+    },
+    {
+      "id": 2867502,
+      "headword": "ＮＨ",
+      "sourceSense": 0,
+      "chinese": [
+        "男性异装者；变装皇后"
+      ],
+      "candidate": {
+        "sense": 1,
+        "method": "metadata_review",
+        "sharedGlosses": [
+          "(male-to-female) crossdresser",
+          "drag queen",
+          "transvestite"
+        ]
+      },
+      "reviewStatus": "ai_assisted_unreviewed",
+      "rule": "abbreviation",
+      "metadataDelta": {
+        "pos": {
+          "removed": [],
+          "added": []
+        },
+        "field": {
+          "removed": [],
+          "added": []
+        },
+        "misc": {
+          "removed": [
+            "abbreviation"
+          ],
+          "added": []
+        }
+      },
+      "sourceEnglish": [
+        {
+          "kind": "",
+          "text": "(male-to-female) crossdresser"
+        },
+        {
+          "kind": "",
+          "text": "drag queen"
+        },
+        {
+          "kind": "",
+          "text": "transvestite"
+        }
+      ],
+      "targetEnglish": [
+        {
+          "kind": "",
+          "text": "(male-to-female) crossdresser"
+        },
+        {
+          "kind": "",
+          "text": "drag queen"
+        },
+        {
+          "kind": "",
+          "text": "transvestite"
+        }
+      ],
+      "sourceNotes": null,
+      "targetNotes": []
+    },
+    {
+      "id": 2867502,
+      "headword": "ＮＨ",
+      "sourceSense": 1,
+      "chinese": [
+        "跨性别女性"
+      ],
+      "candidate": {
+        "sense": 2,
+        "method": "metadata_review",
+        "sharedGlosses": [
+          "trans woman"
+        ]
+      },
+      "reviewStatus": "ai_assisted_unreviewed",
+      "rule": "abbreviation",
+      "metadataDelta": {
+        "pos": {
+          "removed": [],
+          "added": []
+        },
+        "field": {
+          "removed": [],
+          "added": []
+        },
+        "misc": {
+          "removed": [
+            "abbreviation"
+          ],
+          "added": []
+        }
+      },
+      "sourceEnglish": [
+        {
+          "kind": "",
+          "text": "trans woman"
+        }
+      ],
+      "targetEnglish": [
+        {
+          "kind": "",
+          "text": "trans woman"
+        }
+      ],
+      "sourceNotes": null,
+      "targetNotes": []
+    },
+    {
+      "id": 5401436,
+      "headword": "常陸国風土記",
+      "sourceSense": 0,
+      "chinese": [
+        "《常陆国风土记》（记述常陆国文化、气候等的古籍；约成书于720年）"
+      ],
+      "candidate": {
+        "sense": 1,
+        "method": "spelling_review",
+        "sharedGlosses": [],
+        "glossPairs": [
+          {
+            "kind": "",
+            "source": "Hitachi Fudoki (description of the culture, climate, etc. of Hitachi province; approx. 720 CE)",
+            "target": "Hitachi Fudoki (description of the culture, climate, etc. of Hitachi province; ca. 720 CE)",
+            "rule": "approximate_date"
+          }
+        ]
+      },
+      "reviewStatus": "ai_assisted_unreviewed",
+      "metadataUnchanged": true,
+      "sourceNotes": null,
+      "targetNotes": []
+    },
+    {
+      "id": 5401458,
+      "headword": "常陸風土記",
+      "sourceSense": 0,
+      "chinese": [
+        "《常陆风土记》（日本奈良时代初期成书的常陆国地志，约成书于公元720年）"
+      ],
+      "candidate": {
+        "sense": 1,
+        "method": "spelling_review",
+        "sharedGlosses": [],
+        "glossPairs": [
+          {
+            "kind": "",
+            "source": "Hitachi Fudoki (description of the culture, climate, etc. of Hitachi province; approx. 720 CE)",
+            "target": "Hitachi Fudoki (description of the culture, climate, etc. of Hitachi province; ca. 720 CE)",
+            "rule": "approximate_date"
+          }
+        ]
+      },
+      "reviewStatus": "ai_assisted_unreviewed",
+      "metadataUnchanged": true,
+      "sourceNotes": null,
+      "targetNotes": []
+    },
+    {
+      "id": 5604180,
+      "headword": "肥前国風土記",
+      "sourceSense": 0,
+      "chinese": [
+        "肥前国风土记（记述肥前国的文化、气候等的地志；约成书于公元732年）"
+      ],
+      "candidate": {
+        "sense": 1,
+        "method": "spelling_review",
+        "sharedGlosses": [],
+        "glossPairs": [
+          {
+            "kind": "",
+            "source": "Hizen Fudoki (description of the culture, climate, etc. of Hizen province; approx. 732 CE)",
+            "target": "Hizen Fudoki (description of the culture, climate, etc. of Hizen province; ca. 732 CE)",
+            "rule": "approximate_date"
+          }
+        ]
+      },
+      "reviewStatus": "ai_assisted_unreviewed",
+      "metadataUnchanged": true,
+      "sourceNotes": null,
+      "targetNotes": []
+    },
+    {
+      "id": 5604201,
+      "headword": "肥前風土記",
+      "sourceSense": 0,
+      "chinese": [
+        "《肥前风土记》（记述肥前国的文化、气候等的地志；约成书于公元732年）"
+      ],
+      "candidate": {
+        "sense": 1,
+        "method": "spelling_review",
+        "sharedGlosses": [],
+        "glossPairs": [
+          {
+            "kind": "",
+            "source": "Hizen Fudoki (description of the culture, climate, etc. of Hizen province; approx. 732 CE)",
+            "target": "Hizen Fudoki (description of the culture, climate, etc. of Hizen province; ca. 732 CE)",
+            "rule": "approximate_date"
+          }
+        ]
+      },
+      "reviewStatus": "ai_assisted_unreviewed",
+      "metadataUnchanged": true,
+      "sourceNotes": null,
+      "targetNotes": []
+    },
+    {
+      "id": 5651231,
+      "headword": "摩訶婆羅多",
+      "sourceSense": 0,
+      "chinese": [
+        "摩诃婆罗多；《摩诃婆罗多》（梵语印度史诗，约公元400年成书）"
+      ],
+      "candidate": {
+        "sense": 1,
+        "method": "spelling_review",
+        "sharedGlosses": [],
+        "glossPairs": [
+          {
+            "kind": "",
+            "source": "Mahabharata (Sanskrit Hindu epic, circa 400 CE)",
+            "target": "Mahabharata (Sanskrit Hindu epic, ca. 400 CE)",
+            "rule": "approximate_date"
+          }
+        ]
+      },
+      "reviewStatus": "ai_assisted_unreviewed",
+      "metadataUnchanged": true,
+      "sourceNotes": null,
+      "targetNotes": []
+    },
+    {
+      "id": 5743419,
+      "headword": "孫子の兵法",
+      "sourceSense": 0,
+      "chinese": [
+        "《孙子兵法》"
+      ],
+      "candidate": {
+        "sense": 1,
+        "method": "spelling_review",
+        "sharedGlosses": [],
+        "glossPairs": [
+          {
+            "kind": "",
+            "source": "The Art of War (military text by Sun Tzu; c. 5th century BCE)",
+            "target": "The Art of War (military text by Sun Tzu; ca. 5th century BCE)",
+            "rule": "approximate_date"
+          }
+        ]
+      },
+      "reviewStatus": "ai_assisted_unreviewed",
+      "metadataUnchanged": true,
+      "sourceNotes": null,
+      "targetNotes": []
+    },
+    {
+      "id": 5744178,
+      "headword": "おもろさうし",
+      "sourceSense": 0,
+      "chinese": [
+        "《おもろさうし》（约12世纪冲绳古代歌谣汇编）"
+      ],
+      "candidate": {
+        "sense": 1,
+        "method": "spelling_review",
+        "sharedGlosses": [],
+        "glossPairs": [
+          {
+            "kind": "",
+            "source": "Omoro Sōshi (compilation of ancient songs and poems from Okinawa from c. 12th century)",
+            "target": "Omoro Sōshi (compilation of ancient songs and poems from Okinawa from ca. 12th century)",
+            "rule": "approximate_date"
+          }
+        ]
+      },
+      "reviewStatus": "ai_assisted_unreviewed",
+      "metadataUnchanged": true,
+      "sourceNotes": null,
+      "targetNotes": []
+    }
+  ],
+  "deferredNormalizationCollisions": [
+    {
+      "id": 1044510,
+      "sourceSense": 0,
+      "sourceEnglish": [
+        [
+          "",
+          "ice cream soda"
+        ],
+        [
+          "",
+          "icecream soda"
+        ]
+      ],
+      "targetEnglish": [
+        [
+          "",
+          "ice cream soda"
+        ]
+      ],
+      "reason": "Multiple original source glosses collapse to the same canonical gloss; no bijective proof."
+    },
+    {
+      "id": 1958530,
+      "sourceSense": 0,
+      "sourceEnglish": [
+        [
+          "",
+          "ice cream soda"
+        ],
+        [
+          "",
+          "icecream soda"
+        ]
+      ],
+      "targetEnglish": [
+        [
+          "",
+          "ice cream soda"
+        ]
+      ],
+      "reason": "Multiple original source glosses collapse to the same canonical gloss; no bijective proof."
+    },
+    {
+      "id": 2085210,
+      "sourceSense": 0,
+      "sourceEnglish": [
+        [
+          "",
+          "ice cream cup"
+        ],
+        [
+          "",
+          "icecream cup"
+        ]
+      ],
+      "targetEnglish": [
+        [
+          "",
+          "ice cream cup"
+        ]
+      ],
+      "reason": "Multiple original source glosses collapse to the same canonical gloss; no bijective proof."
+    }
+  ]
+}

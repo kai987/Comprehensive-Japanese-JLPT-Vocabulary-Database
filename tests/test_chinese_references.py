@@ -43,5 +43,37 @@ class ReferenceEvidenceTests(unittest.TestCase):
         self.assertFalse(candidate_fits_entry(p,{**sense,'notes':[]},{}))
         with self.assertRaises(ValueError):validate([{'id':1,'references':[{**ref,'status':'unmatched'}]}])
 
+    def test_spelling_proof_preserves_original_text_and_complete_target_types(self):
+        pair={'kind':'','source':'room-service','target':'room service','rule':'hyphen_phrase'}
+        p={'sense':1,'method':'spelling_review','sharedGlosses':[],'glossPairs':[pair]}
+        ref={'sourceSense':0,'status':'unmatched','glosses':['客房服务'],'candidate':p}
+        sense={'id':1,'glosses':[{'lang':'eng','text':'room service','kind':None}],'restrictions':[],'notes':[]}
+        self.assertEqual(validate([{'id':1143850,'references':[ref]}]),{1143850})
+        self.assertTrue(candidate_fits_entry(p,sense,{}))
+        for wrong in ({**sense,'glosses':[{'lang':'eng','text':'room service','kind':'lit'}]},
+                      {**sense,'glosses':[{'lang':'eng','text':'room service','kind':0}]},
+                      {**sense,'glosses':[{'lang':'eng','text':'room service','kind':False}]},
+                      {**sense,'glosses':sense['glosses']+[{'lang':'eng','text':'another service'}]},
+                      {**sense,'glosses':sense['glosses']*2},
+                      {**sense,'glosses':sense['glosses']+[{'lang':'eng','text':'room  service'}]},
+                      {**sense,'glosses':sense['glosses']+[{'lang':'eng','text':' '}]},
+                      {**sense,'restrictions':[{'type':'stagr','value':'ルームサービス'}]},
+                      {**sense,'notes':['&ksb;']}):
+            self.assertFalse(candidate_fits_entry(p,wrong,{}))
+        for change in ({'sharedGlosses':['room service']},{'glossPairs':[]},
+                       {'glossPairs':[pair,pair]},
+                       {'glossPairs':[{**pair,'source':'re-creation','target':'recreation'}]},
+                       {'glossPairs':[{**pair,'rule':'exact'}]}):
+            with self.subTest(change=change):
+                with self.assertRaises(ValueError):validate([{'id':1,'references':[{**ref,'candidate':{**p,**change}}]}])
+
+    def test_spelling_shared_glosses_are_only_actual_unchanged_pairs(self):
+        pairs=[{'kind':'','source':'CHI','target':'CHI','rule':'exact'},
+               {'kind':'','source':'computer human interface','target':'computer-human interface','rule':'hyphen_phrase'}]
+        p={'sense':1,'method':'spelling_review','sharedGlosses':['CHI'],'glossPairs':pairs}
+        ref={'sourceSense':0,'status':'unmatched','glosses':['人机界面'],'candidate':p}
+        self.assertEqual(validate([{'id':1104090,'references':[ref]}]),{1104090})
+        with self.assertRaises(ValueError):validate([{'id':1104090,'references':[{**ref,'candidate':{**p,'sharedGlosses':[]}}]}])
+
 
 if __name__=='__main__':unittest.main()

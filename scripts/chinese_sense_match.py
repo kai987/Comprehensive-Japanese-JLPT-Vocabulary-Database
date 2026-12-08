@@ -6,15 +6,25 @@ both directions, retain its usage context, and survive split/merge checks.
 import re
 import unicodedata
 from fractions import Fraction
+try:
+    from .chinese_gloss_variants import variant_text, gloss_pairs
+except ImportError:
+    from chinese_gloss_variants import variant_text, gloss_pairs
 
 METHODS = frozenset(('normalized_equal', 'metadata_review', 'gloss_subset_review',
-                     'overlap_review', 'restricted_exact', 'notes_equal'))
+                     'overlap_review', 'restricted_exact', 'notes_equal', 'spelling_review'))
 MARGIN = Fraction(1, 5)
 OPTIONAL_POS = {
     "nouns which may take the genitive case particle 'no'": 'noun (common) (futsuumeishi)',
     "adverb taking the 'to' particle": 'adverb (fukushi)',
 }
-OPTIONAL_MISC = frozenset(('word usually written using kana alone', 'onomatopoeic or mimetic word'))
+EXPRESSION_POS = 'expressions (phrases, clauses, etc.)'
+SURU_NOUN_POS = 'noun or participle which takes the aux. verb suru'
+COMMON_NOUN_POS = 'noun (common) (futsuumeishi)'
+OPTIONAL_MISC = frozenset((
+    'word usually written using kana alone', 'onomatopoeic or mimetic word',
+    'abbreviation', 'idiomatic expression', 'yojijukugo', 'proverb',
+))
 
 
 def normalize_gloss(text):
@@ -44,18 +54,31 @@ def source_unrestricted(s):
 
 
 def metadata_compatible(source, target):
-    """Only orthographic/mimetic flags and supported POS modifiers may drift."""
+    """Permit explicit descriptive flags without discarding the shared POS core.
+
+    The caller still requires complete English/type equality. Usage notes,
+    dialect, restrictions and competing senses are checked independently.
+    """
     if source[2] != target[2]:
         return False
     sp, tp = set(source[1]), set(target[1])
     if not sp or not tp:
         return False
     delta = sp ^ tp
-    if not delta <= OPTIONAL_POS.keys():
+    optional = set(OPTIONAL_POS)
+    if EXPRESSION_POS in delta:
+        optional.add(EXPRESSION_POS)
+    if SURU_NOUN_POS in delta:
+        if COMMON_NOUN_POS not in sp & tp:
+            return False
+        optional.add(SURU_NOUN_POS)
+    if not delta <= optional:
         return False
-    if not sp - OPTIONAL_POS.keys() or sp - OPTIONAL_POS.keys() != tp - OPTIONAL_POS.keys():
+    # A shared exp/vs can itself be the core. Strip these only when they
+    # actually differ; globally stripping vs would break existing suru nouns.
+    if not sp - optional or sp - optional != tp - optional:
         return False
-    if any(OPTIONAL_POS[tag] not in sp & tp for tag in delta):
+    if any(OPTIONAL_POS[tag] not in sp & tp for tag in delta & OPTIONAL_POS.keys()):
         return False
     return set(source[3]) ^ set(target[3]) <= OPTIONAL_MISC
 
@@ -66,8 +89,14 @@ def _score(source, target):
         return None
     if source[1:] != target[1:] and not (a == b and metadata_compatible(source, target)):
         return None
-    shared = a & b
-    return Fraction(len(shared), len(a | b)) if shared else None
+    score = Fraction(len(a & b), len(a | b))
+    if source[1:] == target[1:]:
+        # Even a non-bijective or partial spelling match is a competitor. It
+        # cannot become positive evidence without its own complete proof.
+        aa = {(kind, variant_text(text)) for kind, text in a}
+        bb = {(kind, variant_text(text)) for kind, text in b}
+        score = max(score, Fraction(len(aa & bb), len(aa | bb)))
+    return score or None
 
 
 def _winner(scores):
@@ -77,6 +106,12 @@ def _winner(scores):
     if len(ordered) > 1 and ordered[0][1] - ordered[1][1] < MARGIN:
         return None
     return ordered[0][0]
+
+
+def _evidence_wins(scores, chosen, evidence_score):
+    # Ranking may use a spelling-normalized score to discover conflicts.
+    # Ordinary overlap/subset output must still win on its raw-text evidence.
+    return all(evidence_score - score >= MARGIN for index, score in scores if index != chosen)
 
 
 def _split_or_merge(i, j, sources, targets):
@@ -161,6 +196,10 @@ def proposals(sources, master, previous, *, contexts=None, source_entry=None, ma
     source_notes = [normalize_notes(raw.get('notes')) for raw, _ in sources]
     targets = sorted((no, restricted, normalize_signature(sig))
                      for sig, rows in master.items() for no, restricted in rows)
+    # Keep original multiplicity for the spelling proof. Ranking uses sets,
+    # but duplicate/normalization collisions must not disappear from evidence.
+    target_glosses = {no: tuple((kind, normalize_gloss(text)) for kind, text in sig[0])
+                      for sig, rows in master.items() for no, _ in rows}
     reserved = {no for status, no in previous.values() if status == 'aligned_candidate' and no is not None}
     rows, columns = [[] for _ in sources], [[] for _ in targets]
     for i, signature in enumerate(normalized):
@@ -186,10 +225,16 @@ def proposals(sources, master, previous, *, contexts=None, source_entry=None, ma
         context = contexts.get(no, {})
         if no in reserved or context.get('dial') or source_notes[i] != normalize_notes(context.get('notes')):
             continue
-        if _split_or_merge(i, j, normalized, targets):
-            continue
         signature = normalized[i]
         a, b = set(signature[0]), set(target[0])
+        original_glosses = tuple((kind, normalize_gloss(text)) for kind, text in sources[i][1][0])
+        spelling = gloss_pairs(original_glosses, target_glosses[no]) if a != b and signature[1:] == target[1:] else None
+        evidence_score = Fraction(1) if spelling else Fraction(len(a & b), len(a | b))
+        if status != 'ambiguous' and (not _evidence_wins(rows[i], j, evidence_score) or
+                                      not _evidence_wins(columns[j], i, evidence_score)):
+            continue
+        if _split_or_merge(i, j, normalized, targets):
+            continue
         shared = sorted({text for _, text in a & b})
         extra = {}
         if status == 'ambiguous':
@@ -206,6 +251,9 @@ def proposals(sources, master, previous, *, contexts=None, source_entry=None, ma
             continue
         elif a == b:
             tier = 'normalized_equal' if signature == target else 'metadata_review'
+        elif spelling:
+            tier = 'spelling_review'
+            extra['glossPairs'] = spelling
         elif len(a & b) * 2 < len(a) or len(a & b) * 2 < len(b):
             continue
         elif a < b:

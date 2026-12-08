@@ -4,12 +4,14 @@ revisions and candidate-policy changes are reversed in a comparison copy.
 """
 import argparse, hashlib, json, resource, shutil, statistics, subprocess, sys, time
 from pathlib import Path
-from chinese_correction_audit import CorrectionAudit
+from chinese_correction_audit import CorrectionAudit,file_info
 from chinese_matching_audit import MatchingAudit,LEGACY,CURRENT
 
 BASELINE='a2e4f96befb3c9918cda204f42cfcbfebc776d61'
 SOURCE_SHA='18bcfffb78a3d3d00b2d54280aa9569bceb712dd251e4cf1b0214f03c392df66'
 EXAMPLES_SHA='0c27a0f4e78d48dc5951664859caf95e7ed8ac51f764497b86305f94e0d89d20'
+TOMOSHI_SHA='86d95f8f0760ce6cc8505c467c6b5613010a3ba8a0ea4c9e9427eb521f0e29bc'
+PUBLISHED_V2_SHA='2f83942a7f02899724741ffa13441fb2be8450ec327c4afe0b58abf6f649d62d'
 ENTRIES=219427
 
 def encode(value):
@@ -93,6 +95,10 @@ def single(repo,source,tomoshi,work,producer,layer_cache=None,matching_policy=CU
                  'sha256':hashlib.sha256(encode(stripped)).hexdigest(),'sample':next(r for r in stripped if r['id']==1400800)}
             if 'chineseCandidateCount' in manifest:
                 evidence['chinese_matching']=matching_audit.verify(actual,manifest['chineseCandidateCount'])
+                known_pair=manifest['snapshot']==SOURCE_SHA and file_info(tomoshi)['sha256']==TOMOSHI_SHA
+                if known_pair and evidence['chinese_matching']['v2_candidates_sha256']!=PUBLISHED_V2_SHA:
+                    raise ValueError('frozen v2 policy differs from verified published candidates')
+                evidence['chinese_matching']['published_v2_digest_verified']=known_pair
                 evidence['chinese_candidates']=candidate_summary(actual)
         if 'chineseSupplementCount' in manifest:
             rows=json.loads((output/manifest['version']/'chinese-supplements.json').read_text())

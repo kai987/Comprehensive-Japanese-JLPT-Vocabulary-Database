@@ -3,8 +3,10 @@ import json,re
 from collections import defaultdict
 try:
     from .chinese_sense_match import METHODS, normalize_gloss, normalize_notes
+    from .chinese_gloss_variants import valid_gloss_pairs
 except ImportError:
     from chinese_sense_match import METHODS, normalize_gloss, normalize_notes
+    from chinese_gloss_variants import valid_gloss_pairs
 
 FILENAME='chinese-references.json'
 STATUSES=('unmatched','ambiguous','restricted_review')
@@ -60,9 +62,9 @@ def collect(db,master=None,source=None):
                 p=found.get(ref['sourceSense'])
                 if p is None:continue
                 shared=sorted(set(p.get('sharedGlosses',p['sourceGlosses'])))
-                if len(shared)<(2 if p['tier']=='overlap_review' else 1):continue
+                if len(shared)<(2 if p['tier']=='overlap_review' else 0 if p['tier']=='spelling_review' else 1):continue
                 ref['candidate']={'sense':p['target'],'method':p['tier'],'sharedGlosses':shared}
-                for key in ('restrictions','sourcePairs','sharedNotes'):
+                for key in ('restrictions','sourcePairs','sharedNotes','glossPairs'):
                     if key in p:ref['candidate'][key]=p[key]
     return [{'id':eid,'references':refs} for eid,refs in groups.items()]
 
@@ -86,20 +88,27 @@ def validate(rows):
                 if not isinstance(c,dict) or not {'sense','method','sharedGlosses'}<=set(c):raise ValueError('invalid Chinese candidate fields')
                 target,method,shared=c['sense'],c['method'],c['sharedGlosses']
                 if type(target) is not int or target<=0 or target in targets or not isinstance(method,str) or method not in METHODS:raise ValueError('invalid Chinese candidate target')
-                extra={'restrictions','sourcePairs'} if method=='restricted_exact' else {'sharedNotes'} if method=='notes_equal' else set()
+                extra={'restrictions','sourcePairs'} if method=='restricted_exact' else {'sharedNotes'} if method=='notes_equal' else {'glossPairs'} if method=='spelling_review' else set()
                 valid_status=('restricted_review','unmatched') if method=='restricted_exact' else ('ambiguous',) if method=='notes_equal' else ('unmatched',)
                 if set(c)!={'sense','method','sharedGlosses'}|extra or ref['status'] not in valid_status:raise ValueError('invalid Chinese candidate fields')
-                if not normalized_strings(shared) or len(shared)<(2 if method=='overlap_review' else 1):raise ValueError('invalid Chinese candidate evidence')
+                minimum=2 if method=='overlap_review' else 0 if method=='spelling_review' else 1
+                if not normalized_strings(shared,minimum):raise ValueError('invalid Chinese candidate evidence')
                 if method=='notes_equal' and not normalized_strings(c['sharedNotes']):raise ValueError('invalid Chinese candidate notes')
                 if method=='restricted_exact' and not valid_scope(c):raise ValueError('invalid Chinese candidate restrictions')
+                if method=='spelling_review' and not valid_spelling_evidence(c):raise ValueError('invalid Chinese candidate spelling evidence')
                 targets.add(target)
             last=sense
     return ids
 
-def normalized_strings(values):
-    return (isinstance(values,list) and bool(values) and
+def normalized_strings(values,minimum=1):
+    return (isinstance(values,list) and len(values)>=minimum and
             all(isinstance(t,str) and t and t==normalize_gloss(t) for t in values) and
             values==sorted(set(values)))
+
+def valid_spelling_evidence(candidate):
+    pairs=candidate.get('glossPairs')
+    return (valid_gloss_pairs(pairs) and candidate['sharedGlosses']==
+            sorted({p['source'] for p in pairs if p['source']==p['target']}))
 
 def valid_scope(candidate):
     restrictions,pairs=candidate.get('restrictions'),candidate.get('sourcePairs')
@@ -125,6 +134,14 @@ def candidate_fits_entry(candidate,sense,entry):
         known={(p['form'],p['reading']) for p in entry.get('pairs',[])}
         return all((p['form'],p['reading']) in known for p in candidate['sourcePairs'])
     if sense.get('restrictions'):return False
+    if candidate['method']=='spelling_review':
+        if not valid_spelling_evidence(candidate):return False
+        if any(g.get('kind') is not None and not isinstance(g['kind'],str)
+               for g in sense.get('glosses',[]) if g.get('lang')=='eng'):return False
+        target_pairs=[(g.get('kind') or '',normalize_gloss(g.get('text',''))) for g in sense.get('glosses',[])
+                      if g.get('lang')=='eng']
+        return (len(target_pairs)==len(set(target_pairs))==len(candidate['glossPairs']) and
+                {(p['kind'],p['target']) for p in candidate['glossPairs']}==set(target_pairs))
     if candidate['method']=='notes_equal':
         # All entity-coded annotations are separate from the usage-note proof.
         notes=[s for s in sense.get('notes',[]) if not (s.startswith('&') and s.endswith(';'))]

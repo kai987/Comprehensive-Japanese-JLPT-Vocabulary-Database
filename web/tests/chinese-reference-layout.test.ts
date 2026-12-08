@@ -111,3 +111,43 @@ test('口紅 metadata candidate stays with lipstick, preserves native POS and ne
  assert.deepEqual(enriched.senses,before);assert.equal(await signature(enriched),await signature(lipstick));
  assert.equal(groupChineseReferences({...lipstick,chineseReferences:[{...reference,candidate:{...reference.candidate!,sense:2}}]}).bySense.size,0);
 });
+
+const spellingReference:ChineseReference={sourceSense:0,status:'unmatched',glosses:['人机界面'],candidate:{sense:1,method:'spelling_review',sharedGlosses:['CHI'],glossPairs:[
+ {kind:'',source:'CHI',target:'CHI',rule:'exact'},
+ {kind:'',source:'computer human interface',target:'computer-human interface',rule:'hyphen_phrase'}
+]}};
+const spellingEntry:Entry={id:1104090,forms:[],readings:['ヒューマンインタフェース'],pairs:[{form:'ヒューマンインタフェース',reading:'ヒューマンインタフェース'}],senses:[{id:1,pos:['n'],notes:[],restrictions:[],glosses:[
+ {lang:'eng',kind:null,text:'CHI'},{lang:'eng',kind:null,text:'computer-human interface'}
+]}],chineseReferences:[spellingReference]};
+
+test('spelling references use the complete target English and keep native data and review status',async()=>{
+ const before=structuredClone(spellingEntry),result=groupChineseReferences(spellingEntry);
+ assert.deepEqual(result.bySense.get(1),[spellingReference]);assert.deepEqual(result.unassigned,[]);
+ assert.deepEqual(spellingEntry,before);
+ assert.equal(await signature(spellingEntry),await signature({...spellingEntry,chineseReferences:undefined}));
+ assert.match(chineseCandidateLabel(spellingReference),/英文拼写形式对应，待审校/);
+ assert.match(chineseCandidateLabel({...spellingReference,reviewStatus:'ai_revised_unreviewed'}),/AI复核修订，英文拼写形式对应，待审校/);
+ const room:ChineseReference={sourceSense:0,status:'unmatched',glosses:['客房服务'],candidate:{sense:1,method:'spelling_review',sharedGlosses:[],glossPairs:[{kind:'',source:'room-service',target:'room service',rule:'hyphen_phrase'}]}};
+ assert.deepEqual(groupChineseReferences({...spellingEntry,senses:[{...spellingEntry.senses[0],glosses:[{lang:'eng',kind:null,text:'room service'}]}],chineseReferences:[room]}).bySense.get(1),[room]);
+});
+
+test('spelling placement rejects missing target meanings, kind changes and existing reservations',()=>{
+ const base=spellingEntry.senses[0];
+ for(const changed of [
+  {...base,glosses:[...base.glosses,{lang:'eng',kind:null,text:'a different meaning'}]},
+  {...base,glosses:[...base.glosses,base.glosses[0]]},
+  {...base,glosses:[...base.glosses,{...base.glosses[0],text:'  CHI\n '}]},
+  {...base,glosses:[...base.glosses,{lang:'eng',kind:null,text:' \t '}]},
+  {...base,glosses:base.glosses.slice(1)},
+  {...base,glosses:base.glosses.map(g=>({...g,kind:'lit'}))},
+  {...base,glosses:[base.glosses[0],{lang:'eng',kind:null,text:'computer human interface'}]},
+  {...base,restrictions:[{type:'stagr',value:'ヒューマンインタフェース'}]},
+  {...base,notes:['&ksb;']},
+  {...base,glosses:[...base.glosses,{lang:'zho',kind:null,text:'原生中文'}]}
+ ])assert.equal(groupChineseReferences({...spellingEntry,senses:[changed]}).bySense.size,0,JSON.stringify(changed));
+ for(const changed of [
+  {...spellingEntry,translations:[{master_sense:1,glosses:[{text:'已有译文'}],review_status:'source_unreviewed'}]},
+  {...spellingEntry,chineseSupplements:[{id:spellingEntry.id,sense:1,sourceHash:'a'.repeat(64),glosses:['补充译文'],source:'JMdict' as const,method:'ai_assisted' as const,reviewStatus:'unreviewed' as const}]},
+  {...spellingEntry,chineseReferences:[spellingReference,{...spellingReference,sourceSense:1}]}
+ ])assert.deepEqual(groupChineseReferences(changed).unassigned,changed.chineseReferences);
+});
