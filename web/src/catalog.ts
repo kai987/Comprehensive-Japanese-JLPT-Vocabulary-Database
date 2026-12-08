@@ -1,5 +1,6 @@
 import {createAsyncLru} from './cache.ts';
-export type Manifest={mode:'local'|'public';kanaIndex?:boolean;kanaCounts?:Record<string,number>;posIndex?:boolean;posCounts?:Record<string,number>;snapshot:string;created:string;version?:string;entries:number;levelCount?:number;chineseCount?:number;exampleCount?:number;sources:string[];credits:Record<string,string>;license:string;modifications?:string};
+import {openPublicManifest,readVerifiedShard} from './public-integrity.ts';
+export type Manifest={mode:'local'|'public';kanaIndex?:boolean;kanaCounts?:Record<string,number>;posIndex?:boolean;posCounts?:Record<string,number>;snapshot:string;created:string;version?:string;integrityHash?:string;entries:number;levelCount?:number;chineseCount?:number;exampleCount?:number;sources:string[];credits:Record<string,string>;license:string;modifications?:string};
 export type Hit={id:number;form:string;reading:string;tier?:string;score?:number};
 export type IndexRow=[string,number,string,string,string,string];
 export type Sense={id:number;glosses:{lang:string;text:string;kind:string|null}[];pos:string[];restrictions:{type:string;value:string}[];notes:string[]};
@@ -40,8 +41,9 @@ export function chooseIndexed(shard:SearchShard,q:string,reading='',level='',lim
  while(lo<hi){const mid=lo+Math.floor((hi-lo)/2);if(compareKeys(rows[mid][0],key)<0)lo=mid+1;else hi=mid}
  return chooseFrom(rows,key,rk,level,limit,allowed,lo,true);
 }
-async function json<T>(url:string,missing=false):Promise<T>{
- const r=await fetch(url,{cache:url.includes('manifest')?'no-store':'default'});
+async function json<T>(url:string,missing=false,signal?:AbortSignal):Promise<T>{
+ const timeout=AbortSignal.timeout(30000);
+ const r=await fetch(url,{cache:url.includes('manifest')?'no-store':'default',signal:signal?AbortSignal.any([signal,timeout]):timeout});
  if(missing&&r.status===404)return [] as T;
  if(!r.ok)throw new Error('HTTP '+r.status+' · '+url);
  return r.json();
@@ -50,7 +52,7 @@ export async function manifest():Promise<Manifest>{
  if(['localhost','127.0.0.1'].includes(location.hostname)){
   const r=await fetch('/api/manifest',{cache:'no-store'}).catch(()=>null);
   if(r?.ok&&r.headers.get('content-type')?.includes('application/json'))return r.json();
- }return json<Manifest>('./data/manifest.json');
+ }return openPublicManifest('./data/');
 }
 let publicDataBase='./data/';
 /** Only the dedicated worker supplies an absolute page-relative base. */
@@ -59,33 +61,39 @@ function root(m:Manifest){return publicDataBase+m.version+'/'}
 const searchCache=createAsyncLru<SearchShard>(8,{maxWeight:100000,weight:s=>s.rows.length});
 const detailCache=createAsyncLru<Entry[]>(8,{maxWeight:2500,weight:rows=>rows.length});
 const browseCache=createAsyncLru<KanaRow[]>(5,{maxWeight:260000,weight:rows=>rows.length});
-function searchRows(url:string){return searchCache.get(url,async()=>indexSearchRows(await json<IndexRow[]>(url,true)))}
-function detailRows(url:string){return detailCache.get(url,()=>json<Entry[]>(url))}
-function cachedRows(url:string){return browseCache.get(url,()=>json<KanaRow[]>(url))}
+function shardKey(m:Manifest,path:string){return root(m)+path+'|'+(m.integrityHash??'unchecked')}
+function shardJson<T>(m:Manifest,path:string,missing=false){
+ // Direct, non-UI fixture/legacy callers can supply an unsealed manifest.
+ // Every real public website manifest is opened through openPublicManifest.
+ return m.integrityHash?readVerifiedShard<T>(publicDataBase,m,path,missing):json<T>(root(m)+path,missing);
+}
+function searchRows(m:Manifest,path:string){return searchCache.get(shardKey(m,path),async()=>indexSearchRows(await shardJson<IndexRow[]>(m,path,true)))}
+function detailRows(m:Manifest,path:string){return detailCache.get(shardKey(m,path),()=>shardJson<Entry[]>(m,path))}
+function cachedRows(m:Manifest,path:string){return browseCache.get(shardKey(m,path),()=>shardJson<KanaRow[]>(m,path))}
 const memberships=new WeakMap<KanaRow[],ReadonlySet<number>>();
 async function posMembership(m:Manifest,pos:string){
  const rows=await posRows(m,pos);let ids=memberships.get(rows);
  if(!ids){ids=new Set(rows.map(r=>r[0]));memberships.set(rows,ids)}
  return ids
 }
-export async function search(m:Manifest,q:string,reading:string,level:string,pos=''):Promise<Hit[]>{
+export async function search(m:Manifest,q:string,reading:string,level:string,pos='',signal?:AbortSignal):Promise<Hit[]>{
  const term=q.trim()||reading.trim(),key=norm(term);if(!key&&!level&&!pos)return [];
  if(pos&&(!m.posIndex||!POS_OPTIONS.some(x=>x.id===pos)))throw new Error('无效或不可用的词性索引');
- if(m.mode==='local')return json<Hit[]>('/api/search?'+new URLSearchParams({q:term,reading,level,pos}));
+ if(m.mode==='local')return json<Hit[]>('/api/search?'+new URLSearchParams({q:term,reading,level,pos}),false,signal);
  if(!key){
   if(m.posIndex)return (await browse(m,'all',level,1,pos)).items;
-  const rows=await json<[number,string,string][]>(root(m)+'levels/'+level+'.json',true);
+  const rows=await shardJson<[number,string,string][]>(m,'levels/'+level+'.json',true);
   return rows.slice(0,60).map(r=>({id:r[0],form:r[1],reading:r[2]}));
  }
- const [rows,allowed]=await Promise.all([searchRows(root(m)+'search/'+((key.codePointAt(0)??0)%256)+'.json'),pos?posMembership(m,pos):Promise.resolve(undefined)]);
+ const [rows,allowed]=await Promise.all([searchRows(m,'search/'+((key.codePointAt(0)??0)%256)+'.json'),pos?posMembership(m,pos):Promise.resolve(undefined)]);
  return chooseIndexed(rows,term,reading,level,60,allowed);
 }
-export async function detail(m:Manifest,id:number):Promise<Entry>{
- if(m.mode==='local')return json<Entry>('/api/entry/'+id);
- const rows=await detailRows(root(m)+'entries/'+(id%1024)+'.json');const x=rows.find(r=>r.id===id);
+export async function detail(m:Manifest,id:number,signal?:AbortSignal):Promise<Entry>{
+ if(m.mode==='local')return json<Entry>('/api/entry/'+id,false,signal);
+ const rows=await detailRows(m,'entries/'+(id%1024)+'.json');const x=rows.find(r=>r.id===id);
  if(!x)throw new Error('当前词典快照没有此词条');return x;
 }
-export async function ranked():Promise<Hit[]>{return json<Hit[]>('/api/ranked')}
+export async function ranked(signal?:AbortSignal):Promise<Hit[]>{return json<Hit[]>('/api/ranked',false,signal)}
 
 export const KANA_ROWS=[['あ','い','う','え','お'],['か','き','く','け','こ'],['さ','し','す','せ','そ'],['た','ち','つ','て','と'],['な','に','ぬ','ね','の'],['は','ひ','ふ','へ','ほ'],['ま','み','む','め','も'],['や','','ゆ','','よ'],['ら','り','る','れ','ろ'],['わ','','','','を'],['ん','other']];
 export type KanaRow=[number,string,string,string];
@@ -120,15 +128,15 @@ export const POS_OPTIONS=[
  {id:'prefix-suffix',label:'接头・接尾辞'},{id:'number-counter',label:'数词・量词'},{id:'other',label:'其他／未分类'}
 ] as const;
 export function posLabel(pos:string){return POS_OPTIONS.find(x=>x.id===pos)?.label??pos}
-function posRows(m:Manifest,pos:string){return cachedRows(root(m)+'pos/'+(pos||'all')+'.json')}
-export async function browse(m:Manifest,group:string,level:string,page=1,pos=''):Promise<BrowsePage>{
+function posRows(m:Manifest,pos:string){return cachedRows(m,'pos/'+(pos||'all')+'.json')}
+export async function browse(m:Manifest,group:string,level:string,page=1,pos='',signal?:AbortSignal):Promise<BrowsePage>{
  if(!group||(group!=='all'&&!KANA_ROWS.flat().includes(group)))throw new Error('无效的五十音分类');
  if(!m.kanaIndex)throw new Error('当前词典版本没有五十音索引，请更新数据');
  if((group==='all'||pos)&&!m.posIndex)throw new Error('当前数据尚无词性索引');
  if(pos&&!POS_OPTIONS.some(x=>x.id===pos))throw new Error('无效的词性');
- if(m.mode==='local')return json<BrowsePage>('/api/kana?'+new URLSearchParams({group,level,page:String(page),pos}));
+ if(m.mode==='local')return json<BrowsePage>('/api/kana?'+new URLSearchParams({group,level,page:String(page),pos}),false,signal);
  if(group==='all')return cachedKanaPage(await posRows(m,pos),level,page);
  const name=group==='other'?'other':String(group.codePointAt(0));
- const [rows,allowed]=await Promise.all([cachedRows(root(m)+'kana/'+name+'.json'),pos?posMembership(m,pos):Promise.resolve(undefined)]);
+ const [rows,allowed]=await Promise.all([cachedRows(m,'kana/'+name+'.json'),pos?posMembership(m,pos):Promise.resolve(undefined)]);
  return cachedKanaPage(rows,level,page,allowed);
 }

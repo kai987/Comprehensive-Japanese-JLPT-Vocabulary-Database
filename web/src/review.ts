@@ -32,11 +32,23 @@ export function replay(c:StudyCard){
   state=scheduler.next(state,new Date(r.at),r.grade).card;prior=r.at;
  }return state;
 }
+export type ScheduledCard={card:StudyCard;due:number};
+/** A fresh schedule for an immutable UI card list. No global mutable-history cache. */
+export function scheduleCards(cards:readonly StudyCard[]):ScheduledCard[]{
+ return cards.map(card=>({card,due:replay(card).due.getTime()})).sort((a,b)=>a.due-b.due||a.card.key.localeCompare(b.card.key));
+}
+export function dueFromSchedule(schedule:readonly ScheduledCard[],now=Date.now()){
+ let lo=0,hi=schedule.length;
+ while(lo<hi){const mid=lo+Math.floor((hi-lo)/2);if(schedule[mid]!.due<=now)lo=mid+1;else hi=mid}
+ return schedule.slice(0,lo).map(x=>x.card);
+}
 export function dueCards(cards:StudyCard[],now=Date.now()){
- return cards.map(c=>({card:c,due:replay(c).due.getTime()})).filter(x=>x.due<=now).sort((a,b)=>a.due-b.due||a.card.key.localeCompare(b.card.key)).map(x=>x.card);
+ return dueFromSchedule(scheduleCards(cards),now);
 }
 export function preview(c:StudyCard,now=Date.now()){
- return [Rating.Again,Rating.Hard,Rating.Good,Rating.Easy].map(grade=>({grade,due:scheduler.next(replay(c),new Date(now),grade as Grade).card.due.getTime()}));
+ const state=replay(c);
+ // Each grade receives a separate state, just as the original replay-per-grade path.
+ return [Rating.Again,Rating.Hard,Rating.Good,Rating.Easy].map(grade=>({grade,due:scheduler.next(structuredClone(state),new Date(now),grade as Grade).card.due.getTime()}));
 }
 export function appendReview(c:StudyCard,grade:Grade,at=Date.now()):StudyCard{
  const state=replay(c);
@@ -80,7 +92,9 @@ export function mergeCards(existing:StudyCard[],incoming:StudyCard[]):StudyCard[
  for(const b of incoming){
   const a=out.get(b.key);if(!a){out.set(b.key,b);continue}
   if(a.createdAt!==b.createdAt||a.form!==b.form||a.reading!==b.reading)throw new Error('独立创建的同词条发生冲突，保留原库：'+b.form);
-  if(prefix(a.bindings,b.bindings)&&prefix(a.reviews,b.reviews))out.set(b.key,b);
+  if(prefix(a.bindings,b.bindings)&&prefix(a.reviews,b.reviews)){
+   if(a.bindings.length!==b.bindings.length||a.reviews.length!==b.reviews.length)out.set(b.key,b);
+  }
   else if(!(prefix(b.bindings,a.bindings)&&prefix(b.reviews,a.reviews)))throw new Error('复习历史分叉，保留原库：'+b.form);
  }return [...out.values()];
 }
@@ -109,5 +123,9 @@ export async function updateCard(expected:StudyCard,next:StudyCard){
 }
 export async function importCards(input:unknown){
  const incoming=parseBackup(input);
- return tx('readwrite',async s=>{const old=(await req(s.getAll())).map(record),merged=mergeCards(old,incoming);for(const c of merged)await req(s.put(c));return merged.length});
+ return tx('readwrite',async s=>{
+  const old=(await req(s.getAll())).map(record),merged=mergeCards(old,incoming),unchanged=new Set(old);
+  for(const c of merged)if(!unchanged.has(c))await req(s.put(c));
+  return merged.length;
+ });
 }

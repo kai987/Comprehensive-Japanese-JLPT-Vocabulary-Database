@@ -1,4 +1,6 @@
 import json, sqlite3, tempfile, threading, unittest
+from concurrent.futures import ThreadPoolExecutor
+from unittest.mock import patch
 from pathlib import Path
 from urllib.request import urlopen, Request
 from urllib.error import HTTPError
@@ -25,6 +27,22 @@ class CatalogTests(unittest.TestCase):
         self.assertEqual(m['posCounts']['all'],2);self.assertEqual(m['posCounts']['noun'],1)
         self.assertEqual(json.loads((out/m['version']/'pos/noun.json').read_text())[0][:3],[1,'甲','こう'])
         with self.assertRaises(ValueError):c.browse('all',pos='../secret')
+    def test_immutable_local_indices_reuse_and_thread_safety(self):
+        pr=self.root/'priority.sqlite'
+        with closing(sqlite3.connect(pr)) as db:
+            db.executescript("CREATE TABLE metadata(key,value); INSERT INTO metadata VALUES('master_source_sha256','master'); CREATE TABLE level_records(resolved_ent_seq,level); INSERT INTO level_records VALUES(1,'N1'),(2,'N2');")
+        c=Catalog(self.master,priority=pr);other=Catalog(self.master)
+        with ThreadPoolExecutor(max_workers=8) as pool:
+            memberships=list(pool.map(lambda _:c.pos_membership('noun'),range(32)))
+        self.assertTrue(all(x is memberships[0] for x in memberships))
+        self.assertIs(c.level_membership('N1'),c.level_membership('N1'))
+        self.assertIsNot(c.kana_rows(),other.kana_rows())
+        self.assertEqual([x['id'] for x in c.search('甲',level='N1',pos='noun')],[1])
+        first=c.browse('all','N1',1,'noun');cached=c._last_browse
+        self.assertEqual(c.browse('all','N1',2,'noun'),first)
+        self.assertIs(c._last_browse,cached)
+        self.assertEqual(c.browse('all','N2',1,'noun')['total'],0)
+        self.assertNotEqual(c._last_browse[0],cached[0])
     def test_batched_base_entries_and_query_count(self):
         with closing(sqlite3.connect(self.master)) as db:
             db.executescript("""CREATE INDEX annotations_entry ON annotations(ent_seq,scope,ordinal);

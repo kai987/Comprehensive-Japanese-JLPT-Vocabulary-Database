@@ -3,6 +3,8 @@
  */
 import {search as directSearch,detail as directDetail,browse as directBrowse} from './catalog.ts';
 import type {Manifest,Hit,Entry,BrowsePage} from './catalog.ts';
+import {createRequestQueue} from './request-queue.ts';
+const requests=createRequestQueue(3,32);
 
 export type CatalogRequest=
  | {kind:'search';meta:Manifest;q:string;reading:string;level:string;pos:string}
@@ -44,12 +46,12 @@ function request<T>(r:CatalogRequest,fallback:()=>Promise<T>):Promise<T>{
   catch{stop('后台词库启动失败，请重试')}
  });
 }
-export function search(meta:Manifest,q:string,reading:string,level:string,pos=''){
- return request<Hit[]>({kind:'search',meta,q,reading,level,pos},()=>directSearch(meta,q,reading,level,pos));
+export function search(meta:Manifest,q:string,reading:string,level:string,pos='',signal?:AbortSignal){
+ return requests.run(()=>request<Hit[]>({kind:'search',meta,q,reading,level,pos},()=>directSearch(meta,q,reading,level,pos,signal)),signal);
 }
-export function detail(meta:Manifest,id:number){
- return request<Entry>({kind:'detail',meta,id},()=>directDetail(meta,id));
+export function detail(meta:Manifest,id:number,signal?:AbortSignal){
+ return requests.run(()=>request<Entry>({kind:'detail',meta,id},()=>directDetail(meta,id,signal)),signal);
 }
-export function browse(meta:Manifest,group:string,level:string,page=1,pos=''){
- return request<BrowsePage>({kind:'browse',meta,group,level,page,pos},()=>directBrowse(meta,group,level,page,pos));
+export function browse(meta:Manifest,group:string,level:string,page=1,pos='',signal?:AbortSignal){
+ return requests.run(()=>request<BrowsePage>({kind:'browse',meta,group,level,page,pos},()=>directBrowse(meta,group,level,page,pos,signal)),signal);
 }
