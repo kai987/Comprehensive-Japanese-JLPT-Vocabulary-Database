@@ -23,9 +23,13 @@ on:
       - 'benchmarks/chinese_matching_audit.py'
       - 'benchmarks/paged_catalog_audit.py'
       - 'benchmarks/japanese_catalog_audit.py'
+      - 'benchmarks/japanese_learning_audit.py'
       - 'benchmarks/japanese-definitions.mjs'
       - 'tests/fixtures/japanese-review-evaluation-v1.json'
       - 'tests/test_japanese_review_evaluation.py'
+      - 'tests/test_japanese_learning.py'
+      - 'tests/test_japanese_learning_audit.py'
+      - 'tests/test_japanese_learning_integration.py'
       - 'benchmarks/historical_context.py'
       - 'benchmarks/chinese-reference-layout.mjs'
       - 'benchmarks/dictionary-navigation.mjs'
@@ -44,7 +48,7 @@ concurrency:
 jobs:
   full-source:
     runs-on: ubuntu-latest
-    # Nine builds, including eight independent audits of the added Japanese layer.
+    # Nine builds, including eight independent source and learning-layer audits.
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4

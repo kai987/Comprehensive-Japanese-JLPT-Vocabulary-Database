@@ -1,0 +1,1910 @@
+[
+  {
+    "id": 1177930,
+    "sense": 1,
+    "definitionKey": "jmdict_ja_supplement:1177930:1",
+    "definitionHash": "f85c75efec978e89f2eb6d0be58784843833fedf9a5b1859e1964f229cbbf834",
+    "targetHash": "8a088eceef258773bc9a1168d5c544270e57bb58d7ae4916fd2dc4ca5a22209c",
+    "pairs": [
+      {
+        "form": "遠回り",
+        "reading": "とおまわり"
+      }
+    ],
+    "explanationZh": "不走较直接的路线，改走较远的路；也指绕行的路线。",
+    "usageZh": "可说「遠回りをする」「遠回りになる」。绕行可能是主动选择，也可能是道路受阻等条件所致。",
+    "collocations": [
+      {
+        "ja": "遠回りをする",
+        "zh": "绕远路"
+      },
+      {
+        "ja": "遠回りの道",
+        "zh": "较绕远的路线"
+      }
+    ],
+    "distinctionZh": "「迂回」也指绕开障碍或某一区域，较常用于路线说明；「遠回り」突出路程不直接、走得更远。",
+    "exampleTranslations": [
+      {
+        "ja": "橋が通行止めだったので、川沿いを歩いて遠回りした。",
+        "zh": "因为桥禁止通行，就沿着河边步行绕了远路。"
+      }
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed",
+    "contentHash": "e06de8086b6212be2d081cfd790765bd032c4c615aa252b153475cab48ce99ad"
+  },
+  {
+    "id": 1177930,
+    "sense": 2,
+    "definitionKey": "jmdict_ja_supplement:1177930:2",
+    "definitionHash": "a87b7328dba7c2d0d5583d698940f4437cb59909b66b449195af6d17608ed6e4",
+    "targetHash": "bc0179bc8066c1ddef67dc234fd5853be1b82169cce7ded849c48780e1c512d2",
+    "pairs": [
+      {
+        "form": "遠回り",
+        "reading": "とおまわり"
+      }
+    ],
+    "explanationZh": "达到目的的方法不直接，似乎多经过一些阶段或花费更多时间。",
+    "usageZh": "可用「遠回りな方法」「遠回りに見える」。它描述路径或过程，并不一定否定这种做法的价值。",
+    "collocations": [
+      {
+        "ja": "遠回りな方法",
+        "zh": "较间接、费周折的方法"
+      },
+      {
+        "ja": "遠回りに見える",
+        "zh": "看起来增加了过程或时间"
+      }
+    ],
+    "distinctionZh": "「無駄」直接表示没有必要或没有效果；「遠回り」即使多花时间，也可能有助于达到目的，不能一律译为白费功夫。",
+    "exampleTranslations": [
+      {
+        "ja": "基礎から学び直すのは遠回りに思えたが、その後の理解が速くなった。",
+        "zh": "从基础开始重新学起看似绕了远路，但之后理解得更快了。"
+      }
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed",
+    "contentHash": "28cb6dc172f62c54a69ae2a0ed3628e28d239b5fa8e98265d636af2f309dae97"
+  },
+  {
+    "id": 1186710,
+    "sense": 1,
+    "definitionKey": "jmdict_ja_supplement:1186710:1",
+    "definitionHash": "432f30fe0926cf4fe68e542d4b134adefd8314c1f7547cbf4be801cde8a17fda",
+    "targetHash": "b4bcf63d225106697542dabab7c24e3e119f58e5d05f4dea04f40044bde5390d",
+    "pairs": [
+      {
+        "form": "化ける",
+        "reading": "ばける"
+      }
+    ],
+    "explanationZh": "在故事等语境中改变形体，变成另一种生物或物体的样子。",
+    "usageZh": "常用「AがBに化ける」，变化后的形态用「に」。本义可用于狐狸、妖怪等变身的描写。",
+    "collocations": [
+      {
+        "ja": "人間に化ける",
+        "zh": "变成人的模样"
+      },
+      {
+        "ja": "別の姿に化ける",
+        "zh": "变成另一种形态"
+      }
+    ],
+    "distinctionZh": "「変装する」通常是改变衣着或外观来伪装身份；本义的「化ける」在故事里可以表示形体本身发生变化。",
+    "exampleTranslations": [
+      {
+        "ja": "物語の中で、狐は白い鳥に化けて森を飛び立った。",
+        "zh": "在故事中，狐狸变成一只白鸟，从森林中飞走了。"
+      }
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed",
+    "contentHash": "2cb1cea286746111f4f1bd3ce44511a8e650f59b8fb43a838267a64d71b393ba"
+  },
+  {
+    "id": 1186710,
+    "sense": 3,
+    "definitionKey": "jmdict_ja_supplement:1186710:3",
+    "definitionHash": "65c94384a71a8bb3b1929d776ab3aecf8c0955c36329d3e4490a1f7f85a4c395",
+    "targetHash": "c5f4ad34a7ec5d7f22812593606fae67691d123d200dd88e8bcd83d74d2d926b",
+    "pairs": [
+      {
+        "form": "化ける",
+        "reading": "ばける"
+      }
+    ],
+    "explanationZh": "变成外观或内容不同的另一种东西，也可强调变化出乎预料。",
+    "usageZh": "用「〜が〜に化ける」说明变化后的样子。字符显示异常时可说「文字が化ける」，不含主体有意变身的意思。",
+    "collocations": [
+      {
+        "ja": "文字が化ける",
+        "zh": "字符显示成其他字符或异常符号"
+      },
+      {
+        "ja": "別のものに化ける",
+        "zh": "变成另一种东西"
+      }
+    ],
+    "distinctionZh": "「変わる」泛指变化；「化ける」常突出原有样貌或内容变得出人意料。这里不一定是变好，也不同于假扮他人。",
+    "exampleTranslations": [
+      {
+        "ja": "取り込んだ名簿では、丸印の一部が見慣れない記号に化けていた。",
+        "zh": "在导入的名单中，一部分圆圈标记变成了陌生的符号。"
+      }
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed",
+    "contentHash": "cb56d94855a44f7f629da25a64b401101cc23f3991ffccbf86fec1ef7f0abe5e"
+  },
+  {
+    "id": 1186710,
+    "sense": 4,
+    "definitionKey": "jmdict_ja_supplement:1186710:4",
+    "definitionHash": "cc24857a4c29fd348afc51254d61986b10773e3ec062a8bd5166aa004aacc67d",
+    "targetHash": "b910f662547250eedd072c1777c2e59f1f3acbda88ce2a30f18e0ebfaec37071",
+    "pairs": [
+      {
+        "form": "化ける",
+        "reading": "ばける"
+      }
+    ],
+    "explanationZh": "能力或表现出现出人意料的显著提升，仿佛发生了很大的转变。",
+    "usageZh": "可描述演员、运动员等显著成长，常与「大きく」「一気に」连用。这里着重出乎意料地变好。",
+    "collocations": [
+      {
+        "ja": "大きく化ける",
+        "zh": "发生令人意外的显著提升"
+      },
+      {
+        "ja": "若手が化ける",
+        "zh": "年轻成员的实力或表现突然显著成长"
+      }
+    ],
+    "distinctionZh": "「上達する」着重技能水平提高，不一定带意外感；本义的「化ける」更突出明显的转变，不能只因“发生变化”就使用。",
+    "exampleTranslations": [
+      {
+        "ja": "役柄を変えてから、その俳優は演技の幅が広がり、大きく化けた。",
+        "zh": "换了角色之后，那位演员的表演范围拓宽了，实力大有长进。"
+      }
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed",
+    "contentHash": "fb93d2f3a85418e03f1ff02622aa4245818e888388c8dc2154b548667fc6f73d"
+  },
+  {
+    "id": 1204700,
+    "sense": 1,
+    "definitionKey": "jmdict_ja_supplement:1204700:1",
+    "definitionHash": "fabb303fbdb7c7a2c0e0753b951a3f77020d7b527cd4490726e3b1446d94cc21",
+    "targetHash": "6e4ab03ce3efab3facb31a4d9cc4b97213a08fb8323ca4d10494fd62af16280c",
+    "pairs": [
+      {
+        "form": "該当",
+        "reading": "がいとう"
+      }
+    ],
+    "explanationZh": "符合某项条件，或属于某个规定的类别、适用范围。",
+    "usageZh": "按「がいとう」读，常用「条件に該当する」「該当する項目」。对应的条件、类别通常用助词「に」。",
+    "collocations": [
+      {
+        "ja": "条件に該当する",
+        "zh": "符合条件"
+      },
+      {
+        "ja": "該当する項目",
+        "zh": "符合所述情况的项目"
+      }
+    ],
+    "distinctionZh": "「一致」强调两者相同或相合；「該当」强调能否归入某一条件或类别，不要求对象在所有方面都相同。",
+    "exampleTranslations": [
+      {
+        "ja": "学生ではないため、私は今回の割引の対象に該当しない。",
+        "zh": "由于我不是学生，不属于这次优惠的适用对象。"
+      }
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed",
+    "contentHash": "7280833790ee083d7fae36580faabe32672920e77b4352625098968b5b4c4b28"
+  },
+  {
+    "id": 1215000,
+    "sense": 1,
+    "definitionKey": "jmdict_ja_supplement:1215000:1",
+    "definitionHash": "e1568ec034932325cfb3f8425192bff017d08a010e4008f6cfd74afa81205bd4",
+    "targetHash": "066a3a2258a34a691bf3a9e0e6d3d4a3121765afbb1c882b9cd4a89d99969bf9",
+    "pairs": [
+      {
+        "form": "観点",
+        "reading": "かんてん"
+      }
+    ],
+    "explanationZh": "观察、思考或判断问题时所采用的角度和着眼点。",
+    "usageZh": "常用「〜の観点から」「観点を変える」。可以明确列出评价对象时采用的不同角度。",
+    "collocations": [
+      {
+        "ja": "安全性の観点から",
+        "zh": "从安全性的角度"
+      },
+      {
+        "ja": "観点を変える",
+        "zh": "换一个观察或判断的角度"
+      }
+    ],
+    "distinctionZh": "「視点」也可指看问题的角度，有时还指观察者的位置；「観点」常用于说明分析或判断时关注哪一方面。",
+    "exampleTranslations": [
+      {
+        "ja": "新しい案を、費用と使いやすさの両方の観点から検討した。",
+        "zh": "从成本与易用性两个角度研究了新方案。"
+      }
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed",
+    "contentHash": "78a45a00a3e4fd7153aadaa3cac9679f7947b5b1d05cc2143b88948bb1f0980c"
+  },
+  {
+    "id": 1223090,
+    "sense": 1,
+    "definitionKey": "jmdict_ja_supplement:1223090:1",
+    "definitionHash": "14dbb304feec0cfc2ccb3ebe84812573e1a86804e7defaff734ae0c57a456549",
+    "targetHash": "cf017895cacc95006ba8b2f99a6a77d32983af9fa2c19de270731130a3bc253e",
+    "pairs": [
+      {
+        "form": "規模",
+        "reading": "きぼ"
+      }
+    ],
+    "explanationZh": "把组织、设施或活动等作为一个整体来看时的大小和范围。",
+    "usageZh": "可用「規模が大きい／小さい」「規模を拡大する」。词本身不表示一定很大，具体衡量方式要结合人数、容量、范围等语境。",
+    "collocations": [
+      {
+        "ja": "規模を拡大する",
+        "zh": "扩大整体规模"
+      },
+      {
+        "ja": "小規模な事業",
+        "zh": "规模较小的事业或业务"
+      }
+    ],
+    "distinctionZh": "「数量」直接表示有多少；「規模」描述整体的大小或范围，可能综合多个数量。「膨大」则强调数量非常大。",
+    "exampleTranslations": [
+      {
+        "ja": "来場者の増加に合わせて、展示会の規模を少しずつ拡大している。",
+        "zh": "随着来场人数增加，正在逐步扩大展览会的规模。"
+      }
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed",
+    "contentHash": "a2d0ceef6c61028b8ac4fb18095063dee7781381dd37e2e6d893b3bbd875a302"
+  },
+  {
+    "id": 1240380,
+    "sense": 1,
+    "definitionKey": "jmdict_ja_supplement:1240380:1",
+    "definitionHash": "042cb4825e5ed77c3443b75c3a25dcb28055d9ce9d3326e6415cf4cf66bdcb7d",
+    "targetHash": "da354561a6409faee4eb4975b0de3fca54704b3bd3653d1a4437dd67531724fc",
+    "pairs": [
+      {
+        "form": "極端",
+        "reading": "きょくたん"
+      }
+    ],
+    "explanationZh": "程度或状态明显偏离通常范围，可能特别高、特别低，或偏向某一端。",
+    "usageZh": "修饰名词常用「極端な」，修饰程度或动作常用「極端に」。既能形容过多，也能形容异常地少。",
+    "collocations": [
+      {
+        "ja": "極端な例",
+        "zh": "明显偏离一般情况的例子"
+      },
+      {
+        "ja": "極端に少ない",
+        "zh": "数量少得异常"
+      }
+    ],
+    "distinctionZh": "「過度」强调超过合适限度；「極端」强调远离一般范围，不必只朝“更多”的方向偏离。",
+    "exampleTranslations": [
+      {
+        "ja": "窓際の席だけが極端に寒かったので、席の配置を変えた。",
+        "zh": "只有靠窗的座位冷得异常，因此调整了座位布局。"
+      }
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed",
+    "contentHash": "29334f8e1fefc4fcfe1385befff0d26284a042e1d8d293660db8fa17587eaadf"
+  },
+  {
+    "id": 1252600,
+    "sense": 1,
+    "definitionKey": "jmdict_ja_supplement:1252600:1",
+    "definitionHash": "d52ca928181d48dee6cc0d2825f2d386fb8e814887bd6f8d16cf8dd487170fd0",
+    "targetHash": "d2ce0e2af6d896d5f820c768af4c86258d0951db858b379c759735b4eba87a05",
+    "pairs": [
+      {
+        "form": "軽快",
+        "reading": "けいかい"
+      }
+    ],
+    "explanationZh": "动作轻盈、利落，没有沉重或拖沓的感觉。",
+    "usageZh": "常用「軽快な動き」「軽快に動く」。也可借来形容操作流畅、响应利落的感觉。",
+    "collocations": [
+      {
+        "ja": "軽快な足取り",
+        "zh": "轻盈利落的步伐"
+      },
+      {
+        "ja": "軽快に操作する",
+        "zh": "轻快顺畅地操作"
+      }
+    ],
+    "distinctionZh": "「軽量」说明重量或体量较小；「軽快」着重动作或操作给人的感觉。物体轻量，不一定就会运转轻快。",
+    "exampleTranslations": [
+      {
+        "ja": "新しい靴に替えたら、長い坂道でも軽快に歩けた。",
+        "zh": "换上新鞋后，即使走在长长的坡道上，也能步履轻快地前行。"
+      }
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed",
+    "contentHash": "30594cd2b606bb3df1133016d5fb6d4e6d1481ad20a9904cd166dcf77b4f7bab"
+  },
+  {
+    "id": 1252600,
+    "sense": 2,
+    "definitionKey": "jmdict_ja_supplement:1252600:2",
+    "definitionHash": "8c701751e39eb36473604ac6dd1f7ca502a5b47c05ba8d071f7631f519c10364",
+    "targetHash": "2630e737a703d33d5a851cbc44f83c1790b265f7971812f7724d7b56a478e352",
+    "pairs": [
+      {
+        "form": "軽快",
+        "reading": "けいかい"
+      }
+    ],
+    "explanationZh": "气氛、心情或调子明快轻松，没有沉闷感。",
+    "usageZh": "可形容音乐的节奏、会话的调子等。这里侧重明快、轻松的感受，不是病情减轻。",
+    "collocations": [
+      {
+        "ja": "軽快なリズム",
+        "zh": "明快轻松的节奏"
+      },
+      {
+        "ja": "軽快な語り口",
+        "zh": "轻松明快的说话风格"
+      }
+    ],
+    "distinctionZh": "「陽気」较直接地形容开朗或热闹的情绪；「軽快」还可形容节奏和表达的轻巧流畅，不要求声音响亮或场面热闹。",
+    "exampleTranslations": [
+      {
+        "ja": "軽快な音楽が流れる店内で、客は楽しそうに買い物をしていた。",
+        "zh": "店里播放着轻快的音乐，顾客们看上去购物很愉快。"
+      }
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed",
+    "contentHash": "620ba19624ec69ce6e10bbfdb6e5d0d4bf2d7562261cabffc85f5484ba221263"
+  },
+  {
+    "id": 1252600,
+    "sense": 3,
+    "definitionKey": "jmdict_ja_supplement:1252600:3",
+    "definitionHash": "2d7e7a86a901983e44fc4142bddd116db45e01f334fbef99d4821370bf0fbf39",
+    "targetHash": "5f7e1c105158508a265af3f8de0a20774c13fa637505fa733eca1cdf37927e8d",
+    "pairs": [
+      {
+        "form": "軽快",
+        "reading": "けいかい"
+      }
+    ],
+    "explanationZh": "病情或症状减轻，状态有所好转。",
+    "usageZh": "常见于较正式的病情描述，如「症状が軽快する」。表示程度减轻，不必然已经完全恢复。",
+    "collocations": [
+      {
+        "ja": "症状が軽快する",
+        "zh": "症状有所减轻"
+      },
+      {
+        "ja": "軽快傾向",
+        "zh": "病情或症状趋于减轻的状态"
+      }
+    ],
+    "distinctionZh": "「完治」强调完全治愈；「軽快」只说明病情或症状变轻。「改善」适用范围更广，也可用于制度、性能等。",
+    "exampleTranslations": [
+      {
+        "ja": "診療記録には、数日後にせきの症状が軽快したと書かれていた。",
+        "zh": "诊疗记录上写着，几天后咳嗽症状有所减轻。"
+      }
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed",
+    "contentHash": "7eeca669ab5764a3dc3c754549f876c88b73dfdb1e0051f15b9adb703d050a68"
+  },
+  {
+    "id": 1266730,
+    "sense": 1,
+    "definitionKey": "jmdict_ja_supplement:1266730:1",
+    "definitionHash": "7d464582d519b8e79588d2db522a8b08d1e157cc031167332282424973dbfca4",
+    "targetHash": "0148068bda7b5e463cd6c41cf03f175e29031bae89887240f8ef73479e14bcac",
+    "pairs": [
+      {
+        "form": "固有",
+        "reading": "こゆう"
+      }
+    ],
+    "explanationZh": "某个对象本来具有，或特别属于该对象的性质、特征。",
+    "usageZh": "常用「Aに固有のB」「A固有のB」，说明性质或条件与特定对象的联系。这里不是数学中「固有値」的前缀用法。",
+    "collocations": [
+      {
+        "ja": "地域に固有の文化",
+        "zh": "某地区特有的文化"
+      },
+      {
+        "ja": "固有の性質",
+        "zh": "本身具有的性质"
+      }
+    ],
+    "distinctionZh": "「特有」着重某类对象才有的特点；「固有」还可突出本来就具有。「独自」常强调自己的做法或与其他对象不同的方式。",
+    "exampleTranslations": [
+      {
+        "ja": "この島に固有の植物を守るため、遊歩道の外には入らないことにした。",
+        "zh": "为了保护这座岛特有的植物，决定不进入步道以外的地方。"
+      }
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed",
+    "contentHash": "8d6b39cc5189244748a069e59afc8cd08951802f384b21f379360cd001448981"
+  },
+  {
+    "id": 1271260,
+    "sense": 1,
+    "definitionKey": "jmdict_ja_supplement:1271260:1",
+    "definitionHash": "6ac543edd2c1b8cf62bac2c3dfa04c5fbd2f6b80ab5ebdbaca2ae7827996db23",
+    "targetHash": "f3a55fd66ff0c47f593281a4d430d64b235928dc24bd51ddb28c8d2870b59f43",
+    "pairs": [
+      {
+        "form": "語彙",
+        "reading": "ごい"
+      }
+    ],
+    "explanationZh": "某种语言、领域或个人使用、掌握的词语集合。",
+    "usageZh": "可用「語彙が豊富だ」「専門分野の語彙」。谈个人学习时，「語彙が増える」通常指掌握或能够运用的词语增多。",
+    "collocations": [
+      {
+        "ja": "語彙を増やす",
+        "zh": "增加掌握或能运用的词汇"
+      },
+      {
+        "ja": "専門分野の語彙",
+        "zh": "某专业领域的词汇集合"
+      }
+    ],
+    "distinctionZh": "「単語」可以指一个个词；「語彙」把词语作为一个集合来看。「用語」常强调特定领域中采用的名称或表达。",
+    "exampleTranslations": [
+      {
+        "ja": "料理の本を読むうちに、食材や調理法を表す語彙が増えた。",
+        "zh": "在阅读烹饪书的过程中，逐渐掌握了更多表示食材和烹饪方法的词汇。"
+      }
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed",
+    "contentHash": "1080db6d56da4bcdc6be47b0d750587d448099c22b7b7cb4659e2b092bf28ff5"
+  },
+  {
+    "id": 1279000,
+    "sense": 1,
+    "definitionKey": "jmdict_ja_supplement:1279000:1",
+    "definitionHash": "7840e26259d2ed9055192221544e94e8d805457b6677e5f7877b2fa973030645",
+    "targetHash": "3b65c14254363a2c065f64948546ea72c23d88c7f0c9383077ebc2d48a768b81",
+    "pairs": [
+      {
+        "form": "拘束",
+        "reading": "こうそく"
+      }
+    ],
+    "explanationZh": "限制人的行动自由，或占住原本可以自由支配的时间。",
+    "usageZh": "可说「人を拘束する」「時間を拘束する」，受到限制的一方用「拘束される」。不只用于扣留人身的场景。",
+    "collocations": [
+      {
+        "ja": "行動を拘束する",
+        "zh": "限制行动自由"
+      },
+      {
+        "ja": "長時間拘束される",
+        "zh": "长时间无法自由安排自己的行动或时间"
+      }
+    ],
+    "distinctionZh": "「制約」可指制度、条件等造成的限制；「拘束」更突出人不能自由行动或抽身。「束縛」也有相近意思，但常用于关系或心理上的牵制。",
+    "exampleTranslations": [
+      {
+        "ja": "長い打ち合わせで午後いっぱい拘束され、予定していた調査に取りかかれなかった。",
+        "zh": "漫长的会议占用了整个下午，没能开始原定的调查。"
+      }
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed",
+    "contentHash": "0fbb5cb49248d148746110e59481105700e4a99742b44ebae23f0bf2389598e0"
+  },
+  {
+    "id": 1279700,
+    "sense": 1,
+    "definitionKey": "jmdict_ja_supplement:1279700:1",
+    "definitionHash": "96a79840de4840f77dcd4b7d756591a86dbbb5fbb6e7ddb975381ee170c9b103",
+    "targetHash": "4af5e7ad37039787c9907b04479807054e919d92b0cab7ee7babde5842a13112",
+    "pairs": [
+      {
+        "form": "かまえる",
+        "reading": "かまえる"
+      },
+      {
+        "form": "構える",
+        "reading": "かまえる"
+      }
+    ],
+    "explanationZh": "设立住处、店铺等，并把那里作为生活或活动的据点。",
+    "usageZh": "常用「場所に家／店／事務所を構える」。这里不仅说建筑动作，也可着重在某处建立生活或经营据点。",
+    "collocations": [
+      {
+        "ja": "店を構える",
+        "zh": "在某处开设店铺"
+      },
+      {
+        "ja": "住居を構える",
+        "zh": "在某处安置住处"
+      }
+    ],
+    "distinctionZh": "「建てる」更直接地表示建造建筑物；「構える」还可以表示在已有地点开设店铺或建立据点，不一定亲自新建建筑。",
+    "exampleTranslations": [
+      {
+        "ja": "駅の近くに小さな店を構えた。",
+        "zh": "在车站附近开了一家小店。"
+      }
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed",
+    "contentHash": "06362eebe8e74637c99806c96ece9119d908156ac3ff46664b05f648c7847e16"
+  },
+  {
+    "id": 1279700,
+    "sense": 2,
+    "definitionKey": "jmdict_ja_supplement:1279700:2",
+    "definitionHash": "1a82eeb6f700895cdab589f22add4f952653baf3db11c87ef558cbc8a54de29a",
+    "targetHash": "ca39b1efcafa309a34fc18cdf384f5f7419ba6e1015aa216fa6d20062f72ef58",
+    "pairs": [
+      {
+        "form": "かまえる",
+        "reading": "かまえる"
+      },
+      {
+        "form": "構える",
+        "reading": "かまえる"
+      }
+    ],
+    "explanationZh": "拿好器具或预先备好所需物品，使其能立即使用或应对。",
+    "usageZh": "器具一般用「を」，如「カメラを構える」。重点是处于能够立即使用的状态，不只是把东西拿在手中。",
+    "collocations": [
+      {
+        "ja": "カメラを構える",
+        "zh": "举好相机准备拍摄"
+      },
+      {
+        "ja": "マイクを構える",
+        "zh": "拿好麦克风准备使用"
+      }
+    ],
+    "distinctionZh": "「持つ」只说明持有或拿着；「構える」在这里还包含为了即将进行的动作做好准备。",
+    "exampleTranslations": [
+      {
+        "ja": "鳥が飛び立つ瞬間を撮ろうと、カメラを構えた。",
+        "zh": "为了拍下鸟飞起的瞬间，举起相机做好了准备。"
+      }
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed",
+    "contentHash": "223fdf746237a57534233cf3991307f14c1601c101f996668cf2166002ab6558"
+  },
+  {
+    "id": 1279700,
+    "sense": 3,
+    "definitionKey": "jmdict_ja_supplement:1279700:3",
+    "definitionHash": "0c6573001eb30def44b54dad52f582b7c1cde5d91ef8ee11f144030d92f0a8fe",
+    "targetHash": "eb8246245d0f1875e4f93457749318983d1e77f814d896e2a284421b14cf974b",
+    "pairs": [
+      {
+        "form": "かまえる",
+        "reading": "かまえる"
+      },
+      {
+        "form": "構える",
+        "reading": "かまえる"
+      }
+    ],
+    "explanationZh": "为接下来的动作或对方的行动作准备，调整身体并摆出一定姿势。",
+    "usageZh": "可用于运动中的准备姿势，常与「低く」「しっかり」等连用。与拿好某个器具的义项相比，这里着重身体姿势。",
+    "collocations": [
+      {
+        "ja": "低く構える",
+        "zh": "降低身体重心摆好架势"
+      },
+      {
+        "ja": "構えて待つ",
+        "zh": "摆好准备姿势等待"
+      }
+    ],
+    "distinctionZh": "「身構える」也可表示进入身体或心理上的戒备；本义的「構える」可单纯指运动动作的准备姿势，不一定因害怕或防备。",
+    "exampleTranslations": [
+      {
+        "ja": "選手は膝を軽く曲げて構えた。",
+        "zh": "选手稍稍屈膝，摆好了架势。"
+      }
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed",
+    "contentHash": "3fa5739951c1e1473a42c1a3dee59360cc8df3e9c604f7158835fa3e8100d649"
+  },
+  {
+    "id": 1279700,
+    "sense": 4,
+    "definitionKey": "jmdict_ja_supplement:1279700:4",
+    "definitionHash": "01658e0108d1194247b05fb3bd533eb61d3db65fe0d6344c987459099b1321d4",
+    "targetHash": "b8e6c51de9fc71620c60241296381f75fc18577964d391ff7973c2bb47f65fb7",
+    "pairs": [
+      {
+        "form": "かまえる",
+        "reading": "かまえる"
+      },
+      {
+        "form": "構える",
+        "reading": "かまえる"
+      }
+    ],
+    "explanationZh": "以某种态度或心情面对事物，并在外在表现中体现出来。",
+    "usageZh": "常由前面的词说明态度，如「大きく構える」「尊大に構える」。可以是从容，也可以是傲慢，不应一律理解为装模作样。",
+    "collocations": [
+      {
+        "ja": "大きく構える",
+        "zh": "态度从容、沉得住气"
+      },
+      {
+        "ja": "尊大に構える",
+        "zh": "摆出高傲的态度"
+      }
+    ],
+    "distinctionZh": "「振る舞う」广泛描述行为举止；本义的「構える」更突出面对事情时所采取的态度。是否带贬义要看修饰语和语境。",
+    "exampleTranslations": [
+      {
+        "ja": "何が起きても大きく構えていればよい。",
+        "zh": "不论发生什么，只要沉着从容地应对就好。"
+      }
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed",
+    "contentHash": "80eb61e5f67bcea9fa8d310baee9bd9d0095ea43429408c64d9a9197f6fe2284"
+  },
+  {
+    "id": 1279700,
+    "sense": 5,
+    "definitionKey": "jmdict_ja_supplement:1279700:5",
+    "definitionHash": "6444f36cd0276339969c4d81c6fbbe500c20c3036116a9264bff93175f6297d4",
+    "targetHash": "8c3525bf49e144c017fea80d4edf72c8da75403ad9587a336cf5058c0ac1ac2d",
+    "pairs": [
+      {
+        "form": "かまえる",
+        "reading": "かまえる"
+      },
+      {
+        "form": "構える",
+        "reading": "かまえる"
+      }
+    ],
+    "explanationZh": "过于在意对方或场面而紧张拘谨，不能自然地表现自己。",
+    "usageZh": "常见于「そんなに構えないで」「構えずに話す」等劝人放松的表达。这里不是要求摆运动姿势。",
+    "collocations": [
+      {
+        "ja": "構えずに話す",
+        "zh": "不拘谨地自然交谈"
+      },
+      {
+        "ja": "構えた態度",
+        "zh": "显得紧张、防备或不自然的态度"
+      }
+    ],
+    "distinctionZh": "「緊張する」可泛指精神绷紧；这里的「構える」还突出因预先防备或顾虑而表现得拘谨。",
+    "exampleTranslations": [
+      {
+        "ja": "そんなに構えず、普段どおりに話してください。",
+        "zh": "别那么拘谨，请像平时一样说话。"
+      }
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed",
+    "contentHash": "6882cabbcd7b5fc0fb2fa1ad9216674b754973b73622e8ec964251ec1b27fb9b"
+  },
+  {
+    "id": 1279700,
+    "sense": 6,
+    "definitionKey": "jmdict_ja_supplement:1279700:6",
+    "definitionHash": "b2d80aab26c31ab8c396d94e3e8e37f7cfd211c4d7e11c2d2aca9037f69f7799",
+    "targetHash": "738cb13c928b1149a2d8f0291682f2ffb5603bd0f7282b5a9c1ee6c244d5ae99",
+    "pairs": [
+      {
+        "form": "かまえる",
+        "reading": "かまえる"
+      },
+      {
+        "form": "構える",
+        "reading": "かまえる"
+      }
+    ],
+    "explanationZh": "为了蒙骗对方或使事情显得对自己有利，编造不真实的说辞或理由。",
+    "usageZh": "「言を構える」是带文章色彩的表达，其中「言」读「げん」。搭配中的「虚言を構える」是古典用例的现代字形展示，不应当作现代日常高频表达。",
+    "collocations": [
+      {
+        "ja": "言を構える",
+        "zh": "编造说辞来掩饰或欺骗"
+      },
+      {
+        "ja": "虚言を構える",
+        "zh": "编造虚假说辞；古典用例的现代字形展示"
+      }
+    ],
+    "distinctionZh": "「口実を作る」可直接说明制造借口；本义的「構える」着重为了掩饰或欺骗而作出虚构，与筹划实际行动的义项不同。",
+    "exampleTranslations": [],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed",
+    "contentHash": "3ba6b2e4fefd079f38f2efe0e15e199806f8af053dc566de72e58f8a45f10eb4"
+  },
+  {
+    "id": 1279700,
+    "sense": 7,
+    "definitionKey": "jmdict_ja_supplement:1279700:7",
+    "definitionHash": "e12056bd69dbf7c2ba861beb82e98077daa41e7f68d8aa3820f3b94df47fa7b0",
+    "targetHash": "9b10776f85b94f9fce16f91f3048b75daba9b15367d28746b52b50fa38ab723f",
+    "pairs": [
+      {
+        "form": "かまえる",
+        "reading": "かまえる"
+      },
+      {
+        "form": "構える",
+        "reading": "かまえる"
+      }
+    ],
+    "explanationZh": "为实现某种目的而筹划手段、预谋行动，语境中可带阴谋意味。",
+    "usageZh": "通用的筹划义有较强的文章色彩，不宜用它替换所有中性的「計画する」。固定表达「事を構える」特指打算挑起争端；「謀計を構える」只作为历史文章用法展示。",
+    "collocations": [
+      {
+        "ja": "事を構える",
+        "zh": "打算挑起争端、把事情闹大"
+      },
+      {
+        "ja": "謀計を構える",
+        "zh": "筹划计谋；历史文献用语的现代字形展示"
+      }
+    ],
+    "distinctionZh": "「計画する」可以中性地说明制定安排；本义的「構える」接近筹划、预谋。其中「事を構える」已有挑起争端的固定含义，不能仅按“制定计划”来翻译。",
+    "exampleTranslations": [],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed",
+    "contentHash": "2c5a3b20c65c97cba1ea11dd94c59d17e4a10c2b995132b6b426272c8a2cf169"
+  },
+  {
+    "id": 1281720,
+    "sense": 1,
+    "definitionKey": "jmdict_ja_supplement:1281720:1",
+    "definitionHash": "7440380d71295e4e46610e5ee284231e7a2282584cb0ece8c86834023981af7b",
+    "targetHash": "baa61b438c183ffc2186ec147844c3e4c8565283d8407d3bb5391dbbfadd2aa1",
+    "pairs": [
+      {
+        "form": "行き先",
+        "reading": "いきさき"
+      }
+    ],
+    "explanationZh": "将要到达的地方、去向；也可指物品或信息被送往的位置。",
+    "usageZh": "这里读「いきさき」。常用「行き先を決める」「行き先を確認する」，也可说数据或邮件的去向。",
+    "collocations": [
+      {
+        "ja": "行き先を決める",
+        "zh": "决定要去的地方"
+      },
+      {
+        "ja": "データの行き先",
+        "zh": "数据被送往的位置"
+      }
+    ],
+    "distinctionZh": "「居場所」说明人或物现在所在的地方；「行き先」在本义中说明将要去往哪里。「目的地」通常更明确地指旅程目标。",
+    "exampleTranslations": [
+      {
+        "ja": "バスに乗る前に、表示板で行き先を確認した。",
+        "zh": "上公共汽车之前，先在显示牌上确认了目的地。"
+      }
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed",
+    "contentHash": "1a7c975099340aa031c1f17f34fc762d9ad30b39efc2166014f67c4e67994173"
+  },
+  {
+    "id": 1319180,
+    "sense": 1,
+    "definitionKey": "jmdict_ja_supplement:1319180:1",
+    "definitionHash": "642cb08a25fdf9ba9ec54a6b005ceda2c976858b8397cab0f5061f8ab843665e",
+    "targetHash": "68df30964258837814dfd56f41975cbc4c4b4447f425135a920abdbe3ec3aa1e",
+    "pairs": [
+      {
+        "form": "軸",
+        "reading": "じく"
+      }
+    ],
+    "explanationZh": "支撑转动的轴杆，或作为旋转、位置关系基准的轴线。",
+    "usageZh": "可指实际的轴杆，也可指坐标等抽象表示中的轴线。「〜軸」还可接在名称后面。",
+    "collocations": [
+      {
+        "ja": "回転の軸",
+        "zh": "旋转所围绕的轴"
+      },
+      {
+        "ja": "座標の軸",
+        "zh": "坐标轴"
+      }
+    ],
+    "distinctionZh": "「中心」可以是一个点或区域；「軸」常带有线或轴杆的形象。表示坐标轴时，不一定存在实际的棒状物。",
+    "exampleTranslations": [
+      {
+        "ja": "車輪の軸が少し曲がっていたため、回すと音がした。",
+        "zh": "车轮的轴略有弯曲，因此一转动就会发出声音。"
+      }
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed",
+    "contentHash": "e7fbe7393e02f3f178ca7fc891d95cf2e5d9466fb7f474e79c433f183cc640d0"
+  },
+  {
+    "id": 1319180,
+    "sense": 2,
+    "definitionKey": "jmdict_ja_supplement:1319180:2",
+    "definitionHash": "ede8441f1ce4e5d21bf8389018f5f0ee9453b02d9cfc252308a39bc60cc4a02b",
+    "targetHash": "6ce6bb0a29fcd4ff860b5270e44af7ee5f42432afea5ef169a36783acb711aa5",
+    "pairs": [
+      {
+        "form": "軸",
+        "reading": "じく"
+      }
+    ],
+    "explanationZh": "组织思考或活动时所围绕的核心、主线或一贯依据。",
+    "usageZh": "常用「〜を軸に」「判断の軸」。表达多个内容围绕同一个中心展开，不必是可以量化的指标。",
+    "collocations": [
+      {
+        "ja": "判断の軸",
+        "zh": "多项判断共同围绕的依据"
+      },
+      {
+        "ja": "研究の軸",
+        "zh": "研究的核心方向或主线"
+      }
+    ],
+    "distinctionZh": "「基準」常指判断时采用的尺度；「軸」更强调诸多判断或活动围绕的核心。二者可以重合，但「軸」不必对应一个具体数值。",
+    "exampleTranslations": [
+      {
+        "ja": "この展示は、海と人の暮らしの関わりを軸に構成されている。",
+        "zh": "这个展览以海洋与人类生活的关系为主线组织内容。"
+      }
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed",
+    "contentHash": "9a8dba1d73f8eefec1b058feba04d35d919db1a8c32b063c8cf6c45f20226462"
+  },
+  {
+    "id": 1327560,
+    "sense": 1,
+    "definitionKey": "jmdict_ja_supplement:1327560:1",
+    "definitionHash": "cc6c72e9ab0b9237439825d6af32865ed1280f083f46d2940277c4f20394f8ce",
+    "targetHash": "d4d66722e1badaf0766c2a42f9c48e3b9f7f07307d6a660f1a4ccb588011cdc0",
+    "pairs": [
+      {
+        "form": "手元",
+        "reading": "てもと"
+      }
+    ],
+    "explanationZh": "自己身边能够随时取得、使用物品的地方或范围。",
+    "usageZh": "常用「手元に置く」「手元の資料」。在工作或计算机场景中，也可表示自己能够直接使用的本地环境。",
+    "collocations": [
+      {
+        "ja": "手元に置く",
+        "zh": "放在自己身边备用"
+      },
+      {
+        "ja": "手元の資料",
+        "zh": "自己手边能够查阅的资料"
+      }
+    ],
+    "distinctionZh": "「身近」也可表示心理上熟悉、关系亲近；「手元」在本义中更突出自己能够直接取得或使用。",
+    "exampleTranslations": [
+      {
+        "ja": "手元に地図がなかったので、駅の案内板で道を確認した。",
+        "zh": "因为手边没有地图，就通过车站的指示牌确认了路线。"
+      }
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed",
+    "contentHash": "57f67e941c8bb2b78657abdb9b188a5aca5692a787ff07ac7f3077acf59d52ef"
+  },
+  {
+    "id": 1327810,
+    "sense": 1,
+    "definitionKey": "jmdict_ja_supplement:1327810:1",
+    "definitionHash": "c9d9de162703e3ad7678287315ab286c500687828c7a2902848ecb3962d94377",
+    "targetHash": "79c67e20c45bcfe8fad660975c83585728c4b81828c46c4dd0f5d04334ecd919",
+    "pairs": [
+      {
+        "form": "手順",
+        "reading": "てじゅん"
+      }
+    ],
+    "explanationZh": "进行一项工作时，具体做什么以及按什么顺序做的步骤和流程。",
+    "usageZh": "常用「手順に従う」「手順を確認する」。通常与某项具体工作或操作相连。",
+    "collocations": [
+      {
+        "ja": "手順に従う",
+        "zh": "按规定的操作步骤进行"
+      },
+      {
+        "ja": "手順を見直す",
+        "zh": "重新检查并调整操作流程"
+      }
+    ],
+    "distinctionZh": "「順番」可泛指排列或先后次序；「手順」更具体地说明完成某项工作时怎样一步步进行。",
+    "exampleTranslations": [
+      {
+        "ja": "初めて使う機械だったので、説明書の手順を一つずつ確かめながら操作した。",
+        "zh": "因为是第一次使用这台机器，便一边逐项核对说明书上的步骤，一边操作。"
+      }
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed",
+    "contentHash": "d6e6647da9a0ffaedf3321bd4ec8097a4ba322df22c8c0bc9e7729a2cdb3f1ee"
+  },
+  {
+    "id": 1327970,
+    "sense": 1,
+    "definitionKey": "jmdict_ja_supplement:1327970:1",
+    "definitionHash": "4f8c628a5da95ce0b347e9c5a53df76dcedf5583882c613904f95730193e3a1f",
+    "targetHash": "47bb31f65d6efe851009505f8b09d66ec9dfcdffe0391af86f192bccb9f20df5",
+    "pairs": [
+      {
+        "form": "手数",
+        "reading": "てかず"
+      }
+    ],
+    "explanationZh": "办事时所费的工夫，或因请求别人办事而带来的麻烦。",
+    "usageZh": "这里按「てかず」读。此义也可见「てすう」的读法，常与「かける」「省く」连用；当前解释重在费心、费工夫。",
+    "collocations": [
+      {
+        "ja": "手数を省く",
+        "zh": "省去所需的工夫或麻烦"
+      },
+      {
+        "ja": "手数をかける",
+        "zh": "花费工夫，或给别人添麻烦"
+      }
+    ],
+    "distinctionZh": "此义与「手間」接近，都可表示费工夫。不能一概说「手数」只表示可数的步骤；围棋、将棋的着手次数属于另一个义项。",
+    "exampleTranslations": [
+      {
+        "ja": "同じ説明を何度も書く手数を省くため、案内文を一つにまとめた。",
+        "zh": "为了省去反复写相同说明的麻烦，把通知文字合并成了一份。"
+      }
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed",
+    "contentHash": "eae926eab7812b26a4fae0228e5a8a60f5ce2d18dcbf209226576128187b67a9"
+  },
+  {
+    "id": 1327970,
+    "sense": 2,
+    "definitionKey": "jmdict_ja_supplement:1327970:2",
+    "definitionHash": "a547cec0bf3f381af7dfaa0c97c41375f9c07a07ffeb0dbb9d52524a851c0bef",
+    "targetHash": "7d1db02f20e8c32c799dae629e9dcbe219e117a5ea16415f43afa5ee181dfbf4",
+    "pairs": [
+      {
+        "form": "手数",
+        "reading": "てかず"
+      }
+    ],
+    "explanationZh": "围棋或将棋中，已经下过的着数，或达到某个局面所需的着数。",
+    "usageZh": "读「てかず」。本义用于围棋、将棋，例句中的「詰将棋」是研究如何将死对方玉将的题目；此处不推广为所有任务的操作步数。",
+    "collocations": [
+      {
+        "ja": "手数を数える",
+        "zh": "数出一局或某段手顺的着数"
+      },
+      {
+        "ja": "手数の少ない詰将棋",
+        "zh": "所需着数较少的诘将棋题"
+      }
+    ],
+    "distinctionZh": "「一手」是一着棋；「手数」计算着手的次数。不要把这里的次数与围棋中表示一块棋尚有多少气的用法混为一谈。",
+    "exampleTranslations": [
+      {
+        "ja": "この詰将棋は手数こそ少ないが、初手を見つけるのが難しい。",
+        "zh": "这道诘将棋题所需的着数虽然不多，但第一手很难找。"
+      }
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed",
+    "contentHash": "b46e1ccdc9e53d17ad20d3523752c024eff47151b48a95cf58657957169c68fd"
+  },
+  {
+    "id": 1377390,
+    "sense": 1,
+    "definitionKey": "jmdict_ja_supplement:1377390:1",
+    "definitionHash": "09b312009c08c42c483747e8f7fdd6dea2c8d4dd10e69862016ba066a92af79a",
+    "targetHash": "2076515772b2a9696655e00d2dcb0d6c934dfdfc2451dcc08f5b383eed53aefb",
+    "pairs": [
+      {
+        "form": "正常",
+        "reading": "せいじょう"
+      }
+    ],
+    "explanationZh": "状态或运行方式符合通常标准、预期范围。",
+    "usageZh": "常用「正常に動作する」「正常な状態に戻る」。需要根据所说的功能或标准理解“正常”，不表示所有方面都没有问题。",
+    "collocations": [
+      {
+        "ja": "正常に作動する",
+        "zh": "按预期正常运转"
+      },
+      {
+        "ja": "正常な状態",
+        "zh": "符合通常标准的状态"
+      }
+    ],
+    "distinctionZh": "「健全」常强调整体健康、稳妥或没有不良问题；「正常」更直接说明某种状态或功能是否处于通常范围。",
+    "exampleTranslations": [
+      {
+        "ja": "電源を入れ直すと、止まっていた時計が正常に動き始めた。",
+        "zh": "重新接通电源后，原本停住的钟开始正常走动。"
+      }
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed",
+    "contentHash": "fd6eb7774eaa82366b9222c0a0624801002686480bb6b017ddedb247619e6105"
+  },
+  {
+    "id": 1410300,
+    "sense": 1,
+    "definitionKey": "jmdict_ja_supplement:1410300:1",
+    "definitionHash": "3f36e53a7948bc38ffb96639004590e367026f338135f74f21c08c20e01e4a5e",
+    "targetHash": "cb8cddfe4c1699a843c98c5b85508c6ac0b50ac27f284a2e581d033750879b18",
+    "pairs": [
+      {
+        "form": "対話",
+        "reading": "たいわ"
+      }
+    ],
+    "explanationZh": "根据对方的表达或回应，来回交换想法与信息。",
+    "usageZh": "常用「〜と対話する」「対話を重ねる」。也可描述人与系统之间根据输入和响应进行的交互。",
+    "collocations": [
+      {
+        "ja": "対話を重ねる",
+        "zh": "反复进行有来有往的交流"
+      },
+      {
+        "ja": "住民と対話する",
+        "zh": "与居民交换意见并回应彼此"
+      }
+    ],
+    "distinctionZh": "「会話」可指日常交谈；「対話」常突出回应、理解或交换意见。仅有单向通知时，不一定适合称为对话。",
+    "exampleTranslations": [
+      {
+        "ja": "結論を急がず、住民との対話を重ねて公園の使い方を決めた。",
+        "zh": "没有急着下结论，而是通过与居民反复对话，决定了公园的使用方式。"
+      }
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed",
+    "contentHash": "68dcdf3a9dfd0c4c5dc95e535da4c1450660a03bca9126cfd19fa24801d43b4f"
+  },
+  {
+    "id": 1411420,
+    "sense": 1,
+    "definitionKey": "jmdict_ja_supplement:1411420:1",
+    "definitionHash": "adbdaf32a0401c77c92054d8290e1a7aab91017567940a7cf7869e50c9c8f0b9",
+    "targetHash": "1e1cc969a536b4207ce6f9e416815819f741c8e9b688fadf7c162a0057b7ffbd",
+    "pairs": [
+      {
+        "form": "退職",
+        "reading": "たいしょく"
+      }
+    ],
+    "explanationZh": "结束在某家公司或组织的任职，离开原来的工作岗位。",
+    "usageZh": "常用「会社を退職する」「定年で退職する」。单凭这个词，通常不能确定离职是否由本人主动提出，或是否因为达到退休年龄。",
+    "collocations": [
+      {
+        "ja": "会社を退職する",
+        "zh": "从任职的公司离职"
+      },
+      {
+        "ja": "定年退職",
+        "zh": "达到规定退休年龄而离职"
+      }
+    ],
+    "distinctionZh": "「辞職」更着重本人辞去某个职位；「退職」概括离开任职状态。「解雇」说明由雇用方解除雇用，含义不能仅由「退職」推得。",
+    "exampleTranslations": [
+      {
+        "ja": "彼女は十年間勤めた会社を退職し、しばらく家族と過ごすことにした。",
+        "zh": "她从工作了十年的公司离职，决定暂时和家人共度一段时间。"
+      }
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed",
+    "contentHash": "a190d8df7110a6e6fed2ea61d1f79158f138c53971e67ded0ea0d887eca89fed"
+  },
+  {
+    "id": 1415020,
+    "sense": 1,
+    "definitionKey": "jmdict_ja_supplement:1415020:1",
+    "definitionHash": "fff57e8ad4d3faf28895c3bfd4c0501369b2d7d889e7a99fb322c965ce694183",
+    "targetHash": "6bd8101b331beefb6572604eb301d53ea9d811612c26a3f2bae4bec7f8a2d04b",
+    "pairs": [
+      {
+        "form": "大方",
+        "reading": "おおかた"
+      }
+    ],
+    "explanationZh": "整体中占较大比例的部分，大部分、多数。",
+    "usageZh": "常用「〜の大方」「大方の〜」表示整体中的多数部分。此处是名词或连体用法。",
+    "collocations": [
+      {
+        "ja": "費用の大方",
+        "zh": "费用中的大部分"
+      },
+      {
+        "ja": "資料の大方",
+        "zh": "资料中的大部分"
+      }
+    ],
+    "distinctionZh": "「全部」不留下剩余部分；「大方」仍允许有例外或少量余下内容。本义也不同于表示推测的“大概”。",
+    "exampleTranslations": [
+      {
+        "ja": "寄せられた意見の大方は、今の開館時間を延ばしてほしいというものだった。",
+        "zh": "收到的大部分意见都希望延长现在的开放时间。"
+      }
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed",
+    "contentHash": "2f8cc7ad4e91d9913f48e49703972b8edfc70ee2c911ed63fe9601f841d6b7be"
+  },
+  {
+    "id": 1415020,
+    "sense": 3,
+    "definitionKey": "jmdict_ja_supplement:1415020:3",
+    "definitionHash": "eb3554fc8e51b1995aa1671af9c1dcde3dcc7dff1cdf1a471583f92a07d9f7ad",
+    "targetHash": "007fae96f31488d0f7ffd0fc82d48aabadb153cec512a3fbe0011c0cbd6915ae",
+    "pairs": [
+      {
+        "form": "大方",
+        "reading": "おおかた"
+      }
+    ],
+    "explanationZh": "大体上、大部分地；事情已完成或适用到相当大的程度。",
+    "usageZh": "常放在「終わる」「そろう」「片付く」等前面，说明程度已接近整体，但还有少量未完成。",
+    "collocations": [
+      {
+        "ja": "大方終わる",
+        "zh": "大部分已经完成"
+      },
+      {
+        "ja": "大方そろう",
+        "zh": "所需内容大体齐备"
+      }
+    ],
+    "distinctionZh": "「ほぼ」也可表示接近全部，与本义有重合；这里的「大方」说的是完成程度，不是说话者对事实的把握程度。",
+    "exampleTranslations": [
+      {
+        "ja": "荷物は大方片付いたので、残っている本だけを棚に戻した。",
+        "zh": "行李大部分已经收拾好，所以只把剩下的书放回了书架。"
+      }
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed",
+    "contentHash": "dd244a2a83d293b8c7fde5ac5f2e54834dddf3d6f5c41624985c914f294fbf13"
+  },
+  {
+    "id": 1415020,
+    "sense": 4,
+    "definitionKey": "jmdict_ja_supplement:1415020:4",
+    "definitionHash": "792b8791aa97fb1ba78a0f4359c7e7a51db8c26f19a41bc12a3a250c6e830867",
+    "targetHash": "fe5e593510ed85f7c99641ced02c5a43ea4432abb6d785fbee370c385d82c9a0",
+    "pairs": [
+      {
+        "form": "大方",
+        "reading": "おおかた"
+      }
+    ],
+    "explanationZh": "根据情况推测大概、多半如此，尚未完全确认。",
+    "usageZh": "常与「だろう」「と思う」等推测表达一起出现。要靠上下文区分“大概如此”与“大部分完成”。",
+    "collocations": [
+      {
+        "ja": "大方〜だろう",
+        "zh": "推测多半是某种情况"
+      },
+      {
+        "ja": "大方〜だと思う",
+        "zh": "认为大概是某种情况"
+      }
+    ],
+    "distinctionZh": "「大体」常描述概略或大致程度；本义的「大方」是在对事实作推断，与表示完成程度的义项不同。",
+    "exampleTranslations": [
+      {
+        "ja": "返事がまだ来ないのは、大方、移動中で携帯を見られないからだろう。",
+        "zh": "还没收到回复，大概是因为对方正在路上，没法看手机吧。"
+      }
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed",
+    "contentHash": "1fe78272a3c21dc520988e6e6dc3aad7705d735dc15ffb648d16b7915c702fb2"
+  },
+  {
+    "id": 1417100,
+    "sense": 1,
+    "definitionKey": "jmdict_ja_supplement:1417100:1",
+    "definitionHash": "c0f608cf81cbc07b2df423a313235fd1e8fa12895d54eef4ee1f1663b867d385",
+    "targetHash": "40bafd933b2558ce29897a5899ec13b81448494fd82489dfd9706ce87614a36c",
+    "pairs": [
+      {
+        "form": "単一",
+        "reading": "たんいつ"
+      }
+    ],
+    "explanationZh": "在数量、种类或构成单位上只有一个，而不是多个。",
+    "usageZh": "常用「単一の〜」，与「複数の〜」相对。只有一个单位，不代表其内部结构一定简单。",
+    "collocations": [
+      {
+        "ja": "単一の原因",
+        "zh": "单一原因"
+      },
+      {
+        "ja": "単一の方式",
+        "zh": "一种统一或单一的方式"
+      }
+    ],
+    "distinctionZh": "「単純」强调结构或关系不复杂；「単一」强调只有一个。一个系统可以是单一的，但仍然很复杂。",
+    "exampleTranslations": [
+      {
+        "ja": "複数の窓口に分かれていた受付を、単一の窓口にまとめた。",
+        "zh": "把原来分散在多个窗口的受理业务集中到了一个窗口。"
+      }
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed",
+    "contentHash": "fdce1697540e7a1a0c259d0222c0942619be79770c72bcca1f809bc860366d8a"
+  },
+  {
+    "id": 1437720,
+    "sense": 1,
+    "definitionKey": "jmdict_ja_supplement:1437720:1",
+    "definitionHash": "66e7b481e03c1abf11c11e8f5ff5e66b618a7a40204fd0d87d6783c74ec8d42b",
+    "targetHash": "52a39676df4985935d3d286d4a07114dff26088c6694782da11b14a818b50130",
+    "pairs": [
+      {
+        "form": "撤去",
+        "reading": "てっきょ"
+      }
+    ],
+    "explanationZh": "拆除或移走原本设置在某处的物品、设备、设施。",
+    "usageZh": "常用「設備を撤去する」「撤去作業」。对象通常是已经设置或放置的东西。",
+    "collocations": [
+      {
+        "ja": "仮設設備を撤去する",
+        "zh": "拆除临时设置的设备"
+      },
+      {
+        "ja": "看板の撤去",
+        "zh": "移走或拆除标牌"
+      }
+    ],
+    "distinctionZh": "「撤廃」常用于取消制度或规定；「撤去」更常说明移除实际设置的物品或设施。「解体」着重拆开，未必包括移离原处。",
+    "exampleTranslations": [
+      {
+        "ja": "工事が終わったので、入口に置かれていた仮設の看板を撤去した。",
+        "zh": "施工结束了，于是拆除了放在入口处的临时标牌。"
+      }
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed",
+    "contentHash": "ebc904b9bf608b7eb188db8cfeee0d20d1e0a32f65080032b2239ccf12df99bc"
+  },
+  {
+    "id": 1440910,
+    "sense": 1,
+    "definitionKey": "jmdict_ja_supplement:1440910:1",
+    "definitionHash": "dbddd1b58aa5be3c2481ce972d9da8d88f1813cfe0a0002a32f77785fa5a93e9",
+    "targetHash": "6078c7dbbf05126d74ec03bd82619651b037a5643cdd166634ce36caea6a5e43",
+    "pairs": [
+      {
+        "form": "まとまり",
+        "reading": "まとまり"
+      }
+    ],
+    "explanationZh": "各个部分形成协调、连贯的整体，具有统一性或条理。",
+    "usageZh": "常用「まとまりがある／ない」。可评价文章、团队等整体是否协调，也可把组合成一体的内容称为「一つのまとまり」。",
+    "collocations": [
+      {
+        "ja": "まとまりのある文章",
+        "zh": "连贯且有整体性的文章"
+      },
+      {
+        "ja": "チームのまとまり",
+        "zh": "团队内部的协调与凝聚"
+      }
+    ],
+    "distinctionZh": "「集合」可以只是把若干元素合在一起；「まとまり」在本义中还突出整体的联系或统一性，不只是在数元素。",
+    "exampleTranslations": [
+      {
+        "ja": "段落の順番を入れ替えると、文章全体にまとまりが出てきた。",
+        "zh": "调整段落顺序后，整篇文章开始显得连贯了。"
+      }
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed",
+    "contentHash": "af8bec8d68d02fccd7544c2f6256fdbd5d835a09b90382e912528b7a15f55089"
+  },
+  {
+    "id": 1440910,
+    "sense": 2,
+    "definitionKey": "jmdict_ja_supplement:1440910:2",
+    "definitionHash": "da9a01c9d94a6f62f5d3d606f3a252fffdf24b7a00c6b9c495efc4a9a72b2914",
+    "targetHash": "34885c9d802255a4c5cb7cce294d3911d4b0bfd3ace305e3496ca12ccc6b860c",
+    "pairs": [
+      {
+        "form": "まとまり",
+        "reading": "まとまり"
+      }
+    ],
+    "explanationZh": "事情、讨论或交涉达成一定结论，得到收束。",
+    "usageZh": "可说「話のまとまりがつく」，说明讨论或交涉终于有了结果。这里强调告一段落，与各部分是否协调的义项分开理解。",
+    "collocations": [
+      {
+        "ja": "話のまとまり",
+        "zh": "讨论或交涉谈成的结果"
+      },
+      {
+        "ja": "まとまりがつく",
+        "zh": "达成结论、得到收束"
+      }
+    ],
+    "distinctionZh": "「決着」往往着重争议、胜负等有了明确结果；「まとまり」可以较温和地说明事情谈妥或暂时有了结论。",
+    "exampleTranslations": [
+      {
+        "ja": "何度も条件を調整し、ようやく話のまとまりがついた。",
+        "zh": "经过多次调整条件，事情终于谈妥了。"
+      }
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed",
+    "contentHash": "cd18d6158d4672d339a2374c8078f7510445688a43a4d6b839f0f7741d424e7c"
+  },
+  {
+    "id": 1445450,
+    "sense": 1,
+    "definitionKey": "jmdict_ja_supplement:1445450:1",
+    "definitionHash": "e18c9f4f460d68b4db2a0cd600feee9ba38652d08ff95e28b993cce9cd583cab",
+    "targetHash": "2060a4d1e9d3ae164a6acb696910d8d3ef8f4fbbe89a88755b876e4ec5997cab",
+    "pairs": [
+      {
+        "form": "土台",
+        "reading": "どだい"
+      }
+    ],
+    "explanationZh": "从下方起支撑作用的基础，也比喻使活动或思考得以成立的根本材料、条件。",
+    "usageZh": "可用「土台を作る」「土台になる」。既能指建筑的实际基础，也能指知识、经验或资料等抽象基础。",
+    "collocations": [
+      {
+        "ja": "議論の土台",
+        "zh": "开展讨论所依据的基础"
+      },
+      {
+        "ja": "土台を築く",
+        "zh": "建立支撑后续活动的基础"
+      }
+    ],
+    "distinctionZh": "「基盤」常用于长期支撑组织或技术运行的条件；「土台」保留“从下面支撑”的形象。两者在比喻用法中可以重合。",
+    "exampleTranslations": [
+      {
+        "ja": "丁寧に集めた記録が、地域の歴史を調べる土台になった。",
+        "zh": "认真收集的记录，成为研究当地历史的基础。"
+      }
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed",
+    "contentHash": "77198214ce94939af7ec755dbc06701a3d84d52e48bad48a99a0ff94ed47d948"
+  },
+  {
+    "id": 1445450,
+    "sense": 2,
+    "definitionKey": "jmdict_ja_supplement:1445450:2",
+    "definitionHash": "940b71cc062a7889337f5f390c324c2bc0ecd7918732cdf64884758dcdb1baa1",
+    "targetHash": "4725ced02d8473076d819e5bc9886e962afb990787bedc4eab0df7c224eeb48d",
+    "pairs": [
+      {
+        "form": "土台",
+        "reading": "どだい"
+      }
+    ],
+    "explanationZh": "从原有条件或性质来看，本来、根本上就如此。",
+    "usageZh": "这是副词用法，常出现在「土台無理だ」等否定或难以成立的判断中，不是建筑基础的名词。",
+    "collocations": [
+      {
+        "ja": "土台無理だ",
+        "zh": "从根本条件上看就办不到"
+      },
+      {
+        "ja": "土台かなわない",
+        "zh": "从根本上就比不过或无法实现"
+      }
+    ],
+    "distinctionZh": "「最初から」可单纯说明时间起点；本义的「土台」更强调依照根本条件作出的判断，常带较强的否定语气。",
+    "exampleTranslations": [
+      {
+        "ja": "材料も道具もないのに、今日中に完成させるのは土台無理な話だ。",
+        "zh": "材料和工具都没有，却要在今天之内完成，本来就是不可能的事。"
+      }
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed",
+    "contentHash": "276454ef08feccc41a4e52b3bac85740f8c09f17480d722b0a63c3a609dc9d1e"
+  },
+  {
+    "id": 1483680,
+    "sense": 1,
+    "definitionKey": "jmdict_ja_supplement:1483680:1",
+    "definitionHash": "4cad73404783b4c956011a76ff6530bffd471052dd0f7412cdd62d853d908890",
+    "targetHash": "ed8c12e68145c35c29564bbb48ce6a663e50b056fbfc93362c0971158f8063a1",
+    "pairs": [
+      {
+        "form": "比率",
+        "reading": "ひりつ"
+      }
+    ],
+    "explanationZh": "把两个数量进行比较所得的比例关系。",
+    "usageZh": "说明比率时，要明确比较的两个量。既可比较部分与整体，也可比较不同群体或不同时间的数量。",
+    "collocations": [
+      {
+        "ja": "比率を求める",
+        "zh": "求出两个数量之间的比例"
+      },
+      {
+        "ja": "比率が高まる",
+        "zh": "所比较的比例升高"
+      }
+    ],
+    "distinctionZh": "「割合」在日常表达中也常指比例，和「比率」有重合。「比率」更突出数量之间的比较；它不只表示以百分数写出的占比。",
+    "exampleTranslations": [
+      {
+        "ja": "参加者のうちオンラインで参加した人の比率は、去年より高くなった。",
+        "zh": "参会者中线上参加的人所占的比例比去年提高了。"
+      }
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed",
+    "contentHash": "6a72d285671dcd76423d77fae801ae564a0bb70fc5b70a455801caae9035b323"
+  },
+  {
+    "id": 1513750,
+    "sense": 1,
+    "definitionKey": "jmdict_ja_supplement:1513750:1",
+    "definitionHash": "e3ac3c5d4ea09f04daba0cd2a1016e288dc9b05dd3854dfea5048c2fed8c3ddf",
+    "targetHash": "00f101cca3d593df107623607aff5296d1a39d8952d77a86531ff7022d05d775",
+    "pairs": [
+      {
+        "form": "保守",
+        "reading": "ほしゅ"
+      }
+    ],
+    "explanationZh": "为维持设备或系统可用而进行检查、修理和必要的调整。",
+    "usageZh": "可用「システムを保守する」「保守を行う」。这里的「保守」可以作サ变动词，维护对象通常用「を」。",
+    "collocations": [
+      {
+        "ja": "システムを保守する",
+        "zh": "维护系统"
+      },
+      {
+        "ja": "保守作業",
+        "zh": "为维持可用状态进行的维护工作"
+      }
+    ],
+    "distinctionZh": "「運用」着重日常使用和运行管理；「保守」着重维持状态所需的检查、修复等。实际工作中二者可能重叠。",
+    "exampleTranslations": [
+      {
+        "ja": "古い予約システムを保守する担当者が、定期的に不具合の記録を確認している。",
+        "zh": "负责维护旧预约系统的人员会定期检查故障记录。"
+      }
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed",
+    "contentHash": "477dbaace55f208f0a0700c37b93f5eba4d28cd56ffbd1a5bb047e2b226f3b23"
+  },
+  {
+    "id": 1513750,
+    "sense": 2,
+    "definitionKey": "jmdict_ja_supplement:1513750:2",
+    "definitionHash": "e11042dea910ead5409235352b99b97d32ea0e8e5b7f171ef422ee8594c8218a",
+    "targetHash": "941f9255e3ae5efd8038e2ea6e7b4dd493284256d79abade77f388487e0e4591",
+    "pairs": [
+      {
+        "form": "保守",
+        "reading": "ほしゅ"
+      }
+    ],
+    "explanationZh": "重视既有制度或价值，对较大变革持谨慎态度的思想或立场。",
+    "usageZh": "可说「保守の立場」「保守と革新」。本义是思想或立场的名词用法，与维护设备的「保守する」分开理解。",
+    "collocations": [
+      {
+        "ja": "保守の立場",
+        "zh": "重视维持既有制度或价值的立场"
+      },
+      {
+        "ja": "保守と革新",
+        "zh": "保守与革新两种取向"
+      }
+    ],
+    "distinctionZh": "「慎重」可以形容各种决定时小心判断的态度；「保守」在这里还涉及对既有制度或价值的重视，不等于反对任何变化。",
+    "exampleTranslations": [
+      {
+        "ja": "その論文は、制度改革をめぐる保守と革新の考え方を比較している。",
+        "zh": "那篇论文比较了围绕制度改革的保守与革新两种思想。"
+      }
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed",
+    "contentHash": "5697a5666a49c4736c57ef6af4323fb0a7df65af3f2ab564d056f63d3d129833"
+  },
+  {
+    "id": 1530080,
+    "sense": 1,
+    "definitionKey": "jmdict_ja_supplement:1530080:1",
+    "definitionHash": "3145f5854a45d846770fa3fe072a63ed0eaa4d163c92140f9dbe9c94d00b2a1f",
+    "targetHash": "ce6cb1c412556c73ce33926183ca91bcd0de8c2a0cddc250dfdad5993dfacabb",
+    "pairs": [
+      {
+        "form": "無邪気",
+        "reading": "むじゃき"
+      }
+    ],
+    "explanationZh": "像孩子一样天真自然，毫不掩饰地表现喜悦或兴趣。",
+    "usageZh": "可形容笑容、笑声或玩耍时的样子，也可用来描写成年人流露出的孩子气。此处通常偏中性或亲切。",
+    "collocations": [
+      {
+        "ja": "無邪気な笑顔",
+        "zh": "天真自然的笑容"
+      },
+      {
+        "ja": "無邪気にはしゃぐ",
+        "zh": "天真地欢闹"
+      }
+    ],
+    "distinctionZh": "「素直」还可表示愿意听取意见、没有拐弯抹角；本义的「無邪気」更突出孩子般自然、未加掩饰的样子。",
+    "exampleTranslations": [
+      {
+        "ja": "雪を初めて見た子どもたちは、無邪気な笑い声を上げて庭へ駆け出した。",
+        "zh": "第一次见到雪的孩子们发出天真的笑声，跑进了院子。"
+      }
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed",
+    "contentHash": "672b566b6cfb7dd507e16941a5157413a3adc8bc07585498796251a01edcbb7d"
+  },
+  {
+    "id": 1530080,
+    "sense": 2,
+    "definitionKey": "jmdict_ja_supplement:1530080:2",
+    "definitionHash": "b0753b83eb7dc5dcd5e67f2a26c85d5f974cd3444bbf210cd719587e9ebd2a1f",
+    "targetHash": "8178cba24f9ca361189b550ba772560ffea0349b11c47192baeeea1391e1254d",
+    "pairs": [
+      {
+        "form": "無邪気",
+        "reading": "むじゃき"
+      }
+    ],
+    "explanationZh": "没有恶意或算计，坦率地表达自己的想法。",
+    "usageZh": "常用于提问、好奇心或言行没有恶意的场合。说话者没有恶意，并不保证听者完全不感到为难。",
+    "collocations": [
+      {
+        "ja": "無邪気に尋ねる",
+        "zh": "毫无心机地询问"
+      },
+      {
+        "ja": "無邪気な好奇心",
+        "zh": "不带恶意或算计的好奇心"
+      }
+    ],
+    "distinctionZh": "「悪気がない」直接说明没有伤害人的意图；「無邪気」还常带坦率、未经世故的感觉，语气取决于上下文。",
+    "exampleTranslations": [
+      {
+        "ja": "彼女は無邪気に成功の秘密を尋ねたが、相手は答えに迷っていた。",
+        "zh": "她毫无心机地询问成功的秘诀，但对方却犹豫着如何回答。"
+      }
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed",
+    "contentHash": "306d17e3a02bb75453377c4cb4ae472e8e7f5cec777ce22f32a871783bed8b4e"
+  },
+  {
+    "id": 1530080,
+    "sense": 3,
+    "definitionKey": "jmdict_ja_supplement:1530080:3",
+    "definitionHash": "76c2af07620e6623f9e3456e6c9b74e8775cfb383f75e3fb45b4f321e2ee36f4",
+    "targetHash": "81a657fb21a7d0a75c0eea82bd326fd175c3f4676cccadd277fcb888636c21a8",
+    "pairs": [
+      {
+        "form": "無邪気",
+        "reading": "むじゃき"
+      }
+    ],
+    "explanationZh": "缺少考虑，把事情看得过于简单；可带批评意味。",
+    "usageZh": "用「無邪気すぎる」等说法时，可能是在批评发言者未考虑困难或影响。不要仅因出现「無邪気」就判断一定是在赞美。",
+    "collocations": [
+      {
+        "ja": "無邪気な楽観",
+        "zh": "欠考虑的乐观想法"
+      },
+      {
+        "ja": "無邪気すぎる発言",
+        "zh": "把事情想得过于简单的发言"
+      }
+    ],
+    "distinctionZh": "「楽観的」着重相信事情会往好处发展，不一定缺少思考；这里的「無邪気」突出考虑不够或低估问题。",
+    "exampleTranslations": [
+      {
+        "ja": "準備の大変さも知らずに「明日にはできる」と言うのは、少し無邪気すぎる。",
+        "zh": "连准备工作有多费劲都不知道，就说“明天就能做好”，未免有些想得太简单了。"
+      }
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed",
+    "contentHash": "a17f907b8018b22146c2d609f45e35c8a2109e37f5b1d6508cbcffdfe6014cdb"
+  },
+  {
+    "id": 1546670,
+    "sense": 1,
+    "definitionKey": "jmdict_ja_supplement:1546670:1",
+    "definitionHash": "c5512902c6daa036d07450d226f294210d4e1dfdce7f5300647521f9f514beb2",
+    "targetHash": "033665ff8ac7538c650d7f4d66a342375edcc7e0007bced536781d9ab22aff86",
+    "pairs": [
+      {
+        "form": "要因",
+        "reading": "よういん"
+      }
+    ],
+    "explanationZh": "对某个结果的产生起重要作用的因素或条件。",
+    "usageZh": "常用「要因を調べる」「要因の一つ」。可讨论多个因素各自的影响，不必只有一个决定因素。",
+    "collocations": [
+      {
+        "ja": "主な要因",
+        "zh": "主要因素"
+      },
+      {
+        "ja": "要因を分析する",
+        "zh": "分析造成结果的重要因素"
+      }
+    ],
+    "distinctionZh": "「原因」常用于说明结果由何而来；「要因」便于分别讨论多项条件的作用。两者会重合，不能一概把「要因」理解为唯一根因。",
+    "exampleTranslations": [
+      {
+        "ja": "利用者が増えた要因を調べるため、料金の変更と広告の効果を分けて分析した。",
+        "zh": "为调查用户增加的因素，把价格调整与广告效果分开进行了分析。"
+      }
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed",
+    "contentHash": "53247433bf3cf4d12fd61a6dbaa35ee02a531a36082586b9239f4c8ccabbd29f"
+  },
+  {
+    "id": 1584340,
+    "sense": 1,
+    "definitionKey": "jmdict_ja_supplement:1584340:1",
+    "definitionHash": "8352c1f7e72953694afb75b4aecfa68850ff804ec831a065705263ca90e55058",
+    "targetHash": "fa30038a5f67262f01130cdb245837dd5e03a9a95ac30faea6bd4e52c98e8a98",
+    "pairs": [
+      {
+        "form": "埋まる",
+        "reading": "うまる"
+      }
+    ],
+    "explanationZh": "被土、雪或其他物品覆盖、埋住，原来的样子不易看见。",
+    "usageZh": "这里按「うまる」读。被覆盖的对象用「が」，覆盖它的东西可用「に」表示。",
+    "collocations": [
+      {
+        "ja": "雪に埋まる",
+        "zh": "被雪埋住"
+      },
+      {
+        "ja": "土に埋まる",
+        "zh": "埋在土里"
+      }
+    ],
+    "distinctionZh": "「埋める」是把物体埋进去的他动词；「埋まる」描述物体被埋住的状态或变化。「覆われる」则较直接地说表面被覆盖。",
+    "exampleTranslations": [
+      {
+        "ja": "一晩で積もった雪に、玄関前の小さな植木鉢が埋まっていた。",
+        "zh": "门前的小花盆被一夜积下的雪埋住了。"
+      }
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed",
+    "contentHash": "0a6adc5fadb24ab7db6f88b3010871326c0a1222df2cebd2c05496c820305cb5"
+  },
+  {
+    "id": 1584340,
+    "sense": 2,
+    "definitionKey": "jmdict_ja_supplement:1584340:2",
+    "definitionHash": "6825a9d720825a927ff7a5ae47b83aa82714d909299883e45724cf3145b06637",
+    "targetHash": "96230b80dae6f63456fc2f33b759fa07f6d3c97759657fc41649c463931b5bc2",
+    "pairs": [
+      {
+        "form": "埋まる",
+        "reading": "うまる"
+      }
+    ],
+    "explanationZh": "某个场所聚满了人或物，几乎没有空余。",
+    "usageZh": "常用「場所が人や物で埋まる」，以场所为主语，强调充满整个空间的样子。",
+    "collocations": [
+      {
+        "ja": "人で埋まる",
+        "zh": "某处挤满了人"
+      },
+      {
+        "ja": "広場が埋まる",
+        "zh": "广场被聚集的人或物占满"
+      }
+    ],
+    "distinctionZh": "「混む」强调人或物较多、拥挤；「埋まる」在这里更突出场所被填满的视觉或空间感，不等于物体被埋在地下。",
+    "exampleTranslations": [
+      {
+        "ja": "開場から十分ほどで、広場は祭りを見に来た人たちで埋まった。",
+        "zh": "开场约十分钟后，广场就挤满了前来观看庆典的人。"
+      }
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed",
+    "contentHash": "d3b875f3d79bb6e0b2f591b09f502048de050370cf02fd2430860b347670a0af"
+  },
+  {
+    "id": 1584340,
+    "sense": 4,
+    "definitionKey": "jmdict_ja_supplement:1584340:4",
+    "definitionHash": "15985da3bb684dcdb8f596e9fe62ea867637511975c3a6f0c8f9d4ba5025ffdd",
+    "targetHash": "54079e4923445366783c6e6f4123c003cbff9fbb7b4c215f92345f63de161df0",
+    "pairs": [
+      {
+        "form": "埋まる",
+        "reading": "うまる"
+      }
+    ],
+    "explanationZh": "空位、时间空档或尚未填写的项目等被填上、占满。",
+    "usageZh": "这里按「うまる」读。常以空位、日程或空栏作主语，如「予定が埋まる」「空欄が埋まる」。",
+    "collocations": [
+      {
+        "ja": "予定が埋まる",
+        "zh": "日程中的空档被安排占满"
+      },
+      {
+        "ja": "空欄が埋まる",
+        "zh": "空着的栏目被填写完整"
+      }
+    ],
+    "distinctionZh": "「埋める」说明谁主动填入内容或安排；「埋まる」说明空缺已经得到填补。这里与泥土覆盖物体的义项不同。",
+    "exampleTranslations": [
+      {
+        "ja": "来月の面談の予約枠は、受付開始から二日で全部埋まった。",
+        "zh": "下个月面谈的预约名额，在开始受理后两天便全部约满了。"
+      }
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed",
+    "contentHash": "63eb437b93ce008c542cc0191540c0296b72cd9f32083f76717f8dd15f3ed5de"
+  },
+  {
+    "id": 1605340,
+    "sense": 1,
+    "definitionKey": "jmdict_ja_supplement:1605340:1",
+    "definitionHash": "698df83b52a7ef36596a2b37d4c4cea3a6ddd3b9da3405bc824c6c383e72019b",
+    "targetHash": "1485caabde830f1b5d0602973c39508beabe76f439edd175f92d73069e85659c",
+    "pairs": [
+      {
+        "form": "諸々",
+        "reading": "もろもろ"
+      }
+    ],
+    "explanationZh": "把不同种类的许多事项或人统称为种种、各项。",
+    "usageZh": "读「もろもろ」，常用「諸々の〜」「その他諸々」。可总括未逐项列出的内容，范围重要时仍需要说明具体包括什么。",
+    "collocations": [
+      {
+        "ja": "諸々の事情",
+        "zh": "各种相关情况或缘由"
+      },
+      {
+        "ja": "その他諸々",
+        "zh": "其他各种未逐一列出的事项"
+      }
+    ],
+    "distinctionZh": "「すべて」强调全部；「諸々」着重种类多、事项多的总括，不一定意味着已经逐项穷尽所有内容。",
+    "exampleTranslations": [
+      {
+        "ja": "引っ越しの前に、住所変更など諸々の手続きを済ませた。",
+        "zh": "搬家前，办完了变更地址等各种手续。"
+      }
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed",
+    "contentHash": "563ddd1a88d228801367c37320d969b8bd78d0b7082b7adc82997d75d68ec659"
+  },
+  {
+    "id": 1606110,
+    "sense": 1,
+    "definitionKey": "jmdict_ja_supplement:1606110:1",
+    "definitionHash": "e016417eae1d11d62feec7fe18afa3721caceb634e17dce57d6623ff5bc41acc",
+    "targetHash": "72449f24a3857dc46a5d55f4d73b9f02eb42bd3d4e5a3385541d3264c59426a0",
+    "pairs": [
+      {
+        "form": "寄りかかる",
+        "reading": "よりかかる"
+      }
+    ],
+    "explanationZh": "把身体靠向墙、柱子或他人，以对方作为支撑。",
+    "usageZh": "依靠的对象用「に」，如「壁に寄りかかる」。句子的主语是靠过去的人。",
+    "collocations": [
+      {
+        "ja": "壁に寄りかかる",
+        "zh": "把身体靠在墙上"
+      },
+      {
+        "ja": "肩に寄りかかる",
+        "zh": "靠在他人的肩上"
+      }
+    ],
+    "distinctionZh": "「もたれる」与身体倚靠的意思接近；「寄りかかる」更容易让人联想到身体靠过去、将重量交给支撑物的动作。",
+    "exampleTranslations": [
+      {
+        "ja": "駅のベンチが満席だったので、柱に寄りかかって電車を待った。",
+        "zh": "因为车站的长椅坐满了，就靠着柱子等电车。"
+      }
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed",
+    "contentHash": "6b752411c0d42c588bab369c24bb8fb75531d929af73cc1b0353fe3568c85c81"
+  },
+  {
+    "id": 1606110,
+    "sense": 2,
+    "definitionKey": "jmdict_ja_supplement:1606110:2",
+    "definitionHash": "7fbcc76f89dc8867099bba6d0ec65cd7d22e2c77ddb3db39b202dd157531b403",
+    "targetHash": "93da1a995fb39da7a6a75a56a778c1f6cc5875a27e92d0c14056cd72d2408dc9",
+    "pairs": [
+      {
+        "form": "寄りかかる",
+        "reading": "よりかかる"
+      }
+    ],
+    "explanationZh": "把他人的力量、特定条件或机制当作支撑而依赖。",
+    "usageZh": "依赖的对象用「に」，可指人、经验或技术机制。上下文中有时带过于依赖、缺少独立支撑的意味。",
+    "collocations": [
+      {
+        "ja": "他人の力に寄りかかる",
+        "zh": "依赖他人的力量"
+      },
+      {
+        "ja": "経験に寄りかかる",
+        "zh": "依靠已有经验作为支撑"
+      }
+    ],
+    "distinctionZh": "「頼る」可中性地表示借助支持；「寄りかかる」保留身体倚靠的形象，有时更能表现偏重依赖某一方，但并非每次都含批评。",
+    "exampleTranslations": [
+      {
+        "ja": "一人の経験だけに寄りかかっていては、担当者が変わるたびに仕事が止まってしまう。",
+        "zh": "如果只依赖一个人的经验，每次负责人更换时，工作都会停下来。"
+      }
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed",
+    "contentHash": "69d67e1d5af000de6348d23ef62e3fdd97d443e3b8f69f54c78905e8a0e6965f"
+  }
+]

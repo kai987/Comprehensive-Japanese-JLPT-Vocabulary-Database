@@ -1,9 +1,9 @@
 /**
- * JLPT Vocabulary public read-only client, contract 1.0.
+ * JLPT Vocabulary SDK 1.2; stable lexical contract 1.0.
  * MIT code; dictionary data retains its manifest attribution and CC BY-SA terms.
  * Do not load this file as a remote executable dependency: vendor a pinned revision.
  */
-export const SDK_VERSION='1.1.0';
+export const SDK_VERSION='1.2.0';
 export const DEFAULT_BASE='https://kai987.github.io/Comprehensive-Japanese-JLPT-Vocabulary-Database/';
 const HEX64=/^[a-f0-9]{64}$/;
 const VERSION=/^[a-f0-9]{20}$/;
@@ -13,6 +13,8 @@ const JAPANESE_SOURCES=new Set(['wordnet','wordnet_english','verb_handbook','jmd
 const JAPANESE_DEFINITION_FIELDS=new Set(['key','source','sourceEntry','sourceSense','sourceHash','text','examples','pairs','status','method','reviewStatus','candidates','sense','targetHash','reviewer','reviewDate']);
 const JAPANESE_BASE_FIELDS=['key','source','sourceEntry','sourceSense','sourceHash','text','examples','pairs','status','method','reviewStatus'];
 const JAPANESE_SOURCE_FIELDS=['id','name','version','url','license','licenseUrl','licenseText','attribution','modifications'];
+const LEARNING_CAPABILITY=['japaneseLearning','japaneseLearningEntryCount','japaneseLearningNoteCount'];
+const LEARNING_FIELDS=['id','sense','definitionKey','definitionHash','targetHash','pairs','explanationZh','usageZh','collocations','distinctionZh','exampleTranslations','method','reviewStatus','contentHash'];
 // Unicode case-fold expansions/differences from lowercase (Python's matching
 // contract). NFKC and whole strings are retained: no tokens or fuzzy overlap.
 const CASE_FOLDS={"µ":"μ","ß":"ss","ŉ":"ʼn","ſ":"s","ǰ":"ǰ","ͅ":"ι","ΐ":"ΐ","ΰ":"ΰ","ς":"σ","ϐ":"β","ϑ":"θ","ϕ":"φ","ϖ":"π","ϰ":"κ","ϱ":"ρ","ϵ":"ε","և":"եւ","Ꭰ":"Ꭰ","Ꭱ":"Ꭱ","Ꭲ":"Ꭲ","Ꭳ":"Ꭳ","Ꭴ":"Ꭴ","Ꭵ":"Ꭵ","Ꭶ":"Ꭶ","Ꭷ":"Ꭷ","Ꭸ":"Ꭸ","Ꭹ":"Ꭹ","Ꭺ":"Ꭺ","Ꭻ":"Ꭻ","Ꭼ":"Ꭼ","Ꭽ":"Ꭽ","Ꭾ":"Ꭾ","Ꭿ":"Ꭿ","Ꮀ":"Ꮀ","Ꮁ":"Ꮁ","Ꮂ":"Ꮂ","Ꮃ":"Ꮃ","Ꮄ":"Ꮄ","Ꮅ":"Ꮅ","Ꮆ":"Ꮆ","Ꮇ":"Ꮇ","Ꮈ":"Ꮈ","Ꮉ":"Ꮉ","Ꮊ":"Ꮊ","Ꮋ":"Ꮋ","Ꮌ":"Ꮌ","Ꮍ":"Ꮍ","Ꮎ":"Ꮎ","Ꮏ":"Ꮏ","Ꮐ":"Ꮐ","Ꮑ":"Ꮑ","Ꮒ":"Ꮒ","Ꮓ":"Ꮓ","Ꮔ":"Ꮔ","Ꮕ":"Ꮕ","Ꮖ":"Ꮖ","Ꮗ":"Ꮗ","Ꮘ":"Ꮘ","Ꮙ":"Ꮙ","Ꮚ":"Ꮚ","Ꮛ":"Ꮛ","Ꮜ":"Ꮜ","Ꮝ":"Ꮝ","Ꮞ":"Ꮞ","Ꮟ":"Ꮟ","Ꮠ":"Ꮠ","Ꮡ":"Ꮡ","Ꮢ":"Ꮢ","Ꮣ":"Ꮣ","Ꮤ":"Ꮤ","Ꮥ":"Ꮥ","Ꮦ":"Ꮦ","Ꮧ":"Ꮧ","Ꮨ":"Ꮨ","Ꮩ":"Ꮩ","Ꮪ":"Ꮪ","Ꮫ":"Ꮫ","Ꮬ":"Ꮬ","Ꮭ":"Ꮭ","Ꮮ":"Ꮮ","Ꮯ":"Ꮯ","Ꮰ":"Ꮰ","Ꮱ":"Ꮱ","Ꮲ":"Ꮲ","Ꮳ":"Ꮳ","Ꮴ":"Ꮴ","Ꮵ":"Ꮵ","Ꮶ":"Ꮶ","Ꮷ":"Ꮷ","Ꮸ":"Ꮸ","Ꮹ":"Ꮹ","Ꮺ":"Ꮺ","Ꮻ":"Ꮻ","Ꮼ":"Ꮼ","Ꮽ":"Ꮽ","Ꮾ":"Ꮾ","Ꮿ":"Ꮿ","Ᏸ":"Ᏸ","Ᏹ":"Ᏹ","Ᏺ":"Ᏺ","Ᏻ":"Ᏻ","Ᏼ":"Ᏼ","Ᏽ":"Ᏽ","ᏸ":"Ᏸ","ᏹ":"Ᏹ","ᏺ":"Ᏺ","ᏻ":"Ᏻ","ᏼ":"Ᏼ","ᏽ":"Ᏽ","ᲀ":"в","ᲁ":"д","ᲂ":"о","ᲃ":"с","ᲄ":"т","ᲅ":"т","ᲆ":"ъ","ᲇ":"ѣ","ᲈ":"ꙋ","ẖ":"ẖ","ẗ":"ẗ","ẘ":"ẘ","ẙ":"ẙ","ẚ":"aʾ","ẛ":"ṡ","ẞ":"ss","ὐ":"ὐ","ὒ":"ὒ","ὔ":"ὔ","ὖ":"ὖ","ᾀ":"ἀι","ᾁ":"ἁι","ᾂ":"ἂι","ᾃ":"ἃι","ᾄ":"ἄι","ᾅ":"ἅι","ᾆ":"ἆι","ᾇ":"ἇι","ᾈ":"ἀι","ᾉ":"ἁι","ᾊ":"ἂι","ᾋ":"ἃι","ᾌ":"ἄι","ᾍ":"ἅι","ᾎ":"ἆι","ᾏ":"ἇι","ᾐ":"ἠι","ᾑ":"ἡι","ᾒ":"ἢι","ᾓ":"ἣι","ᾔ":"ἤι","ᾕ":"ἥι","ᾖ":"ἦι","ᾗ":"ἧι","ᾘ":"ἠι","ᾙ":"ἡι","ᾚ":"ἢι","ᾛ":"ἣι","ᾜ":"ἤι","ᾝ":"ἥι","ᾞ":"ἦι","ᾟ":"ἧι","ᾠ":"ὠι","ᾡ":"ὡι","ᾢ":"ὢι","ᾣ":"ὣι","ᾤ":"ὤι","ᾥ":"ὥι","ᾦ":"ὦι","ᾧ":"ὧι","ᾨ":"ὠι","ᾩ":"ὡι","ᾪ":"ὢι","ᾫ":"ὣι","ᾬ":"ὤι","ᾭ":"ὥι","ᾮ":"ὦι","ᾯ":"ὧι","ᾲ":"ὰι","ᾳ":"αι","ᾴ":"άι","ᾶ":"ᾶ","ᾷ":"ᾶι","ᾼ":"αι","ι":"ι","ῂ":"ὴι","ῃ":"ηι","ῄ":"ήι","ῆ":"ῆ","ῇ":"ῆι","ῌ":"ηι","ῒ":"ῒ","ΐ":"ΐ","ῖ":"ῖ","ῗ":"ῗ","ῢ":"ῢ","ΰ":"ΰ","ῤ":"ῤ","ῦ":"ῦ","ῧ":"ῧ","ῲ":"ὼι","ῳ":"ωι","ῴ":"ώι","ῶ":"ῶ","ῷ":"ῶι","ῼ":"ωι","ꭰ":"Ꭰ","ꭱ":"Ꭱ","ꭲ":"Ꭲ","ꭳ":"Ꭳ","ꭴ":"Ꭴ","ꭵ":"Ꭵ","ꭶ":"Ꭶ","ꭷ":"Ꭷ","ꭸ":"Ꭸ","ꭹ":"Ꭹ","ꭺ":"Ꭺ","ꭻ":"Ꭻ","ꭼ":"Ꭼ","ꭽ":"Ꭽ","ꭾ":"Ꭾ","ꭿ":"Ꭿ","ꮀ":"Ꮀ","ꮁ":"Ꮁ","ꮂ":"Ꮂ","ꮃ":"Ꮃ","ꮄ":"Ꮄ","ꮅ":"Ꮅ","ꮆ":"Ꮆ","ꮇ":"Ꮇ","ꮈ":"Ꮈ","ꮉ":"Ꮉ","ꮊ":"Ꮊ","ꮋ":"Ꮋ","ꮌ":"Ꮌ","ꮍ":"Ꮍ","ꮎ":"Ꮎ","ꮏ":"Ꮏ","ꮐ":"Ꮐ","ꮑ":"Ꮑ","ꮒ":"Ꮒ","ꮓ":"Ꮓ","ꮔ":"Ꮔ","ꮕ":"Ꮕ","ꮖ":"Ꮖ","ꮗ":"Ꮗ","ꮘ":"Ꮘ","ꮙ":"Ꮙ","ꮚ":"Ꮚ","ꮛ":"Ꮛ","ꮜ":"Ꮜ","ꮝ":"Ꮝ","ꮞ":"Ꮞ","ꮟ":"Ꮟ","ꮠ":"Ꮠ","ꮡ":"Ꮡ","ꮢ":"Ꮢ","ꮣ":"Ꮣ","ꮤ":"Ꮤ","ꮥ":"Ꮥ","ꮦ":"Ꮦ","ꮧ":"Ꮧ","ꮨ":"Ꮨ","ꮩ":"Ꮩ","ꮪ":"Ꮪ","ꮫ":"Ꮫ","ꮬ":"Ꮬ","ꮭ":"Ꮭ","ꮮ":"Ꮮ","ꮯ":"Ꮯ","ꮰ":"Ꮰ","ꮱ":"Ꮱ","ꮲ":"Ꮲ","ꮳ":"Ꮳ","ꮴ":"Ꮴ","ꮵ":"Ꮵ","ꮶ":"Ꮶ","ꮷ":"Ꮷ","ꮸ":"Ꮸ","ꮹ":"Ꮹ","ꮺ":"Ꮺ","ꮻ":"Ꮻ","ꮼ":"Ꮼ","ꮽ":"Ꮽ","ꮾ":"Ꮾ","ꮿ":"Ꮿ","ﬀ":"ff","ﬁ":"fi","ﬂ":"fl","ﬃ":"ffi","ﬄ":"ffl","ﬅ":"st","ﬆ":"st","ﬓ":"մն","ﬔ":"մե","ﬕ":"մի","ﬖ":"վն","ﬗ":"մխ"};
@@ -133,6 +135,53 @@ export async function validateJapaneseDefinitions(definitions,entry,sources){
  }
  return definitions
 }
+/** Optional capability validation is isolated from the core/JA layers. */
+export function hasJapaneseLearning(metadata){
+ if(!obj(metadata))fail('schema','Invalid Japanese learning metadata');
+ if(!LEARNING_CAPABILITY.some(k=>Object.hasOwn(metadata,k)))return false;
+ if(!LEARNING_CAPABILITY.every(k=>Object.hasOwn(metadata,k))||metadata.japaneseLearning!==1||metadata.japaneseIndex!==1||metadata.japaneseBucketCount!==256||!['entries','japaneseEntryCount','japaneseSupplementCount','japaneseLearningEntryCount','japaneseLearningNoteCount'].every(k=>count(metadata[k]))||metadata.japaneseLearningNoteCount>5000||metadata.japaneseLearningEntryCount>Math.min(metadata.entries,metadata.japaneseLearningNoteCount)||metadata.japaneseLearningEntryCount>metadata.japaneseEntryCount||metadata.japaneseLearningNoteCount>metadata.japaneseSupplementCount||(metadata.japaneseLearningEntryCount===0)!==(metadata.japaneseLearningNoteCount===0))fail('schema','Invalid Japanese learning capability');
+ return true
+}
+function learningRow(row){
+ const bilingual=(rows,minimum)=>Array.isArray(rows)&&rows.length>=minimum&&rows.length<=1000&&rows.every(r=>obj(r)&&Object.keys(r).length===2&&nonempty(r.ja)&&nonempty(r.zh));
+ if(!obj(row)||Object.keys(row).length!==LEARNING_FIELDS.length||!LEARNING_FIELDS.every(k=>Object.hasOwn(row,k))||!idOk(row.id)||!idOk(row.sense)||row.definitionKey!==`jmdict_ja_supplement:${row.id}:${row.sense}`||!HEX64.test(row.definitionHash)||!HEX64.test(row.targetHash)||!HEX64.test(row.contentHash)||!['explanationZh','usageZh','distinctionZh'].every(k=>nonempty(row[k]))||row.method!=='ai_assisted'||row.reviewStatus!=='unreviewed'||!Array.isArray(row.pairs)||!row.pairs.length||row.pairs.length>1000||!row.pairs.every((p,i)=>obj(p)&&Object.keys(p).length===2&&nonempty(p.form)&&nonempty(p.reading)&&(!i||pairOrder(row.pairs[i-1],p)<0))||!bilingual(row.collocations,1)||!bilingual(row.exampleTranslations,0))fail('schema','Invalid Japanese learning note');
+}
+async function learningHash(row){
+ const {contentHash,...payload}=row;
+ if(await sha(new TextEncoder().encode(canonical(payload)))!==contentHash)fail('snapshot','Japanese learning content fingerprint changed');
+}
+/** The file is flat: duplicate entry IDs are valid for different ordered senses.
+ * Context binding is checked separately by validateJapaneseLearning. */
+export async function validateJapaneseLearningCatalog(rows,metadata){
+ if(!hasJapaneseLearning(metadata)||!Array.isArray(rows)||rows.length>5000||rows.length!==metadata.japaneseLearningNoteCount||new TextEncoder().encode(JSON.stringify(rows)).byteLength>MAX_FILE)fail('schema','Invalid Japanese learning catalog');
+ const groups=new Map();let previous;
+ for(const row of rows){
+  learningRow(row);
+  if(previous&&(row.id<previous.id||(row.id===previous.id&&row.sense<=previous.sense)))fail('schema','Japanese learning notes must be sorted and unique by entry and sense');
+  previous=row;await learningHash(row);
+  let notes=groups.get(row.id);if(!notes)groups.set(row.id,notes=[]);notes.push(row);
+ }
+ if(groups.size!==metadata.japaneseLearningEntryCount)fail('schema','Japanese learning entry count mismatch');
+ return groups
+}
+/** Bind only to verified, original AI supplements. Translations match the exact
+ * complete parent example column, in order; no normalized/fuzzy attachment. */
+export async function validateJapaneseLearning(notes,entry){
+ if(!Array.isArray(notes)||notes.length>5000||new TextEncoder().encode(JSON.stringify(notes)).byteLength>MAX_FILE)fail('schema','Invalid Japanese learning notes');
+ const parents=new Map();let last=0;
+ for(const row of notes){
+  learningRow(row);await learningHash(row);
+  if(row.id!==entry.id||row.sense<=last)fail('schema','Japanese learning entry or sense order mismatch');
+  last=row.sense;
+  const parent=entry.japaneseDefinitions?.find(d=>d.key===row.definitionKey),sense=entry.senses.find(s=>s.id===row.sense);
+  if(!parent||!sense||parent.source!=='jmdict_ja_supplement'||parent.status!=='supplement'||parent.method!=='ai_assisted'||parent.reviewStatus!=='unreviewed'||parent.sense!==row.sense||parent.sourceHash!==row.definitionHash||parent.targetHash!==row.targetHash)fail('snapshot','Japanese learning parent definition changed');
+  if(!row.pairs.every(p=>entry.pairs.some(q=>q.form===p.form&&q.reading===p.reading)&&parent.pairs.some(q=>q.form===p.form&&q.reading===p.reading)&&pairFitsSense(p,sense)))fail('schema','Japanese learning pairs exceed parent or target scope');
+  if(row.exampleTranslations.length!==parent.examples.length||!row.exampleTranslations.every((example,i)=>example.ja===parent.examples[i]))fail('snapshot','Japanese learning examples do not match their parent');
+  parents.set(parent.key,parent);
+ }
+ if(parents.size)await validateJapaneseDefinitions([...parents.values()].sort((a,b)=>codePointOrder(a.key,b.key)),entry,entry.japaneseSources??[]);
+ return notes
+}
 function validateQuery(query){
  if(!obj(query))fail('input','Expected lookup input');
  const word=normalize(query.word??''),reading=normalize(query.reading??'');
@@ -178,11 +227,11 @@ export function createVocabularyClient({baseUrl=DEFAULT_BASE,fetchImpl=globalThi
   if(!Object.keys(files).some(k=>k.startsWith(root+'entries/'))||!Object.keys(files).some(k=>k.startsWith(root+'search/')))fail('schema','Missing index inventory');
   // Completed shards have a bounded LRU; active loads are not evicted.
   // One verified parse and index per retained shard, independent of query count.
-  const cache=new Map(),pending=new Map(),validatedEntries=new WeakSet(),fingerprints=new WeakMap(),validatedJapanese=new WeakMap();
-  let japaneseMetadata;
+  const cache=new Map(),pending=new Map(),validatedEntries=new WeakSet(),fingerprints=new WeakMap(),validatedJapanese=new WeakMap(),validatedLearning=new WeakMap();
+  let japaneseMetadata,learningCatalog;
   const duplicate=Symbol('duplicate entry');
   function prepare(path,rows){
-   if(path.startsWith('japanese/'))return {rows};
+   if(path.startsWith('japanese/')||path==='japanese-learning.json')return {rows};
    if(path.startsWith('search/')){
     const words=new Map();
     for(const raw of rows){const r=validateRow(raw);let list=words.get(r[0]);if(!list)words.set(r[0],list=[]);list.push(r)}
@@ -235,15 +284,29 @@ export function createVocabularyClient({baseUrl=DEFAULT_BASE,fetchImpl=globalThi
    const definitions=await validatedJapanese.get(row);
    return {japaneseDefinitions:definitions,japaneseSources:sources,japaneseStatus:definitions.length?'available':'missing'}
   }
+  async function learningEntry(entry){
+   if(!learningCatalog)learningCatalog=requiredJapanese('japanese-learning.json').then(({rows})=>validateJapaneseLearningCatalog(rows,m)).catch(e=>{learningCatalog=undefined;throw e});
+   const notes=(await learningCatalog).get(entry.id);
+   if(!notes)return {japaneseLearningNotes:[],japaneseLearningStatus:'missing'};
+   if(!validatedLearning.has(notes))validatedLearning.set(notes,validateJapaneseLearning(notes,entry).catch(e=>{validatedLearning.delete(notes);throw e}));
+   return {japaneseLearningNotes:await validatedLearning.get(notes),japaneseLearningStatus:'available'}
+  }
   // Keep cached evidence private; optional Japanese IO is never used by lexical
   // verification or makeReference. A sidecar failure cannot hide the core entry.
   async function getEntry(id,options={}){
-   if(!obj(options)||(options.japanese!==undefined&&typeof options.japanese!=='boolean'))fail('input','Invalid entry options');
+   if(!obj(options)||(options.japanese!==undefined&&typeof options.japanese!=='boolean')||(options.learning!==undefined&&typeof options.learning!=='boolean')||(options.learning===true&&options.japanese!==true))fail('input','Learning notes require explicit Japanese opt-in');
    const row=await internalEntry(id);if(!row)return null;
    if(!options.japanese)return structuredClone(row);
-   if(m.japaneseIndex!==1)return {...structuredClone(row),japaneseDefinitions:[],japaneseStatus:'unsupported'};
-   try{return structuredClone({...row,...await japaneseEntry(row)})}
-   catch{return {...structuredClone(row),japaneseDefinitions:[],japaneseStatus:'error'}}
+   let enriched;
+   if(m.japaneseIndex!==1)enriched={...row,japaneseDefinitions:[],japaneseStatus:'unsupported'};
+   else try{enriched={...row,...await japaneseEntry(row)}}
+   catch{enriched={...row,japaneseDefinitions:[],japaneseStatus:'error'}}
+   if(!options.learning)return structuredClone(enriched);
+   try{
+    if(!hasJapaneseLearning(m))return structuredClone({...enriched,japaneseLearningNotes:[],japaneseLearningStatus:'unsupported'});
+    if(enriched.japaneseStatus==='error'||enriched.japaneseStatus==='unsupported')fail('schema','Japanese learning requires valid parent definitions');
+    return structuredClone({...enriched,...await learningEntry(enriched)})
+   }catch{return structuredClone({...enriched,japaneseLearningNotes:[],japaneseLearningStatus:'error'})}
   }
   const bucket=q=>q.word.codePointAt(0)%256;
   function findIn(shard,q,prefix=false){

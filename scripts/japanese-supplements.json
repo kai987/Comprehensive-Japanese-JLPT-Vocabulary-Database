@@ -71,5 +71,522 @@
     "examples": [],
     "method": "ai_assisted",
     "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1177930,
+    "sense": 1,
+    "targetHash": "8a088eceef258773bc9a1168d5c544270e57bb58d7ae4916fd2dc4ca5a22209c",
+    "text": "目的地までの最短の道を使わず、別の道を通って行くこと。また、その道。",
+    "examples": [
+      "橋が通行止めだったので、川沿いを歩いて遠回りした。"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1177930,
+    "sense": 2,
+    "targetHash": "bc0179bc8066c1ddef67dc234fd5853be1b82169cce7ded849c48780e1c512d2",
+    "text": "目的に向かっていくつかの段階を経る、間接的な進め方。また、そのために時間がかかること。",
+    "examples": [
+      "基礎から学び直すのは遠回りに思えたが、その後の理解が速くなった。"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1186710,
+    "sense": 1,
+    "targetHash": "b4bcf63d225106697542dabab7c24e3e119f58e5d05f4dea04f40044bde5390d",
+    "text": "物語などで、人や動物がもとの姿を変え、別の生き物や物の姿になる。",
+    "examples": [
+      "物語の中で、狐は白い鳥に化けて森を飛び立った。"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1186710,
+    "sense": 3,
+    "targetHash": "c5f4ad34a7ec5d7f22812593606fae67691d123d200dd88e8bcd83d74d2d926b",
+    "text": "もとのものが、見た目や中身の異なる別のものに変わる。予想外の変化にもいう。",
+    "examples": [
+      "取り込んだ名簿では、丸印の一部が見慣れない記号に化けていた。"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1186710,
+    "sense": 4,
+    "targetHash": "b910f662547250eedd072c1777c2e59f1f3acbda88ce2a30f18e0ebfaec37071",
+    "text": "それまで目立たなかった力が現れるなどして、能力や出来が予想以上によくなる。",
+    "examples": [
+      "役柄を変えてから、その俳優は演技の幅が広がり、大きく化けた。"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1204700,
+    "sense": 1,
+    "targetHash": "6e4ab03ce3efab3facb31a4d9cc4b97213a08fb8323ca4d10494fd62af16280c",
+    "text": "示された条件や分類に、ある人や物事が当てはまること。",
+    "examples": [
+      "学生ではないため、私は今回の割引の対象に該当しない。"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1215000,
+    "sense": 1,
+    "targetHash": "066a3a2258a34a691bf3a9e0e6d3d4a3121765afbb1c882b9cd4a89d99969bf9",
+    "text": "物事のどの部分に注目し、どの立場から考えたり判断したりするかという着眼点。",
+    "examples": [
+      "新しい案を、費用と使いやすさの両方の観点から検討した。"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1223090,
+    "sense": 1,
+    "targetHash": "cf017895cacc95006ba8b2f99a6a77d32983af9fa2c19de270731130a3bc253e",
+    "text": "組織や設備、出来事などをひとまとまりとして見たときの大きさや広がり。",
+    "examples": [
+      "来場者の増加に合わせて、展示会の規模を少しずつ拡大している。"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1240380,
+    "sense": 1,
+    "targetHash": "da354561a6409faee4eb4975b0de3fca54704b3bd3653d1a4437dd67531724fc",
+    "text": "程度や状態が、普通と考えられる範囲から大きく離れていること。また、そのさま。",
+    "examples": [
+      "窓際の席だけが極端に寒かったので、席の配置を変えた。"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1252600,
+    "sense": 1,
+    "targetHash": "d2ce0e2af6d896d5f820c768af4c86258d0951db858b379c759735b4eba87a05",
+    "text": "動きに重さやもたつきが感じられず、軽くすばやく進むさま。",
+    "examples": [
+      "新しい靴に替えたら、長い坂道でも軽快に歩けた。"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1252600,
+    "sense": 2,
+    "targetHash": "2630e737a703d33d5a851cbc44f83c1790b265f7971812f7724d7b56a478e352",
+    "text": "気分や調子が明るく、重苦しさを感じさせないさま。音楽の弾むような調子などにもいう。",
+    "examples": [
+      "軽快な音楽が流れる店内で、客は楽しそうに買い物をしていた。"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1252600,
+    "sense": 3,
+    "targetHash": "5f7e1c105158508a265af3f8de0a20774c13fa637505fa733eca1cdf37927e8d",
+    "text": "病気や症状の程度が軽くなり、状態がよくなること。",
+    "examples": [
+      "診療記録には、数日後にせきの症状が軽快したと書かれていた。"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1266730,
+    "sense": 1,
+    "targetHash": "0148068bda7b5e463cd6c41cf03f175e29031bae89887240f8ef73479e14bcac",
+    "text": "あるものにもともと備わり、または特にそのものだけに認められるさま。",
+    "examples": [
+      "この島に固有の植物を守るため、遊歩道の外には入らないことにした。"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1271260,
+    "sense": 1,
+    "targetHash": "f3a55fd66ff0c47f593281a4d430d64b235928dc24bd51ddb28c8d2870b59f43",
+    "text": "ある言語や分野、または一人の人が使う言葉を、まとまりとして捉えたもの。",
+    "examples": [
+      "料理の本を読むうちに、食材や調理法を表す語彙が増えた。"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1279000,
+    "sense": 1,
+    "targetHash": "3b65c14254363a2c065f64948546ea72c23d88c7f0c9383077ebc2d48a768b81",
+    "text": "人の行動の自由や、自由に使える時間を制限すること。",
+    "examples": [
+      "長い打ち合わせで午後いっぱい拘束され、予定していた調査に取りかかれなかった。"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1281720,
+    "sense": 1,
+    "targetHash": "baa61b438c183ffc2186ec147844c3e4c8565283d8407d3bb5391dbbfadd2aa1",
+    "text": "人や乗り物などが向かって行く場所。物や情報が送られる先にもいう。",
+    "examples": [
+      "バスに乗る前に、表示板で行き先を確認した。"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1319180,
+    "sense": 1,
+    "targetHash": "68df30964258837814dfd56f41975cbc4c4b4447f425135a920abdbe3ec3aa1e",
+    "text": "物の回転を支える中心の棒や、回転・配置の基準になる線。",
+    "examples": [
+      "車輪の軸が少し曲がっていたため、回すと音がした。"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1319180,
+    "sense": 2,
+    "targetHash": "6ce6bb0a29fcd4ff860b5270e44af7ee5f42432afea5ef169a36783acb711aa5",
+    "text": "考えや活動を組み立てるときに、その中心となるものや一貫した基準。",
+    "examples": [
+      "この展示は、海と人の暮らしの関わりを軸に構成されている。"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1327560,
+    "sense": 1,
+    "targetHash": "d4d66722e1badaf0766c2a42f9c48e3b9f7f07307d6a660f1a4ccb588011cdc0",
+    "text": "自分のすぐ近くで、物を取り出したり使ったりできるところ。",
+    "examples": [
+      "手元に地図がなかったので、駅の案内板で道を確認した。"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1327810,
+    "sense": 1,
+    "targetHash": "79c67e20c45bcfe8fad660975c83585728c4b81828c46c4dd0f5d04334ecd919",
+    "text": "作業を行うときに、何をどの順番で進めるかを示す段取り。",
+    "examples": [
+      "初めて使う機械だったので、説明書の手順を一つずつ確かめながら操作した。"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1327970,
+    "sense": 1,
+    "targetHash": "47bb31f65d6efe851009505f8b09d66ec9dfcdffe0391af86f192bccb9f20df5",
+    "text": "用事を済ませるためにかかる手間や、人に何かを頼むことで生じる面倒。",
+    "examples": [
+      "同じ説明を何度も書く手数を省くため、案内文を一つにまとめた。"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1327970,
+    "sense": 2,
+    "targetHash": "7d1db02f20e8c32c799dae629e9dcbe219e117a5ea16415f43afa5ee181dfbf4",
+    "text": "囲碁や将棋で、対局中に重ねた着手の回数や、ある局面に至るまでに必要な着手の数。",
+    "examples": [
+      "この詰将棋は手数こそ少ないが、初手を見つけるのが難しい。"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1377390,
+    "sense": 1,
+    "targetHash": "2076515772b2a9696655e00d2dcb0d6c934dfdfc2451dcc08f5b383eed53aefb",
+    "text": "状態や働きが、通常の基準や期待される範囲に収まっていること。",
+    "examples": [
+      "電源を入れ直すと、止まっていた時計が正常に動き始めた。"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1410300,
+    "sense": 1,
+    "targetHash": "cb8cddfe4c1699a843c98c5b85508c6ac0b50ac27f284a2e581d033750879b18",
+    "text": "互いの言葉や反応を受け取りながら、考えや情報をやり取りすること。",
+    "examples": [
+      "結論を急がず、住民との対話を重ねて公園の使い方を決めた。"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1411420,
+    "sense": 1,
+    "targetHash": "1e1cc969a536b4207ce6f9e416815819f741c8e9b688fadf7c162a0057b7ffbd",
+    "text": "それまで勤めていた会社や組織での仕事を終え、その職を離れること。",
+    "examples": [
+      "彼女は十年間勤めた会社を退職し、しばらく家族と過ごすことにした。"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1415020,
+    "sense": 1,
+    "targetHash": "6bd8101b331beefb6572604eb301d53ea9d811612c26a3f2bae4bec7f8a2d04b",
+    "text": "全体のうち、多くを占めている部分。",
+    "examples": [
+      "寄せられた意見の大方は、今の開館時間を延ばしてほしいというものだった。"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1415020,
+    "sense": 3,
+    "targetHash": "007fae96f31488d0f7ffd0fc82d48aabadb153cec512a3fbe0011c0cbd6915ae",
+    "text": "物事が全部ではないものの、かなりの部分まで進んだり当てはまったりしているさま。",
+    "examples": [
+      "荷物は大方片付いたので、残っている本だけを棚に戻した。"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1415020,
+    "sense": 4,
+    "targetHash": "fe5e593510ed85f7c99641ced02c5a43ea4432abb6d785fbee370c385d82c9a0",
+    "text": "はっきり確かめたわけではないが、たぶんそうだろうと見当をつけるさま。",
+    "examples": [
+      "返事がまだ来ないのは、大方、移動中で携帯を見られないからだろう。"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1417100,
+    "sense": 1,
+    "targetHash": "40bafd933b2558ce29897a5899ec13b81448494fd82489dfd9706ce87614a36c",
+    "text": "数や種類について、複数ではなく一つに限られていること。",
+    "examples": [
+      "複数の窓口に分かれていた受付を、単一の窓口にまとめた。"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1437720,
+    "sense": 1,
+    "targetHash": "52a39676df4985935d3d286d4a07114dff26088c6694782da11b14a818b50130",
+    "text": "設置されていた物や設備を取り外し、その場所からなくすこと。",
+    "examples": [
+      "工事が終わったので、入口に置かれていた仮設の看板を撤去した。"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1440910,
+    "sense": 1,
+    "targetHash": "6078c7dbbf05126d74ec03bd82619651b037a5643cdd166634ce36caea6a5e43",
+    "text": "ばらばらだった要素がつながり、全体として一つの筋道や形を持っていること。",
+    "examples": [
+      "段落の順番を入れ替えると、文章全体にまとまりが出てきた。"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1440910,
+    "sense": 2,
+    "targetHash": "34885c9d802255a4c5cb7cce294d3911d4b0bfd3ace305e3496ca12ccc6b860c",
+    "text": "話し合いや物事が一応の結論に達し、区切りのついた状態になること。",
+    "examples": [
+      "何度も条件を調整し、ようやく話のまとまりがついた。"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1445450,
+    "sense": 1,
+    "targetHash": "2060a4d1e9d3ae164a6acb696910d8d3ef8f4fbbe89a88755b876e4ec5997cab",
+    "text": "建物などを下から支える部分。また、活動や考えを成り立たせる基本になるもの。",
+    "examples": [
+      "丁寧に集めた記録が、地域の歴史を調べる土台になった。"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1445450,
+    "sense": 2,
+    "targetHash": "4725ced02d8473076d819e5bc9886e962afb990787bedc4eab0df7c224eeb48d",
+    "text": "もとの条件や性質から考えて、最初からそうだという判断を強める言い方。",
+    "examples": [
+      "材料も道具もないのに、今日中に完成させるのは土台無理な話だ。"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1483680,
+    "sense": 1,
+    "targetHash": "ed8c12e68145c35c29564bbb48ce6a663e50b056fbfc93362c0971158f8063a1",
+    "text": "一方の数量をもう一方の数量と比べ、どれほどの割合かを表したもの。",
+    "examples": [
+      "参加者のうちオンラインで参加した人の比率は、去年より高くなった。"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1513750,
+    "sense": 1,
+    "targetHash": "00f101cca3d593df107623607aff5296d1a39d8952d77a86531ff7022d05d775",
+    "text": "設備や仕組みを使い続けられるように、点検や修理、必要な手直しを行うこと。",
+    "examples": [
+      "古い予約システムを保守する担当者が、定期的に不具合の記録を確認している。"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1513750,
+    "sense": 2,
+    "targetHash": "941f9255e3ae5efd8038e2ea6e7b4dd493284256d79abade77f388487e0e4591",
+    "text": "これまでの制度や価値観を大切にし、大きな変更には慎重であろうとする考え方や立場。",
+    "examples": [
+      "その論文は、制度改革をめぐる保守と革新の考え方を比較している。"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1530080,
+    "sense": 1,
+    "targetHash": "ce6cb1c412556c73ce33926183ca91bcd0de8c2a0cddc250dfdad5993dfacabb",
+    "text": "子どものように飾り気がなく、喜びや興味をそのまま表すさま。",
+    "examples": [
+      "雪を初めて見た子どもたちは、無邪気な笑い声を上げて庭へ駆け出した。"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1530080,
+    "sense": 2,
+    "targetHash": "8178cba24f9ca361189b550ba772560ffea0349b11c47192baeeea1391e1254d",
+    "text": "相手をだましたり傷つけたりしようとする気持ちがなく、思ったことをそのまま表すさま。",
+    "examples": [
+      "彼女は無邪気に成功の秘密を尋ねたが、相手は答えに迷っていた。"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1530080,
+    "sense": 3,
+    "targetHash": "81a657fb21a7d0a75c0eea82bd326fd175c3f4676cccadd277fcb888636c21a8",
+    "text": "相手への影響や物事の難しさを十分に考えず、あまりに単純に受け止めるさま。",
+    "examples": [
+      "準備の大変さも知らずに「明日にはできる」と言うのは、少し無邪気すぎる。"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1546670,
+    "sense": 1,
+    "targetHash": "033665ff8ac7538c650d7f4d66a342375edcc7e0007bced536781d9ab22aff86",
+    "text": "ある結果が生じるうえで、重要な働きをした条件や事情。",
+    "examples": [
+      "利用者が増えた要因を調べるため、料金の変更と広告の効果を分けて分析した。"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1584340,
+    "sense": 1,
+    "targetHash": "fa30038a5f67262f01130cdb245837dd5e03a9a95ac30faea6bd4e52c98e8a98",
+    "text": "土や雪、物などに覆われて、その下に入り、姿が見えにくくなる。",
+    "examples": [
+      "一晩で積もった雪に、玄関前の小さな植木鉢が埋まっていた。"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1584340,
+    "sense": 2,
+    "targetHash": "96230b80dae6f63456fc2f33b759fa07f6d3c97759657fc41649c463931b5bc2",
+    "text": "ある場所に人や物が集まり、その場所がいっぱいになる。",
+    "examples": [
+      "開場から十分ほどで、広場は祭りを見に来た人たちで埋まった。"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1584340,
+    "sense": 4,
+    "targetHash": "54079e4923445366783c6e6f4123c003cbff9fbb7b4c215f92345f63de161df0",
+    "text": "空いていた場所や時間、欠けていた項目などに、必要な人や物、予定が入る。",
+    "examples": [
+      "来月の面談の予約枠は、受付開始から二日で全部埋まった。"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1605340,
+    "sense": 1,
+    "targetHash": "1485caabde830f1b5d0602973c39508beabe76f439edd175f92d73069e85659c",
+    "text": "種類の違ういろいろな物事や人を、まとめて指す言い方。",
+    "examples": [
+      "引っ越しの前に、住所変更など諸々の手続きを済ませた。"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1606110,
+    "sense": 1,
+    "targetHash": "72449f24a3857dc46a5d55f4d73b9f02eb42bd3d4e5a3385541d3264c59426a0",
+    "text": "壁や人などに体を傾け、そこを支えにする。",
+    "examples": [
+      "駅のベンチが満席だったので、柱に寄りかかって電車を待った。"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1606110,
+    "sense": 2,
+    "targetHash": "93da1a995fb39da7a6a75a56a778c1f6cc5875a27e92d0c14056cd72d2408dc9",
+    "text": "人の力や特定の条件を支えとして、それに頼って物事を進める。",
+    "examples": [
+      "一人の経験だけに寄りかかっていては、担当者が変わるたびに仕事が止まってしまう。"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
   }
 ]

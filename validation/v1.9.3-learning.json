@@ -1,0 +1,245 @@
+{
+  "version": "1.9.3",
+  "date": "2026-12-09",
+  "timezone": "Asia/Tokyo",
+  "status": "implementation_validated_pending_release_ci",
+  "scope": {
+    "publicCoursePriorityWords": 30,
+    "userRequestedExistingWord": "構える",
+    "entries": 31,
+    "newJapaneseSupplements": 47,
+    "retainedJapaneseSupplements": 7,
+    "totalJapaneseSupplements": 54,
+    "learningNotes": 54,
+    "bilingualExamples": 52,
+    "collocations": 108,
+    "humanReviewed": 0,
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  "content": {
+    "originalRecordsPreserved": true,
+    "senseIdsRenumbered": false,
+    "courseContentChanged": false,
+    "automaticLessonAlignment": false,
+    "unsupportedHandCountLessonMapping": "deferred; dictionary chess/go sense retains its domain and reading",
+    "registrySha256": {
+      "japanese-supplements.json": "204fb805c84ab1eb8c04bcace61b74abbb5b1618e79850de1e35b1f1b874b62e",
+      "japanese-learning.json": "2047783249d8ba2f3f982ed75d0a400125aa7801c17f612861ee45b0cdb988ee"
+    }
+  },
+  "batch": {
+    "batchId": "v192-public-n1-001",
+    "frozenItems": 60,
+    "frozenEntries": 30,
+    "drafted": 47,
+    "deferred": 13,
+    "pending": 0,
+    "humanApprovals": 0,
+    "decisionsAtomic": true,
+    "originalPendingBatchPreserved": true,
+    "batchHash": "ce4f09921f709ed9cca9820cd914a2f60734251be7a2d7f0dd86e21a48f83fff",
+    "fullContextsAndHtmlCommitted": false
+  },
+  "local": {
+    "pythonTests": 343,
+    "pythonSkipped": 0,
+    "webTests": 114,
+    "typecheck": "passed",
+    "sdkCrossRuntime": "passed: 31 entries / 54 notes, 54 target and parent hashes, 52 ordered translations",
+    "sourceAndLearningIndependentAudits": "passed",
+    "browser": "requires CI; local bundled browser absent and normal CDN download unavailable; no local execution success claimed",
+    "build": "passed",
+    "localCatalogApi": {
+      "entriesChecked": 31,
+      "notesChecked": 54,
+      "advertisedCapability": 1,
+      "missingStatus": "missing",
+      "legacyFieldsUnchanged": true,
+      "scope": "Actual Catalog --japanese-catalog initialization and detail path after full seal/snapshot/layer validation."
+    }
+  },
+  "localProduction": {
+    "type": "complete production entry point with pinned historical source pair",
+    "version": "ee2f456c7aebc34b245f",
+    "snapshot": "18bcfffb78a3d3d00b2d54280aa9569bceb712dd251e4cf1b0214f03c392df66",
+    "producer": "cf3192491e27deb00d3154115391ad478c263b786af0eace0b95e684811510b9",
+    "files": 3039,
+    "bytes": 541960752,
+    "entries": 219427,
+    "japaneseEntries": 68092,
+    "japaneseDefinitions": 254005,
+    "japaneseCandidates": 62537,
+    "japaneseSupplements": 54,
+    "japaneseReviewed": 0,
+    "japaneseLearningEntries": 31,
+    "japaneseLearningNotes": 54,
+    "seal": "passed",
+    "layerCacheReuse": {
+      "master": true,
+      "examples": true,
+      "chinese": true
+    },
+    "exportCacheReuse": false,
+    "manifestSha256": "82c2425f5d66c3a38eb5c676c5e8b0c97f0d22abd0ae6ee015b1d849c520e8da",
+    "inventorySha256": "25596b56e412b50983db11081e378f2ea2f18a98ffc67337b883bb2f1199e513"
+  },
+  "compatibility": [
+    "Legacy entries and reference identity remain unchanged",
+    "Japanese v1 schema and attribution remain unchanged",
+    "SDK 1.2 learning access requires explicit Japanese and learning opt-in",
+    "No learning request for default callers or an older manifest",
+    "Learning failure retains successful core and Japanese data",
+    "Consumers filter actual pair and supported sense before display",
+    "AI and synthetic evaluation strata remain separate from human judgments"
+  ],
+  "release": {
+    "pr": "pending",
+    "fullSourceCI": "pending",
+    "coreDeployment": "pending",
+    "n1Deployment": "pending",
+    "itDeployment": "pending",
+    "onlineVerification": "pending"
+  },
+  "independentAudit": {
+    "source": {
+      "file_count": 258,
+      "bytes": 139497734,
+      "files_sha256": "de8b05acf507e5b2858f2c849250bfd62ce590001a87adb0366f3d1edbea2fee",
+      "counts": {
+        "entry": 68092,
+        "definition": 254005,
+        "candidate": 62537,
+        "supplement": 54,
+        "reviewed": 0
+      },
+      "core_entries_checked": 219427,
+      "source_records_checked": 150123,
+      "source_records_sha256": "72763ba9ed7b268fad8a8273912a4c8bcd7d4e2a2a2252061692afa917fdee3c",
+      "credits_sha256": "fbdcbb1041e14303f8b94da30dababca17d412721a4c3391e8a4e25fee31841f",
+      "editorial_registry": {
+        "bytes": 22586,
+        "sha256": "204fb805c84ab1eb8c04bcace61b74abbb5b1618e79850de1e35b1f1b874b62e"
+      },
+      "raw_source_provenance_sha256": "99992de26dd0edcbc3660d4a172c68893be6bf0092e9c60d333915a6fa091826"
+    },
+    "learning": {
+      "file_count": 1,
+      "bytes": 63182,
+      "file_sha256": "c5eb1ff4d9ff151d3f5e5f2a08ef152bba0aaae042298365da15f50f06fe3f9e",
+      "files_sha256": "8d154f0748509920a6c9cf21950621c7f7d9db5707b8934a0397b62043e83c79",
+      "counts": {
+        "entry": 31,
+        "note": 54,
+        "collocation": 108,
+        "exampleTranslation": 52,
+        "reviewed": 0
+      },
+      "registry": {
+        "bytes": 76357,
+        "sha256": "2047783249d8ba2f3f982ed75d0a400125aa7801c17f612861ee45b0cdb988ee"
+      },
+      "parent_editorial_registry": {
+        "bytes": 22586,
+        "sha256": "204fb805c84ab1eb8c04bcace61b74abbb5b1618e79850de1e35b1f1b874b62e"
+      },
+      "dependency_file_count": 55,
+      "dependency_files_sha256": "14c4ea33c4dea84ac8d8e5a0e204669314aaf34518981ba1e10bf9e69d427ec3",
+      "project_credit_sha256": "de202fa400c2e67628dab798037aa2ee25b12cdc57dd7754356cf8a60479e568",
+      "definition_bindings_sha256": "965f6f0fb833e65392216ec232c45cae4ed2efb8eda729420ae265404a6fb0fc",
+      "scope": "Exact project-authored registry text; independent JMdict target and Japanese editorial fingerprints; actual pair restrictions and complete ordered example translations; AI-assisted, human-reviewed count zero."
+    }
+  },
+  "sdk": {
+    "sourceCommit": "7a8587e6715283f7b9f96e8e9104b53fc7a7e238",
+    "version": "1.2.0",
+    "files": {
+      "client.mjs": {
+        "sha256": "643bce7790fb4d6c89a4b215be25fed721269f67eff68102572ff3105a4fde84",
+        "gitBlob": "37c7282b81fda75dbd5a9fa9c5c92460666ae970"
+      },
+      "client.d.mts": {
+        "sha256": "e07db8bba1b4076e58a5693b57cd9963ba2c25ee778e1ced00b4bf37449ba6bc",
+        "gitBlob": "a68e1f19ff34e41b2ea0b12d98b76cc0fec98bc5"
+      }
+    },
+    "result": {
+      "entries": 31,
+      "notes": 54,
+      "verifiedTargetHashes": 54,
+      "verifiedParentHashes": 54,
+      "exampleTranslations": 52,
+      "statuses": {
+        "japanese": {
+          "available": 31
+        },
+        "learning": {
+          "available": 31
+        }
+      },
+      "humanReviewed": 0,
+      "coreIdentityUnchanged": true
+    },
+    "requests": {
+      "total": 67,
+      "byKind": {
+        "manifest.json": 1,
+        "catalog-integrity.json": 1,
+        "entries": 31,
+        "japanese/index.json": 1,
+        "japanese/sources.json": 1,
+        "japanese/entries": 31,
+        "japanese-learning.json": 1
+      },
+      "defaultRequests": 3,
+      "defaultLearningRequests": 0,
+      "japaneseOnlyAdditional": 3,
+      "japaneseOnlyLearningRequests": 0,
+      "learningFileRequests": 1
+    },
+    "legacy": {
+      "version": "bfb0f1beb92031841665",
+      "japaneseStatus": "available",
+      "japaneseLearningStatus": "unsupported",
+      "requests": 6,
+      "learningRequests": 0
+    }
+  },
+  "previousLocalBuild": {
+    "version": "203d01d7796da6b1cef4",
+    "producer": "ea131bbd7045af793970199f1a5ac6be6f5d14a806e372996060e5955e611610",
+    "legacyByteComparison": {
+      "schema": 1,
+      "baselineVersion": "bfb0f1beb92031841665",
+      "candidateVersion": "203d01d7796da6b1cef4",
+      "snapshot": "18bcfffb78a3d3d00b2d54280aa9569bceb712dd251e4cf1b0214f03c392df66",
+      "comparedFiles": 2779,
+      "candidateFilesInScope": 2779,
+      "equivalent": true,
+      "different": [],
+      "scope": "Exact sealed file bytes for every existing core entry/index/Chinese/paging file after version-prefix normalization. Manifest and separately audited Japanese/learning extensions are excluded; this is not the nine-build CI comparison.",
+      "filesSha256": "b9f0024757703b3ba21d303672f1ceb0e8aa7e4ab50003fcd39df00accace512"
+    },
+    "reviewEvaluation": {
+      "fixtureHash": "8cd9a2a2c7fcea61410538694160482f4aaa20eaffc8996a93fa7af46b59bddc",
+      "contractPassed": true,
+      "syntheticCasesPassed": 29,
+      "publicAiCases": 28,
+      "truePositive": 18,
+      "falsePositive": 2,
+      "falseNegative": 8,
+      "forcedAssignments": 0,
+      "humanGoldCases": 0,
+      "resultSha256": "c0982953307f2b2fee4b37e95113ee67b954a0cb6af4564c4bc214a96ccf7ca9",
+      "provenance": "Public cases are AI assessed, not human gold or a population accuracy estimate."
+    },
+    "note": "Pre-local-API-fix evidence retained with its original identity. Final full-source/cache equivalence and evaluation are rechecked by CI."
+  },
+  "localEvidenceSha256": {
+    "v193-final-production-build.json": "459820d3b0c85839a75a0a2748dfa62f095aad601aa3a76e9724357ec5cb86c3",
+    "v193-final-backend-validation.json": "e40bce772bc7bff88620f48e03eebfa8ef15d1089c76511774138225f07898ee",
+    "v193-final-sdk-learning-check.json": "de40c3d11b1ab395b211a38eb51b47e7836532dfe8415ba4ac180d904d22a174",
+    "v193-final-local-api.json": "9ec88114fa395130586d9a61484d0fee197d3fd91b336b99ebacb6faf0b0f380",
+    "v193-final-python-tests.log": "227eca337502bcccd7a8b5a8753925276a94ef5909f0bd859e80cf04f739fe33"
+  }
+}
