@@ -2,7 +2,7 @@
   "name": "comprehensive-japanese-jlpt-vocabulary",
   "private": true,
   "type": "module",
-  "version": "1.8.9",
+  "version": "1.9.0",
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",

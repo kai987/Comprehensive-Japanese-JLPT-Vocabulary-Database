@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "verifiedAt": "2026-12-09",
+  "files": [
+    {
+      "id": "wordnet",
+      "filename": "wordnet-2.1.tar.xz",
+      "version": "2.1",
+      "url": "https://github.com/bond-lab/wnja/releases/download/v2.1/wnja-2.1.tar.xz",
+      "bytes": 4563920,
+      "sha256": "e6f141db243a78c729f5ef29a0dd2bdf434087dae170ad49b01034f19d9ff584",
+      "xmlMember": "wnja/wnja-2.1.xml",
+      "xmlBytes": 48952279,
+      "licenseMember": "wnja/LICENSE"
+    },
+    {
+      "id": "wordnet_english",
+      "filename": "omw-en-2.0.tar.xz",
+      "version": "2.0",
+      "url": "https://github.com/omwn/omw-data/releases/download/v2.0/omw-en-2.0.tar.xz",
+      "bytes": 11288332,
+      "sha256": "0e09dfb7f096bc3f10b9de68ffecf13839fa22ae46fd9b227cec890d204ca1dc",
+      "xmlMember": "omw-en/omw-en.xml",
+      "xmlBytes": 115222150,
+      "licenseMember": "omw-en/LICENSE"
+    },
+    {
+      "id": "verb_handbook",
+      "filename": "handbook-xml.zip",
+      "version": "2023-12-04",
+      "url": "https://repository.ninjal.ac.jp/record/2000145/files/xml.zip",
+      "bytes": 2469130,
+      "sha256": "0de03462b7ec86d3e934c70931172cd69b107cb8e42394afefff28a50130d4d9",
+      "readmeUrl": "https://repository.ninjal.ac.jp/record/2000145/files/readme_ja.txt",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "xmlMembers": 190
+    }
+  ]
+}

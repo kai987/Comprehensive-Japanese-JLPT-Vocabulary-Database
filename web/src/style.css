@@ -6,3 +6,17 @@
 @media(max-width:760px){main{padding:12px 12px 32px}.masthead{align-items:flex-start;gap:9px;flex-wrap:wrap;padding:6px 0 14px}.brand-mark{width:42px;height:42px;font-size:23px;border-radius:9px}.brand{gap:10px}.masthead h1{font-size:25px}.masthead p{font-size:12px}.header-tools{width:100%;flex-direction:row;align-items:center;justify-content:space-between;flex-wrap:wrap}.overview{margin:12px 0}.summary-stats{gap:12px;font-size:11px}.summary-stats strong{font-size:13px}.searchbox{padding:12px}.searchbox form{grid-template-columns:1fr 1fr}.searchbox form label:first-child{grid-column:1/-1}.layout{grid-template-columns:1fr;gap:12px}.filter-body{grid-template-columns:1fr 1fr;gap:12px}.filter-body .kana-index{grid-column:1/-1}.kana-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 10px}.kana-key{min-height:36px;font-size:16px}.kana-other{font-size:12px}.results{position:static;max-height:55vh;scroll-margin:12px}.detail{min-height:280px}.empty{margin:32px auto}.mobile-back{display:block;margin-bottom:10px}.entryhead h2{font-size:32px}.filter-group .muted{font-size:11px}.pos-chip{min-height:44px}.metrics strong{font-size:20px}.flash{padding:14px}.ratings{grid-template-columns:repeat(2,minmax(0,1fr))}.backup input{max-width:100%}}
 @media(max-width:360px){.filter-body{grid-template-columns:1fr}.kana-grid{grid-template-columns:1fr}.searchbox form{grid-template-columns:1fr}.summary-stats{gap:8px}}
 
+
+/* Japanese definitions retain source and review context alongside the text. */
+.definition-toolbar{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin:1.4rem 0 1rem}
+.language-buttons{display:flex;gap:.4rem;flex-wrap:wrap}
+.language-buttons button{padding:.5rem .8rem;background:var(--surface);color:inherit;border:1px solid var(--line);border-radius:.5rem}
+.language-buttons button[aria-pressed="true"]{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.ja-definition{font-size:1.06rem;line-height:1.85;font-weight:550;overflow-wrap:anywhere}
+.japanese-definition{margin:.7rem 0 1rem}
+.japanese-definition small,.japanese-reference>small{display:block;line-height:1.7;color:var(--muted)}
+.japanese-reference{border-left:3px solid var(--example-line);padding:.1rem 0 .5rem 1rem;margin:1rem 0}
+.japanese-attribution{margin:1.3rem 0}
+.japanese-attribution pre{font-size:.75rem;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere;max-height:18rem;overflow:auto}
+.original-definition{margin:.7rem 0;color:var(--muted)}
+.original-definition summary,.example summary{cursor:pointer;font-size:.8rem}

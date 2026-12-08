@@ -1,0 +1,75 @@
+[
+  {
+    "id": 1279700,
+    "sense": 1,
+    "targetHash": "4af5e7ad37039787c9907b04479807054e919d92b0cab7ee7babde5842a13112",
+    "text": "住まいや店などを設け、そこを生活や活動の拠点にする。",
+    "examples": [
+      "駅の近くに小さな店を構えた。"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1279700,
+    "sense": 2,
+    "targetHash": "ca39b1efcafa309a34fc18cdf384f5f7419ba6e1015aa216fa6d20062f72ef58",
+    "text": "すぐに使ったり対応したりできるように、道具を持ち、必要な物をあらかじめ用意する。",
+    "examples": [
+      "鳥が飛び立つ瞬間を撮ろうと、カメラを構えた。"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1279700,
+    "sense": 3,
+    "targetHash": "eb8246245d0f1875e4f93457749318983d1e77f814d896e2a284421b14cf974b",
+    "text": "動作や相手の出方に備えて、体を一定の姿勢に整える。",
+    "examples": [
+      "選手は膝を軽く曲げて構えた。"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1279700,
+    "sense": 4,
+    "targetHash": "b8e6c51de9fc71620c60241296381f75fc18577964d391ff7973c2bb47f65fb7",
+    "text": "ある態度や気持ちを外に示すように振る舞う。",
+    "examples": [
+      "何が起きても大きく構えていればよい。"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1279700,
+    "sense": 5,
+    "targetHash": "8c3525bf49e144c017fea80d4edf72c8da75403ad9587a336cf5058c0ac1ac2d",
+    "text": "相手や状況を意識しすぎて、自然に振る舞えず、身構えた態度になる。",
+    "examples": [
+      "そんなに構えず、普段どおりに話してください。"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1279700,
+    "sense": 6,
+    "targetHash": "738cb13c928b1149a2d8f0291682f2ffb5603bd0f7282b5a9c1ee6c244d5ae99",
+    "text": "相手を欺いたり自分に都合よく見せたりするために、事実でない話や理由などを作る。",
+    "examples": [],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1279700,
+    "sense": 7,
+    "targetHash": "9b10776f85b94f9fce16f91f3048b75daba9b15367d28746b52b50fa38ab723f",
+    "text": "目的を実現するための計画や手段を考え、たくらむ。",
+    "examples": [],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  }
+]

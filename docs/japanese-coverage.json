@@ -1,0 +1,3153 @@
+{
+  "schema": 1,
+  "algorithm": "wordnet-2.1-coverage-baseline-v1",
+  "script_sha256": "64537b5d8e2ef5fa3293fee1fbac21f228e4bd9758835d09e33d59994688ba16",
+  "sample_sha256": "8167e41358c0ee2b40afb78fb61a845d98ae3118cf770528a100b62558e1c36c",
+  "sample_rows": 579,
+  "source": {
+    "archive_sha256": "e6f141db243a78c729f5ef29a0dd2bdf434087dae170ad49b01034f19d9ff584",
+    "archive_bytes": 4563920,
+    "xml_member": "wnja/wnja-2.1.xml",
+    "xml_bytes": 48952279,
+    "xml_sha256": "0e08760cd3fd82ac583b846d210a7db25282378af28e8d6c1612aaac51139919",
+    "lexicon": {
+      "id": "wnja",
+      "label": "Japanese Wordnet",
+      "language": "ja",
+      "email": "jwordnet@gmail.com",
+      "license": "wordnet",
+      "version": "2.1",
+      "url": "https://bond-lab.github.io/wnja/",
+      "citation": "Hitoshi Isahara, Francis Bond, Kiyotaka Uchimoto, Masao Utiyama and Kyoko Kanzaki, Development of Japanese WordNet. In LREC-2008, Marrakech."
+    },
+    "counts": {
+      "definition_nodes": 67509,
+      "empty_definition_nodes": 0,
+      "empty_example_nodes": 0,
+      "example_nodes": 35359,
+      "ja_example_nodes": 35359,
+      "lexical_entries": 90706,
+      "lexical_entries_with_ja_definition": 90169,
+      "lexical_entries_with_ja_definition_and_examples": 39844,
+      "lexical_entries_with_reading_and_ja_definition": 89197,
+      "lexical_entries_without_explicit_reading": 1202,
+      "sense_links": 148703,
+      "sense_links_with_confidence_score": 26027,
+      "synsets": 67509,
+      "synsets_with_ja_definition": 67064,
+      "synsets_with_ja_examples": 22131,
+      "synsets_without_ja_definition": 445,
+      "unresolved_sense_links": 0
+    },
+    "form_scripts": {
+      "hira": 89261,
+      "kana": 89188,
+      "unspecified": 82851
+    },
+    "definition_languages": {
+      "en": 445,
+      "ja": 67064
+    },
+    "example_languages": {
+      "ja": 35359
+    }
+  },
+  "method": {
+    "normalization": "NFKC; trim outer whitespace; katakana U+30A1..U+30F6 to hiragana; case/qualifiers retained",
+    "forms": "Exact normalized Lemma/Form writtenForm values supplied by one source LexicalEntry",
+    "readings": "Only Lemma/Form writtenForm with explicit script=hira or script=kana, within the same LexicalEntry",
+    "japanese_text": "Non-empty Definition/Example language=ja, explicit language overrides inherited Lexicon language",
+    "uniqueness": "LexicalEntry uniqueness and distinct Synset count are separate; neither establishes exam/JMdict sense alignment",
+    "examples": "Synset-level source examples; not proof that every example uses the queried lexeme",
+    "form_only": "Independent upper bound that ignores reading; never added to strict pair coverage",
+    "pos": "Grouped by fixed sample primary_pos; source POS is preserved but no cross-taxonomy POS filtering is applied",
+    "scope": "Source candidate availability, not verified exam meaning; fixed sample is incomplete; no guessing/morphological expansion"
+  },
+  "groups": {
+    "A": {
+      "form_reading": {
+        "total": 514,
+        "entry_match": 434,
+        "unique_entry": 283,
+        "multiple_entries": 151,
+        "ja_definition": 434,
+        "unique_entry_with_ja_definition": 283,
+        "multiple_entries_with_ja_definition": 151,
+        "single_synset_with_ja_definition": 89,
+        "multiple_synsets_with_ja_definition": 345,
+        "ja_example": 400,
+        "entry_match_without_ja_definition": 0,
+        "ja_definition_percent": 84.4358,
+        "ja_example_percent": 77.821
+      },
+      "form_only_upper_bound": {
+        "total": 514,
+        "entry_match": 439,
+        "unique_entry": 278,
+        "multiple_entries": 161,
+        "ja_definition": 438,
+        "unique_entry_with_ja_definition": 277,
+        "multiple_entries_with_ja_definition": 161,
+        "single_synset_with_ja_definition": 92,
+        "multiple_synsets_with_ja_definition": 346,
+        "ja_example": 404,
+        "entry_match_without_ja_definition": 1,
+        "ja_definition_percent": 85.214,
+        "ja_example_percent": 78.5992
+      }
+    },
+    "B": {
+      "form_reading": {
+        "total": 524,
+        "entry_match": 443,
+        "unique_entry": 290,
+        "multiple_entries": 153,
+        "ja_definition": 443,
+        "unique_entry_with_ja_definition": 290,
+        "multiple_entries_with_ja_definition": 153,
+        "single_synset_with_ja_definition": 89,
+        "multiple_synsets_with_ja_definition": 354,
+        "ja_example": 409,
+        "entry_match_without_ja_definition": 0,
+        "ja_definition_percent": 84.542,
+        "ja_example_percent": 78.0534
+      },
+      "form_only_upper_bound": {
+        "total": 524,
+        "entry_match": 448,
+        "unique_entry": 285,
+        "multiple_entries": 163,
+        "ja_definition": 447,
+        "unique_entry_with_ja_definition": 284,
+        "multiple_entries_with_ja_definition": 163,
+        "single_synset_with_ja_definition": 92,
+        "multiple_synsets_with_ja_definition": 355,
+        "ja_example": 413,
+        "entry_match_without_ja_definition": 1,
+        "ja_definition_percent": 85.3053,
+        "ja_example_percent": 78.8168
+      }
+    },
+    "C": {
+      "form_reading": {
+        "total": 579,
+        "entry_match": 493,
+        "unique_entry": 325,
+        "multiple_entries": 168,
+        "ja_definition": 493,
+        "unique_entry_with_ja_definition": 325,
+        "multiple_entries_with_ja_definition": 168,
+        "single_synset_with_ja_definition": 95,
+        "multiple_synsets_with_ja_definition": 398,
+        "ja_example": 459,
+        "entry_match_without_ja_definition": 0,
+        "ja_definition_percent": 85.1468,
+        "ja_example_percent": 79.2746
+      },
+      "form_only_upper_bound": {
+        "total": 579,
+        "entry_match": 498,
+        "unique_entry": 318,
+        "multiple_entries": 180,
+        "ja_definition": 497,
+        "unique_entry_with_ja_definition": 317,
+        "multiple_entries_with_ja_definition": 180,
+        "single_synset_with_ja_definition": 98,
+        "multiple_synsets_with_ja_definition": 399,
+        "ja_example": 463,
+        "entry_match_without_ja_definition": 1,
+        "ja_definition_percent": 85.8377,
+        "ja_example_percent": 79.9655
+      }
+    }
+  },
+  "by_sample_primary_pos": {
+    "A": {
+      "い形容词": {
+        "form_reading": {
+          "total": 29,
+          "entry_match": 25,
+          "unique_entry": 23,
+          "multiple_entries": 2,
+          "ja_definition": 25,
+          "unique_entry_with_ja_definition": 23,
+          "multiple_entries_with_ja_definition": 2,
+          "single_synset_with_ja_definition": 6,
+          "multiple_synsets_with_ja_definition": 19,
+          "ja_example": 25,
+          "entry_match_without_ja_definition": 0,
+          "ja_definition_percent": 86.2069,
+          "ja_example_percent": 86.2069
+        },
+        "form_only_upper_bound": {
+          "total": 29,
+          "entry_match": 25,
+          "unique_entry": 19,
+          "multiple_entries": 6,
+          "ja_definition": 25,
+          "unique_entry_with_ja_definition": 19,
+          "multiple_entries_with_ja_definition": 6,
+          "single_synset_with_ja_definition": 6,
+          "multiple_synsets_with_ja_definition": 19,
+          "ja_example": 25,
+          "entry_match_without_ja_definition": 0,
+          "ja_definition_percent": 86.2069,
+          "ja_example_percent": 86.2069
+        }
+      },
+      "な形容词": {
+        "form_reading": {
+          "total": 81,
+          "entry_match": 75,
+          "unique_entry": 40,
+          "multiple_entries": 35,
+          "ja_definition": 75,
+          "unique_entry_with_ja_definition": 40,
+          "multiple_entries_with_ja_definition": 35,
+          "single_synset_with_ja_definition": 11,
+          "multiple_synsets_with_ja_definition": 64,
+          "ja_example": 70,
+          "entry_match_without_ja_definition": 0,
+          "ja_definition_percent": 92.5926,
+          "ja_example_percent": 86.4198
+        },
+        "form_only_upper_bound": {
+          "total": 81,
+          "entry_match": 76,
+          "unique_entry": 41,
+          "multiple_entries": 35,
+          "ja_definition": 76,
+          "unique_entry_with_ja_definition": 41,
+          "multiple_entries_with_ja_definition": 35,
+          "single_synset_with_ja_definition": 12,
+          "multiple_synsets_with_ja_definition": 64,
+          "ja_example": 71,
+          "entry_match_without_ja_definition": 0,
+          "ja_definition_percent": 93.8272,
+          "ja_example_percent": 87.6543
+        }
+      },
+      "ト・タル": {
+        "form_reading": {
+          "total": 3,
+          "entry_match": 1,
+          "unique_entry": 1,
+          "multiple_entries": 0,
+          "ja_definition": 1,
+          "unique_entry_with_ja_definition": 1,
+          "multiple_entries_with_ja_definition": 0,
+          "single_synset_with_ja_definition": 1,
+          "multiple_synsets_with_ja_definition": 0,
+          "ja_example": 1,
+          "entry_match_without_ja_definition": 0,
+          "ja_definition_percent": 33.3333,
+          "ja_example_percent": 33.3333
+        },
+        "form_only_upper_bound": {
+          "total": 3,
+          "entry_match": 1,
+          "unique_entry": 1,
+          "multiple_entries": 0,
+          "ja_definition": 1,
+          "unique_entry_with_ja_definition": 1,
+          "multiple_entries_with_ja_definition": 0,
+          "single_synset_with_ja_definition": 1,
+          "multiple_synsets_with_ja_definition": 0,
+          "ja_example": 1,
+          "entry_match_without_ja_definition": 0,
+          "ja_definition_percent": 33.3333,
+          "ja_example_percent": 33.3333
+        }
+      },
+      "其他": {
+        "form_reading": {
+          "total": 1,
+          "entry_match": 0,
+          "unique_entry": 0,
+          "multiple_entries": 0,
+          "ja_definition": 0,
+          "unique_entry_with_ja_definition": 0,
+          "multiple_entries_with_ja_definition": 0,
+          "single_synset_with_ja_definition": 0,
+          "multiple_synsets_with_ja_definition": 0,
+          "ja_example": 0,
+          "entry_match_without_ja_definition": 0,
+          "ja_definition_percent": 0.0,
+          "ja_example_percent": 0.0
+        },
+        "form_only_upper_bound": {
+          "total": 1,
+          "entry_match": 0,
+          "unique_entry": 0,
+          "multiple_entries": 0,
+          "ja_definition": 0,
+          "unique_entry_with_ja_definition": 0,
+          "multiple_entries_with_ja_definition": 0,
+          "single_synset_with_ja_definition": 0,
+          "multiple_synsets_with_ja_definition": 0,
+          "ja_example": 0,
+          "entry_match_without_ja_definition": 0,
+          "ja_definition_percent": 0.0,
+          "ja_example_percent": 0.0
+        }
+      },
+      "副词": {
+        "form_reading": {
+          "total": 34,
+          "entry_match": 27,
+          "unique_entry": 24,
+          "multiple_entries": 3,
+          "ja_definition": 27,
+          "unique_entry_with_ja_definition": 24,
+          "multiple_entries_with_ja_definition": 3,
+          "single_synset_with_ja_definition": 7,
+          "multiple_synsets_with_ja_definition": 20,
+          "ja_example": 25,
+          "entry_match_without_ja_definition": 0,
+          "ja_definition_percent": 79.4118,
+          "ja_example_percent": 73.5294
+        },
+        "form_only_upper_bound": {
+          "total": 34,
+          "entry_match": 27,
+          "unique_entry": 22,
+          "multiple_entries": 5,
+          "ja_definition": 27,
+          "unique_entry_with_ja_definition": 22,
+          "multiple_entries_with_ja_definition": 5,
+          "single_synset_with_ja_definition": 7,
+          "multiple_synsets_with_ja_definition": 20,
+          "ja_example": 25,
+          "entry_match_without_ja_definition": 0,
+          "ja_definition_percent": 79.4118,
+          "ja_example_percent": 73.5294
+        }
+      },
+      "动词": {
+        "form_reading": {
+          "total": 101,
+          "entry_match": 80,
+          "unique_entry": 76,
+          "multiple_entries": 4,
+          "ja_definition": 80,
+          "unique_entry_with_ja_definition": 76,
+          "multiple_entries_with_ja_definition": 4,
+          "single_synset_with_ja_definition": 25,
+          "multiple_synsets_with_ja_definition": 55,
+          "ja_example": 76,
+          "entry_match_without_ja_definition": 0,
+          "ja_definition_percent": 79.2079,
+          "ja_example_percent": 75.2475
+        },
+        "form_only_upper_bound": {
+          "total": 101,
+          "entry_match": 82,
+          "unique_entry": 76,
+          "multiple_entries": 6,
+          "ja_definition": 82,
+          "unique_entry_with_ja_definition": 76,
+          "multiple_entries_with_ja_definition": 6,
+          "single_synset_with_ja_definition": 27,
+          "multiple_synsets_with_ja_definition": 55,
+          "ja_example": 78,
+          "entry_match_without_ja_definition": 0,
+          "ja_definition_percent": 81.1881,
+          "ja_example_percent": 77.2277
+        }
+      },
+      "名词": {
+        "form_reading": {
+          "total": 255,
+          "entry_match": 218,
+          "unique_entry": 113,
+          "multiple_entries": 105,
+          "ja_definition": 218,
+          "unique_entry_with_ja_definition": 113,
+          "multiple_entries_with_ja_definition": 105,
+          "single_synset_with_ja_definition": 36,
+          "multiple_synsets_with_ja_definition": 182,
+          "ja_example": 196,
+          "entry_match_without_ja_definition": 0,
+          "ja_definition_percent": 85.4902,
+          "ja_example_percent": 76.8627
+        },
+        "form_only_upper_bound": {
+          "total": 255,
+          "entry_match": 220,
+          "unique_entry": 113,
+          "multiple_entries": 107,
+          "ja_definition": 219,
+          "unique_entry_with_ja_definition": 112,
+          "multiple_entries_with_ja_definition": 107,
+          "single_synset_with_ja_definition": 36,
+          "multiple_synsets_with_ja_definition": 183,
+          "ja_example": 197,
+          "entry_match_without_ja_definition": 1,
+          "ja_definition_percent": 85.8824,
+          "ja_example_percent": 77.2549
+        }
+      },
+      "惯用表达": {
+        "form_reading": {
+          "total": 3,
+          "entry_match": 1,
+          "unique_entry": 0,
+          "multiple_entries": 1,
+          "ja_definition": 1,
+          "unique_entry_with_ja_definition": 0,
+          "multiple_entries_with_ja_definition": 1,
+          "single_synset_with_ja_definition": 0,
+          "multiple_synsets_with_ja_definition": 1,
+          "ja_example": 1,
+          "entry_match_without_ja_definition": 0,
+          "ja_definition_percent": 33.3333,
+          "ja_example_percent": 33.3333
+        },
+        "form_only_upper_bound": {
+          "total": 3,
+          "entry_match": 1,
+          "unique_entry": 0,
+          "multiple_entries": 1,
+          "ja_definition": 1,
+          "unique_entry_with_ja_definition": 0,
+          "multiple_entries_with_ja_definition": 1,
+          "single_synset_with_ja_definition": 0,
+          "multiple_synsets_with_ja_definition": 1,
+          "ja_example": 1,
+          "entry_match_without_ja_definition": 0,
+          "ja_definition_percent": 33.3333,
+          "ja_example_percent": 33.3333
+        }
+      },
+      "拟声拟态词": {
+        "form_reading": {
+          "total": 7,
+          "entry_match": 7,
+          "unique_entry": 6,
+          "multiple_entries": 1,
+          "ja_definition": 7,
+          "unique_entry_with_ja_definition": 6,
+          "multiple_entries_with_ja_definition": 1,
+          "single_synset_with_ja_definition": 3,
+          "multiple_synsets_with_ja_definition": 4,
+          "ja_example": 6,
+          "entry_match_without_ja_definition": 0,
+          "ja_definition_percent": 100.0,
+          "ja_example_percent": 85.7143
+        },
+        "form_only_upper_bound": {
+          "total": 7,
+          "entry_match": 7,
+          "unique_entry": 6,
+          "multiple_entries": 1,
+          "ja_definition": 7,
+          "unique_entry_with_ja_definition": 6,
+          "multiple_entries_with_ja_definition": 1,
+          "single_synset_with_ja_definition": 3,
+          "multiple_synsets_with_ja_definition": 4,
+          "ja_example": 6,
+          "entry_match_without_ja_definition": 0,
+          "ja_definition_percent": 100.0,
+          "ja_example_percent": 85.7143
+        }
+      }
+    },
+    "B": {
+      "い形容词": {
+        "form_reading": {
+          "total": 31,
+          "entry_match": 27,
+          "unique_entry": 25,
+          "multiple_entries": 2,
+          "ja_definition": 27,
+          "unique_entry_with_ja_definition": 25,
+          "multiple_entries_with_ja_definition": 2,
+          "single_synset_with_ja_definition": 6,
+          "multiple_synsets_with_ja_definition": 21,
+          "ja_example": 27,
+          "entry_match_without_ja_definition": 0,
+          "ja_definition_percent": 87.0968,
+          "ja_example_percent": 87.0968
+        },
+        "form_only_upper_bound": {
+          "total": 31,
+          "entry_match": 27,
+          "unique_entry": 21,
+          "multiple_entries": 6,
+          "ja_definition": 27,
+          "unique_entry_with_ja_definition": 21,
+          "multiple_entries_with_ja_definition": 6,
+          "single_synset_with_ja_definition": 6,
+          "multiple_synsets_with_ja_definition": 21,
+          "ja_example": 27,
+          "entry_match_without_ja_definition": 0,
+          "ja_definition_percent": 87.0968,
+          "ja_example_percent": 87.0968
+        }
+      },
+      "な形容词": {
+        "form_reading": {
+          "total": 83,
+          "entry_match": 77,
+          "unique_entry": 42,
+          "multiple_entries": 35,
+          "ja_definition": 77,
+          "unique_entry_with_ja_definition": 42,
+          "multiple_entries_with_ja_definition": 35,
+          "single_synset_with_ja_definition": 11,
+          "multiple_synsets_with_ja_definition": 66,
+          "ja_example": 72,
+          "entry_match_without_ja_definition": 0,
+          "ja_definition_percent": 92.7711,
+          "ja_example_percent": 86.747
+        },
+        "form_only_upper_bound": {
+          "total": 83,
+          "entry_match": 78,
+          "unique_entry": 43,
+          "multiple_entries": 35,
+          "ja_definition": 78,
+          "unique_entry_with_ja_definition": 43,
+          "multiple_entries_with_ja_definition": 35,
+          "single_synset_with_ja_definition": 12,
+          "multiple_synsets_with_ja_definition": 66,
+          "ja_example": 73,
+          "entry_match_without_ja_definition": 0,
+          "ja_definition_percent": 93.9759,
+          "ja_example_percent": 87.9518
+        }
+      },
+      "ト・タル": {
+        "form_reading": {
+          "total": 3,
+          "entry_match": 1,
+          "unique_entry": 1,
+          "multiple_entries": 0,
+          "ja_definition": 1,
+          "unique_entry_with_ja_definition": 1,
+          "multiple_entries_with_ja_definition": 0,
+          "single_synset_with_ja_definition": 1,
+          "multiple_synsets_with_ja_definition": 0,
+          "ja_example": 1,
+          "entry_match_without_ja_definition": 0,
+          "ja_definition_percent": 33.3333,
+          "ja_example_percent": 33.3333
+        },
+        "form_only_upper_bound": {
+          "total": 3,
+          "entry_match": 1,
+          "unique_entry": 1,
+          "multiple_entries": 0,
+          "ja_definition": 1,
+          "unique_entry_with_ja_definition": 1,
+          "multiple_entries_with_ja_definition": 0,
+          "single_synset_with_ja_definition": 1,
+          "multiple_synsets_with_ja_definition": 0,
+          "ja_example": 1,
+          "entry_match_without_ja_definition": 0,
+          "ja_definition_percent": 33.3333,
+          "ja_example_percent": 33.3333
+        }
+      },
+      "其他": {
+        "form_reading": {
+          "total": 1,
+          "entry_match": 0,
+          "unique_entry": 0,
+          "multiple_entries": 0,
+          "ja_definition": 0,
+          "unique_entry_with_ja_definition": 0,
+          "multiple_entries_with_ja_definition": 0,
+          "single_synset_with_ja_definition": 0,
+          "multiple_synsets_with_ja_definition": 0,
+          "ja_example": 0,
+          "entry_match_without_ja_definition": 0,
+          "ja_definition_percent": 0.0,
+          "ja_example_percent": 0.0
+        },
+        "form_only_upper_bound": {
+          "total": 1,
+          "entry_match": 0,
+          "unique_entry": 0,
+          "multiple_entries": 0,
+          "ja_definition": 0,
+          "unique_entry_with_ja_definition": 0,
+          "multiple_entries_with_ja_definition": 0,
+          "single_synset_with_ja_definition": 0,
+          "multiple_synsets_with_ja_definition": 0,
+          "ja_example": 0,
+          "entry_match_without_ja_definition": 0,
+          "ja_definition_percent": 0.0,
+          "ja_example_percent": 0.0
+        }
+      },
+      "副词": {
+        "form_reading": {
+          "total": 34,
+          "entry_match": 27,
+          "unique_entry": 24,
+          "multiple_entries": 3,
+          "ja_definition": 27,
+          "unique_entry_with_ja_definition": 24,
+          "multiple_entries_with_ja_definition": 3,
+          "single_synset_with_ja_definition": 7,
+          "multiple_synsets_with_ja_definition": 20,
+          "ja_example": 25,
+          "entry_match_without_ja_definition": 0,
+          "ja_definition_percent": 79.4118,
+          "ja_example_percent": 73.5294
+        },
+        "form_only_upper_bound": {
+          "total": 34,
+          "entry_match": 27,
+          "unique_entry": 22,
+          "multiple_entries": 5,
+          "ja_definition": 27,
+          "unique_entry_with_ja_definition": 22,
+          "multiple_entries_with_ja_definition": 5,
+          "single_synset_with_ja_definition": 7,
+          "multiple_synsets_with_ja_definition": 20,
+          "ja_example": 25,
+          "entry_match_without_ja_definition": 0,
+          "ja_definition_percent": 79.4118,
+          "ja_example_percent": 73.5294
+        }
+      },
+      "动词": {
+        "form_reading": {
+          "total": 101,
+          "entry_match": 80,
+          "unique_entry": 76,
+          "multiple_entries": 4,
+          "ja_definition": 80,
+          "unique_entry_with_ja_definition": 76,
+          "multiple_entries_with_ja_definition": 4,
+          "single_synset_with_ja_definition": 25,
+          "multiple_synsets_with_ja_definition": 55,
+          "ja_example": 76,
+          "entry_match_without_ja_definition": 0,
+          "ja_definition_percent": 79.2079,
+          "ja_example_percent": 75.2475
+        },
+        "form_only_upper_bound": {
+          "total": 101,
+          "entry_match": 82,
+          "unique_entry": 76,
+          "multiple_entries": 6,
+          "ja_definition": 82,
+          "unique_entry_with_ja_definition": 76,
+          "multiple_entries_with_ja_definition": 6,
+          "single_synset_with_ja_definition": 27,
+          "multiple_synsets_with_ja_definition": 55,
+          "ja_example": 78,
+          "entry_match_without_ja_definition": 0,
+          "ja_definition_percent": 81.1881,
+          "ja_example_percent": 77.2277
+        }
+      },
+      "名词": {
+        "form_reading": {
+          "total": 258,
+          "entry_match": 221,
+          "unique_entry": 115,
+          "multiple_entries": 106,
+          "ja_definition": 221,
+          "unique_entry_with_ja_definition": 115,
+          "multiple_entries_with_ja_definition": 106,
+          "single_synset_with_ja_definition": 36,
+          "multiple_synsets_with_ja_definition": 185,
+          "ja_example": 199,
+          "entry_match_without_ja_definition": 0,
+          "ja_definition_percent": 85.6589,
+          "ja_example_percent": 77.1318
+        },
+        "form_only_upper_bound": {
+          "total": 258,
+          "entry_match": 223,
+          "unique_entry": 115,
+          "multiple_entries": 108,
+          "ja_definition": 222,
+          "unique_entry_with_ja_definition": 114,
+          "multiple_entries_with_ja_definition": 108,
+          "single_synset_with_ja_definition": 36,
+          "multiple_synsets_with_ja_definition": 186,
+          "ja_example": 200,
+          "entry_match_without_ja_definition": 1,
+          "ja_definition_percent": 86.0465,
+          "ja_example_percent": 77.5194
+        }
+      },
+      "惯用表达": {
+        "form_reading": {
+          "total": 4,
+          "entry_match": 2,
+          "unique_entry": 0,
+          "multiple_entries": 2,
+          "ja_definition": 2,
+          "unique_entry_with_ja_definition": 0,
+          "multiple_entries_with_ja_definition": 2,
+          "single_synset_with_ja_definition": 0,
+          "multiple_synsets_with_ja_definition": 2,
+          "ja_example": 2,
+          "entry_match_without_ja_definition": 0,
+          "ja_definition_percent": 50.0,
+          "ja_example_percent": 50.0
+        },
+        "form_only_upper_bound": {
+          "total": 4,
+          "entry_match": 2,
+          "unique_entry": 0,
+          "multiple_entries": 2,
+          "ja_definition": 2,
+          "unique_entry_with_ja_definition": 0,
+          "multiple_entries_with_ja_definition": 2,
+          "single_synset_with_ja_definition": 0,
+          "multiple_synsets_with_ja_definition": 2,
+          "ja_example": 2,
+          "entry_match_without_ja_definition": 0,
+          "ja_definition_percent": 50.0,
+          "ja_example_percent": 50.0
+        }
+      },
+      "拟声拟态词": {
+        "form_reading": {
+          "total": 9,
+          "entry_match": 8,
+          "unique_entry": 7,
+          "multiple_entries": 1,
+          "ja_definition": 8,
+          "unique_entry_with_ja_definition": 7,
+          "multiple_entries_with_ja_definition": 1,
+          "single_synset_with_ja_definition": 3,
+          "multiple_synsets_with_ja_definition": 5,
+          "ja_example": 7,
+          "entry_match_without_ja_definition": 0,
+          "ja_definition_percent": 88.8889,
+          "ja_example_percent": 77.7778
+        },
+        "form_only_upper_bound": {
+          "total": 9,
+          "entry_match": 8,
+          "unique_entry": 7,
+          "multiple_entries": 1,
+          "ja_definition": 8,
+          "unique_entry_with_ja_definition": 7,
+          "multiple_entries_with_ja_definition": 1,
+          "single_synset_with_ja_definition": 3,
+          "multiple_synsets_with_ja_definition": 5,
+          "ja_example": 7,
+          "entry_match_without_ja_definition": 0,
+          "ja_definition_percent": 88.8889,
+          "ja_example_percent": 77.7778
+        }
+      }
+    },
+    "C": {
+      "い形容词": {
+        "form_reading": {
+          "total": 52,
+          "entry_match": 46,
+          "unique_entry": 42,
+          "multiple_entries": 4,
+          "ja_definition": 46,
+          "unique_entry_with_ja_definition": 42,
+          "multiple_entries_with_ja_definition": 4,
+          "single_synset_with_ja_definition": 11,
+          "multiple_synsets_with_ja_definition": 35,
+          "ja_example": 46,
+          "entry_match_without_ja_definition": 0,
+          "ja_definition_percent": 88.4615,
+          "ja_example_percent": 88.4615
+        },
+        "form_only_upper_bound": {
+          "total": 52,
+          "entry_match": 46,
+          "unique_entry": 36,
+          "multiple_entries": 10,
+          "ja_definition": 46,
+          "unique_entry_with_ja_definition": 36,
+          "multiple_entries_with_ja_definition": 10,
+          "single_synset_with_ja_definition": 11,
+          "multiple_synsets_with_ja_definition": 35,
+          "ja_example": 46,
+          "entry_match_without_ja_definition": 0,
+          "ja_definition_percent": 88.4615,
+          "ja_example_percent": 88.4615
+        }
+      },
+      "な形容词": {
+        "form_reading": {
+          "total": 94,
+          "entry_match": 88,
+          "unique_entry": 49,
+          "multiple_entries": 39,
+          "ja_definition": 88,
+          "unique_entry_with_ja_definition": 49,
+          "multiple_entries_with_ja_definition": 39,
+          "single_synset_with_ja_definition": 11,
+          "multiple_synsets_with_ja_definition": 77,
+          "ja_example": 83,
+          "entry_match_without_ja_definition": 0,
+          "ja_definition_percent": 93.617,
+          "ja_example_percent": 88.2979
+        },
+        "form_only_upper_bound": {
+          "total": 94,
+          "entry_match": 89,
+          "unique_entry": 50,
+          "multiple_entries": 39,
+          "ja_definition": 89,
+          "unique_entry_with_ja_definition": 50,
+          "multiple_entries_with_ja_definition": 39,
+          "single_synset_with_ja_definition": 12,
+          "multiple_synsets_with_ja_definition": 77,
+          "ja_example": 84,
+          "entry_match_without_ja_definition": 0,
+          "ja_definition_percent": 94.6809,
+          "ja_example_percent": 89.3617
+        }
+      },
+      "ト・タル": {
+        "form_reading": {
+          "total": 3,
+          "entry_match": 1,
+          "unique_entry": 1,
+          "multiple_entries": 0,
+          "ja_definition": 1,
+          "unique_entry_with_ja_definition": 1,
+          "multiple_entries_with_ja_definition": 0,
+          "single_synset_with_ja_definition": 1,
+          "multiple_synsets_with_ja_definition": 0,
+          "ja_example": 1,
+          "entry_match_without_ja_definition": 0,
+          "ja_definition_percent": 33.3333,
+          "ja_example_percent": 33.3333
+        },
+        "form_only_upper_bound": {
+          "total": 3,
+          "entry_match": 1,
+          "unique_entry": 1,
+          "multiple_entries": 0,
+          "ja_definition": 1,
+          "unique_entry_with_ja_definition": 1,
+          "multiple_entries_with_ja_definition": 0,
+          "single_synset_with_ja_definition": 1,
+          "multiple_synsets_with_ja_definition": 0,
+          "ja_example": 1,
+          "entry_match_without_ja_definition": 0,
+          "ja_definition_percent": 33.3333,
+          "ja_example_percent": 33.3333
+        }
+      },
+      "其他": {
+        "form_reading": {
+          "total": 1,
+          "entry_match": 0,
+          "unique_entry": 0,
+          "multiple_entries": 0,
+          "ja_definition": 0,
+          "unique_entry_with_ja_definition": 0,
+          "multiple_entries_with_ja_definition": 0,
+          "single_synset_with_ja_definition": 0,
+          "multiple_synsets_with_ja_definition": 0,
+          "ja_example": 0,
+          "entry_match_without_ja_definition": 0,
+          "ja_definition_percent": 0.0,
+          "ja_example_percent": 0.0
+        },
+        "form_only_upper_bound": {
+          "total": 1,
+          "entry_match": 0,
+          "unique_entry": 0,
+          "multiple_entries": 0,
+          "ja_definition": 0,
+          "unique_entry_with_ja_definition": 0,
+          "multiple_entries_with_ja_definition": 0,
+          "single_synset_with_ja_definition": 0,
+          "multiple_synsets_with_ja_definition": 0,
+          "ja_example": 0,
+          "entry_match_without_ja_definition": 0,
+          "ja_definition_percent": 0.0,
+          "ja_example_percent": 0.0
+        }
+      },
+      "副词": {
+        "form_reading": {
+          "total": 34,
+          "entry_match": 27,
+          "unique_entry": 24,
+          "multiple_entries": 3,
+          "ja_definition": 27,
+          "unique_entry_with_ja_definition": 24,
+          "multiple_entries_with_ja_definition": 3,
+          "single_synset_with_ja_definition": 7,
+          "multiple_synsets_with_ja_definition": 20,
+          "ja_example": 25,
+          "entry_match_without_ja_definition": 0,
+          "ja_definition_percent": 79.4118,
+          "ja_example_percent": 73.5294
+        },
+        "form_only_upper_bound": {
+          "total": 34,
+          "entry_match": 27,
+          "unique_entry": 22,
+          "multiple_entries": 5,
+          "ja_definition": 27,
+          "unique_entry_with_ja_definition": 22,
+          "multiple_entries_with_ja_definition": 5,
+          "single_synset_with_ja_definition": 7,
+          "multiple_synsets_with_ja_definition": 20,
+          "ja_example": 25,
+          "entry_match_without_ja_definition": 0,
+          "ja_definition_percent": 79.4118,
+          "ja_example_percent": 73.5294
+        }
+      },
+      "动词": {
+        "form_reading": {
+          "total": 104,
+          "entry_match": 83,
+          "unique_entry": 79,
+          "multiple_entries": 4,
+          "ja_definition": 83,
+          "unique_entry_with_ja_definition": 79,
+          "multiple_entries_with_ja_definition": 4,
+          "single_synset_with_ja_definition": 25,
+          "multiple_synsets_with_ja_definition": 58,
+          "ja_example": 79,
+          "entry_match_without_ja_definition": 0,
+          "ja_definition_percent": 79.8077,
+          "ja_example_percent": 75.9615
+        },
+        "form_only_upper_bound": {
+          "total": 104,
+          "entry_match": 85,
+          "unique_entry": 79,
+          "multiple_entries": 6,
+          "ja_definition": 85,
+          "unique_entry_with_ja_definition": 79,
+          "multiple_entries_with_ja_definition": 6,
+          "single_synset_with_ja_definition": 27,
+          "multiple_synsets_with_ja_definition": 58,
+          "ja_example": 81,
+          "entry_match_without_ja_definition": 0,
+          "ja_definition_percent": 81.7308,
+          "ja_example_percent": 77.8846
+        }
+      },
+      "名词": {
+        "form_reading": {
+          "total": 271,
+          "entry_match": 233,
+          "unique_entry": 120,
+          "multiple_entries": 113,
+          "ja_definition": 233,
+          "unique_entry_with_ja_definition": 120,
+          "multiple_entries_with_ja_definition": 113,
+          "single_synset_with_ja_definition": 37,
+          "multiple_synsets_with_ja_definition": 196,
+          "ja_example": 211,
+          "entry_match_without_ja_definition": 0,
+          "ja_definition_percent": 85.9779,
+          "ja_example_percent": 77.8598
+        },
+        "form_only_upper_bound": {
+          "total": 271,
+          "entry_match": 235,
+          "unique_entry": 120,
+          "multiple_entries": 115,
+          "ja_definition": 234,
+          "unique_entry_with_ja_definition": 119,
+          "multiple_entries_with_ja_definition": 115,
+          "single_synset_with_ja_definition": 37,
+          "multiple_synsets_with_ja_definition": 197,
+          "ja_example": 212,
+          "entry_match_without_ja_definition": 1,
+          "ja_definition_percent": 86.3469,
+          "ja_example_percent": 78.2288
+        }
+      },
+      "惯用表达": {
+        "form_reading": {
+          "total": 5,
+          "entry_match": 3,
+          "unique_entry": 1,
+          "multiple_entries": 2,
+          "ja_definition": 3,
+          "unique_entry_with_ja_definition": 1,
+          "multiple_entries_with_ja_definition": 2,
+          "single_synset_with_ja_definition": 0,
+          "multiple_synsets_with_ja_definition": 3,
+          "ja_example": 3,
+          "entry_match_without_ja_definition": 0,
+          "ja_definition_percent": 60.0,
+          "ja_example_percent": 60.0
+        },
+        "form_only_upper_bound": {
+          "total": 5,
+          "entry_match": 3,
+          "unique_entry": 1,
+          "multiple_entries": 2,
+          "ja_definition": 3,
+          "unique_entry_with_ja_definition": 1,
+          "multiple_entries_with_ja_definition": 2,
+          "single_synset_with_ja_definition": 0,
+          "multiple_synsets_with_ja_definition": 3,
+          "ja_example": 3,
+          "entry_match_without_ja_definition": 0,
+          "ja_definition_percent": 60.0,
+          "ja_example_percent": 60.0
+        }
+      },
+      "拟声拟态词": {
+        "form_reading": {
+          "total": 15,
+          "entry_match": 12,
+          "unique_entry": 9,
+          "multiple_entries": 3,
+          "ja_definition": 12,
+          "unique_entry_with_ja_definition": 9,
+          "multiple_entries_with_ja_definition": 3,
+          "single_synset_with_ja_definition": 3,
+          "multiple_synsets_with_ja_definition": 9,
+          "ja_example": 11,
+          "entry_match_without_ja_definition": 0,
+          "ja_definition_percent": 80.0,
+          "ja_example_percent": 73.3333
+        },
+        "form_only_upper_bound": {
+          "total": 15,
+          "entry_match": 12,
+          "unique_entry": 9,
+          "multiple_entries": 3,
+          "ja_definition": 12,
+          "unique_entry_with_ja_definition": 9,
+          "multiple_entries_with_ja_definition": 3,
+          "single_synset_with_ja_definition": 3,
+          "multiple_synsets_with_ja_definition": 9,
+          "ja_example": 11,
+          "entry_match_without_ja_definition": 0,
+          "ja_definition_percent": 80.0,
+          "ja_example_percent": 73.3333
+        }
+      }
+    }
+  },
+  "independent_verification": {
+    "independent_parser": "stdlib xml.etree.ElementTree",
+    "source_counts": {
+      "lexical_entries": 90706,
+      "synsets": 67509,
+      "japanese_definitions": 67064
+    },
+    "groups": {
+      "A": {
+        "total": 514,
+        "ja_definition": 434,
+        "unique_entry_with_ja_definition": 283,
+        "multiple_entries_with_ja_definition": 151,
+        "single_synset_with_ja_definition": 89
+      },
+      "B": {
+        "total": 524,
+        "ja_definition": 443,
+        "unique_entry_with_ja_definition": 290,
+        "multiple_entries_with_ja_definition": 153,
+        "single_synset_with_ja_definition": 89
+      },
+      "C": {
+        "total": 579,
+        "ja_definition": 493,
+        "unique_entry_with_ja_definition": 325,
+        "multiple_entries_with_ja_definition": 168,
+        "single_synset_with_ja_definition": 95
+      }
+    },
+    "all_compared_metrics_equal": true
+  },
+  "scope_note": "Frozen full-part-of-speech A/B/C samples contain 514/524/579 words. The separate historical adjective 118/153/41 groups are not mixed into these denominators. Only aggregate measurements and source/sample fingerprints are public; individual sample rows remain private. This is source lexical availability without POS filtering, not the narrower published-sidecar coverage or reviewed sense accuracy.",
+  "combined_sources_v1": {
+    "schema": 1,
+    "algorithm": "japanese-combined-coverage-v1",
+    "sampleSha256": "8167e41358c0ee2b40afb78fb61a845d98ae3118cf770528a100b62558e1c36c",
+    "sampleRows": 579,
+    "sourceArchives": {
+      "wordnet-2.1.tar.xz": {
+        "bytes": 4563920,
+        "sha256": "e6f141db243a78c729f5ef29a0dd2bdf434087dae170ad49b01034f19d9ff584"
+      },
+      "omw-en-2.0.tar.xz": {
+        "bytes": 11288332,
+        "sha256": "0e09dfb7f096bc3f10b9de68ffecf13839fa22ae46fd9b227cec890d204ca1dc"
+      },
+      "handbook-xml.zip": {
+        "bytes": 2469130,
+        "sha256": "0de03462b7ec86d3e934c70931172cd69b107cb8e42394afefff28a50130d4d9"
+      }
+    },
+    "sourceCounts": {
+      "wordnet": {
+        "japaneseDefinitionRecords": 147969,
+        "lexicalEntries": 90063,
+        "recordsWithoutExplicitReadingPairs": 1021,
+        "recordsWithSourceExamples": 72101
+      },
+      "verb_handbook": {
+        "japaneseDefinitionRecords": 2154,
+        "lexicalEntries": 190,
+        "recordsWithoutExplicitReadingPairs": 0,
+        "recordsWithSourceExamples": 2154
+      }
+    },
+    "sourceVersions": [
+      {
+        "id": "wordnet",
+        "name": "Japanese WordNet",
+        "version": "2.1"
+      },
+      {
+        "id": "wordnet_english",
+        "name": "OMW English Wordnet based on WordNet 3.0",
+        "version": "2.0"
+      },
+      {
+        "id": "verb_handbook",
+        "name": "基本動詞ハンドブック",
+        "version": "2023-12-04"
+      }
+    ],
+    "method": {
+      "normalization": "NFKC, outer whitespace trim, katakana U+30A1..U+30F6 to hiragana; no stemming or invented readings.",
+      "exactPair": "A source explicitly permits the complete form+reading pair and has a nonempty Japanese definition.",
+      "formOnly": "Independent upper bound from original source surface forms, including entries with no explicit reading; never added to exact-pair coverage.",
+      "sourceCoverage": "Availability in the two raw sources. Sample POS is a reporting stratum, not a cross-taxonomy match filter.",
+      "publishedCoverage": "A published JMdict entry has the actual pair and a source definition whose pairs include that actual pair; publication additionally enforces source POS and stagk/stagr.",
+      "examples": "WordNet examples are synset-level and need not contain the queried word; Handbook examples retain source sense/form scope.",
+      "uniqueness": "Source-entry counts are not semantic ambiguity or sense accuracy; multiple dictionaries naturally yield multiple source entries.",
+      "privacy": "This report contains only totals, methods and fingerprints. Per-word results are a separate private output."
+    },
+    "sourceCoverage": {
+      "groups": {
+        "A": {
+          "exact_pair": {
+            "total": 514,
+            "covered": 434,
+            "wordnet": 434,
+            "verbHandbook": 4,
+            "onlyWordNet": 430,
+            "onlyVerbHandbook": 0,
+            "both": 4,
+            "missing": 80,
+            "withSourceExamples": 400,
+            "singleSourceEntry": 279,
+            "multipleSourceEntries": 155,
+            "percent": 84.4358
+          },
+          "form_only_upper_bound": {
+            "total": 514,
+            "covered": 438,
+            "wordnet": 438,
+            "verbHandbook": 6,
+            "onlyWordNet": 432,
+            "onlyVerbHandbook": 0,
+            "both": 6,
+            "missing": 76,
+            "withSourceExamples": 404,
+            "singleSourceEntry": 272,
+            "multipleSourceEntries": 166,
+            "percent": 85.214
+          }
+        },
+        "B": {
+          "exact_pair": {
+            "total": 524,
+            "covered": 443,
+            "wordnet": 443,
+            "verbHandbook": 4,
+            "onlyWordNet": 439,
+            "onlyVerbHandbook": 0,
+            "both": 4,
+            "missing": 81,
+            "withSourceExamples": 409,
+            "singleSourceEntry": 286,
+            "multipleSourceEntries": 157,
+            "percent": 84.542
+          },
+          "form_only_upper_bound": {
+            "total": 524,
+            "covered": 447,
+            "wordnet": 447,
+            "verbHandbook": 6,
+            "onlyWordNet": 441,
+            "onlyVerbHandbook": 0,
+            "both": 6,
+            "missing": 77,
+            "withSourceExamples": 413,
+            "singleSourceEntry": 279,
+            "multipleSourceEntries": 168,
+            "percent": 85.3053
+          }
+        },
+        "C": {
+          "exact_pair": {
+            "total": 579,
+            "covered": 493,
+            "wordnet": 493,
+            "verbHandbook": 4,
+            "onlyWordNet": 489,
+            "onlyVerbHandbook": 0,
+            "both": 4,
+            "missing": 86,
+            "withSourceExamples": 459,
+            "singleSourceEntry": 321,
+            "multipleSourceEntries": 172,
+            "percent": 85.1468
+          },
+          "form_only_upper_bound": {
+            "total": 579,
+            "covered": 497,
+            "wordnet": 497,
+            "verbHandbook": 6,
+            "onlyWordNet": 491,
+            "onlyVerbHandbook": 0,
+            "both": 6,
+            "missing": 82,
+            "withSourceExamples": 463,
+            "singleSourceEntry": 312,
+            "multipleSourceEntries": 185,
+            "percent": 85.8377
+          }
+        }
+      },
+      "bySamplePrimaryPos": {
+        "A": {
+          "い形容词": {
+            "exact_pair": {
+              "total": 29,
+              "covered": 25,
+              "wordnet": 25,
+              "verbHandbook": 0,
+              "onlyWordNet": 25,
+              "onlyVerbHandbook": 0,
+              "both": 0,
+              "missing": 4,
+              "withSourceExamples": 25,
+              "singleSourceEntry": 23,
+              "multipleSourceEntries": 2,
+              "percent": 86.2069
+            },
+            "form_only_upper_bound": {
+              "total": 29,
+              "covered": 25,
+              "wordnet": 25,
+              "verbHandbook": 0,
+              "onlyWordNet": 25,
+              "onlyVerbHandbook": 0,
+              "both": 0,
+              "missing": 4,
+              "withSourceExamples": 25,
+              "singleSourceEntry": 19,
+              "multipleSourceEntries": 6,
+              "percent": 86.2069
+            }
+          },
+          "な形容词": {
+            "exact_pair": {
+              "total": 81,
+              "covered": 75,
+              "wordnet": 75,
+              "verbHandbook": 0,
+              "onlyWordNet": 75,
+              "onlyVerbHandbook": 0,
+              "both": 0,
+              "missing": 6,
+              "withSourceExamples": 70,
+              "singleSourceEntry": 40,
+              "multipleSourceEntries": 35,
+              "percent": 92.5926
+            },
+            "form_only_upper_bound": {
+              "total": 81,
+              "covered": 76,
+              "wordnet": 76,
+              "verbHandbook": 0,
+              "onlyWordNet": 76,
+              "onlyVerbHandbook": 0,
+              "both": 0,
+              "missing": 5,
+              "withSourceExamples": 71,
+              "singleSourceEntry": 41,
+              "multipleSourceEntries": 35,
+              "percent": 93.8272
+            }
+          },
+          "ト・タル": {
+            "exact_pair": {
+              "total": 3,
+              "covered": 1,
+              "wordnet": 1,
+              "verbHandbook": 0,
+              "onlyWordNet": 1,
+              "onlyVerbHandbook": 0,
+              "both": 0,
+              "missing": 2,
+              "withSourceExamples": 1,
+              "singleSourceEntry": 1,
+              "multipleSourceEntries": 0,
+              "percent": 33.3333
+            },
+            "form_only_upper_bound": {
+              "total": 3,
+              "covered": 1,
+              "wordnet": 1,
+              "verbHandbook": 0,
+              "onlyWordNet": 1,
+              "onlyVerbHandbook": 0,
+              "both": 0,
+              "missing": 2,
+              "withSourceExamples": 1,
+              "singleSourceEntry": 1,
+              "multipleSourceEntries": 0,
+              "percent": 33.3333
+            }
+          },
+          "其他": {
+            "exact_pair": {
+              "total": 1,
+              "covered": 0,
+              "wordnet": 0,
+              "verbHandbook": 0,
+              "onlyWordNet": 0,
+              "onlyVerbHandbook": 0,
+              "both": 0,
+              "missing": 1,
+              "withSourceExamples": 0,
+              "singleSourceEntry": 0,
+              "multipleSourceEntries": 0,
+              "percent": 0.0
+            },
+            "form_only_upper_bound": {
+              "total": 1,
+              "covered": 0,
+              "wordnet": 0,
+              "verbHandbook": 0,
+              "onlyWordNet": 0,
+              "onlyVerbHandbook": 0,
+              "both": 0,
+              "missing": 1,
+              "withSourceExamples": 0,
+              "singleSourceEntry": 0,
+              "multipleSourceEntries": 0,
+              "percent": 0.0
+            }
+          },
+          "副词": {
+            "exact_pair": {
+              "total": 34,
+              "covered": 27,
+              "wordnet": 27,
+              "verbHandbook": 0,
+              "onlyWordNet": 27,
+              "onlyVerbHandbook": 0,
+              "both": 0,
+              "missing": 7,
+              "withSourceExamples": 25,
+              "singleSourceEntry": 24,
+              "multipleSourceEntries": 3,
+              "percent": 79.4118
+            },
+            "form_only_upper_bound": {
+              "total": 34,
+              "covered": 27,
+              "wordnet": 27,
+              "verbHandbook": 0,
+              "onlyWordNet": 27,
+              "onlyVerbHandbook": 0,
+              "both": 0,
+              "missing": 7,
+              "withSourceExamples": 25,
+              "singleSourceEntry": 22,
+              "multipleSourceEntries": 5,
+              "percent": 79.4118
+            }
+          },
+          "动词": {
+            "exact_pair": {
+              "total": 101,
+              "covered": 80,
+              "wordnet": 80,
+              "verbHandbook": 4,
+              "onlyWordNet": 76,
+              "onlyVerbHandbook": 0,
+              "both": 4,
+              "missing": 21,
+              "withSourceExamples": 76,
+              "singleSourceEntry": 72,
+              "multipleSourceEntries": 8,
+              "percent": 79.2079
+            },
+            "form_only_upper_bound": {
+              "total": 101,
+              "covered": 82,
+              "wordnet": 82,
+              "verbHandbook": 6,
+              "onlyWordNet": 76,
+              "onlyVerbHandbook": 0,
+              "both": 6,
+              "missing": 19,
+              "withSourceExamples": 78,
+              "singleSourceEntry": 71,
+              "multipleSourceEntries": 11,
+              "percent": 81.1881
+            }
+          },
+          "名词": {
+            "exact_pair": {
+              "total": 255,
+              "covered": 218,
+              "wordnet": 218,
+              "verbHandbook": 0,
+              "onlyWordNet": 218,
+              "onlyVerbHandbook": 0,
+              "both": 0,
+              "missing": 37,
+              "withSourceExamples": 196,
+              "singleSourceEntry": 113,
+              "multipleSourceEntries": 105,
+              "percent": 85.4902
+            },
+            "form_only_upper_bound": {
+              "total": 255,
+              "covered": 219,
+              "wordnet": 219,
+              "verbHandbook": 0,
+              "onlyWordNet": 219,
+              "onlyVerbHandbook": 0,
+              "both": 0,
+              "missing": 36,
+              "withSourceExamples": 197,
+              "singleSourceEntry": 112,
+              "multipleSourceEntries": 107,
+              "percent": 85.8824
+            }
+          },
+          "惯用表达": {
+            "exact_pair": {
+              "total": 3,
+              "covered": 1,
+              "wordnet": 1,
+              "verbHandbook": 0,
+              "onlyWordNet": 1,
+              "onlyVerbHandbook": 0,
+              "both": 0,
+              "missing": 2,
+              "withSourceExamples": 1,
+              "singleSourceEntry": 0,
+              "multipleSourceEntries": 1,
+              "percent": 33.3333
+            },
+            "form_only_upper_bound": {
+              "total": 3,
+              "covered": 1,
+              "wordnet": 1,
+              "verbHandbook": 0,
+              "onlyWordNet": 1,
+              "onlyVerbHandbook": 0,
+              "both": 0,
+              "missing": 2,
+              "withSourceExamples": 1,
+              "singleSourceEntry": 0,
+              "multipleSourceEntries": 1,
+              "percent": 33.3333
+            }
+          },
+          "拟声拟态词": {
+            "exact_pair": {
+              "total": 7,
+              "covered": 7,
+              "wordnet": 7,
+              "verbHandbook": 0,
+              "onlyWordNet": 7,
+              "onlyVerbHandbook": 0,
+              "both": 0,
+              "missing": 0,
+              "withSourceExamples": 6,
+              "singleSourceEntry": 6,
+              "multipleSourceEntries": 1,
+              "percent": 100.0
+            },
+            "form_only_upper_bound": {
+              "total": 7,
+              "covered": 7,
+              "wordnet": 7,
+              "verbHandbook": 0,
+              "onlyWordNet": 7,
+              "onlyVerbHandbook": 0,
+              "both": 0,
+              "missing": 0,
+              "withSourceExamples": 6,
+              "singleSourceEntry": 6,
+              "multipleSourceEntries": 1,
+              "percent": 100.0
+            }
+          }
+        },
+        "B": {
+          "い形容词": {
+            "exact_pair": {
+              "total": 31,
+              "covered": 27,
+              "wordnet": 27,
+              "verbHandbook": 0,
+              "onlyWordNet": 27,
+              "onlyVerbHandbook": 0,
+              "both": 0,
+              "missing": 4,
+              "withSourceExamples": 27,
+              "singleSourceEntry": 25,
+              "multipleSourceEntries": 2,
+              "percent": 87.0968
+            },
+            "form_only_upper_bound": {
+              "total": 31,
+              "covered": 27,
+              "wordnet": 27,
+              "verbHandbook": 0,
+              "onlyWordNet": 27,
+              "onlyVerbHandbook": 0,
+              "both": 0,
+              "missing": 4,
+              "withSourceExamples": 27,
+              "singleSourceEntry": 21,
+              "multipleSourceEntries": 6,
+              "percent": 87.0968
+            }
+          },
+          "な形容词": {
+            "exact_pair": {
+              "total": 83,
+              "covered": 77,
+              "wordnet": 77,
+              "verbHandbook": 0,
+              "onlyWordNet": 77,
+              "onlyVerbHandbook": 0,
+              "both": 0,
+              "missing": 6,
+              "withSourceExamples": 72,
+              "singleSourceEntry": 42,
+              "multipleSourceEntries": 35,
+              "percent": 92.7711
+            },
+            "form_only_upper_bound": {
+              "total": 83,
+              "covered": 78,
+              "wordnet": 78,
+              "verbHandbook": 0,
+              "onlyWordNet": 78,
+              "onlyVerbHandbook": 0,
+              "both": 0,
+              "missing": 5,
+              "withSourceExamples": 73,
+              "singleSourceEntry": 43,
+              "multipleSourceEntries": 35,
+              "percent": 93.9759
+            }
+          },
+          "ト・タル": {
+            "exact_pair": {
+              "total": 3,
+              "covered": 1,
+              "wordnet": 1,
+              "verbHandbook": 0,
+              "onlyWordNet": 1,
+              "onlyVerbHandbook": 0,
+              "both": 0,
+              "missing": 2,
+              "withSourceExamples": 1,
+              "singleSourceEntry": 1,
+              "multipleSourceEntries": 0,
+              "percent": 33.3333
+            },
+            "form_only_upper_bound": {
+              "total": 3,
+              "covered": 1,
+              "wordnet": 1,
+              "verbHandbook": 0,
+              "onlyWordNet": 1,
+              "onlyVerbHandbook": 0,
+              "both": 0,
+              "missing": 2,
+              "withSourceExamples": 1,
+              "singleSourceEntry": 1,
+              "multipleSourceEntries": 0,
+              "percent": 33.3333
+            }
+          },
+          "其他": {
+            "exact_pair": {
+              "total": 1,
+              "covered": 0,
+              "wordnet": 0,
+              "verbHandbook": 0,
+              "onlyWordNet": 0,
+              "onlyVerbHandbook": 0,
+              "both": 0,
+              "missing": 1,
+              "withSourceExamples": 0,
+              "singleSourceEntry": 0,
+              "multipleSourceEntries": 0,
+              "percent": 0.0
+            },
+            "form_only_upper_bound": {
+              "total": 1,
+              "covered": 0,
+              "wordnet": 0,
+              "verbHandbook": 0,
+              "onlyWordNet": 0,
+              "onlyVerbHandbook": 0,
+              "both": 0,
+              "missing": 1,
+              "withSourceExamples": 0,
+              "singleSourceEntry": 0,
+              "multipleSourceEntries": 0,
+              "percent": 0.0
+            }
+          },
+          "副词": {
+            "exact_pair": {
+              "total": 34,
+              "covered": 27,
+              "wordnet": 27,
+              "verbHandbook": 0,
+              "onlyWordNet": 27,
+              "onlyVerbHandbook": 0,
+              "both": 0,
+              "missing": 7,
+              "withSourceExamples": 25,
+              "singleSourceEntry": 24,
+              "multipleSourceEntries": 3,
+              "percent": 79.4118
+            },
+            "form_only_upper_bound": {
+              "total": 34,
+              "covered": 27,
+              "wordnet": 27,
+              "verbHandbook": 0,
+              "onlyWordNet": 27,
+              "onlyVerbHandbook": 0,
+              "both": 0,
+              "missing": 7,
+              "withSourceExamples": 25,
+              "singleSourceEntry": 22,
+              "multipleSourceEntries": 5,
+              "percent": 79.4118
+            }
+          },
+          "动词": {
+            "exact_pair": {
+              "total": 101,
+              "covered": 80,
+              "wordnet": 80,
+              "verbHandbook": 4,
+              "onlyWordNet": 76,
+              "onlyVerbHandbook": 0,
+              "both": 4,
+              "missing": 21,
+              "withSourceExamples": 76,
+              "singleSourceEntry": 72,
+              "multipleSourceEntries": 8,
+              "percent": 79.2079
+            },
+            "form_only_upper_bound": {
+              "total": 101,
+              "covered": 82,
+              "wordnet": 82,
+              "verbHandbook": 6,
+              "onlyWordNet": 76,
+              "onlyVerbHandbook": 0,
+              "both": 6,
+              "missing": 19,
+              "withSourceExamples": 78,
+              "singleSourceEntry": 71,
+              "multipleSourceEntries": 11,
+              "percent": 81.1881
+            }
+          },
+          "名词": {
+            "exact_pair": {
+              "total": 258,
+              "covered": 221,
+              "wordnet": 221,
+              "verbHandbook": 0,
+              "onlyWordNet": 221,
+              "onlyVerbHandbook": 0,
+              "both": 0,
+              "missing": 37,
+              "withSourceExamples": 199,
+              "singleSourceEntry": 115,
+              "multipleSourceEntries": 106,
+              "percent": 85.6589
+            },
+            "form_only_upper_bound": {
+              "total": 258,
+              "covered": 222,
+              "wordnet": 222,
+              "verbHandbook": 0,
+              "onlyWordNet": 222,
+              "onlyVerbHandbook": 0,
+              "both": 0,
+              "missing": 36,
+              "withSourceExamples": 200,
+              "singleSourceEntry": 114,
+              "multipleSourceEntries": 108,
+              "percent": 86.0465
+            }
+          },
+          "惯用表达": {
+            "exact_pair": {
+              "total": 4,
+              "covered": 2,
+              "wordnet": 2,
+              "verbHandbook": 0,
+              "onlyWordNet": 2,
+              "onlyVerbHandbook": 0,
+              "both": 0,
+              "missing": 2,
+              "withSourceExamples": 2,
+              "singleSourceEntry": 0,
+              "multipleSourceEntries": 2,
+              "percent": 50.0
+            },
+            "form_only_upper_bound": {
+              "total": 4,
+              "covered": 2,
+              "wordnet": 2,
+              "verbHandbook": 0,
+              "onlyWordNet": 2,
+              "onlyVerbHandbook": 0,
+              "both": 0,
+              "missing": 2,
+              "withSourceExamples": 2,
+              "singleSourceEntry": 0,
+              "multipleSourceEntries": 2,
+              "percent": 50.0
+            }
+          },
+          "拟声拟态词": {
+            "exact_pair": {
+              "total": 9,
+              "covered": 8,
+              "wordnet": 8,
+              "verbHandbook": 0,
+              "onlyWordNet": 8,
+              "onlyVerbHandbook": 0,
+              "both": 0,
+              "missing": 1,
+              "withSourceExamples": 7,
+              "singleSourceEntry": 7,
+              "multipleSourceEntries": 1,
+              "percent": 88.8889
+            },
+            "form_only_upper_bound": {
+              "total": 9,
+              "covered": 8,
+              "wordnet": 8,
+              "verbHandbook": 0,
+              "onlyWordNet": 8,
+              "onlyVerbHandbook": 0,
+              "both": 0,
+              "missing": 1,
+              "withSourceExamples": 7,
+              "singleSourceEntry": 7,
+              "multipleSourceEntries": 1,
+              "percent": 88.8889
+            }
+          }
+        },
+        "C": {
+          "い形容词": {
+            "exact_pair": {
+              "total": 52,
+              "covered": 46,
+              "wordnet": 46,
+              "verbHandbook": 0,
+              "onlyWordNet": 46,
+              "onlyVerbHandbook": 0,
+              "both": 0,
+              "missing": 6,
+              "withSourceExamples": 46,
+              "singleSourceEntry": 42,
+              "multipleSourceEntries": 4,
+              "percent": 88.4615
+            },
+            "form_only_upper_bound": {
+              "total": 52,
+              "covered": 46,
+              "wordnet": 46,
+              "verbHandbook": 0,
+              "onlyWordNet": 46,
+              "onlyVerbHandbook": 0,
+              "both": 0,
+              "missing": 6,
+              "withSourceExamples": 46,
+              "singleSourceEntry": 36,
+              "multipleSourceEntries": 10,
+              "percent": 88.4615
+            }
+          },
+          "な形容词": {
+            "exact_pair": {
+              "total": 94,
+              "covered": 88,
+              "wordnet": 88,
+              "verbHandbook": 0,
+              "onlyWordNet": 88,
+              "onlyVerbHandbook": 0,
+              "both": 0,
+              "missing": 6,
+              "withSourceExamples": 83,
+              "singleSourceEntry": 49,
+              "multipleSourceEntries": 39,
+              "percent": 93.617
+            },
+            "form_only_upper_bound": {
+              "total": 94,
+              "covered": 89,
+              "wordnet": 89,
+              "verbHandbook": 0,
+              "onlyWordNet": 89,
+              "onlyVerbHandbook": 0,
+              "both": 0,
+              "missing": 5,
+              "withSourceExamples": 84,
+              "singleSourceEntry": 50,
+              "multipleSourceEntries": 39,
+              "percent": 94.6809
+            }
+          },
+          "ト・タル": {
+            "exact_pair": {
+              "total": 3,
+              "covered": 1,
+              "wordnet": 1,
+              "verbHandbook": 0,
+              "onlyWordNet": 1,
+              "onlyVerbHandbook": 0,
+              "both": 0,
+              "missing": 2,
+              "withSourceExamples": 1,
+              "singleSourceEntry": 1,
+              "multipleSourceEntries": 0,
+              "percent": 33.3333
+            },
+            "form_only_upper_bound": {
+              "total": 3,
+              "covered": 1,
+              "wordnet": 1,
+              "verbHandbook": 0,
+              "onlyWordNet": 1,
+              "onlyVerbHandbook": 0,
+              "both": 0,
+              "missing": 2,
+              "withSourceExamples": 1,
+              "singleSourceEntry": 1,
+              "multipleSourceEntries": 0,
+              "percent": 33.3333
+            }
+          },
+          "其他": {
+            "exact_pair": {
+              "total": 1,
+              "covered": 0,
+              "wordnet": 0,
+              "verbHandbook": 0,
+              "onlyWordNet": 0,
+              "onlyVerbHandbook": 0,
+              "both": 0,
+              "missing": 1,
+              "withSourceExamples": 0,
+              "singleSourceEntry": 0,
+              "multipleSourceEntries": 0,
+              "percent": 0.0
+            },
+            "form_only_upper_bound": {
+              "total": 1,
+              "covered": 0,
+              "wordnet": 0,
+              "verbHandbook": 0,
+              "onlyWordNet": 0,
+              "onlyVerbHandbook": 0,
+              "both": 0,
+              "missing": 1,
+              "withSourceExamples": 0,
+              "singleSourceEntry": 0,
+              "multipleSourceEntries": 0,
+              "percent": 0.0
+            }
+          },
+          "副词": {
+            "exact_pair": {
+              "total": 34,
+              "covered": 27,
+              "wordnet": 27,
+              "verbHandbook": 0,
+              "onlyWordNet": 27,
+              "onlyVerbHandbook": 0,
+              "both": 0,
+              "missing": 7,
+              "withSourceExamples": 25,
+              "singleSourceEntry": 24,
+              "multipleSourceEntries": 3,
+              "percent": 79.4118
+            },
+            "form_only_upper_bound": {
+              "total": 34,
+              "covered": 27,
+              "wordnet": 27,
+              "verbHandbook": 0,
+              "onlyWordNet": 27,
+              "onlyVerbHandbook": 0,
+              "both": 0,
+              "missing": 7,
+              "withSourceExamples": 25,
+              "singleSourceEntry": 22,
+              "multipleSourceEntries": 5,
+              "percent": 79.4118
+            }
+          },
+          "动词": {
+            "exact_pair": {
+              "total": 104,
+              "covered": 83,
+              "wordnet": 83,
+              "verbHandbook": 4,
+              "onlyWordNet": 79,
+              "onlyVerbHandbook": 0,
+              "both": 4,
+              "missing": 21,
+              "withSourceExamples": 79,
+              "singleSourceEntry": 75,
+              "multipleSourceEntries": 8,
+              "percent": 79.8077
+            },
+            "form_only_upper_bound": {
+              "total": 104,
+              "covered": 85,
+              "wordnet": 85,
+              "verbHandbook": 6,
+              "onlyWordNet": 79,
+              "onlyVerbHandbook": 0,
+              "both": 6,
+              "missing": 19,
+              "withSourceExamples": 81,
+              "singleSourceEntry": 74,
+              "multipleSourceEntries": 11,
+              "percent": 81.7308
+            }
+          },
+          "名词": {
+            "exact_pair": {
+              "total": 271,
+              "covered": 233,
+              "wordnet": 233,
+              "verbHandbook": 0,
+              "onlyWordNet": 233,
+              "onlyVerbHandbook": 0,
+              "both": 0,
+              "missing": 38,
+              "withSourceExamples": 211,
+              "singleSourceEntry": 120,
+              "multipleSourceEntries": 113,
+              "percent": 85.9779
+            },
+            "form_only_upper_bound": {
+              "total": 271,
+              "covered": 234,
+              "wordnet": 234,
+              "verbHandbook": 0,
+              "onlyWordNet": 234,
+              "onlyVerbHandbook": 0,
+              "both": 0,
+              "missing": 37,
+              "withSourceExamples": 212,
+              "singleSourceEntry": 119,
+              "multipleSourceEntries": 115,
+              "percent": 86.3469
+            }
+          },
+          "惯用表达": {
+            "exact_pair": {
+              "total": 5,
+              "covered": 3,
+              "wordnet": 3,
+              "verbHandbook": 0,
+              "onlyWordNet": 3,
+              "onlyVerbHandbook": 0,
+              "both": 0,
+              "missing": 2,
+              "withSourceExamples": 3,
+              "singleSourceEntry": 1,
+              "multipleSourceEntries": 2,
+              "percent": 60.0
+            },
+            "form_only_upper_bound": {
+              "total": 5,
+              "covered": 3,
+              "wordnet": 3,
+              "verbHandbook": 0,
+              "onlyWordNet": 3,
+              "onlyVerbHandbook": 0,
+              "both": 0,
+              "missing": 2,
+              "withSourceExamples": 3,
+              "singleSourceEntry": 1,
+              "multipleSourceEntries": 2,
+              "percent": 60.0
+            }
+          },
+          "拟声拟态词": {
+            "exact_pair": {
+              "total": 15,
+              "covered": 12,
+              "wordnet": 12,
+              "verbHandbook": 0,
+              "onlyWordNet": 12,
+              "onlyVerbHandbook": 0,
+              "both": 0,
+              "missing": 3,
+              "withSourceExamples": 11,
+              "singleSourceEntry": 9,
+              "multipleSourceEntries": 3,
+              "percent": 80.0
+            },
+            "form_only_upper_bound": {
+              "total": 15,
+              "covered": 12,
+              "wordnet": 12,
+              "verbHandbook": 0,
+              "onlyWordNet": 12,
+              "onlyVerbHandbook": 0,
+              "both": 0,
+              "missing": 3,
+              "withSourceExamples": 11,
+              "singleSourceEntry": 9,
+              "multipleSourceEntries": 3,
+              "percent": 80.0
+            }
+          }
+        }
+      }
+    },
+    "publishedCoverage": {
+      "version": "bfb0f1beb92031841665",
+      "snapshot": "18bcfffb78a3d3d00b2d54280aa9569bceb712dd251e4cf1b0214f03c392df66",
+      "groups": {
+        "A": {
+          "exact_pair": {
+            "total": 514,
+            "covered": 430,
+            "wordnet": 430,
+            "verbHandbook": 4,
+            "onlyWordNet": 426,
+            "onlyVerbHandbook": 0,
+            "both": 4,
+            "missing": 84,
+            "withSourceExamples": 396,
+            "withCoreEntry": 513,
+            "ambiguousCoreEntry": 13,
+            "withCandidate": 281,
+            "withSupplement": 0,
+            "withReviewedDefinition": 0,
+            "percent": 83.6576
+          },
+          "form_only_upper_bound": {
+            "total": 514,
+            "covered": 432,
+            "wordnet": 432,
+            "verbHandbook": 5,
+            "onlyWordNet": 427,
+            "onlyVerbHandbook": 0,
+            "both": 5,
+            "missing": 82,
+            "withSourceExamples": 398,
+            "withCoreEntry": 513,
+            "ambiguousCoreEntry": 26,
+            "withCandidate": 282,
+            "withSupplement": 0,
+            "withReviewedDefinition": 0,
+            "percent": 84.0467
+          }
+        },
+        "B": {
+          "exact_pair": {
+            "total": 524,
+            "covered": 439,
+            "wordnet": 439,
+            "verbHandbook": 4,
+            "onlyWordNet": 435,
+            "onlyVerbHandbook": 0,
+            "both": 4,
+            "missing": 85,
+            "withSourceExamples": 405,
+            "withCoreEntry": 523,
+            "ambiguousCoreEntry": 13,
+            "withCandidate": 289,
+            "withSupplement": 0,
+            "withReviewedDefinition": 0,
+            "percent": 83.7786
+          },
+          "form_only_upper_bound": {
+            "total": 524,
+            "covered": 441,
+            "wordnet": 441,
+            "verbHandbook": 5,
+            "onlyWordNet": 436,
+            "onlyVerbHandbook": 0,
+            "both": 5,
+            "missing": 83,
+            "withSourceExamples": 407,
+            "withCoreEntry": 523,
+            "ambiguousCoreEntry": 26,
+            "withCandidate": 290,
+            "withSupplement": 0,
+            "withReviewedDefinition": 0,
+            "percent": 84.1603
+          }
+        },
+        "C": {
+          "exact_pair": {
+            "total": 579,
+            "covered": 489,
+            "wordnet": 489,
+            "verbHandbook": 4,
+            "onlyWordNet": 485,
+            "onlyVerbHandbook": 0,
+            "both": 4,
+            "missing": 90,
+            "withSourceExamples": 455,
+            "withCoreEntry": 578,
+            "ambiguousCoreEntry": 14,
+            "withCandidate": 330,
+            "withSupplement": 0,
+            "withReviewedDefinition": 0,
+            "percent": 84.456
+          },
+          "form_only_upper_bound": {
+            "total": 579,
+            "covered": 491,
+            "wordnet": 491,
+            "verbHandbook": 5,
+            "onlyWordNet": 486,
+            "onlyVerbHandbook": 0,
+            "both": 5,
+            "missing": 88,
+            "withSourceExamples": 457,
+            "withCoreEntry": 578,
+            "ambiguousCoreEntry": 28,
+            "withCandidate": 331,
+            "withSupplement": 0,
+            "withReviewedDefinition": 0,
+            "percent": 84.8014
+          }
+        }
+      },
+      "bySamplePrimaryPos": {
+        "A": {
+          "い形容词": {
+            "exact_pair": {
+              "total": 29,
+              "covered": 25,
+              "wordnet": 25,
+              "verbHandbook": 0,
+              "onlyWordNet": 25,
+              "onlyVerbHandbook": 0,
+              "both": 0,
+              "missing": 4,
+              "withSourceExamples": 25,
+              "withCoreEntry": 28,
+              "ambiguousCoreEntry": 0,
+              "withCandidate": 23,
+              "withSupplement": 0,
+              "withReviewedDefinition": 0,
+              "percent": 86.2069
+            },
+            "form_only_upper_bound": {
+              "total": 29,
+              "covered": 25,
+              "wordnet": 25,
+              "verbHandbook": 0,
+              "onlyWordNet": 25,
+              "onlyVerbHandbook": 0,
+              "both": 0,
+              "missing": 4,
+              "withSourceExamples": 25,
+              "withCoreEntry": 28,
+              "ambiguousCoreEntry": 2,
+              "withCandidate": 23,
+              "withSupplement": 0,
+              "withReviewedDefinition": 0,
+              "percent": 86.2069
+            }
+          },
+          "な形容词": {
+            "exact_pair": {
+              "total": 81,
+              "covered": 73,
+              "wordnet": 73,
+              "verbHandbook": 0,
+              "onlyWordNet": 73,
+              "onlyVerbHandbook": 0,
+              "both": 0,
+              "missing": 8,
+              "withSourceExamples": 67,
+              "withCoreEntry": 81,
+              "ambiguousCoreEntry": 2,
+              "withCandidate": 62,
+              "withSupplement": 0,
+              "withReviewedDefinition": 0,
+              "percent": 90.1235
+            },
+            "form_only_upper_bound": {
+              "total": 81,
+              "covered": 73,
+              "wordnet": 73,
+              "verbHandbook": 0,
+              "onlyWordNet": 73,
+              "onlyVerbHandbook": 0,
+              "both": 0,
+              "missing": 8,
+              "withSourceExamples": 67,
+              "withCoreEntry": 81,
+              "ambiguousCoreEntry": 3,
+              "withCandidate": 62,
+              "withSupplement": 0,
+              "withReviewedDefinition": 0,
+              "percent": 90.1235
+            }
+          },
+          "ト・タル": {
+            "exact_pair": {
+              "total": 3,
+              "covered": 1,
+              "wordnet": 1,
+              "verbHandbook": 0,
+              "onlyWordNet": 1,
+              "onlyVerbHandbook": 0,
+              "both": 0,
+              "missing": 2,
+              "withSourceExamples": 1,
+              "withCoreEntry": 3,
+              "ambiguousCoreEntry": 0,
+              "withCandidate": 1,
+              "withSupplement": 0,
+              "withReviewedDefinition": 0,
+              "percent": 33.3333
+            },
+            "form_only_upper_bound": {
+              "total": 3,
+              "covered": 1,
+              "wordnet": 1,
+              "verbHandbook": 0,
+              "onlyWordNet": 1,
+              "onlyVerbHandbook": 0,
+              "both": 0,
+              "missing": 2,
+              "withSourceExamples": 1,
+              "withCoreEntry": 3,
+              "ambiguousCoreEntry": 0,
+              "withCandidate": 1,
+              "withSupplement": 0,
+              "withReviewedDefinition": 0,
+              "percent": 33.3333
+            }
+          },
+          "其他": {
+            "exact_pair": {
+              "total": 1,
+              "covered": 0,
+              "wordnet": 0,
+              "verbHandbook": 0,
+              "onlyWordNet": 0,
+              "onlyVerbHandbook": 0,
+              "both": 0,
+              "missing": 1,
+              "withSourceExamples": 0,
+              "withCoreEntry": 1,
+              "ambiguousCoreEntry": 0,
+              "withCandidate": 0,
+              "withSupplement": 0,
+              "withReviewedDefinition": 0,
+              "percent": 0.0
+            },
+            "form_only_upper_bound": {
+              "total": 1,
+              "covered": 0,
+              "wordnet": 0,
+              "verbHandbook": 0,
+              "onlyWordNet": 0,
+              "onlyVerbHandbook": 0,
+              "both": 0,
+              "missing": 1,
+              "withSourceExamples": 0,
+              "withCoreEntry": 1,
+              "ambiguousCoreEntry": 0,
+              "withCandidate": 0,
+              "withSupplement": 0,
+              "withReviewedDefinition": 0,
+              "percent": 0.0
+            }
+          },
+          "副词": {
+            "exact_pair": {
+              "total": 34,
+              "covered": 27,
+              "wordnet": 27,
+              "verbHandbook": 0,
+              "onlyWordNet": 27,
+              "onlyVerbHandbook": 0,
+              "both": 0,
+              "missing": 7,
+              "withSourceExamples": 25,
+              "withCoreEntry": 34,
+              "ambiguousCoreEntry": 2,
+              "withCandidate": 20,
+              "withSupplement": 0,
+              "withReviewedDefinition": 0,
+              "percent": 79.4118
+            },
+            "form_only_upper_bound": {
+              "total": 34,
+              "covered": 27,
+              "wordnet": 27,
+              "verbHandbook": 0,
+              "onlyWordNet": 27,
+              "onlyVerbHandbook": 0,
+              "both": 0,
+              "missing": 7,
+              "withSourceExamples": 25,
+              "withCoreEntry": 34,
+              "ambiguousCoreEntry": 5,
+              "withCandidate": 20,
+              "withSupplement": 0,
+              "withReviewedDefinition": 0,
+              "percent": 79.4118
+            }
+          },
+          "动词": {
+            "exact_pair": {
+              "total": 101,
+              "covered": 80,
+              "wordnet": 80,
+              "verbHandbook": 4,
+              "onlyWordNet": 76,
+              "onlyVerbHandbook": 0,
+              "both": 4,
+              "missing": 21,
+              "withSourceExamples": 76,
+              "withCoreEntry": 101,
+              "ambiguousCoreEntry": 1,
+              "withCandidate": 0,
+              "withSupplement": 0,
+              "withReviewedDefinition": 0,
+              "percent": 79.2079
+            },
+            "form_only_upper_bound": {
+              "total": 101,
+              "covered": 81,
+              "wordnet": 81,
+              "verbHandbook": 5,
+              "onlyWordNet": 76,
+              "onlyVerbHandbook": 0,
+              "both": 5,
+              "missing": 20,
+              "withSourceExamples": 77,
+              "withCoreEntry": 101,
+              "ambiguousCoreEntry": 5,
+              "withCandidate": 0,
+              "withSupplement": 0,
+              "withReviewedDefinition": 0,
+              "percent": 80.198
+            }
+          },
+          "名词": {
+            "exact_pair": {
+              "total": 255,
+              "covered": 218,
+              "wordnet": 218,
+              "verbHandbook": 0,
+              "onlyWordNet": 218,
+              "onlyVerbHandbook": 0,
+              "both": 0,
+              "missing": 37,
+              "withSourceExamples": 196,
+              "withCoreEntry": 255,
+              "ambiguousCoreEntry": 7,
+              "withCandidate": 171,
+              "withSupplement": 0,
+              "withReviewedDefinition": 0,
+              "percent": 85.4902
+            },
+            "form_only_upper_bound": {
+              "total": 255,
+              "covered": 219,
+              "wordnet": 219,
+              "verbHandbook": 0,
+              "onlyWordNet": 219,
+              "onlyVerbHandbook": 0,
+              "both": 0,
+              "missing": 36,
+              "withSourceExamples": 197,
+              "withCoreEntry": 255,
+              "ambiguousCoreEntry": 10,
+              "withCandidate": 172,
+              "withSupplement": 0,
+              "withReviewedDefinition": 0,
+              "percent": 85.8824
+            }
+          },
+          "惯用表达": {
+            "exact_pair": {
+              "total": 3,
+              "covered": 1,
+              "wordnet": 1,
+              "verbHandbook": 0,
+              "onlyWordNet": 1,
+              "onlyVerbHandbook": 0,
+              "both": 0,
+              "missing": 2,
+              "withSourceExamples": 1,
+              "withCoreEntry": 3,
+              "ambiguousCoreEntry": 0,
+              "withCandidate": 1,
+              "withSupplement": 0,
+              "withReviewedDefinition": 0,
+              "percent": 33.3333
+            },
+            "form_only_upper_bound": {
+              "total": 3,
+              "covered": 1,
+              "wordnet": 1,
+              "verbHandbook": 0,
+              "onlyWordNet": 1,
+              "onlyVerbHandbook": 0,
+              "both": 0,
+              "missing": 2,
+              "withSourceExamples": 1,
+              "withCoreEntry": 3,
+              "ambiguousCoreEntry": 0,
+              "withCandidate": 1,
+              "withSupplement": 0,
+              "withReviewedDefinition": 0,
+              "percent": 33.3333
+            }
+          },
+          "拟声拟态词": {
+            "exact_pair": {
+              "total": 7,
+              "covered": 5,
+              "wordnet": 5,
+              "verbHandbook": 0,
+              "onlyWordNet": 5,
+              "onlyVerbHandbook": 0,
+              "both": 0,
+              "missing": 2,
+              "withSourceExamples": 5,
+              "withCoreEntry": 7,
+              "ambiguousCoreEntry": 1,
+              "withCandidate": 3,
+              "withSupplement": 0,
+              "withReviewedDefinition": 0,
+              "percent": 71.4286
+            },
+            "form_only_upper_bound": {
+              "total": 7,
+              "covered": 5,
+              "wordnet": 5,
+              "verbHandbook": 0,
+              "onlyWordNet": 5,
+              "onlyVerbHandbook": 0,
+              "both": 0,
+              "missing": 2,
+              "withSourceExamples": 5,
+              "withCoreEntry": 7,
+              "ambiguousCoreEntry": 1,
+              "withCandidate": 3,
+              "withSupplement": 0,
+              "withReviewedDefinition": 0,
+              "percent": 71.4286
+            }
+          }
+        },
+        "B": {
+          "い形容词": {
+            "exact_pair": {
+              "total": 31,
+              "covered": 27,
+              "wordnet": 27,
+              "verbHandbook": 0,
+              "onlyWordNet": 27,
+              "onlyVerbHandbook": 0,
+              "both": 0,
+              "missing": 4,
+              "withSourceExamples": 27,
+              "withCoreEntry": 30,
+              "ambiguousCoreEntry": 0,
+              "withCandidate": 25,
+              "withSupplement": 0,
+              "withReviewedDefinition": 0,
+              "percent": 87.0968
+            },
+            "form_only_upper_bound": {
+              "total": 31,
+              "covered": 27,
+              "wordnet": 27,
+              "verbHandbook": 0,
+              "onlyWordNet": 27,
+              "onlyVerbHandbook": 0,
+              "both": 0,
+              "missing": 4,
+              "withSourceExamples": 27,
+              "withCoreEntry": 30,
+              "ambiguousCoreEntry": 2,
+              "withCandidate": 25,
+              "withSupplement": 0,
+              "withReviewedDefinition": 0,
+              "percent": 87.0968
+            }
+          },
+          "な形容词": {
+            "exact_pair": {
+              "total": 83,
+              "covered": 75,
+              "wordnet": 75,
+              "verbHandbook": 0,
+              "onlyWordNet": 75,
+              "onlyVerbHandbook": 0,
+              "both": 0,
+              "missing": 8,
+              "withSourceExamples": 69,
+              "withCoreEntry": 83,
+              "ambiguousCoreEntry": 2,
+              "withCandidate": 64,
+              "withSupplement": 0,
+              "withReviewedDefinition": 0,
+              "percent": 90.3614
+            },
+            "form_only_upper_bound": {
+              "total": 83,
+              "covered": 75,
+              "wordnet": 75,
+              "verbHandbook": 0,
+              "onlyWordNet": 75,
+              "onlyVerbHandbook": 0,
+              "both": 0,
+              "missing": 8,
+              "withSourceExamples": 69,
+              "withCoreEntry": 83,
+              "ambiguousCoreEntry": 3,
+              "withCandidate": 64,
+              "withSupplement": 0,
+              "withReviewedDefinition": 0,
+              "percent": 90.3614
+            }
+          },
+          "ト・タル": {
+            "exact_pair": {
+              "total": 3,
+              "covered": 1,
+              "wordnet": 1,
+              "verbHandbook": 0,
+              "onlyWordNet": 1,
+              "onlyVerbHandbook": 0,
+              "both": 0,
+              "missing": 2,
+              "withSourceExamples": 1,
+              "withCoreEntry": 3,
+              "ambiguousCoreEntry": 0,
+              "withCandidate": 1,
+              "withSupplement": 0,
+              "withReviewedDefinition": 0,
+              "percent": 33.3333
+            },
+            "form_only_upper_bound": {
+              "total": 3,
+              "covered": 1,
+              "wordnet": 1,
+              "verbHandbook": 0,
+              "onlyWordNet": 1,
+              "onlyVerbHandbook": 0,
+              "both": 0,
+              "missing": 2,
+              "withSourceExamples": 1,
+              "withCoreEntry": 3,
+              "ambiguousCoreEntry": 0,
+              "withCandidate": 1,
+              "withSupplement": 0,
+              "withReviewedDefinition": 0,
+              "percent": 33.3333
+            }
+          },
+          "其他": {
+            "exact_pair": {
+              "total": 1,
+              "covered": 0,
+              "wordnet": 0,
+              "verbHandbook": 0,
+              "onlyWordNet": 0,
+              "onlyVerbHandbook": 0,
+              "both": 0,
+              "missing": 1,
+              "withSourceExamples": 0,
+              "withCoreEntry": 1,
+              "ambiguousCoreEntry": 0,
+              "withCandidate": 0,
+              "withSupplement": 0,
+              "withReviewedDefinition": 0,
+              "percent": 0.0
+            },
+            "form_only_upper_bound": {
+              "total": 1,
+              "covered": 0,
+              "wordnet": 0,
+              "verbHandbook": 0,
+              "onlyWordNet": 0,
+              "onlyVerbHandbook": 0,
+              "both": 0,
+              "missing": 1,
+              "withSourceExamples": 0,
+              "withCoreEntry": 1,
+              "ambiguousCoreEntry": 0,
+              "withCandidate": 0,
+              "withSupplement": 0,
+              "withReviewedDefinition": 0,
+              "percent": 0.0
+            }
+          },
+          "副词": {
+            "exact_pair": {
+              "total": 34,
+              "covered": 27,
+              "wordnet": 27,
+              "verbHandbook": 0,
+              "onlyWordNet": 27,
+              "onlyVerbHandbook": 0,
+              "both": 0,
+              "missing": 7,
+              "withSourceExamples": 25,
+              "withCoreEntry": 34,
+              "ambiguousCoreEntry": 2,
+              "withCandidate": 20,
+              "withSupplement": 0,
+              "withReviewedDefinition": 0,
+              "percent": 79.4118
+            },
+            "form_only_upper_bound": {
+              "total": 34,
+              "covered": 27,
+              "wordnet": 27,
+              "verbHandbook": 0,
+              "onlyWordNet": 27,
+              "onlyVerbHandbook": 0,
+              "both": 0,
+              "missing": 7,
+              "withSourceExamples": 25,
+              "withCoreEntry": 34,
+              "ambiguousCoreEntry": 5,
+              "withCandidate": 20,
+              "withSupplement": 0,
+              "withReviewedDefinition": 0,
+              "percent": 79.4118
+            }
+          },
+          "动词": {
+            "exact_pair": {
+              "total": 101,
+              "covered": 80,
+              "wordnet": 80,
+              "verbHandbook": 4,
+              "onlyWordNet": 76,
+              "onlyVerbHandbook": 0,
+              "both": 4,
+              "missing": 21,
+              "withSourceExamples": 76,
+              "withCoreEntry": 101,
+              "ambiguousCoreEntry": 1,
+              "withCandidate": 0,
+              "withSupplement": 0,
+              "withReviewedDefinition": 0,
+              "percent": 79.2079
+            },
+            "form_only_upper_bound": {
+              "total": 101,
+              "covered": 81,
+              "wordnet": 81,
+              "verbHandbook": 5,
+              "onlyWordNet": 76,
+              "onlyVerbHandbook": 0,
+              "both": 5,
+              "missing": 20,
+              "withSourceExamples": 77,
+              "withCoreEntry": 101,
+              "ambiguousCoreEntry": 5,
+              "withCandidate": 0,
+              "withSupplement": 0,
+              "withReviewedDefinition": 0,
+              "percent": 80.198
+            }
+          },
+          "名词": {
+            "exact_pair": {
+              "total": 258,
+              "covered": 221,
+              "wordnet": 221,
+              "verbHandbook": 0,
+              "onlyWordNet": 221,
+              "onlyVerbHandbook": 0,
+              "both": 0,
+              "missing": 37,
+              "withSourceExamples": 199,
+              "withCoreEntry": 258,
+              "ambiguousCoreEntry": 7,
+              "withCandidate": 174,
+              "withSupplement": 0,
+              "withReviewedDefinition": 0,
+              "percent": 85.6589
+            },
+            "form_only_upper_bound": {
+              "total": 258,
+              "covered": 222,
+              "wordnet": 222,
+              "verbHandbook": 0,
+              "onlyWordNet": 222,
+              "onlyVerbHandbook": 0,
+              "both": 0,
+              "missing": 36,
+              "withSourceExamples": 200,
+              "withCoreEntry": 258,
+              "ambiguousCoreEntry": 10,
+              "withCandidate": 175,
+              "withSupplement": 0,
+              "withReviewedDefinition": 0,
+              "percent": 86.0465
+            }
+          },
+          "惯用表达": {
+            "exact_pair": {
+              "total": 4,
+              "covered": 2,
+              "wordnet": 2,
+              "verbHandbook": 0,
+              "onlyWordNet": 2,
+              "onlyVerbHandbook": 0,
+              "both": 0,
+              "missing": 2,
+              "withSourceExamples": 2,
+              "withCoreEntry": 4,
+              "ambiguousCoreEntry": 0,
+              "withCandidate": 2,
+              "withSupplement": 0,
+              "withReviewedDefinition": 0,
+              "percent": 50.0
+            },
+            "form_only_upper_bound": {
+              "total": 4,
+              "covered": 2,
+              "wordnet": 2,
+              "verbHandbook": 0,
+              "onlyWordNet": 2,
+              "onlyVerbHandbook": 0,
+              "both": 0,
+              "missing": 2,
+              "withSourceExamples": 2,
+              "withCoreEntry": 4,
+              "ambiguousCoreEntry": 0,
+              "withCandidate": 2,
+              "withSupplement": 0,
+              "withReviewedDefinition": 0,
+              "percent": 50.0
+            }
+          },
+          "拟声拟态词": {
+            "exact_pair": {
+              "total": 9,
+              "covered": 6,
+              "wordnet": 6,
+              "verbHandbook": 0,
+              "onlyWordNet": 6,
+              "onlyVerbHandbook": 0,
+              "both": 0,
+              "missing": 3,
+              "withSourceExamples": 6,
+              "withCoreEntry": 9,
+              "ambiguousCoreEntry": 1,
+              "withCandidate": 3,
+              "withSupplement": 0,
+              "withReviewedDefinition": 0,
+              "percent": 66.6667
+            },
+            "form_only_upper_bound": {
+              "total": 9,
+              "covered": 6,
+              "wordnet": 6,
+              "verbHandbook": 0,
+              "onlyWordNet": 6,
+              "onlyVerbHandbook": 0,
+              "both": 0,
+              "missing": 3,
+              "withSourceExamples": 6,
+              "withCoreEntry": 9,
+              "ambiguousCoreEntry": 1,
+              "withCandidate": 3,
+              "withSupplement": 0,
+              "withReviewedDefinition": 0,
+              "percent": 66.6667
+            }
+          }
+        },
+        "C": {
+          "い形容词": {
+            "exact_pair": {
+              "total": 52,
+              "covered": 46,
+              "wordnet": 46,
+              "verbHandbook": 0,
+              "onlyWordNet": 46,
+              "onlyVerbHandbook": 0,
+              "both": 0,
+              "missing": 6,
+              "withSourceExamples": 46,
+              "withCoreEntry": 51,
+              "ambiguousCoreEntry": 0,
+              "withCandidate": 43,
+              "withSupplement": 0,
+              "withReviewedDefinition": 0,
+              "percent": 88.4615
+            },
+            "form_only_upper_bound": {
+              "total": 52,
+              "covered": 46,
+              "wordnet": 46,
+              "verbHandbook": 0,
+              "onlyWordNet": 46,
+              "onlyVerbHandbook": 0,
+              "both": 0,
+              "missing": 6,
+              "withSourceExamples": 46,
+              "withCoreEntry": 51,
+              "ambiguousCoreEntry": 3,
+              "withCandidate": 43,
+              "withSupplement": 0,
+              "withReviewedDefinition": 0,
+              "percent": 88.4615
+            }
+          },
+          "な形容词": {
+            "exact_pair": {
+              "total": 94,
+              "covered": 86,
+              "wordnet": 86,
+              "verbHandbook": 0,
+              "onlyWordNet": 86,
+              "onlyVerbHandbook": 0,
+              "both": 0,
+              "missing": 8,
+              "withSourceExamples": 80,
+              "withCoreEntry": 94,
+              "ambiguousCoreEntry": 2,
+              "withCandidate": 72,
+              "withSupplement": 0,
+              "withReviewedDefinition": 0,
+              "percent": 91.4894
+            },
+            "form_only_upper_bound": {
+              "total": 94,
+              "covered": 86,
+              "wordnet": 86,
+              "verbHandbook": 0,
+              "onlyWordNet": 86,
+              "onlyVerbHandbook": 0,
+              "both": 0,
+              "missing": 8,
+              "withSourceExamples": 80,
+              "withCoreEntry": 94,
+              "ambiguousCoreEntry": 3,
+              "withCandidate": 72,
+              "withSupplement": 0,
+              "withReviewedDefinition": 0,
+              "percent": 91.4894
+            }
+          },
+          "ト・タル": {
+            "exact_pair": {
+              "total": 3,
+              "covered": 1,
+              "wordnet": 1,
+              "verbHandbook": 0,
+              "onlyWordNet": 1,
+              "onlyVerbHandbook": 0,
+              "both": 0,
+              "missing": 2,
+              "withSourceExamples": 1,
+              "withCoreEntry": 3,
+              "ambiguousCoreEntry": 0,
+              "withCandidate": 1,
+              "withSupplement": 0,
+              "withReviewedDefinition": 0,
+              "percent": 33.3333
+            },
+            "form_only_upper_bound": {
+              "total": 3,
+              "covered": 1,
+              "wordnet": 1,
+              "verbHandbook": 0,
+              "onlyWordNet": 1,
+              "onlyVerbHandbook": 0,
+              "both": 0,
+              "missing": 2,
+              "withSourceExamples": 1,
+              "withCoreEntry": 3,
+              "ambiguousCoreEntry": 0,
+              "withCandidate": 1,
+              "withSupplement": 0,
+              "withReviewedDefinition": 0,
+              "percent": 33.3333
+            }
+          },
+          "其他": {
+            "exact_pair": {
+              "total": 1,
+              "covered": 0,
+              "wordnet": 0,
+              "verbHandbook": 0,
+              "onlyWordNet": 0,
+              "onlyVerbHandbook": 0,
+              "both": 0,
+              "missing": 1,
+              "withSourceExamples": 0,
+              "withCoreEntry": 1,
+              "ambiguousCoreEntry": 0,
+              "withCandidate": 0,
+              "withSupplement": 0,
+              "withReviewedDefinition": 0,
+              "percent": 0.0
+            },
+            "form_only_upper_bound": {
+              "total": 1,
+              "covered": 0,
+              "wordnet": 0,
+              "verbHandbook": 0,
+              "onlyWordNet": 0,
+              "onlyVerbHandbook": 0,
+              "both": 0,
+              "missing": 1,
+              "withSourceExamples": 0,
+              "withCoreEntry": 1,
+              "ambiguousCoreEntry": 0,
+              "withCandidate": 0,
+              "withSupplement": 0,
+              "withReviewedDefinition": 0,
+              "percent": 0.0
+            }
+          },
+          "副词": {
+            "exact_pair": {
+              "total": 34,
+              "covered": 27,
+              "wordnet": 27,
+              "verbHandbook": 0,
+              "onlyWordNet": 27,
+              "onlyVerbHandbook": 0,
+              "both": 0,
+              "missing": 7,
+              "withSourceExamples": 25,
+              "withCoreEntry": 34,
+              "ambiguousCoreEntry": 2,
+              "withCandidate": 20,
+              "withSupplement": 0,
+              "withReviewedDefinition": 0,
+              "percent": 79.4118
+            },
+            "form_only_upper_bound": {
+              "total": 34,
+              "covered": 27,
+              "wordnet": 27,
+              "verbHandbook": 0,
+              "onlyWordNet": 27,
+              "onlyVerbHandbook": 0,
+              "both": 0,
+              "missing": 7,
+              "withSourceExamples": 25,
+              "withCoreEntry": 34,
+              "ambiguousCoreEntry": 5,
+              "withCandidate": 20,
+              "withSupplement": 0,
+              "withReviewedDefinition": 0,
+              "percent": 79.4118
+            }
+          },
+          "动词": {
+            "exact_pair": {
+              "total": 104,
+              "covered": 83,
+              "wordnet": 83,
+              "verbHandbook": 4,
+              "onlyWordNet": 79,
+              "onlyVerbHandbook": 0,
+              "both": 4,
+              "missing": 21,
+              "withSourceExamples": 79,
+              "withCoreEntry": 104,
+              "ambiguousCoreEntry": 1,
+              "withCandidate": 0,
+              "withSupplement": 0,
+              "withReviewedDefinition": 0,
+              "percent": 79.8077
+            },
+            "form_only_upper_bound": {
+              "total": 104,
+              "covered": 84,
+              "wordnet": 84,
+              "verbHandbook": 5,
+              "onlyWordNet": 79,
+              "onlyVerbHandbook": 0,
+              "both": 5,
+              "missing": 20,
+              "withSourceExamples": 80,
+              "withCoreEntry": 104,
+              "ambiguousCoreEntry": 5,
+              "withCandidate": 0,
+              "withSupplement": 0,
+              "withReviewedDefinition": 0,
+              "percent": 80.7692
+            }
+          },
+          "名词": {
+            "exact_pair": {
+              "total": 271,
+              "covered": 233,
+              "wordnet": 233,
+              "verbHandbook": 0,
+              "onlyWordNet": 233,
+              "onlyVerbHandbook": 0,
+              "both": 0,
+              "missing": 38,
+              "withSourceExamples": 211,
+              "withCoreEntry": 271,
+              "ambiguousCoreEntry": 7,
+              "withCandidate": 185,
+              "withSupplement": 0,
+              "withReviewedDefinition": 0,
+              "percent": 85.9779
+            },
+            "form_only_upper_bound": {
+              "total": 271,
+              "covered": 234,
+              "wordnet": 234,
+              "verbHandbook": 0,
+              "onlyWordNet": 234,
+              "onlyVerbHandbook": 0,
+              "both": 0,
+              "missing": 37,
+              "withSourceExamples": 212,
+              "withCoreEntry": 271,
+              "ambiguousCoreEntry": 10,
+              "withCandidate": 186,
+              "withSupplement": 0,
+              "withReviewedDefinition": 0,
+              "percent": 86.3469
+            }
+          },
+          "惯用表达": {
+            "exact_pair": {
+              "total": 5,
+              "covered": 3,
+              "wordnet": 3,
+              "verbHandbook": 0,
+              "onlyWordNet": 3,
+              "onlyVerbHandbook": 0,
+              "both": 0,
+              "missing": 2,
+              "withSourceExamples": 3,
+              "withCoreEntry": 5,
+              "ambiguousCoreEntry": 0,
+              "withCandidate": 3,
+              "withSupplement": 0,
+              "withReviewedDefinition": 0,
+              "percent": 60.0
+            },
+            "form_only_upper_bound": {
+              "total": 5,
+              "covered": 3,
+              "wordnet": 3,
+              "verbHandbook": 0,
+              "onlyWordNet": 3,
+              "onlyVerbHandbook": 0,
+              "both": 0,
+              "missing": 2,
+              "withSourceExamples": 3,
+              "withCoreEntry": 5,
+              "ambiguousCoreEntry": 0,
+              "withCandidate": 3,
+              "withSupplement": 0,
+              "withReviewedDefinition": 0,
+              "percent": 60.0
+            }
+          },
+          "拟声拟态词": {
+            "exact_pair": {
+              "total": 15,
+              "covered": 10,
+              "wordnet": 10,
+              "verbHandbook": 0,
+              "onlyWordNet": 10,
+              "onlyVerbHandbook": 0,
+              "both": 0,
+              "missing": 5,
+              "withSourceExamples": 10,
+              "withCoreEntry": 15,
+              "ambiguousCoreEntry": 2,
+              "withCandidate": 6,
+              "withSupplement": 0,
+              "withReviewedDefinition": 0,
+              "percent": 66.6667
+            },
+            "form_only_upper_bound": {
+              "total": 15,
+              "covered": 10,
+              "wordnet": 10,
+              "verbHandbook": 0,
+              "onlyWordNet": 10,
+              "onlyVerbHandbook": 0,
+              "both": 0,
+              "missing": 5,
+              "withSourceExamples": 10,
+              "withCoreEntry": 15,
+              "ambiguousCoreEntry": 2,
+              "withCandidate": 6,
+              "withSupplement": 0,
+              "withReviewedDefinition": 0,
+              "percent": 66.6667
+            }
+          }
+        }
+      },
+      "strictPairLossAudit": {
+        "sourceCoveredWords": 493,
+        "publishedCoveredWords": 489,
+        "excludedWords": 4,
+        "reason": "No shared coarse POS class between the matched WordNet lexical entries and any JMdict sense permitting the actual pair.",
+        "bySamplePrimaryPos": {
+          "な形容词": 2,
+          "拟声拟态词": 2
+        },
+        "missingMasterEntries": 0,
+        "blockedOnlyByStagkStagr": 0,
+        "reviewStatus": "No sense alignment or human review is claimed; this diagnoses the conservative publication filter."
+      }
+    },
+    "reproduction": {
+      "command": "python scripts/japanese_review.py coverage --sources SOURCE_DIRECTORY --sample PRIVATE_CSV --expected-sample-sha256 8167e41358c0ee2b40afb78fb61a845d98ae3118cf770528a100b62558e1c36c --catalog PUBLIC_CATALOG --output AGGREGATE_JSON --private-output PRIVATE_JSON",
+      "privacy": "PRIVATE_CSV and PRIVATE_JSON must remain outside the public repository. The source archives are public pinned inputs; the sample is not redistributed."
+    }
+  }
+}

@@ -125,6 +125,7 @@ jobs:
         run: |
           set -euo pipefail
           bash scripts/prepare_public_inputs.sh "$SOURCE_DIR"
+          python -m scripts.japanese_sources download --directory "$SOURCE_DIR/japanese"
           python -m scripts.layer_cache "$SOURCE_DIR/edrdg-pair" "$SOURCE_DIR/tomoshi.db" --github-output "$GITHUB_OUTPUT"
           python -m scripts.export_cache "$SOURCE_DIR/edrdg-pair" "$SOURCE_DIR/tomoshi.db" --github-output "$GITHUB_OUTPUT"
       - name: Restore exact master database layer
@@ -163,7 +164,7 @@ jobs:
           key: public-json-core-v1-${{ runner.os }}-${{ steps.layers.outputs.core }}
       - name: Build and seal fresh public catalog
         if: steps.inspect.outputs.reuse != 'true' && steps.acquire.outputs.ready == 'true'
-        run: python -m scripts.production_build "$SOURCE_DIR/edrdg-pair" "$SOURCE_DIR/tomoshi.db" "$SOURCE_DIR" "$CATALOG_DIR" "$PRODUCER" --layer-cache "$RUNNER_TEMP/catalog-layers" --export-cache "$RUNNER_TEMP/catalog-export"
+        run: python -m scripts.production_build "$SOURCE_DIR/edrdg-pair" "$SOURCE_DIR/tomoshi.db" "$SOURCE_DIR" "$CATALOG_DIR" "$PRODUCER" --layer-cache "$RUNNER_TEMP/catalog-layers" --export-cache "$RUNNER_TEMP/catalog-export" --japanese-sources "$SOURCE_DIR/japanese"
       - name: Recover from last verified deployed snapshot
         if: steps.inspect.outputs.reuse != 'true' && steps.acquire.outputs.ready == 'false' && github.event_name != 'schedule' && !(github.event_name == 'workflow_dispatch' && inputs.refresh_catalog)
         env:

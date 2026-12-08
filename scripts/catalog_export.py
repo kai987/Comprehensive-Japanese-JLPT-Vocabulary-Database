@@ -26,9 +26,9 @@ except ImportError:
     from catalog_core import write_core,write_public_indices,prepare_public_indices
     from chinese_buckets import write_chinese_buckets,SCHEMA as CHINESE_BUCKET_SCHEMA,BUCKET_COUNT as CHINESE_BUCKET_COUNT
 
-def export(master,output,examples=None,tomoshi=None):
+def export(master,output,examples=None,tomoshi=None,*,japanese_sources=None):
     """Whitelist-only public derivative; never accepts exams, frequencies or private scores."""
-    return _export(master,output,examples,tomoshi)
+    return _export(master,output,examples,tomoshi,japanese_sources=japanese_sources)
 
 def reference_only_count(chinese,references):
     """Query only reference IDs, with the same aligned-translation projection."""
@@ -54,7 +54,7 @@ def match_supplements(master,chinese,supplements):
     return supplements.finish()
 
 
-def _export(master,output,examples=None,tomoshi=None,*,prepared_chinese=None,index_workers=1,core_cache=None,core_state=None):
+def _export(master,output,examples=None,tomoshi=None,*,prepared_chinese=None,index_workers=1,core_cache=None,core_state=None,japanese_sources=None):
     # Internal only: the orchestrator creates this sidecar from the same read-only
     # master and allowlisted Tomoshi source inside its own temporary directory.
     # The public CLI/API cannot accept arbitrary prepared databases.
@@ -85,6 +85,10 @@ def _export(master,output,examples=None,tomoshi=None,*,prepared_chinese=None,ind
             references=collect_references(z,m,stack.enter_context(closing(ro(tomoshi)))) if z is not None else []
             supplements=Supplements(load_supplements()) if z is not None else None
             version_parts=[md['sha256'],*extra_hashes,'catalog-11-complete-producer',producer_fingerprint()]
+            if japanese_sources is not None:
+                # The importer validates the pinned source archive hashes. A
+                # capability marker also separates enabled and legacy builds.
+                version_parts.append('japanese-sidecar-1')
             if supplements is not None:
                 version_parts.extend([digest(SUPPLEMENT_DATA),digest(CORRECTION_DATA),
                     digest(Path(__file__).with_name('chinese_sense_match.py')),
@@ -106,6 +110,10 @@ def _export(master,output,examples=None,tomoshi=None,*,prepared_chinese=None,ind
                 write_chinese_buckets(root,references,published)
                 manifest.update(chineseIndex=CHINESE_BUCKET_SCHEMA,chineseBucketCount=CHINESE_BUCKET_COUNT)
                 if any(supplements.skipped.values()):print('Chinese supplements skipped: '+js(dict(supplements.skipped)),file=sys.stderr)
+            if japanese_sources is not None:
+                try:from .japanese_layer import write_layer
+                except ImportError:from japanese_layer import write_layer
+                manifest.update(write_layer(master,root,japanese_sources))
             (tmp/'manifest.json').write_text(js(manifest),encoding='utf-8')
         (tmp/'chinese.sqlite').unlink(missing_ok=True)
         size=sum(p.stat().st_size for p in tmp.rglob('*') if p.is_file())

@@ -32,7 +32,7 @@ def prepare_chinese_layer(master,tomoshi,dest,cache):
     path,report,hit=cache.use('chinese',lambda db:prepare_chinese(master,tomoshi,db)[0])
     return path,report,time.perf_counter()-started,hit
 
-def build(source,tomoshi,work,output,producer,*,workers=None,expected_entries=None,inspect_databases=None,layer_cache=None,export_cache=None,frozen=None):
+def build(source,tomoshi,work,output,producer,*,workers=None,expected_entries=None,inspect_databases=None,layer_cache=None,export_cache=None,frozen=None,japanese_sources=None):
     source,tomoshi,work,output=map(Path,(source,tomoshi,work,output))
     workers=available_workers() if workers is None else workers
     if type(workers) is not int or workers not in (1,2):raise ValueError('workers must be 1 or 2')
@@ -72,7 +72,8 @@ def build(source,tomoshi,work,output,producer,*,workers=None,expected_entries=No
         phase['examples_and_tomoshi_wall']=time.perf_counter()-t
         core_state={}
         manifest=measured('public_export_excluding_tomoshi',catalog._export,master,public,example,tomoshi,
-                          prepared_chinese=chinese,index_workers=workers,core_cache=core_cache,core_state=core_state)
+                          prepared_chinese=chinese,index_workers=workers,core_cache=core_cache,core_state=core_state,
+                          japanese_sources=japanese_sources)
         summary=measured('seal',public_catalog.seal,public,producer,workers=workers,frozen=frozen)
         if core_cache is not None and not core_state['hit']:
             measured('export_cache_save',core_cache.store_sealed,public,producer,frozen=frozen)
@@ -93,8 +94,8 @@ def main():
     p.add_argument('source',type=Path);p.add_argument('tomoshi',type=Path)
     p.add_argument('work',type=Path);p.add_argument('output',type=Path);p.add_argument('producer')
     p.add_argument('--workers',type=int,choices=(1,2));p.add_argument('--layer-cache',type=Path)
-    p.add_argument('--export-cache',type=Path);a=p.parse_args()
+    p.add_argument('--export-cache',type=Path);p.add_argument('--japanese-sources',type=Path);a=p.parse_args()
     print(json.dumps(build(a.source,a.tomoshi,a.work,a.output,a.producer,workers=a.workers,
-                           layer_cache=a.layer_cache,export_cache=a.export_cache),ensure_ascii=False))
+                           layer_cache=a.layer_cache,export_cache=a.export_cache,japanese_sources=a.japanese_sources),ensure_ascii=False))
 
 if __name__=='__main__':main()

@@ -31,6 +31,9 @@ MAX_BYTES=750*1024*1024
 INVENTORY='catalog-integrity.json'
 SOURCES={'dictionary','examples','chinese','levels'}
 ENTRY_FIELDS={'id','forms','readings','pairs','senses','examples','translations','notes','levels'}
+JAPANESE_COUNTS=('japaneseEntryCount','japaneseDefinitionCount','japaneseCandidateCount','japaneseSupplementCount','japaneseReviewedCount')
+JAPANESE_FIELDS={'japaneseIndex','japaneseBucketCount',*JAPANESE_COUNTS}
+JAPANESE_FILES={'japanese/index.json','japanese/sources.json',*[f'japanese/entries/{i}.json' for i in range(256)]}
 
 def require(ok,message):
     if not ok: raise ValueError(message)
@@ -84,6 +87,10 @@ def manifest(root,today=None,*,frozen=None):
         require(type(m.get('browseIndex')) is int and m['browseIndex']==BROWSE_SCHEMA and type(m.get('browseBlockSize')) is int and m['browseBlockSize']==BROWSE_BLOCK_SIZE,'invalid paged browse capability')
     if 'chineseIndex' in m or 'chineseBucketCount' in m:
         require(type(m.get('chineseIndex')) is int and m['chineseIndex']==CHINESE_BUCKET_SCHEMA and type(m.get('chineseBucketCount')) is int and m['chineseBucketCount']==CHINESE_BUCKET_COUNT and 'chineseReferenceCount' in m and 'chineseSupplementCount' in m,'invalid Chinese bucket capability')
+    if JAPANESE_FIELDS & m.keys():
+        require(JAPANESE_FIELDS<=m.keys() and type(m['japaneseIndex']) is int and m['japaneseIndex']==1 and type(m['japaneseBucketCount']) is int and m['japaneseBucketCount']==256,'invalid Japanese bucket capability')
+        require(all(natural(m[k]) for k in JAPANESE_COUNTS),'invalid Japanese counts')
+        require(m['japaneseEntryCount']<=min(m['entries'],m['japaneseDefinitionCount']) and m['japaneseCandidateCount']+m['japaneseSupplementCount']<=m['japaneseDefinitionCount'] and m['japaneseReviewedCount']<=m['japaneseDefinitionCount'],'inconsistent Japanese counts')
     return m
 
 def available_workers():
@@ -109,8 +116,10 @@ def file_inventory(root,m,*,workers=1):
     if 'chineseSupplementCount' in m:reference_files.add(f'{version}/{SUPPLEMENT_FILE}')
     browse_required={f'{version}/browse/{name}' for name in BROWSE_COUNTS} if m.get('browseIndex')==BROWSE_SCHEMA else set()
     chinese_bucket_files={f'{version}/{name}' for name in CHINESE_BUCKET_FILES} if m.get('chineseIndex')==CHINESE_BUCKET_SCHEMA else set()
+    japanese_files={f'{version}/{name}' for name in JAPANESE_FILES} if m.get('japaneseIndex')==1 else set()
     if browse_required:dirs.add(version+'/browse')
     if chinese_bucket_files:dirs.update(version+'/'+name for name in ('chinese','chinese/references','chinese/supplements'))
+    if japanese_files:dirs.update(version+'/'+name for name in ('japanese','japanese/entries'))
     for p in sorted(root.rglob('*')):
         rel=p.relative_to(root).as_posix()
         require(not p.is_symlink(),f'symlink not allowed: {rel}')
@@ -119,7 +128,7 @@ def file_inventory(root,m,*,workers=1):
         require(p.is_file(),f'not a regular file: {rel}')
         if rel==INVENTORY:continue
         allowed=(rel=='manifest.json' or rel in kana_files or rel in pos_files or rel in reference_files or
-                 rel in chinese_bucket_files or
+                 rel in chinese_bucket_files or rel in japanese_files or
                  re.fullmatch(re.escape(version)+r'/levels/N[1-5]\.json',rel) is not None)
         if browse_required and rel.startswith(version+'/browse/'):
             allowed=browse_file(rel.removeprefix(version+'/browse/'),m['entries'])
@@ -139,7 +148,7 @@ def file_inventory(root,m,*,workers=1):
     else:
         files=dict(hash_chunk(paths))
     total=sum(info['bytes'] for info in files.values())
-    require('manifest.json' in files and (kana_files|pos_files|reference_files|browse_required|chinese_bucket_files)<=files.keys(),'missing required catalog files')
+    require('manifest.json' in files and (kana_files|pos_files|reference_files|browse_required|chinese_bucket_files|japanese_files)<=files.keys(),'missing required catalog files')
     require(any(k.startswith(version+'/entries/') for k in files),'missing entries')
     require(any(k.startswith(version+'/search/') for k in files),'missing search index')
     require(all(f'{version}/levels/N{i}.json' in files for i in range(1,6)),'missing level index')
@@ -220,6 +229,10 @@ def validate_rows(root,m,files,*,workers=1):
     del expected,rows
     if m.get('browseIndex')==BROWSE_SCHEMA:validate_browse_index(root,m,files,entries)
     if m.get('chineseIndex')==CHINESE_BUCKET_SCHEMA:validate_chinese_buckets(root,m,files,references,supplement_rows)
+    if m.get('japaneseIndex')==1:
+        try:from .japanese_layer import validate_layer
+        except ImportError:from japanese_layer import validate_layer
+        validate_layer(root/version,m)
 
 def producer_valid(producer):
     require(re.fullmatch(r'[0-9a-f]{64}',producer) is not None,'invalid producer fingerprint')

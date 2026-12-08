@@ -22,6 +22,8 @@ on:
       - 'benchmarks/chinese_correction_audit.py'
       - 'benchmarks/chinese_matching_audit.py'
       - 'benchmarks/paged_catalog_audit.py'
+      - 'benchmarks/japanese_catalog_audit.py'
+      - 'benchmarks/japanese-definitions.mjs'
       - 'benchmarks/historical_context.py'
       - 'benchmarks/chinese-reference-layout.mjs'
       - 'benchmarks/dictionary-navigation.mjs'
@@ -40,7 +42,8 @@ concurrency:
 jobs:
   full-source:
     runs-on: ubuntu-latest
-    timeout-minutes: 22
+    # Nine builds, including eight independent audits of the added Japanese layer.
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
         with:
@@ -84,13 +87,14 @@ jobs:
           echo '0c27a0f4e78d48dc5951664859caf95e7ed8ac51f764497b86305f94e0d89d20  '"$RUNNER_TEMP/vocab/edrdg-pair/JMdict_e_NG_examp.gz" | sha256sum -c -
           echo '793d26a8963bff8b4dc39e83190d6f1608449f25aa5a8b5f9163c44e8c39b684  '"$RUNNER_TEMP/vocab/tomoshi.db.zst" | sha256sum -c -
           zstd -d --force "$RUNNER_TEMP/vocab/tomoshi.db.zst" -o "$RUNNER_TEMP/vocab/tomoshi.db"
+          python -m scripts.japanese_sources download --directory "$RUNNER_TEMP/vocab/japanese"
           lscpu > "$RUNNER_TEMP/build-report/hardware.txt"
       - name: Compare complete old and optimized production builds
         env:
           PRODUCER: ${{ hashFiles('requirements.txt','requirements*.txt','requirements*.lock','pyproject.toml','uv.lock','poetry.lock','scripts/**','!scripts/**/__pycache__/**','!scripts/**/*.pyc','!scripts/**/*.pyo') }}
           BASELINE_PRODUCER: ${{ hashFiles('baseline/requirements.txt','baseline/requirements*.txt','baseline/requirements*.lock','baseline/pyproject.toml','baseline/uv.lock','baseline/poetry.lock','baseline/scripts/**','!baseline/scripts/**/__pycache__/**','!baseline/scripts/**/*.pyc','!baseline/scripts/**/*.pyo') }}
         run: |
-          python benchmarks/data-build-performance.py --baseline baseline --candidate . --source "$RUNNER_TEMP/vocab/edrdg-pair" --tomoshi "$RUNNER_TEMP/vocab/tomoshi.db" --work "$RUNNER_TEMP/comparison" --output "$RUNNER_TEMP/build-report/full-build.json" --candidate-producer "$PRODUCER" --baseline-producer "$BASELINE_PRODUCER" --retain-candidate "$RUNNER_TEMP/verified-candidate" --frozen-lock ci/frozen-source-pair.json
+          python benchmarks/data-build-performance.py --baseline baseline --candidate . --source "$RUNNER_TEMP/vocab/edrdg-pair" --tomoshi "$RUNNER_TEMP/vocab/tomoshi.db" --work "$RUNNER_TEMP/comparison" --output "$RUNNER_TEMP/build-report/full-build.json" --candidate-producer "$PRODUCER" --baseline-producer "$BASELINE_PRODUCER" --retain-candidate "$RUNNER_TEMP/verified-candidate" --frozen-lock ci/frozen-source-pair.json --japanese-sources "$RUNNER_TEMP/vocab/japanese"
           python ci/build_summary.py "$RUNNER_TEMP/build-report/full-build.json" >> "$GITHUB_STEP_SUMMARY"
       - name: Screen original and revised Chinese glosses
         run: python -m scripts.chinese_audit "$RUNNER_TEMP/vocab/tomoshi.db" "$RUNNER_TEMP/build-report/chinese-source-screening.json"
@@ -131,6 +135,7 @@ jobs:
           node benchmarks/dictionary-navigation.mjs http://127.0.0.1:8765/ "$RUNNER_TEMP/build-report/dictionary-navigation.json" || browser_status=1
           node benchmarks/study-reliability.mjs http://127.0.0.1:8765/ "$RUNNER_TEMP/build-report" || browser_status=1
           node benchmarks/paged-browser-performance.mjs http://127.0.0.1:8765/ "$RUNNER_TEMP/build-report" || browser_status=1
+          node benchmarks/japanese-definitions.mjs http://127.0.0.1:8765/ "$RUNNER_TEMP/build-report" || browser_status=1
           node --experimental-strip-types benchmarks/study-scheduling.mjs "$RUNNER_TEMP/build-report/study-scheduling.json" || browser_status=1
           exit "$browser_status"
       - uses: actions/upload-artifact@v4
