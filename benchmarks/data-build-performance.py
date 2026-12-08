@@ -19,6 +19,9 @@ ENTRIES=219427
 def encode(value):
     return json.dumps(value,ensure_ascii=False,separators=(',',':')).encode('utf-8')
 
+def evidence_digest(value):
+    return hashlib.sha256(json.dumps(value,ensure_ascii=False,sort_keys=True,separators=(',',':')).encode('utf-8')).hexdigest()
+
 def fingerprint(db):
     schema=[list(r) for r in db.execute("SELECT type,name,tbl_name,sql FROM sqlite_master WHERE sql IS NOT NULL ORDER BY type,name")]
     tables={}
@@ -41,7 +44,7 @@ def candidate_summary(rows):
             'sha256':hashlib.sha256(encode(candidates)).hexdigest(),
             'sample':next((p for eid,i,p in candidates if eid==1400800 and i==0),None)}
 
-def single(repo,source,tomoshi,work,producer,layer_cache=None,matching_policy=CURRENT,*,frozen_lock):
+def single(repo,source,tomoshi,work,producer,layer_cache=None,matching_policy=CURRENT,*,frozen_lock,export_cache=None):
     frozen=verified_sources(source,frozen_lock)
     if frozen['files']['JMdict_NG.gz']['sha256']!=SOURCE_SHA or frozen['files']['JMdict_e_NG_examp.gz']['sha256']!=EXAMPLES_SHA:
         raise ValueError('benchmark requires its declared frozen source pair')
@@ -49,9 +52,9 @@ def single(repo,source,tomoshi,work,producer,layer_cache=None,matching_policy=CU
     sys.path.insert(0,str(repo.resolve()))
     from scripts import public_catalog
     with catalog_context(public_catalog,frozen) as validation_options:
-        return _single(repo,source,tomoshi,work,producer,layer_cache,matching_policy,validation_options)
+        return _single(repo,source,tomoshi,work,producer,layer_cache,matching_policy,validation_options,export_cache)
 
-def _single(repo,source,tomoshi,work,producer,layer_cache,matching_policy,validation_options):
+def _single(repo,source,tomoshi,work,producer,layer_cache,matching_policy,validation_options,export_cache=None):
     sys.path.insert(0,str(repo.resolve()))
     from scripts import vocab,examples,catalog,public_catalog
     from contextlib import closing
@@ -92,6 +95,7 @@ def _single(repo,source,tomoshi,work,producer,layer_cache,matching_policy,valida
                 expected_references=[{'id':eid,'references':refs} for eid,refs in grouped.items()]
                 reference_only=len(grouped.keys()-aligned)
         kwargs={**validation_options,**({'layer_cache':layer_cache} if layer_cache is not None else {})}
+        if export_cache is not None:kwargs['export_cache']=export_cache
         report=production_build.build(source,tomoshi,work,output,producer,workers=2,expected_entries=ENTRIES,inspect_databases=observe,**kwargs)
         inventory=json.loads((output/public_catalog.INVENTORY).read_text())
         manifest=report['manifest']
@@ -167,6 +171,7 @@ def _single(repo,source,tomoshi,work,producer,layer_cache,matching_policy,valida
                          'public_files':inventory['files'],'public_manifest':report['manifest'],
                          'master_counts':report['master_counts'],'example_counts':report['example_counts']})
         return {'phase_seconds':report['phase_seconds'],'workers':report['workers'],'cache_check_runs_seconds':checks,'layer_reuse':report.get('layer_reuse'),
+                'export_cache_reuse':report.get('export_cache_reuse'),'export_cache_key':report.get('export_cache_key'),
                 'peak_process_rss_including_validation_mib':round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss/1024,2),
                 'peak_child_rss_mib':round(resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss/1024,2),
                 'sqlite_source_id':sqlite3.connect(':memory:').execute('select sqlite_source_id()').fetchone()[0],
@@ -217,10 +222,10 @@ def _single(repo,source,tomoshi,work,producer,layer_cache,matching_policy,valida
             'sqlite_source_id':sqlite3.connect(':memory:').execute('select sqlite_source_id()').fetchone()[0],
             'public_summary':seal,'evidence':evidence}
 
-def invoke(root,source,tomoshi,work,producer,layer_cache=None,retain_public=None,matching_policy=CURRENT,*,frozen_lock):
+def invoke(root,source,tomoshi,work,producer,layer_cache=None,retain_public=None,matching_policy=CURRENT,*,frozen_lock,export_cache=None):
     path=work.with_suffix('.result.json')
     args=[sys.executable,__file__,'--single',str(root),str(source),str(tomoshi),str(work),producer,str(path),matching_policy,str(frozen_lock)]
-    if layer_cache is not None:args.append(str(layer_cache))
+    args.extend([str(layer_cache) if layer_cache is not None else '-',str(export_cache) if export_cache is not None else '-'])
     subprocess.run(args,check=True)
     result=json.loads(path.read_text());path.unlink()
     if retain_public is not None:
@@ -286,7 +291,11 @@ def comparison_pair(reference,candidate):
 def main():
     if len(sys.argv)>1 and sys.argv[1]=='--single':
         _,_,root,source,tomoshi,work,producer,out,matching_policy,frozen_lock,*cache=sys.argv
-        r=single(Path(root),Path(source),Path(tomoshi),Path(work),producer,Path(cache[0]) if cache else None,matching_policy,frozen_lock=Path(frozen_lock))
+        if len(cache)>2:raise ValueError('unexpected cache arguments')
+        layer=Path(cache[0]) if cache and cache[0]!='-' else None
+        export=Path(cache[1]) if len(cache)>1 and cache[1]!='-' else None
+        r=single(Path(root),Path(source),Path(tomoshi),Path(work),producer,layer,matching_policy,
+                 frozen_lock=Path(frozen_lock),export_cache=export)
         Path(out).write_text(json.dumps(r,ensure_ascii=False))
         print('Completed',root,json.dumps(r['phase_seconds']),flush=True)
         return
@@ -339,6 +348,35 @@ def main():
         base=results['candidate']['phase_seconds']['cold_build_total']
         report['layer_cache_reduction_percent']={k:round(100*(base-v['phase_seconds']['cold_build_total'])/base,2) for k,v in scenarios.items()}
         report['layer_cache_scope']='local content-addressed layers on same runner; includes hashing and SQLite checks; excludes Actions remote cache upload/download; fresh public export every scenario'
+        if (a.candidate/'scripts'/'export_cache.py').is_file():
+            cores=(a.work/'export-core').resolve();core_scenarios={};key=None
+            expected_digest=evidence_digest(candidate)
+            for scenario,hit in (('seed',False),('warm',True),('missing',False),('corrupt',False)):
+                if scenario in ('missing','corrupt'):
+                    target=next(iter(sorted((cores/key/'entries').glob('*.json'))))
+                    if scenario=='missing':target.unlink()
+                    else:
+                        with target.open('ab') as stream:stream.write(b'\n')
+                result=invoke(a.candidate.resolve(),a.source.resolve(),a.tomoshi.resolve(),
+                    (a.work/('core-'+scenario)).resolve(),a.candidate_producer,layers,
+                    frozen_lock=a.frozen_lock,export_cache=cores)
+                observed=result.pop('evidence')
+                if observed!=candidate:
+                    raise RuntimeError('export core '+scenario+' output differs: '+str([k for k in candidate.keys()|observed.keys() if candidate.get(k)!=observed.get(k)]))
+                if result['export_cache_reuse'] is not hit or result['layer_reuse']!=dict.fromkeys(('master','examples','chinese'),True):
+                    raise RuntimeError('unexpected export cache reuse: '+scenario)
+                current=result['export_cache_key']
+                if not isinstance(current,str) or len(current)!=64 or (key is not None and current!=key):
+                    raise RuntimeError('unstable export core identity')
+                key=current
+                result['actual_evidence_sha256']=evidence_digest(observed)
+                result['exact_evidence_matches_uncached']=True
+                core_scenarios[scenario]=result
+            report['export_cache_scenarios']=core_scenarios
+            report['export_cache_expected_evidence_sha256']=expected_digest
+            report['export_cache_bytes']=sum(path.stat().st_size for path in (cores/key).rglob('*') if path.is_file())
+            report['export_cache_scope']='same verified warm database layers; stable JSON restore uses checked copies; dynamic Chinese output and full seal rerun; cold seed includes verified cache saving; missing and corrupt core files rebuild independently; Actions upload/download excluded'
+            report['export_cache_reduction_percent']={name:round(100*(scenarios['warm']['phase_seconds']['cold_build_total']-result['phase_seconds']['cold_build_total'])/scenarios['warm']['phase_seconds']['cold_build_total'],2) for name,result in core_scenarios.items()}
     a.output.write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
     print(json.dumps(report,ensure_ascii=False,indent=2))
     if not equivalent:raise RuntimeError('output equivalence failed: '+str(different))

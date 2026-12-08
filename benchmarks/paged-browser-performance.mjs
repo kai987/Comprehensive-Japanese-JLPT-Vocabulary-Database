@@ -99,6 +99,8 @@ async function exercise({name,query,expectedPaths,legacyPaths,check}){
   assert.ok(workers.length,'actual public UI did not start its dictionary worker');
   assert.equal(responses.length,requests.length,'every catalog request must have completed byte evidence');
   assert.ok(requests.includes('manifest.json')&&requests.includes('catalog-integrity.json'));
+  const inventoryRequests=requests.filter(path=>path==='catalog-integrity.json').length;
+  assert.equal(inventoryRequests,1,`${name}: main and worker must share one verified inventory download`);
   const data=responses.filter(row=>row.path!=='manifest.json'&&row.path!=='catalog-integrity.json');
   assert.deepEqual([...new Set(data.map(row=>row.path))].sort(),[...expectedPaths].sort(),`${name}: unexpected catalog data paths`);
   for(const path of expectedPaths)assert.equal(data.filter(row=>row.path===path).length,1,`${name}: duplicate data request ${path}`);
@@ -106,7 +108,7 @@ async function exercise({name,query,expectedPaths,legacyPaths,check}){
   await page.screenshot({path:resolve(out,`paged-${name}.png`),fullPage:true});
   const model=byteModels(responses,legacyPaths),actualBytes=responses.reduce((n,row)=>n+row.decodedBodyBytes,0);
   const report={name,url:page.url(),coldBrowserUiReadyMs:readyMs,workers,requests:responses,
-   actual:{catalogRequests:responses.length,decodedBodyBytes:actualBytes,dataOnlyDecodedBodyBytes:data.reduce((n,row)=>n+row.decodedBodyBytes,0),
+   actual:{catalogRequests:responses.length,inventoryRequests,decodedBodyBytes:actualBytes,dataOnlyDecodedBodyBytes:data.reduce((n,row)=>n+row.decodedBodyBytes,0),
     encodedBodyBytes:responses.every(row=>row.encodedBodyBytes!==null)?responses.reduce((n,row)=>n+row.encodedBodyBytes,0):null},
    legacyModels:model,decodedBytesBelowCapabilityDisabledModel:actualBytes<model.usingCapabilityDisabledProjection.totalDecodedBodyBytes,
    evidence,pageErrors};

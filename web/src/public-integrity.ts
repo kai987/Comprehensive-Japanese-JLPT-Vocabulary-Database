@@ -6,9 +6,11 @@ import type {Manifest} from './catalog.ts';
 import {createAsyncLru} from './cache.ts';
 type Proof={bytes:number;sha256:string};
 type Inventory={schema:1;producer:string;files:Record<string,Proof>};
+type VerifiedInventory={raw:Uint8Array;value:Inventory};
+export type PublicInventoryTransfer={base:string;version:string;integrityHash:string;bytes:Uint8Array};
 const HASH=/^[a-f0-9]{64}$/,VERSION=/^[a-f0-9]{20}$/;
 const MAX_SHARD=32*1024*1024,MAX_INVENTORY=2*1024*1024;
-const inventoryCache=createAsyncLru<Inventory>(2);
+const inventoryCache=createAsyncLru<VerifiedInventory>(2);
 const validObject=(x:unknown):x is Record<string,unknown>=>!!x&&typeof x==='object'&&!Array.isArray(x);
 function require(ok:unknown,message:string):asserts ok{if(!ok)throw new Error(message)}
 async function sha(raw:Uint8Array){return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',raw as Uint8Array<ArrayBuffer>)),b=>b.toString(16).padStart(2,'0')).join('')}
@@ -36,7 +38,38 @@ function proof(inv:Inventory,key:string):Proof|undefined{
 async function checked(raw:Uint8Array,p:Proof|undefined){
  require(p&&raw.byteLength===p.bytes&&await sha(raw)===p.sha256,'词库快照或文件校验不一致，请刷新后重试');
 }
-function inventoryKey(base:string,hash:string){return base+'|'+hash}
+function canonicalBase(base:string){
+ return new URL(base,typeof document!=='undefined'?document.baseURI:typeof location!=='undefined'?location.href:undefined).href;
+}
+export function publicInventoryKey(base:string,m:Manifest){
+ require(m.mode==='public'&&typeof m.version==='string'&&VERSION.test(m.version)&&typeof m.integrityHash==='string'&&HASH.test(m.integrityHash),'缺少有效词库快照');
+ return JSON.stringify([canonicalBase(base),m.version,m.integrityHash]);
+}
+async function verifiedInventory(base:string,m:Manifest){
+ const key=publicInventoryKey(base,m),hash=m.integrityHash;
+ return inventoryCache.get(key,async()=>{
+  const raw=await bytes(base+'catalog-integrity.json',MAX_INVENTORY,'no-store');
+  require(await sha(raw)===hash,'词库已更新，请刷新后重试');
+  return {raw,value:inventory(raw)};
+ });
+}
+/** The transferred buffer is always a separate copy; the main cache stays usable. */
+export async function exportPublicInventory(base:string,m:Manifest):Promise<PublicInventoryTransfer>{
+ const canonical=canonicalBase(base),version=m.version,integrityHash=m.integrityHash;
+ const cached=await verifiedInventory(base,m);
+ return {base:canonical,version:version!,integrityHash:integrityHash!,bytes:new Uint8Array(cached.raw)};
+}
+/** A worker receives original bytes, never a trusted-looking parsed object. */
+export async function adoptPublicInventory(base:string,m:Manifest,input:unknown){
+ const key=publicInventoryKey(base,m),hash=m.integrityHash,version=m.version;
+ require(validObject(input)&&Object.keys(input).length===4&&['base','version','integrityHash','bytes'].every(name=>Object.hasOwn(input,name))&&input.base===canonicalBase(base)&&input.version===version&&input.integrityHash===hash&&input.bytes instanceof Uint8Array&&input.bytes.buffer instanceof ArrayBuffer&&input.bytes.byteLength>0&&input.bytes.byteLength<=MAX_INVENTORY,'词库完整性清单交接无效');
+ // Copy before the first await: a caller cannot change the bytes between their
+ // digest check and JSON parsing. Retain at most two verified inventories.
+ const raw=new Uint8Array(input.bytes);
+ require(await sha(raw)===hash,'词库完整性清单交接校验不一致');
+ const value=inventory(raw);
+ await inventoryCache.get(key,async()=>({raw,value}));
+}
 export async function openPublicManifest(base:string):Promise<Manifest>{
  const [raw,rawInventory]=await Promise.all([bytes(base+'manifest.json',65536,'no-store'),bytes(base+'catalog-integrity.json',MAX_INVENTORY,'no-store')]);
  const inv=inventory(rawInventory);
@@ -54,17 +87,12 @@ export async function openPublicManifest(base:string):Promise<Manifest>{
  if('browseIndex' in value||'browseBlockSize' in value)require(value.browseIndex===1&&value.browseBlockSize===960&&value.kanaIndex===true&&value.posIndex===true,'分页浏览能力标记无效');
  if('chineseIndex' in value||'chineseBucketCount' in value)require(value.chineseIndex===1&&value.chineseBucketCount===64&&'chineseReferenceCount' in value&&'chineseSupplementCount' in value,'中文分桶能力标记无效');
  const integrityHash=await sha(rawInventory);
- await inventoryCache.get(inventoryKey(base,integrityHash),async()=>inv);
- return {...value,integrityHash} as unknown as Manifest;
+ const opened={...value,integrityHash} as unknown as Manifest;
+ await inventoryCache.get(publicInventoryKey(base,opened),async()=>({raw:rawInventory,value:inv}));
+ return opened;
 }
 export async function readVerifiedShard<T>(base:string,m:Manifest,path:string,missing=false):Promise<T>{
- require(m.mode==='public'&&typeof m.version==='string'&&VERSION.test(m.version)&&typeof m.integrityHash==='string'&&HASH.test(m.integrityHash),'缺少有效词库快照');
- const hash=m.integrityHash;
- const inv=await inventoryCache.get(inventoryKey(base,hash),async()=>{
-  const raw=await bytes(base+'catalog-integrity.json',MAX_INVENTORY,'no-store');
-  require(await sha(raw)===hash,'词库已更新，请刷新后重试');
-  return inventory(raw);
- });
+ const {value:inv}=await verifiedInventory(base,m);
  const key=m.version+'/'+path,p=proof(inv,key);
  if(!p&&missing)return [] as T;
  require(p,'词库清单缺少分片：'+path);

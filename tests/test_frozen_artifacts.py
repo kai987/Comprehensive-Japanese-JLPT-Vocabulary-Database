@@ -76,6 +76,25 @@ class FrozenArtifactsTests(unittest.TestCase):
         self.assertIn('FAIL', render(report))
         self.assertNotIn('PASS', render(report))
 
+    def test_summary_keeps_database_and_json_cache_scenarios_distinct(self):
+        result = {'phase_seconds': {'cold_build_total': 12, 'seal': 3},
+                  'exact_evidence_matches_uncached': True}
+        report = {'equivalent': True,
+                  'layer_cache_scenarios': {'seed': result, 'warm': result, 'partial': result},
+                  'export_cache_scenarios': {name: result for name in ('seed', 'warm', 'missing', 'corrupt')},
+                  'paging_verification': {'combinations': 5184, 'indexed_rows': 1003709,
+                                          'file_count': 1427, 'files': ['large-proof'] * 10000}}
+        summary = render(report)
+        for name in ('seed', 'warm', 'partial'):
+            self.assertIn('| DB cache / ' + name + ' |', summary)
+        for name in ('seed', 'warm', 'missing', 'corrupt'):
+            self.assertIn('| JSON cache / ' + name + ' |', summary)
+        self.assertIn('exact evidence equal', summary)
+        self.assertIn('5184', summary)
+        self.assertLess(len(summary.encode()), 4096)
+        report['export_cache_scenarios']['corrupt'] = {'phase_seconds': {}}
+        self.assertIn('incomplete — inspect evidence', render(report))
+
 
 if __name__ == '__main__':
     unittest.main()
