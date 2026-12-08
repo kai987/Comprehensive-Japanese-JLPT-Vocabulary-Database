@@ -1,0 +1,5930 @@
+[
+  {
+    "id": 1007220,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [],
+    "readings": [
+      "たじろぐ"
+    ],
+    "level": "unclassified",
+    "categories": [
+      "duplicate_cleanup"
+    ],
+    "origins": [
+      "text-risk-scan"
+    ],
+    "old": [
+      "退缩；畏缩；后退；畏缩"
+    ],
+    "new": [
+      "退缩；畏缩；后退"
+    ],
+    "reason": "仅移除同一释义中完全重复的分号片段，保留首次出现的顺序与其余文字。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 1011840,
+    "sense": 3,
+    "sourceSense": 2,
+    "forms": [],
+    "readings": [
+      "ぼつぼつ"
+    ],
+    "level": "N1",
+    "categories": [
+      "semantic"
+    ],
+    "origins": [
+      "n1-review-initial-findings.json"
+    ],
+    "old": [
+      "到处；零散地"
+    ],
+    "new": [
+      "零零星星地；零散地"
+    ],
+    "reason": "此义项的 here and there / scattered 表示稀疏点在；“到处”会让人误读为广泛遍布。现有“零散地”应保留该限制，不与“到处”并列。",
+    "evidence": [
+      "https://kotobank.jp/jeword/%E3%81%BC%E3%81%A4%E3%81%BC%E3%81%A4"
+    ]
+  },
+  {
+    "id": 1035550,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [],
+    "readings": [
+      "オリエンテーション"
+    ],
+    "level": "N1",
+    "categories": [
+      "semantic"
+    ],
+    "origins": [
+      "n1-review-initial-findings.json"
+    ],
+    "old": [
+      "方向；定向；入学（入职）指导"
+    ],
+    "new": [
+      "入学（入职）指导；情况介绍；确定方向或方针"
+    ],
+    "reason": "借词在日语中指新人适应环境的指导、说明，亦可指确定进路或方针。“方向；定向”直接搬用英语的一般词义，会误导为地理方向或物理定向。",
+    "evidence": [
+      "https://kotobank.jp/word/%E3%81%8A%E3%82%8A%E3%81%88%E3%82%93%E3%81%A6%E3%83%BC%E3%81%97%E3%82%88%E3%82%93-3146670"
+    ]
+  },
+  {
+    "id": 1064050,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [
+      "Ｇパン"
+    ],
+    "readings": [
+      "ジーパン"
+    ],
+    "level": "N1",
+    "categories": [
+      "semantic"
+    ],
+    "origins": [
+      "n1-review-initial-findings.json"
+    ],
+    "old": [
+      "牛仔裤；工装裤"
+    ],
+    "new": [
+      "牛仔裤（粗斜纹棉布制）"
+    ],
+    "reason": "Gパン／ジーパン指 denim 制作的牛仔裤；笼统的“工装裤”扩大到非牛仔材质和其他工作裤，超出了该日语借词的范围。",
+    "evidence": [
+      "https://kotobank.jp/word/%E3%81%98%E3%83%BC%E3%81%B1%E3%82%93-3181597"
+    ]
+  },
+  {
+    "id": 1103110,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [],
+    "readings": [
+      "パンク"
+    ],
+    "level": "N1",
+    "categories": [
+      "semantic"
+    ],
+    "origins": [
+      "n1-review-initial-findings.json"
+    ],
+    "old": [
+      "轮胎爆裂；扁胎；爆胎"
+    ],
+    "new": [
+      "轮胎扎破；轮胎漏气；瘪胎；爆胎"
+    ],
+    "reason": "原释义有 puncture、flat tyre、blowout。当前两次强调爆裂，未清楚覆盖最常见的扎破漏气；日文辞书第一义明确为轮胎破损后漏气，不要求发生爆裂。",
+    "evidence": [
+      "https://kotobank.jp/word/%E3%81%B1%E3%82%93%E3%81%8F-3165074"
+    ]
+  },
+  {
+    "id": 1152090,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [
+      "悪性腫瘍"
+    ],
+    "readings": [
+      "あくせいしゅよう"
+    ],
+    "level": "unclassified",
+    "categories": [
+      "duplicate_cleanup"
+    ],
+    "origins": [
+      "text-risk-scan"
+    ],
+    "old": [
+      "恶性肿瘤；恶性肿瘤；恶性肿块；癌症"
+    ],
+    "new": [
+      "恶性肿瘤；恶性肿块；癌症"
+    ],
+    "reason": "仅移除同一释义中完全重复的分号片段，保留首次出现的顺序与其余文字。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 1167650,
+    "sense": 3,
+    "sourceSense": 2,
+    "forms": [
+      "逸らす"
+    ],
+    "readings": [
+      "そらす"
+    ],
+    "level": "N1",
+    "categories": [
+      "semantic"
+    ],
+    "origins": [
+      "n1-review-initial-findings.json"
+    ],
+    "old": [
+      "未击中；偏离（目标、球等）"
+    ],
+    "new": [
+      "未击中（目标）；漏接（球）"
+    ],
+    "reason": "miss a ball 在这个义项中包括未能接住球，不能只译为未击中或偏离；日文辞书明确以未捉住、逃过为释义，举接漏球的用法。",
+    "evidence": [
+      "https://kotobank.jp/word/%E9%80%B8%E3%82%89%E3%81%99-555432"
+    ]
+  },
+  {
+    "id": 1176510,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [
+      "延長"
+    ],
+    "readings": [
+      "えんちょう"
+    ],
+    "level": "N2",
+    "categories": [
+      "duplicate_cleanup"
+    ],
+    "origins": [
+      "text-risk-scan"
+    ],
+    "old": [
+      "延长；拉长；延伸；延长"
+    ],
+    "new": [
+      "延长；拉长；延伸"
+    ],
+    "reason": "仅移除同一释义中完全重复的分号片段，保留首次出现的顺序与其余文字。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 1182940,
+    "sense": 2,
+    "sourceSense": 1,
+    "forms": [
+      "乙"
+    ],
+    "readings": [
+      "おつ",
+      "オツ"
+    ],
+    "level": "N1",
+    "categories": [
+      "semantic"
+    ],
+    "origins": [
+      "n1-review-initial-findings.json"
+    ],
+    "old": [
+      "时髦的；别致的；机智的；有品味的"
+    ],
+    "new": [
+      "时髦的；别致的；机智的；有品味的；别有风味的（食物等）"
+    ],
+    "reason": "source 的 tasty 未得到明确覆盖，“有品味”不能表达食品的滋味。日中辞典以料理说明其别有风味的用法，宜补回这一语义。",
+    "evidence": [
+      "https://kotobank.jp/jazhword/%E4%B9%99"
+    ]
+  },
+  {
+    "id": 1185170,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [
+      "下車"
+    ],
+    "readings": [
+      "げしゃ"
+    ],
+    "level": "N2",
+    "categories": [
+      "duplicate_cleanup"
+    ],
+    "origins": [
+      "text-risk-scan"
+    ],
+    "old": [
+      "下车；下车；下（车）"
+    ],
+    "new": [
+      "下车；下（车）"
+    ],
+    "reason": "仅移除同一释义中完全重复的分号片段，保留首次出现的顺序与其余文字。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 1190510,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [
+      "加配米"
+    ],
+    "readings": [
+      "かはいまい"
+    ],
+    "level": "unclassified",
+    "categories": [
+      "duplicate_cleanup"
+    ],
+    "origins": [
+      "text-risk-scan"
+    ],
+    "old": [
+      "额外配给米；额外配给米"
+    ],
+    "new": [
+      "额外配给米"
+    ],
+    "reason": "仅移除同一释义中完全重复的分号片段，保留首次出现的顺序与其余文字。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 1195250,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [
+      "荷"
+    ],
+    "readings": [
+      "に"
+    ],
+    "level": "N1",
+    "categories": [
+      "semantic"
+    ],
+    "origins": [
+      "n1-review-initial-findings.json"
+    ],
+    "old": [
+      "货物；行李；货运；商品"
+    ],
+    "new": [
+      "货物；行李；运载的物品"
+    ],
+    "reason": "此处 load / cargo / freight / goods 都是被运输的物品。“货运”是运输活动或业务，属于把英语 freight 的另一种词义串入本义项。",
+    "evidence": [
+      "https://kotobank.jp/word/%E8%8D%B7-456291"
+    ]
+  },
+  {
+    "id": 1199580,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [
+      "回線制御規則"
+    ],
+    "readings": [
+      "かいせんせいぎょきそく"
+    ],
+    "level": "unclassified",
+    "categories": [
+      "duplicate_cleanup"
+    ],
+    "origins": [
+      "text-risk-scan"
+    ],
+    "old": [
+      "线路规程；线路规程"
+    ],
+    "new": [
+      "线路规程"
+    ],
+    "reason": "仅移除同一释义中完全重复的分号片段，保留首次出现的顺序与其余文字。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 1199900,
+    "sense": 3,
+    "sourceSense": 2,
+    "forms": [
+      "壊れる",
+      "毀れる"
+    ],
+    "readings": [
+      "こわれる"
+    ],
+    "level": "N4",
+    "categories": [
+      "semantic"
+    ],
+    "origins": [
+      "n2-n5-review-findings.json"
+    ],
+    "old": [
+      "落空；破裂；失败；中止；破坏（气氛、形象等）"
+    ],
+    "new": [
+      "落空；破裂；失败；中止；（气氛、形象等）被破坏"
+    ],
+    "reason": "本义项是计划、关系或气氛自身发生崩坏的自动词。原译最后的“破坏（气氛、形象等）”使学习者把气氛、形象理解成主动动作的宾语，应保留源文 to be ruined 的受事方向。",
+    "evidence": [
+      "https://kotobank.jp/word/%E5%A3%8A%E3%82%8C%E3%82%8B-505755"
+    ]
+  },
+  {
+    "id": 1203410,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [
+      "外貨"
+    ],
+    "readings": [
+      "がいか"
+    ],
+    "level": "N1",
+    "categories": [
+      "semantic"
+    ],
+    "origins": [
+      "n1-review-initial-findings.json"
+    ],
+    "old": [
+      "外币；外汇；外国汇兑"
+    ],
+    "new": [
+      "外币；外汇"
+    ],
+    "reason": "此义项指外国货币或外汇资产。“外国汇兑”会引出兑换、结算行为，不能作为外貨本身的独立对应义。",
+    "evidence": [
+      "https://kotobank.jp/word/%E5%A4%96%E8%B2%A8-456833"
+    ]
+  },
+  {
+    "id": 1204240,
+    "sense": 2,
+    "sourceSense": 1,
+    "forms": [
+      "外来"
+    ],
+    "readings": [
+      "がいらい"
+    ],
+    "level": "N1",
+    "categories": [
+      "semantic"
+    ],
+    "origins": [
+      "n1-review-initial-findings.json"
+    ],
+    "old": [
+      "门诊；门诊护理；门诊部"
+    ],
+    "new": [
+      "门诊患者；门诊诊疗；门诊部"
+    ],
+    "reason": "outpatient care 是门诊诊疗服务，不局限于护理；source 同时列出 outpatient（门诊患者），当前译文未明确覆盖。",
+    "evidence": [
+      "https://kotobank.jp/word/%E5%A4%96%E6%9D%A5-458645",
+      "https://kotobank.jp/word/%E5%A4%96%E6%9D%A5%E6%82%A3%E8%80%85-458646"
+    ]
+  },
+  {
+    "id": 1206530,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [
+      "学ぶ",
+      "學ぶ"
+    ],
+    "readings": [
+      "まなぶ"
+    ],
+    "level": "N3",
+    "categories": [
+      "duplicate_cleanup"
+    ],
+    "origins": [
+      "text-risk-scan"
+    ],
+    "old": [
+      "学习；学习；修习"
+    ],
+    "new": [
+      "学习；修习"
+    ],
+    "reason": "仅移除同一释义中完全重复的分号片段，保留首次出现的顺序与其余文字。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 1207560,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [
+      "顎",
+      "頤",
+      "腭",
+      "腮",
+      "顋",
+      "齶"
+    ],
+    "readings": [
+      "あご",
+      "アゴ"
+    ],
+    "level": "N1",
+    "categories": [
+      "semantic"
+    ],
+    "origins": [
+      "n1-review-initial-findings.json"
+    ],
+    "old": [
+      "下颌；下巴"
+    ],
+    "new": [
+      "颌（包括上颌、下颌）；下巴"
+    ],
+    "reason": "jaw 指颌，可包括上下颌；chin 才是下巴。当前“下颌；下巴”将 jaw 的范围缩到下颌，丢失上颌所涵盖的范围。",
+    "evidence": [
+      "https://kotobank.jp/word/%E9%A1%8E-24913"
+    ]
+  },
+  {
+    "id": 1224760,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [
+      "儀典"
+    ],
+    "readings": [
+      "ぎてん"
+    ],
+    "level": "unclassified",
+    "categories": [
+      "duplicate_cleanup"
+    ],
+    "origins": [
+      "text-risk-scan"
+    ],
+    "old": [
+      "仪式；典礼；仪式；礼拜"
+    ],
+    "new": [
+      "仪式；典礼；礼拜"
+    ],
+    "reason": "仅移除同一释义中完全重复的分号片段，保留首次出现的顺序与其余文字。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 1224820,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [
+      "儀礼"
+    ],
+    "readings": [
+      "ぎれい"
+    ],
+    "level": "unclassified",
+    "categories": [
+      "duplicate_cleanup"
+    ],
+    "origins": [
+      "text-risk-scan"
+    ],
+    "old": [
+      "礼仪；礼节；形式；礼节"
+    ],
+    "new": [
+      "礼仪；礼节；形式"
+    ],
+    "reason": "仅移除同一释义中完全重复的分号片段，保留首次出现的顺序与其余文字。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 1225920,
+    "sense": 2,
+    "sourceSense": 1,
+    "forms": [
+      "義理"
+    ],
+    "readings": [
+      "ぎり"
+    ],
+    "level": "N1",
+    "categories": [
+      "semantic"
+    ],
+    "origins": [
+      "n1-review-initial-findings.json"
+    ],
+    "old": [
+      "姻亲；婚姻关系"
+    ],
+    "new": [
+      "姻亲的；由婚姻形成的亲属关系"
+    ],
+    "reason": "relation by marriage 指姻亲关系，不是婚姻关系本身；应明确亲属关系，避免把“義理の”误学为配偶之间的婚姻关系。",
+    "evidence": [
+      "https://kotobank.jp/word/%E7%BE%A9%E7%90%86-53569"
+    ]
+  },
+  {
+    "id": 1232920,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [
+      "距離"
+    ],
+    "readings": [
+      "きょり"
+    ],
+    "level": "N1",
+    "categories": [
+      "semantic"
+    ],
+    "origins": [
+      "n1-review-initial-findings.json"
+    ],
+    "old": [
+      "距离；射程；间隔"
+    ],
+    "new": [
+      "距离；间隔"
+    ],
+    "reason": "同列的 distance / range / interval 描述两处之间的间隔。此处 range 不应擅自缩为武器射程；日语普通名词“距離”没有在该义项中专门指定射击。",
+    "evidence": [
+      "https://kotobank.jp/word/%E8%B7%9D%E9%9B%A2-480002"
+    ]
+  },
+  {
+    "id": 1235190,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [
+      "共鳴"
+    ],
+    "readings": [
+      "きょうめい"
+    ],
+    "level": "N1",
+    "categories": [
+      "semantic"
+    ],
+    "origins": [
+      "n1-review-initial-findings.json"
+    ],
+    "old": [
+      "共鸣；谐振"
+    ],
+    "new": [
+      "共振（物理、化学）；共鸣；谐振"
+    ],
+    "reason": "source 明确包括 physics 与 chem 领域。化学 resonance 的标准术语是“共振”；只列共鸣、谐振会漏掉该专业领域的正确名称。",
+    "evidence": [
+      "https://www.dxhx.pku.edu.cn/CN/Y2021/V36/I8/2009012"
+    ]
+  },
+  {
+    "id": 1237270,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [
+      "教壇"
+    ],
+    "readings": [
+      "きょうだん"
+    ],
+    "level": "unclassified",
+    "categories": [
+      "duplicate_cleanup"
+    ],
+    "origins": [
+      "text-risk-scan"
+    ],
+    "old": [
+      "讲台；讲台；讲台"
+    ],
+    "new": [
+      "讲台"
+    ],
+    "reason": "仅移除同一释义中完全重复的分号片段，保留首次出现的顺序与其余文字。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 1239040,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [
+      "凝り固まる",
+      "こり固まる",
+      "凝固まる"
+    ],
+    "readings": [
+      "こりかたまる"
+    ],
+    "level": "unclassified",
+    "categories": [
+      "duplicate_cleanup",
+      "semantic"
+    ],
+    "origins": [
+      "text-risk-scan",
+      "risk-review-findings.json"
+    ],
+    "old": [
+      "凝结；凝固；硬化；凝块；凝结"
+    ],
+    "new": [
+      "凝结；凝固；硬化；凝结成块"
+    ],
+    "reason": "词性为 v5r/vi，所有英语 gloss 都是过程动词；“凝块”是名词，改为“凝结成块”以对应 to clot。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 1244180,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [
+      "区切り",
+      "句切り",
+      "区切",
+      "句切"
+    ],
+    "readings": [
+      "くぎり"
+    ],
+    "level": "N1",
+    "categories": [
+      "semantic"
+    ],
+    "origins": [
+      "n1-review-initial-findings.json"
+    ],
+    "old": [
+      "停顿；标点符号"
+    ],
+    "new": [
+      "停顿；句读；断句（话语或文章的分隔）"
+    ],
+    "reason": "此处 punctuation 对应话语或文章的停顿、分界或断句，不是标点符号本身。日文辞书释为意义、发音的切分及切分行为。",
+    "evidence": [
+      "https://kotobank.jp/word/%E5%8F%A5%E5%88%87%E3%82%8A-482862"
+    ]
+  },
+  {
+    "id": 1245370,
+    "sense": 3,
+    "sourceSense": 2,
+    "forms": [
+      "虚しい",
+      "空しい"
+    ],
+    "readings": [
+      "むなしい"
+    ],
+    "level": "N1",
+    "categories": [
+      "semantic"
+    ],
+    "origins": [
+      "n1-review-initial-findings.json"
+    ],
+    "old": [
+      "了无生气的；毫无生机的"
+    ],
+    "new": [
+      "无生命的；已死去的"
+    ],
+    "reason": "lifeless 在此日语义项指失去生命、死亡；“了无生气／毫无生机”容易仅被理解为精神萎靡或不活跃。两部日文辞书均明确以已死、无生命解释此义。",
+    "evidence": [
+      "https://kotobank.jp/word/%E7%A9%BA%E3%81%97%E3%81%84-642074"
+    ]
+  },
+  {
+    "id": 1263630,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [
+      "現行"
+    ],
+    "readings": [
+      "げんこう"
+    ],
+    "level": "N1",
+    "categories": [
+      "semantic"
+    ],
+    "origins": [
+      "n1-review-initial-findings.json"
+    ],
+    "old": [
+      "现行；现行制度；现役"
+    ],
+    "new": [
+      "现行；目前施行（如制度、法规等）"
+    ],
+    "reason": "present / current / in operation 指目前正在实行；“现役”引入服役或仍在某种职业活动中的含义，不是現行这一义项的独立对应释义。",
+    "evidence": [
+      "https://kotobank.jp/word/%E7%8F%BE%E8%A1%8C-60376"
+    ]
+  },
+  {
+    "id": 1264090,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [
+      "言いふらす",
+      "言い触らす",
+      "言触らす"
+    ],
+    "readings": [
+      "いいふらす"
+    ],
+    "level": "unclassified",
+    "categories": [
+      "duplicate_cleanup"
+    ],
+    "origins": [
+      "text-risk-scan"
+    ],
+    "old": [
+      "传播（谣言等）；散布；散布"
+    ],
+    "new": [
+      "传播（谣言等）；散布"
+    ],
+    "reason": "仅移除同一释义中完全重复的分号片段，保留首次出现的顺序与其余文字。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 1288790,
+    "sense": 4,
+    "sourceSense": 3,
+    "forms": [
+      "込める",
+      "籠める",
+      "篭める",
+      "罩める"
+    ],
+    "readings": [
+      "こめる"
+    ],
+    "level": "N1",
+    "categories": [
+      "duplicate_cleanup"
+    ],
+    "origins": [
+      "text-risk-scan"
+    ],
+    "old": [
+      "笼罩；遮蔽；笼罩；遮挡"
+    ],
+    "new": [
+      "笼罩；遮蔽；遮挡"
+    ],
+    "reason": "仅移除同一释义中完全重复的分号片段，保留首次出现的顺序与其余文字。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 1289060,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [
+      "今夏"
+    ],
+    "readings": [
+      "こんか"
+    ],
+    "level": "unclassified",
+    "categories": [
+      "duplicate_cleanup",
+      "semantic"
+    ],
+    "origins": [
+      "text-risk-scan",
+      "root-semantic-findings.json"
+    ],
+    "old": [
+      "今年夏天；明年夏天；去年夏天；今夏；今夏"
+    ],
+    "new": [
+      "今年夏天；今夏"
+    ],
+    "reason": "日语辞书将今夏解释为今年的夏天。英语 next/last summer 的相对季节表达不能直接译成明年或去年，造成日历年份偏移。",
+    "evidence": [
+      "https://kotobank.jp/word/%E4%BB%8A%E5%A4%8F-505830"
+    ]
+  },
+  {
+    "id": 1303630,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [
+      "散漫"
+    ],
+    "readings": [
+      "さんまん"
+    ],
+    "level": "unclassified",
+    "categories": [
+      "duplicate_cleanup"
+    ],
+    "origins": [
+      "text-risk-scan"
+    ],
+    "old": [
+      "模糊；散漫；心不在焉；松散；不认真；散漫；分散"
+    ],
+    "new": [
+      "模糊；散漫；心不在焉；松散；不认真；分散"
+    ],
+    "reason": "仅移除同一释义中完全重复的分号片段，保留首次出现的顺序与其余文字。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 1330170,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [
+      "寿",
+      "壽"
+    ],
+    "readings": [
+      "ことぶき"
+    ],
+    "level": "unclassified",
+    "categories": [
+      "duplicate_cleanup"
+    ],
+    "origins": [
+      "text-risk-scan"
+    ],
+    "old": [
+      "祝贺；祝贺；祝福"
+    ],
+    "new": [
+      "祝贺；祝福"
+    ],
+    "reason": "仅移除同一释义中完全重复的分号片段，保留首次出现的顺序与其余文字。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 1333510,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [
+      "週報"
+    ],
+    "readings": [
+      "しゅうほう"
+    ],
+    "level": "unclassified",
+    "categories": [
+      "duplicate_cleanup"
+    ],
+    "origins": [
+      "text-risk-scan"
+    ],
+    "old": [
+      "周报；周报"
+    ],
+    "new": [
+      "周报"
+    ],
+    "reason": "仅移除同一释义中完全重复的分号片段，保留首次出现的顺序与其余文字。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 1338240,
+    "sense": 15,
+    "sourceSense": 14,
+    "forms": [
+      "出る"
+    ],
+    "readings": [
+      "でる"
+    ],
+    "level": "N5",
+    "categories": [
+      "semantic"
+    ],
+    "origins": [
+      "n2-n5-review-findings.json"
+    ],
+    "old": [
+      "获得；得到；收到；被授予；被提供"
+    ],
+    "new": [
+      "获得；得到；收到；被授予；被提供；（文件等）被提交；（款项）被支付"
+    ],
+    "reason": "原译覆盖给予、取得、接受，却未明确覆盖源英文列出的文件提交（to be submitted / handed in / turned in）与款项支付（to be paid）。这些是实际的出る用法，不能只依靠“获得／收到”让读者推导。",
+    "evidence": [
+      "https://www2.ninjal.ac.jp/verbhandbook/headwords/%E5%87%BA%E3%82%8B.html"
+    ]
+  },
+  {
+    "id": 1338820,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [
+      "出現"
+    ],
+    "readings": [
+      "しゅつげん"
+    ],
+    "level": "unclassified",
+    "categories": [
+      "duplicate_cleanup"
+    ],
+    "origins": [
+      "text-risk-scan"
+    ],
+    "old": [
+      "出现；涌现；出现；到来；露面；产生"
+    ],
+    "new": [
+      "出现；涌现；到来；露面；产生"
+    ],
+    "reason": "仅移除同一释义中完全重复的分号片段，保留首次出现的顺序与其余文字。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 1339460,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [
+      "出席"
+    ],
+    "readings": [
+      "しゅっせき"
+    ],
+    "level": "N4",
+    "categories": [
+      "duplicate_cleanup"
+    ],
+    "origins": [
+      "text-risk-scan"
+    ],
+    "old": [
+      "出席；到场；出席"
+    ],
+    "new": [
+      "出席；到场"
+    ],
+    "reason": "仅移除同一释义中完全重复的分号片段，保留首次出现的顺序与其余文字。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 1358180,
+    "sense": 2,
+    "sourceSense": 1,
+    "forms": [
+      "食い込む",
+      "食込む"
+    ],
+    "readings": [
+      "くいこむ"
+    ],
+    "level": "unclassified",
+    "categories": [
+      "duplicate_cleanup"
+    ],
+    "origins": [
+      "text-risk-scan"
+    ],
+    "old": [
+      "蚕食；侵蚀；侵占；渗透（如市场）；突破（如排名）；侵蚀；占用（如时间、储蓄）"
+    ],
+    "new": [
+      "蚕食；侵蚀；侵占；渗透（如市场）；突破（如排名）；占用（如时间、储蓄）"
+    ],
+    "reason": "仅移除同一释义中完全重复的分号片段，保留首次出现的顺序与其余文字。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 1361850,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [
+      "新作"
+    ],
+    "readings": [
+      "しんさく"
+    ],
+    "level": "unclassified",
+    "categories": [
+      "duplicate_cleanup"
+    ],
+    "origins": [
+      "text-risk-scan"
+    ],
+    "old": [
+      "新作；新制作；新创作；新作品；新作"
+    ],
+    "new": [
+      "新作；新制作；新创作；新作品"
+    ],
+    "reason": "仅移除同一释义中完全重复的分号片段，保留首次出现的顺序与其余文字。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 1364780,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [
+      "神童"
+    ],
+    "readings": [
+      "しんどう"
+    ],
+    "level": "unclassified",
+    "categories": [
+      "duplicate_cleanup"
+    ],
+    "origins": [
+      "text-risk-scan"
+    ],
+    "old": [
+      "神童；天才儿童；神童"
+    ],
+    "new": [
+      "神童；天才儿童"
+    ],
+    "reason": "仅移除同一释义中完全重复的分号片段，保留首次出现的顺序与其余文字。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 1364900,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [
+      "神妙"
+    ],
+    "readings": [
+      "しんみょう",
+      "しんびょう"
+    ],
+    "level": "unclassified",
+    "categories": [
+      "duplicate_cleanup"
+    ],
+    "origins": [
+      "text-risk-scan"
+    ],
+    "old": [
+      "温顺；安静；温顺；谦虚；忠实；顺从"
+    ],
+    "new": [
+      "温顺；安静；谦虚；忠实；顺从"
+    ],
+    "reason": "仅移除同一释义中完全重复的分号片段，保留首次出现的顺序与其余文字。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 1370760,
+    "sense": 2,
+    "sourceSense": 1,
+    "forms": [
+      "吹く"
+    ],
+    "readings": [
+      "ふく"
+    ],
+    "level": "N5",
+    "categories": [
+      "duplicate_cleanup"
+    ],
+    "origins": [
+      "text-risk-scan"
+    ],
+    "old": [
+      "吹气；呼气；吹（热茶、蜡烛等）；吹气"
+    ],
+    "new": [
+      "吹气；呼气；吹（热茶、蜡烛等）"
+    ],
+    "reason": "仅移除同一释义中完全重复的分号片段，保留首次出现的顺序与其余文字。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 1374550,
+    "sense": 3,
+    "sourceSense": 2,
+    "forms": [
+      "凄い"
+    ],
+    "readings": [
+      "すごい",
+      "スゴイ",
+      "すごーい",
+      "すご〜い",
+      "すっごーい",
+      "スゴい",
+      "スゴーイ"
+    ],
+    "level": "N4",
+    "categories": [
+      "semantic"
+    ],
+    "origins": [
+      "n2-n5-review-findings.json"
+    ],
+    "old": [
+      "数量庞大的；极其广大的"
+    ],
+    "new": [
+      "程度惊人的；数量庞大的"
+    ],
+    "reason": "源文 to a great extent 表示一般程度很高，另有 vast (in numbers) 的数量义。原译“数量庞大的；极其广大的”把含义限于数量或空间范围，遗漏强度、程度义。",
+    "evidence": [
+      "https://kotobank.jp/word/%E5%87%84%E3%81%84-541501"
+    ]
+  },
+  {
+    "id": 1378180,
+    "sense": 2,
+    "sourceSense": 1,
+    "forms": [
+      "清らか"
+    ],
+    "readings": [
+      "きよらか"
+    ],
+    "level": "N1",
+    "categories": [
+      "duplicate_cleanup"
+    ],
+    "origins": [
+      "text-risk-scan"
+    ],
+    "old": [
+      "纯洁；清廉；清廉；天真无邪；柏拉图式的；贞洁"
+    ],
+    "new": [
+      "纯洁；清廉；天真无邪；柏拉图式的；贞洁"
+    ],
+    "reason": "仅移除同一释义中完全重复的分号片段，保留首次出现的顺序与其余文字。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 1380210,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [
+      "精力"
+    ],
+    "readings": [
+      "せいりょく"
+    ],
+    "level": "unclassified",
+    "categories": [
+      "duplicate_cleanup"
+    ],
+    "origins": [
+      "text-risk-scan"
+    ],
+    "old": [
+      "精力；活力；活力"
+    ],
+    "new": [
+      "精力；活力"
+    ],
+    "reason": "仅移除同一释义中完全重复的分号片段，保留首次出现的顺序与其余文字。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 1385450,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [
+      "接触"
+    ],
+    "readings": [
+      "せっしょく"
+    ],
+    "level": "N1",
+    "categories": [
+      "duplicate_cleanup"
+    ],
+    "origins": [
+      "text-risk-scan"
+    ],
+    "old": [
+      "接触；触碰；接触"
+    ],
+    "new": [
+      "接触；触碰"
+    ],
+    "reason": "仅移除同一释义中完全重复的分号片段，保留首次出现的顺序与其余文字。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 1395110,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [
+      "全権"
+    ],
+    "readings": [
+      "ぜんけん"
+    ],
+    "level": "unclassified",
+    "categories": [
+      "duplicate_cleanup"
+    ],
+    "origins": [
+      "text-risk-scan"
+    ],
+    "old": [
+      "全权；全权"
+    ],
+    "new": [
+      "全权"
+    ],
+    "reason": "仅移除同一释义中完全重复的分号片段，保留首次出现的顺序与其余文字。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 1396160,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [
+      "全幅"
+    ],
+    "readings": [
+      "ぜんぷく"
+    ],
+    "level": "unclassified",
+    "categories": [
+      "duplicate_cleanup"
+    ],
+    "origins": [
+      "text-risk-scan"
+    ],
+    "old": [
+      "全部的；全心全意的；最大限度的；全部的；一切的"
+    ],
+    "new": [
+      "全部的；全心全意的；最大限度的；一切的"
+    ],
+    "reason": "仅移除同一释义中完全重复的分号片段，保留首次出现的顺序与其余文字。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 1407370,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [
+      "他方"
+    ],
+    "readings": [
+      "たほう"
+    ],
+    "level": "N1",
+    "categories": [
+      "duplicate_cleanup"
+    ],
+    "origins": [
+      "text-risk-scan"
+    ],
+    "old": [
+      "一方；另一方；一个方向；另一个方向；一侧；另一侧；一方；另一方"
+    ],
+    "new": [
+      "一方；另一方；一个方向；另一个方向；一侧；另一侧"
+    ],
+    "reason": "仅移除同一释义中完全重复的分号片段，保留首次出现的顺序与其余文字。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 1412400,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [
+      "代理"
+    ],
+    "readings": [
+      "だいり"
+    ],
+    "level": "N3",
+    "categories": [
+      "duplicate_cleanup"
+    ],
+    "origins": [
+      "text-risk-scan"
+    ],
+    "old": [
+      "代理；代理权；代理"
+    ],
+    "new": [
+      "代理；代理权"
+    ],
+    "reason": "仅移除同一释义中完全重复的分号片段，保留首次出现的顺序与其余文字。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 1413180,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [
+      "大会"
+    ],
+    "readings": [
+      "たいかい"
+    ],
+    "level": "N3",
+    "categories": [
+      "duplicate_cleanup"
+    ],
+    "origins": [
+      "text-risk-scan"
+    ],
+    "old": [
+      "大会；大型集会；大型会议；大型集会"
+    ],
+    "new": [
+      "大会；大型集会；大型会议"
+    ],
+    "reason": "仅移除同一释义中完全重复的分号片段，保留首次出现的顺序与其余文字。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 1416000,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [
+      "諾否"
+    ],
+    "readings": [
+      "だくひ"
+    ],
+    "level": "unclassified",
+    "categories": [
+      "duplicate_cleanup"
+    ],
+    "origins": [
+      "text-risk-scan"
+    ],
+    "old": [
+      "同意或拒绝；可否；接受或推辞；赞成或反对；可否"
+    ],
+    "new": [
+      "同意或拒绝；可否；接受或推辞；赞成或反对"
+    ],
+    "reason": "仅移除同一释义中完全重复的分号片段，保留首次出现的顺序与其余文字。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 1429060,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [
+      "調べる",
+      "検べる"
+    ],
+    "readings": [
+      "しらべる"
+    ],
+    "level": "N4",
+    "categories": [
+      "duplicate_cleanup"
+    ],
+    "origins": [
+      "text-risk-scan"
+    ],
+    "old": [
+      "查阅；查阅；核查；感知；研究；询问；搜索"
+    ],
+    "new": [
+      "查阅；核查；感知；研究；询问；搜索"
+    ],
+    "reason": "仅移除同一释义中完全重复的分号片段，保留首次出现的顺序与其余文字。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 1429110,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [
+      "調合"
+    ],
+    "readings": [
+      "ちょうごう"
+    ],
+    "level": "unclassified",
+    "categories": [
+      "duplicate_cleanup"
+    ],
+    "origins": [
+      "text-risk-scan"
+    ],
+    "old": [
+      "混合；配制；调配；配制；调制"
+    ],
+    "new": [
+      "混合；配制；调配；调制"
+    ],
+    "reason": "仅移除同一释义中完全重复的分号片段，保留首次出现的顺序与其余文字。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 1429120,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [
+      "調査"
+    ],
+    "readings": [
+      "ちょうさ"
+    ],
+    "level": "N3",
+    "categories": [
+      "duplicate_cleanup"
+    ],
+    "origins": [
+      "text-risk-scan"
+    ],
+    "old": [
+      "调查；审查；询问；调查"
+    ],
+    "new": [
+      "调查；审查；询问"
+    ],
+    "reason": "仅移除同一释义中完全重复的分号片段，保留首次出现的顺序与其余文字。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 1429160,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [
+      "調剤"
+    ],
+    "readings": [
+      "ちょうざい"
+    ],
+    "level": "unclassified",
+    "categories": [
+      "duplicate_cleanup"
+    ],
+    "origins": [
+      "text-risk-scan"
+    ],
+    "old": [
+      "配药；配药；调制"
+    ],
+    "new": [
+      "配药；调制"
+    ],
+    "reason": "仅移除同一释义中完全重复的分号片段，保留首次出现的顺序与其余文字。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 1435020,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [
+      "停電"
+    ],
+    "readings": [
+      "ていでん"
+    ],
+    "level": "N2",
+    "categories": [
+      "duplicate_cleanup"
+    ],
+    "origins": [
+      "text-risk-scan"
+    ],
+    "old": [
+      "停电；断电；停止供电；停电"
+    ],
+    "new": [
+      "停电；断电；停止供电"
+    ],
+    "reason": "仅移除同一释义中完全重复的分号片段，保留首次出现的顺序与其余文字。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 1437290,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [
+      "的確",
+      "適確"
+    ],
+    "readings": [
+      "てきかく",
+      "てっかく"
+    ],
+    "level": "N2",
+    "categories": [
+      "duplicate_cleanup"
+    ],
+    "origins": [
+      "text-risk-scan"
+    ],
+    "old": [
+      "准确；精确；恰当；恰当"
+    ],
+    "new": [
+      "准确；精确；恰当"
+    ],
+    "reason": "仅移除同一释义中完全重复的分号片段，保留首次出现的顺序与其余文字。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 1440640,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [
+      "展望"
+    ],
+    "readings": [
+      "てんぼう"
+    ],
+    "level": "N1",
+    "categories": [
+      "duplicate_cleanup"
+    ],
+    "origins": [
+      "text-risk-scan"
+    ],
+    "old": [
+      "展望；前景；展望"
+    ],
+    "new": [
+      "展望；前景"
+    ],
+    "reason": "仅移除同一释义中完全重复的分号片段，保留首次出现的顺序与其余文字。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 1440970,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [
+      "貼り付け",
+      "張り付け",
+      "貼付け",
+      "はり付け",
+      "張付け"
+    ],
+    "readings": [
+      "はりつけ"
+    ],
+    "level": "unclassified",
+    "categories": [
+      "duplicate_cleanup"
+    ],
+    "origins": [
+      "text-risk-scan"
+    ],
+    "old": [
+      "贴附；粘贴；粘贴"
+    ],
+    "new": [
+      "贴附；粘贴"
+    ],
+    "reason": "仅移除同一释义中完全重复的分号片段，保留首次出现的顺序与其余文字。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 1444610,
+    "sense": 2,
+    "sourceSense": 1,
+    "forms": [
+      "渡す"
+    ],
+    "readings": [
+      "わたす"
+    ],
+    "level": "N5",
+    "categories": [
+      "semantic"
+    ],
+    "origins": [
+      "n2-n5-review-findings.json"
+    ],
+    "old": [
+      "架设；搭建；跨越"
+    ],
+    "new": [
+      "架设；搭建；横架（桥、梁等）"
+    ],
+    "reason": "此义项是把桥、梁等从一端架到另一端的他动用法（to lay/build across）。原译“跨越”容易表示主体越过某物，未表达使物件横跨相接的动作，应改成“横架”。",
+    "evidence": [
+      "https://kotobank.jp/word/%E6%B8%A1%E3%81%99-665244"
+    ]
+  },
+  {
+    "id": 1445660,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [
+      "怒らす"
+    ],
+    "readings": [
+      "おこらす",
+      "いからす"
+    ],
+    "level": "unclassified",
+    "categories": [
+      "duplicate_cleanup"
+    ],
+    "origins": [
+      "text-risk-scan"
+    ],
+    "old": [
+      "使...生气；激怒；惹恼；激怒"
+    ],
+    "new": [
+      "使...生气；激怒；惹恼"
+    ],
+    "reason": "仅移除同一释义中完全重复的分号片段，保留首次出现的顺序与其余文字。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 1445790,
+    "sense": 7,
+    "sourceSense": 6,
+    "forms": [
+      "倒れる",
+      "斃れる",
+      "仆れる",
+      "殪れる"
+    ],
+    "readings": [
+      "たおれる"
+    ],
+    "level": "N4",
+    "categories": [
+      "semantic"
+    ],
+    "origins": [
+      "n2-n5-review-findings.json"
+    ],
+    "old": [
+      "推翻；被推翻；失去政权"
+    ],
+    "new": [
+      "倒台；被推翻；失去政权"
+    ],
+    "reason": "原义项是不及物动词，主体是倒台或被推翻的政府、独裁者等。原译首项“推翻”表示主体推翻别人，与 to fall / to be overthrown 的方向相反；其余两项保留。",
+    "evidence": [
+      "https://kotobank.jp/word/%E5%80%92%E3%82%8C%E3%82%8B-559045"
+    ]
+  },
+  {
+    "id": 1455810,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [
+      "独自"
+    ],
+    "readings": [
+      "どくじ"
+    ],
+    "level": "N1",
+    "categories": [
+      "duplicate_cleanup"
+    ],
+    "origins": [
+      "text-risk-scan"
+    ],
+    "old": [
+      "独创的；独特的；特有的；特有的"
+    ],
+    "new": [
+      "独创的；独特的；特有的"
+    ],
+    "reason": "仅移除同一释义中完全重复的分号片段，保留首次出现的顺序与其余文字。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 1471200,
+    "sense": 4,
+    "sourceSense": 3,
+    "forms": [
+      "破る"
+    ],
+    "readings": [
+      "やぶる"
+    ],
+    "level": "N3",
+    "categories": [
+      "duplicate_cleanup"
+    ],
+    "origins": [
+      "text-risk-scan"
+    ],
+    "old": [
+      "打破；破坏；扰乱；破坏；毁坏"
+    ],
+    "new": [
+      "打破；破坏；扰乱；毁坏"
+    ],
+    "reason": "仅移除同一释义中完全重复的分号片段，保留首次出现的顺序与其余文字。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 1483390,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [
+      "批准"
+    ],
+    "readings": [
+      "ひじゅん"
+    ],
+    "level": "unclassified",
+    "categories": [
+      "duplicate_cleanup"
+    ],
+    "origins": [
+      "text-risk-scan"
+    ],
+    "old": [
+      "批准；批准"
+    ],
+    "new": [
+      "批准"
+    ],
+    "reason": "仅移除同一释义中完全重复的分号片段，保留首次出现的顺序与其余文字。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 1487570,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [
+      "必然"
+    ],
+    "readings": [
+      "ひつぜん"
+    ],
+    "level": "N1",
+    "categories": [
+      "duplicate_cleanup"
+    ],
+    "origins": [
+      "text-risk-scan"
+    ],
+    "old": [
+      "必然的；必然的；确定的；肯定的"
+    ],
+    "new": [
+      "必然的；确定的；肯定的"
+    ],
+    "reason": "仅移除同一释义中完全重复的分号片段，保留首次出现的顺序与其余文字。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 1487980,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [
+      "紐帯"
+    ],
+    "readings": [
+      "ちゅうたい",
+      "じゅうたい"
+    ],
+    "level": "unclassified",
+    "categories": [
+      "duplicate_cleanup"
+    ],
+    "origins": [
+      "text-risk-scan"
+    ],
+    "old": [
+      "纽带；联系；密切关系；纽带"
+    ],
+    "new": [
+      "纽带；联系；密切关系"
+    ],
+    "reason": "仅移除同一释义中完全重复的分号片段，保留首次出现的顺序与其余文字。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 1490670,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [
+      "品物",
+      "品もの"
+    ],
+    "readings": [
+      "しなもの"
+    ],
+    "level": "N4",
+    "categories": [
+      "duplicate_cleanup"
+    ],
+    "origins": [
+      "text-risk-scan"
+    ],
+    "old": [
+      "商品；物品；货物；商品"
+    ],
+    "new": [
+      "商品；物品；货物"
+    ],
+    "reason": "仅移除同一释义中完全重复的分号片段，保留首次出现的顺序与其余文字。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 1490740,
+    "sense": 2,
+    "sourceSense": 1,
+    "forms": [
+      "貧しい"
+    ],
+    "readings": [
+      "まずしい"
+    ],
+    "level": "N3",
+    "categories": [
+      "duplicate_cleanup"
+    ],
+    "origins": [
+      "text-risk-scan"
+    ],
+    "old": [
+      "缺乏；不足；稀少；微薄；不足"
+    ],
+    "new": [
+      "缺乏；不足；稀少；微薄"
+    ],
+    "reason": "仅移除同一释义中完全重复的分号片段，保留首次出现的顺序与其余文字。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 1495700,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [
+      "付き添う",
+      "付添う"
+    ],
+    "readings": [
+      "つきそう"
+    ],
+    "level": "unclassified",
+    "categories": [
+      "duplicate_cleanup"
+    ],
+    "origins": [
+      "text-risk-scan"
+    ],
+    "old": [
+      "陪同；侍候；伴随；护送；陪同"
+    ],
+    "new": [
+      "陪同；侍候；伴随；护送"
+    ],
+    "reason": "仅移除同一释义中完全重复的分号片段，保留首次出现的顺序与其余文字。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 1496730,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [
+      "富",
+      "富み"
+    ],
+    "readings": [
+      "とみ"
+    ],
+    "level": "N1",
+    "categories": [
+      "duplicate_cleanup"
+    ],
+    "origins": [
+      "text-risk-scan"
+    ],
+    "old": [
+      "财富；财富；资产"
+    ],
+    "new": [
+      "财富；资产"
+    ],
+    "reason": "仅移除同一释义中完全重复的分号片段，保留首次出现的顺序与其余文字。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 1504090,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [
+      "分配"
+    ],
+    "readings": [
+      "ぶんぱい"
+    ],
+    "level": "N1",
+    "categories": [
+      "duplicate_cleanup"
+    ],
+    "origins": [
+      "text-risk-scan"
+    ],
+    "old": [
+      "分配；分割；共享；分发；传播；分配"
+    ],
+    "new": [
+      "分配；分割；共享；分发；传播"
+    ],
+    "reason": "仅移除同一释义中完全重复的分号片段，保留首次出现的顺序与其余文字。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 1508750,
+    "sense": 2,
+    "sourceSense": 1,
+    "forms": [
+      "米"
+    ],
+    "readings": [
+      "こめ",
+      "コメ"
+    ],
+    "level": "N4",
+    "categories": [
+      "semantic"
+    ],
+    "origins": [
+      "n2-n5-review-findings.json"
+    ],
+    "old": [
+      "主食；生活必需品"
+    ],
+    "new": [
+      "（比喻）重要的基础产品；不可缺少的东西"
+    ],
+    "reason": "此义项的 staple 带有 product 等说明，指如产业基础物资之类的重要、不可缺少的东西。原译“主食”把比喻义还原成食物义，“生活必需品”也过窄，不能完整覆盖源义域。",
+    "evidence": [
+      "https://kotobank.jp/word/%E7%94%A3%E6%A5%AD%E3%81%AE%E7%B1%B3-667546"
+    ]
+  },
+  {
+    "id": 1522910,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [
+      "本草学"
+    ],
+    "readings": [
+      "ほんぞうがく"
+    ],
+    "level": "unclassified",
+    "categories": [
+      "duplicate_cleanup"
+    ],
+    "origins": [
+      "text-risk-scan"
+    ],
+    "old": [
+      "本草学；（研究中药来源的）植物、矿物和动物学；本草学；生药学"
+    ],
+    "new": [
+      "本草学；（研究中药来源的）植物、矿物和动物学；生药学"
+    ],
+    "reason": "仅移除同一释义中完全重复的分号片段，保留首次出现的顺序与其余文字。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 1546940,
+    "sense": 3,
+    "sourceSense": 2,
+    "forms": [
+      "遥かに",
+      "遙かに"
+    ],
+    "readings": [
+      "はるかに"
+    ],
+    "level": "unclassified",
+    "categories": [
+      "duplicate_cleanup"
+    ],
+    "origins": [
+      "text-risk-scan"
+    ],
+    "old": [
+      "很久以前；很久以前"
+    ],
+    "new": [
+      "很久以前"
+    ],
+    "reason": "仅移除同一释义中完全重复的分号片段，保留首次出现的顺序与其余文字。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 1547170,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [
+      "養女"
+    ],
+    "readings": [
+      "ようじょ"
+    ],
+    "level": "unclassified",
+    "categories": [
+      "duplicate_cleanup"
+    ],
+    "origins": [
+      "text-risk-scan"
+    ],
+    "old": [
+      "养女；养女"
+    ],
+    "new": [
+      "养女"
+    ],
+    "reason": "仅移除同一释义中完全重复的分号片段，保留首次出现的顺序与其余文字。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 1547220,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [
+      "養父"
+    ],
+    "readings": [
+      "ようふ"
+    ],
+    "level": "unclassified",
+    "categories": [
+      "duplicate_cleanup"
+    ],
+    "origins": [
+      "text-risk-scan"
+    ],
+    "old": [
+      "养父；养父"
+    ],
+    "new": [
+      "养父"
+    ],
+    "reason": "仅移除同一释义中完全重复的分号片段，保留首次出现的顺序与其余文字。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 1547230,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [
+      "養母"
+    ],
+    "readings": [
+      "ようぼ"
+    ],
+    "level": "unclassified",
+    "categories": [
+      "duplicate_cleanup"
+    ],
+    "origins": [
+      "text-risk-scan"
+    ],
+    "old": [
+      "养母；养母"
+    ],
+    "new": [
+      "养母"
+    ],
+    "reason": "仅移除同一释义中完全重复的分号片段，保留首次出现的顺序与其余文字。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 1552120,
+    "sense": 4,
+    "sourceSense": 3,
+    "forms": [
+      "流す"
+    ],
+    "readings": [
+      "ながす"
+    ],
+    "level": "N3",
+    "categories": [
+      "duplicate_cleanup"
+    ],
+    "origins": [
+      "text-risk-scan"
+    ],
+    "old": [
+      "播放；播送；播送；输送"
+    ],
+    "new": [
+      "播放；播送；输送"
+    ],
+    "reason": "仅移除同一释义中完全重复的分号片段，保留首次出现的顺序与其余文字。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 1553380,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [
+      "僚機"
+    ],
+    "readings": [
+      "りょうき"
+    ],
+    "level": "unclassified",
+    "categories": [
+      "duplicate_cleanup"
+    ],
+    "origins": [
+      "text-risk-scan"
+    ],
+    "old": [
+      "僚机；僚机"
+    ],
+    "new": [
+      "僚机"
+    ],
+    "reason": "仅移除同一释义中完全重复的分号片段，保留首次出现的顺序与其余文字。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 1566210,
+    "sense": 3,
+    "sourceSense": 2,
+    "forms": [
+      "何れ",
+      "孰れ"
+    ],
+    "readings": [
+      "いずれ",
+      "いづれ"
+    ],
+    "level": "N3",
+    "categories": [
+      "duplicate_cleanup"
+    ],
+    "origins": [
+      "text-risk-scan"
+    ],
+    "old": [
+      "无论如何；总之；总之"
+    ],
+    "new": [
+      "无论如何；总之"
+    ],
+    "reason": "仅移除同一释义中完全重复的分号片段，保留首次出现的顺序与其余文字。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 1567660,
+    "sense": 3,
+    "sourceSense": 2,
+    "forms": [
+      "絡め取る",
+      "絡めとる",
+      "からめ取る",
+      "搦め捕る",
+      "からめ捕る",
+      "絡め捕る",
+      "搦め取る",
+      "搦めとる",
+      "搦捕る"
+    ],
+    "readings": [
+      "からめとる"
+    ],
+    "level": "unclassified",
+    "categories": [
+      "duplicate_cleanup"
+    ],
+    "origins": [
+      "text-risk-scan"
+    ],
+    "old": [
+      "刷掉；清除；去除；去除"
+    ],
+    "new": [
+      "刷掉；清除；去除"
+    ],
+    "reason": "仅移除同一释义中完全重复的分号片段，保留首次出现的顺序与其余文字。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 1569170,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [
+      "爛れる"
+    ],
+    "readings": [
+      "ただれる"
+    ],
+    "level": "unclassified",
+    "categories": [
+      "duplicate_cleanup"
+    ],
+    "origins": [
+      "text-risk-scan"
+    ],
+    "old": [
+      "溃烂；发炎；眼睛模糊；溃烂"
+    ],
+    "new": [
+      "溃烂；发炎；眼睛模糊"
+    ],
+    "reason": "仅移除同一释义中完全重复的分号片段，保留首次出现的顺序与其余文字。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 1572650,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [
+      "詭弁",
+      "詭辯",
+      "奇弁",
+      "危弁"
+    ],
+    "readings": [
+      "きべん"
+    ],
+    "level": "unclassified",
+    "categories": [
+      "duplicate_cleanup"
+    ],
+    "origins": [
+      "text-risk-scan"
+    ],
+    "old": [
+      "诡辩；诡辩"
+    ],
+    "new": [
+      "诡辩"
+    ],
+    "reason": "仅移除同一释义中完全重复的分号片段，保留首次出现的顺序与其余文字。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 1581630,
+    "sense": 2,
+    "sourceSense": 1,
+    "forms": [
+      "値",
+      "価",
+      "價"
+    ],
+    "readings": [
+      "あたい"
+    ],
+    "level": "N1",
+    "categories": [
+      "duplicate_cleanup"
+    ],
+    "origins": [
+      "text-risk-scan"
+    ],
+    "old": [
+      "价值；价值；优点"
+    ],
+    "new": [
+      "价值；优点"
+    ],
+    "reason": "仅移除同一释义中完全重复的分号片段，保留首次出现的顺序与其余文字。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 1582360,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [
+      "同胞"
+    ],
+    "readings": [
+      "どうほう",
+      "どうぼう",
+      "はらから"
+    ],
+    "level": "unclassified",
+    "categories": [
+      "duplicate_cleanup"
+    ],
+    "origins": [
+      "text-risk-scan"
+    ],
+    "old": [
+      "同胞；兄弟；同国人；同胞"
+    ],
+    "new": [
+      "同胞；兄弟；同国人"
+    ],
+    "reason": "仅移除同一释义中完全重复的分号片段，保留首次出现的顺序与其余文字。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 1583230,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [
+      "帆船"
+    ],
+    "readings": [
+      "はんせん",
+      "ほぶね"
+    ],
+    "level": "unclassified",
+    "categories": [
+      "duplicate_cleanup"
+    ],
+    "origins": [
+      "text-risk-scan"
+    ],
+    "old": [
+      "帆船；帆船；风帆船"
+    ],
+    "new": [
+      "帆船；风帆船"
+    ],
+    "reason": "仅移除同一释义中完全重复的分号片段，保留首次出现的顺序与其余文字。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 1589600,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [
+      "終わる",
+      "終る",
+      "了る",
+      "卒る",
+      "畢る",
+      "竟る"
+    ],
+    "readings": [
+      "おわる"
+    ],
+    "level": "N5",
+    "categories": [
+      "duplicate_cleanup"
+    ],
+    "origins": [
+      "text-risk-scan"
+    ],
+    "old": [
+      "结束；完结；终止；完结"
+    ],
+    "new": [
+      "结束；完结；终止"
+    ],
+    "reason": "仅移除同一释义中完全重复的分号片段，保留首次出现的顺序与其余文字。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 1595010,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [
+      "承服",
+      "承伏"
+    ],
+    "readings": [
+      "しょうふく"
+    ],
+    "level": "unclassified",
+    "categories": [
+      "duplicate_cleanup",
+      "semantic"
+    ],
+    "origins": [
+      "text-risk-scan",
+      "risk-review-findings.json"
+    ],
+    "old": [
+      "承认；同意；服从；顺从；承诺；同意"
+    ],
+    "new": [
+      "接受；承认；同意；服从；顺从"
+    ],
+    "reason": "冻结源是 accepting/consenting/agreement/compliance；“承诺”增加 promise 义而无源支持。改为接受并保留同意、服从等义。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 1601300,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [
+      "化け物",
+      "化物",
+      "化けもの",
+      "化けもん"
+    ],
+    "readings": [
+      "ばけもの",
+      "ばけもん",
+      "バケモノ"
+    ],
+    "level": "unclassified",
+    "categories": [
+      "duplicate_cleanup"
+    ],
+    "origins": [
+      "text-risk-scan"
+    ],
+    "old": [
+      "妖怪；幽灵；怪物；鬼魂；幻影；幽灵"
+    ],
+    "new": [
+      "妖怪；幽灵；怪物；鬼魂；幻影"
+    ],
+    "reason": "仅移除同一释义中完全重复的分号片段，保留首次出现的顺序与其余文字。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 1611730,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [
+      "見ず知らず"
+    ],
+    "readings": [
+      "みずしらず"
+    ],
+    "level": "unclassified",
+    "categories": [
+      "duplicate_cleanup"
+    ],
+    "origins": [
+      "text-risk-scan"
+    ],
+    "old": [
+      "陌生的；不熟悉的；陌生的"
+    ],
+    "new": [
+      "陌生的；不熟悉的"
+    ],
+    "reason": "仅移除同一释义中完全重复的分号片段，保留首次出现的顺序与其余文字。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 1628340,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [
+      "高齢化社会"
+    ],
+    "readings": [
+      "こうれいかしゃかい"
+    ],
+    "level": "unclassified",
+    "categories": [
+      "duplicate_cleanup"
+    ],
+    "origins": [
+      "text-risk-scan"
+    ],
+    "old": [
+      "老龄化社会；老龄化社会"
+    ],
+    "new": [
+      "老龄化社会"
+    ],
+    "reason": "仅移除同一释义中完全重复的分号片段，保留首次出现的顺序与其余文字。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 1643970,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [
+      "濫造",
+      "乱造"
+    ],
+    "readings": [
+      "らんぞう"
+    ],
+    "level": "unclassified",
+    "categories": [
+      "duplicate_cleanup"
+    ],
+    "origins": [
+      "text-risk-scan"
+    ],
+    "old": [
+      "滥造；粗制滥造；粗制滥造"
+    ],
+    "new": [
+      "滥造；粗制滥造"
+    ],
+    "reason": "仅移除同一释义中完全重复的分号片段，保留首次出现的顺序与其余文字。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 1654670,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [
+      "証拠だてる",
+      "証拠立てる"
+    ],
+    "readings": [
+      "しょうこだてる"
+    ],
+    "level": "unclassified",
+    "categories": [
+      "duplicate_cleanup"
+    ],
+    "origins": [
+      "text-risk-scan"
+    ],
+    "old": [
+      "证明；证实；证实"
+    ],
+    "new": [
+      "证明；证实"
+    ],
+    "reason": "仅移除同一释义中完全重复的分号片段，保留首次出现的顺序与其余文字。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 1660440,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [
+      "小冊子"
+    ],
+    "readings": [
+      "しょうさっし"
+    ],
+    "level": "unclassified",
+    "categories": [
+      "duplicate_cleanup"
+    ],
+    "origins": [
+      "text-risk-scan"
+    ],
+    "old": [
+      "小册子；小册子"
+    ],
+    "new": [
+      "小册子"
+    ],
+    "reason": "仅移除同一释义中完全重复的分号片段，保留首次出现的顺序与其余文字。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 1755500,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [
+      "山嵐"
+    ],
+    "readings": [
+      "やまあらし"
+    ],
+    "level": "unclassified",
+    "categories": [
+      "duplicate_cleanup"
+    ],
+    "origins": [
+      "text-risk-scan"
+    ],
+    "old": [
+      "山风暴；山风暴"
+    ],
+    "new": [
+      "山风暴"
+    ],
+    "reason": "仅移除同一释义中完全重复的分号片段，保留首次出现的顺序与其余文字。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 1763360,
+    "sense": 2,
+    "sourceSense": 1,
+    "forms": [
+      "地方病"
+    ],
+    "readings": [
+      "ちほうびょう"
+    ],
+    "level": "unclassified",
+    "categories": [
+      "duplicate_cleanup"
+    ],
+    "origins": [
+      "text-risk-scan"
+    ],
+    "old": [
+      "日本血吸虫病；东方血吸虫病；日本血吸虫病"
+    ],
+    "new": [
+      "日本血吸虫病；东方血吸虫病"
+    ],
+    "reason": "仅移除同一释义中完全重复的分号片段，保留首次出现的顺序与其余文字。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 1805230,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [
+      "法律行為"
+    ],
+    "readings": [
+      "ほうりつこうい"
+    ],
+    "level": "unclassified",
+    "categories": [
+      "duplicate_cleanup"
+    ],
+    "origins": [
+      "text-risk-scan"
+    ],
+    "old": [
+      "法律行为；法律行为"
+    ],
+    "new": [
+      "法律行为"
+    ],
+    "reason": "仅移除同一释义中完全重复的分号片段，保留首次出现的顺序与其余文字。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 1807830,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [
+      "目引き袖引き"
+    ],
+    "readings": [
+      "めひきそでひき"
+    ],
+    "level": "unclassified",
+    "categories": [
+      "duplicate_cleanup"
+    ],
+    "origins": [
+      "text-risk-scan"
+    ],
+    "old": [
+      "眨眼拉袖示意；眨眼拉袖示意"
+    ],
+    "new": [
+      "眨眼拉袖示意"
+    ],
+    "reason": "仅移除同一释义中完全重复的分号片段，保留首次出现的顺序与其余文字。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 1809720,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [
+      "高欄",
+      "勾欄",
+      "鉤欄"
+    ],
+    "readings": [
+      "こうらん"
+    ],
+    "level": "unclassified",
+    "categories": [
+      "duplicate_cleanup"
+    ],
+    "origins": [
+      "text-risk-scan"
+    ],
+    "old": [
+      "栏杆；扶手；栏杆"
+    ],
+    "new": [
+      "栏杆；扶手"
+    ],
+    "reason": "仅移除同一释义中完全重复的分号片段，保留首次出现的顺序与其余文字。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 1864180,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [
+      "加鉛ガソリン"
+    ],
+    "readings": [
+      "かえんガソリン"
+    ],
+    "level": "unclassified",
+    "categories": [
+      "duplicate_cleanup"
+    ],
+    "origins": [
+      "text-risk-scan"
+    ],
+    "old": [
+      "含铅汽油；含铅汽油"
+    ],
+    "new": [
+      "含铅汽油"
+    ],
+    "reason": "仅移除同一释义中完全重复的分号片段，保留首次出现的顺序与其余文字。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 1928190,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [
+      "あん肝",
+      "鮟肝"
+    ],
+    "readings": [
+      "あんきも"
+    ],
+    "level": "unclassified",
+    "categories": [
+      "duplicate_cleanup"
+    ],
+    "origins": [
+      "text-risk-scan"
+    ],
+    "old": [
+      "鮟鱇肝；鮟鱇肝"
+    ],
+    "new": [
+      "鮟鱇肝"
+    ],
+    "reason": "仅移除同一释义中完全重复的分号片段，保留首次出现的顺序与其余文字。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 1943340,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [
+      "店頭販売"
+    ],
+    "readings": [
+      "てんとうはんばい"
+    ],
+    "level": "unclassified",
+    "categories": [
+      "duplicate_cleanup"
+    ],
+    "origins": [
+      "text-risk-scan"
+    ],
+    "old": [
+      "柜台销售；柜台销售"
+    ],
+    "new": [
+      "柜台销售"
+    ],
+    "reason": "仅移除同一释义中完全重复的分号片段，保留首次出现的顺序与其余文字。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 1943880,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [
+      "投票総数"
+    ],
+    "readings": [
+      "とうひょうそうすう"
+    ],
+    "level": "unclassified",
+    "categories": [
+      "duplicate_cleanup"
+    ],
+    "origins": [
+      "text-risk-scan"
+    ],
+    "old": [
+      "投票总数；投票总数"
+    ],
+    "new": [
+      "投票总数"
+    ],
+    "reason": "仅移除同一释义中完全重复的分号片段，保留首次出现的顺序与其余文字。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 1955970,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [
+      "感"
+    ],
+    "readings": [
+      "かん"
+    ],
+    "level": "unclassified",
+    "categories": [
+      "duplicate_cleanup",
+      "semantic"
+    ],
+    "origins": [
+      "text-risk-scan",
+      "risk-review-findings.json"
+    ],
+    "old": [
+      "感觉；感受；情感；感受；印象"
+    ],
+    "new": [
+      "感觉；感受；情感；赞叹；印象"
+    ],
+    "reason": "冻结源明确包含 admiration；中文重复“感受”而遗漏赞叹/赞赏义。补“赞叹”，其余义词保留。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 1960900,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [
+      "アボガドロの法則"
+    ],
+    "readings": [
+      "アボガドロのほうそく"
+    ],
+    "level": "unclassified",
+    "categories": [
+      "duplicate_cleanup"
+    ],
+    "origins": [
+      "text-risk-scan"
+    ],
+    "old": [
+      "阿伏伽德罗定律；阿伏伽德罗定律"
+    ],
+    "new": [
+      "阿伏伽德罗定律"
+    ],
+    "reason": "仅移除同一释义中完全重复的分号片段，保留首次出现的顺序与其余文字。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 2002150,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [
+      "短パン"
+    ],
+    "readings": [
+      "たんパン"
+    ],
+    "level": "unclassified",
+    "categories": [
+      "duplicate_cleanup"
+    ],
+    "origins": [
+      "text-risk-scan"
+    ],
+    "old": [
+      "短裤；短裤"
+    ],
+    "new": [
+      "短裤"
+    ],
+    "reason": "仅移除同一释义中完全重复的分号片段，保留首次出现的顺序与其余文字。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 2029260,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [
+      "身を引く"
+    ],
+    "readings": [
+      "みをひく"
+    ],
+    "level": "unclassified",
+    "categories": [
+      "duplicate_cleanup"
+    ],
+    "origins": [
+      "text-risk-scan"
+    ],
+    "old": [
+      "辞职；放弃；让开；退出；退休；离开；后靠；后退；抽身；退出"
+    ],
+    "new": [
+      "辞职；放弃；让开；退出；退休；离开；后靠；后退；抽身"
+    ],
+    "reason": "仅移除同一释义中完全重复的分号片段，保留首次出现的顺序与其余文字。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 2031030,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [
+      "残念無念"
+    ],
+    "readings": [
+      "ざんねんむねん"
+    ],
+    "level": "unclassified",
+    "categories": [
+      "duplicate_cleanup"
+    ],
+    "origins": [
+      "text-risk-scan"
+    ],
+    "old": [
+      "深深的遗憾；痛苦的失望；懊恼；懊恼"
+    ],
+    "new": [
+      "深深的遗憾；痛苦的失望；懊恼"
+    ],
+    "reason": "仅移除同一释义中完全重复的分号片段，保留首次出现的顺序与其余文字。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 2036940,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [
+      "貯まる"
+    ],
+    "readings": [
+      "たまる"
+    ],
+    "level": "unclassified",
+    "categories": [
+      "duplicate_cleanup"
+    ],
+    "origins": [
+      "text-risk-scan"
+    ],
+    "old": [
+      "积攒；储蓄；储蓄"
+    ],
+    "new": [
+      "积攒；储蓄"
+    ],
+    "reason": "仅移除同一释义中完全重复的分号片段，保留首次出现的顺序与其余文字。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 2045820,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [
+      "自己実現"
+    ],
+    "readings": [
+      "じこじつげん"
+    ],
+    "level": "unclassified",
+    "categories": [
+      "duplicate_cleanup"
+    ],
+    "origins": [
+      "text-risk-scan"
+    ],
+    "old": [
+      "自我实现；自我实现；自我实现"
+    ],
+    "new": [
+      "自我实现"
+    ],
+    "reason": "仅移除同一释义中完全重复的分号片段，保留首次出现的顺序与其余文字。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 2045830,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [
+      "自己陶酔"
+    ],
+    "readings": [
+      "じことうすい"
+    ],
+    "level": "unclassified",
+    "categories": [
+      "duplicate_cleanup"
+    ],
+    "origins": [
+      "text-risk-scan"
+    ],
+    "old": [
+      "自恋；自我陶醉；自我陶醉"
+    ],
+    "new": [
+      "自恋；自我陶醉"
+    ],
+    "reason": "仅移除同一释义中完全重复的分号片段，保留首次出现的顺序与其余文字。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 2045860,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [
+      "自己肥大"
+    ],
+    "readings": [
+      "じこひだい"
+    ],
+    "level": "unclassified",
+    "categories": [
+      "duplicate_cleanup"
+    ],
+    "origins": [
+      "text-risk-scan"
+    ],
+    "old": [
+      "自我膨胀；自我膨胀；自我膨胀"
+    ],
+    "new": [
+      "自我膨胀"
+    ],
+    "reason": "仅移除同一释义中完全重复的分号片段，保留首次出现的顺序与其余文字。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 2060640,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [
+      "押さえ込み",
+      "抑え込み"
+    ],
+    "readings": [
+      "おさえこみ"
+    ],
+    "level": "unclassified",
+    "categories": [
+      "duplicate_cleanup"
+    ],
+    "origins": [
+      "text-risk-scan"
+    ],
+    "old": [
+      "压制；压住；压制技术（尤指柔道）；压制；制服"
+    ],
+    "new": [
+      "压制；压住；压制技术（尤指柔道）；制服"
+    ],
+    "reason": "仅移除同一释义中完全重复的分号片段，保留首次出现的顺序与其余文字。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 2061500,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [
+      "戯る"
+    ],
+    "readings": [
+      "たわむる"
+    ],
+    "level": "unclassified",
+    "categories": [
+      "duplicate_cleanup"
+    ],
+    "origins": [
+      "text-risk-scan"
+    ],
+    "old": [
+      "嬉戏；玩耍；玩耍；嬉戏；开玩笑"
+    ],
+    "new": [
+      "嬉戏；玩耍；开玩笑"
+    ],
+    "reason": "仅移除同一释义中完全重复的分号片段，保留首次出现的顺序与其余文字。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 2066260,
+    "sense": 2,
+    "sourceSense": 1,
+    "forms": [
+      "檜葉",
+      "桧葉"
+    ],
+    "readings": [
+      "ひば",
+      "ヒバ"
+    ],
+    "level": "unclassified",
+    "categories": [
+      "duplicate_cleanup"
+    ],
+    "origins": [
+      "text-risk-scan"
+    ],
+    "old": [
+      "罗汉柏；罗汉柏"
+    ],
+    "new": [
+      "罗汉柏"
+    ],
+    "reason": "仅移除同一释义中完全重复的分号片段，保留首次出现的顺序与其余文字。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 2069250,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [],
+    "readings": [
+      "チャカ",
+      "ちゃか"
+    ],
+    "level": "unclassified",
+    "categories": [
+      "duplicate_cleanup"
+    ],
+    "origins": [
+      "text-risk-scan"
+    ],
+    "old": [
+      "手枪；手枪"
+    ],
+    "new": [
+      "手枪"
+    ],
+    "reason": "仅移除同一释义中完全重复的分号片段，保留首次出现的顺序与其余文字。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 2103380,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [
+      "子供っぽい",
+      "子どもっぽい"
+    ],
+    "readings": [
+      "こどもっぽい"
+    ],
+    "level": "unclassified",
+    "categories": [
+      "duplicate_cleanup"
+    ],
+    "origins": [
+      "text-risk-scan"
+    ],
+    "old": [
+      "幼稚的；孩子气的；不成熟的；幼稚的"
+    ],
+    "new": [
+      "幼稚的；孩子气的；不成熟的"
+    ],
+    "reason": "仅移除同一释义中完全重复的分号片段，保留首次出现的顺序与其余文字。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 2122200,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [
+      "苧",
+      "苧麻",
+      "真麻",
+      "真苧"
+    ],
+    "readings": [
+      "からむし",
+      "むし",
+      "ちょま",
+      "まお",
+      "カラムシ"
+    ],
+    "level": "unclassified",
+    "categories": [
+      "duplicate_cleanup"
+    ],
+    "origins": [
+      "text-risk-scan"
+    ],
+    "old": [
+      "苎麻；苎麻"
+    ],
+    "new": [
+      "苎麻"
+    ],
+    "reason": "仅移除同一释义中完全重复的分号片段，保留首次出现的顺序与其余文字。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 2154590,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [
+      "熱分解"
+    ],
+    "readings": [
+      "ねつぶんかい"
+    ],
+    "level": "unclassified",
+    "categories": [
+      "duplicate_cleanup"
+    ],
+    "origins": [
+      "text-risk-scan"
+    ],
+    "old": [
+      "热分解；热裂解；热裂解"
+    ],
+    "new": [
+      "热分解；热裂解"
+    ],
+    "reason": "仅移除同一释义中完全重复的分号片段，保留首次出现的顺序与其余文字。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 2154640,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [
+      "薊芥子"
+    ],
+    "readings": [
+      "あざみげし",
+      "アザミゲシ"
+    ],
+    "level": "unclassified",
+    "categories": [
+      "duplicate_cleanup"
+    ],
+    "origins": [
+      "text-risk-scan"
+    ],
+    "old": [
+      "墨西哥蓟罂粟；墨西哥蓟罂粟"
+    ],
+    "new": [
+      "墨西哥蓟罂粟"
+    ],
+    "reason": "仅移除同一释义中完全重复的分号片段，保留首次出现的顺序与其余文字。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 2186010,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [],
+    "readings": [
+      "コチュジャン",
+      "コチジャン"
+    ],
+    "level": "unclassified",
+    "categories": [
+      "duplicate_cleanup"
+    ],
+    "origins": [
+      "text-risk-scan"
+    ],
+    "old": [
+      "韩式辣椒酱；韩式辣椒酱"
+    ],
+    "new": [
+      "韩式辣椒酱"
+    ],
+    "reason": "仅移除同一释义中完全重复的分号片段，保留首次出现的顺序与其余文字。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 2193460,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [
+      "鰓蓋",
+      "エラ蓋",
+      "えら蓋"
+    ],
+    "readings": [
+      "えらぶた",
+      "さいがい",
+      "エラぶた",
+      "エラブタ"
+    ],
+    "level": "unclassified",
+    "categories": [
+      "duplicate_cleanup"
+    ],
+    "origins": [
+      "text-risk-scan"
+    ],
+    "old": [
+      "鳃盖；鳃盖"
+    ],
+    "new": [
+      "鳃盖"
+    ],
+    "reason": "仅移除同一释义中完全重复的分号片段，保留首次出现的顺序与其余文字。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 2208180,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [
+      "態度を取る",
+      "態度をとる"
+    ],
+    "readings": [
+      "たいどをとる"
+    ],
+    "level": "unclassified",
+    "categories": [
+      "duplicate_cleanup"
+    ],
+    "origins": [
+      "text-risk-scan"
+    ],
+    "old": [
+      "表明态度；表明立场；表态；表态"
+    ],
+    "new": [
+      "表明态度；表明立场；表态"
+    ],
+    "reason": "仅移除同一释义中完全重复的分号片段，保留首次出现的顺序与其余文字。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 2222740,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [
+      "中編小説",
+      "中篇小説"
+    ],
+    "readings": [
+      "ちゅうへんしょうせつ"
+    ],
+    "level": "unclassified",
+    "categories": [
+      "duplicate_cleanup"
+    ],
+    "origins": [
+      "text-risk-scan"
+    ],
+    "old": [
+      "中篇小说；中篇小说"
+    ],
+    "new": [
+      "中篇小说"
+    ],
+    "reason": "仅移除同一释义中完全重复的分号片段，保留首次出现的顺序与其余文字。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 2297940,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [
+      "コンピューティング環境"
+    ],
+    "readings": [
+      "コンピューティングかんきょう"
+    ],
+    "level": "unclassified",
+    "categories": [
+      "duplicate_cleanup"
+    ],
+    "origins": [
+      "text-risk-scan"
+    ],
+    "old": [
+      "计算环境；计算环境"
+    ],
+    "new": [
+      "计算环境"
+    ],
+    "reason": "仅移除同一释义中完全重复的分号片段，保留首次出现的顺序与其余文字。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 2374320,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [
+      "地上波"
+    ],
+    "readings": [
+      "ちじょうは"
+    ],
+    "level": "unclassified",
+    "categories": [
+      "semantic"
+    ],
+    "origins": [
+      "root-semantic-findings.json"
+    ],
+    "old": [
+      "地面波；地表波"
+    ],
+    "new": [
+      "地面波；地面广播信号（区别于卫星信号）"
+    ],
+    "reason": "原义项同时包含地面广播信号；只列地面波、地表波会漏掉广播场景中与卫星信号相对的含义。",
+    "evidence": [
+      "https://www.apab.or.jp/chideji/"
+    ]
+  },
+  {
+    "id": 2376240,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [
+      "通信料金"
+    ],
+    "readings": [
+      "つうしんりょうきん"
+    ],
+    "level": "unclassified",
+    "categories": [
+      "duplicate_cleanup"
+    ],
+    "origins": [
+      "text-risk-scan"
+    ],
+    "old": [
+      "通信费；通信费用；通信费用"
+    ],
+    "new": [
+      "通信费；通信费用"
+    ],
+    "reason": "仅移除同一释义中完全重复的分号片段，保留首次出现的顺序与其余文字。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 2382800,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [
+      "否定和"
+    ],
+    "readings": [
+      "ひていわ"
+    ],
+    "level": "unclassified",
+    "categories": [
+      "duplicate_cleanup"
+    ],
+    "origins": [
+      "text-risk-scan"
+    ],
+    "old": [
+      "非析取；或非运算；或非运算"
+    ],
+    "new": [
+      "非析取；或非运算"
+    ],
+    "reason": "仅移除同一释义中完全重复的分号片段，保留首次出现的顺序与其余文字。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 2395490,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [],
+    "readings": [
+      "なのに"
+    ],
+    "level": "unclassified",
+    "categories": [
+      "duplicate_cleanup"
+    ],
+    "origins": [
+      "text-risk-scan"
+    ],
+    "old": [
+      "尽管如此；然而；但即便这样；不过；然而；尽管如此"
+    ],
+    "new": [
+      "尽管如此；然而；但即便这样；不过"
+    ],
+    "reason": "仅移除同一释义中完全重复的分号片段，保留首次出现的顺序与其余文字。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 2399270,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [
+      "母ちゃん"
+    ],
+    "readings": [
+      "かあちゃん",
+      "かーちゃん"
+    ],
+    "level": "unclassified",
+    "categories": [
+      "duplicate_cleanup"
+    ],
+    "origins": [
+      "text-risk-scan"
+    ],
+    "old": [
+      "妈妈；妈；妈咪；妈妈"
+    ],
+    "new": [
+      "妈妈；妈；妈咪"
+    ],
+    "reason": "仅移除同一释义中完全重复的分号片段，保留首次出现的顺序与其余文字。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 2405460,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [
+      "国際貿易"
+    ],
+    "readings": [
+      "こくさいぼうえき"
+    ],
+    "level": "unclassified",
+    "categories": [
+      "duplicate_cleanup"
+    ],
+    "origins": [
+      "text-risk-scan"
+    ],
+    "old": [
+      "国际贸易；国际贸易"
+    ],
+    "new": [
+      "国际贸易"
+    ],
+    "reason": "仅移除同一释义中完全重复的分号片段，保留首次出现的顺序与其余文字。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 2409000,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [
+      "国家主権"
+    ],
+    "readings": [
+      "こっかしゅけん"
+    ],
+    "level": "unclassified",
+    "categories": [
+      "duplicate_cleanup"
+    ],
+    "origins": [
+      "text-risk-scan"
+    ],
+    "old": [
+      "国家主权；国家主权"
+    ],
+    "new": [
+      "国家主权"
+    ],
+    "reason": "仅移除同一释义中完全重复的分号片段，保留首次出现的顺序与其余文字。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 2413210,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [
+      "大悪"
+    ],
+    "readings": [
+      "だいあく"
+    ],
+    "level": "unclassified",
+    "categories": [
+      "duplicate_cleanup"
+    ],
+    "origins": [
+      "text-risk-scan"
+    ],
+    "old": [
+      "暴行；暴行；残暴"
+    ],
+    "new": [
+      "暴行；残暴"
+    ],
+    "reason": "仅移除同一释义中完全重复的分号片段，保留首次出现的顺序与其余文字。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 2419980,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [
+      "余り物に福がある",
+      "余り物に福が有る"
+    ],
+    "readings": [
+      "あまりものにふくがある"
+    ],
+    "level": "unclassified",
+    "categories": [
+      "semantic"
+    ],
+    "origins": [
+      "root-semantic-findings.json"
+    ],
+    "old": [
+      "残留物中也有福气；废物利用；一人之弃，他人之宝"
+    ],
+    "new": [
+      "剩下的东西中也可能有意外的好东西；别人挑剩的未必不好"
+    ],
+    "reason": "这句谚语说别人挑剩的东西也可能有意外的好处，不是废物再利用。",
+    "evidence": [
+      "https://kotobank.jp/word/%E6%AE%8B%E3%82%8A%E7%89%A9%E3%81%AB%E7%A6%8F%E3%81%8C%E3%81%82%E3%82%8B-596792"
+    ]
+  },
+  {
+    "id": 2427120,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [
+      "民間企業"
+    ],
+    "readings": [
+      "みんかんきぎょう"
+    ],
+    "level": "unclassified",
+    "categories": [
+      "duplicate_cleanup"
+    ],
+    "origins": [
+      "text-risk-scan"
+    ],
+    "old": [
+      "私营企业；私营公司；私营企业；私营部门企业；私营部门企业"
+    ],
+    "new": [
+      "私营企业；私营公司；私营部门企业"
+    ],
+    "reason": "仅移除同一释义中完全重复的分号片段，保留首次出现的顺序与其余文字。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 2444790,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [],
+    "readings": [
+      "クーガー"
+    ],
+    "level": "unclassified",
+    "categories": [
+      "duplicate_cleanup"
+    ],
+    "origins": [
+      "text-risk-scan"
+    ],
+    "old": [
+      "美洲狮；美洲狮"
+    ],
+    "new": [
+      "美洲狮"
+    ],
+    "reason": "仅移除同一释义中完全重复的分号片段，保留首次出现的顺序与其余文字。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 2456740,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [
+      "気込み"
+    ],
+    "readings": [
+      "きごみ"
+    ],
+    "level": "unclassified",
+    "categories": [
+      "duplicate_cleanup"
+    ],
+    "origins": [
+      "text-risk-scan"
+    ],
+    "old": [
+      "热情；热忱；热忱"
+    ],
+    "new": [
+      "热情；热忱"
+    ],
+    "reason": "仅移除同一释义中完全重复的分号片段，保留首次出现的顺序与其余文字。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 2500780,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [],
+    "readings": [
+      "ウエストポーチ",
+      "ウェストポーチ",
+      "ウエスト・ポーチ",
+      "ウェスト・ポーチ"
+    ],
+    "level": "unclassified",
+    "categories": [
+      "duplicate_cleanup"
+    ],
+    "origins": [
+      "text-risk-scan"
+    ],
+    "old": [
+      "腰包；腰包；腰间包"
+    ],
+    "new": [
+      "腰包；腰间包"
+    ],
+    "reason": "仅移除同一释义中完全重复的分号片段，保留首次出现的顺序与其余文字。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 2532830,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [
+      "解放運動"
+    ],
+    "readings": [
+      "かいほううんどう"
+    ],
+    "level": "unclassified",
+    "categories": [
+      "duplicate_cleanup"
+    ],
+    "origins": [
+      "text-risk-scan"
+    ],
+    "old": [
+      "解放运动；解放运动"
+    ],
+    "new": [
+      "解放运动"
+    ],
+    "reason": "仅移除同一释义中完全重复的分号片段，保留首次出现的顺序与其余文字。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 2548690,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [],
+    "readings": [
+      "キンホシイソハゼ"
+    ],
+    "level": "unclassified",
+    "categories": [
+      "duplicate_cleanup"
+    ],
+    "origins": [
+      "text-risk-scan"
+    ],
+    "old": [
+      "腹斑侏儒鰕虎鱼；腹斑侏儒鰕虎鱼"
+    ],
+    "new": [
+      "腹斑侏儒鰕虎鱼"
+    ],
+    "reason": "仅移除同一释义中完全重复的分号片段，保留首次出现的顺序与其余文字。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 2548740,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [],
+    "readings": [
+      "アオイソハゼ"
+    ],
+    "level": "unclassified",
+    "categories": [
+      "duplicate_cleanup"
+    ],
+    "origins": [
+      "text-risk-scan"
+    ],
+    "old": [
+      "细鳍侏儒鰕虎鱼；细鳍侏儒鰕虎鱼"
+    ],
+    "new": [
+      "细鳍侏儒鰕虎鱼"
+    ],
+    "reason": "仅移除同一释义中完全重复的分号片段，保留首次出现的顺序与其余文字。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 2558540,
+    "sense": 2,
+    "sourceSense": 1,
+    "forms": [
+      "石炭袋"
+    ],
+    "readings": [
+      "せきたんぶくろ"
+    ],
+    "level": "unclassified",
+    "categories": [
+      "duplicate_cleanup"
+    ],
+    "origins": [
+      "text-risk-scan"
+    ],
+    "old": [
+      "煤袋；煤袋"
+    ],
+    "new": [
+      "煤袋"
+    ],
+    "reason": "仅移除同一释义中完全重复的分号片段，保留首次出现的顺序与其余文字。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 2569160,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [
+      "信号強度"
+    ],
+    "readings": [
+      "しんごうきょうど"
+    ],
+    "level": "unclassified",
+    "categories": [
+      "duplicate_cleanup"
+    ],
+    "origins": [
+      "text-risk-scan"
+    ],
+    "old": [
+      "信号强度；信号强度"
+    ],
+    "new": [
+      "信号强度"
+    ],
+    "reason": "仅移除同一释义中完全重复的分号片段，保留首次出现的顺序与其余文字。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 2578110,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [
+      "箆",
+      "篦"
+    ],
+    "readings": [
+      "の"
+    ],
+    "level": "unclassified",
+    "categories": [
+      "duplicate_cleanup"
+    ],
+    "origins": [
+      "text-risk-scan"
+    ],
+    "old": [
+      "箭杆；箭杆"
+    ],
+    "new": [
+      "箭杆"
+    ],
+    "reason": "仅移除同一释义中完全重复的分号片段，保留首次出现的顺序与其余文字。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 2618120,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [
+      "株式先物取引"
+    ],
+    "readings": [
+      "かぶしきさきものとりひき"
+    ],
+    "level": "unclassified",
+    "categories": [
+      "duplicate_cleanup"
+    ],
+    "origins": [
+      "text-risk-scan"
+    ],
+    "old": [
+      "股票期货交易；股票期货交易"
+    ],
+    "new": [
+      "股票期货交易"
+    ],
+    "reason": "仅移除同一释义中完全重复的分号片段，保留首次出现的顺序与其余文字。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 2620070,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [
+      "料理学校"
+    ],
+    "readings": [
+      "りょうりがっこう"
+    ],
+    "level": "unclassified",
+    "categories": [
+      "duplicate_cleanup"
+    ],
+    "origins": [
+      "text-risk-scan"
+    ],
+    "old": [
+      "烹饪学校；烹饪学院；烹饪学校"
+    ],
+    "new": [
+      "烹饪学校；烹饪学院"
+    ],
+    "reason": "仅移除同一释义中完全重复的分号片段，保留首次出现的顺序与其余文字。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 2623580,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [
+      "職業集団"
+    ],
+    "readings": [
+      "しょくぎょうしゅうだん"
+    ],
+    "level": "unclassified",
+    "categories": [
+      "duplicate_cleanup"
+    ],
+    "origins": [
+      "text-risk-scan"
+    ],
+    "old": [
+      "职业群体；专业集团；职业群体"
+    ],
+    "new": [
+      "职业群体；专业集团"
+    ],
+    "reason": "仅移除同一释义中完全重复的分号片段，保留首次出现的顺序与其余文字。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 2640910,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [],
+    "readings": [
+      "べー",
+      "ベー"
+    ],
+    "level": "unclassified",
+    "categories": [
+      "semantic"
+    ],
+    "origins": [
+      "risk-review-findings.json"
+    ],
+    "old": [
+      "呸"
+    ],
+    "new": [
+      "略略略（吐舌头嘲弄人时的声音）"
+    ],
+    "reason": "新旧源说明均明确是伸舌头嘲弄对方时的声音。“呸”主要表达唾弃/啐吐，未表达本条特定的吐舌头动作。相邻独立词条べーだ 2845577 的同义源说明也支持吐舌头做鬼脸这一含义。sb 改为 someone 本身并不是错误。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 2660890,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [
+      "石油資源"
+    ],
+    "readings": [
+      "せきゆしげん"
+    ],
+    "level": "unclassified",
+    "categories": [
+      "duplicate_cleanup"
+    ],
+    "origins": [
+      "text-risk-scan"
+    ],
+    "old": [
+      "石油资源；石油资源"
+    ],
+    "new": [
+      "石油资源"
+    ],
+    "reason": "仅移除同一释义中完全重复的分号片段，保留首次出现的顺序与其余文字。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 2660900,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [
+      "戦わす",
+      "闘わす"
+    ],
+    "readings": [
+      "たたかわす"
+    ],
+    "level": "unclassified",
+    "categories": [
+      "duplicate_cleanup"
+    ],
+    "origins": [
+      "text-risk-scan"
+    ],
+    "old": [
+      "使竞争；使争夺；使竞争"
+    ],
+    "new": [
+      "使竞争；使争夺"
+    ],
+    "reason": "仅移除同一释义中完全重复的分号片段，保留首次出现的顺序与其余文字。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 2692950,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [
+      "妊娠糖尿病"
+    ],
+    "readings": [
+      "にんしんとうにょうびょう"
+    ],
+    "level": "unclassified",
+    "categories": [
+      "duplicate_cleanup"
+    ],
+    "origins": [
+      "text-risk-scan"
+    ],
+    "old": [
+      "妊娠糖尿病；妊娠期糖尿病；妊娠糖尿病"
+    ],
+    "new": [
+      "妊娠糖尿病；妊娠期糖尿病"
+    ],
+    "reason": "仅移除同一释义中完全重复的分号片段，保留首次出现的顺序与其余文字。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 2694490,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [
+      "ひとり親家庭",
+      "一人親家庭"
+    ],
+    "readings": [
+      "ひとりおやかてい"
+    ],
+    "level": "unclassified",
+    "categories": [
+      "duplicate_cleanup"
+    ],
+    "origins": [
+      "text-risk-scan"
+    ],
+    "old": [
+      "单亲家庭；单亲家庭"
+    ],
+    "new": [
+      "单亲家庭"
+    ],
+    "reason": "仅移除同一释义中完全重复的分号片段，保留首次出现的顺序与其余文字。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 2695200,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [
+      "頭蓋内"
+    ],
+    "readings": [
+      "ずがいない"
+    ],
+    "level": "unclassified",
+    "categories": [
+      "duplicate_cleanup"
+    ],
+    "origins": [
+      "text-risk-scan"
+    ],
+    "old": [
+      "颅内；颅内"
+    ],
+    "new": [
+      "颅内"
+    ],
+    "reason": "仅移除同一释义中完全重复的分号片段，保留首次出现的顺序与其余文字。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 2721440,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [
+      "管理能力"
+    ],
+    "readings": [
+      "かんりのうりょく"
+    ],
+    "level": "unclassified",
+    "categories": [
+      "duplicate_cleanup"
+    ],
+    "origins": [
+      "text-risk-scan"
+    ],
+    "old": [
+      "管理能力；管理能力"
+    ],
+    "new": [
+      "管理能力"
+    ],
+    "reason": "仅移除同一释义中完全重复的分号片段，保留首次出现的顺序与其余文字。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 2749810,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [
+      "多能性"
+    ],
+    "readings": [
+      "たのうせい"
+    ],
+    "level": "unclassified",
+    "categories": [
+      "duplicate_cleanup"
+    ],
+    "origins": [
+      "text-risk-scan"
+    ],
+    "old": [
+      "多能性；多能性"
+    ],
+    "new": [
+      "多能性"
+    ],
+    "reason": "仅移除同一释义中完全重复的分号片段，保留首次出现的顺序与其余文字。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 2750130,
+    "sense": 2,
+    "sourceSense": 1,
+    "forms": [],
+    "readings": [
+      "いけん"
+    ],
+    "level": "unclassified",
+    "categories": [
+      "duplicate_cleanup"
+    ],
+    "origins": [
+      "text-risk-scan"
+    ],
+    "old": [
+      "不可以；不应该；不应该"
+    ],
+    "new": [
+      "不可以；不应该"
+    ],
+    "reason": "仅移除同一释义中完全重复的分号片段，保留首次出现的顺序与其余文字。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 2754160,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [
+      "千島鵜烏",
+      "千島鵜鴉"
+    ],
+    "readings": [
+      "ちしまうがらす",
+      "チシマウガラス"
+    ],
+    "level": "unclassified",
+    "categories": [
+      "duplicate_cleanup"
+    ],
+    "origins": [
+      "text-risk-scan"
+    ],
+    "old": [
+      "红脸鸬鹚；红脸鸬鹚；紫鸬鹚"
+    ],
+    "new": [
+      "红脸鸬鹚；紫鸬鹚"
+    ],
+    "reason": "仅移除同一释义中完全重复的分号片段，保留首次出现的顺序与其余文字。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 2757210,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [
+      "誤"
+    ],
+    "readings": [
+      "ご"
+    ],
+    "level": "unclassified",
+    "categories": [
+      "duplicate_cleanup"
+    ],
+    "origins": [
+      "text-risk-scan"
+    ],
+    "old": [
+      "错误；错误"
+    ],
+    "new": [
+      "错误"
+    ],
+    "reason": "仅移除同一释义中完全重复的分号片段，保留首次出现的顺序与其余文字。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 2764970,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [
+      "少なくなる",
+      "少なく成る"
+    ],
+    "readings": [
+      "すくなくなる"
+    ],
+    "level": "unclassified",
+    "categories": [
+      "duplicate_cleanup"
+    ],
+    "origins": [
+      "text-risk-scan"
+    ],
+    "old": [
+      "减少；减少；减少；变少"
+    ],
+    "new": [
+      "减少；变少"
+    ],
+    "reason": "仅移除同一释义中完全重复的分号片段，保留首次出现的顺序与其余文字。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 2770920,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [
+      "加油"
+    ],
+    "readings": [
+      "ジャーユー",
+      "ジャーヨウ",
+      "ジャヨウ"
+    ],
+    "level": "unclassified",
+    "categories": [
+      "duplicate_cleanup"
+    ],
+    "origins": [
+      "text-risk-scan"
+    ],
+    "old": [
+      "加油；坚持；努力；加油"
+    ],
+    "new": [
+      "加油；坚持；努力"
+    ],
+    "reason": "仅移除同一释义中完全重复的分号片段，保留首次出现的顺序与其余文字。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 2782490,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [
+      "鼻洗浄器"
+    ],
+    "readings": [
+      "はなせんじょうき"
+    ],
+    "level": "unclassified",
+    "categories": [
+      "duplicate_cleanup"
+    ],
+    "origins": [
+      "text-risk-scan"
+    ],
+    "old": [
+      "鼻腔冲洗器；鼻腔冲洗器"
+    ],
+    "new": [
+      "鼻腔冲洗器"
+    ],
+    "reason": "仅移除同一释义中完全重复的分号片段，保留首次出现的顺序与其余文字。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 2783710,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [
+      "アルプス岩魚"
+    ],
+    "readings": [
+      "アルプスいわな",
+      "アルプスイワナ"
+    ],
+    "level": "unclassified",
+    "categories": [
+      "duplicate_cleanup"
+    ],
+    "origins": [
+      "text-risk-scan"
+    ],
+    "old": [
+      "北极红点鲑；北极红点鲑"
+    ],
+    "new": [
+      "北极红点鲑"
+    ],
+    "reason": "仅移除同一释义中完全重复的分号片段，保留首次出现的顺序与其余文字。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 2807690,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [
+      "マスト細胞"
+    ],
+    "readings": [
+      "マストさいぼう"
+    ],
+    "level": "unclassified",
+    "categories": [
+      "duplicate_cleanup"
+    ],
+    "origins": [
+      "text-risk-scan"
+    ],
+    "old": [
+      "肥大细胞；肥大细胞"
+    ],
+    "new": [
+      "肥大细胞"
+    ],
+    "reason": "仅移除同一释义中完全重复的分号片段，保留首次出现的顺序与其余文字。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 2808060,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [
+      "糖尿病患者"
+    ],
+    "readings": [
+      "とうにょうびょうかんじゃ"
+    ],
+    "level": "unclassified",
+    "categories": [
+      "duplicate_cleanup"
+    ],
+    "origins": [
+      "text-risk-scan"
+    ],
+    "old": [
+      "糖尿病患者；糖尿病人；糖尿病患者"
+    ],
+    "new": [
+      "糖尿病患者；糖尿病人"
+    ],
+    "reason": "仅移除同一释义中完全重复的分号片段，保留首次出现的顺序与其余文字。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 2811910,
+    "sense": 2,
+    "sourceSense": 1,
+    "forms": [
+      "平更"
+    ],
+    "readings": [
+      "ひらさら"
+    ],
+    "level": "unclassified",
+    "categories": [
+      "duplicate_cleanup"
+    ],
+    "origins": [
+      "text-risk-scan"
+    ],
+    "old": [
+      "究竟；到底；到底"
+    ],
+    "new": [
+      "究竟；到底"
+    ],
+    "reason": "仅移除同一释义中完全重复的分号片段，保留首次出现的顺序与其余文字。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 2826153,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [],
+    "readings": [
+      "アメリカーノ",
+      "アメリカノ"
+    ],
+    "level": "unclassified",
+    "categories": [
+      "duplicate_cleanup"
+    ],
+    "origins": [
+      "text-risk-scan"
+    ],
+    "old": [
+      "美式咖啡；美式咖啡"
+    ],
+    "new": [
+      "美式咖啡"
+    ],
+    "reason": "仅移除同一释义中完全重复的分号片段，保留首次出现的顺序与其余文字。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 2827354,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [
+      "暖かい目で見守る"
+    ],
+    "readings": [
+      "あたたかいめでみまもる"
+    ],
+    "level": "unclassified",
+    "categories": [
+      "semantic"
+    ],
+    "origins": [
+      "root-semantic-findings.json"
+    ],
+    "old": [
+      "温情地看待；以宽容的态度观察；给予改过的机会"
+    ],
+    "new": [
+      "以温暖、宽容的态度关注；给予对方机会"
+    ],
+    "reason": "指以宽容的态度等待对方的表现或结果，给予机会；原义没有对方曾经犯错、必须改过的前提。",
+    "evidence": [
+      "https://www.japandict.com/%E6%9A%96%E3%81%8B%E3%81%84%E7%9B%AE%E3%81%A7%E8%A6%8B%E5%AE%88%E3%82%8B"
+    ]
+  },
+  {
+    "id": 2828179,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [
+      "ジャロジー窓"
+    ],
+    "readings": [
+      "ジャロジーまど"
+    ],
+    "level": "unclassified",
+    "categories": [
+      "duplicate_cleanup"
+    ],
+    "origins": [
+      "text-risk-scan"
+    ],
+    "old": [
+      "百叶窗；百叶窗"
+    ],
+    "new": [
+      "百叶窗"
+    ],
+    "reason": "仅移除同一释义中完全重复的分号片段，保留首次出现的顺序与其余文字。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 2828181,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [
+      "ルーバー窓"
+    ],
+    "readings": [
+      "ルーバーまど"
+    ],
+    "level": "unclassified",
+    "categories": [
+      "duplicate_cleanup"
+    ],
+    "origins": [
+      "text-risk-scan"
+    ],
+    "old": [
+      "百叶窗；百叶窗"
+    ],
+    "new": [
+      "百叶窗"
+    ],
+    "reason": "仅移除同一释义中完全重复的分号片段，保留首次出现的顺序与其余文字。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 2829144,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [
+      "マクロ理論"
+    ],
+    "readings": [
+      "マクロりろん"
+    ],
+    "level": "unclassified",
+    "categories": [
+      "duplicate_cleanup"
+    ],
+    "origins": [
+      "text-risk-scan"
+    ],
+    "old": [
+      "宏观理论；宏观经济理论；宏观理论"
+    ],
+    "new": [
+      "宏观理论；宏观经济理论"
+    ],
+    "reason": "仅移除同一释义中完全重复的分号片段，保留首次出现的顺序与其余文字。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 2830898,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [],
+    "readings": [
+      "アベニーパファー",
+      "アベニー・パファー"
+    ],
+    "level": "unclassified",
+    "categories": [
+      "duplicate_cleanup"
+    ],
+    "origins": [
+      "text-risk-scan"
+    ],
+    "old": [
+      "侏儒河豚；马拉巴河豚；豌豆河豚；侏儒河豚"
+    ],
+    "new": [
+      "侏儒河豚；马拉巴河豚；豌豆河豚"
+    ],
+    "reason": "仅移除同一释义中完全重复的分号片段，保留首次出现的顺序与其余文字。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 2831771,
+    "sense": 2,
+    "sourceSense": 1,
+    "forms": [
+      "厳めしい",
+      "厳しい"
+    ],
+    "readings": [
+      "いかめしい"
+    ],
+    "level": "unclassified",
+    "categories": [
+      "duplicate_cleanup"
+    ],
+    "origins": [
+      "text-risk-scan"
+    ],
+    "old": [
+      "严格的；严厉的；严密的；严格的"
+    ],
+    "new": [
+      "严格的；严厉的；严密的"
+    ],
+    "reason": "仅移除同一释义中完全重复的分号片段，保留首次出现的顺序与其余文字。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 2831918,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [
+      "耐力壁"
+    ],
+    "readings": [
+      "たいりょくへき",
+      "たいりょくかべ"
+    ],
+    "level": "unclassified",
+    "categories": [
+      "duplicate_cleanup"
+    ],
+    "origins": [
+      "text-risk-scan"
+    ],
+    "old": [
+      "承重墙；承重墙"
+    ],
+    "new": [
+      "承重墙"
+    ],
+    "reason": "仅移除同一释义中完全重复的分号片段，保留首次出现的顺序与其余文字。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 2833496,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [
+      "火の海"
+    ],
+    "readings": [
+      "ひのうみ"
+    ],
+    "level": "unclassified",
+    "categories": [
+      "duplicate_cleanup"
+    ],
+    "origins": [
+      "text-risk-scan"
+    ],
+    "old": [
+      "火海；火海；熊熊烈火"
+    ],
+    "new": [
+      "火海；熊熊烈火"
+    ],
+    "reason": "仅移除同一释义中完全重复的分号片段，保留首次出现的顺序与其余文字。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 2833503,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [
+      "竹夫人",
+      "竹婦人"
+    ],
+    "readings": [
+      "ちくふじん"
+    ],
+    "level": "unclassified",
+    "categories": [
+      "duplicate_cleanup"
+    ],
+    "origins": [
+      "text-risk-scan"
+    ],
+    "old": [
+      "竹夫人；竹夫人"
+    ],
+    "new": [
+      "竹夫人"
+    ],
+    "reason": "仅移除同一释义中完全重复的分号片段，保留首次出现的顺序与其余文字。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 2833504,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [
+      "抱き籠",
+      "抱籠",
+      "抱き篭",
+      "抱篭"
+    ],
+    "readings": [
+      "だきかご"
+    ],
+    "level": "unclassified",
+    "categories": [
+      "duplicate_cleanup"
+    ],
+    "origins": [
+      "text-risk-scan"
+    ],
+    "old": [
+      "竹夫人；竹夫人"
+    ],
+    "new": [
+      "竹夫人"
+    ],
+    "reason": "仅移除同一释义中完全重复的分号片段，保留首次出现的顺序与其余文字。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 2834656,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [
+      "ごまめの歯軋り",
+      "鱓の歯軋り"
+    ],
+    "readings": [
+      "ごまめのはぎしり"
+    ],
+    "level": "unclassified",
+    "categories": [
+      "unicode_corruption"
+    ],
+    "origins": [
+      "risk-review-findings.json"
+    ],
+    "old": [
+      "无力的愤怒（因无力而无法采取行动的愤怒）；干�的磨牙"
+    ],
+    "new": [
+      "无力的愤怒（因无力而无法采取行动）；沙丁鱼干咬牙（字面义）"
+    ],
+    "reason": "原文“干�的磨牙”含 U+FFFD。冻结源第二 gloss 标为 lit，指 a dried sardine 的 clenching teeth；恢复沙丁鱼干并保留字面义标签。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16",
+      "https://kotobank.jp/word/%E9%B1%93%E3%81%AE%E6%AD%AF%E8%BB%8B%E3%82%8A-504486"
+    ]
+  },
+  {
+    "id": 2835397,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [
+      "残り物に福がある"
+    ],
+    "readings": [
+      "のこりものにふくがある"
+    ],
+    "level": "unclassified",
+    "categories": [
+      "semantic"
+    ],
+    "origins": [
+      "root-semantic-findings.json"
+    ],
+    "old": [
+      "残羹剩饭中有福气；捡到便宜；最后但同样重要"
+    ],
+    "new": [
+      "别人挑剩的东西中也可能有意外的好东西；剩下的东西里也有福气（字面义）"
+    ],
+    "reason": "这句谚语不限于剩饭，也不是列举时的“最后但同样重要”；重点是挑剩之物可能带来意外的好处。",
+    "evidence": [
+      "https://kotobank.jp/word/%E6%AE%8B%E3%82%8A%E7%89%A9%E3%81%AB%E7%A6%8F%E3%81%8C%E3%81%82%E3%82%8B-596792"
+    ]
+  },
+  {
+    "id": 2836242,
+    "sense": 2,
+    "sourceSense": 1,
+    "forms": [
+      "値",
+      "直"
+    ],
+    "readings": [
+      "ね"
+    ],
+    "level": "N3",
+    "categories": [
+      "duplicate_cleanup"
+    ],
+    "origins": [
+      "text-risk-scan"
+    ],
+    "old": [
+      "价值；价值；优点"
+    ],
+    "new": [
+      "价值；优点"
+    ],
+    "reason": "仅移除同一释义中完全重复的分号片段，保留首次出现的顺序与其余文字。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 2837493,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [
+      "環濠集落"
+    ],
+    "readings": [
+      "かんごうしゅうらく"
+    ],
+    "level": "unclassified",
+    "categories": [
+      "duplicate_cleanup"
+    ],
+    "origins": [
+      "text-risk-scan"
+    ],
+    "old": [
+      "环壕聚落；环壕聚落"
+    ],
+    "new": [
+      "环壕聚落"
+    ],
+    "reason": "仅移除同一释义中完全重复的分号片段，保留首次出现的顺序与其余文字。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 2838902,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [
+      "使い切りカメラ"
+    ],
+    "readings": [
+      "つかいきりカメラ"
+    ],
+    "level": "unclassified",
+    "categories": [
+      "duplicate_cleanup"
+    ],
+    "origins": [
+      "text-risk-scan"
+    ],
+    "old": [
+      "一次性相机；一次性相机"
+    ],
+    "new": [
+      "一次性相机"
+    ],
+    "reason": "仅移除同一释义中完全重复的分号片段，保留首次出现的顺序与其余文字。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 2841786,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [],
+    "readings": [
+      "バチバチ",
+      "ばちばち"
+    ],
+    "level": "unclassified",
+    "categories": [
+      "duplicate_cleanup"
+    ],
+    "origins": [
+      "text-risk-scan"
+    ],
+    "old": [
+      "噼啪声；噼啪声；噼啪声；火花四溅"
+    ],
+    "new": [
+      "噼啪声；火花四溅"
+    ],
+    "reason": "仅移除同一释义中完全重复的分号片段，保留首次出现的顺序与其余文字。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 2845331,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [
+      "京畿道"
+    ],
+    "readings": [
+      "キョンギド",
+      "けいきどう"
+    ],
+    "level": "unclassified",
+    "categories": [
+      "duplicate_cleanup"
+    ],
+    "origins": [
+      "text-risk-scan"
+    ],
+    "old": [
+      "京畿道；京畿道"
+    ],
+    "new": [
+      "京畿道"
+    ],
+    "reason": "仅移除同一释义中完全重复的分号片段，保留首次出现的顺序与其余文字。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 2846149,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [
+      "責任追及"
+    ],
+    "readings": [
+      "せきにんついきゅう"
+    ],
+    "level": "unclassified",
+    "categories": [
+      "duplicate_cleanup"
+    ],
+    "origins": [
+      "text-risk-scan"
+    ],
+    "old": [
+      "追究责任；查明过错；追究责任"
+    ],
+    "new": [
+      "追究责任；查明过错"
+    ],
+    "reason": "仅移除同一释义中完全重复的分号片段，保留首次出现的顺序与其余文字。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 2846527,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [
+      "校正員"
+    ],
+    "readings": [
+      "こうせいいん"
+    ],
+    "level": "unclassified",
+    "categories": [
+      "duplicate_cleanup"
+    ],
+    "origins": [
+      "text-risk-scan"
+    ],
+    "old": [
+      "校对员；校对员"
+    ],
+    "new": [
+      "校对员"
+    ],
+    "reason": "仅移除同一释义中完全重复的分号片段，保留首次出现的顺序与其余文字。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 2849560,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [
+      "林地"
+    ],
+    "readings": [
+      "りんち"
+    ],
+    "level": "unclassified",
+    "categories": [
+      "duplicate_cleanup"
+    ],
+    "origins": [
+      "text-risk-scan"
+    ],
+    "old": [
+      "林地；林地"
+    ],
+    "new": [
+      "林地"
+    ],
+    "reason": "仅移除同一释义中完全重复的分号片段，保留首次出现的顺序与其余文字。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 2850662,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [
+      "搗鉱機"
+    ],
+    "readings": [
+      "とうこうき"
+    ],
+    "level": "unclassified",
+    "categories": [
+      "duplicate_cleanup"
+    ],
+    "origins": [
+      "text-risk-scan"
+    ],
+    "old": [
+      "捣矿机；捣碎机；捣矿机"
+    ],
+    "new": [
+      "捣矿机；捣碎机"
+    ],
+    "reason": "仅移除同一释义中完全重复的分号片段，保留首次出现的顺序与其余文字。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 2851156,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [
+      "機械トラブル"
+    ],
+    "readings": [
+      "きかいトラブル"
+    ],
+    "level": "unclassified",
+    "categories": [
+      "duplicate_cleanup"
+    ],
+    "origins": [
+      "text-risk-scan"
+    ],
+    "old": [
+      "机械故障；机械问题；机械问题"
+    ],
+    "new": [
+      "机械故障；机械问题"
+    ],
+    "reason": "仅移除同一释义中完全重复的分号片段，保留首次出现的顺序与其余文字。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 2851157,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [],
+    "readings": [
+      "マシントラブル",
+      "マシン・トラブル"
+    ],
+    "level": "unclassified",
+    "categories": [
+      "duplicate_cleanup"
+    ],
+    "origins": [
+      "text-risk-scan"
+    ],
+    "old": [
+      "机械故障；机械问题；机械问题"
+    ],
+    "new": [
+      "机械故障；机械问题"
+    ],
+    "reason": "仅移除同一释义中完全重复的分号片段，保留首次出现的顺序与其余文字。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 2852654,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [
+      "有害ガス"
+    ],
+    "readings": [
+      "ゆうがいガス"
+    ],
+    "level": "unclassified",
+    "categories": [
+      "duplicate_cleanup"
+    ],
+    "origins": [
+      "text-risk-scan"
+    ],
+    "old": [
+      "有害气体；有毒气体；有害气体"
+    ],
+    "new": [
+      "有害气体；有毒气体"
+    ],
+    "reason": "仅移除同一释义中完全重复的分号片段，保留首次出现的顺序与其余文字。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 2852973,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [
+      "福娘"
+    ],
+    "readings": [
+      "ふくむすめ"
+    ],
+    "level": "unclassified",
+    "categories": [
+      "unicode_corruption"
+    ],
+    "origins": [
+      "risk-review-findings.json"
+    ],
+    "old": [
+      "福娘（�的惠比寿祭临时雇用的女性助手）"
+    ],
+    "new": [
+      "福娘（十日惠比寿祭期间临时雇用的神社巫女）"
+    ],
+    "reason": "原文含 U+FFFD；冻结源明确为 Tōka Ebisu festival 期间临时雇用的 shrine maiden。恢复祭名并准确说明角色。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16",
+      "https://horikawa-ebisu.or.jp/pdf/fukumusume2026.pdf"
+    ]
+  },
+  {
+    "id": 2853506,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [
+      "教え魔"
+    ],
+    "readings": [
+      "おしえま"
+    ],
+    "level": "unclassified",
+    "categories": [
+      "semantic"
+    ],
+    "origins": [
+      "root-semantic-findings.json"
+    ],
+    "old": [
+      "喜欢主动讲解或教授事物的人；自作聪慧的人"
+    ],
+    "new": [
+      "好为人师的人；爱主动教导、讲解的人（往往未经请求）"
+    ],
+    "reason": "该口语称呼强调爱主动教别人、未经请求也乐于解释；“自作聪慧”不自然且未准确表达这一含义。",
+    "evidence": [
+      "https://www.japandict.com/%E6%95%99%E3%81%88%E9%AD%94"
+    ]
+  },
+  {
+    "id": 2854616,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [
+      "単胎"
+    ],
+    "readings": [
+      "たんたい"
+    ],
+    "level": "unclassified",
+    "categories": [
+      "duplicate_cleanup"
+    ],
+    "origins": [
+      "text-risk-scan"
+    ],
+    "old": [
+      "单胎妊娠；单胎妊娠"
+    ],
+    "new": [
+      "单胎妊娠"
+    ],
+    "reason": "仅移除同一释义中完全重复的分号片段，保留首次出现的顺序与其余文字。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 2855107,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [
+      "盂蘭盆経"
+    ],
+    "readings": [
+      "うらぼんきょう"
+    ],
+    "level": "unclassified",
+    "categories": [
+      "duplicate_cleanup"
+    ],
+    "origins": [
+      "text-risk-scan"
+    ],
+    "old": [
+      "《盂兰盆经》；《盂兰盆经》"
+    ],
+    "new": [
+      "《盂兰盆经》"
+    ],
+    "reason": "仅移除同一释义中完全重复的分号片段，保留首次出现的顺序与其余文字。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 2855992,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [],
+    "readings": [
+      "ナノマシン"
+    ],
+    "level": "unclassified",
+    "categories": [
+      "duplicate_cleanup"
+    ],
+    "origins": [
+      "text-risk-scan"
+    ],
+    "old": [
+      "纳米机器；分子机器；纳米机器人；纳米机器虫；纳米机器人"
+    ],
+    "new": [
+      "纳米机器；分子机器；纳米机器人；纳米机器虫"
+    ],
+    "reason": "仅移除同一释义中完全重复的分号片段，保留首次出现的顺序与其余文字。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 2856321,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [],
+    "readings": [
+      "まどろっこい",
+      "まどろこい"
+    ],
+    "level": "unclassified",
+    "categories": [
+      "unicode_corruption"
+    ],
+    "origins": [
+      "risk-review-findings.json"
+    ],
+    "old": [
+      "令人恼火的缓慢；冗长乏味；迂回�啰嗦；令人厌烦"
+    ],
+    "new": [
+      "令人恼火的缓慢；冗长乏味；迂回啰嗦；令人厌烦"
+    ],
+    "reason": "“迂回�啰嗦”含 U+FFFD；删除损坏字符后保留 roundabout explanation 的含义，其余中文不作风格重写。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 2856941,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [
+      "期待収益率"
+    ],
+    "readings": [
+      "きたいしゅうえきりつ"
+    ],
+    "level": "unclassified",
+    "categories": [
+      "duplicate_cleanup"
+    ],
+    "origins": [
+      "text-risk-scan"
+    ],
+    "old": [
+      "预期收益率；预期收益率"
+    ],
+    "new": [
+      "预期收益率"
+    ],
+    "reason": "仅移除同一释义中完全重复的分号片段，保留首次出现的顺序与其余文字。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 2858625,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [
+      "超え"
+    ],
+    "readings": [
+      "ごえ"
+    ],
+    "level": "unclassified",
+    "categories": [
+      "duplicate_cleanup",
+      "semantic"
+    ],
+    "origins": [
+      "text-risk-scan",
+      "risk-review-findings.json"
+    ],
+    "old": [
+      "超过……；……以上；……以上"
+    ],
+    "new": [
+      "超过……；高于……"
+    ],
+    "reason": "冻结源 exceeding/over/above 表示超过界限。汉语“……以上”可能包含界限本身，作数量后缀释义时会模糊严格超过的范围，改用超过/高于。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 2862811,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [],
+    "readings": [
+      "みっける"
+    ],
+    "level": "unclassified",
+    "categories": [
+      "duplicate_cleanup"
+    ],
+    "origins": [
+      "text-risk-scan"
+    ],
+    "old": [
+      "找到；发现；偶遇；发现"
+    ],
+    "new": [
+      "找到；发现；偶遇"
+    ],
+    "reason": "仅移除同一释义中完全重复的分号片段，保留首次出现的顺序与其余文字。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 2869183,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [
+      "波乗り板"
+    ],
+    "readings": [
+      "なみのりいた"
+    ],
+    "level": "unclassified",
+    "categories": [
+      "duplicate_cleanup"
+    ],
+    "origins": [
+      "text-risk-scan"
+    ],
+    "old": [
+      "冲浪板；冲浪板"
+    ],
+    "new": [
+      "冲浪板"
+    ],
+    "reason": "仅移除同一释义中完全重复的分号片段，保留首次出现的顺序与其余文字。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 2869971,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [
+      "概日リズム睡眠障害"
+    ],
+    "readings": [
+      "がいじつリズムすいみんしょうがい"
+    ],
+    "level": "unclassified",
+    "categories": [
+      "duplicate_cleanup"
+    ],
+    "origins": [
+      "text-risk-scan"
+    ],
+    "old": [
+      "昼夜节律睡眠障碍；昼夜节律睡眠障碍"
+    ],
+    "new": [
+      "昼夜节律睡眠障碍"
+    ],
+    "reason": "仅移除同一释义中完全重复的分号片段，保留首次出现的顺序与其余文字。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 2870857,
+    "sense": 2,
+    "sourceSense": 1,
+    "forms": [
+      "力み"
+    ],
+    "readings": [
+      "りきみ"
+    ],
+    "level": "unclassified",
+    "categories": [
+      "duplicate_cleanup",
+      "semantic"
+    ],
+    "origins": [
+      "text-risk-scan",
+      "risk-review-findings.json"
+    ],
+    "old": [
+      "过度用力；过度用力；过分努力"
+    ],
+    "new": [
+      "过度用力；过分努力；装腔作势（言语或态度）"
+    ],
+    "reason": "冻结源包含 posturing (in speech or attitude)，不能由过度用力或过分努力覆盖；补言语或态度上装腔作势的义。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 5093626,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [],
+    "readings": [
+      "レイバン"
+    ],
+    "level": "unclassified",
+    "categories": [
+      "duplicate_cleanup"
+    ],
+    "origins": [
+      "text-risk-scan"
+    ],
+    "old": [
+      "拉班；拉班"
+    ],
+    "new": [
+      "拉班"
+    ],
+    "reason": "仅移除同一释义中完全重复的分号片段，保留首次出现的顺序与其余文字。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 5139813,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [
+      "英国陸軍特殊空挺部隊"
+    ],
+    "readings": [
+      "えいこくりくぐんとくしゅくうていぶたい"
+    ],
+    "level": "unclassified",
+    "categories": [
+      "duplicate_cleanup"
+    ],
+    "origins": [
+      "text-risk-scan"
+    ],
+    "old": [
+      "特别空勤团；特别空勤团"
+    ],
+    "new": [
+      "特别空勤团"
+    ],
+    "reason": "仅移除同一释义中完全重复的分号片段，保留首次出现的顺序与其余文字。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 5222066,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [
+      "教育改革国民会議"
+    ],
+    "readings": [
+      "きょういくかいかくこくみんかいぎ"
+    ],
+    "level": "unclassified",
+    "categories": [
+      "duplicate_cleanup"
+    ],
+    "origins": [
+      "text-risk-scan"
+    ],
+    "old": [
+      "教育改革国民会议；教育改革国民委员会；教育改革全国大会；教育改革国民委员会"
+    ],
+    "new": [
+      "教育改革国民会议；教育改革国民委员会；教育改革全国大会"
+    ],
+    "reason": "仅移除同一释义中完全重复的分号片段，保留首次出现的顺序与其余文字。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  },
+  {
+    "id": 5745212,
+    "sense": 1,
+    "sourceSense": 0,
+    "forms": [
+      "百度百科"
+    ],
+    "readings": [
+      "ひゃくどひゃっか",
+      "バイドゥひゃっか"
+    ],
+    "level": "unclassified",
+    "categories": [
+      "duplicate_cleanup"
+    ],
+    "origins": [
+      "text-risk-scan"
+    ],
+    "old": [
+      "百度百科；百度百科"
+    ],
+    "new": [
+      "百度百科"
+    ],
+    "reason": "仅移除同一释义中完全重复的分号片段，保留首次出现的顺序与其余文字。",
+    "evidence": [
+      "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+    ]
+  }
+]

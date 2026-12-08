@@ -1,0 +1,121 @@
+{
+  "reviewMethod": "ai_assisted",
+  "reviewStatus": "unreviewed",
+  "findings": [
+    {
+      "id": 2419980,
+      "sense": 1,
+      "source_sense": 0,
+      "old": [
+        "残留物中也有福气；废物利用；一人之弃，他人之宝"
+      ],
+      "new": [
+        "剩下的东西中也可能有意外的好东西；别人挑剩的未必不好"
+      ],
+      "reason": "这句谚语说别人挑剩的东西也可能有意外的好处，不是废物再利用。",
+      "status": "confirmed",
+      "evidenceURLs": [
+        "https://kotobank.jp/word/%E6%AE%8B%E3%82%8A%E7%89%A9%E3%81%AB%E7%A6%8F%E3%81%8C%E3%81%82%E3%82%8B-596792"
+      ]
+    },
+    {
+      "id": 2835397,
+      "sense": 1,
+      "source_sense": 0,
+      "old": [
+        "残羹剩饭中有福气；捡到便宜；最后但同样重要"
+      ],
+      "new": [
+        "别人挑剩的东西中也可能有意外的好东西；剩下的东西里也有福气（字面义）"
+      ],
+      "reason": "这句谚语不限于剩饭，也不是列举时的“最后但同样重要”；重点是挑剩之物可能带来意外的好处。",
+      "status": "confirmed",
+      "evidenceURLs": [
+        "https://kotobank.jp/word/%E6%AE%8B%E3%82%8A%E7%89%A9%E3%81%AB%E7%A6%8F%E3%81%8C%E3%81%82%E3%82%8B-596792"
+      ]
+    },
+    {
+      "id": 2827354,
+      "sense": 1,
+      "source_sense": 0,
+      "old": [
+        "温情地看待；以宽容的态度观察；给予改过的机会"
+      ],
+      "new": [
+        "以温暖、宽容的态度关注；给予对方机会"
+      ],
+      "reason": "指以宽容的态度等待对方的表现或结果，给予机会；原义没有对方曾经犯错、必须改过的前提。",
+      "status": "confirmed",
+      "evidenceURLs": [
+        "https://www.japandict.com/%E6%9A%96%E3%81%8B%E3%81%84%E7%9B%AE%E3%81%A7%E8%A6%8B%E5%AE%88%E3%82%8B"
+      ]
+    },
+    {
+      "id": 2853506,
+      "sense": 1,
+      "source_sense": 0,
+      "old": [
+        "喜欢主动讲解或教授事物的人；自作聪慧的人"
+      ],
+      "new": [
+        "好为人师的人；爱主动教导、讲解的人（往往未经请求）"
+      ],
+      "reason": "该口语称呼强调爱主动教别人、未经请求也乐于解释；“自作聪慧”不自然且未准确表达这一含义。",
+      "status": "confirmed",
+      "evidenceURLs": [
+        "https://www.japandict.com/%E6%95%99%E3%81%88%E9%AD%94"
+      ]
+    },
+    {
+      "id": 2374320,
+      "sense": 1,
+      "source_sense": 0,
+      "old": [
+        "地面波；地表波"
+      ],
+      "new": [
+        "地面波；地面广播信号（区别于卫星信号）"
+      ],
+      "reason": "原义项同时包含地面广播信号；只列地面波、地表波会漏掉广播场景中与卫星信号相对的含义。",
+      "status": "confirmed",
+      "evidenceURLs": [
+        "https://www.apab.or.jp/chideji/"
+      ]
+    },
+    {
+      "id": 1289060,
+      "sense": 1,
+      "source_sense": 0,
+      "old": [
+        "今年夏天；明年夏天；去年夏天；今夏；今夏"
+      ],
+      "new": [
+        "今年夏天；今夏"
+      ],
+      "reason": "日语辞书将今夏解释为今年的夏天。英语 next/last summer 的相对季节表达不能直接译成明年或去年，造成日历年份偏移。",
+      "status": "confirmed",
+      "evidenceURLs": [
+        "https://kotobank.jp/word/%E4%BB%8A%E5%A4%8F-505830"
+      ],
+      "resolves": "risk-review-findings.json:1289060:1"
+    }
+  ],
+  "finalWordingDecisions": [
+    {
+      "id": 1011840,
+      "sense": 3,
+      "new": [
+        "零零星星地；零散地"
+      ],
+      "reason": "保留原译中准确自然的零散地，删除生硬的这里那里地。"
+    },
+    {
+      "id": 1064050,
+      "sense": 1,
+      "new": [
+        "牛仔裤（粗斜纹棉布制）"
+      ],
+      "reason": "采用常用中文名并把材质解释放入括号。"
+    }
+  ]
+}

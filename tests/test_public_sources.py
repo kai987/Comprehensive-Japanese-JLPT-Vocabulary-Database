@@ -35,7 +35,7 @@ class RecoveryTests(unittest.TestCase):
         v=rc.SEED_VERSION
         self.m={'mode':'public','snapshot':rc.SEED_SNAPSHOT,'version':v,'created':'2026-12-07','entries':1,'levelCount':1,'chineseCount':1,'exampleCount':1,'sources':sorted(pc.SOURCES),'modifications':'test'}
         self.write('manifest.json',self.m)
-        self.write(v+'/entries/1.json',[{'id':1,'forms':['紙'],'readings':['かみ'],'pairs':[{'form':'紙','reading':'かみ'}],'senses':[],'levels':[{'level':'N1'}],'translations':[{}],'examples':[{}]}])
+        self.write(v+'/entries/1.json',[{'id':1,'forms':['紙'],'readings':['かみ'],'pairs':[{'form':'紙','reading':'かみ'}],'senses':[{'id':1,'pos':[],'restrictions':[],'notes':[],'glosses':[{'lang':'eng','text':'paper','kind':None}]}],'levels':[{'level':'N1'}],'translations':[{'master_sense':1,'source_id':'1','source_sense':0,'glosses':[{'text':'纸'}],'review_status':'source_unreviewed'}],'examples':[{}]}])
         self.write(v+'/search/1.json',[['かみ',1,'紙','かみ','かみ','N1']])
         for i in range(1,6):self.write(v+f'/levels/N{i}.json',[[1,'紙','かみ']] if i==1 else [])
         for obj,attr,value in [(pc,'MIN_COUNTS',{k:1 for k in pc.MIN_COUNTS}),(rc,'SEED_COUNTS',{k:1 for k in rc.SEED_COUNTS})]:

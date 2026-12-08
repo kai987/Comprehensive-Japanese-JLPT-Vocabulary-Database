@@ -1,0 +1,17 @@
+{
+  "version": "0fd932df976523b7c1f0",
+  "snapshot": "18bcfffb78a3d3d00b2d54280aa9569bceb712dd251e4cf1b0214f03c392df66",
+  "verifiedEntryShards": 1024,
+  "coverage": "All public entry shards; source Tomoshi senses are not included in the public catalog. Structural findings do not prove semantic translation errors.",
+  "counts": {
+    "entries": 219427,
+    "senses": 680123,
+    "nativeChineseSenses": 0,
+    "translations": 248523,
+    "alignedChineseSenses": 248523,
+    "references": 3132,
+    "candidates": 174
+  },
+  "findingCounts": {},
+  "findings": {}
+}

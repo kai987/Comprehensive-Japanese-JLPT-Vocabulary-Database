@@ -1,0 +1,9165 @@
+{
+  "version": "0fd932df976523b7c1f0",
+  "snapshot": "18bcfffb78a3d3d00b2d54280aa9569bceb712dd251e4cf1b0214f03c392df66",
+  "tomoshiArchiveSha256": "793d26a8963bff8b4dc39e83190d6f1608449f25aa5a8b5f9163c44e8c39b684",
+  "coverage": "All exported aligned and reference Chinese compared to frozen Tomoshi source; differing notes/pairs are review flags, not proof of mistranslation.",
+  "counts": {
+    "entriesWithChineseOrReferences": 217464,
+    "alignedRows": 248523,
+    "alignedWithSourceNotes": 6412,
+    "referenceRows": 3132,
+    "referenceWithSourceNotes": 185,
+    "candidateRows": 174
+  },
+  "findingCounts": {
+    "sourcePairsNotInMaster": 255,
+    "candidateUsageNotesDifferent": 11,
+    "alignedUsageNotesDifferent": 70
+  },
+  "findings": {
+    "sourcePairsNotInMaster": [
+      {
+        "id": 2611210,
+        "forms": [
+          "馬尾藻",
+          "神馬藻",
+          "莫告藻"
+        ],
+        "readings": [
+          "ほんだわら",
+          "なのりそ",
+          "なのりそも",
+          "ホンダワラ"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "莫告藻",
+            "ほんだわら"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 0
+      },
+      {
+        "id": 2245610,
+        "forms": [
+          "庭火",
+          "庭燎"
+        ],
+        "readings": [
+          "にわび",
+          "ていりょう"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "庭火",
+            "ていりょう"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 0
+      },
+      {
+        "id": 1005550,
+        "forms": [
+          "執拗い"
+        ],
+        "readings": [
+          "しつこい",
+          "しつっこい"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "執拗い",
+            "しつっこい"
+          ]
+        ],
+        "translationCount": 2,
+        "referenceCount": 0
+      },
+      {
+        "id": 1809390,
+        "forms": [
+          "高粱",
+          "高梁"
+        ],
+        "readings": [
+          "こうりょう",
+          "こうりゃん",
+          "カオリャン",
+          "コーリャン"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "高梁",
+            "かおりゃん"
+          ],
+          [
+            "高梁",
+            "こーりゃん"
+          ],
+          [
+            "高粱",
+            "かおりゃん"
+          ],
+          [
+            "高粱",
+            "こーりゃん"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 0
+      },
+      {
+        "id": 1115120,
+        "forms": [
+          "プー太郎",
+          "ぷー太郎",
+          "風太郎"
+        ],
+        "readings": [
+          "ぷうたろう",
+          "プーたろう",
+          "ふうたろう",
+          "ぷーたろう",
+          "プータロー"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "ぷー太郎",
+            "ぷーたろー"
+          ],
+          [
+            "風太郎",
+            "ぷーたろー"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 1
+      },
+      {
+        "id": 2837489,
+        "forms": [
+          "粉もん",
+          "粉もの",
+          "粉物",
+          "粉モノ",
+          "粉モン"
+        ],
+        "readings": [
+          "こなもん",
+          "こなもの",
+          "コナモン"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "粉もの",
+            "こなもん"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 0
+      },
+      {
+        "id": 2830325,
+        "forms": [
+          "羅ご羅",
+          "羅睺羅"
+        ],
+        "readings": [
+          "らごら",
+          "ラーフラ",
+          "ラゴーラ"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "羅ご羅",
+            "らごーら"
+          ],
+          [
+            "羅ご羅",
+            "らーふら"
+          ],
+          [
+            "羅睺羅",
+            "らごーら"
+          ],
+          [
+            "羅睺羅",
+            "らーふら"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 0
+      },
+      {
+        "id": 2839545,
+        "forms": [
+          "聖保羅"
+        ],
+        "readings": [
+          "サンパウロ",
+          "サン・パウロ"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "聖保羅",
+            "さん・ぱうろ"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 0
+      },
+      {
+        "id": 1586170,
+        "forms": [
+          "梧桐",
+          "青桐"
+        ],
+        "readings": [
+          "あおぎり",
+          "ごとう",
+          "アオギリ"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "青桐",
+            "ごとう"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 0
+      },
+      {
+        "id": 2870267,
+        "forms": [],
+        "readings": [
+          "あのな",
+          "あのなあ",
+          "あのなー"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "あんなー",
+            "あんなー"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 0
+      },
+      {
+        "id": 1206270,
+        "forms": [
+          "郭公"
+        ],
+        "readings": [
+          "かっこう",
+          "カッコウ",
+          "カッコー"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "郭公",
+            "かっこー"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 0
+      },
+      {
+        "id": 2837618,
+        "forms": [
+          "薩婆訶",
+          "蘇婆訶",
+          "娑婆訶",
+          "裟婆呵"
+        ],
+        "readings": [
+          "そわか",
+          "ソワカ"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "そばか",
+            "そばか"
+          ],
+          [
+            "娑婆訶",
+            "そばか"
+          ],
+          [
+            "薩婆訶",
+            "そばか"
+          ],
+          [
+            "蘇婆訶",
+            "そばか"
+          ]
+        ],
+        "translationCount": 0,
+        "referenceCount": 1
+      },
+      {
+        "id": 1319030,
+        "forms": [
+          "鹿"
+        ],
+        "readings": [
+          "しか",
+          "シカ"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "か",
+            "か"
+          ],
+          [
+            "かせぎ",
+            "かせぎ"
+          ],
+          [
+            "ろく",
+            "ろく"
+          ],
+          [
+            "鹿",
+            "か"
+          ],
+          [
+            "鹿",
+            "かせぎ"
+          ],
+          [
+            "鹿",
+            "ろく"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 0
+      },
+      {
+        "id": 1472630,
+        "forms": [
+          "杯",
+          "盃",
+          "坏",
+          "觴",
+          "盞",
+          "觚",
+          "巵",
+          "卮",
+          "酒盃"
+        ],
+        "readings": [
+          "さかずき",
+          "さかづき"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "うき",
+            "うき"
+          ],
+          [
+            "盞",
+            "うき"
+          ]
+        ],
+        "translationCount": 2,
+        "referenceCount": 0
+      },
+      {
+        "id": 1774710,
+        "forms": [
+          "唐変木"
+        ],
+        "readings": [
+          "とうへんぼく",
+          "トーヘンボク"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "唐変木",
+            "とーへんぼく"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 0
+      },
+      {
+        "id": 2862205,
+        "forms": [
+          "キッズ携帯"
+        ],
+        "readings": [
+          "キッズケータイ",
+          "キッズけいたい"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "きっず携帯",
+            "きっずけーたい"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 0
+      },
+      {
+        "id": 2520190,
+        "forms": [
+          "御形",
+          "五形"
+        ],
+        "readings": [
+          "ごぎょう",
+          "おぎょう",
+          "ゴギョウ",
+          "オギョウ"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "五形",
+            "おぎょう"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 0
+      },
+      {
+        "id": 1150080,
+        "forms": [
+          "阿吽",
+          "阿呍",
+          "阿うん"
+        ],
+        "readings": [
+          "あうん",
+          "あ・うん",
+          "アウン"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "阿うん",
+            "あ・うん"
+          ],
+          [
+            "阿吽",
+            "あ・うん"
+          ],
+          [
+            "阿呍",
+            "あ・うん"
+          ]
+        ],
+        "translationCount": 2,
+        "referenceCount": 0
+      },
+      {
+        "id": 1719430,
+        "forms": [
+          "黄櫨",
+          "櫨",
+          "櫨の木",
+          "黄櫨の木"
+        ],
+        "readings": [
+          "はぜのき",
+          "はぜ",
+          "はじ",
+          "こうろ",
+          "はにし",
+          "ハゼノキ",
+          "ハゼ"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "櫨の木",
+            "はぜ"
+          ],
+          [
+            "黄櫨の木",
+            "はぜ"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 0
+      },
+      {
+        "id": 1183880,
+        "forms": [
+          "音声"
+        ],
+        "readings": [
+          "おんせい"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "おんじょう",
+            "おんじょう"
+          ],
+          [
+            "音声",
+            "おんじょう"
+          ]
+        ],
+        "translationCount": 0,
+        "referenceCount": 2
+      },
+      {
+        "id": 2279560,
+        "forms": [
+          "ＡＳＣＩＩファイル"
+        ],
+        "readings": [
+          "アスキーファイル",
+          "アスキー・ファイル",
+          "アスキファイル"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "ASCIIふぁいる",
+            "あすきー・ふぁいる"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 0
+      },
+      {
+        "id": 2843785,
+        "forms": [
+          "須佐之男命",
+          "素戔嗚尊"
+        ],
+        "readings": [
+          "すさのおのみこと",
+          "スサノオノミコト",
+          "スサノヲノミコト"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "素戔嗚尊",
+            "すさのをのみこと"
+          ],
+          [
+            "須佐之男命",
+            "すさのをのみこと"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 0
+      },
+      {
+        "id": 2241550,
+        "forms": [
+          "手蔓藻蔓",
+          "手蔓縺"
+        ],
+        "readings": [
+          "てづるもづる",
+          "テヅルモヅル",
+          "テズルモズル"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "手蔓縺",
+            "てずるもずる"
+          ],
+          [
+            "手蔓藻蔓",
+            "てずるもずる"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 0
+      },
+      {
+        "id": 2088080,
+        "forms": [
+          "膝皿貝",
+          "火皿貝",
+          "石鼈",
+          "爺が背"
+        ],
+        "readings": [
+          "ひざらがい",
+          "じいがせ",
+          "ヒザラガイ"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "爺が背",
+            "ひざらがい"
+          ]
+        ],
+        "translationCount": 2,
+        "referenceCount": 0
+      },
+      {
+        "id": 1682580,
+        "forms": [
+          "金ダライ",
+          "金だらい",
+          "金盥",
+          "金タライ",
+          "金たらい"
+        ],
+        "readings": [
+          "かなだらい",
+          "かなたらい"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "金たらい",
+            "かなたらい"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 0
+      },
+      {
+        "id": 2006180,
+        "forms": [
+          "家探し",
+          "家捜し",
+          "家さがし"
+        ],
+        "readings": [
+          "いえさがし"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "やさがし",
+            "やさがし"
+          ],
+          [
+            "家さがし",
+            "やさがし"
+          ],
+          [
+            "家捜し",
+            "やさがし"
+          ],
+          [
+            "家探し",
+            "やさがし"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 1
+      },
+      {
+        "id": 2691240,
+        "forms": [
+          "糞ゲー"
+        ],
+        "readings": [
+          "くそゲー",
+          "クソゲー",
+          "クソゲ"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "糞げー",
+            "くそげ"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 0
+      },
+      {
+        "id": 1168570,
+        "forms": [
+          "印籠",
+          "印篭"
+        ],
+        "readings": [
+          "いんろう",
+          "インロー"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "印篭",
+            "いんろー"
+          ],
+          [
+            "印籠",
+            "いんろー"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 0
+      },
+      {
+        "id": 1392660,
+        "forms": [
+          "前科者"
+        ],
+        "readings": [
+          "ぜんかもの"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "ぜんかしゃ",
+            "ぜんかしゃ"
+          ],
+          [
+            "前科者",
+            "ぜんかしゃ"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 0
+      },
+      {
+        "id": 2405590,
+        "forms": [
+          "装蹄師"
+        ],
+        "readings": [
+          "そうていし"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "装締師",
+            "そうていし"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 0
+      },
+      {
+        "id": 2832607,
+        "forms": [
+          "チョン公"
+        ],
+        "readings": [
+          "チョンこう",
+          "チョンコー",
+          "チョンコ"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "ちょん公",
+            "ちょんこ"
+          ],
+          [
+            "ちょん公",
+            "ちょんこー"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 0
+      },
+      {
+        "id": 1006830,
+        "forms": [
+          "其の"
+        ],
+        "readings": [
+          "その",
+          "そん"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "其の",
+            "そん"
+          ]
+        ],
+        "translationCount": 2,
+        "referenceCount": 1
+      },
+      {
+        "id": 1350680,
+        "forms": [
+          "焼売",
+          "燒賣"
+        ],
+        "readings": [
+          "しゅうまい",
+          "シュウマイ",
+          "シューマイ",
+          "シウマイ"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "焼売",
+            "しうまい"
+          ],
+          [
+            "焼売",
+            "しゅーまい"
+          ],
+          [
+            "燒賣",
+            "しうまい"
+          ],
+          [
+            "燒賣",
+            "しゅーまい"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 0
+      },
+      {
+        "id": 1208560,
+        "forms": [
+          "滑らか",
+          "滑か"
+        ],
+        "readings": [
+          "なめらか"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "すべらか",
+            "すべらか"
+          ],
+          [
+            "滑か",
+            "すべらか"
+          ],
+          [
+            "滑らか",
+            "すべらか"
+          ]
+        ],
+        "translationCount": 3,
+        "referenceCount": 0
+      },
+      {
+        "id": 1855730,
+        "forms": [
+          "枡形",
+          "升形",
+          "斗形",
+          "桝形",
+          "ます型"
+        ],
+        "readings": [
+          "ますがた"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "とがた",
+            "とがた"
+          ],
+          [
+            "斗形",
+            "とがた"
+          ]
+        ],
+        "translationCount": 3,
+        "referenceCount": 0
+      },
+      {
+        "id": 2076920,
+        "forms": [
+          "手前"
+        ],
+        "readings": [
+          "てめえ",
+          "テメー",
+          "てめぇ"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "手前",
+            "てめぇ"
+          ],
+          [
+            "手前",
+            "てめー"
+          ]
+        ],
+        "translationCount": 2,
+        "referenceCount": 0
+      },
+      {
+        "id": 1638650,
+        "forms": [],
+        "readings": [
+          "オーバーシューズ"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "おーばーしゅーつ",
+            "おーばーしゅーつ"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 0
+      },
+      {
+        "id": 2837754,
+        "forms": [
+          "プラスチック塵"
+        ],
+        "readings": [
+          "プラスチックごみ",
+          "プラスチックゴミ",
+          "プラスチック・ゴミ"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "ぷらすちっく塵",
+            "ぷらすちっく・ごみ"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 0
+      },
+      {
+        "id": 2736380,
+        "forms": [
+          "河伯",
+          "河郎"
+        ],
+        "readings": [
+          "かはく",
+          "かわろう"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "河郎",
+            "かはく"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 1
+      },
+      {
+        "id": 1762560,
+        "forms": [
+          "若い者",
+          "若いもん",
+          "若いモン",
+          "若いもの"
+        ],
+        "readings": [
+          "わかいもの",
+          "わかいもん"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "若いもの",
+            "わかいもの"
+          ]
+        ],
+        "translationCount": 2,
+        "referenceCount": 0
+      },
+      {
+        "id": 2860288,
+        "forms": [
+          "十六日祭",
+          "十六日"
+        ],
+        "readings": [
+          "じゅうるくにちい",
+          "ジュウルクニチー",
+          "ジュールクニチー"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "十六日",
+            "じゅうるくにちー"
+          ],
+          [
+            "十六日",
+            "じゅーるくにちー"
+          ],
+          [
+            "十六日祭",
+            "じゅうるくにちー"
+          ],
+          [
+            "十六日祭",
+            "じゅーるくにちー"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 0
+      },
+      {
+        "id": 2635010,
+        "forms": [
+          "青武鯛"
+        ],
+        "readings": [
+          "あおぶたい",
+          "アオブダイ"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "青武鯛",
+            "あおぶだい"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 0
+      },
+      {
+        "id": 2724100,
+        "forms": [
+          "泥警",
+          "泥刑"
+        ],
+        "readings": [
+          "どろけい",
+          "ドロケイ",
+          "ドロケー"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "泥刑",
+            "どろけー"
+          ],
+          [
+            "泥警",
+            "どろけー"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 0
+      },
+      {
+        "id": 2857221,
+        "forms": [
+          "小米蚊帳吊"
+        ],
+        "readings": [
+          "こごめかやつり",
+          "コゴメガヤツリ"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "小米蚊帳吊",
+            "こごめがやつり"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 0
+      },
+      {
+        "id": 1471750,
+        "forms": [
+          "馬鹿野郎",
+          "バカ野郎",
+          "馬鹿やろう"
+        ],
+        "readings": [
+          "ばかやろう",
+          "バカヤロー",
+          "バカヤロウ"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "ばか野郎",
+            "ばかやろー"
+          ],
+          [
+            "馬鹿やろう",
+            "ばかやろー"
+          ],
+          [
+            "馬鹿野郎",
+            "ばかやろー"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 0
+      },
+      {
+        "id": 1518860,
+        "forms": [
+          "脇見",
+          "わき見",
+          "傍視"
+        ],
+        "readings": [
+          "わきみ"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "ぼうし",
+            "ぼうし"
+          ],
+          [
+            "傍視",
+            "ぼうし"
+          ]
+        ],
+        "translationCount": 0,
+        "referenceCount": 2
+      },
+      {
+        "id": 2870540,
+        "forms": [
+          "現身"
+        ],
+        "readings": [
+          "げんしん"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "うつしみ",
+            "うつしみ"
+          ],
+          [
+            "うつし身",
+            "うつしみ"
+          ],
+          [
+            "うつし身",
+            "うつせみ"
+          ],
+          [
+            "うつし身",
+            "うつそみ"
+          ],
+          [
+            "うつし身",
+            "げんしん"
+          ],
+          [
+            "うつせみ",
+            "うつせみ"
+          ],
+          [
+            "うつそみ",
+            "うつそみ"
+          ],
+          [
+            "現し身",
+            "うつしみ"
+          ],
+          [
+            "現し身",
+            "うつせみ"
+          ],
+          [
+            "現し身",
+            "うつそみ"
+          ],
+          [
+            "現し身",
+            "げんしん"
+          ],
+          [
+            "現身",
+            "うつしみ"
+          ],
+          [
+            "現身",
+            "うつせみ"
+          ],
+          [
+            "現身",
+            "うつそみ"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 2
+      },
+      {
+        "id": 2830610,
+        "forms": [
+          "うｐ乙",
+          "ＵＰおつ",
+          "うｐおつ"
+        ],
+        "readings": [
+          "うぷおつ",
+          "うぽつ"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "UPおつ",
+            "うぽつ"
+          ],
+          [
+            "うpおつ",
+            "うぽつ"
+          ],
+          [
+            "うp乙",
+            "うぽつ"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 0
+      },
+      {
+        "id": 2521370,
+        "forms": [
+          "須佐之男"
+        ],
+        "readings": [
+          "すさのお",
+          "スサノオ",
+          "スサノヲ"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "須佐之男",
+            "すさのを"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 0
+      },
+      {
+        "id": 1445150,
+        "forms": [
+          "度"
+        ],
+        "readings": [
+          "たび",
+          "たんび"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "度",
+            "たんび"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 0
+      },
+      {
+        "id": 1488160,
+        "forms": [
+          "百合"
+        ],
+        "readings": [
+          "ゆり",
+          "ユリ"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "ゆる",
+            "ゆる"
+          ],
+          [
+            "百合",
+            "ゆる"
+          ]
+        ],
+        "translationCount": 2,
+        "referenceCount": 0
+      },
+      {
+        "id": 1851680,
+        "forms": [
+          "天翔る",
+          "天駆ける",
+          "天かける",
+          "天がける"
+        ],
+        "readings": [
+          "あまがける",
+          "あまかける"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "天翔ける",
+            "あまかける"
+          ],
+          [
+            "天翔ける",
+            "あまがける"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 0
+      },
+      {
+        "id": 2851869,
+        "forms": [
+          "魚虱",
+          "魚蝨",
+          "金魚蝨",
+          "魚ジラミ"
+        ],
+        "readings": [
+          "ウオジラミ",
+          "うおじらみ",
+          "ちょう"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "金魚蝨",
+            "うおじらみ"
+          ],
+          [
+            "魚じらみ",
+            "うおじらみ"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 0
+      },
+      {
+        "id": 2639140,
+        "forms": [
+          "鶏飯"
+        ],
+        "readings": [
+          "けいはん",
+          "ケーファン"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "鶏飯",
+            "けーふぁん"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 0
+      },
+      {
+        "id": 2452510,
+        "forms": [
+          "爬龍",
+          "爬竜"
+        ],
+        "readings": [
+          "はありい",
+          "ハーリー"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "爬竜",
+            "はーりー"
+          ],
+          [
+            "爬龍",
+            "はーりー"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 0
+      },
+      {
+        "id": 1615150,
+        "forms": [
+          "箆棒",
+          "篦棒",
+          "便乱坊",
+          "べら棒"
+        ],
+        "readings": [
+          "べらぼう",
+          "ベラボー"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "べら棒",
+            "べらぼー"
+          ],
+          [
+            "便乱坊",
+            "べらぼー"
+          ],
+          [
+            "箆棒",
+            "べらぼー"
+          ],
+          [
+            "篦棒",
+            "べらぼー"
+          ]
+        ],
+        "translationCount": 3,
+        "referenceCount": 0
+      },
+      {
+        "id": 1006900,
+        "forms": [
+          "その他",
+          "その外",
+          "其の他",
+          "其の外",
+          "其他"
+        ],
+        "readings": [
+          "そのほか",
+          "そのた"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "その外",
+            "そのた"
+          ],
+          [
+            "其の他",
+            "そのた"
+          ],
+          [
+            "其の外",
+            "そのた"
+          ],
+          [
+            "其他",
+            "そのた"
+          ]
+        ],
+        "translationCount": 3,
+        "referenceCount": 0
+      },
+      {
+        "id": 2262330,
+        "forms": [
+          "旋棍"
+        ],
+        "readings": [
+          "トンファー",
+          "とんふぁあ",
+          "せんこん",
+          "トイファー"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "旋棍",
+            "とんふぁー"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 0
+      },
+      {
+        "id": 2828605,
+        "forms": [
+          "貝塚伊吹"
+        ],
+        "readings": [
+          "かいづかいぶき",
+          "カイヅカイブキ",
+          "カイズカイブキ"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "貝塚伊吹",
+            "かいずかいぶき"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 0
+      },
+      {
+        "id": 2742590,
+        "forms": [
+          "酒瓶",
+          "酒壜"
+        ],
+        "readings": [
+          "さかびん",
+          "しゅびん",
+          "しゅへい",
+          "さけびん"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "酒壜",
+            "しゅへい"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 0
+      },
+      {
+        "id": 2788670,
+        "forms": [
+          "ハッブス扇歯鯨"
+        ],
+        "readings": [
+          "ハッブスおうぎはくじら",
+          "ハッブスオオギハクジラ"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "はっぶす扇歯鯨",
+            "はっぶすおおぎはくじら"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 0
+      },
+      {
+        "id": 1594690,
+        "forms": [
+          "首位"
+        ],
+        "readings": [
+          "しゅい"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "主位",
+            "しゅい"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 0
+      },
+      {
+        "id": 2864450,
+        "forms": [
+          "ＸＰ"
+        ],
+        "readings": [
+          "エックス・ピー",
+          "エックスピー"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "XP",
+            "えっく・すぴー"
+          ],
+          [
+            "えっく・すぴー",
+            "えっく・すぴー"
+          ]
+        ],
+        "translationCount": 2,
+        "referenceCount": 0
+      },
+      {
+        "id": 2837829,
+        "forms": [
+          "宜候",
+          "好候",
+          "宜う候"
+        ],
+        "readings": [
+          "ようそろ",
+          "ようそろう",
+          "よーそろー",
+          "ヨーソロー"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "好候",
+            "よーそろー"
+          ],
+          [
+            "宜う候",
+            "よーそろー"
+          ],
+          [
+            "宜候",
+            "よーそろー"
+          ]
+        ],
+        "translationCount": 2,
+        "referenceCount": 0
+      },
+      {
+        "id": 1142090,
+        "forms": [
+          "リトル東京"
+        ],
+        "readings": [
+          "リトルとうきょう",
+          "リトルトーキョー"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "りとる東京",
+            "りとるとーきょー"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 0
+      },
+      {
+        "id": 1927500,
+        "forms": [
+          "香港シャツ"
+        ],
+        "readings": [
+          "ホンコンシャツ",
+          "ホンコン・シャツ"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "香港しゃつ",
+            "ほんこん・しゃつ"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 0
+      },
+      {
+        "id": 1560910,
+        "forms": [
+          "漏斗"
+        ],
+        "readings": [
+          "じょうご",
+          "ろうと",
+          "ロート"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "漏斗",
+            "ろーと"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 0
+      },
+      {
+        "id": 2871630,
+        "forms": [
+          "映り込む",
+          "映りこむ",
+          "写り込む",
+          "写りこむ",
+          "うつり込む"
+        ],
+        "readings": [
+          "うつりこむ"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "写つりこむ",
+            "うつりこむ"
+          ],
+          [
+            "映つりこむ",
+            "うつりこむ"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 1
+      },
+      {
+        "id": 2592080,
+        "forms": [
+          "地火炉",
+          "地下炉"
+        ],
+        "readings": [
+          "じかろ",
+          "ちかろ",
+          "じひろ"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "地下炉",
+            "じひろ"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 0
+      },
+      {
+        "id": 1581090,
+        "forms": [
+          "選り分ける",
+          "より分ける",
+          "えり分ける",
+          "選りわける"
+        ],
+        "readings": [
+          "よりわける",
+          "えりわける"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "えり分ける",
+            "えりわける"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 0
+      },
+      {
+        "id": 1572180,
+        "forms": [
+          "蟇",
+          "蟇蛙",
+          "蟾蜍",
+          "蝦蟇",
+          "蟾",
+          "蝦蟆",
+          "蟆"
+        ],
+        "readings": [
+          "ひきがえる",
+          "ひき",
+          "がまがえる",
+          "がま",
+          "かま",
+          "ヒキガエル",
+          "ガマガエル"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "蝦蟆",
+            "がまがえる"
+          ],
+          [
+            "蝦蟆",
+            "ひきがえる"
+          ],
+          [
+            "蝦蟇",
+            "ひきがえる"
+          ],
+          [
+            "蟆",
+            "がまがえる"
+          ],
+          [
+            "蟆",
+            "ひきがえる"
+          ],
+          [
+            "蟇蛙",
+            "がまがえる"
+          ],
+          [
+            "蟾",
+            "がまがえる"
+          ],
+          [
+            "蟾",
+            "ひきがえる"
+          ],
+          [
+            "蟾蜍",
+            "がまがえる"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 0
+      },
+      {
+        "id": 1486170,
+        "forms": [
+          "微妙"
+        ],
+        "readings": [
+          "びみょう",
+          "ビミョー"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "微妙",
+            "びみょー"
+          ]
+        ],
+        "translationCount": 5,
+        "referenceCount": 0
+      },
+      {
+        "id": 1287515,
+        "forms": [
+          "黒んぼ",
+          "黒ん坊",
+          "黒んぼう"
+        ],
+        "readings": [
+          "くろんぼ",
+          "くろんぼう",
+          "クロンボ",
+          "クロンボー"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "黒んぼ",
+            "くろんぼー"
+          ],
+          [
+            "黒んぼう",
+            "くろんぼー"
+          ],
+          [
+            "黒ん坊",
+            "くろんぼー"
+          ]
+        ],
+        "translationCount": 4,
+        "referenceCount": 0
+      },
+      {
+        "id": 1572190,
+        "forms": [
+          "螻蛄",
+          "螻"
+        ],
+        "readings": [
+          "けら",
+          "おけら",
+          "ろうこ",
+          "ケラ",
+          "オケラ"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "螻",
+            "おけら"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 1
+      },
+      {
+        "id": 1607010,
+        "forms": [
+          "悪ずれ",
+          "悪擦れ",
+          "悪摺れ",
+          "悪摺"
+        ],
+        "readings": [
+          "わるずれ"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "悪擦",
+            "わるずれ"
+          ]
+        ],
+        "translationCount": 0,
+        "referenceCount": 1
+      },
+      {
+        "id": 2328930,
+        "forms": [
+          "βバージョン"
+        ],
+        "readings": [
+          "ベータバージョン",
+          "ベータ・バージョン"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "βばーじょん",
+            "べーた・ばーじょん"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 0
+      },
+      {
+        "id": 2158950,
+        "forms": [
+          "良う",
+          "善う",
+          "能う",
+          "好う"
+        ],
+        "readings": [
+          "よう",
+          "よー"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "善う",
+            "よー"
+          ],
+          [
+            "能う",
+            "よー"
+          ],
+          [
+            "良う",
+            "よー"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 2
+      },
+      {
+        "id": 1957230,
+        "forms": [
+          "鵯",
+          "ひよ鳥"
+        ],
+        "readings": [
+          "ひよどり",
+          "ひえどり",
+          "ヒヨドリ",
+          "ヒエドリ"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "ひよ鳥",
+            "ひえどり"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 0
+      },
+      {
+        "id": 1565040,
+        "forms": [
+          "けちん坊",
+          "吝嗇ん坊"
+        ],
+        "readings": [
+          "けちんぼう",
+          "けちんぼ",
+          "ケチンボ"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "けちん坊",
+            "けちんぼ"
+          ],
+          [
+            "吝嗇ん坊",
+            "けちんぼ"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 0
+      },
+      {
+        "id": 2613620,
+        "forms": [
+          "黒檜",
+          "黒桧",
+          "𣜌"
+        ],
+        "readings": [
+          "くろべ",
+          "くろび",
+          "クロベ",
+          "クロビ"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "𣜌",
+            "くろび"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 0
+      },
+      {
+        "id": 1749365,
+        "forms": [
+          "泥の木",
+          "泥柳",
+          "白楊"
+        ],
+        "readings": [
+          "どろのき",
+          "どろやなぎ",
+          "ドロノキ",
+          "ドロヤナギ"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "泥の木",
+            "どろやなぎ"
+          ],
+          [
+            "泥柳",
+            "どろのき"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 0
+      },
+      {
+        "id": 2129270,
+        "forms": [
+          "尻をまくる",
+          "穴を捲る",
+          "尻を捲る",
+          "ケツを捲る",
+          "けつを捲る"
+        ],
+        "readings": [
+          "けつをまくる",
+          "しりをまくる",
+          "ケツをまくる"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "けつを捲る",
+            "しりをまくる"
+          ],
+          [
+            "穴を捲る",
+            "しりをまくる"
+          ]
+        ],
+        "translationCount": 2,
+        "referenceCount": 0
+      },
+      {
+        "id": 1250680,
+        "forms": [
+          "携帯"
+        ],
+        "readings": [
+          "けいたい",
+          "ケータイ",
+          "ケイタイ"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "携帯",
+            "けーたい"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 1
+      },
+      {
+        "id": 2865531,
+        "forms": [
+          "大王酸漿烏賊"
+        ],
+        "readings": [
+          "ダイオウホウズキイカ",
+          "だいおうほおずきいか"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "大王酸漿烏賊",
+            "だいおうほうずきいか"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 0
+      },
+      {
+        "id": 1201190,
+        "forms": [
+          "海"
+        ],
+        "readings": [
+          "うみ"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "み",
+            "み"
+          ],
+          [
+            "わた",
+            "わた"
+          ],
+          [
+            "わだ",
+            "わだ"
+          ],
+          [
+            "海",
+            "み"
+          ],
+          [
+            "海",
+            "わた"
+          ],
+          [
+            "海",
+            "わだ"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 0
+      },
+      {
+        "id": 2173990,
+        "forms": [
+          "燕窩"
+        ],
+        "readings": [
+          "えんか",
+          "イェンウオ"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "燕窩",
+            "いぇんうお"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 0
+      },
+      {
+        "id": 1611140,
+        "forms": [
+          "婆さん",
+          "祖母さん"
+        ],
+        "readings": [
+          "ばあさん",
+          "ばーさん"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "婆さん",
+            "ばーさん"
+          ],
+          [
+            "祖母さん",
+            "ばーさん"
+          ]
+        ],
+        "translationCount": 2,
+        "referenceCount": 0
+      },
+      {
+        "id": 2827656,
+        "forms": [
+          "太極旗"
+        ],
+        "readings": [
+          "たいきょくき",
+          "テグッキ"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "太極旗",
+            "てぐっき"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 0
+      },
+      {
+        "id": 2829705,
+        "forms": [
+          "バッチ来い",
+          "ばっち来い"
+        ],
+        "readings": [
+          "ばっちこい",
+          "バッチコイ",
+          "バッチコーイ"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "ばっち来い",
+            "ばっちこーい"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 0
+      },
+      {
+        "id": 2829706,
+        "forms": [
+          "駄目詰め"
+        ],
+        "readings": [
+          "だめづめ",
+          "ダメヅメ",
+          "ダメツメ"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "駄目詰め",
+            "だめつめ"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 0
+      },
+      {
+        "id": 1383820,
+        "forms": [
+          "切りがいい",
+          "切りが良い",
+          "切りがよい"
+        ],
+        "readings": [
+          "きりがいい",
+          "きりがよい",
+          "キリがいい",
+          "キリがよい"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "切りがいい",
+            "きりがよい"
+          ],
+          [
+            "切りがよい",
+            "きりがいい"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 0
+      },
+      {
+        "id": 1426830,
+        "forms": [
+          "酎ハイ"
+        ],
+        "readings": [
+          "チューハイ",
+          "ちゅうハイ",
+          "チュウハイ"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "酎はい",
+            "ちゅーはい"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 0
+      },
+      {
+        "id": 1571880,
+        "forms": [
+          "蚋",
+          "蟆子",
+          "蟆"
+        ],
+        "readings": [
+          "ぶゆ",
+          "ぶよ",
+          "ぶと",
+          "ブユ"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "蟆",
+            "ぶゆ"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 0
+      },
+      {
+        "id": 2160680,
+        "forms": [
+          "方がいい",
+          "方が良い",
+          "ほうが良い",
+          "方がよい"
+        ],
+        "readings": [
+          "ほうがいい",
+          "ほうがよい"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "ほうが良い",
+            "ほうがよい"
+          ],
+          [
+            "方がよい",
+            "ほうがよい"
+          ]
+        ],
+        "translationCount": 2,
+        "referenceCount": 0
+      },
+      {
+        "id": 1536400,
+        "forms": [
+          "夜暗",
+          "夜闇"
+        ],
+        "readings": [
+          "やあん"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "よやみ",
+            "よやみ"
+          ],
+          [
+            "夜闇",
+            "よやみ"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 0
+      },
+      {
+        "id": 2830744,
+        "forms": [
+          "頭黒禿鸛"
+        ],
+        "readings": [
+          "すぐろはげこう",
+          "ズグロハゲコウ"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "頭黒禿鸛",
+            "ずぐろはげこう"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 0
+      },
+      {
+        "id": 1131930,
+        "forms": [
+          "粍"
+        ],
+        "readings": [
+          "ミリメートル",
+          "ミリメーター"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "粍",
+            "みりめーたー"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 0
+      },
+      {
+        "id": 2860452,
+        "forms": [
+          "枠乙",
+          "枠おつ"
+        ],
+        "readings": [
+          "わくおつ",
+          "わこつ"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "枠おつ",
+            "わこつ"
+          ],
+          [
+            "枠乙",
+            "わこつ"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 0
+      },
+      {
+        "id": 2177450,
+        "forms": [
+          "希くは",
+          "冀くは",
+          "庶幾くは",
+          "乞い願わくは",
+          "冀わくは",
+          "庶幾わくは"
+        ],
+        "readings": [
+          "こいねがわくは"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "希わくは",
+            "こいねがわくは"
+          ]
+        ],
+        "translationCount": 0,
+        "referenceCount": 1
+      },
+      {
+        "id": 1562030,
+        "forms": [
+          "和解"
+        ],
+        "readings": [
+          "わかい"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "わげ",
+            "わげ"
+          ],
+          [
+            "和解",
+            "わげ"
+          ]
+        ],
+        "translationCount": 2,
+        "referenceCount": 1
+      },
+      {
+        "id": 1755570,
+        "forms": [
+          "山間",
+          "山あい",
+          "山合い"
+        ],
+        "readings": [
+          "やまあい"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "やまま",
+            "やまま"
+          ],
+          [
+            "山間",
+            "やまま"
+          ]
+        ],
+        "translationCount": 0,
+        "referenceCount": 1
+      },
+      {
+        "id": 2865588,
+        "forms": [
+          "深山鸚鵡"
+        ],
+        "readings": [
+          "ミヤマオウム",
+          "みやまおうま"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "深山鸚鵡",
+            "みやまおうむ"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 0
+      },
+      {
+        "id": 1243180,
+        "forms": [
+          "金平糖",
+          "金米糖",
+          "金餅糖"
+        ],
+        "readings": [
+          "コンペイトー",
+          "こんぺいとう",
+          "コンペートー"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "金平糖",
+            "こんぺいとう"
+          ],
+          [
+            "金米糖",
+            "こんぺいとう"
+          ],
+          [
+            "金餅糖",
+            "こんぺいとう"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 0
+      },
+      {
+        "id": 1823160,
+        "forms": [
+          "挽茶",
+          "挽き茶",
+          "碾き茶",
+          "ひき茶",
+          "碾茶"
+        ],
+        "readings": [
+          "ひきちゃ"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "てんちゃ",
+            "てんちゃ"
+          ],
+          [
+            "碾茶",
+            "てんちゃ"
+          ]
+        ],
+        "translationCount": 0,
+        "referenceCount": 1
+      },
+      {
+        "id": 2074040,
+        "forms": [
+          "風信子"
+        ],
+        "readings": [
+          "ふうしんし",
+          "ヒヤシンス",
+          "ヒアシンス"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "風信子",
+            "ひあしんす"
+          ],
+          [
+            "風信子",
+            "ひやしんす"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 0
+      },
+      {
+        "id": 2258370,
+        "forms": [
+          "岩飛びペンギン",
+          "岩跳びペンギン"
+        ],
+        "readings": [
+          "いわとびペンギン",
+          "イワトビペンギン"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "岩跳ぺんぎん",
+            "いわとびぺんぎん"
+          ],
+          [
+            "岩飛ぺんぎん",
+            "いわとびぺんぎん"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 0
+      },
+      {
+        "id": 2601410,
+        "forms": [
+          "飲みニケーション",
+          "飲みニュケーション"
+        ],
+        "readings": [
+          "のみニケーション",
+          "のみニュケーション",
+          "ノミニケーション",
+          "ノミュニケーション"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "飲みにけーしょん",
+            "のみゅにけーしょん"
+          ],
+          [
+            "飲みにゅけーしょん",
+            "のみにけーしょん"
+          ],
+          [
+            "飲みにゅけーしょん",
+            "のみゅにけーしょん"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 0
+      },
+      {
+        "id": 1681860,
+        "forms": [
+          "陰陽師"
+        ],
+        "readings": [
+          "おんみょうじ",
+          "おんようじ",
+          "いんようし"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "おみょうじ",
+            "おみょうじ"
+          ],
+          [
+            "おんにょうし",
+            "おんにょうし"
+          ],
+          [
+            "陰陽師",
+            "おみょうじ"
+          ],
+          [
+            "陰陽師",
+            "おんにょうし"
+          ]
+        ],
+        "translationCount": 0,
+        "referenceCount": 1
+      },
+      {
+        "id": 2774470,
+        "forms": [
+          "大西洋鱈"
+        ],
+        "readings": [
+          "たいせいようたら",
+          "タイセイヨウダラ"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "大西洋鱈",
+            "たいせいようだら"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 0
+      },
+      {
+        "id": 1472970,
+        "forms": [
+          "輩"
+        ],
+        "readings": [
+          "やから",
+          "ヤカラ"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "族",
+            "やから"
+          ]
+        ],
+        "translationCount": 0,
+        "referenceCount": 1
+      },
+      {
+        "id": 2061780,
+        "forms": [
+          "脳たりん",
+          "脳足りん"
+        ],
+        "readings": [
+          "のうたりん",
+          "ノータリン"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "脳たりん",
+            "のーたりん"
+          ],
+          [
+            "脳足りん",
+            "のーたりん"
+          ]
+        ],
+        "translationCount": 2,
+        "referenceCount": 0
+      },
+      {
+        "id": 2194900,
+        "forms": [
+          "なよ竹",
+          "弱竹",
+          "萎ゆ竹"
+        ],
+        "readings": [
+          "なよたけ",
+          "なゆたけ",
+          "ナヨタケ",
+          "ナユタケ"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "なよ竹",
+            "なゆたけ"
+          ],
+          [
+            "萎ゆ竹",
+            "なよたけ"
+          ]
+        ],
+        "translationCount": 2,
+        "referenceCount": 0
+      },
+      {
+        "id": 2871343,
+        "forms": [
+          "降生",
+          "降世"
+        ],
+        "readings": [
+          "こうせい",
+          "ごうせい",
+          "こうしょう",
+          "ごうしょう"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "降世",
+            "こうしょう"
+          ],
+          [
+            "降世",
+            "ごうしょう"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 0
+      },
+      {
+        "id": 2122200,
+        "forms": [
+          "苧",
+          "苧麻",
+          "真麻",
+          "真苧"
+        ],
+        "readings": [
+          "からむし",
+          "むし",
+          "ちょま",
+          "まお",
+          "カラムシ"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "真苧",
+            "からむし"
+          ],
+          [
+            "真麻",
+            "からむし"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 0
+      },
+      {
+        "id": 2172380,
+        "forms": [
+          "椿桃",
+          "油桃",
+          "光桃"
+        ],
+        "readings": [
+          "つばいもも",
+          "づばいもも",
+          "ずばいもも",
+          "つばきもも",
+          "あぶらもも",
+          "ひかりもも",
+          "ズバイモモ",
+          "ツバイモモ"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "光桃",
+            "つばきもも"
+          ],
+          [
+            "油桃",
+            "つばきもも"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 0
+      },
+      {
+        "id": 2776540,
+        "forms": [
+          "呉茱萸",
+          "唐薑"
+        ],
+        "readings": [
+          "ごしゅゆ",
+          "からはじかみ",
+          "ゴシュユ"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "唐薑",
+            "ごしゅゆ"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 0
+      },
+      {
+        "id": 2737200,
+        "forms": [
+          "厚司",
+          "厚子"
+        ],
+        "readings": [
+          "あつし",
+          "アツシ",
+          "アットゥシ"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "厚司",
+            "あっとぅし"
+          ],
+          [
+            "厚子",
+            "あっとぅし"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 0
+      },
+      {
+        "id": 2120160,
+        "forms": [
+          "自己中",
+          "自己チュー",
+          "自己チュウ",
+          "自己ちゅう"
+        ],
+        "readings": [
+          "じこちゅう",
+          "ジコチュー",
+          "ジコチュウ"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "自己ちゅう",
+            "じこちゅー"
+          ],
+          [
+            "自己ちゅー",
+            "じこちゅー"
+          ],
+          [
+            "自己中",
+            "じこちゅー"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 0
+      },
+      {
+        "id": 2834921,
+        "forms": [
+          "時鮭",
+          "時しらず",
+          "時知らず",
+          "とき知らず"
+        ],
+        "readings": [
+          "ときしらず",
+          "ときざけ",
+          "トキシラズ",
+          "トキザケ"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "とき知らず",
+            "ときざけ"
+          ],
+          [
+            "時しらず",
+            "ときざけ"
+          ],
+          [
+            "時知らず",
+            "ときざけ"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 0
+      },
+      {
+        "id": 1663480,
+        "forms": [
+          "言いがたい",
+          "言い難い",
+          "言いにくい",
+          "言難い"
+        ],
+        "readings": [
+          "いいがたい",
+          "いいにくい"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "言難い",
+            "いいがたい"
+          ],
+          [
+            "言難い",
+            "いいにくい"
+          ]
+        ],
+        "translationCount": 2,
+        "referenceCount": 0
+      },
+      {
+        "id": 2865657,
+        "forms": [
+          "こん畜生"
+        ],
+        "readings": [
+          "コンチキショー",
+          "コンチキショウ",
+          "こんちきしょう"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "こん畜生",
+            "こんちきしょー"
+          ]
+        ],
+        "translationCount": 2,
+        "referenceCount": 0
+      },
+      {
+        "id": 2059770,
+        "forms": [
+          "羆"
+        ],
+        "readings": [
+          "ヒグマ",
+          "ひぐま"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "しくま",
+            "しくま"
+          ],
+          [
+            "しぐま",
+            "しぐま"
+          ],
+          [
+            "ひ",
+            "ひ"
+          ],
+          [
+            "羆",
+            "しくま"
+          ],
+          [
+            "羆",
+            "しぐま"
+          ],
+          [
+            "羆",
+            "ひ"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 0
+      },
+      {
+        "id": 1840640,
+        "forms": [
+          "老酒"
+        ],
+        "readings": [
+          "ろうしゅ",
+          "ラオチュー",
+          "ラオチュウ"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "老酒",
+            "らおちゅう"
+          ],
+          [
+            "老酒",
+            "らおちゅー"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 1
+      },
+      {
+        "id": 2429440,
+        "forms": [
+          "甘葛"
+        ],
+        "readings": [
+          "あまずら",
+          "アマヅラ"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "甘葛",
+            "あまづら"
+          ]
+        ],
+        "translationCount": 2,
+        "referenceCount": 0
+      },
+      {
+        "id": 2862597,
+        "forms": [
+          "狸菖蒲"
+        ],
+        "readings": [
+          "タヌキアヤメ",
+          "たぬきおやめ"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "狸菖蒲",
+            "たぬきあやめ"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 0
+      },
+      {
+        "id": 2338310,
+        "forms": [
+          "ルック＆フィール"
+        ],
+        "readings": [
+          "ルックアンドフィール",
+          "ルック・アンド・フィール"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "るっく&ふぃーる",
+            "るっく・あんど・ふぃーる"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 0
+      },
+      {
+        "id": 1497610,
+        "forms": [
+          "父"
+        ],
+        "readings": [
+          "ちち"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "あて",
+            "あて"
+          ],
+          [
+            "かそ",
+            "かそ"
+          ],
+          [
+            "かぞ",
+            "かぞ"
+          ],
+          [
+            "しし",
+            "しし"
+          ],
+          [
+            "ちゃん",
+            "ちゃん"
+          ],
+          [
+            "てて",
+            "てて"
+          ],
+          [
+            "父",
+            "あて"
+          ],
+          [
+            "父",
+            "かそ"
+          ],
+          [
+            "父",
+            "かぞ"
+          ],
+          [
+            "父",
+            "しし"
+          ],
+          [
+            "父",
+            "ちゃん"
+          ],
+          [
+            "父",
+            "てて"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 0
+      },
+      {
+        "id": 2247180,
+        "forms": [
+          "黄酒"
+        ],
+        "readings": [
+          "おうしゅ",
+          "こうしゅ",
+          "ホワンチュウ",
+          "ホワンチュー"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "黄酒",
+            "ほわんちゅう"
+          ],
+          [
+            "黄酒",
+            "ほわんちゅー"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 0
+      },
+      {
+        "id": 2438670,
+        "forms": [
+          "ホイップアーウイル夜鷹",
+          "ホイッパーウィル夜鷹"
+        ],
+        "readings": [
+          "ホイップアーウイルよたか",
+          "ホイッパーウィルよたか",
+          "ホイップアーウイルヨタカ",
+          "ホイッパーウィルヨタカ"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "ほいっぱーうぃる夜鷹",
+            "ほいっぷあーういるよたか"
+          ],
+          [
+            "ほいっぷあーういる夜鷹",
+            "ほいっぱーうぃるよたか"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 0
+      },
+      {
+        "id": 1585205,
+        "forms": [
+          "力ずく",
+          "力づく",
+          "力尽く",
+          "力尽"
+        ],
+        "readings": [
+          "ちからずく",
+          "ちからづく"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "力づく",
+            "ちからずく"
+          ],
+          [
+            "力尽",
+            "ちからずく"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 0
+      },
+      {
+        "id": 2247200,
+        "forms": [
+          "茅台酒",
+          "マオタイ酒"
+        ],
+        "readings": [
+          "マオタイしゅ",
+          "マオタイチュウ",
+          "マオタイチュー"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "まおたい酒",
+            "まおたいちゅう"
+          ],
+          [
+            "まおたい酒",
+            "まおたいちゅー"
+          ],
+          [
+            "茅台酒",
+            "まおたいちゅう"
+          ],
+          [
+            "茅台酒",
+            "まおたいちゅー"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 0
+      },
+      {
+        "id": 2865697,
+        "forms": [
+          "深山烏揚羽"
+        ],
+        "readings": [
+          "ミヤマカラスアゲハ",
+          "みやまがらすあげは"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "深山烏揚羽",
+            "みやまからすあげは"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 0
+      },
+      {
+        "id": 1924650,
+        "forms": [
+          "般ピー"
+        ],
+        "readings": [
+          "ぱんピー",
+          "パンピー",
+          "パンピ"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "般ぴー",
+            "ぱんぴ"
+          ]
+        ],
+        "translationCount": 2,
+        "referenceCount": 0
+      },
+      {
+        "id": 1435180,
+        "forms": [
+          "剃刀"
+        ],
+        "readings": [
+          "かみそり",
+          "カミソリ",
+          "かみすり"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "そり",
+            "そり"
+          ],
+          [
+            "剃刀",
+            "そり"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 0
+      },
+      {
+        "id": 2833966,
+        "forms": [
+          "耶路撒冷"
+        ],
+        "readings": [
+          "エルサレム",
+          "イェルサレム"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "耶路撒冷",
+            "いぇるされむ"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 0
+      },
+      {
+        "id": 2854447,
+        "forms": [
+          "リーチを掛ける",
+          "立直をかける",
+          "立直を掛ける"
+        ],
+        "readings": [
+          "リーチをかける",
+          "リーチかける"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "りーちを掛ける",
+            "りーちかける"
+          ],
+          [
+            "立直をかける",
+            "りーちかける"
+          ],
+          [
+            "立直を掛ける",
+            "りーちかける"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 0
+      },
+      {
+        "id": 2851380,
+        "forms": [
+          "花鍋"
+        ],
+        "readings": [
+          "はななべ",
+          "ラウホア"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "花鍋",
+            "らうほあ"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 0
+      },
+      {
+        "id": 1903160,
+        "forms": [
+          "貝独楽"
+        ],
+        "readings": [
+          "べいごま",
+          "べえごま",
+          "ばいごま",
+          "ベーゴマ",
+          "ベイゴマ"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "貝独楽",
+            "べーごま"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 0
+      },
+      {
+        "id": 1208890,
+        "forms": [
+          "樺",
+          "桜皮"
+        ],
+        "readings": [
+          "かば",
+          "かんば",
+          "かにわ",
+          "カバ"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "桜皮",
+            "かば"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 0
+      },
+      {
+        "id": 1551940,
+        "forms": [
+          "略",
+          "粗"
+        ],
+        "readings": [
+          "ほぼ"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "略〻",
+            "ほぼ"
+          ]
+        ],
+        "translationCount": 2,
+        "referenceCount": 0
+      },
+      {
+        "id": 2828870,
+        "forms": [
+          "かごめ昆布",
+          "籠目昆布"
+        ],
+        "readings": [
+          "かごめこんぶ",
+          "ガゴメコンブ"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "かごめ昆布",
+            "がごめこんぶ"
+          ],
+          [
+            "籠目昆布",
+            "がごめこんぶ"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 0
+      },
+      {
+        "id": 1524330,
+        "forms": [
+          "麻疹",
+          "痲疹"
+        ],
+        "readings": [
+          "はしか"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "ましん",
+            "ましん"
+          ],
+          [
+            "麻しん",
+            "ましん"
+          ],
+          [
+            "麻疹",
+            "ましん"
+          ]
+        ],
+        "translationCount": 0,
+        "referenceCount": 1
+      },
+      {
+        "id": 1982070,
+        "forms": [
+          "打たれる"
+        ],
+        "readings": [
+          "うたれる"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "撃たれる",
+            "うたれる"
+          ]
+        ],
+        "translationCount": 0,
+        "referenceCount": 1
+      },
+      {
+        "id": 2855543,
+        "forms": [
+          "茫と"
+        ],
+        "readings": [
+          "ぼうと",
+          "ぼーと",
+          "ボーと"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "茫と",
+            "ぼーと"
+          ]
+        ],
+        "translationCount": 2,
+        "referenceCount": 0
+      },
+      {
+        "id": 1098360,
+        "forms": [],
+        "readings": [
+          "バザー"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "ばざーる",
+            "ばざーる"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 1
+      },
+      {
+        "id": 1574520,
+        "forms": [
+          "饒舌",
+          "冗舌"
+        ],
+        "readings": [
+          "じょうぜつ",
+          "にょうぜつ"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "冗舌",
+            "にょうぜつ"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 0
+      },
+      {
+        "id": 2692730,
+        "forms": [
+          "ガラ携"
+        ],
+        "readings": [
+          "ガラケー",
+          "ガラけい",
+          "ガラケイ"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "がら携",
+            "がらけー"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 0
+      },
+      {
+        "id": 2723450,
+        "forms": [
+          "家雨蛙"
+        ],
+        "readings": [
+          "いえあまがえる",
+          "イエアメガエル"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "家雨蛙",
+            "いえあめがえる"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 0
+      },
+      {
+        "id": 1570430,
+        "forms": [
+          "絆創膏"
+        ],
+        "readings": [
+          "ばんそうこう",
+          "バンソウコウ",
+          "バンソーコー",
+          "バンソーコ"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "絆創膏",
+            "ばんそーこー"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 0
+      },
+      {
+        "id": 1878080,
+        "forms": [
+          "胡麻ダレ",
+          "胡麻だれ",
+          "胡麻タレ",
+          "胡麻たれ",
+          "胡麻垂れ"
+        ],
+        "readings": [
+          "ごまダレ",
+          "ごまだれ",
+          "ごまタレ",
+          "ごまたれ",
+          "ゴマダレ",
+          "ゴマタレ"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "胡麻たれ",
+            "ごまだれ"
+          ],
+          [
+            "胡麻だれ",
+            "ごまたれ"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 0
+      },
+      {
+        "id": 2841216,
+        "forms": [
+          "美味ちい"
+        ],
+        "readings": [
+          "おいちい",
+          "おいちー"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "美味ちい",
+            "おいちー"
+          ]
+        ],
+        "translationCount": 2,
+        "referenceCount": 0
+      },
+      {
+        "id": 2859648,
+        "forms": [
+          "角長拳"
+        ],
+        "readings": [
+          "ツノナガコブシ",
+          "つのながぶし"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "角長拳",
+            "つのながこぶし"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 0
+      },
+      {
+        "id": 2708100,
+        "forms": [
+          "島豚"
+        ],
+        "readings": [
+          "しまぶた",
+          "シマウヮー"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "島豚",
+            "しまうゎー"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 0
+      },
+      {
+        "id": 1553030,
+        "forms": [
+          "竜頭"
+        ],
+        "readings": [
+          "りゅうず",
+          "リューズ",
+          "リュウズ"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "竜頭",
+            "りゅーず"
+          ]
+        ],
+        "translationCount": 3,
+        "referenceCount": 0
+      },
+      {
+        "id": 2843272,
+        "forms": [
+          "こん畜生",
+          "此畜生"
+        ],
+        "readings": [
+          "こんちくしょう",
+          "コンチクショー",
+          "コンチクショウ"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "こん畜生",
+            "こんちくしょー"
+          ],
+          [
+            "此畜生",
+            "こんちくしょー"
+          ]
+        ],
+        "translationCount": 2,
+        "referenceCount": 0
+      },
+      {
+        "id": 2248330,
+        "forms": [
+          "磚子苗",
+          "莎草"
+        ],
+        "readings": [
+          "くぐ",
+          "いぬくぐ",
+          "イヌクグ",
+          "クグ"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "莎草",
+            "いぬくぐ"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 0
+      },
+      {
+        "id": 2664080,
+        "forms": [
+          "鳴りを静める",
+          "鳴りをしずめる",
+          "なりを静める"
+        ],
+        "readings": [
+          "なりをしずめる"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "鳴りをしずめ",
+            "なりをしずめる"
+          ]
+        ],
+        "translationCount": 2,
+        "referenceCount": 0
+      },
+      {
+        "id": 1521730,
+        "forms": [
+          "朴の木",
+          "ほうの木"
+        ],
+        "readings": [
+          "ほおのき",
+          "ほうのき",
+          "ホオノキ",
+          "ホウノキ"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "ほうの木",
+            "ほおのき"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 0
+      },
+      {
+        "id": 2232980,
+        "forms": [
+          "この内"
+        ],
+        "readings": [
+          "このうち"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "このなか",
+            "このなか"
+          ],
+          [
+            "この中",
+            "このうち"
+          ],
+          [
+            "この中",
+            "このなか"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 1
+      },
+      {
+        "id": 1569430,
+        "forms": [
+          "琺瑯"
+        ],
+        "readings": [
+          "ほうろう",
+          "ホーロー",
+          "ホウロウ"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "琺瑯",
+            "ほーろー"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 0
+      },
+      {
+        "id": 1561240,
+        "forms": [
+          "蝋燭",
+          "蠟燭"
+        ],
+        "readings": [
+          "ろうそく",
+          "ローソク",
+          "ロウソク"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "蝋燭",
+            "ろーそく"
+          ],
+          [
+            "蠟燭",
+            "ろーそく"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 0
+      },
+      {
+        "id": 1467040,
+        "forms": [
+          "尿"
+        ],
+        "readings": [
+          "にょう"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "いばり",
+            "いばり"
+          ],
+          [
+            "しい",
+            "しい"
+          ],
+          [
+            "しし",
+            "しし"
+          ],
+          [
+            "しと",
+            "しと"
+          ],
+          [
+            "ばり",
+            "ばり"
+          ],
+          [
+            "ゆばり",
+            "ゆばり"
+          ],
+          [
+            "ゆまり",
+            "ゆまり"
+          ],
+          [
+            "尿",
+            "いばり"
+          ],
+          [
+            "尿",
+            "しい"
+          ],
+          [
+            "尿",
+            "しし"
+          ],
+          [
+            "尿",
+            "しと"
+          ],
+          [
+            "尿",
+            "ばり"
+          ],
+          [
+            "尿",
+            "ゆばり"
+          ],
+          [
+            "尿",
+            "ゆまり"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 0
+      },
+      {
+        "id": 2142880,
+        "forms": [
+          "紹興酒"
+        ],
+        "readings": [
+          "しょうこうしゅ",
+          "シャオシンチュウ",
+          "シャオシンチュー"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "紹興酒",
+            "しゃおしんちゅう"
+          ],
+          [
+            "紹興酒",
+            "しゃおしんちゅー"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 0
+      },
+      {
+        "id": 1163940,
+        "forms": [
+          "一寸",
+          "鳥渡"
+        ],
+        "readings": [
+          "ちょっと",
+          "ちょと",
+          "チョット",
+          "ちょいと",
+          "チョッと"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "一寸",
+            "ちょいと"
+          ],
+          [
+            "鳥渡",
+            "ちょいと"
+          ]
+        ],
+        "translationCount": 7,
+        "referenceCount": 0
+      },
+      {
+        "id": 2194090,
+        "forms": [
+          "山の芋",
+          "薯蕷",
+          "藷蕷"
+        ],
+        "readings": [
+          "やまのいも",
+          "しょよ",
+          "じょよ",
+          "じょうよ",
+          "ヤマノイモ"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "藷蕷",
+            "やまのいも"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 0
+      },
+      {
+        "id": 2741930,
+        "forms": [
+          "民暴"
+        ],
+        "readings": [
+          "みんぼう",
+          "ミンボー"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "民暴",
+            "みんぼー"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 0
+      },
+      {
+        "id": 1227450,
+        "forms": [
+          "仇同士",
+          "敵同士"
+        ],
+        "readings": [
+          "かたきどうし",
+          "てきどうし"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "仇同士",
+            "てきどうし"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 0
+      },
+      {
+        "id": 1524410,
+        "forms": [
+          "麻婆豆腐",
+          "マーボー豆腐",
+          "マーボ豆腐"
+        ],
+        "readings": [
+          "マーボーどうふ",
+          "マーボどうふ",
+          "マーボードーフ"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "まーぼー豆腐",
+            "まーぼーどーふ"
+          ],
+          [
+            "まーぼ豆腐",
+            "まーぼーどーふ"
+          ],
+          [
+            "麻婆豆腐",
+            "まーぼーどーふ"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 0
+      },
+      {
+        "id": 1039430,
+        "forms": [
+          "カントリー＆ウェスタン"
+        ],
+        "readings": [
+          "カントリーアンドウェスタン",
+          "カントリー・アンド・ウェスタン",
+          "カントリーアンドウエスタン"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "かんとりー&うぇすたん",
+            "かんとりー・あんど・うぇすたん"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 0
+      },
+      {
+        "id": 2119750,
+        "forms": [
+          "何だ"
+        ],
+        "readings": [
+          "なんだ",
+          "なーんだ",
+          "なあんだ"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "何だ",
+            "なあんだ"
+          ],
+          [
+            "何だ",
+            "なーんだ"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 1
+      },
+      {
+        "id": 2614980,
+        "forms": [
+          "イン腹ベビー",
+          "イン腹ベイビー"
+        ],
+        "readings": [
+          "インはらベビー",
+          "インはらベイビー",
+          "インハラベビー",
+          "インハラベイビー"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "いん腹べいびー",
+            "いんはらべびー"
+          ],
+          [
+            "いん腹べびー",
+            "いんはらべいびー"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 0
+      },
+      {
+        "id": 1984200,
+        "forms": [
+          "虱目魚"
+        ],
+        "readings": [
+          "さばひい",
+          "サバヒー"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "虱目魚",
+            "さばひー"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 0
+      },
+      {
+        "id": 2262730,
+        "forms": [
+          "高麗胡椒"
+        ],
+        "readings": [
+          "こおれえぐす",
+          "コーレーグース",
+          "コーレーグス"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "高麗胡椒",
+            "こーれーぐす"
+          ],
+          [
+            "高麗胡椒",
+            "こーれーぐーす"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 0
+      },
+      {
+        "id": 1629900,
+        "forms": [
+          "文旦",
+          "文橙"
+        ],
+        "readings": [
+          "ぶんたん",
+          "ぼんたん",
+          "ブンタン",
+          "ボンタン"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "文橙",
+            "ぶんたん"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 0
+      },
+      {
+        "id": 2462420,
+        "forms": [],
+        "readings": [
+          "コスチュームプレイ",
+          "コスチューム・プレイ",
+          "コスチュームプレー"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "こすちゅーむ・ぷれー",
+            "こすちゅーむ・ぷれー"
+          ]
+        ],
+        "translationCount": 2,
+        "referenceCount": 0
+      },
+      {
+        "id": 2861781,
+        "forms": [
+          "ガラパゴス携帯"
+        ],
+        "readings": [
+          "ガラパゴスけいたい",
+          "ガラパゴスケータイ"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "がらぱごす携帯",
+            "がらぱごすけーたい"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 0
+      },
+      {
+        "id": 2648790,
+        "forms": [
+          "取り憑く",
+          "憑りつく",
+          "憑り付く"
+        ],
+        "readings": [
+          "とりつく"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "取りつく",
+            "とりつく"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 0
+      },
+      {
+        "id": 1565400,
+        "forms": [
+          "ラッパ水仙",
+          "喇叭水仙"
+        ],
+        "readings": [
+          "ラッパずいせん",
+          "らっぱずいせん",
+          "らっぱすいせん",
+          "ラッパスイセン",
+          "ラッパズイセン"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "らっぱ水仙",
+            "らっぱすいせん"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 0
+      },
+      {
+        "id": 2832091,
+        "forms": [
+          "３Ｄプロジェクションマッピング"
+        ],
+        "readings": [
+          "スリーディープロジェクションマッピング",
+          "スリーディー・プロジェクション・マッピング"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "3Dぷろじぇくしょんまっぴんぐ",
+            "すりーでぃー・ぷろじぇくしょん・まっぴんぐ"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 0
+      },
+      {
+        "id": 1830620,
+        "forms": [
+          "生き霊",
+          "生霊"
+        ],
+        "readings": [
+          "いきりょう"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "いきすだま",
+            "いきすだま"
+          ],
+          [
+            "せいれい",
+            "せいれい"
+          ],
+          [
+            "生き霊",
+            "いきすだま"
+          ],
+          [
+            "生き魑魅",
+            "いきすだま"
+          ],
+          [
+            "生霊",
+            "いきすだま"
+          ],
+          [
+            "生霊",
+            "せいれい"
+          ],
+          [
+            "生魑魅",
+            "いきすだま"
+          ]
+        ],
+        "translationCount": 0,
+        "referenceCount": 2
+      },
+      {
+        "id": 2270940,
+        "forms": [
+          "用意ドン",
+          "用意どん"
+        ],
+        "readings": [
+          "よういドン",
+          "よういどん",
+          "ヨーイドン",
+          "よーいドン",
+          "よーいどん",
+          "ヨウイドン"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "用意どん",
+            "よーいどん"
+          ]
+        ],
+        "translationCount": 2,
+        "referenceCount": 0
+      },
+      {
+        "id": 1151710,
+        "forms": [
+          "悪形",
+          "悪方"
+        ],
+        "readings": [
+          "あくがた"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "あくけい",
+            "あくけい"
+          ],
+          [
+            "悪形",
+            "あくけい"
+          ],
+          [
+            "悪方",
+            "あくけい"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 1
+      },
+      {
+        "id": 1585890,
+        "forms": [
+          "茹だる",
+          "茹る"
+        ],
+        "readings": [
+          "ゆだる"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "うだる",
+            "うだる"
+          ],
+          [
+            "茹だる",
+            "うだる"
+          ],
+          [
+            "茹る",
+            "うだる"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 1
+      },
+      {
+        "id": 1232970,
+        "forms": [
+          "漁る"
+        ],
+        "readings": [
+          "あさる"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "いさる",
+            "いさる"
+          ],
+          [
+            "すなどる",
+            "すなどる"
+          ],
+          [
+            "漁る",
+            "いさる"
+          ],
+          [
+            "漁る",
+            "すなどる"
+          ]
+        ],
+        "translationCount": 3,
+        "referenceCount": 0
+      },
+      {
+        "id": 2782950,
+        "forms": [
+          "スマトラ大蒟蒻"
+        ],
+        "readings": [
+          "スマトラおおこんにゃく",
+          "スマトラオオコニャク"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "すまとら大蒟蒻",
+            "すまとらおおこにゃく"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 0
+      },
+      {
+        "id": 1862380,
+        "forms": [
+          "押しとどめる",
+          "押し止める",
+          "押し留める",
+          "押止める",
+          "押留める",
+          "圧し止める",
+          "圧し留める",
+          "圧しとどめる",
+          "圧しとめる"
+        ],
+        "readings": [
+          "おしとどめる",
+          "おしとめる"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "押止める",
+            "おしとめる"
+          ],
+          [
+            "押留める",
+            "おしとめる"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 0
+      },
+      {
+        "id": 2632430,
+        "forms": [
+          "礬水",
+          "礬砂",
+          "陶砂"
+        ],
+        "readings": [
+          "どうさ",
+          "ドーサ"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "礬水",
+            "どーさ"
+          ],
+          [
+            "礬砂",
+            "どーさ"
+          ],
+          [
+            "陶砂",
+            "どーさ"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 0
+      },
+      {
+        "id": 2447090,
+        "forms": [
+          "車冠オウム",
+          "車冠鸚鵡"
+        ],
+        "readings": [
+          "くるまさかおうむ",
+          "くるまさオウム",
+          "かクルマサカオウム"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "車冠おうむ",
+            "かくるまさかおうむ"
+          ],
+          [
+            "車冠鸚鵡",
+            "かくるまさかおうむ"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 0
+      },
+      {
+        "id": 1599220,
+        "forms": [
+          "同形"
+        ],
+        "readings": [
+          "どうけい"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "同型",
+            "どうけい"
+          ]
+        ],
+        "translationCount": 0,
+        "referenceCount": 1
+      },
+      {
+        "id": 1176310,
+        "forms": [
+          "宴",
+          "讌"
+        ],
+        "readings": [
+          "うたげ"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "えん",
+            "えん"
+          ],
+          [
+            "宴",
+            "えん"
+          ],
+          [
+            "讌",
+            "えん"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 0
+      },
+      {
+        "id": 2251510,
+        "forms": [
+          "禿同",
+          "激同"
+        ],
+        "readings": [
+          "はげどう",
+          "はげど"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "激同",
+            "はげど"
+          ],
+          [
+            "禿同",
+            "はげど"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 0
+      },
+      {
+        "id": 2850552,
+        "forms": [
+          "言うて"
+        ],
+        "readings": [
+          "ゆうて",
+          "ゆーて"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "言うて",
+            "ゆーて"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 0
+      },
+      {
+        "id": 1240825,
+        "forms": [
+          "勤める"
+        ],
+        "readings": [
+          "つとめる"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "務める",
+            "つとめる"
+          ]
+        ],
+        "translationCount": 0,
+        "referenceCount": 3
+      },
+      {
+        "id": 2702080,
+        "forms": [
+          "カッコ可愛い",
+          "かっこ可愛い",
+          "格好可愛い"
+        ],
+        "readings": [
+          "カッコかわいい",
+          "かっこうかわいい",
+          "カッコカワイイ",
+          "かっこかわいい"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "格好可愛い",
+            "かっこかわいい"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 0
+      },
+      {
+        "id": 2828039,
+        "forms": [
+          "塌菜"
+        ],
+        "readings": [
+          "たあさい",
+          "タアサイ",
+          "ターサイ"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "塌菜",
+            "たーさい"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 0
+      },
+      {
+        "id": 1437450,
+        "forms": [
+          "適当"
+        ],
+        "readings": [
+          "てきとう",
+          "テキトー"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "適当",
+            "てきとー"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 1
+      },
+      {
+        "id": 1534030,
+        "forms": [
+          "猛者"
+        ],
+        "readings": [
+          "もさ",
+          "モサ"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "もうざ",
+            "もうざ"
+          ],
+          [
+            "猛者",
+            "もうざ"
+          ]
+        ],
+        "translationCount": 0,
+        "referenceCount": 1
+      },
+      {
+        "id": 2563860,
+        "forms": [
+          "枕籍",
+          "枕藉"
+        ],
+        "readings": [
+          "ちんせき",
+          "ちんしゃ"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "枕籍",
+            "ちんしゃ"
+          ]
+        ],
+        "translationCount": 4,
+        "referenceCount": 0
+      },
+      {
+        "id": 1231640,
+        "forms": [
+          "牛蒡"
+        ],
+        "readings": [
+          "ごぼう",
+          "ごんぼ",
+          "ゴボウ"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "うまふぶき",
+            "うまふぶき"
+          ],
+          [
+            "牛蒡",
+            "うまふぶき"
+          ]
+        ],
+        "translationCount": 0,
+        "referenceCount": 1
+      },
+      {
+        "id": 1600280,
+        "forms": [
+          "喉",
+          "咽",
+          "吭",
+          "咽喉"
+        ],
+        "readings": [
+          "のど",
+          "のんど",
+          "ノド"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "のみと",
+            "のみと"
+          ],
+          [
+            "のみど",
+            "のみど"
+          ],
+          [
+            "吭",
+            "のみと"
+          ],
+          [
+            "吭",
+            "のみど"
+          ],
+          [
+            "咽",
+            "のみと"
+          ],
+          [
+            "咽",
+            "のみど"
+          ],
+          [
+            "喉",
+            "のみと"
+          ],
+          [
+            "喉",
+            "のみど"
+          ]
+        ],
+        "translationCount": 3,
+        "referenceCount": 0
+      },
+      {
+        "id": 2580250,
+        "forms": [
+          "鴛鴦茶"
+        ],
+        "readings": [
+          "えんおうちゃ",
+          "ユンヨンチャー"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "鴛鴦茶",
+            "ゆんよんちゃー"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 0
+      },
+      {
+        "id": 2785050,
+        "forms": [
+          "黒実鶯神楽"
+        ],
+        "readings": [
+          "くろみのうぐいすかぐら",
+          "クロミノウグイスカズラ"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "黒実鶯神楽",
+            "くろみのうぐいすかずら"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 0
+      },
+      {
+        "id": 1574700,
+        "forms": [
+          "髑髏",
+          "曝首"
+        ],
+        "readings": [
+          "ドクロ",
+          "どくろ",
+          "しゃれこうべ",
+          "されこうべ",
+          "シャレコウベ",
+          "サレコウベ"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "曝首",
+            "どくろ"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 0
+      },
+      {
+        "id": 1663790,
+        "forms": [
+          "帳付",
+          "帳つけ",
+          "帳付け",
+          "帳づけ"
+        ],
+        "readings": [
+          "ちょうつけ",
+          "ちょうづけ"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "帳付け",
+            "ちょうづけ"
+          ]
+        ],
+        "translationCount": 0,
+        "referenceCount": 1
+      },
+      {
+        "id": 1251120,
+        "forms": [
+          "経緯"
+        ],
+        "readings": [
+          "けいい"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "いきさつ",
+            "いきさつ"
+          ],
+          [
+            "経緯",
+            "いきさつ"
+          ]
+        ],
+        "translationCount": 3,
+        "referenceCount": 0
+      },
+      {
+        "id": 2722620,
+        "forms": [
+          "うｐ"
+        ],
+        "readings": [
+          "うぷ",
+          "あぷ",
+          "あっぷ"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "うp",
+            "あっぷ"
+          ],
+          [
+            "うp",
+            "あぷ"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 0
+      },
+      {
+        "id": 2737980,
+        "forms": [
+          "ヘラクレス大兜"
+        ],
+        "readings": [
+          "ヘラクレスオオカブト",
+          "ヘラクレスおおかぶと",
+          "ヘルクレスオオカブト"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "へらくれす大兜",
+            "へるくれすおおかぶと"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 0
+      },
+      {
+        "id": 2789180,
+        "forms": [
+          "香袋",
+          "香嚢"
+        ],
+        "readings": [
+          "こうぶくろ",
+          "こうのう"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "香袋",
+            "こうのう"
+          ]
+        ],
+        "translationCount": 2,
+        "referenceCount": 0
+      },
+      {
+        "id": 2714430,
+        "forms": [
+          "契丹"
+        ],
+        "readings": [
+          "きったん",
+          "けいたん",
+          "キタイ",
+          "キタン"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "契丹",
+            "きたい"
+          ],
+          [
+            "契丹",
+            "きたん"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 0
+      },
+      {
+        "id": 2464580,
+        "forms": [
+          "疣鯛"
+        ],
+        "readings": [
+          "いぼだい",
+          "イボダイ",
+          "エボダイ"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "疣鯛",
+            "えぼだい"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 0
+      },
+      {
+        "id": 1582920,
+        "forms": [
+          "此の",
+          "斯の"
+        ],
+        "readings": [
+          "この",
+          "こん"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "斯の",
+            "こん"
+          ],
+          [
+            "此の",
+            "こん"
+          ]
+        ],
+        "translationCount": 3,
+        "referenceCount": 0
+      },
+      {
+        "id": 2840401,
+        "forms": [
+          "沖縄タイム"
+        ],
+        "readings": [
+          "おきなわタイム",
+          "うちなあタイム",
+          "うちなータイム",
+          "ウチナータイム",
+          "オキナワタイム"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "沖縄たいむ",
+            "うちなーたいむ"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 0
+      },
+      {
+        "id": 1538900,
+        "forms": [
+          "只",
+          "唯",
+          "徒",
+          "但"
+        ],
+        "readings": [
+          "ただ",
+          "タダ"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "常",
+            "ただ"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 4
+      },
+      {
+        "id": 2848596,
+        "forms": [
+          "て言うか"
+        ],
+        "readings": [
+          "ていうか",
+          "てゆうか",
+          "てゆーか"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "て言うか",
+            "てゆーか"
+          ]
+        ],
+        "translationCount": 2,
+        "referenceCount": 0
+      },
+      {
+        "id": 2558810,
+        "forms": [
+          "尿尿",
+          "尿々"
+        ],
+        "readings": [
+          "しーしー",
+          "しいしい"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "尿々",
+            "しーしー"
+          ],
+          [
+            "尿尿",
+            "しーしー"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 0
+      },
+      {
+        "id": 1429340,
+        "forms": [
+          "超",
+          "走召"
+        ],
+        "readings": [
+          "ちょう",
+          "チョー"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "走召",
+            "ちょー"
+          ],
+          [
+            "超",
+            "ちょー"
+          ]
+        ],
+        "translationCount": 2,
+        "referenceCount": 2
+      },
+      {
+        "id": 1738590,
+        "forms": [
+          "雷魚"
+        ],
+        "readings": [
+          "らいぎょ",
+          "ライヒー",
+          "ライヒイ"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "雷魚",
+            "らいひい"
+          ],
+          [
+            "雷魚",
+            "らいひー"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 1
+      },
+      {
+        "id": 2122590,
+        "forms": [
+          "って言うか"
+        ],
+        "readings": [
+          "っていうか",
+          "ってゆうか",
+          "ってゆーか"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "って言うか",
+            "ってゆーか"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 0
+      },
+      {
+        "id": 2867038,
+        "forms": [
+          "魚肉ソ"
+        ],
+        "readings": [
+          "ギョニソ",
+          "ギョニソー",
+          "ぎょにソ"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "魚肉そ",
+            "ぎょにそー"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 0
+      },
+      {
+        "id": 1209190,
+        "forms": [
+          "噛みこなす",
+          "噛み熟す",
+          "噛熟す",
+          "嚙み熟す",
+          "嚙みこなす"
+        ],
+        "readings": [
+          "かみこなす"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "かみ殺す",
+            "かみこなす"
+          ]
+        ],
+        "translationCount": 0,
+        "referenceCount": 1
+      },
+      {
+        "id": 2178920,
+        "forms": [
+          "沖縄口"
+        ],
+        "readings": [
+          "うちなあぐち",
+          "うちなーぐち",
+          "ウチナーグチ"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "沖縄口",
+            "うちなーぐち"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 0
+      },
+      {
+        "id": 2189160,
+        "forms": [
+          "内障"
+        ],
+        "readings": [
+          "ないしょう"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "そこひ",
+            "そこひ"
+          ],
+          [
+            "内障",
+            "そこひ"
+          ],
+          [
+            "底翳",
+            "そこひ"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 1
+      },
+      {
+        "id": 2845549,
+        "forms": [
+          "赤よろし"
+        ],
+        "readings": [
+          "あかよろし",
+          "あのよろし"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "赤よろし",
+            "あのよろし"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 0
+      },
+      {
+        "id": 1569650,
+        "forms": [
+          "瘋癲"
+        ],
+        "readings": [
+          "ふうてん",
+          "フーテン"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "瘋癲",
+            "ふーてん"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 1
+      },
+      {
+        "id": 1894260,
+        "forms": [
+          "付いてる",
+          "付いている"
+        ],
+        "readings": [
+          "ついてる",
+          "ついている",
+          "ツイてる"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "付いている",
+            "ついてる"
+          ]
+        ],
+        "translationCount": 2,
+        "referenceCount": 0
+      },
+      {
+        "id": 1565560,
+        "forms": [
+          "嘴",
+          "觜",
+          "喙",
+          "口嘴"
+        ],
+        "readings": [
+          "くちばし",
+          "はし",
+          "クチバシ"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "口嘴",
+            "くちばし"
+          ],
+          [
+            "觜",
+            "くちばし"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 0
+      },
+      {
+        "id": 2727800,
+        "forms": [
+          "ええ格好しい",
+          "ええ格好しぃ"
+        ],
+        "readings": [
+          "ええかっこしい",
+          "ええかっこしぃ",
+          "いいかっこしい"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "ええ格好しぃ",
+            "いいかっこしい"
+          ],
+          [
+            "ええ格好しい",
+            "いいかっこしい"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 0
+      },
+      {
+        "id": 2847609,
+        "forms": [
+          "持ってけドロボー",
+          "持ってけ泥棒",
+          "もってけ泥棒",
+          "持ってけドロボウ"
+        ],
+        "readings": [
+          "もってけどろぼう",
+          "もってけドロボー"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "もってけ泥棒",
+            "もってけどろぼー"
+          ],
+          [
+            "持ってけどろぼう",
+            "もってけどろぼー"
+          ],
+          [
+            "持ってけどろぼー",
+            "もってけどろぼー"
+          ],
+          [
+            "持ってけ泥棒",
+            "もってけどろぼー"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 0
+      },
+      {
+        "id": 1075070,
+        "forms": [
+          "糎"
+        ],
+        "readings": [
+          "センチメートル",
+          "センチメーター"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "糎",
+            "せんちめーたー"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 0
+      },
+      {
+        "id": 1039450,
+        "forms": [
+          "カントリー倶楽部",
+          "カンツリー倶楽部"
+        ],
+        "readings": [
+          "カントリークラブ",
+          "カントリー・クラブ"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "かんつりー倶楽部",
+            "かんとりー・くらぶ"
+          ],
+          [
+            "かんとりー倶楽部",
+            "かんとりー・くらぶ"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 0
+      },
+      {
+        "id": 2833286,
+        "forms": [
+          "プラスマイナス０"
+        ],
+        "readings": [
+          "プラスマイナスゼロ",
+          "プラス・マイナス・ゼロ"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "ぷらすまいなす0",
+            "ぷらす・まいなす・ぜろ"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 0
+      },
+      {
+        "id": 1238920,
+        "forms": [
+          "仰山"
+        ],
+        "readings": [
+          "ぎょうさん",
+          "ぎょーさん"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "仰山",
+            "ぎょーさん"
+          ]
+        ],
+        "translationCount": 2,
+        "referenceCount": 0
+      },
+      {
+        "id": 1443720,
+        "forms": [
+          "電波"
+        ],
+        "readings": [
+          "でんぱ",
+          "デムパ",
+          "デンパ"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "電波",
+            "でむぱ"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 1
+      },
+      {
+        "id": 1267600,
+        "forms": [
+          "胡椒"
+        ],
+        "readings": [
+          "こしょう",
+          "コショウ",
+          "コショー"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "胡椒",
+            "こしょー"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 0
+      },
+      {
+        "id": 1570710,
+        "forms": [
+          "翔る",
+          "駆ける"
+        ],
+        "readings": [
+          "かける"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "翔ける",
+            "かける"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 1
+      },
+      {
+        "id": 2598810,
+        "forms": [
+          "怪鳥",
+          "化鳥",
+          "恠鳥"
+        ],
+        "readings": [
+          "かいちょう",
+          "けちょう"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "恠鳥",
+            "かいちょう"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 0
+      },
+      {
+        "id": 2855835,
+        "forms": [
+          "婆",
+          "婆あ"
+        ],
+        "readings": [
+          "ばばあ",
+          "ババア",
+          "ばばー",
+          "ババー"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "婆",
+            "ばばー"
+          ],
+          [
+            "婆あ",
+            "ばばー"
+          ]
+        ],
+        "translationCount": 2,
+        "referenceCount": 0
+      },
+      {
+        "id": 2838433,
+        "forms": [
+          "撃術"
+        ],
+        "readings": [
+          "げきじゅつ",
+          "キョクスル"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "撃術",
+            "きょくする"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 0
+      },
+      {
+        "id": 2631590,
+        "forms": [
+          "警泥",
+          "刑泥"
+        ],
+        "readings": [
+          "けいどろ",
+          "ケードロ",
+          "ケイドロ"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "刑泥",
+            "けーどろ"
+          ],
+          [
+            "警泥",
+            "けーどろ"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 0
+      },
+      {
+        "id": 2432940,
+        "forms": [
+          "大和鞍",
+          "倭鞍",
+          "和鞍"
+        ],
+        "readings": [
+          "やまとぐら",
+          "わぐら"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "大和鞍",
+            "わぐら"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 0
+      },
+      {
+        "id": 2850733,
+        "forms": [
+          "禿鷹ファンド"
+        ],
+        "readings": [
+          "はげたかファンド",
+          "ハゲタカファンド",
+          "ハゲタカ・ファンド"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "禿鷹ふぁんど",
+            "はげたか・ふぁんど"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 0
+      },
+      {
+        "id": 2830261,
+        "forms": [
+          "ヘル朝鮮"
+        ],
+        "readings": [
+          "ヘルちょうせん",
+          "ヘルチョソン"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "へる朝鮮",
+            "へるちょそん"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 0
+      },
+      {
+        "id": 1579960,
+        "forms": [
+          "重傷"
+        ],
+        "readings": [
+          "じゅうしょう"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "おもで",
+            "おもで"
+          ],
+          [
+            "重傷",
+            "おもで"
+          ],
+          [
+            "重手",
+            "おもで"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 0
+      },
+      {
+        "id": 1636280,
+        "forms": [
+          "紙切れ",
+          "紙きれ"
+        ],
+        "readings": [
+          "かみきれ"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "かみぎれ",
+            "かみぎれ"
+          ],
+          [
+            "紙切れ",
+            "かみぎれ"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 0
+      },
+      {
+        "id": 2860986,
+        "forms": [
+          "やり辛い",
+          "遣り辛い",
+          "遣りづらい"
+        ],
+        "readings": [
+          "やりづらい",
+          "やりずらい"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "やり辛い",
+            "やりずらい"
+          ],
+          [
+            "遣りづらい",
+            "やりずらい"
+          ],
+          [
+            "遣り辛い",
+            "やりずらい"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 0
+      },
+      {
+        "id": 2523070,
+        "forms": [
+          "毛瓜"
+        ],
+        "readings": [
+          "もううり",
+          "まうり",
+          "もううい",
+          "モーウイ"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "毛瓜",
+            "もーうい"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 0
+      },
+      {
+        "id": 2432960,
+        "forms": [
+          "鞍橋",
+          "鞍骨",
+          "鞍瓦"
+        ],
+        "readings": [
+          "くらぼね",
+          "あんが",
+          "あんこつ"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "鞍橋",
+            "あんが"
+          ],
+          [
+            "鞍骨",
+            "あんが"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 0
+      },
+      {
+        "id": 1211330,
+        "forms": [
+          "耐えかねる",
+          "耐え兼ねる",
+          "堪え兼ねる",
+          "堪えかねる"
+        ],
+        "readings": [
+          "たえかねる"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "耐兼ねる",
+            "たえかねる"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 0
+      },
+      {
+        "id": 2737090,
+        "forms": [
+          "スマトラ虎"
+        ],
+        "readings": [
+          "スマトラとら",
+          "スマトラトラ",
+          "スマトラ・トラ"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "すまとら虎",
+            "すまとら・とら"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 0
+      },
+      {
+        "id": 2598860,
+        "forms": [
+          "監寺",
+          "監主",
+          "監守"
+        ],
+        "readings": [
+          "かんす",
+          "かんず",
+          "かんじ"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "監主",
+            "かんじ"
+          ],
+          [
+            "監守",
+            "かんじ"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 0
+      },
+      {
+        "id": 1490900,
+        "forms": [
+          "貧乏",
+          "貧之"
+        ],
+        "readings": [
+          "びんぼう",
+          "ビンボー"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "貧之",
+            "びんぼー"
+          ],
+          [
+            "貧乏",
+            "びんぼー"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 0
+      },
+      {
+        "id": 1597400,
+        "forms": [
+          "力ずくで",
+          "力づくで",
+          "力尽くで",
+          "力尽で"
+        ],
+        "readings": [
+          "ちからずくで",
+          "ちからづくで"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "力尽で",
+            "ちからずくで"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 0
+      },
+      {
+        "id": 2419680,
+        "forms": [
+          "糞も味噌も一緒",
+          "クソもミソも一緒",
+          "くそもみそも一緒",
+          "クソも味噌も一緒"
+        ],
+        "readings": [
+          "くそもみそもいっしょ"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "くそもみそもも一緒",
+            "くそもみそもいっしょ"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 0
+      },
+      {
+        "id": 1000420,
+        "forms": [
+          "彼の"
+        ],
+        "readings": [
+          "あの",
+          "あん"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "彼の",
+            "あん"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 0
+      },
+      {
+        "id": 1954790,
+        "forms": [
+          "頬白",
+          "画眉鳥",
+          "黄道眉"
+        ],
+        "readings": [
+          "ほおじろ",
+          "ほほじろ",
+          "ホオジロ",
+          "ホホジロ"
+        ],
+        "sourcePairsNotInMaster": [
+          [
+            "画眉鳥",
+            "ほほじろ"
+          ],
+          [
+            "黄道眉",
+            "ほほじろ"
+          ]
+        ],
+        "translationCount": 1,
+        "referenceCount": 1
+      }
+    ],
+    "candidateUsageNotesDifferent": [
+      {
+        "id": 1198180,
+        "forms": [
+          "会う",
+          "逢う",
+          "遭う",
+          "遇う"
+        ],
+        "readings": [
+          "あう"
+        ],
+        "sourceSense": 0,
+        "status": "unmatched",
+        "chinese": [
+          "相遇；碰面；见面"
+        ],
+        "candidate": {
+          "sense": 1,
+          "method": "overlap_review",
+          "sharedGlosses": [
+            "to encounter",
+            "to meet",
+            "to see"
+          ]
+        },
+        "sourceNotes": "逢う is often used for close friends, etc. and may be associated with drama or pathos; 遭う may have an undesirable nuance",
+        "masterNotes": [
+          "逢う may indicate intimacy or emotion, 遭う undesirability"
+        ]
+      },
+      {
+        "id": 1148100,
+        "forms": [],
+        "readings": [
+          "ロリコン"
+        ],
+        "sourceSense": 0,
+        "status": "unmatched",
+        "chinese": [
+          "萝莉控；对幼女的性兴趣；被幼女吸引的男性"
+        ],
+        "candidate": {
+          "sense": 1,
+          "method": "overlap_review",
+          "sharedGlosses": [
+            "(sexual) attraction to prepubescent girls",
+            "lolicon"
+          ]
+        },
+        "sourceNotes": "occ. used self-referentially",
+        "masterNotes": []
+      },
+      {
+        "id": 2133220,
+        "forms": [
+          "若しか"
+        ],
+        "readings": [
+          "もしか"
+        ],
+        "sourceSense": 0,
+        "status": "unmatched",
+        "chinese": [
+          "如果；万一；倘若"
+        ],
+        "candidate": {
+          "sense": 1,
+          "method": "overlap_review",
+          "sharedGlosses": [
+            "if",
+            "in case"
+          ]
+        },
+        "sourceNotes": null,
+        "masterNotes": [
+          "with a conditional sentence"
+        ]
+      },
+      {
+        "id": 2009470,
+        "forms": [
+          "馬鹿げる",
+          "莫迦げる"
+        ],
+        "readings": [
+          "ばかげる",
+          "バカげる"
+        ],
+        "sourceSense": 0,
+        "status": "unmatched",
+        "chinese": [
+          "荒唐；愚蠢；可笑"
+        ],
+        "candidate": {
+          "sense": 1,
+          "method": "overlap_review",
+          "sharedGlosses": [
+            "to be foolish",
+            "to be ridiculous",
+            "to be stupid"
+          ]
+        },
+        "sourceNotes": "usu. 〜た/て",
+        "masterNotes": [
+          "usu. as 馬鹿げた/ている"
+        ]
+      },
+      {
+        "id": 1510790,
+        "forms": [
+          "変わる",
+          "変る"
+        ],
+        "readings": [
+          "かわる"
+        ],
+        "sourceSense": 2,
+        "status": "unmatched",
+        "chinese": [
+          "不同寻常；与众不同"
+        ],
+        "candidate": {
+          "sense": 3,
+          "method": "overlap_review",
+          "sharedGlosses": [
+            "to be different",
+            "to be uncommon",
+            "to be unusual"
+          ]
+        },
+        "sourceNotes": "usu. as 変わった, 変わっている",
+        "masterNotes": [
+          "usu. as 変わった or 変わっている"
+        ]
+      },
+      {
+        "id": 1589290,
+        "forms": [
+          "踊り字",
+          "躍り字",
+          "踊字",
+          "躍字"
+        ],
+        "readings": [
+          "おどりじ"
+        ],
+        "sourceSense": 0,
+        "status": "unmatched",
+        "chinese": [
+          "迭字符号；重复符号"
+        ],
+        "candidate": {
+          "sense": 1,
+          "method": "overlap_review",
+          "sharedGlosses": [
+            "ditto mark",
+            "iteration mark (used to represent repetition of the previous character)"
+          ]
+        },
+        "sourceNotes": null,
+        "masterNotes": [
+          "e.g. 々, 〻, ゝ, etc."
+        ]
+      },
+      {
+        "id": 1599920,
+        "forms": [
+          "俄",
+          "俄か",
+          "仁輪加",
+          "仁和加",
+          "遽か"
+        ],
+        "readings": [
+          "にわか"
+        ],
+        "sourceSense": 0,
+        "status": "unmatched",
+        "chinese": [
+          "突然的；急促的；意外的；即刻的；仓促的；临时的；即兴的；随意的"
+        ],
+        "candidate": {
+          "sense": 1,
+          "method": "overlap_review",
+          "sharedGlosses": [
+            "abrupt",
+            "immediate",
+            "sudden",
+            "unexpected"
+          ]
+        },
+        "sourceNotes": null,
+        "masterNotes": [
+          "occ. written 遽か"
+        ]
+      },
+      {
+        "id": 2028990,
+        "forms": [],
+        "readings": [
+          "に"
+        ],
+        "sourceSense": 0,
+        "status": "unmatched",
+        "chinese": [
+          "在（地点、时间）；在；于；期间"
+        ],
+        "candidate": {
+          "sense": 1,
+          "method": "overlap_review",
+          "sharedGlosses": [
+            "in",
+            "on"
+          ]
+        },
+        "sourceNotes": null,
+        "masterNotes": [
+          "indicates place or time"
+        ]
+      },
+      {
+        "id": 2028990,
+        "forms": [],
+        "readings": [
+          "に"
+        ],
+        "sourceSense": 1,
+        "status": "unmatched",
+        "chinese": [
+          "向；朝；到；成为"
+        ],
+        "candidate": {
+          "sense": 2,
+          "method": "overlap_review",
+          "sharedGlosses": [
+            "into",
+            "toward"
+          ]
+        },
+        "sourceNotes": null,
+        "masterNotes": [
+          "indicates direction"
+        ]
+      },
+      {
+        "id": 1720140,
+        "forms": [
+          "辛気臭い",
+          "辛気くさい",
+          "心気臭い",
+          "心気くさい"
+        ],
+        "readings": [
+          "しんきくさい"
+        ],
+        "sourceSense": 1,
+        "status": "unmatched",
+        "chinese": [
+          "烦人的；令人厌烦的；乏味的"
+        ],
+        "candidate": {
+          "sense": 2,
+          "method": "overlap_review",
+          "sharedGlosses": [
+            "annoying",
+            "boring",
+            "irritating",
+            "tedious (work, person, etc.)"
+          ]
+        },
+        "sourceNotes": null,
+        "masterNotes": [
+          "also in Chūbu and Chūgoku dialects"
+        ]
+      },
+      {
+        "id": 1591260,
+        "forms": [
+          "来す",
+          "来たす"
+        ],
+        "readings": [
+          "きたす"
+        ],
+        "sourceSense": 0,
+        "status": "unmatched",
+        "chinese": [
+          "引起；导致；产生；造成"
+        ],
+        "candidate": {
+          "sense": 1,
+          "method": "overlap_review",
+          "sharedGlosses": [
+            "to cause",
+            "to induce",
+            "to produce"
+          ]
+        },
+        "sourceNotes": null,
+        "masterNotes": [
+          "oft. with neg. nuance"
+        ]
+      }
+    ],
+    "alignedUsageNotesDifferent": [
+      {
+        "id": 1236070,
+        "forms": [
+          "強い",
+          "勁い",
+          "剛い",
+          "毅い"
+        ],
+        "readings": [
+          "つよい"
+        ],
+        "sourceSense": 3,
+        "masterSense": 4,
+        "chinese": [
+          "能够应对；会处理；耐用；耐得住；有韧性"
+        ],
+        "sourceNotes": "as 〜に強い",
+        "masterNotes": [
+          "as ...に～"
+        ],
+        "sourceEnglish": [
+          [
+            "",
+            "being able to handle"
+          ],
+          [
+            "",
+            "durable (against)"
+          ],
+          [
+            "",
+            "know how to deal (with)"
+          ],
+          [
+            "",
+            "resilient"
+          ],
+          [
+            "",
+            "resistant (to)"
+          ]
+        ],
+        "masterEnglish": [
+          [
+            "",
+            "being able to handle"
+          ],
+          [
+            "",
+            "durable (against)"
+          ],
+          [
+            "",
+            "know how to deal (with)"
+          ],
+          [
+            "",
+            "resilient"
+          ],
+          [
+            "",
+            "resistant (to)"
+          ]
+        ]
+      },
+      {
+        "id": 1482860,
+        "forms": [
+          "否"
+        ],
+        "readings": [
+          "ひ"
+        ],
+        "sourceSense": 0,
+        "masterSense": 2,
+        "chinese": [
+          "否；反对票"
+        ],
+        "sourceNotes": null,
+        "masterNotes": [
+          "in voting"
+        ],
+        "sourceEnglish": [
+          [
+            "",
+            "no"
+          ],
+          [
+            "",
+            "the noes"
+          ]
+        ],
+        "masterEnglish": [
+          [
+            "",
+            "no"
+          ],
+          [
+            "",
+            "the noes"
+          ]
+        ]
+      },
+      {
+        "id": 2524270,
+        "forms": [],
+        "readings": [
+          "こと"
+        ],
+        "sourceSense": 0,
+        "masterSense": 1,
+        "chinese": [
+          "表示命令的助词"
+        ],
+        "sourceNotes": "particle always used at sentence-end",
+        "masterNotes": [
+          "at sentence end"
+        ],
+        "sourceEnglish": [
+          [
+            "",
+            "particle indicating a command"
+          ]
+        ],
+        "masterEnglish": [
+          [
+            "",
+            "particle indicating a command"
+          ]
+        ]
+      },
+      {
+        "id": 2524270,
+        "forms": [],
+        "readings": [
+          "こと"
+        ],
+        "sourceSense": 1,
+        "masterSense": 2,
+        "chinese": [
+          "表示温和热情的助词"
+        ],
+        "sourceNotes": "often as ことね",
+        "masterNotes": [
+          "oft. as ～ね"
+        ],
+        "sourceEnglish": [
+          [
+            "",
+            "particle indicating mild enthusiasm"
+          ]
+        ],
+        "masterEnglish": [
+          [
+            "",
+            "particle indicating mild enthusiasm"
+          ]
+        ]
+      },
+      {
+        "id": 2524270,
+        "forms": [],
+        "readings": [
+          "こと"
+        ],
+        "sourceSense": 3,
+        "masterSense": 4,
+        "chinese": [
+          "表示缓和判断或结论的助词"
+        ],
+        "sourceNotes": "at sentence end as ことよ",
+        "masterNotes": [
+          "at sentence end, as ～よ"
+        ],
+        "sourceEnglish": [
+          [
+            "",
+            "particle used to soften a judgment or conclusion"
+          ]
+        ],
+        "masterEnglish": [
+          [
+            "",
+            "particle used to soften a judgment or conclusion"
+          ]
+        ]
+      },
+      {
+        "id": 1009780,
+        "forms": [
+          "に就いて",
+          "に就て"
+        ],
+        "readings": [
+          "について"
+        ],
+        "sourceSense": 1,
+        "masterSense": 2,
+        "chinese": [
+          "每；每一"
+        ],
+        "sourceNotes": null,
+        "masterNotes": [
+          "usu. as につき"
+        ],
+        "sourceEnglish": [
+          [
+            "",
+            "for every"
+          ],
+          [
+            "",
+            "per"
+          ]
+        ],
+        "masterEnglish": [
+          [
+            "",
+            "for every"
+          ],
+          [
+            "",
+            "per"
+          ]
+        ]
+      },
+      {
+        "id": 1360910,
+        "forms": [
+          "心得"
+        ],
+        "readings": [
+          "こころえ"
+        ],
+        "sourceSense": 2,
+        "masterSense": 4,
+        "chinese": [
+          "副；代理"
+        ],
+        "sourceNotes": null,
+        "masterNotes": [
+          "after a post or position"
+        ],
+        "sourceEnglish": [
+          [
+            "",
+            "acting"
+          ],
+          [
+            "",
+            "deputy"
+          ]
+        ],
+        "masterEnglish": [
+          [
+            "",
+            "acting"
+          ],
+          [
+            "",
+            "deputy"
+          ]
+        ]
+      },
+      {
+        "id": 2640910,
+        "forms": [],
+        "readings": [
+          "べー",
+          "ベー"
+        ],
+        "sourceSense": 0,
+        "masterSense": 1,
+        "chinese": [
+          "呸"
+        ],
+        "sourceNotes": "said when taunting sb by sticking out one's tongue",
+        "masterNotes": [
+          "said when taunting someone by sticking out one's tongue"
+        ],
+        "sourceEnglish": [
+          [
+            "",
+            "bleh"
+          ]
+        ],
+        "masterEnglish": [
+          [
+            "",
+            "bleh"
+          ]
+        ]
+      },
+      {
+        "id": 2832541,
+        "forms": [
+          "忽せ"
+        ],
+        "readings": [
+          "ゆるがせ",
+          "いるかせ"
+        ],
+        "sourceSense": 0,
+        "masterSense": 1,
+        "chinese": [
+          "疏忽；粗心大意"
+        ],
+        "sourceNotes": "usu. as ゆるがせに",
+        "masterNotes": [
+          "usu. adverbially as ～に"
+        ],
+        "sourceEnglish": [
+          [
+            "",
+            "careless"
+          ],
+          [
+            "",
+            "negligent"
+          ]
+        ],
+        "masterEnglish": [
+          [
+            "",
+            "careless"
+          ],
+          [
+            "",
+            "negligent"
+          ]
+        ]
+      },
+      {
+        "id": 1244320,
+        "forms": [
+          "苦しい"
+        ],
+        "readings": [
+          "くるしい"
+        ],
+        "sourceSense": 4,
+        "masterSense": 6,
+        "chinese": [
+          "难以做到；令人不快的"
+        ],
+        "sourceNotes": "after -masu stem of verb; often ぐるしい",
+        "masterNotes": [
+          "after the -masu stem of a verb; often ぐるしい"
+        ],
+        "sourceEnglish": [
+          [
+            "",
+            "hard to do"
+          ],
+          [
+            "",
+            "unpleasant"
+          ]
+        ],
+        "masterEnglish": [
+          [
+            "",
+            "hard to do"
+          ],
+          [
+            "",
+            "unpleasant"
+          ]
+        ]
+      },
+      {
+        "id": 2006180,
+        "forms": [
+          "家探し",
+          "家捜し",
+          "家さがし"
+        ],
+        "readings": [
+          "いえさがし"
+        ],
+        "sourceSense": 0,
+        "masterSense": 1,
+        "chinese": [
+          "看房；找房子"
+        ],
+        "sourceNotes": "esp. いえさがし",
+        "masterNotes": [],
+        "sourceEnglish": [
+          [
+            "",
+            "house hunting"
+          ]
+        ],
+        "masterEnglish": [
+          [
+            "",
+            "house hunting"
+          ]
+        ]
+      },
+      {
+        "id": 2514090,
+        "forms": [
+          "面と向かう"
+        ],
+        "readings": [
+          "めんとむかう"
+        ],
+        "sourceSense": 0,
+        "masterSense": 1,
+        "chinese": [
+          "面对面相见；当面相遇"
+        ],
+        "sourceNotes": null,
+        "masterNotes": [
+          "usu. adverbially as 面と向かって"
+        ],
+        "sourceEnglish": [
+          [
+            "",
+            "to meet face-to-face"
+          ]
+        ],
+        "masterEnglish": [
+          [
+            "",
+            "to meet face-to-face"
+          ]
+        ]
+      },
+      {
+        "id": 1011920,
+        "forms": [
+          "呆んやり"
+        ],
+        "readings": [
+          "ぼんやり",
+          "ボンヤリ"
+        ],
+        "sourceSense": 0,
+        "masterSense": 1,
+        "chinese": [
+          "模糊地；隐约地；朦胧地；依稀地"
+        ],
+        "sourceNotes": "also written as 呆んやり",
+        "masterNotes": [],
+        "sourceEnglish": [
+          [
+            "",
+            "dimly"
+          ],
+          [
+            "",
+            "faintly"
+          ],
+          [
+            "",
+            "indistinctly"
+          ],
+          [
+            "",
+            "vaguely"
+          ]
+        ],
+        "masterEnglish": [
+          [
+            "",
+            "dimly"
+          ],
+          [
+            "",
+            "faintly"
+          ],
+          [
+            "",
+            "indistinctly"
+          ],
+          [
+            "",
+            "vaguely"
+          ]
+        ]
+      },
+      {
+        "id": 1212670,
+        "forms": [
+          "慣れる",
+          "馴れる"
+        ],
+        "readings": [
+          "なれる"
+        ],
+        "sourceSense": 0,
+        "masterSense": 1,
+        "chinese": [
+          "习惯；适应；熟悉"
+        ],
+        "sourceNotes": "esp. 慣れる",
+        "masterNotes": [],
+        "sourceEnglish": [
+          [
+            "",
+            "to become familiar with"
+          ],
+          [
+            "",
+            "to get used to"
+          ],
+          [
+            "",
+            "to grow accustomed to"
+          ]
+        ],
+        "masterEnglish": [
+          [
+            "",
+            "to become familiar with"
+          ],
+          [
+            "",
+            "to get used to"
+          ],
+          [
+            "",
+            "to grow accustomed to"
+          ]
+        ]
+      },
+      {
+        "id": 1212670,
+        "forms": [
+          "慣れる",
+          "馴れる"
+        ],
+        "readings": [
+          "なれる"
+        ],
+        "sourceSense": 1,
+        "masterSense": 2,
+        "chinese": [
+          "熟练；有经验"
+        ],
+        "sourceNotes": "esp. 慣れる",
+        "masterNotes": [],
+        "sourceEnglish": [
+          [
+            "",
+            "to become experienced at"
+          ],
+          [
+            "",
+            "to become skilled in"
+          ]
+        ],
+        "masterEnglish": [
+          [
+            "",
+            "to become experienced at"
+          ],
+          [
+            "",
+            "to become skilled in"
+          ]
+        ]
+      },
+      {
+        "id": 1212670,
+        "forms": [
+          "慣れる",
+          "馴れる"
+        ],
+        "readings": [
+          "なれる"
+        ],
+        "sourceSense": 2,
+        "masterSense": 3,
+        "chinese": [
+          "驯服；驯化"
+        ],
+        "sourceNotes": "esp. 馴れる",
+        "masterNotes": [
+          "esp. 馴れる if in kanji"
+        ],
+        "sourceEnglish": [
+          [
+            "",
+            "to become domesticated"
+          ],
+          [
+            "",
+            "to become tame"
+          ]
+        ],
+        "masterEnglish": [
+          [
+            "",
+            "to become domesticated"
+          ],
+          [
+            "",
+            "to become tame"
+          ]
+        ]
+      },
+      {
+        "id": 1612050,
+        "forms": [
+          "若しも"
+        ],
+        "readings": [
+          "もしも"
+        ],
+        "sourceSense": 0,
+        "masterSense": 1,
+        "chinese": [
+          "如果；万一；假若"
+        ],
+        "sourceNotes": "emph. form of 若し, often in unfavorable situations",
+        "masterNotes": [
+          "emphatic form of もし; with a conditional sentence; oft. for unfavorable outcomes"
+        ],
+        "sourceEnglish": [
+          [
+            "",
+            "if"
+          ],
+          [
+            "",
+            "in case"
+          ],
+          [
+            "",
+            "supposing"
+          ]
+        ],
+        "masterEnglish": [
+          [
+            "",
+            "if"
+          ],
+          [
+            "",
+            "in case"
+          ],
+          [
+            "",
+            "supposing"
+          ]
+        ]
+      },
+      {
+        "id": 1561900,
+        "forms": [
+          "倭人",
+          "和人"
+        ],
+        "readings": [
+          "わじん"
+        ],
+        "sourceSense": 0,
+        "masterSense": 1,
+        "chinese": [
+          "倭人"
+        ],
+        "sourceNotes": "used in ancient China and by Ainu",
+        "masterNotes": [
+          "used in ancient China"
+        ],
+        "sourceEnglish": [
+          [
+            "",
+            "Japanese person"
+          ]
+        ],
+        "masterEnglish": [
+          [
+            "",
+            "Japanese person"
+          ]
+        ]
+      },
+      {
+        "id": 2871596,
+        "forms": [],
+        "readings": [
+          "えい",
+          "ええい",
+          "えーい",
+          "えいっ"
+        ],
+        "sourceSense": 1,
+        "masterSense": 2,
+        "chinese": [
+          "呃；啊；该死"
+        ],
+        "sourceNotes": "expressing irritation or displeasure",
+        "masterNotes": [
+          "indicates irritation or displeasure"
+        ],
+        "sourceEnglish": [
+          [
+            "",
+            "argh!"
+          ],
+          [
+            "",
+            "damn it!"
+          ],
+          [
+            "",
+            "ugh!"
+          ]
+        ],
+        "masterEnglish": [
+          [
+            "",
+            "argh!"
+          ],
+          [
+            "",
+            "damn it!"
+          ],
+          [
+            "",
+            "ugh!"
+          ]
+        ]
+      },
+      {
+        "id": 1005900,
+        "forms": [],
+        "readings": [
+          "じゃ",
+          "じゃあ"
+        ],
+        "sourceSense": 0,
+        "masterSense": 1,
+        "chinese": [
+          "那么；好吧；那好；这样的话"
+        ],
+        "sourceNotes": "from では",
+        "masterNotes": [],
+        "sourceEnglish": [
+          [
+            "",
+            "so"
+          ],
+          [
+            "",
+            "then"
+          ],
+          [
+            "",
+            "well"
+          ],
+          [
+            "",
+            "well then"
+          ]
+        ],
+        "masterEnglish": [
+          [
+            "",
+            "so"
+          ],
+          [
+            "",
+            "then"
+          ],
+          [
+            "",
+            "well"
+          ],
+          [
+            "",
+            "well then"
+          ]
+        ]
+      },
+      {
+        "id": 1012770,
+        "forms": [],
+        "readings": [
+          "やけに"
+        ],
+        "sourceSense": 0,
+        "masterSense": 1,
+        "chinese": [
+          "异常地；极其；非常；过度地"
+        ],
+        "sourceNotes": "from 自棄",
+        "masterNotes": [],
+        "sourceEnglish": [
+          [
+            "",
+            "awfully"
+          ],
+          [
+            "",
+            "desperately"
+          ],
+          [
+            "",
+            "extremely"
+          ],
+          [
+            "",
+            "frightfully"
+          ],
+          [
+            "",
+            "unduly"
+          ],
+          [
+            "",
+            "violently"
+          ]
+        ],
+        "masterEnglish": [
+          [
+            "",
+            "awfully"
+          ],
+          [
+            "",
+            "desperately"
+          ],
+          [
+            "",
+            "extremely"
+          ],
+          [
+            "",
+            "frightfully"
+          ],
+          [
+            "",
+            "unduly"
+          ],
+          [
+            "",
+            "violently"
+          ]
+        ]
+      },
+      {
+        "id": 2055520,
+        "forms": [],
+        "readings": [
+          "それなのに"
+        ],
+        "sourceSense": 0,
+        "masterSense": 1,
+        "chinese": [
+          "然而；尽管如此；可是；但即便这样；不过；虽然"
+        ],
+        "sourceNotes": null,
+        "masterNotes": [
+          "more subjective than それにもかかわらず"
+        ],
+        "sourceEnglish": [
+          [
+            "",
+            "and yet"
+          ],
+          [
+            "",
+            "but even so"
+          ],
+          [
+            "",
+            "but even then"
+          ],
+          [
+            "",
+            "despite this"
+          ],
+          [
+            "",
+            "for all that"
+          ],
+          [
+            "",
+            "however"
+          ],
+          [
+            "",
+            "nevertheless"
+          ],
+          [
+            "",
+            "notwithstanding that"
+          ]
+        ],
+        "masterEnglish": [
+          [
+            "",
+            "and yet"
+          ],
+          [
+            "",
+            "but even so"
+          ],
+          [
+            "",
+            "but even then"
+          ],
+          [
+            "",
+            "despite this"
+          ],
+          [
+            "",
+            "for all that"
+          ],
+          [
+            "",
+            "however"
+          ],
+          [
+            "",
+            "nevertheless"
+          ],
+          [
+            "",
+            "notwithstanding that"
+          ]
+        ]
+      },
+      {
+        "id": 2846055,
+        "forms": [
+          "酷暑日"
+        ],
+        "readings": [
+          "こくしょび"
+        ],
+        "sourceSense": 1,
+        "masterSense": 1,
+        "chinese": [
+          "气温升至40°C以上的日子"
+        ],
+        "sourceNotes": "used by various agencies",
+        "masterNotes": [
+          "official meaning"
+        ],
+        "sourceEnglish": [
+          [
+            "",
+            "day on which the temperature rises above 40°C"
+          ]
+        ],
+        "masterEnglish": [
+          [
+            "",
+            "day on which the temperature rises above 40°C"
+          ]
+        ]
+      },
+      {
+        "id": 1334690,
+        "forms": [
+          "十字街"
+        ],
+        "readings": [
+          "じゅうじがい"
+        ],
+        "sourceSense": 0,
+        "masterSense": 1,
+        "chinese": [
+          "十字路口；街道交叉处"
+        ],
+        "sourceNotes": null,
+        "masterNotes": [
+          "esp. in Hokkaidō"
+        ],
+        "sourceEnglish": [
+          [
+            "",
+            "crossroads"
+          ],
+          [
+            "",
+            "street crossing"
+          ]
+        ],
+        "masterEnglish": [
+          [
+            "",
+            "crossroads"
+          ],
+          [
+            "",
+            "street crossing"
+          ]
+        ]
+      },
+      {
+        "id": 1599920,
+        "forms": [
+          "俄",
+          "俄か",
+          "仁輪加",
+          "仁和加",
+          "遽か"
+        ],
+        "readings": [
+          "にわか"
+        ],
+        "sourceSense": 1,
+        "masterSense": 3,
+        "chinese": [
+          "即兴小品"
+        ],
+        "sourceNotes": "sometimes written as 仁輪加",
+        "masterNotes": [
+          "occ. written 仁輪加 or 仁和加"
+        ],
+        "sourceEnglish": [
+          [
+            "",
+            "impromptu skit"
+          ]
+        ],
+        "masterEnglish": [
+          [
+            "",
+            "impromptu skit"
+          ]
+        ]
+      },
+      {
+        "id": 1217970,
+        "forms": [
+          "願わくは",
+          "希わくは"
+        ],
+        "readings": [
+          "ねがわくは"
+        ],
+        "sourceSense": 0,
+        "masterSense": 1,
+        "chinese": [
+          "但愿；祈望"
+        ],
+        "sourceNotes": "the は is pronounced わ",
+        "masterNotes": [
+          "は is pronounced わ"
+        ],
+        "sourceEnglish": [
+          [
+            "",
+            "I pray"
+          ],
+          [
+            "",
+            "I wish"
+          ]
+        ],
+        "masterEnglish": [
+          [
+            "",
+            "I pray"
+          ],
+          [
+            "",
+            "I wish"
+          ]
+        ]
+      },
+      {
+        "id": 2839992,
+        "forms": [
+          "如何にかなる"
+        ],
+        "readings": [
+          "どうにかなる",
+          "どーにかなる"
+        ],
+        "sourceSense": 1,
+        "masterSense": 2,
+        "chinese": [
+          "发疯；精神错乱"
+        ],
+        "sourceNotes": "e.g. どうにかなってしまう",
+        "masterNotes": [],
+        "sourceEnglish": [
+          [
+            "",
+            "to go crazy"
+          ]
+        ],
+        "masterEnglish": [
+          [
+            "",
+            "to go crazy"
+          ]
+        ]
+      },
+      {
+        "id": 2028990,
+        "forms": [],
+        "readings": [
+          "に"
+        ],
+        "sourceSense": 4,
+        "masterSense": 8,
+        "chinese": [
+          "被；由"
+        ],
+        "sourceNotes": null,
+        "masterNotes": [
+          "indicates place of departure or origin of action"
+        ],
+        "sourceEnglish": [
+          [
+            "",
+            "by"
+          ],
+          [
+            "",
+            "from"
+          ]
+        ],
+        "masterEnglish": [
+          [
+            "",
+            "by"
+          ],
+          [
+            "",
+            "from"
+          ]
+        ]
+      },
+      {
+        "id": 2028990,
+        "forms": [],
+        "readings": [
+          "に"
+        ],
+        "sourceSense": 7,
+        "masterSense": 17,
+        "chinese": [
+          "和；加上；兼；又"
+        ],
+        "sourceNotes": null,
+        "masterNotes": [
+          "as ...に...（に）etc."
+        ],
+        "sourceEnglish": [
+          [
+            "",
+            "and"
+          ],
+          [
+            "",
+            "in addition to"
+          ]
+        ],
+        "masterEnglish": [
+          [
+            "",
+            "and"
+          ],
+          [
+            "",
+            "in addition to"
+          ]
+        ]
+      },
+      {
+        "id": 2736580,
+        "forms": [
+          "疫病み",
+          "瘧",
+          "疫病"
+        ],
+        "readings": [
+          "えやみ"
+        ],
+        "sourceSense": 0,
+        "masterSense": 1,
+        "chinese": [
+          "传染病；瘟疫；流行病"
+        ],
+        "sourceNotes": "esp. 疫病み",
+        "masterNotes": [
+          "esp. 疫病み or 疫病"
+        ],
+        "sourceEnglish": [
+          [
+            "",
+            "epidemic"
+          ],
+          [
+            "",
+            "infectious disease"
+          ],
+          [
+            "",
+            "plague"
+          ]
+        ],
+        "masterEnglish": [
+          [
+            "",
+            "epidemic"
+          ],
+          [
+            "",
+            "infectious disease"
+          ],
+          [
+            "",
+            "plague"
+          ]
+        ]
+      },
+      {
+        "id": 2093510,
+        "forms": [],
+        "readings": [
+          "こりゃ"
+        ],
+        "sourceSense": 0,
+        "masterSense": 1,
+        "chinese": [
+          "嘿；喂；听着"
+        ],
+        "sourceNotes": "from これは",
+        "masterNotes": [],
+        "sourceEnglish": [
+          [
+            "",
+            "I say"
+          ],
+          [
+            "",
+            "hey there"
+          ],
+          [
+            "",
+            "see here"
+          ]
+        ],
+        "masterEnglish": [
+          [
+            "",
+            "I say"
+          ],
+          [
+            "",
+            "hey there"
+          ],
+          [
+            "",
+            "see here"
+          ]
+        ]
+      },
+      {
+        "id": 1353180,
+        "forms": [
+          "上皇"
+        ],
+        "readings": [
+          "じょうこう"
+        ],
+        "sourceSense": 0,
+        "masterSense": 1,
+        "chinese": [
+          "退位天皇；太上天皇；上皇"
+        ],
+        "sourceNotes": null,
+        "masterNotes": [
+          "orig. from 太上天皇"
+        ],
+        "sourceEnglish": [
+          [
+            "",
+            "emperor emeritus"
+          ],
+          [
+            "",
+            "ex-emperor"
+          ],
+          [
+            "",
+            "former emperor"
+          ],
+          [
+            "",
+            "retired emperor"
+          ]
+        ],
+        "masterEnglish": [
+          [
+            "",
+            "emperor emeritus"
+          ],
+          [
+            "",
+            "ex-emperor"
+          ],
+          [
+            "",
+            "former emperor"
+          ],
+          [
+            "",
+            "retired emperor"
+          ]
+        ]
+      },
+      {
+        "id": 1157610,
+        "forms": [
+          "異教"
+        ],
+        "readings": [
+          "いきょう"
+        ],
+        "sourceSense": 0,
+        "masterSense": 2,
+        "chinese": [
+          "异教；异教信仰"
+        ],
+        "sourceNotes": null,
+        "masterNotes": [
+          "esp. from a Christian perspective"
+        ],
+        "sourceEnglish": [
+          [
+            "",
+            "heathenism"
+          ],
+          [
+            "",
+            "paganism"
+          ]
+        ],
+        "masterEnglish": [
+          [
+            "",
+            "heathenism"
+          ],
+          [
+            "",
+            "paganism"
+          ]
+        ]
+      },
+      {
+        "id": 1571330,
+        "forms": [
+          "舐る",
+          "舐ぶる"
+        ],
+        "readings": [
+          "ねぶる"
+        ],
+        "sourceSense": 0,
+        "masterSense": 1,
+        "chinese": [
+          "舔"
+        ],
+        "sourceNotes": null,
+        "masterNotes": [
+          "in western Japanese dialects"
+        ],
+        "sourceEnglish": [
+          [
+            "",
+            "to lick"
+          ]
+        ],
+        "masterEnglish": [
+          [
+            "",
+            "to lick"
+          ]
+        ]
+      },
+      {
+        "id": 1589300,
+        "forms": [
+          "覚書",
+          "覚え書き",
+          "覚え書",
+          "覚書き"
+        ],
+        "readings": [
+          "おぼえがき"
+        ],
+        "sourceSense": 1,
+        "masterSense": 2,
+        "chinese": [
+          "外交备忘录"
+        ],
+        "sourceNotes": "usu. 覚書",
+        "masterNotes": [
+          "usu. written 覚書"
+        ],
+        "sourceEnglish": [
+          [
+            "",
+            "(diplomatic) memorandum"
+          ]
+        ],
+        "masterEnglish": [
+          [
+            "",
+            "(diplomatic) memorandum"
+          ]
+        ]
+      },
+      {
+        "id": 1585205,
+        "forms": [
+          "力ずく",
+          "力づく",
+          "力尽く",
+          "力尽"
+        ],
+        "readings": [
+          "ちからずく",
+          "ちからづく"
+        ],
+        "sourceSense": 0,
+        "masterSense": 1,
+        "chinese": [
+          "蛮力；硬力；用尽全力"
+        ],
+        "sourceNotes": null,
+        "masterNotes": [
+          "oft. as ～で"
+        ],
+        "sourceEnglish": [
+          [
+            "",
+            "(brute) force"
+          ],
+          [
+            "",
+            "using all one's might"
+          ]
+        ],
+        "masterEnglish": [
+          [
+            "",
+            "(brute) force"
+          ],
+          [
+            "",
+            "using all one's might"
+          ]
+        ]
+      },
+      {
+        "id": 1949300,
+        "forms": [
+          "絡める",
+          "搦める"
+        ],
+        "readings": [
+          "からめる"
+        ],
+        "sourceSense": 2,
+        "masterSense": 3,
+        "chinese": [
+          "逮捕；抓捕"
+        ],
+        "sourceNotes": "esp. 搦める",
+        "masterNotes": [
+          "esp. 搦める if in kanji"
+        ],
+        "sourceEnglish": [
+          [
+            "",
+            "to arrest"
+          ]
+        ],
+        "masterEnglish": [
+          [
+            "",
+            "to arrest"
+          ]
+        ]
+      },
+      {
+        "id": 1321590,
+        "forms": [
+          "偲ぶ",
+          "慕ぶ"
+        ],
+        "readings": [
+          "しのぶ"
+        ],
+        "sourceSense": 1,
+        "masterSense": 2,
+        "chinese": [
+          "想象；猜测；推测"
+        ],
+        "sourceNotes": null,
+        "masterNotes": [
+          "usu. in the passive as しのばれる"
+        ],
+        "sourceEnglish": [
+          [
+            "",
+            "to guess"
+          ],
+          [
+            "",
+            "to imagine"
+          ],
+          [
+            "",
+            "to infer"
+          ]
+        ],
+        "masterEnglish": [
+          [
+            "",
+            "to guess"
+          ],
+          [
+            "",
+            "to imagine"
+          ],
+          [
+            "",
+            "to infer"
+          ]
+        ]
+      },
+      {
+        "id": 1467020,
+        "forms": [
+          "如実"
+        ],
+        "readings": [
+          "にょじつ"
+        ],
+        "sourceSense": 0,
+        "masterSense": 1,
+        "chinese": [
+          "现实；实际；实情；真实情况；逼真的描写"
+        ],
+        "sourceNotes": "usu. 如実に",
+        "masterNotes": [
+          "usu. adverbially as ～に"
+        ],
+        "sourceEnglish": [
+          [
+            "",
+            "actual conditions"
+          ],
+          [
+            "",
+            "actuality"
+          ],
+          [
+            "",
+            "faithful representation"
+          ],
+          [
+            "",
+            "reality"
+          ],
+          [
+            "",
+            "true situation"
+          ],
+          [
+            "",
+            "vivid depiction"
+          ]
+        ],
+        "masterEnglish": [
+          [
+            "",
+            "actual conditions"
+          ],
+          [
+            "",
+            "actuality"
+          ],
+          [
+            "",
+            "faithful representation"
+          ],
+          [
+            "",
+            "reality"
+          ],
+          [
+            "",
+            "true situation"
+          ],
+          [
+            "",
+            "vivid depiction"
+          ]
+        ]
+      },
+      {
+        "id": 1572510,
+        "forms": [
+          "ボロ家",
+          "ボロ屋",
+          "襤褸家",
+          "襤褸屋",
+          "ぼろ家",
+          "ぼろ屋"
+        ],
+        "readings": [
+          "ぼろや"
+        ],
+        "sourceSense": 1,
+        "masterSense": 2,
+        "chinese": [
+          "废旧物品商；旧货商"
+        ],
+        "sourceNotes": null,
+        "masterNotes": [
+          "esp. ボロ屋 and 襤褸屋"
+        ],
+        "sourceEnglish": [
+          [
+            "",
+            "rag and scrap merchant"
+          ]
+        ],
+        "masterEnglish": [
+          [
+            "",
+            "rag and scrap merchant"
+          ]
+        ]
+      },
+      {
+        "id": 1467040,
+        "forms": [
+          "尿"
+        ],
+        "readings": [
+          "にょう"
+        ],
+        "sourceSense": 0,
+        "masterSense": 1,
+        "chinese": [
+          "尿"
+        ],
+        "sourceNotes": "しい,しし, and しと were primarily children's words",
+        "masterNotes": [],
+        "sourceEnglish": [
+          [
+            "",
+            "urine"
+          ]
+        ],
+        "masterEnglish": [
+          [
+            "",
+            "urine"
+          ]
+        ]
+      },
+      {
+        "id": 1512130,
+        "forms": [
+          "返す",
+          "反す"
+        ],
+        "readings": [
+          "かえす"
+        ],
+        "sourceSense": 0,
+        "masterSense": 1,
+        "chinese": [
+          "归还；返还；放回"
+        ],
+        "sourceNotes": "esp. 返す",
+        "masterNotes": [],
+        "sourceEnglish": [
+          [
+            "",
+            "to put back"
+          ],
+          [
+            "",
+            "to restore"
+          ],
+          [
+            "",
+            "to return (something)"
+          ]
+        ],
+        "masterEnglish": [
+          [
+            "",
+            "to put back"
+          ],
+          [
+            "",
+            "to restore"
+          ],
+          [
+            "",
+            "to return (something)"
+          ]
+        ]
+      },
+      {
+        "id": 1512130,
+        "forms": [
+          "返す",
+          "反す"
+        ],
+        "readings": [
+          "かえす"
+        ],
+        "sourceSense": 2,
+        "masterSense": 3,
+        "chinese": [
+          "偿还；报复；回报"
+        ],
+        "sourceNotes": "esp. 返す",
+        "masterNotes": [],
+        "sourceEnglish": [
+          [
+            "",
+            "to pay back"
+          ],
+          [
+            "",
+            "to reciprocate"
+          ],
+          [
+            "",
+            "to retaliate"
+          ]
+        ],
+        "masterEnglish": [
+          [
+            "",
+            "to pay back"
+          ],
+          [
+            "",
+            "to reciprocate"
+          ],
+          [
+            "",
+            "to retaliate"
+          ]
+        ]
+      },
+      {
+        "id": 1597125,
+        "forms": [
+          "仮令",
+          "縦令",
+          "縦え"
+        ],
+        "readings": [
+          "たとえ",
+          "たとい"
+        ],
+        "sourceSense": 0,
+        "masterSense": 1,
+        "chinese": [
+          "即使；纵然；虽然；假如；假设；无论"
+        ],
+        "sourceNotes": "often paired with ても, でも, and とも",
+        "masterNotes": [
+          "paired with ても, でも, とも or（に）せよ"
+        ],
+        "sourceEnglish": [
+          [
+            "",
+            "-ever"
+          ],
+          [
+            "",
+            "although"
+          ],
+          [
+            "",
+            "even if"
+          ],
+          [
+            "",
+            "if"
+          ],
+          [
+            "",
+            "no matter (what)"
+          ],
+          [
+            "",
+            "supposing"
+          ],
+          [
+            "",
+            "supposing that"
+          ],
+          [
+            "",
+            "though"
+          ]
+        ],
+        "masterEnglish": [
+          [
+            "",
+            "-ever"
+          ],
+          [
+            "",
+            "although"
+          ],
+          [
+            "",
+            "even if"
+          ],
+          [
+            "",
+            "if"
+          ],
+          [
+            "",
+            "no matter (what)"
+          ],
+          [
+            "",
+            "supposing"
+          ],
+          [
+            "",
+            "supposing that"
+          ],
+          [
+            "",
+            "though"
+          ]
+        ]
+      },
+      {
+        "id": 2697930,
+        "forms": [],
+        "readings": [
+          "サバニ",
+          "さばに"
+        ],
+        "sourceSense": 0,
+        "masterSense": 1,
+        "chinese": [
+          "木板制渔船（冲绳）"
+        ],
+        "sourceNotes": "from Ryuku lang.",
+        "masterNotes": [
+          "from Ryukyu lang."
+        ],
+        "sourceEnglish": [
+          [
+            "",
+            "plank-built fishing boat (Okinawa)"
+          ]
+        ],
+        "masterEnglish": [
+          [
+            "",
+            "plank-built fishing boat (Okinawa)"
+          ]
+        ]
+      },
+      {
+        "id": 2222810,
+        "forms": [
+          "早よ",
+          "早"
+        ],
+        "readings": [
+          "はよ"
+        ],
+        "sourceSense": 0,
+        "masterSense": 1,
+        "chinese": [
+          "早；快；很快"
+        ],
+        "sourceNotes": "slang, ksb, arch. equiv. of 早く",
+        "masterNotes": [],
+        "sourceEnglish": [
+          [
+            "",
+            "early"
+          ],
+          [
+            "",
+            "quickly"
+          ],
+          [
+            "",
+            "soon"
+          ]
+        ],
+        "masterEnglish": [
+          [
+            "",
+            "early"
+          ],
+          [
+            "",
+            "quickly"
+          ],
+          [
+            "",
+            "soon"
+          ]
+        ]
+      },
+      {
+        "id": 2067530,
+        "forms": [
+          "止ん事無い",
+          "止んごとない"
+        ],
+        "readings": [
+          "やんごとない"
+        ],
+        "sourceSense": 0,
+        "masterSense": 1,
+        "chinese": [
+          "高贵的；王族的；尊贵的；显赫的；出身高贵的；地位高的"
+        ],
+        "sourceNotes": null,
+        "masterNotes": [
+          "oft. as やんごとなき"
+        ],
+        "sourceEnglish": [
+          [
+            "",
+            "august"
+          ],
+          [
+            "",
+            "exalted"
+          ],
+          [
+            "",
+            "high-born"
+          ],
+          [
+            "",
+            "noble (birth)"
+          ],
+          [
+            "",
+            "of high rank"
+          ],
+          [
+            "",
+            "royal"
+          ]
+        ],
+        "masterEnglish": [
+          [
+            "",
+            "august"
+          ],
+          [
+            "",
+            "exalted"
+          ],
+          [
+            "",
+            "high-born"
+          ],
+          [
+            "",
+            "noble (birth)"
+          ],
+          [
+            "",
+            "of high rank"
+          ],
+          [
+            "",
+            "royal"
+          ]
+        ]
+      },
+      {
+        "id": 1581800,
+        "forms": [
+          "直球"
+        ],
+        "readings": [
+          "ちょっきゅう"
+        ],
+        "sourceSense": 1,
+        "masterSense": 2,
+        "chinese": [
+          "直接的；直言的；直率的"
+        ],
+        "sourceNotes": null,
+        "masterNotes": [
+          "metaphor"
+        ],
+        "sourceEnglish": [
+          [
+            "",
+            "blunt"
+          ],
+          [
+            "",
+            "direct (e.g. question)"
+          ]
+        ],
+        "masterEnglish": [
+          [
+            "",
+            "blunt"
+          ],
+          [
+            "",
+            "direct (e.g. question)"
+          ]
+        ]
+      },
+      {
+        "id": 1236740,
+        "forms": [
+          "恐縮"
+        ],
+        "readings": [
+          "きょうしゅく"
+        ],
+        "sourceSense": 1,
+        "masterSense": 2,
+        "chinese": [
+          "对给人添麻烦深感抱歉；为自身过失深感惭愧；因受夸奖或盛情款待而深感不好意思"
+        ],
+        "sourceNotes": "oft. before a request, as 恐縮ですが",
+        "masterNotes": [
+          "oft. before a request, as ～ですが"
+        ],
+        "sourceEnglish": [
+          [
+            "",
+            "feeling ashamed (e.g. of an error)"
+          ],
+          [
+            "",
+            "feeling embarrassed (e.g. by someone's compliments, hospitality, etc.)"
+          ],
+          [
+            "",
+            "feeling sorry (for troubling someone)"
+          ]
+        ],
+        "masterEnglish": [
+          [
+            "",
+            "feeling ashamed (e.g. of an error)"
+          ],
+          [
+            "",
+            "feeling embarrassed (e.g. by someone's compliments, hospitality, etc.)"
+          ],
+          [
+            "",
+            "feeling sorry (for troubling someone)"
+          ]
+        ]
+      },
+      {
+        "id": 1012500,
+        "forms": [
+          "若し"
+        ],
+        "readings": [
+          "もし"
+        ],
+        "sourceSense": 0,
+        "masterSense": 1,
+        "chinese": [
+          "如果；假如；倘若"
+        ],
+        "sourceNotes": null,
+        "masterNotes": [
+          "with a conditional sentence"
+        ],
+        "sourceEnglish": [
+          [
+            "",
+            "if"
+          ],
+          [
+            "",
+            "in case"
+          ],
+          [
+            "",
+            "supposing"
+          ]
+        ],
+        "masterEnglish": [
+          [
+            "",
+            "if"
+          ],
+          [
+            "",
+            "in case"
+          ],
+          [
+            "",
+            "supposing"
+          ]
+        ]
+      },
+      {
+        "id": 1257240,
+        "forms": [
+          "嫌い"
+        ],
+        "readings": [
+          "きらい"
+        ],
+        "sourceSense": 1,
+        "masterSense": 2,
+        "chinese": [
+          "倾向；带有…的意味；些许"
+        ],
+        "sourceNotes": null,
+        "masterNotes": [
+          "as ...の～がある; with neg. nuance"
+        ],
+        "sourceEnglish": [
+          [
+            "",
+            "smack (of)"
+          ],
+          [
+            "",
+            "tendency"
+          ],
+          [
+            "",
+            "touch (of)"
+          ]
+        ],
+        "masterEnglish": [
+          [
+            "",
+            "smack (of)"
+          ],
+          [
+            "",
+            "tendency"
+          ],
+          [
+            "",
+            "touch (of)"
+          ]
+        ]
+      },
+      {
+        "id": 1600280,
+        "forms": [
+          "喉",
+          "咽",
+          "吭",
+          "咽喉"
+        ],
+        "readings": [
+          "のど",
+          "のんど",
+          "ノド"
+        ],
+        "sourceSense": 0,
+        "masterSense": 1,
+        "chinese": [
+          "喉咙；咽喉"
+        ],
+        "sourceNotes": null,
+        "masterNotes": [
+          "occ. written 咽喉"
+        ],
+        "sourceEnglish": [
+          [
+            "",
+            "throat"
+          ]
+        ],
+        "masterEnglish": [
+          [
+            "",
+            "throat"
+          ]
+        ]
+      },
+      {
+        "id": 1809490,
+        "forms": [
+          "高説"
+        ],
+        "readings": [
+          "こうせつ"
+        ],
+        "sourceSense": 0,
+        "masterSense": 1,
+        "chinese": [
+          "高论；高见"
+        ],
+        "sourceNotes": null,
+        "masterNotes": [
+          "usu. as ご～"
+        ],
+        "sourceEnglish": [
+          [
+            "",
+            "your excellent opinion"
+          ]
+        ],
+        "masterEnglish": [
+          [
+            "",
+            "your excellent opinion"
+          ]
+        ]
+      },
+      {
+        "id": 1369910,
+        "forms": [
+          "塵"
+        ],
+        "readings": [
+          "ちり"
+        ],
+        "sourceSense": 2,
+        "masterSense": 3,
+        "chinese": [
+          "微不足道的量；极少量"
+        ],
+        "sourceNotes": "usu. as 塵ほども...ない",
+        "masterNotes": [
+          "usu. as ～ほども...ない"
+        ],
+        "sourceEnglish": [
+          [
+            "",
+            "negligible amount"
+          ],
+          [
+            "",
+            "tiny bit"
+          ]
+        ],
+        "masterEnglish": [
+          [
+            "",
+            "negligible amount"
+          ],
+          [
+            "",
+            "tiny bit"
+          ]
+        ]
+      },
+      {
+        "id": 2613080,
+        "forms": [
+          "いっその事",
+          "一層の事",
+          "一層のこと"
+        ],
+        "readings": [
+          "いっそのこと"
+        ],
+        "sourceSense": 0,
+        "masterSense": 1,
+        "chinese": [
+          "与其...不如；倒不如；索性"
+        ],
+        "sourceNotes": null,
+        "masterNotes": [
+          "more emphatic than いっそ"
+        ],
+        "sourceEnglish": [
+          [
+            "",
+            "preferably"
+          ],
+          [
+            "",
+            "rather"
+          ],
+          [
+            "",
+            "sooner"
+          ]
+        ],
+        "masterEnglish": [
+          [
+            "",
+            "preferably"
+          ],
+          [
+            "",
+            "rather"
+          ],
+          [
+            "",
+            "sooner"
+          ]
+        ]
+      },
+      {
+        "id": 1008490,
+        "forms": [],
+        "readings": [
+          "と"
+        ],
+        "sourceSense": 0,
+        "masterSense": 1,
+        "chinese": [
+          "如果；当；若"
+        ],
+        "sourceNotes": null,
+        "masterNotes": [
+          "marks hypothetical condition"
+        ],
+        "sourceEnglish": [
+          [
+            "",
+            "if"
+          ],
+          [
+            "",
+            "when"
+          ]
+        ],
+        "masterEnglish": [
+          [
+            "",
+            "if"
+          ],
+          [
+            "",
+            "when"
+          ]
+        ]
+      },
+      {
+        "id": 1344370,
+        "forms": [
+          "助",
+          "女"
+        ],
+        "readings": [
+          "すけ",
+          "スケ"
+        ],
+        "sourceSense": 1,
+        "masterSense": 2,
+        "chinese": [
+          "女人；妞儿"
+        ],
+        "sourceNotes": null,
+        "masterNotes": [
+          "occ. written 女"
+        ],
+        "sourceEnglish": [
+          [
+            "",
+            "babe"
+          ],
+          [
+            "",
+            "broad"
+          ],
+          [
+            "",
+            "chick"
+          ]
+        ],
+        "masterEnglish": [
+          [
+            "",
+            "babe"
+          ],
+          [
+            "",
+            "broad"
+          ],
+          [
+            "",
+            "chick"
+          ]
+        ]
+      },
+      {
+        "id": 1510270,
+        "forms": [
+          "蔑ろ"
+        ],
+        "readings": [
+          "ないがしろ"
+        ],
+        "sourceSense": 0,
+        "masterSense": 1,
+        "chinese": [
+          "轻视；怠慢；忽视"
+        ],
+        "sourceNotes": null,
+        "masterNotes": [
+          "oft. as ～にする"
+        ],
+        "sourceEnglish": [
+          [
+            "",
+            "(a) slight"
+          ],
+          [
+            "",
+            "disrespect"
+          ],
+          [
+            "",
+            "making light (of)"
+          ],
+          [
+            "",
+            "neglect"
+          ]
+        ],
+        "masterEnglish": [
+          [
+            "",
+            "(a) slight"
+          ],
+          [
+            "",
+            "disrespect"
+          ],
+          [
+            "",
+            "making light (of)"
+          ],
+          [
+            "",
+            "neglect"
+          ]
+        ]
+      },
+      {
+        "id": 2845577,
+        "forms": [],
+        "readings": [
+          "べーだ",
+          "べえだ",
+          "ベーだ"
+        ],
+        "sourceSense": 0,
+        "masterSense": 1,
+        "chinese": [
+          "略略略（吐舌头做鬼脸嘲弄人时说）；就不；偏不"
+        ],
+        "sourceNotes": "said when taunting sb by sticking out one's tongue",
+        "masterNotes": [
+          "said when taunting someone by sticking out one's tongue"
+        ],
+        "sourceEnglish": [
+          [
+            "",
+            "bleh"
+          ]
+        ],
+        "masterEnglish": [
+          [
+            "",
+            "bleh"
+          ]
+        ]
+      },
+      {
+        "id": 1570710,
+        "forms": [
+          "翔る",
+          "駆ける"
+        ],
+        "readings": [
+          "かける"
+        ],
+        "sourceSense": 0,
+        "masterSense": 1,
+        "chinese": [
+          "翱翔；飞翔"
+        ],
+        "sourceNotes": "usu. 翔る. 翔ける, 一段 is unorthodox.",
+        "masterNotes": [
+          "usu. 翔る"
+        ],
+        "sourceEnglish": [
+          [
+            "",
+            "to fly"
+          ],
+          [
+            "",
+            "to soar"
+          ]
+        ],
+        "masterEnglish": [
+          [
+            "",
+            "to fly"
+          ],
+          [
+            "",
+            "to soar"
+          ]
+        ]
+      },
+      {
+        "id": 2835350,
+        "forms": [
+          "ＬＤＫ"
+        ],
+        "readings": [
+          "エル・ディー・ケー",
+          "エルディーケー",
+          "エルディーケイ"
+        ],
+        "sourceSense": 0,
+        "masterSense": 1,
+        "chinese": [
+          "客厅、餐厅、厨房合一的格局；客餐厨一体"
+        ],
+        "sourceNotes": null,
+        "masterNotes": [
+          "usu. with room count, e.g. 3LDK"
+        ],
+        "sourceEnglish": [
+          [
+            "",
+            "combined living room, dining room and kitchen"
+          ]
+        ],
+        "masterEnglish": [
+          [
+            "",
+            "combined living room, dining room and kitchen"
+          ]
+        ]
+      },
+      {
+        "id": 1576870,
+        "forms": [
+          "俺",
+          "己"
+        ],
+        "readings": [
+          "おれ",
+          "オレ",
+          "おらあ",
+          "おり"
+        ],
+        "sourceSense": 0,
+        "masterSense": 1,
+        "chinese": [
+          "我；俺"
+        ],
+        "sourceNotes": "rough or arrogant",
+        "masterNotes": [
+          "informal, rough, blunt"
+        ],
+        "sourceEnglish": [
+          [
+            "",
+            "I"
+          ],
+          [
+            "",
+            "me"
+          ]
+        ],
+        "masterEnglish": [
+          [
+            "",
+            "I"
+          ],
+          [
+            "",
+            "me"
+          ]
+        ]
+      },
+      {
+        "id": 2112430,
+        "forms": [],
+        "readings": [
+          "ネイル",
+          "ネール"
+        ],
+        "sourceSense": 0,
+        "masterSense": 1,
+        "chinese": [
+          "指甲；手指甲"
+        ],
+        "sourceNotes": null,
+        "masterNotes": [
+          "esp. ref. to care, polish, fashion, etc."
+        ],
+        "sourceEnglish": [
+          [
+            "",
+            "fingernail"
+          ],
+          [
+            "",
+            "nail"
+          ]
+        ],
+        "masterEnglish": [
+          [
+            "",
+            "fingernail"
+          ],
+          [
+            "",
+            "nail"
+          ]
+        ]
+      },
+      {
+        "id": 1592250,
+        "forms": [
+          "国",
+          "邦",
+          "國",
+          "故郷",
+          "郷里"
+        ],
+        "readings": [
+          "くに"
+        ],
+        "sourceSense": 3,
+        "masterSense": 4,
+        "chinese": [
+          "故乡；家乡；本国"
+        ],
+        "sourceNotes": null,
+        "masterNotes": [
+          "occ. written 故郷 or 郷里"
+        ],
+        "sourceEnglish": [
+          [
+            "",
+            "home (i.e. hometown, home country)"
+          ]
+        ],
+        "masterEnglish": [
+          [
+            "",
+            "home (i.e. hometown, home country)"
+          ]
+        ]
+      },
+      {
+        "id": 1214560,
+        "forms": [
+          "缶詰",
+          "缶詰め",
+          "罐詰め",
+          "罐詰"
+        ],
+        "readings": [
+          "かんづめ",
+          "カンヅメ",
+          "カンズメ"
+        ],
+        "sourceSense": 1,
+        "masterSense": 2,
+        "chinese": [
+          "禁闭某人（如使其专心工作等）"
+        ],
+        "sourceNotes": "usu. 缶詰にする",
+        "masterNotes": [
+          "usu ～にする"
+        ],
+        "sourceEnglish": [
+          [
+            "",
+            "confining someone (e.g. so they can concentrate on work)"
+          ]
+        ],
+        "masterEnglish": [
+          [
+            "",
+            "confining someone (e.g. so they can concentrate on work)"
+          ]
+        ]
+      },
+      {
+        "id": 1214560,
+        "forms": [
+          "缶詰",
+          "缶詰め",
+          "罐詰め",
+          "罐詰"
+        ],
+        "readings": [
+          "かんづめ",
+          "カンヅメ",
+          "カンズメ"
+        ],
+        "sourceSense": 2,
+        "masterSense": 3,
+        "chinese": [
+          "被困在狭小空间内"
+        ],
+        "sourceNotes": "usu. 缶詰になる",
+        "masterNotes": [
+          "usu. ～になる"
+        ],
+        "sourceEnglish": [
+          [
+            "",
+            "being stuck in a confined space"
+          ]
+        ],
+        "masterEnglish": [
+          [
+            "",
+            "being stuck in a confined space"
+          ]
+        ]
+      },
+      {
+        "id": 1576900,
+        "forms": [
+          "音"
+        ],
+        "readings": [
+          "おと"
+        ],
+        "sourceSense": 2,
+        "masterSense": 3,
+        "chinese": [
+          "名声；名望"
+        ],
+        "sourceNotes": "as 音に聞く, 音に聞こえた, etc.",
+        "masterNotes": [
+          "as ～に聞く, ～に聞こえた, etc."
+        ],
+        "sourceEnglish": [
+          [
+            "",
+            "fame"
+          ]
+        ],
+        "masterEnglish": [
+          [
+            "",
+            "fame"
+          ]
+        ]
+      },
+      {
+        "id": 2104260,
+        "forms": [
+          "間を置く",
+          "間をおく"
+        ],
+        "readings": [
+          "まをおく",
+          "あいだをおく"
+        ],
+        "sourceSense": 0,
+        "masterSense": 1,
+        "chinese": [
+          "停顿；短暂中断"
+        ],
+        "sourceNotes": null,
+        "masterNotes": [
+          "usu. as 間を置いて"
+        ],
+        "sourceEnglish": [
+          [
+            "",
+            "to have a short intermission"
+          ],
+          [
+            "",
+            "to pause"
+          ]
+        ],
+        "masterEnglish": [
+          [
+            "",
+            "to have a short intermission"
+          ],
+          [
+            "",
+            "to pause"
+          ]
+        ]
+      },
+      {
+        "id": 1159130,
+        "forms": [
+          "遺言"
+        ],
+        "readings": [
+          "ゆいごん"
+        ],
+        "sourceSense": 0,
+        "masterSense": 1,
+        "chinese": [
+          "遗言；遗嘱；临终遗愿；最后的话"
+        ],
+        "sourceNotes": null,
+        "masterNotes": [
+          "read いごん in legal contexts"
+        ],
+        "sourceEnglish": [
+          [
+            "",
+            "one's dying wish"
+          ],
+          [
+            "",
+            "one's last words"
+          ],
+          [
+            "",
+            "testament"
+          ],
+          [
+            "",
+            "will"
+          ]
+        ],
+        "masterEnglish": [
+          [
+            "",
+            "one's dying wish"
+          ],
+          [
+            "",
+            "one's last words"
+          ],
+          [
+            "",
+            "testament"
+          ],
+          [
+            "",
+            "will"
+          ]
+        ]
+      },
+      {
+        "id": 1539040,
+        "forms": [
+          "優しい"
+        ],
+        "readings": [
+          "やさしい"
+        ],
+        "sourceSense": 0,
+        "masterSense": 1,
+        "chinese": [
+          "温柔；温和；温情；柔和；体贴"
+        ],
+        "sourceNotes": null,
+        "masterNotes": [
+          "often に〜"
+        ],
+        "sourceEnglish": [
+          [
+            "",
+            "affectionate"
+          ],
+          [
+            "",
+            "amiable"
+          ],
+          [
+            "",
+            "gentle"
+          ],
+          [
+            "",
+            "graceful"
+          ],
+          [
+            "",
+            "kind"
+          ],
+          [
+            "",
+            "tender"
+          ]
+        ],
+        "masterEnglish": [
+          [
+            "",
+            "affectionate"
+          ],
+          [
+            "",
+            "amiable"
+          ],
+          [
+            "",
+            "gentle"
+          ],
+          [
+            "",
+            "graceful"
+          ],
+          [
+            "",
+            "kind"
+          ],
+          [
+            "",
+            "tender"
+          ]
+        ]
+      }
+    ]
+  }
+}
