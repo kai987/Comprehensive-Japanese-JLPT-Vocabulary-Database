@@ -134,3 +134,15 @@ class PublicCatalogTests(unittest.TestCase):
             payload.seek(0)
             with tempfile.TemporaryDirectory() as temp,patch.object(ct,'MAX_ARCHIVE_BYTES',limit):
                 with self.assertRaisesRegex(ValueError,message):ct.extract_stream(payload,Path(temp))
+
+    def test_chinese_reference_seal_and_counts(self):
+        self.m.update(chineseReferenceCount=1,chineseReferenceOnlyCount=0)
+        self.write('manifest.json',self.m)
+        path=self.version+'/chinese-references.json'
+        self.write(path,[{'id':1,'references':[{'sourceSense':0,'status':'unmatched','glosses':['互；相；共；同']}]}])
+        self.assertEqual(self.seal(),self.check())
+        (self.root/pc.INVENTORY).unlink()
+        self.write(path,[{'id':1,'references':[{'sourceSense':0,'status':'identity_conflict','glosses':['wrong']}]}])
+        with self.assertRaisesRegex(ValueError,'reference sense or status'):self.seal()
+        self.write(path,[{'id':2,'references':[{'sourceSense':0,'status':'unmatched','glosses':['wrong']}]}])
+        with self.assertRaisesRegex(ValueError,'unknown entry'):self.seal()

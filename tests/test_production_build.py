@@ -106,3 +106,19 @@ class ProductionBuildTests(unittest.TestCase):
         result,out=self.build(1,'recovered',layer_cache=cache)
         self.assertEqual(result['layer_reuse'],{'master':False,'examples':True,'chinese':False})
         self.assertEqual(inv,out)
+
+    def test_unmatched_reference_preserves_aligned_fields_and_signature_inputs(self):
+        with closing(sqlite3.connect(self.tomoshi)) as db:
+            raw=json.loads(db.execute("SELECT data FROM entries WHERE id='1'").fetchone()[0])
+            raw['senses'][0]['glosses'][0]['text']='different source gloss'
+            db.execute("UPDATE entries SET data=? WHERE id='1'",(json.dumps(raw),));db.commit()
+        report,inventory=self.build(2,'references')
+        root=self.root/'references'/report['manifest']['version']
+        self.assertEqual(report['manifest']['chineseReferenceCount'],1)
+        self.assertEqual(report['manifest']['chineseReferenceOnlyCount'],1)
+        self.assertEqual(report['manifest']['chineseCount'],4)
+        refs=json.loads((root/'chinese-references.json').read_text())
+        self.assertEqual(refs,[{'id':1,'references':[{'sourceSense':0,'status':'unmatched','glosses':['词1']}]}])
+        entry=json.loads((root/'entries/1.json').read_text())[0]
+        self.assertEqual(entry['translations'],[])
+        self.assertNotIn('chineseReferences',entry)

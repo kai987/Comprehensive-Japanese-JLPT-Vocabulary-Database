@@ -79,3 +79,25 @@ test('cached browse pages preserve filters, clamp bounds and isolate catalog ver
   assert.equal(calls.filter(x=>x.includes('/kana/')).length,2);
  }finally{globalThis.fetch=prior}
 });
+
+import {displayNote} from '../src/jmdict-labels.ts';
+test('JMdict entity labels are readable without changing raw sense data',()=>{
+ assert.equal(displayNote('&form;'),'正式、郑重用语');
+ assert.equal(displayNote('&col;'),'口语');
+ assert.equal(displayNote('&unmapped;'),'JMdict 用法标记：unmapped');
+ assert.equal(displayNote('ordinary note'),'ordinary note');
+});
+test('entry references remain separate and do not alter cached base entry',async()=>{
+ const {detail}=await import('../src/catalog.ts');
+ const original=globalThis.fetch,version='f'.repeat(20),base={mode:'public' as const,version,snapshot:'a'.repeat(64),created:'2026-12-07',entries:1,sources:[],credits:{},license:'test'};
+ const row={id:1400800,forms:['相'],readings:['あい'],senses:[{id:1,notes:['&form;']}],translations:[]};
+ const refs=[{id:1400800,references:[{sourceSense:0,status:'unmatched',glosses:['互；相；共；同']}]}];
+ globalThis.fetch=async url=>new Response(JSON.stringify(String(url).includes('chinese-references.json')?refs:[row]));
+ try{
+  const result=await detail({...base,chineseReferenceCount:1},1400800);
+  assert.deepEqual(result.chineseReferences,refs[0].references);
+  assert.deepEqual(result.translations,[]);
+  assert.equal((await detail(base,1400800)).chineseReferences,undefined);
+  assert.deepEqual(result.senses,row.senses);
+ }finally{globalThis.fetch=original}
+});
