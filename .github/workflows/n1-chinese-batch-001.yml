@@ -32,22 +32,22 @@ jobs:
           fi
           python scripts/public_catalog.py check "$src" "$PRODUCER"
           mkdir -p "$RUNNER_TEMP/batch"
-          python -m scripts.chinese_supplements "$src" "$RUNNER_TEMP/batch/queue.json" --level N1 --limit 201
+          python -m scripts.chinese_supplements "$src" "$RUNNER_TEMP/batch/queue.json" --level N1 --limit 1000
           python - <<'PY'
           import json,os
           from pathlib import Path
           root=Path(os.environ['RUNNER_TEMP'])/'batch'
           q=json.loads((root/'queue.json').read_text())
           seed={(r['id'],r['source']['sense']['id']) for r in json.loads(Path('scripts/chinese-supplements.json').read_text())}
-          selected=[r for r in q['queue'] if (r['id'],r['source']['sense']['id']) not in seed][:200]
-          assert len(selected)==200
+          selected=[r for r in q['queue'] if (r['id'],r['source']['sense']['id']) not in seed][200:]
+          assert len(selected)==70
           (root/'selected.json').write_text(json.dumps(selected,ensure_ascii=False,indent=2)+'\n')
           for i,r in enumerate(selected,1):
               print('BATCH_SOURCE',i,json.dumps(r,ensure_ascii=False,separators=(',',':')))
           PY
       - uses: actions/upload-artifact@v4
         with:
-          name: n1-batch-001-exact-sources
+          name: n1-batch-002-exact-sources
           path: ${{ runner.temp }}/batch
           retention-days: 30
           if-no-files-found: error
