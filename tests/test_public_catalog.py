@@ -146,3 +146,22 @@ class PublicCatalogTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'reference sense or status'):self.seal()
         self.write(path,[{'id':2,'references':[{'sourceSense':0,'status':'unmatched','glosses':['wrong']}]}])
         with self.assertRaisesRegex(ValueError,'unknown entry'):self.seal()
+
+    def test_chinese_candidate_target_and_count(self):
+        self.m.update(chineseReferenceCount=1,chineseReferenceOnlyCount=0,chineseCandidateCount=1)
+        self.write('manifest.json',self.m)
+        entry=self.version+'/entries/1.json'
+        rows=pc.read_json(self.root/entry)
+        rows[0]['senses']=[{'id':1,'pos':[],'restrictions':[],'glosses':[{'lang':'eng','text':'a'},{'lang':'eng','text':'b'}]}]
+        self.write(entry,rows)
+        path=self.version+'/chinese-references.json'
+        candidate={'sense':1,'method':'overlap_review','sharedGlosses':['a','b']}
+        refs=[{'id':1,'references':[{'sourceSense':0,'status':'unmatched','glosses':['参考'],'candidate':candidate}]}]
+        self.write(path,refs)
+        self.assertEqual(self.seal(),self.check())
+        (self.root/pc.INVENTORY).unlink()
+        candidate['sense']=2;self.write(path,refs)
+        with self.assertRaisesRegex(ValueError,'candidate targets'):self.seal()
+        candidate['sense']=1;self.write(path,refs)
+        rows[0]['senses'][0]['restrictions']=['reading'];self.write(entry,rows)
+        with self.assertRaisesRegex(ValueError,'candidate targets'):self.seal()

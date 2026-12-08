@@ -2,7 +2,7 @@ name: Production dictionary build equivalence
 on:
   pull_request:
     branches: [main]
-    paths: ['scripts/vocab.py','scripts/chinese.py','scripts/chinese_references.py','scripts/catalog.py','scripts/catalog_common.py','scripts/catalog_export.py','scripts/public_tomoshi.py','scripts/catalog_local.py','scripts/examples.py','scripts/kana_index.py','scripts/pos_index.py','scripts/json_shards.py','scripts/public_catalog.py','scripts/production_build.py','scripts/layer_cache.py','scripts/prepare_public_inputs.sh','scripts/build_public_catalog.sh','benchmarks/data-build-performance.py','.github/workflows/data-build-performance.yml']
+    paths: ['scripts/vocab.py','scripts/chinese.py','scripts/chinese_references.py','scripts/chinese_sense_match.py','scripts/catalog.py','scripts/catalog_common.py','scripts/catalog_export.py','scripts/public_tomoshi.py','scripts/catalog_local.py','scripts/examples.py','scripts/kana_index.py','scripts/pos_index.py','scripts/json_shards.py','scripts/public_catalog.py','scripts/production_build.py','scripts/layer_cache.py','scripts/prepare_public_inputs.sh','scripts/build_public_catalog.sh','benchmarks/data-build-performance.py','.github/workflows/data-build-performance.yml']
   workflow_dispatch:
   workflow_call:
 permissions:
@@ -20,7 +20,7 @@ jobs:
           persist-credentials: false
       - uses: actions/checkout@v4
         with:
-          ref: c1f6c83ff3053acc64415ff987298bfb8c009cf2
+          ref: 4b81d09ac07e4d07bcedb8854452d2f4e6f7cb42
           path: baseline
           sparse-checkout: |
             scripts

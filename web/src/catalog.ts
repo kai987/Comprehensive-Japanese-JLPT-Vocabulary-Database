@@ -1,10 +1,10 @@
 import {createAsyncLru} from './cache.ts';
 import {openPublicManifest,readVerifiedShard} from './public-integrity.ts';
-export type Manifest={mode:'local'|'public';kanaIndex?:boolean;kanaCounts?:Record<string,number>;posIndex?:boolean;posCounts?:Record<string,number>;snapshot:string;created:string;version?:string;integrityHash?:string;entries:number;levelCount?:number;chineseCount?:number;chineseReferenceCount?:number;chineseReferenceOnlyCount?:number;exampleCount?:number;sources:string[];credits:Record<string,string>;license:string;modifications?:string};
+export type Manifest={mode:'local'|'public';kanaIndex?:boolean;kanaCounts?:Record<string,number>;posIndex?:boolean;posCounts?:Record<string,number>;snapshot:string;created:string;version?:string;integrityHash?:string;entries:number;levelCount?:number;chineseCount?:number;chineseReferenceCount?:number;chineseReferenceOnlyCount?:number;chineseCandidateCount?:number;exampleCount?:number;sources:string[];credits:Record<string,string>;license:string;modifications?:string};
 export type Hit={id:number;form:string;reading:string;tier?:string;score?:number};
 export type IndexRow=[string,number,string,string,string,string];
 export type Sense={id:number;glosses:{lang:string;text:string;kind:string|null}[];pos:string[];restrictions:{type:string;value:string}[];notes:string[]};
-export type ChineseReference={sourceSense:number;status:'unmatched'|'ambiguous'|'restricted_review';glosses:string[]};
+export type ChineseReference={sourceSense:number;status:'unmatched'|'ambiguous'|'restricted_review';glosses:string[];candidate?:{sense:number;method:'normalized_equal'|'overlap_review';sharedGlosses:string[]}};
 export type Entry={chineseReferences?:ChineseReference[];id:number;forms:string[];readings:string[];pairs?:{form:string;reading:string}[];senses:Sense[];levels?:{source:string;level:string}[];translations?:{master_sense:number;glosses:{text:string}[];review_status:string}[];examples?:{sense:number;source_type:string;source_id:string;ja:string;en:string;target:string}[];notes?:{id:number;source_table:string;source_key:string;locale:string;data:unknown;review_status:string}[];frequencies?:Record<string,{lemma:string;reading:string;pos:string;rank:number;frequency:number;pmw:number}[]>;priority?:{tier:string;score:number;features:unknown};examEvidence?:{word_id:string;lemma:string;session:string;role:string;evidence_class:string;review_status:string;candidates:number}[]};
 export function norm(s:string){return s.trim().normalize('NFKC').replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-96))}
 /** SQLite sorts UTF-8 text by Unicode code point, not JavaScript UTF-16 units. */
@@ -69,6 +69,10 @@ async function chineseReferences(m:Manifest){
   const refs=new Map<number,ChineseReference[]>();
   for(const row of rows){
    if(!Number.isSafeInteger(row.id)||row.id<=0||refs.has(row.id)||!Array.isArray(row.references)||!row.references.length||row.references.some(r=>!Number.isSafeInteger(r.sourceSense)||r.sourceSense<0||!['unmatched','ambiguous','restricted_review'].includes(r.status)||!Array.isArray(r.glosses)||!r.glosses.length||r.glosses.some(g=>typeof g!=='string'||!g.trim())))throw new Error('中文参考释义格式无效');
+   for(const r of row.references){
+    const p=r.candidate;
+    if(p!==undefined&&(r.status!=='unmatched'||!p||!Number.isSafeInteger(p.sense)||p.sense<=0||!['normalized_equal','overlap_review'].includes(p.method)||!Array.isArray(p.sharedGlosses)||p.sharedGlosses.length<(p.method==='overlap_review'?2:1)||p.sharedGlosses.some(g=>typeof g!=='string'||!g.trim())))throw new Error('中文候选义项格式无效');
+   }
    refs.set(row.id,row.references);
   }
   if(refs.size!==m.chineseReferenceCount)throw new Error('中文参考释义数量不一致');

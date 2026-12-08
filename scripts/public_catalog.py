@@ -56,6 +56,8 @@ def manifest(root,today=None):
     if 'chineseReferenceCount' in m or 'chineseReferenceOnlyCount' in m:
         count,only=m.get('chineseReferenceCount'),m.get('chineseReferenceOnlyCount')
         require(natural(count) and natural(only) and 0<=only<=count<=m['entries'] and m['chineseCount']+only<=m['entries'],'invalid Chinese reference counts')
+    if 'chineseCandidateCount' in m:
+        require('chineseReferenceCount' in m and natural(m['chineseCandidateCount']),'invalid Chinese candidate count')
     require(m.get('kanaIndex') is True,'kana index missing')
     counts=m.get('kanaCounts')
     require(isinstance(counts,dict) and set(counts)==set(GROUPS),'invalid kana groups')
@@ -119,7 +121,7 @@ def file_inventory(root,m,*,workers=1):
     require(total<=MAX_BYTES,'public catalog exceeds size budget')
     return files
 
-def validate_entry_chunk(root,rels,reference_ids=frozenset()):
+def validate_entry_chunk(root,rels,reference_ids=frozenset(),candidate_targets=None):
     """Validate independent entry buckets; return only IDs, POS and counts."""
     entries={};tagged=chinese=examples=reference_only=0
     for rel in rels:
@@ -131,6 +133,10 @@ def validate_entry_chunk(root,rels,reference_ids=frozenset()):
             require(natural(eid) and eid>0 and eid%1024==bucket and eid not in entries,'invalid/duplicate entry ID')
             for k in ('forms','readings','pairs','senses'):
                 require(isinstance(r.get(k),list),f'missing entry field: {k}')
+            if candidate_targets and eid in candidate_targets:
+                eligible={s['id'] for s in r['senses'] if not s.get('restrictions') and any(g.get('lang')=='eng' for g in s.get('glosses',[]))}
+                reserved={t.get('master_sense') for t in r.get('translations',[])}
+                require(candidate_targets[eid]<=(eligible-reserved),'Chinese candidate targets missing, restricted or already aligned sense')
             entries[eid]=entry_groups(r)
             tagged+=bool(r.get('levels'));chinese+=bool(r.get('translations'));examples+=bool(r.get('examples'))
             reference_only+=eid in reference_ids and not r.get('translations')
@@ -139,21 +145,24 @@ def validate_entry_chunk(root,rels,reference_ids=frozenset()):
 def validate_rows(root,m,files,*,workers=1):
     workers=checked_workers(workers)
     version=m['version']
-    reference_ids=frozenset(validate_references(read_json(root/version/REFERENCE_FILE))) if 'chineseReferenceCount' in m else frozenset()
+    references=read_json(root/version/REFERENCE_FILE) if 'chineseReferenceCount' in m else []
+    reference_ids=frozenset(validate_references(references))
+    candidate_targets={row['id']:{ref['candidate']['sense'] for ref in row['references'] if 'candidate' in ref} for row in references if any('candidate' in ref for ref in row['references'])}
+    require(sum(map(len,candidate_targets.values()))==m.get('chineseCandidateCount',0),'Chinese candidate count mismatch')
     require(len(reference_ids)==m.get('chineseReferenceCount',0),'Chinese reference count mismatch')
     rels=[rel for rel in files if rel.startswith(version+'/entries/')]
     if workers==2 and len(rels)>=2:
         # A spawned interpreter receives paths only and independently parses
         # each original JSON shard. Never reuse exporter metadata as evidence.
         with ProcessPoolExecutor(max_workers=1,mp_context=multiprocessing.get_context('spawn')) as pool:
-            future=pool.submit(validate_entry_chunk,root,rels[1::2],reference_ids)
-            entries,counts=validate_entry_chunk(root,rels[::2],reference_ids)
+            future=pool.submit(validate_entry_chunk,root,rels[1::2],reference_ids,candidate_targets)
+            entries,counts=validate_entry_chunk(root,rels[::2],reference_ids,candidate_targets)
             other,other_counts=future.result()
         require(entries.keys().isdisjoint(other.keys()),'invalid/duplicate entry ID')
         entries.update(other);del other
         counts=tuple(a+b for a,b in zip(counts,other_counts))
     else:
-        entries,counts=validate_entry_chunk(root,rels,reference_ids)
+        entries,counts=validate_entry_chunk(root,rels,reference_ids,candidate_targets)
     require(len(entries)==m['entries'],'entry count mismatch')
     require(counts==(m['levelCount'],m['chineseCount'],m['exampleCount'],m.get('chineseReferenceOnlyCount',0)),'entry feature count mismatch')
     require(reference_ids<=entries.keys(),'Chinese reference contains unknown entry')

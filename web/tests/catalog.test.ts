@@ -91,7 +91,7 @@ test('entry references remain separate and do not alter cached base entry',async
  const {detail}=await import('../src/catalog.ts');
  const original=globalThis.fetch,version='f'.repeat(20),base={mode:'public' as const,version,snapshot:'a'.repeat(64),created:'2026-12-07',entries:1,sources:[],credits:{},license:'test'};
  const row={id:1400800,forms:['相'],readings:['あい'],senses:[{id:1,notes:['&form;']}],translations:[]};
- const refs=[{id:1400800,references:[{sourceSense:0,status:'unmatched',glosses:['互；相；共；同']}]}];
+ const refs=[{id:1400800,references:[{sourceSense:0,status:'unmatched',glosses:['互；相；共；同'],candidate:{sense:1,method:'overlap_review',sharedGlosses:['mutually','together']}}]}];
  globalThis.fetch=async url=>new Response(JSON.stringify(String(url).includes('chinese-references.json')?refs:[row]));
  try{
   const result=await detail({...base,chineseReferenceCount:1},1400800);

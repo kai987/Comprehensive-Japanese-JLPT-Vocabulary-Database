@@ -4,7 +4,7 @@ All logical SQLite rows, schemas, status summaries and public shard bytes must m
 import argparse, hashlib, json, resource, shutil, statistics, subprocess, sys, time
 from pathlib import Path
 
-BASELINE='c1f6c83ff3053acc64415ff987298bfb8c009cf2'
+BASELINE='4b81d09ac07e4d07bcedb8854452d2f4e6f7cb42'
 SOURCE_SHA='18bcfffb78a3d3d00b2d54280aa9569bceb712dd251e4cf1b0214f03c392df66'
 EXAMPLES_SHA='0c27a0f4e78d48dc5951664859caf95e7ed8ac51f764497b86305f94e0d89d20'
 ENTRIES=219427
@@ -62,13 +62,24 @@ def single(repo,source,tomoshi,work,producer,layer_cache=None):
         manifest=report['manifest']
         if expected_references is not None:
             actual=json.loads((output/manifest['version']/'chinese-references.json').read_text())
-            if actual!=expected_references or manifest['chineseReferenceCount']!=len(actual) or manifest['chineseReferenceOnlyCount']!=reference_only:
+            stripped=[{'id':row['id'],'references':[{k:v for k,v in ref.items() if k!='candidate'} for ref in row['references']]} for row in actual]
+            if stripped!=expected_references or manifest['chineseReferenceCount']!=len(actual) or manifest['chineseReferenceOnlyCount']!=reference_only:
                 raise ValueError('Chinese reference source/count mismatch')
             example=next((r for r in actual if r['id']==1400800),None)
             if example is None or not any('互；相；共；同' in r['glosses'] for r in example['references']):
                 raise ValueError('expected 相 reference absent')
             evidence['chinese_references']={'count':len(actual),'reference_only':reference_only,
-                 'sha256':hashlib.sha256(encode(actual)).hexdigest(),'sample':example}
+                 'sha256':hashlib.sha256(encode(stripped)).hexdigest(),'sample':next(r for r in stripped if r['id']==1400800)}
+            if 'chineseCandidateCount' in manifest:
+                candidates=[(row['id'],ref['sourceSense'],ref['candidate']) for row in actual for ref in row['references'] if 'candidate' in ref]
+                # The independently run frozen-source audit found 174 proposals
+                # across 168 entries; none were automatically aligned.
+                if len(candidates)!=manifest['chineseCandidateCount'] or len(candidates)!=174 or len({r[0] for r in candidates})!=168:
+                    raise ValueError('candidate count differs from frozen independent audit')
+                sample=next((p for eid,i,p in candidates if eid==1400800 and i==0),None)
+                if sample!={'sense':1,'method':'overlap_review','sharedGlosses':['mutually','together']}:
+                    raise ValueError('相 candidate differs from audit')
+                evidence['chinese_candidates']={'count':len(candidates),'entries':len({r[0] for r in candidates}),'sha256':hashlib.sha256(encode(candidates)).hexdigest(),'sample':sample}
         checks=[]
         for _ in range(3):
             t=time.perf_counter()
@@ -164,12 +175,16 @@ def main():
     def core(e):
         result=dict(e);manifest=dict(result['public_manifest']);version=manifest['version']
         result['public_files']={k.removeprefix(version+'/'):v for k,v in result['public_files'].items() if k not in ('manifest.json',version+'/chinese-references.json')}
-        for k in ('version','bytes','chineseReferenceCount','chineseReferenceOnlyCount'):manifest.pop(k,None)
+        for k in ('version','bytes','chineseReferenceCount','chineseReferenceOnlyCount','chineseCandidateCount'):manifest.pop(k,None)
         result['public_manifest']=manifest
         result.pop('chinese_references',None)
+        result.pop('chinese_candidates',None)
         return result
     extension='chinese_references' not in reference and 'chinese_references' in candidate
-    left,right=(core(reference),core(candidate)) if extension else (reference,candidate)
+    candidate_extension='chinese_candidates' not in reference and 'chinese_candidates' in candidate
+    left,right=(core(reference),core(candidate)) if extension or candidate_extension else (reference,candidate)
+    if candidate_extension and reference.get('chinese_references')!=candidate.get('chinese_references'):
+        raise ValueError('existing reference glosses changed')
     different=[k for k in left.keys()|right.keys() if left.get(k)!=right.get(k)]
     equivalent=not different and results['baseline']['sqlite_source_id']==results['candidate']['sqlite_source_id']
     changes={k:round(100*(results['baseline']['phase_seconds'][k]-results['candidate']['phase_seconds'][k])/results['baseline']['phase_seconds'][k],2)
@@ -177,7 +192,7 @@ def main():
     report={'scope':'one paired full production cold build on the same runner, identical source archives; network and CI deployment excluded; candidate uses actual parallel production entry point',
             'baseline_commit':BASELINE,'source_sha256':SOURCE_SHA,'examples_sha256':EXAMPLES_SHA,
             'python':sys.version,'equivalent':equivalent,'different':different,'runs':results,'reduction_percent':changes,
-            'public_file_count':len(reference['public_files']),'candidate_public_file_count':len(candidate['public_files']),'reference_extension':candidate.get('chinese_references'),'comparison_scope':'existing entry/index bytes and DB fingerprints unchanged; intentional reference extension independently verified' if extension else 'exact full public and DB equality','master':reference['master'],'examples':reference['examples'],
+            'public_file_count':len(reference['public_files']),'candidate_public_file_count':len(candidate['public_files']),'reference_extension':candidate.get('chinese_references'),'candidate_extension':candidate.get('chinese_candidates'),'comparison_scope':'existing entry/index bytes and DB fingerprints unchanged; intentional reference extension independently verified' if extension or candidate_extension else 'exact full public and DB equality','master':reference['master'],'examples':reference['examples'],
             'chinese_sidecar':reference['chinese_sidecar'],'translation_statuses':reference['translation_statuses'],'note_statuses':reference['note_statuses']}
     if (a.candidate/'scripts'/'layer_cache.py').is_file() and equivalent:
         layers=(a.work/'layers').resolve()
