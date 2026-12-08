@@ -1,0 +1,1669 @@
+{
+  "schema": 1,
+  "repository": "kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database",
+  "completed_at_jst": "2026-12-08 22:35:18 JST",
+  "tested_head": "c82a7a291ceff950816521dcb9a7b5bb7999b307",
+  "tested_tree": "1338f2ec70050b5ecacce5cf0a0f9c3dcba3c7ae",
+  "deployed_commit": "ed049f168323596cbcc95435b345fcd33bef5270",
+  "checks": [
+    {
+      "id": 48049962959,
+      "name": "Production dictionary build equivalence",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 30,
+      "jobs_url": "https://api.github.com/repos/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/48049962959/jobs",
+      "logs_url": "https://api.github.com/repos/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/48049962959/logs",
+      "workflow_id": 444257335
+    },
+    {
+      "id": 48049963201,
+      "name": "Verified catalog transport integration",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 15,
+      "jobs_url": "https://api.github.com/repos/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/48049963201/jobs",
+      "logs_url": "https://api.github.com/repos/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/48049963201/logs",
+      "workflow_id": 444490092
+    },
+    {
+      "id": 48049962859,
+      "name": "Public vocabulary Pages",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 60,
+      "jobs_url": "https://api.github.com/repos/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/48049962859/jobs",
+      "logs_url": "https://api.github.com/repos/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/48049962859/logs",
+      "workflow_id": 443715852
+    },
+    {
+      "id": 48049962893,
+      "name": "Vocabulary web CI",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 84,
+      "jobs_url": "https://api.github.com/repos/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/48049962893/jobs",
+      "logs_url": "https://api.github.com/repos/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/48049962893/logs",
+      "workflow_id": 443715474
+    },
+    {
+      "id": 48049962904,
+      "name": "Vocabulary infrastructure CI",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 122,
+      "jobs_url": "https://api.github.com/repos/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/48049962904/jobs",
+      "logs_url": "https://api.github.com/repos/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/48049962904/logs",
+      "workflow_id": 443636708
+    },
+    {
+      "id": 48049962857,
+      "name": "SDK performance and historical equivalence",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 34,
+      "jobs_url": "https://api.github.com/repos/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/48049962857/jobs",
+      "logs_url": "https://api.github.com/repos/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/48049962857/logs",
+      "workflow_id": 444184035
+    },
+    {
+      "id": 48049962921,
+      "name": "Cross-project vocabulary registry",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 25,
+      "jobs_url": "https://api.github.com/repos/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/48049962921/jobs",
+      "logs_url": "https://api.github.com/repos/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/48049962921/logs",
+      "workflow_id": 443812284
+    },
+    {
+      "id": 48049962865,
+      "name": "Catalog memory and browser performance",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 31,
+      "jobs_url": "https://api.github.com/repos/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/48049962865/jobs",
+      "logs_url": "https://api.github.com/repos/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/48049962865/logs",
+      "workflow_id": 444223359
+    }
+  ],
+  "test_counts": {
+    "python": {
+      "count": 219,
+      "matrix_versions": [
+        "3.10",
+        "3.12"
+      ],
+      "python312_job": 147420848288
+    },
+    "web": {
+      "count": 84,
+      "job": 147420848100
+    },
+    "cross_project": {
+      "count": 10,
+      "job": 147420847947
+    }
+  },
+  "final_ci": {
+    "head": "c82a7a291ceff950816521dcb9a7b5bb7999b307",
+    "run_id": 48049962959,
+    "job_id": 147420848636,
+    "workflow_conclusion": "success",
+    "workflow_url": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/48049962959",
+    "artifact": {
+      "artifact_id": 16163971454,
+      "run_id": 48049962959,
+      "head": "c82a7a291ceff950816521dcb9a7b5bb7999b307",
+      "bytes": 6524417,
+      "sha256": "af091aca8efc31e44f695285e27fe2e516b12d4ffacd12dcd7247b714f211c63",
+      "github_digest_matches": true,
+      "members": 35
+    },
+    "producer": "3f97f3d9c583dcd1010d2f3fcbe63c07bb77152655b6c685166b3ca852eef190",
+    "catalog": {
+      "version": "429f0f9cad75d2add685",
+      "snapshot": "18bcfffb78a3d3d00b2d54280aa9569bceb712dd251e4cf1b0214f03c392df66",
+      "entries": 219427,
+      "files": 2780,
+      "manifest": {
+        "bytes": 2029,
+        "sha256": "dfb8cf969af9add0087122143115bc3c71222ed16aff8e5379e258b3b1ce131e"
+      },
+      "inventory": {
+        "bytes": 380652,
+        "sha256": "cee80324d2a2216f1b95518fb920f9fe17836e823e603e7910dbdbd8b7b8b8c5"
+      }
+    },
+    "full_build_equivalent": true,
+    "different": [],
+    "full_build_evidence_file_sha256": "0ebf42497a9b3a43daa6554727d93f8703885418fa24a1c3fc22ede5b9eff2a2",
+    "exact_candidate_cache_evidence_sha256": "13fb16b43848e53088fc195d64feb09e555fe2b951a53628cf160392ae81e3e0",
+    "inventory_reconstructed_and_browser_sha_equal": true,
+    "source_lock": {
+      "kind": "historical-regression",
+      "created": "2026-12-07",
+      "source_lock_sha256": "e9d7a9dac4beb9cc205f965ef41238b0d4bc42e027c3ecd32839f81e607b10b3",
+      "sources": {
+        "JMdict_NG.gz": {
+          "sha256": "18bcfffb78a3d3d00b2d54280aa9569bceb712dd251e4cf1b0214f03c392df66",
+          "bytes": 22745874
+        },
+        "JMdict_e_NG_examp.gz": {
+          "sha256": "0c27a0f4e78d48dc5951664859caf95e7ed8ac51f764497b86305f94e0d89d20",
+          "bytes": 13782081
+        }
+      }
+    },
+    "correctness": {
+      "corrections_applied": 379,
+      "supplements": 271,
+      "reference_entries": 2503,
+      "candidates": 1869,
+      "vs_v2": {
+        "retained": 1841,
+        "added": 28,
+        "removed": 0,
+        "retargeted": 0,
+        "evidence_changed": 0,
+        "new_target_conflicts": 0
+      },
+      "paging": {
+        "combinations": 5184,
+        "indexed_rows": 1003709,
+        "chinese_buckets": 64,
+        "file_count": 1427,
+        "bytes": 49879880,
+        "files_sha256": "2bbe8d4267ea8119923d92a01631fbed90e175b044960a252e1ad549f66d4431"
+      }
+    },
+    "build_scenarios": [
+      {
+        "group": "runs",
+        "name": "baseline",
+        "phase_seconds": {
+          "master_build": 15.92,
+          "examples_build": 5.999,
+          "tomoshi_total": 10.95,
+          "examples_and_tomoshi_wall": 11.049,
+          "public_export_excluding_tomoshi": 11.043,
+          "seal": 3.21,
+          "cold_build_total": 41.223,
+          "cache_check_median": 0.196
+        },
+        "layer_reuse": {
+          "master": false,
+          "examples": false,
+          "chinese": false
+        },
+        "export_cache_reuse": null
+      },
+      {
+        "group": "runs",
+        "name": "candidate",
+        "phase_seconds": {
+          "master_build": 15.368,
+          "examples_build": 6.047,
+          "tomoshi_total": 11.115,
+          "examples_and_tomoshi_wall": 11.217,
+          "public_export_excluding_tomoshi": 11.747,
+          "seal": 5.34,
+          "cold_build_total": 43.672,
+          "cache_check_median": 0.305
+        },
+        "layer_reuse": {
+          "master": false,
+          "examples": false,
+          "chinese": false
+        },
+        "export_cache_reuse": false
+      },
+      {
+        "group": "layer_cache_scenarios",
+        "name": "seed",
+        "phase_seconds": {
+          "master_build": 15.838,
+          "examples_build": 6.077,
+          "tomoshi_total": 11.857,
+          "examples_and_tomoshi_wall": 11.959,
+          "public_export_excluding_tomoshi": 11.613,
+          "seal": 5.353,
+          "cold_build_total": 45.237,
+          "cache_check_median": 0.304
+        },
+        "layer_reuse": {
+          "master": false,
+          "examples": false,
+          "chinese": false
+        },
+        "export_cache_reuse": false
+      },
+      {
+        "group": "layer_cache_scenarios",
+        "name": "warm",
+        "phase_seconds": {
+          "master_build": 2.547,
+          "examples_build": 0.12,
+          "tomoshi_total": 0.685,
+          "examples_and_tomoshi_wall": 0.791,
+          "public_export_excluding_tomoshi": 11.63,
+          "seal": 5.455,
+          "cold_build_total": 20.896,
+          "cache_check_median": 0.303
+        },
+        "layer_reuse": {
+          "master": true,
+          "examples": true,
+          "chinese": true
+        },
+        "export_cache_reuse": false
+      },
+      {
+        "group": "layer_cache_scenarios",
+        "name": "partial",
+        "phase_seconds": {
+          "master_build": 2.543,
+          "examples_build": 6.041,
+          "tomoshi_total": 0.687,
+          "examples_and_tomoshi_wall": 6.062,
+          "public_export_excluding_tomoshi": 11.753,
+          "seal": 5.446,
+          "cold_build_total": 26.274,
+          "cache_check_median": 0.305
+        },
+        "layer_reuse": {
+          "master": true,
+          "examples": false,
+          "chinese": true
+        },
+        "export_cache_reuse": false
+      },
+      {
+        "group": "export_cache_scenarios",
+        "name": "seed",
+        "phase_seconds": {
+          "master_build": 2.548,
+          "examples_build": 0.125,
+          "tomoshi_total": 0.682,
+          "examples_and_tomoshi_wall": 0.793,
+          "public_export_excluding_tomoshi": 11.56,
+          "seal": 5.43,
+          "export_cache_save": 0.796,
+          "cold_build_total": 22.078,
+          "cache_check_median": 0.305
+        },
+        "layer_reuse": {
+          "master": true,
+          "examples": true,
+          "chinese": true
+        },
+        "export_cache_reuse": false,
+        "actual_evidence_sha256": "13fb16b43848e53088fc195d64feb09e555fe2b951a53628cf160392ae81e3e0",
+        "exact_evidence_matches_uncached": true
+      },
+      {
+        "group": "export_cache_scenarios",
+        "name": "warm",
+        "phase_seconds": {
+          "master_build": 2.547,
+          "examples_build": 0.12,
+          "tomoshi_total": 0.684,
+          "examples_and_tomoshi_wall": 0.779,
+          "public_export_excluding_tomoshi": 1.755,
+          "seal": 5.404,
+          "cold_build_total": 11.439,
+          "cache_check_median": 0.3
+        },
+        "layer_reuse": {
+          "master": true,
+          "examples": true,
+          "chinese": true
+        },
+        "export_cache_reuse": true,
+        "actual_evidence_sha256": "13fb16b43848e53088fc195d64feb09e555fe2b951a53628cf160392ae81e3e0",
+        "exact_evidence_matches_uncached": true
+      },
+      {
+        "group": "export_cache_scenarios",
+        "name": "missing",
+        "phase_seconds": {
+          "master_build": 2.557,
+          "examples_build": 0.121,
+          "tomoshi_total": 0.683,
+          "examples_and_tomoshi_wall": 0.778,
+          "public_export_excluding_tomoshi": 11.668,
+          "seal": 5.373,
+          "export_cache_save": 0.835,
+          "cold_build_total": 22.167,
+          "cache_check_median": 0.309
+        },
+        "layer_reuse": {
+          "master": true,
+          "examples": true,
+          "chinese": true
+        },
+        "export_cache_reuse": false,
+        "actual_evidence_sha256": "13fb16b43848e53088fc195d64feb09e555fe2b951a53628cf160392ae81e3e0",
+        "exact_evidence_matches_uncached": true
+      },
+      {
+        "group": "export_cache_scenarios",
+        "name": "corrupt",
+        "phase_seconds": {
+          "master_build": 2.533,
+          "examples_build": 0.12,
+          "tomoshi_total": 0.683,
+          "examples_and_tomoshi_wall": 0.778,
+          "public_export_excluding_tomoshi": 11.648,
+          "seal": 5.395,
+          "export_cache_save": 0.837,
+          "cold_build_total": 22.144,
+          "cache_check_median": 0.302
+        },
+        "layer_reuse": {
+          "master": true,
+          "examples": true,
+          "chinese": true
+        },
+        "export_cache_reuse": false,
+        "actual_evidence_sha256": "13fb16b43848e53088fc195d64feb09e555fe2b951a53628cf160392ae81e3e0",
+        "exact_evidence_matches_uncached": true
+      }
+    ],
+    "json_cache_bytes": 400955480,
+    "json_warm_vs_db_warm_reduction_percent": {
+      "cold_build_total": 45.26,
+      "public_export_excluding_tomoshi": 84.91
+    },
+    "cache_scope": "same verified warm database layers; stable JSON restore uses checked copies; dynamic Chinese output and full seal rerun; cold seed includes verified cache saving; missing and corrupt core files rebuild independently; Actions upload/download excluded",
+    "actual_browser_results": [
+      {
+        "name": "default-n1-a",
+        "uiReadyMs": 179.47,
+        "requests": 3,
+        "inventoryRequests": 1,
+        "decodedBytes": 392009,
+        "dataOnlyBytes": 9328,
+        "legacyCapabilityDisabledModelBytes": 613465,
+        "byteReductionAgainstModelPercent": 36.1,
+        "evidence": {
+          "total": 99,
+          "firstPageRows": 60,
+          "firstRow": {
+            "form": "吁",
+            "reading": "あ〜"
+          },
+          "lastRow": {
+            "form": "油画",
+            "reading": "あぶらえ"
+          },
+          "legacyDisplayOrderEqual": true,
+          "level": "N1",
+          "kana": "あ"
+        },
+        "pageErrors": []
+      },
+      {
+        "name": "n1-all",
+        "uiReadyMs": 143.89,
+        "requests": 4,
+        "inventoryRequests": 1,
+        "decodedBytes": 461346,
+        "dataOnlyBytes": 78665,
+        "legacyCapabilityDisabledModelBytes": 11067093,
+        "byteReductionAgainstModelPercent": 95.83,
+        "evidence": {
+          "total": 3054,
+          "firstPageRows": 60,
+          "firstRow": {
+            "form": "吁",
+            "reading": "あ〜"
+          },
+          "lastRow": {
+            "form": "油画",
+            "reading": "あぶらえ"
+          },
+          "legacyDisplayOrderEqual": true,
+          "level": "N1",
+          "kana": "all"
+        },
+        "pageErrors": []
+      },
+      {
+        "name": "all-all",
+        "uiReadyMs": 146.86,
+        "requests": 4,
+        "inventoryRequests": 1,
+        "decodedBytes": 524285,
+        "dataOnlyBytes": 141604,
+        "legacyCapabilityDisabledModelBytes": 11067093,
+        "byteReductionAgainstModelPercent": 95.26,
+        "evidence": {
+          "total": 219427,
+          "firstPageRows": 60,
+          "firstRow": {
+            "form": "亜",
+            "reading": "あ"
+          },
+          "lastRow": {
+            "form": "アイアンストーン",
+            "reading": "アイアンストーン"
+          },
+          "legacyDisplayOrderEqual": true,
+          "level": "",
+          "kana": "all"
+        },
+        "pageErrors": []
+      },
+      {
+        "name": "detail-supplement",
+        "uiReadyMs": 236.91,
+        "requests": 6,
+        "inventoryRequests": 1,
+        "decodedBytes": 855604,
+        "dataOnlyBytes": 472923,
+        "legacyCapabilityDisabledModelBytes": 1503591,
+        "byteReductionAgainstModelPercent": 43.1,
+        "evidence": {
+          "entry": 1400800,
+          "bucket": 32,
+          "kind": "supplement",
+          "originalSensesCompared": 2,
+          "originalGlossesExact": true,
+          "chineseTextAndReviewLabelsPreserved": true
+        },
+        "pageErrors": []
+      },
+      {
+        "name": "detail-revised",
+        "uiReadyMs": 260.15,
+        "requests": 6,
+        "inventoryRequests": 1,
+        "decodedBytes": 906799,
+        "dataOnlyBytes": 524118,
+        "legacyCapabilityDisabledModelBytes": 1550655,
+        "byteReductionAgainstModelPercent": 41.52,
+        "evidence": {
+          "entry": 1325680,
+          "bucket": 48,
+          "kind": "revised",
+          "originalSensesCompared": 2,
+          "originalGlossesExact": true,
+          "chineseTextAndReviewLabelsPreserved": true
+        },
+        "pageErrors": []
+      },
+      {
+        "name": "detail-candidate",
+        "uiReadyMs": 179.48,
+        "requests": 6,
+        "inventoryRequests": 1,
+        "decodedBytes": 867052,
+        "dataOnlyBytes": 484371,
+        "legacyCapabilityDisabledModelBytes": 1513827,
+        "byteReductionAgainstModelPercent": 42.72,
+        "evidence": {
+          "entry": 1143850,
+          "bucket": 42,
+          "kind": "candidate",
+          "originalSensesCompared": 1,
+          "originalGlossesExact": true,
+          "chineseTextAndReviewLabelsPreserved": true
+        },
+        "pageErrors": []
+      }
+    ],
+    "browser_scope": "Actual built Chromium UI and full sealed catalog on the supplied localhost/CI server. Each case has a fresh browser context and worker cache; server/OS caches are not reset. One observation per route, not WAN latency or a statistical speed claim. No data interception or API fixture is used.",
+    "browser_byte_scope": "Every actual /data/ response is counted, including repeated manifest/inventory requests. Decoded bytes come from response.body; encoded body bytes come from Request.sizes when available and exclude response headers. HTML, JS, CSS, icons and the loopback API probe are outside catalog-byte totals. Source reads used to construct expectations/models happen outside the browser measurements.",
+    "cpu_measurements": [
+      {
+        "cards": 250,
+        "initialEventsPerCard": 8,
+        "samples": 5,
+        "legacyMs": 11.71,
+        "incrementalMs": 0.98,
+        "reductionPercent": 91.63,
+        "schedulesAndDueOrderEqual": true
+      },
+      {
+        "cards": 1000,
+        "initialEventsPerCard": 8,
+        "samples": 5,
+        "legacyMs": 31.16,
+        "incrementalMs": 3.04,
+        "reductionPercent": 90.24,
+        "schedulesAndDueOrderEqual": true
+      },
+      {
+        "cards": 2000,
+        "initialEventsPerCard": 8,
+        "samples": 5,
+        "legacyMs": 59.93,
+        "incrementalMs": 6.1,
+        "reductionPercent": 89.82,
+        "schedulesAndDueOrderEqual": true
+      }
+    ],
+    "cpu_scope": "Same-process Node function elapsed-time comparison of CPU-bound computation (performance.now, not process CPU accounting) with synthetic valid histories. Existing loadCards validation is represented by parseBackup (same record/replay, plus duplicate-key validation); old next and render replay complete schedules. The new panel-local session rereads injected raw records and reuses validated unchanged schedules. IndexedDB I/O, structured-clone transfer, DOM, and network are excluded. Browser correctness is separately checked by benchmarks/study-reliability.mjs.",
+    "study_checks": [
+      {
+        "entry": 1580400,
+        "reading": "うわて",
+        "meaning": "上部；上方 义项 4：较高的技艺；更高明；熟练（用于比较）（JMdict 补充译文 · AI 辅助 · 待审校） 义项 5：上手（相扑中手臂从对手臂外侧伸入抓住其腰带）（JMdict 补充译文 · AI 辅助 · 待审校）",
+        "restricted_senses_filtered": true,
+        "mobile_no_overflow": true
+      },
+      {
+        "entry": 1580400,
+        "reading": "かみて",
+        "meaning": "上部；上方 义项 2：河流上游（JMdict 补充译文 · AI 辅助 · 待审校） 义项 3：舞台上首（从观众或摄像机视角看为右侧，从演员视角看为左侧）（JMdict 补充译文 · AI 辅助 · 待审校）",
+        "restricted_senses_filtered": true,
+        "mobile_no_overflow": true
+      },
+      {
+        "backup_schema": 1,
+        "backup_bytes": 848,
+        "export_import_exact_roundtrip": true,
+        "duplicate_cards_added": 0
+      },
+      {
+        "foreground_detected_other_tab_addition": true,
+        "foreground_detected_other_tab_rating": true,
+        "stale_active_card_cleared": true,
+        "total_cards": 3,
+        "total_reviews": 3
+      }
+    ],
+    "study_data_scope": "Full sealed public catalog served by the built site; no API interception.",
+    "study_lifecycle_scope": "Synthetic lifecycle only: explicitly dispatched window focus after another tab adds a card, and document visibilitychange after another tab rates it. Both documents remain visible under Playwright focus emulation. Event counters, application DOM, and real shared IndexedDB writes are checked; native OS/browser tab activation is not measured.",
+    "study_foreground_events": [
+      {
+        "type": "focus",
+        "stage": "after-other-tab-addition",
+        "before": 0,
+        "after": 1,
+        "visibility": "visible",
+        "focused": true,
+        "event": {
+          "type": "focus",
+          "count": 1,
+          "source": "injected",
+          "stage": "after-other-tab-addition",
+          "isTrusted": false,
+          "visibility": "visible",
+          "focused": true
+        }
+      },
+      {
+        "type": "visibilitychange",
+        "stage": "after-other-tab-rating",
+        "before": 0,
+        "after": 1,
+        "visibility": "visible",
+        "focused": true,
+        "event": {
+          "type": "visibilitychange",
+          "count": 1,
+          "source": "injected",
+          "stage": "after-other-tab-rating",
+          "isTrusted": false,
+          "visibility": "visible",
+          "focused": true
+        }
+      }
+    ],
+    "study_tabs_final": [
+      {
+        "metrics": {
+          "卡片总数": "3",
+          "已到期": "0",
+          "复习次数": "3"
+        },
+        "active": null,
+        "stored": {
+          "count": 3,
+          "reviews": 3
+        }
+      },
+      {
+        "metrics": {
+          "卡片总数": "3",
+          "已到期": "0",
+          "复习次数": "3"
+        },
+        "active": null,
+        "stored": {
+          "count": 3,
+          "reviews": 3
+        }
+      }
+    ],
+    "navigation": {
+      "scope": "Actual Chromium against the built UI with a local API fixture; no production learning records.",
+      "checks": {
+        "selected_entry_url_and_reload": true,
+        "back_forward_restores_view": true,
+        "filters_and_page_round_trip": true,
+        "same_document_handoff_verified": true,
+        "changed_handoff_rejected": true,
+        "same_document_review_home": true,
+        "mobile_direct_entry_revealed": true
+      },
+      "mobileScrolls": [
+        {
+          "hasEntry": true,
+          "top": 1698.84375,
+          "height": 461.859375,
+          "scrollY": 0,
+          "visibility": "visible"
+        }
+      ],
+      "pageErrors": []
+    },
+    "chinese_layout": {
+      "supplement_in_sense_1": true,
+      "supplement_in_sense_2": true,
+      "url": "http://127.0.0.1:8765/?entry=1400800",
+      "candidate_in_sense_1": false,
+      "same_typography_as_aligned": {
+        "fontSize": "17px",
+        "fontWeight": "630",
+        "color": "rgb(32, 75, 64)"
+      },
+      "reference_after_section_heading": true,
+      "reference_before_english": false,
+      "no_top_reference_panel": true,
+      "no_reference_in_sense_2": true,
+      "mobile_no_overflow": true,
+      "pageErrors": [],
+      "corrections": {
+        "aligned_entry": 1325680,
+        "reference_entry": 1348370,
+        "revised_glosses": true,
+        "ai_unreviewed_labels": true,
+        "mobile_no_overflow": true
+      },
+      "matching": {
+        "checks": [
+          {
+            "entry": 1004690,
+            "sense": 2,
+            "method": "restricted_exact",
+            "scope_visible": true,
+            "same_typography": true,
+            "before_english": true,
+            "mobile_no_overflow": true
+          },
+          {
+            "entry": 1004780,
+            "senses": [
+              1,
+              2
+            ],
+            "method": "notes_equal",
+            "distinct_notes_preserved": true,
+            "same_typography": true,
+            "before_english": true,
+            "mobile_no_overflow": true
+          },
+          {
+            "entry": 1276110,
+            "sense": 1,
+            "method": "metadata_review",
+            "review_label_visible": true,
+            "same_typography": true,
+            "before_english": true,
+            "mobile_no_overflow": true
+          },
+          {
+            "entry": 1424270,
+            "sense": 2,
+            "method": "metadata_review",
+            "region_not_country": true,
+            "same_typography": true,
+            "before_english": true,
+            "mobile_no_overflow": true
+          },
+          {
+            "entry": 1143850,
+            "sense": 1,
+            "method": "spelling_review",
+            "review_label_visible": true,
+            "same_typography": true,
+            "before_english": true,
+            "mobile_no_overflow": true
+          },
+          {
+            "entry": 1104090,
+            "sense": 1,
+            "method": "spelling_review",
+            "unchanged_anchor_preserved": true
+          },
+          {
+            "entry": 5743419,
+            "sense": 1,
+            "method": "spelling_review",
+            "century_and_era_preserved": true,
+            "same_typography": true,
+            "before_english": true,
+            "mobile_no_overflow": true
+          },
+          {
+            "entry": 1597790,
+            "split_senses_stay_unassigned": true
+          },
+          {
+            "entry": 1339160,
+            "incompatible_restricted_pair_stays_unassigned": true
+          },
+          {
+            "entry": 1251750,
+            "supplement_priority_preserved": true
+          }
+        ],
+        "pageErrors": []
+      }
+    }
+  },
+  "runtime_live_verification": {
+    "verified_at_utc": "2026-12-08T13:30:46.841030+00:00",
+    "url": "https://kai987.github.io/Comprehensive-Japanese-JLPT-Vocabulary-Database/",
+    "commit": "273b8d6aa840106ffc3938315bfbb498ed74b13d",
+    "deployment": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/48051653221",
+    "version": "e7cf34d9118edf382228",
+    "entries": 219427,
+    "candidate_count": 1869,
+    "source_created": "2026-12-07",
+    "source_snapshot": "18bcfffb78a3d3d00b2d54280aa9569bceb712dd251e4cf1b0214f03c392df66",
+    "manifest": {
+      "bytes": 2029,
+      "sha256": "0af51bfeeaa60b5065aa46b6c1b204b8937c9baa78095c3f532e79df73b456b0"
+    },
+    "inventory": {
+      "bytes": 380652,
+      "sha256": "6c54166f809f32756cdefffa6cd335c6ce671a6353233f9d4072f9a1c28b3565"
+    },
+    "all_inventory_entries_match_ci": true,
+    "inventory_entries_compared": 2780,
+    "verified_frontend_and_sdk_files": [
+      {
+        "path": "assets/Study-7aH5Pa_Y.js",
+        "bytes": 9814,
+        "sha256": "cedaef358383bda33241cc886e3cddefe49b36e2c3f41e1b9aba4beacfa383e2"
+      },
+      {
+        "path": "assets/catalog.worker-CnuXaWsD.js",
+        "bytes": 17198,
+        "sha256": "4b7f23f2feb4c5d321277df909342b3ba480d62915d924aac1d2a60170d7a538"
+      },
+      {
+        "path": "assets/index-Cgni7POZ.css",
+        "bytes": 12563,
+        "sha256": "6a279c4bc294151ebe756e144e318ae2f612cffee3f9c30f083ee27cc5af8567"
+      },
+      {
+        "path": "assets/index-Deg7dSXt.js",
+        "bytes": 247288,
+        "sha256": "503ce604c0620d18d86138eeb405a83c080de8efa0ca58fd17405c192b3e7325"
+      },
+      {
+        "path": "assets/review-BJXaZd4V.js",
+        "bytes": 28070,
+        "sha256": "59da4a68d45c08b4eccbb89c8972685fe6aed9c208ba94f63f417194cf4e515b"
+      },
+      {
+        "path": "favicon.ico",
+        "bytes": 5430,
+        "sha256": "83d35fc7b65c1c6d4dedf63272640d7a2f210c95794e61736a818629f91be050"
+      },
+      {
+        "path": "favicon.svg",
+        "bytes": 436,
+        "sha256": "0930c8d835e1861ca09cca0cc6c0d3b4c8f92b14456ffd2a6d6dd3a758558abb"
+      },
+      {
+        "path": "index.html",
+        "bytes": 749,
+        "sha256": "c9f36b7d8cbb5b871b0ff636ddfd5f5ac84a7852ac7611670bc7ec0d2fe38a65"
+      },
+      {
+        "path": "sdk/v1/client.d.mts",
+        "bytes": 2012,
+        "sha256": "b8facc3729b9df9183ffa31bbf89070644feb69394a0bda74c59f4fe760da478"
+      },
+      {
+        "path": "sdk/v1/client.mjs",
+        "bytes": 11010,
+        "sha256": "4d9b152f0ebcd2781897e9fbd4e603ecc0ddea49977f7d9eec77fd79d50ae44d"
+      },
+      {
+        "path": "sdk/v1/context-data.mjs",
+        "bytes": 13536,
+        "sha256": "bfd08fafedced2974efd7e4ed625d67d7c71695bf79f8e5ba459001197ba8169"
+      },
+      {
+        "path": "sdk/v1/extension-data.mjs",
+        "bytes": 18471,
+        "sha256": "0e5efea0669ceccf648f186d4815448d0c59ae1978a5f50ae32a21828b0ab898"
+      },
+      {
+        "path": "sdk/v1/lexical.d.mts",
+        "bytes": 2350,
+        "sha256": "5fc8703879920e54086439690e8dce395ce4a302973989dd09024eba38e7d829"
+      },
+      {
+        "path": "sdk/v1/lexical.mjs",
+        "bytes": 9477,
+        "sha256": "3ce5dfe5bdb3b26a07b252da9558d51bfbc52f1a54863855976a0b8a0a8a3347"
+      }
+    ],
+    "verified_live_catalog_payloads": [
+      {
+        "path": "e7cf34d9118edf382228/browse/12354-N1.json",
+        "bytes": 9328,
+        "sha256": "fef2778bab77fba7632394e3424cb36104131aa8607b37f976d8272f79b63e07"
+      },
+      {
+        "path": "e7cf34d9118edf382228/browse/all-N1-all-0.json",
+        "bytes": 37453,
+        "sha256": "b4c128eee2baac04e798648e26f400a284829a3953b1d80644d7df0fdfd911b0"
+      },
+      {
+        "path": "e7cf34d9118edf382228/browse/all-N1.json",
+        "bytes": 41212,
+        "sha256": "8015a1d29eb7f80ea5174be9b6481d1e1a2c8cca0c46fd50e08389f66782839b"
+      },
+      {
+        "path": "e7cf34d9118edf382228/browse/all-all-all-0.json",
+        "bytes": 49386,
+        "sha256": "ebaf81bbfb80e74f47abee5cff0e01e1beae9c5169f7b5913439f0fef6336b25"
+      },
+      {
+        "path": "e7cf34d9118edf382228/browse/all-all.json",
+        "bytes": 92218,
+        "sha256": "c7d638d3927d2ee08c341e5f4f482b766c182a8109cc5d039a0ca9e5e26e64aa"
+      },
+      {
+        "path": "e7cf34d9118edf382228/chinese-references.json",
+        "bytes": 814170,
+        "sha256": "300ce0b94c0cd00ecbc16daed78eedd5c791657a04ec6b611e5886bf0abe5b1f"
+      },
+      {
+        "path": "e7cf34d9118edf382228/chinese-supplements.json",
+        "bytes": 61792,
+        "sha256": "abbd9e345598d15c1b38193b11e87277a784e6e2e94b8e10cb9ef3b0e561f640"
+      },
+      {
+        "path": "e7cf34d9118edf382228/chinese/index.json",
+        "bytes": 738,
+        "sha256": "8be8b232fed82182cc12b97ef240afd04d52bf38cfeb9c982e2ebafcdd613d58"
+      },
+      {
+        "path": "e7cf34d9118edf382228/chinese/references/32.json",
+        "bytes": 22232,
+        "sha256": "606e05df4341b9ee835bd8c44bfb5557b2fe0bd3040d5adc50c761f96300318a"
+      },
+      {
+        "path": "e7cf34d9118edf382228/chinese/references/42.json",
+        "bytes": 21846,
+        "sha256": "28ca126bbf65e7e32c0b54394529818ddbf2b75c0878025c6b69d9acae0e3871"
+      },
+      {
+        "path": "e7cf34d9118edf382228/chinese/references/48.json",
+        "bytes": 27187,
+        "sha256": "3d993ef8f046fb75006e8c2fa30b0351aaea486c68d31d174092c74b8d4371e6"
+      },
+      {
+        "path": "e7cf34d9118edf382228/chinese/supplements/32.json",
+        "bytes": 3123,
+        "sha256": "58364b1ba72dd35e12baf80b3e95d22f7406904d58a60f05c712b0b47791dd7e"
+      },
+      {
+        "path": "e7cf34d9118edf382228/chinese/supplements/42.json",
+        "bytes": 4721,
+        "sha256": "abbf8115437ad712804a0acace33c470e7d10fa1e701fea8e7286d7402512513"
+      },
+      {
+        "path": "e7cf34d9118edf382228/chinese/supplements/48.json",
+        "bytes": 2299,
+        "sha256": "8108f4f78fd03e005e6ac85152140198d219a7fed71d77561f130e91db6147d8"
+      },
+      {
+        "path": "e7cf34d9118edf382228/entries/368.json",
+        "bytes": 482992,
+        "sha256": "ad8bd57a8d450ad0539151611b04160417e584017380e30638818183e94d9d0d"
+      },
+      {
+        "path": "e7cf34d9118edf382228/entries/42.json",
+        "bytes": 457066,
+        "sha256": "411ec41fa7a900ce76ffed2baf156eccfcd85e4921ce3b95b33412b50f4bd9f1"
+      },
+      {
+        "path": "e7cf34d9118edf382228/entries/624.json",
+        "bytes": 493894,
+        "sha256": "2e59a5275c05352cc5bdd43c97d42fbaf40d89d572f91228a02223b02404b415"
+      },
+      {
+        "path": "e7cf34d9118edf382228/entries/992.json",
+        "bytes": 446830,
+        "sha256": "6b30d823bef7607522736351a744b6518d349fdcb29493c0bda4d8d87ff34310"
+      }
+    ],
+    "scope": "All inventory records compared against exact full-source CI; all deployed UI artifact files and representative catalog payloads fetched and SHA-256 checked. Browser functional acceptance ran in CI on the same frontend and catalog."
+  },
+  "final_live_verification": {
+    "verified_at_utc": "2026-12-08T13:35:18.929373+00:00",
+    "url": "https://kai987.github.io/Comprehensive-Japanese-JLPT-Vocabulary-Database/",
+    "commit": "ed049f168323596cbcc95435b345fcd33bef5270",
+    "deployment": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/48071029277",
+    "version": "429f0f9cad75d2add685",
+    "entries": 219427,
+    "candidate_count": 1869,
+    "source_created": "2026-12-07",
+    "source_snapshot": "18bcfffb78a3d3d00b2d54280aa9569bceb712dd251e4cf1b0214f03c392df66",
+    "manifest": {
+      "bytes": 2029,
+      "sha256": "dfb8cf969af9add0087122143115bc3c71222ed16aff8e5379e258b3b1ce131e"
+    },
+    "inventory": {
+      "bytes": 380652,
+      "sha256": "cee80324d2a2216f1b95518fb920f9fe17836e823e603e7910dbdbd8b7b8b8c5"
+    },
+    "all_inventory_entries_match_ci": true,
+    "inventory_entries_compared": 2780,
+    "verified_frontend_and_sdk_files": [
+      {
+        "path": "assets/Study-DM3N1i4y.js",
+        "bytes": 9814,
+        "sha256": "5c5c66900982875b4169fb61cdb21971bdffea53b2078986ef7945eb59660ff8"
+      },
+      {
+        "path": "assets/catalog.worker-B1eKvT5V.js",
+        "bytes": 18384,
+        "sha256": "20fff7aaaa7068894e2514d5deef6e4521738b15b5dc2fbd08c311ab429b58b2"
+      },
+      {
+        "path": "assets/index-Cgni7POZ.css",
+        "bytes": 12563,
+        "sha256": "6a279c4bc294151ebe756e144e318ae2f612cffee3f9c30f083ee27cc5af8567"
+      },
+      {
+        "path": "assets/index-DfURJrxo.js",
+        "bytes": 248125,
+        "sha256": "b600192ab95a3e6c2002c7e06c4cd64ab15aacc33ec0aaf6e13e1d9bc325ac13"
+      },
+      {
+        "path": "assets/review-Bu41grDe.js",
+        "bytes": 28070,
+        "sha256": "47abba444405324c6890f4d3bbaf1c36c164cdebd477e265bcb4f2531124b84b"
+      },
+      {
+        "path": "favicon.ico",
+        "bytes": 5430,
+        "sha256": "83d35fc7b65c1c6d4dedf63272640d7a2f210c95794e61736a818629f91be050"
+      },
+      {
+        "path": "favicon.svg",
+        "bytes": 436,
+        "sha256": "0930c8d835e1861ca09cca0cc6c0d3b4c8f92b14456ffd2a6d6dd3a758558abb"
+      },
+      {
+        "path": "index.html",
+        "bytes": 749,
+        "sha256": "b86c12504ad68d3270c20c7ba07208aa5f48f613658ca030eed4fd909234ddc3"
+      },
+      {
+        "path": "sdk/v1/client.d.mts",
+        "bytes": 2012,
+        "sha256": "b8facc3729b9df9183ffa31bbf89070644feb69394a0bda74c59f4fe760da478"
+      },
+      {
+        "path": "sdk/v1/client.mjs",
+        "bytes": 11010,
+        "sha256": "4d9b152f0ebcd2781897e9fbd4e603ecc0ddea49977f7d9eec77fd79d50ae44d"
+      },
+      {
+        "path": "sdk/v1/context-data.mjs",
+        "bytes": 13536,
+        "sha256": "bfd08fafedced2974efd7e4ed625d67d7c71695bf79f8e5ba459001197ba8169"
+      },
+      {
+        "path": "sdk/v1/extension-data.mjs",
+        "bytes": 18471,
+        "sha256": "0e5efea0669ceccf648f186d4815448d0c59ae1978a5f50ae32a21828b0ab898"
+      },
+      {
+        "path": "sdk/v1/lexical.d.mts",
+        "bytes": 2350,
+        "sha256": "5fc8703879920e54086439690e8dce395ce4a302973989dd09024eba38e7d829"
+      },
+      {
+        "path": "sdk/v1/lexical.mjs",
+        "bytes": 9477,
+        "sha256": "3ce5dfe5bdb3b26a07b252da9558d51bfbc52f1a54863855976a0b8a0a8a3347"
+      }
+    ],
+    "verified_live_catalog_payloads": [
+      {
+        "path": "429f0f9cad75d2add685/browse/12354-N1.json",
+        "bytes": 9328,
+        "sha256": "fef2778bab77fba7632394e3424cb36104131aa8607b37f976d8272f79b63e07"
+      },
+      {
+        "path": "429f0f9cad75d2add685/browse/all-N1-all-0.json",
+        "bytes": 37453,
+        "sha256": "b4c128eee2baac04e798648e26f400a284829a3953b1d80644d7df0fdfd911b0"
+      },
+      {
+        "path": "429f0f9cad75d2add685/browse/all-N1.json",
+        "bytes": 41212,
+        "sha256": "8015a1d29eb7f80ea5174be9b6481d1e1a2c8cca0c46fd50e08389f66782839b"
+      },
+      {
+        "path": "429f0f9cad75d2add685/browse/all-all-all-0.json",
+        "bytes": 49386,
+        "sha256": "ebaf81bbfb80e74f47abee5cff0e01e1beae9c5169f7b5913439f0fef6336b25"
+      },
+      {
+        "path": "429f0f9cad75d2add685/browse/all-all.json",
+        "bytes": 92218,
+        "sha256": "c7d638d3927d2ee08c341e5f4f482b766c182a8109cc5d039a0ca9e5e26e64aa"
+      },
+      {
+        "path": "429f0f9cad75d2add685/chinese-references.json",
+        "bytes": 814170,
+        "sha256": "300ce0b94c0cd00ecbc16daed78eedd5c791657a04ec6b611e5886bf0abe5b1f"
+      },
+      {
+        "path": "429f0f9cad75d2add685/chinese-supplements.json",
+        "bytes": 61792,
+        "sha256": "abbd9e345598d15c1b38193b11e87277a784e6e2e94b8e10cb9ef3b0e561f640"
+      },
+      {
+        "path": "429f0f9cad75d2add685/chinese/index.json",
+        "bytes": 738,
+        "sha256": "8be8b232fed82182cc12b97ef240afd04d52bf38cfeb9c982e2ebafcdd613d58"
+      },
+      {
+        "path": "429f0f9cad75d2add685/chinese/references/32.json",
+        "bytes": 22232,
+        "sha256": "606e05df4341b9ee835bd8c44bfb5557b2fe0bd3040d5adc50c761f96300318a"
+      },
+      {
+        "path": "429f0f9cad75d2add685/chinese/references/42.json",
+        "bytes": 21846,
+        "sha256": "28ca126bbf65e7e32c0b54394529818ddbf2b75c0878025c6b69d9acae0e3871"
+      },
+      {
+        "path": "429f0f9cad75d2add685/chinese/references/48.json",
+        "bytes": 27187,
+        "sha256": "3d993ef8f046fb75006e8c2fa30b0351aaea486c68d31d174092c74b8d4371e6"
+      },
+      {
+        "path": "429f0f9cad75d2add685/chinese/supplements/32.json",
+        "bytes": 3123,
+        "sha256": "58364b1ba72dd35e12baf80b3e95d22f7406904d58a60f05c712b0b47791dd7e"
+      },
+      {
+        "path": "429f0f9cad75d2add685/chinese/supplements/42.json",
+        "bytes": 4721,
+        "sha256": "abbf8115437ad712804a0acace33c470e7d10fa1e701fea8e7286d7402512513"
+      },
+      {
+        "path": "429f0f9cad75d2add685/chinese/supplements/48.json",
+        "bytes": 2299,
+        "sha256": "8108f4f78fd03e005e6ac85152140198d219a7fed71d77561f130e91db6147d8"
+      },
+      {
+        "path": "429f0f9cad75d2add685/entries/368.json",
+        "bytes": 482992,
+        "sha256": "ad8bd57a8d450ad0539151611b04160417e584017380e30638818183e94d9d0d"
+      },
+      {
+        "path": "429f0f9cad75d2add685/entries/42.json",
+        "bytes": 457066,
+        "sha256": "411ec41fa7a900ce76ffed2baf156eccfcd85e4921ce3b95b33412b50f4bd9f1"
+      },
+      {
+        "path": "429f0f9cad75d2add685/entries/624.json",
+        "bytes": 493894,
+        "sha256": "2e59a5275c05352cc5bdd43c97d42fbaf40d89d572f91228a02223b02404b415"
+      },
+      {
+        "path": "429f0f9cad75d2add685/entries/992.json",
+        "bytes": 446830,
+        "sha256": "6b30d823bef7607522736351a744b6518d349fdcb29493c0bda4d8d87ff34310"
+      }
+    ],
+    "scope": "All inventory records compared against exact full-source CI; all deployed UI artifact files and representative catalog payloads fetched and SHA-256 checked. Browser functional acceptance ran in CI on the same frontend and catalog."
+  },
+  "final_deployment": {
+    "verified_at_utc": "2026-12-08 13:35:35 UTC",
+    "repository": "kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database",
+    "deployed_commit": "ed049f168323596cbcc95435b345fcd33bef5270",
+    "run_id": 48071029277,
+    "run_url": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/48071029277",
+    "event": "push",
+    "status": "completed",
+    "conclusion": "success",
+    "deploy_success_at_utc": "2026-12-08T13:33:18.2278523Z",
+    "deploy_success_at_jst": "2026-12-08 22:33:18 JST",
+    "jobs": [
+      {
+        "id": 147493600306,
+        "name": "catalog",
+        "status": "completed",
+        "conclusion": "success",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "Derive catalog cache identity",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3
+          },
+          {
+            "name": "Restore public catalog candidate",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4
+          },
+          {
+            "name": "Inspect cache and freshness",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5
+          },
+          {
+            "name": "Run actions/setup-python@v5",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6
+          },
+          {
+            "name": "Install data-build dependencies",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7
+          },
+          {
+            "name": "Restore pinned Tomoshi archive",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8
+          },
+          {
+            "name": "Restore validated EDRDG source pair",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9
+          },
+          {
+            "name": "Acquire and verify public sources",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 10
+          },
+          {
+            "name": "Prepare verified inputs and exact layer identities",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 11
+          },
+          {
+            "name": "Restore exact master database layer",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 12
+          },
+          {
+            "name": "Restore exact examples database layer",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 13
+          },
+          {
+            "name": "Restore exact chinese database layer",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 14
+          },
+          {
+            "name": "Restore exact stable JSON export",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 15
+          },
+          {
+            "name": "Build and seal fresh public catalog",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 16
+          },
+          {
+            "name": "Recover from last verified deployed snapshot",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 17
+          },
+          {
+            "name": "Save validated EDRDG source pair",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 18
+          },
+          {
+            "name": "Check newly built or recovered catalog integrity",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 19
+          },
+          {
+            "name": "Save verified master database layer",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 20
+          },
+          {
+            "name": "Save verified examples database layer",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 21
+          },
+          {
+            "name": "Save verified chinese database layer",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 22
+          },
+          {
+            "name": "Save verified stable JSON export",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 23
+          },
+          {
+            "name": "Save verified Tomoshi archive",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 24
+          },
+          {
+            "name": "Save new verified catalog",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 25
+          },
+          {
+            "name": "Pack verified catalog for publishing",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 26
+          },
+          {
+            "name": "Transfer catalog to publishing job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 27
+          },
+          {
+            "name": "Catalog summary",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 28
+          },
+          {
+            "name": "Post Run actions/setup-python@v5",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 55
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 56
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 57
+          }
+        ]
+      },
+      {
+        "id": 147493600860,
+        "name": "frontend",
+        "status": "completed",
+        "conclusion": "success",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "Run actions/setup-node@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3
+          },
+          {
+            "name": "Run npm ci --prefer-offline --no-audit --no-fund --fetch-retries=1 --fetch-timeout=60000",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4
+          },
+          {
+            "name": "Run npm test && npm run build",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5
+          },
+          {
+            "name": "Verify clean frontend",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6
+          },
+          {
+            "name": "Run actions/upload-artifact@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7
+          },
+          {
+            "name": "Post Run actions/setup-node@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 13
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 14
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 15
+          }
+        ]
+      },
+      {
+        "id": 147493602892,
+        "name": "validate",
+        "status": "completed",
+        "conclusion": "skipped",
+        "steps": null
+      },
+      {
+        "id": 147494504463,
+        "name": "deploy",
+        "status": "completed",
+        "conclusion": "success",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "Run actions/download-artifact@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3
+          },
+          {
+            "name": "Run actions/download-artifact@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4
+          },
+          {
+            "name": "Verify and restore assembled site",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5
+          },
+          {
+            "name": "Run actions/configure-pages@v5",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6
+          },
+          {
+            "name": "Run actions/upload-pages-artifact@v3",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7
+          },
+          {
+            "name": "Wait for uploaded Pages artifact metadata",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8
+          },
+          {
+            "name": "Deploy",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 18
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 19
+          }
+        ]
+      }
+    ],
+    "producer": "3f97f3d9c583dcd1010d2f3fcbe63c07bb77152655b6c685166b3ca852eef190",
+    "catalog": {
+      "created": "2026-12-07",
+      "snapshot": "18bcfffb78a3d3d00b2d54280aa9569bceb712dd251e4cf1b0214f03c392df66",
+      "entries": 219427,
+      "version": "429f0f9cad75d2add685",
+      "files": 2780,
+      "bytes": 402399562,
+      "chinese_reference_entries": 2503,
+      "chinese_candidates": 1869,
+      "chinese_supplements": 271
+    },
+    "cache": {
+      "public_catalog_reused": false,
+      "db_layer_reuse": {
+        "master": true,
+        "examples": true,
+        "chinese": false
+      },
+      "stable_json_reuse": false,
+      "stable_json_key": "576b40717a8085c742dfc781a844385b4927442488d120d9d1e57826d7b802a7",
+      "stable_json_saved": true,
+      "old_deployed_snapshot_recovery_used": false,
+      "old_deployed_snapshot_recovery_step": {
+        "name": "Recover from last verified deployed snapshot",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 17
+      }
+    },
+    "phase_seconds": {
+      "master_build": 3.839,
+      "examples_build": 0.181,
+      "tomoshi_total": 17.25,
+      "examples_and_tomoshi_wall": 17.424,
+      "public_export_excluding_tomoshi": 17.454,
+      "seal": 8.157,
+      "export_cache_save": 1.221,
+      "cold_build_total": 49.25
+    },
+    "phase_scope": "Actual production build: master/examples DB caches reused; Chinese DB and stable JSON core built. Timings exclude remote cache transfer, frontend build and Pages publishing. This first JSON-core save is not the CI warm-cache benchmark.",
+    "catalog_bundle_sha256": "68150a0b5eb803a376b7ad0c0c298c324dd934b556bb369705c5e3d54d4ac473",
+    "ui_artifact": {
+      "id": 16172461384,
+      "name": "public-ui-48071029277-1",
+      "zip_bytes": 122103,
+      "zip_sha256": "405c9e969034b647274f4d7766e473a66a2d41bcbf3de7378b9760651dbcbac6",
+      "file_count": 14,
+      "download_verified": true,
+      "extracted_directory": "audit-data/final-ui",
+      "verification_file": "audit-data/final-ui-verification.json",
+      "main_asset": "assets/index-DfURJrxo.js"
+    },
+    "live_http_verification": "Parent agent performs independent live HTTP verification against this exact UI artifact and the verified CI catalog evidence."
+  },
+  "final_ui_artifact": {
+    "verified_at_utc": "2026-12-08T13:32:59.488932+00:00",
+    "repo": "kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database",
+    "head_sha": "ed049f168323596cbcc95435b345fcd33bef5270",
+    "run_id": 48071029277,
+    "artifact_id": 16172461384,
+    "artifact_name": "public-ui-48071029277-1",
+    "zip_bytes": 122103,
+    "zip_sha256": "405c9e969034b647274f4d7766e473a66a2d41bcbf3de7378b9760651dbcbac6",
+    "github_digest_matches": true,
+    "file_count": 14,
+    "files": [
+      {
+        "path": "assets/Study-DM3N1i4y.js",
+        "bytes": 9814,
+        "sha256": "5c5c66900982875b4169fb61cdb21971bdffea53b2078986ef7945eb59660ff8"
+      },
+      {
+        "path": "assets/catalog.worker-B1eKvT5V.js",
+        "bytes": 18384,
+        "sha256": "20fff7aaaa7068894e2514d5deef6e4521738b15b5dc2fbd08c311ab429b58b2"
+      },
+      {
+        "path": "assets/index-Cgni7POZ.css",
+        "bytes": 12563,
+        "sha256": "6a279c4bc294151ebe756e144e318ae2f612cffee3f9c30f083ee27cc5af8567"
+      },
+      {
+        "path": "assets/index-DfURJrxo.js",
+        "bytes": 248125,
+        "sha256": "b600192ab95a3e6c2002c7e06c4cd64ab15aacc33ec0aaf6e13e1d9bc325ac13"
+      },
+      {
+        "path": "assets/review-Bu41grDe.js",
+        "bytes": 28070,
+        "sha256": "47abba444405324c6890f4d3bbaf1c36c164cdebd477e265bcb4f2531124b84b"
+      },
+      {
+        "path": "favicon.ico",
+        "bytes": 5430,
+        "sha256": "83d35fc7b65c1c6d4dedf63272640d7a2f210c95794e61736a818629f91be050"
+      },
+      {
+        "path": "favicon.svg",
+        "bytes": 436,
+        "sha256": "0930c8d835e1861ca09cca0cc6c0d3b4c8f92b14456ffd2a6d6dd3a758558abb"
+      },
+      {
+        "path": "index.html",
+        "bytes": 749,
+        "sha256": "b86c12504ad68d3270c20c7ba07208aa5f48f613658ca030eed4fd909234ddc3"
+      },
+      {
+        "path": "sdk/v1/client.d.mts",
+        "bytes": 2012,
+        "sha256": "b8facc3729b9df9183ffa31bbf89070644feb69394a0bda74c59f4fe760da478"
+      },
+      {
+        "path": "sdk/v1/client.mjs",
+        "bytes": 11010,
+        "sha256": "4d9b152f0ebcd2781897e9fbd4e603ecc0ddea49977f7d9eec77fd79d50ae44d"
+      },
+      {
+        "path": "sdk/v1/context-data.mjs",
+        "bytes": 13536,
+        "sha256": "bfd08fafedced2974efd7e4ed625d67d7c71695bf79f8e5ba459001197ba8169"
+      },
+      {
+        "path": "sdk/v1/extension-data.mjs",
+        "bytes": 18471,
+        "sha256": "0e5efea0669ceccf648f186d4815448d0c59ae1978a5f50ae32a21828b0ab898"
+      },
+      {
+        "path": "sdk/v1/lexical.d.mts",
+        "bytes": 2350,
+        "sha256": "5fc8703879920e54086439690e8dce395ce4a302973989dd09024eba38e7d829"
+      },
+      {
+        "path": "sdk/v1/lexical.mjs",
+        "bytes": 9477,
+        "sha256": "3ce5dfe5bdb3b26a07b252da9558d51bfbc52f1a54863855976a0b8a0a8a3347"
+      }
+    ]
+  },
+  "frozen_archive": {
+    "release_url": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/releases/tag/regression-fixtures-2026-12-07-v1",
+    "verified_run": 48042141605,
+    "asset_lock": {
+      "schema": 1,
+      "repository": "kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database",
+      "release": "regression-fixtures-2026-12-07-v1",
+      "assets": {
+        "master": {
+          "name": "JMdict_NG.gz",
+          "sha256": "18bcfffb78a3d3d00b2d54280aa9569bceb712dd251e4cf1b0214f03c392df66",
+          "bytes": 22745874
+        },
+        "examples": {
+          "name": "JMdict_e_NG_examp.gz",
+          "sha256": "0c27a0f4e78d48dc5951664859caf95e7ed8ac51f764497b86305f94e0d89d20",
+          "bytes": 13782081
+        },
+        "catalog": {
+          "name": "catalog-834854b66761feeff3bc.zip",
+          "sha256": "cf8d248210b7bd0a33f5dedfbb28336b338f997810c20c693b25f35a12dbc037",
+          "bytes": 71242429,
+          "bootstrap_artifact": 16092349372,
+          "bundle_sha256": "56b8aaf9c85aa9c473efa9b9a34aecd0ff720d219537800a5012453fc16ab09b"
+        },
+        "sdk": {
+          "name": "sdk-historical-evidence.zip",
+          "sha256": "5ba47a2cf975a8453919edb6de8aa021b970c73629f207a7601c2bc24315ee81",
+          "bytes": 318788,
+          "bootstrap_artifact": 16055368085
+        }
+      }
+    }
+  }
+}
