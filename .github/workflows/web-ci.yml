@@ -2,10 +2,10 @@ name: Vocabulary web CI
 on:
   push:
     branches: [main]
-    paths: ['web/**', '.github/workflows/web-ci.yml', '.github/workflows/pages.yml']
+    paths: ['web/**', 'benchmarks/dictionary-navigation.mjs', '.github/workflows/web-ci.yml', '.github/workflows/pages.yml']
   pull_request:
     branches: [main]
-    paths: ['web/**', '.github/workflows/web-ci.yml', '.github/workflows/pages.yml']
+    paths: ['web/**', 'benchmarks/dictionary-navigation.mjs', '.github/workflows/web-ci.yml', '.github/workflows/pages.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -33,3 +33,33 @@ jobs:
       - name: Check unused TypeScript code
         run: npx --no-install tsc --project tsconfig.json --noEmit --noUnusedLocals --noUnusedParameters
       - run: npm run build
+      - uses: actions/checkout@v4
+        with:
+          repository: kai987/japan-it-ai-daily
+          ref: a12eee165213d1aa639114f7d31b40882e54c19e
+          path: consumer-it
+          sparse-checkout: |
+            package.json
+            package-lock.json
+          persist-credentials: false
+      - name: Install pinned browser for navigation acceptance
+        working-directory: consumer-it
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          npx playwright install --with-deps chromium
+      - name: Check real browser navigation without waiting for full source builds
+        working-directory: .
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/navigation"
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory web/dist > "$RUNNER_TEMP/navigation/server.log" 2>&1 &
+          pid=$!; trap 'kill "$pid" 2>/dev/null || true' EXIT
+          for i in $(seq 1 20); do if curl -fsS http://127.0.0.1:8765/ >/dev/null; then break; fi; sleep 1; done
+          node benchmarks/dictionary-navigation.mjs http://127.0.0.1:8765/ "$RUNNER_TEMP/navigation/dictionary-navigation.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: browser-navigation
+          path: ${{ runner.temp }}/navigation
+          retention-days: 30
+          if-no-files-found: ignore

@@ -27,6 +27,7 @@ export function useDictionaryModel(){
  const [kana,setKana]=useState('あ'),[pos,setPos]=useState(''),[pageInfo,setPageInfo]=useState<BrowsePage>();
  const [theme,setTheme]=useState<Theme>(readTheme);
  const [incoming,setIncoming]=useState<{pair:Pair;notice:string}>();
+ const [detailReveal,setDetailReveal]=useState<{isCurrent:()=>boolean}>();
  const requests=useRef(createLatestRequest()),selections=useRef(createLatestRequest());
  const request=useRef(0),selection=useRef(0),resultsRef=useRef<HTMLElement>(null),detailRef=useRef<HTMLElement>(null);
  const navigation=useRef<ReturnType<typeof createDictionaryNavigation>>(undefined),dictionaryRoute=useRef<DictionaryRoute>(undefined);
@@ -39,17 +40,27 @@ export function useDictionaryModel(){
   loadStudy().then(component=>{if(active)setStudyView(()=>component)}).catch(e=>{if(active)setStudyError(String(e))});
   return()=>{active=false};
  },[mode,StudyView]);
+ // Entry data, result rows and their loading states commit together. Schedule
+ // scrolling from this effect, so the target has its final entry layout rather
+ // than the shorter placeholder used while the request was pending.
+ useEffect(()=>{
+  if(!entry||!detailReveal||mode!=='dictionary'||!window.matchMedia('(max-width: 760px)').matches)return;
+  const frame=requestAnimationFrame(()=>{
+   if(detailReveal.isCurrent())detailRef.current?.scrollIntoView({block:'start',behavior:'smooth'});
+  });
+  return()=>cancelAnimationFrame(frame);
+ },[entry,detailReveal,mode]);
  function begin(){
-  const token=++request.current;++selection.current;selections.current.cancel();const signal=requests.current.start();updateMode('dictionary');setBusy(true);setError('');setIncoming(undefined);setEntry(undefined);setDetailBusy(false);setHits([]);setPageInfo(undefined);return {token,signal};
+  const token=++request.current;++selection.current;selections.current.cancel();const signal=requests.current.start();updateMode('dictionary');setBusy(true);setError('');setIncoming(undefined);setEntry(undefined);setDetailReveal(undefined);setDetailBusy(false);setHits([]);setPageInfo(undefined);return {token,signal};
  }
  function remember(route:DictionaryRoute,action:NavigationAction){
   if(route.kind!=='review'&&route.kind!=='invalid')dictionaryRoute.current=route;
   if(action!=='none')navigation.current?.write(route,action==='replace');
  }
  function revealDetail(current:()=>boolean){
-  if(window.matchMedia('(max-width: 760px)').matches)requestAnimationFrame(()=>{
-   if(current())detailRef.current?.scrollIntoView({block:'start',behavior:'smooth'});
-  });
+  const selected=selection.current;
+  // A new ticket also handles reopening the same cached Entry object.
+  setDetailReveal({isCurrent:()=>current()&&selected===selection.current});
  }
  async function run(m:Manifest,q:string,r:string,l:string,p:string,ranking=false,action:NavigationAction='push'){
   const {token,signal}=begin();setView(ranking?'ranked':'search');
@@ -126,7 +137,7 @@ export function useDictionaryModel(){
   return()=>{active=false;router?.dispose();if(navigation.current===router)navigation.current=undefined;++request.current;++selection.current;requests.current.cancel();selections.current.cancel()};
  },[]);
  async function open(id:number){
-  if(!meta)return;const token=++selection.current;const signal=selections.current.start();setIncoming(undefined);setEntry(undefined);setDetailBusy(true);setError('');
+  if(!meta)return;const token=++selection.current;const signal=selections.current.start();setIncoming(undefined);setEntry(undefined);setDetailReveal(undefined);setDetailBusy(true);setError('');
   remember({kind:'entry',id},'push');
   try{const x=await detail(meta,id,signal);if(token===selection.current){setEntry(x);revealDetail(()=>token===selection.current)}}
   catch(e){if(token===selection.current)setError(String(e))}

@@ -126,11 +126,13 @@ jobs:
           python -m http.server 8765 --bind 127.0.0.1 --directory web/dist > "$RUNNER_TEMP/layout-server.log" 2>&1 &
           pid=$!; trap 'kill "$pid" 2>/dev/null || true' EXIT
           for i in $(seq 1 20); do if curl -fsS http://127.0.0.1:8765/ >/dev/null; then break; fi; sleep 1; done
-          node benchmarks/chinese-reference-layout.mjs http://127.0.0.1:8765/ "$RUNNER_TEMP/build-report" --require-supplement --require-corrections --require-matching
-          node benchmarks/dictionary-navigation.mjs http://127.0.0.1:8765/ "$RUNNER_TEMP/build-report/dictionary-navigation.json"
-          node benchmarks/study-reliability.mjs http://127.0.0.1:8765/ "$RUNNER_TEMP/build-report"
-          node benchmarks/paged-browser-performance.mjs http://127.0.0.1:8765/ "$RUNNER_TEMP/build-report"
-          node --experimental-strip-types benchmarks/study-scheduling.mjs "$RUNNER_TEMP/build-report/study-scheduling.json"
+          browser_status=0
+          node benchmarks/chinese-reference-layout.mjs http://127.0.0.1:8765/ "$RUNNER_TEMP/build-report" --require-supplement --require-corrections --require-matching || browser_status=1
+          node benchmarks/dictionary-navigation.mjs http://127.0.0.1:8765/ "$RUNNER_TEMP/build-report/dictionary-navigation.json" || browser_status=1
+          node benchmarks/study-reliability.mjs http://127.0.0.1:8765/ "$RUNNER_TEMP/build-report" || browser_status=1
+          node benchmarks/paged-browser-performance.mjs http://127.0.0.1:8765/ "$RUNNER_TEMP/build-report" || browser_status=1
+          node --experimental-strip-types benchmarks/study-scheduling.mjs "$RUNNER_TEMP/build-report/study-scheduling.json" || browser_status=1
+          exit "$browser_status"
       - uses: actions/upload-artifact@v4
         if: always()
         with:

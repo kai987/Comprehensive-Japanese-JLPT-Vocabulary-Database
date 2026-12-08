@@ -1,20 +1,31 @@
 /** Real-browser navigation checks against the built UI and a deterministic API fixture. */
 import assert from 'node:assert/strict';
-import {writeFileSync} from 'node:fs';
+import {mkdirSync,writeFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
-import {resolve} from 'node:path';
+import {dirname,resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
 const [base='http://127.0.0.1:8765/',output='dictionary-navigation.json']=process.argv.slice(2);
-const {chromium}=await import(pathToFileURL(resolve('consumer-it/node_modules/playwright/index.mjs')).href);
+mkdirSync(dirname(resolve(output)),{recursive:true});
+const {chromium}=await import(pathToFileURL(resolve(process.env.PLAYWRIGHT_MODULE??'consumer-it/node_modules/playwright/index.mjs')).href);
 const snapshot='a'.repeat(64),version='b'.repeat(20);
 const entries=new Map([[1,'紙','かみ','paper'],[2,'火','ひ','fire']].map(([id,form,reading,text])=>[id,
  {id,forms:[form],readings:[reading],pairs:[{form,reading}],senses:[{id:1,pos:['n'],restrictions:[],notes:[],glosses:[{lang:'eng',kind:null,text}]}]}]));
 const hit=id=>({id,form:entries.get(id).forms[0],reading:entries.get(id).readings[0]});
 const meta={mode:'local',snapshot,version,created:'2026-12-08',entries:2,sources:['dictionary','levels'],credits:{},license:'fixture',kanaIndex:true,posIndex:true,levelCount:2};
 const fingerprint=entry=>createHash('sha256').update(JSON.stringify({id:entry.id,forms:entry.forms,readings:entry.readings,pairs:entry.pairs,senses:entry.senses})).digest('hex');
-const browser=await chromium.launch({headless:true}),errors=[],checks={};
+const browser=await chromium.launch({headless:true,...(process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH?{executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH}:{})}),errors=[],checks={};
+let context;
 try{
- const context=await browser.newContext({viewport:{width:1200,height:900}});
+ context=await browser.newContext({viewport:{width:1200,height:900}});
+ await context.addInitScript(()=>{
+  window.__navigationScrolls=[];
+  const original=Element.prototype.scrollIntoView;
+  Element.prototype.scrollIntoView=function(...args){
+   if(this.matches('.detail'))window.__navigationScrolls.push({hasEntry:!!this.querySelector('.entryhead'),
+    top:this.getBoundingClientRect().top,height:this.getBoundingClientRect().height,scrollY,visibility:document.visibilityState});
+   return original.apply(this,args);
+  };
+ });
  await context.route('**/api/**',async route=>{
   const url=new URL(route.request().url());let value;
   if(url.pathname==='/api/manifest')value=meta;
@@ -57,7 +68,22 @@ try{
   // detail at the viewport top. It must still reveal the complete heading.
   return !!box&&!!title&&box.top>=-2&&(box.top<80||atEnd)&&title.top>=0&&title.bottom<=innerHeight;
  });checks.mobile_direct_entry_revealed=true;
+ const mobileScrolls=await mobile.evaluate(()=>window.__navigationScrolls);
+ assert.ok(mobileScrolls.some(row=>row.hasEntry),'mobile detail must be revealed after its entry is committed');
  assert.deepEqual(errors,[]);
- const report={scope:'Actual Chromium against the built UI with a local API fixture; no production learning records.',checks,pageErrors:errors};
+ const report={scope:'Actual Chromium against the built UI with a local API fixture; no production learning records.',checks,mobileScrolls,pageErrors:errors};
  writeFileSync(output,JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify(report,null,2));
+}catch(error){
+ const pages=[];
+ for(const [index,page] of (context?.pages()??[]).entries()){
+  const diagnostic=await page.evaluate(()=>({url:location.href,viewport:{width:innerWidth,height:innerHeight},scrollY,
+   height:document.documentElement.scrollHeight,visibility:document.visibilityState,
+   detail:document.querySelector('.detail')?.getBoundingClientRect().toJSON(),
+   title:document.querySelector('.entryhead h2')?.getBoundingClientRect().toJSON(),
+   scrolls:window.__navigationScrolls,alerts:[...document.querySelectorAll('[role="alert"]')].map(node=>node.textContent)})).catch(e=>({error:String(e)}));
+  const screenshot=resolve(dirname(output),`navigation-failure-${index}.png`);
+  await page.screenshot({path:screenshot,fullPage:true}).catch(()=>{});pages.push({...diagnostic,screenshot});
+ }
+ writeFileSync(resolve(dirname(output),'dictionary-navigation-failure.json'),JSON.stringify({error:String(error),checks,pages,pageErrors:errors},null,2)+'\n');
+ throw error;
 }finally{await browser.close()}
