@@ -1,12 +1,6 @@
 """Entry-level Chinese references. Never assign an unresolved source sense to a master sense."""
 import json
 from collections import defaultdict
-try:
-    from . import chinese as ch
-    from .chinese_sense_match import proposals
-except ImportError:
-    import chinese as ch
-    from chinese_sense_match import proposals
 
 FILENAME='chinese-references.json'
 STATUSES=('unmatched','ambiguous','restricted_review')
@@ -26,6 +20,13 @@ def collect(db,master=None,source=None):
         if texts:
             groups[eid].append({'sourceSense':source_sense,'status':status,'glosses':texts})
     if master is not None:
+        # Validation and transport operate without the XML parser installed.
+        if __package__:
+            from . import chinese as ch
+            from .chinese_sense_match import proposals
+        else:
+            import chinese as ch
+            from chinese_sense_match import proposals
         codes={'&'+k+';':v for k,v in master.execute('SELECT code,description FROM entity_codes')}
         for eid,refs in groups.items():
             if not any(r['status']=='unmatched' for r in refs):continue
