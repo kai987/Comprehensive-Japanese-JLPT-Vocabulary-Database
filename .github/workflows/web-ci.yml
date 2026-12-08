@@ -2,10 +2,10 @@ name: Vocabulary web CI
 on:
   push:
     branches: [main]
-    paths: ['web/**', 'benchmarks/dictionary-navigation.mjs', '.github/workflows/web-ci.yml', '.github/workflows/pages.yml']
+    paths: ['web/**', 'benchmarks/dictionary-navigation.mjs', 'benchmarks/study-reliability.mjs', 'benchmarks/fixtures/**', '.github/workflows/web-ci.yml', '.github/workflows/pages.yml']
   pull_request:
     branches: [main]
-    paths: ['web/**', 'benchmarks/dictionary-navigation.mjs', '.github/workflows/web-ci.yml', '.github/workflows/pages.yml']
+    paths: ['web/**', 'benchmarks/dictionary-navigation.mjs', 'benchmarks/study-reliability.mjs', 'benchmarks/fixtures/**', '.github/workflows/web-ci.yml', '.github/workflows/pages.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -42,12 +42,12 @@ jobs:
             package.json
             package-lock.json
           persist-credentials: false
-      - name: Install pinned browser for navigation acceptance
+      - name: Install pinned browser for UI acceptance
         working-directory: consumer-it
         run: |
           npm ci --ignore-scripts --no-audit --no-fund
           npx playwright install --with-deps chromium
-      - name: Check real browser navigation without waiting for full source builds
+      - name: Check navigation and study flows before full source builds finish
         working-directory: .
         run: |
           set -euo pipefail
@@ -56,6 +56,7 @@ jobs:
           pid=$!; trap 'kill "$pid" 2>/dev/null || true' EXIT
           for i in $(seq 1 20); do if curl -fsS http://127.0.0.1:8765/ >/dev/null; then break; fi; sleep 1; done
           node benchmarks/dictionary-navigation.mjs http://127.0.0.1:8765/ "$RUNNER_TEMP/navigation/dictionary-navigation.json"
+          STUDY_API_FIXTURE=benchmarks/fixtures/study-entries.json node benchmarks/study-reliability.mjs http://127.0.0.1:8765/ "$RUNNER_TEMP/navigation"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
