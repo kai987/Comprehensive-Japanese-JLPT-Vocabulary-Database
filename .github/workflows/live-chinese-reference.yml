@@ -1,0 +1,43 @@
+name: Live Chinese reference browser verification
+on:
+  push:
+    branches: [experiment/chinese-sense-matching-v2]
+    paths: ['benchmarks/live-chinese-reference.mjs','.github/workflows/live-chinese-reference.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/checkout@v4
+        with:
+          repository: kai987/japan-it-ai-daily
+          ref: a12eee165213d1aa639114f7d31b40882e54c19e
+          path: consumer-it
+          sparse-checkout: |
+            package.json
+            package-lock.json
+          persist-credentials: false
+      - name: Install pinned Chromium
+        working-directory: consumer-it
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          npx playwright install --with-deps chromium
+      - name: Verify actual deployed page, snapshot and visible translation
+        run: |
+          mkdir -p "$RUNNER_TEMP/live-chinese"
+          node benchmarks/live-chinese-reference.mjs "$RUNNER_TEMP/live-chinese"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: live-chinese-reference
+          path: ${{ runner.temp }}/live-chinese
+          retention-days: 30
+          if-no-files-found: warn
