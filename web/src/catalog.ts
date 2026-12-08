@@ -105,9 +105,10 @@ export async function search(m:Manifest,q:string,reading:string,level:string,pos
 }
 export async function detail(m:Manifest,id:number,signal?:AbortSignal):Promise<Entry>{
  if(m.mode==='local')return json<Entry>('/api/entry/'+id,false,signal);
- const rows=await detailRows(m,'entries/'+(id%1024)+'.json');const x=rows.find(r=>r.id===id);
+ const [rows,refs]=await Promise.all([detailRows(m,'entries/'+(id%1024)+'.json'),m.chineseReferenceCount?chineseReferences(m):Promise.resolve(undefined)]);
+ const x=rows.find(r=>r.id===id);
  if(!x)throw new Error('当前词典快照没有此词条');
- if(m.chineseReferenceCount){const refs=(await chineseReferences(m)).get(id);if(refs?.length)return {...x,chineseReferences:refs}}
+ const found=refs?.get(id);if(found?.length)return {...x,chineseReferences:found};
  return x;
 }
 export async function ranked(signal?:AbortSignal):Promise<Hit[]>{return json<Hit[]>('/api/ranked',false,signal)}
