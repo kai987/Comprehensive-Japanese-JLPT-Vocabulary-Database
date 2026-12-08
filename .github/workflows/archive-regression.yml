@@ -30,9 +30,11 @@ jobs:
       - name: Restore original verified raw source pair for first archive
         uses: actions/cache/restore@v4
         with:
-          path: ${{ runner.temp }}/frozen/edrdg-pair
+          # The cache version includes this path as well as the key. Match the
+          # original producer and regression jobs so the bootstrap can restore.
+          path: ${{ runner.temp }}/vocab/edrdg-pair
           key: edrdg-ng-pair-v1-Linux-47837313105-1
       - name: Publish missing archive assets and verify exact downloaded copies
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python ci/frozen_artifacts.py publish "$RUNNER_TEMP/frozen"
+        run: python ci/frozen_artifacts.py publish "$RUNNER_TEMP/vocab"
