@@ -9,6 +9,7 @@ from contextlib import closing
 from pathlib import Path
 from . import vocab, examples, catalog, public_catalog
 from .layer_cache import LayerCache
+from . import public_sources
 
 def available_workers():
     try:cpus=len(os.sched_getaffinity(0))
@@ -30,10 +31,13 @@ def prepare_chinese_layer(master,tomoshi,dest,cache):
     path,report,hit=cache.use('chinese',lambda db:prepare_chinese(master,tomoshi,db)[0])
     return path,report,time.perf_counter()-started,hit
 
-def build(source,tomoshi,work,output,producer,*,workers=None,expected_entries=None,inspect_databases=None,layer_cache=None):
+def build(source,tomoshi,work,output,producer,*,workers=None,expected_entries=None,inspect_databases=None,layer_cache=None,frozen=None):
     source,tomoshi,work,output=map(Path,(source,tomoshi,work,output))
     workers=available_workers() if workers is None else workers
     if type(workers) is not int or workers not in (1,2):raise ValueError('workers must be 1 or 2')
+    # Historical benchmark callers must prove both full source archives before
+    # using their original date. The production CLI has no implicit age bypass.
+    if frozen is not None:public_sources.check(source,frozen=frozen)
     if output.exists() or output.is_symlink():raise FileExistsError(output)
     output.parent.mkdir(parents=True,exist_ok=True);work.mkdir(parents=True,exist_ok=True)
     master=work/'master.sqlite';example=work/'examples.sqlite';phase={}
@@ -65,7 +69,7 @@ def build(source,tomoshi,work,output,producer,*,workers=None,expected_entries=No
         phase['tomoshi_total']=tomoshi_seconds
         phase['examples_and_tomoshi_wall']=time.perf_counter()-t
         manifest=measured('public_export_excluding_tomoshi',catalog._export,master,public,example,tomoshi,prepared_chinese=chinese,index_workers=workers)
-        summary=measured('seal',public_catalog.seal,public,producer,workers=workers)
+        summary=measured('seal',public_catalog.seal,public,producer,workers=workers,frozen=frozen)
         # Test/benchmark-only observer; not callable through the CLI. Its work is
         # deliberately excluded from the production performance measurement.
         phase['cold_build_total']=time.perf_counter()-started

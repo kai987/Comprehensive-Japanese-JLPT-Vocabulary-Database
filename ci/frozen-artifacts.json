@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "repository": "kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database",
+  "release": "regression-fixtures-2026-12-07-v1",
+  "assets": {
+    "master": {
+      "name": "JMdict_NG.gz",
+      "sha256": "18bcfffb78a3d3d00b2d54280aa9569bceb712dd251e4cf1b0214f03c392df66",
+      "bytes": 22745874
+    },
+    "examples": {
+      "name": "JMdict_e_NG_examp.gz",
+      "sha256": "0c27a0f4e78d48dc5951664859caf95e7ed8ac51f764497b86305f94e0d89d20",
+      "bytes": 13782081
+    },
+    "catalog": {
+      "name": "catalog-834854b66761feeff3bc.zip",
+      "sha256": "cf8d248210b7bd0a33f5dedfbb28336b338f997810c20c693b25f35a12dbc037",
+      "bytes": 71242429,
+      "bootstrap_artifact": 16092349372,
+      "bundle_sha256": "56b8aaf9c85aa9c473efa9b9a34aecd0ff720d219537800a5012453fc16ab09b"
+    },
+    "sdk": {
+      "name": "sdk-historical-evidence.zip",
+      "sha256": "5ba47a2cf975a8453919edb6de8aa021b970c73629f207a7601c2bc24315ee81",
+      "bytes": 318788,
+      "bootstrap_artifact": 16055368085
+    }
+  }
+}

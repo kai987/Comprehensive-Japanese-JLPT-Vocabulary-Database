@@ -47,3 +47,44 @@ test('identical imported history retains existing record and writes only extensi
  assert.equal(mergeCards([a],[c])[0],a);
  assert.deepEqual(mergeCards([c],[a]),[a]);
 });
+
+test('equivalent automatic bindings merge their earliest observed time without altering reviews',async()=>{
+ const c=await make(),sig=await signature(entry);
+ const a=rebind(c,entry,newSnap,sig,false,time+60000),b=rebind(c,entry,newSnap,sig,false,time+120000);
+ assert.equal(mergeCards([a],[b])[0],a);
+ assert.deepEqual(mergeCards([b],[a]),[a]);
+ const reviewed=appendReview(b,Rating.Good,time+180000),merged=mergeCards([a],[reviewed])[0]!;
+ assert.equal(merged.bindings[1]?.at,time+60000);assert.deepEqual(merged.reviews,reviewed.reviews);
+ assert.deepEqual(parseBackup(backup([merged])),[merged]);
+ assert.equal(mergeCards([merged],[reviewed])[0],merged);
+ assert.deepEqual(mergeCards([reviewed],[a]),[merged]);
+ // Minima of equivalent prefixes do not make an incoming extension go backwards.
+ const late=rebind(c,entry,newSnap,sig,false,time+240000);
+ const earlier=rebind(b,entry,'c'.repeat(64),sig,false,time+180000);
+ const extended=mergeCards([late],[earlier])[0]!;
+ assert.deepEqual(extended.bindings.map(x=>x.at),[time,time+120000,time+180000]);
+ assert.deepEqual(parseBackup(backup([extended])),[extended]);
+});
+
+test('manual and semantic binding forks and real grade forks remain conflicts',async()=>{
+ const c=await make(),sig=await signature(entry),a=rebind(c,entry,newSnap,sig,false,time+60000);
+ assert.throws(()=>mergeCards([a],[rebind(c,entry,'c'.repeat(64),sig,false,time+120000)]));
+ const changed={...entry,senses:[{...entry.senses[0]!,glosses:[{lang:'eng',kind:null,text:'different meaning'}]}]},changedSig=await signature(changed);
+ const manualA=rebind(c,changed,newSnap,changedSig,true,time+60000),manualB=rebind(c,changed,newSnap,changedSig,true,time+120000);
+ assert.throws(()=>mergeCards([manualA],[manualB]));
+ const b=rebind(c,entry,newSnap,sig,false,time+120000);
+ assert.throws(()=>mergeCards([appendReview(a,Rating.Good,time+180000)],[appendReview(b,Rating.Hard,time+180000)]));
+ const badSignature={...b,bindings:[b.bindings[0]!,{...b.bindings[1]!,signature:'c'.repeat(64)}]};
+ assert.throws(()=>mergeCards([a],[badSignature]));
+});
+
+test('equivalent binding imports keep transactions and stale-write checks',async()=>{
+ const localEntry={...entry,id:456},c=await makeCard(localEntry,entry.pairs![0]!,snap,time),sig=await signature(localEntry);
+ const later=rebind(c,localEntry,newSnap,sig,false,time+120000),earlier=rebind(c,localEntry,newSnap,sig,false,time+60000);
+ await saveNew(later);await importCards(backup([earlier]));
+ assert.deepEqual((await loadCards()).find(x=>x.key===c.key),earlier);
+ await assert.rejects(updateCard(later,appendReview(later,Rating.Good,time+180000)),/另一页面已修改/);
+ const good=appendReview(earlier,Rating.Good,time+180000);await updateCard(earlier,good);
+ const before=await loadCards();await assert.rejects(importCards(backup([appendReview(later,Rating.Hard,time+180000)])));
+ assert.deepEqual(await loadCards(),before);
+});

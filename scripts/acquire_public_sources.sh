@@ -1,6 +1,11 @@
 #!/usr/bin/env bash
 set -euo pipefail
-work="$1"
+tomoshi_only=false
+if [[ "${1:-}" == '--tomoshi-only' ]]; then
+  tomoshi_only=true
+  shift
+fi
+work="${1:?public source directory required}"
 pair="$work/edrdg-pair"
 mkdir -p "$work"
 download() {
@@ -50,6 +55,12 @@ get_pair() {
   fi
   python scripts/public_sources.py seal "$pair"
 }
+# Frozen regressions obtain their exact JMdict pair from ci/frozen_artifacts.py.
+# They may still reuse the same pinned Tomoshi acquisition without a live refresh.
+if "$tomoshi_only"; then
+  get_tomoshi
+  exit 0
+fi
 # Both sources run concurrently. Only EDRDG network acquisition errors permit the recovery path.
 get_pair & p1=$!
 get_tomoshi & p2=$!

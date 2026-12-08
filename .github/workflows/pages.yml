@@ -2,7 +2,7 @@ name: Public vocabulary Pages
 on:
   push:
     branches: [main]
-    paths: ['web/**', 'scripts/**', 'ci/catalog_transport.py', 'requirements.txt', '.github/workflows/pages.yml']
+    paths: ['web/**', 'scripts/**', 'ci/catalog_transport.py', 'requirements*.txt','requirements*.lock','pyproject.toml','uv.lock','poetry.lock', '.github/workflows/pages.yml']
   pull_request:
     branches: [main]
     paths: ['ci/catalog_transport.py', '.github/workflows/pages.yml']
@@ -48,7 +48,7 @@ jobs:
       - name: Derive catalog cache identity
         id: identity
         env:
-          PRODUCER_HASH: ${{ hashFiles('requirements.txt', 'scripts/*.py', 'scripts/*.sh','scripts/chinese-supplements.json','scripts/chinese-corrections.json') }}
+          PRODUCER_HASH: ${{ hashFiles('requirements.txt','requirements*.txt','requirements*.lock','pyproject.toml','uv.lock','poetry.lock','scripts/**','!scripts/**/__pycache__/**','!scripts/**/*.pyc','!scripts/**/*.pyo') }}
         run: |
           test -n "$PRODUCER_HASH"
           echo "CATALOG_DIR=$RUNNER_TEMP/public-catalog" >> "$GITHUB_ENV"

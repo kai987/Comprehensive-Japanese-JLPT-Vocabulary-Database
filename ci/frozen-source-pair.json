@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "kind": "source-pair",
+  "created": "2026-12-07",
+  "files": {
+    "JMdict_NG.gz": {
+      "sha256": "18bcfffb78a3d3d00b2d54280aa9569bceb712dd251e4cf1b0214f03c392df66",
+      "bytes": 22745874
+    },
+    "JMdict_e_NG_examp.gz": {
+      "sha256": "0c27a0f4e78d48dc5951664859caf95e7ed8ac51f764497b86305f94e0d89d20",
+      "bytes": 13782081
+    }
+  }
+}

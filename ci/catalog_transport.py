@@ -3,14 +3,16 @@ import argparse, hashlib, json, shutil, subprocess, sys, tarfile, tempfile
 from pathlib import Path,PurePosixPath
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from scripts import public_catalog as pc
+from scripts.frozen_validation import load_lock,validate_lock
 
 BUNDLE='catalog.tar.zst'
 MAX_ARCHIVE_BYTES=pc.MAX_BYTES+2*1024*1024
 MAX_MEMBERS=2048
 
-def pack(root,archive,producer,today=None):
+def pack(root,archive,producer,today=None,*,frozen=None):
     root,archive=Path(root),Path(archive)
-    pc.check(root,producer,today)
+    if frozen is not None:validate_lock(frozen,'catalog')
+    pc.check(root,producer,today,frozen=frozen)
     if archive.exists() or archive.is_symlink():raise FileExistsError(archive)
     if root.resolve() in archive.resolve().parents:raise ValueError('archive inside source catalog')
     archive.parent.mkdir(parents=True,exist_ok=True)
@@ -54,15 +56,16 @@ def extract_stream(stream,root):
     tail=stream.read(1024*1024+1)
     pc.require(len(tail)<=1024*1024 and not tail.strip(b'\0'),'unexpected archive trailing data')
 
-def restore(download,output,producer,*,expected_sha=None,allow_legacy=False,today=None):
+def restore(download,output,producer,*,expected_sha=None,allow_legacy=False,today=None,frozen=None):
     download,output=Path(download),Path(output)
+    if frozen is not None:validate_lock(frozen,'catalog')
     if output.exists() or output.is_symlink():raise FileExistsError(output)
     pc.require(download.is_dir() and not download.is_symlink(),'missing transport directory')
     pc.require(download.resolve()!=output.resolve() and download.resolve() not in output.resolve().parents,'invalid destination')
     entries=list(download.iterdir());archive=download/BUNDLE
     if not archive.exists() and not archive.is_symlink():
         pc.require(allow_legacy and expected_sha is None,'missing compressed catalog')
-        summary=pc.check(download,producer,today)
+        summary=pc.check(download,producer,today,frozen=frozen)
         output.parent.mkdir(parents=True,exist_ok=True)
         download.rename(output);return summary
     pc.require(len(entries)==1 and archive.is_file() and not archive.is_symlink(),'unexpected transport files')
@@ -79,7 +82,7 @@ def restore(download,output,producer,*,expected_sha=None,allow_legacy=False,toda
                 proc.kill();proc.wait();raise
             finally:proc.stdout.close()
             pc.require(proc.wait()==0,'zstd decompression failed')
-        summary=pc.check(root,producer,today)
+        summary=pc.check(root,producer,today,frozen=frozen)
         if output.exists() or output.is_symlink():raise FileExistsError(output)
         root.rename(output)
     return summary
@@ -89,12 +92,14 @@ def main():
     q=s.add_parser('pack');q.add_argument('root');q.add_argument('archive');q.add_argument('producer')
     r=s.add_parser('restore');r.add_argument('download');r.add_argument('output');r.add_argument('producer')
     r.add_argument('--sha256');r.add_argument('--allow-legacy',action='store_true')
+    for parser in (q,r):parser.add_argument('--frozen-lock',type=Path,help='pinned historical catalog validation context')
     a=p.parse_args()
     try:
-        if a.cmd=='pack':result=pack(a.root,a.archive,a.producer)
+        frozen=load_lock(a.frozen_lock,'catalog') if a.frozen_lock else None
+        if a.cmd=='pack':result=pack(a.root,a.archive,a.producer,frozen=frozen)
         else:
             if not a.allow_legacy and not a.sha256:p.error('restore requires --sha256 unless --allow-legacy is explicit')
-            result=restore(a.download,a.output,a.producer,expected_sha=a.sha256,allow_legacy=a.allow_legacy)
+            result=restore(a.download,a.output,a.producer,expected_sha=a.sha256,allow_legacy=a.allow_legacy,frozen=frozen)
         print(json.dumps(result,ensure_ascii=False))
     except (ValueError,OSError,tarfile.TarError,subprocess.SubprocessError) as e:p.exit(1,f'Catalog transport failed: {e}\n')
 if __name__=='__main__':main()

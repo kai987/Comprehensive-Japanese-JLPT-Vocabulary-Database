@@ -1,0 +1,81 @@
+import hashlib
+from pathlib import Path
+import tempfile
+import unittest
+from unittest.mock import patch
+import zipfile
+
+from ci import frozen_artifacts as fixtures
+from ci.build_summary import render
+
+
+class FrozenArtifactsTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.root = Path(self.temp.name)
+
+    def test_asset_identity_checks_bytes_hash_and_symlink(self):
+        data = self.root / 'source.gz'
+        data.write_bytes(b'original')
+        expected = {'bytes': 8, 'sha256': hashlib.sha256(b'original').hexdigest()}
+        self.assertTrue(fixtures.verified(data, expected))
+        data.write_bytes(b'modified')
+        self.assertFalse(fixtures.verified(data, expected))
+        data.write_bytes(b'original!')
+        self.assertFalse(fixtures.verified(data, expected))
+        link = self.root / 'link.gz'
+        link.symlink_to(data)
+        self.assertFalse(fixtures.verified(link, expected))
+
+    def test_zip_rejects_extra_duplicate_link_and_oversized_members_before_writes(self):
+        cases = [('extra', [('file.json', b'{}'), ('extra.json', b'{}')], 100),
+                 ('duplicate', [('file.json', b'{}'), ('file.json', b'{}')], 100),
+                 ('oversize', [('file.json', b'123456')], 5),
+                 ('traversal', [('../file.json', b'{}')], 100)]
+        for name, entries, budget in cases:
+            archive = self.root / (name + '.zip')
+            with zipfile.ZipFile(archive, 'w') as stream:
+                for path, content in entries:
+                    stream.writestr(path, content)
+            out = self.root / name
+            with self.assertRaises(ValueError):
+                fixtures.extract_zip(archive, out, {'file.json'}, budget)
+            self.assertFalse(out.exists())
+        archive = self.root / 'link.zip'
+        with zipfile.ZipFile(archive, 'w') as stream:
+            member = zipfile.ZipInfo('file.json')
+            member.create_system = 3
+            member.external_attr = 0o120777 << 16
+            stream.writestr(member, '/tmp/target')
+        with self.assertRaises(ValueError):
+            fixtures.extract_zip(archive, self.root / 'link-out', {'file.json'}, 100)
+
+    def test_local_exact_asset_needs_no_network_and_wrong_bytes_never_replace_it(self):
+        source = self.root / 'source'
+        source.write_bytes(b'fixture')
+        spec = {'assets': {'test': {'name': 'fixture.gz', 'bytes': 7,
+                                  'sha256': hashlib.sha256(b'fixture').hexdigest()}}}
+        with patch.object(fixtures, 'SPEC', spec), patch.object(fixtures.subprocess, 'run') as network:
+            out = fixtures.asset('test', self.root / 'assets', local=source)
+            self.assertEqual(out.read_bytes(), b'fixture')
+            source.write_bytes(b'corrupt')
+            self.assertEqual(fixtures.asset('test', out.parent, local=source).read_bytes(), b'fixture')
+            network.assert_not_called()
+
+    def test_summary_stays_small_with_large_audit_and_reports_failure_truthfully(self):
+        report = {'equivalent': True, 'source_sha256': 'a' * 64,
+                  'matching_verification': {'count': 1869, 'changes': [{'large': 'x' * 2000}] * 5000},
+                  'correction_verification': {'statuses': {'applied': 379}, 'applied_keys': list(range(100000))}}
+        summary = render(report)
+        self.assertIn('PASS', summary)
+        self.assertIn('1869', summary)
+        self.assertIn('379', summary)
+        self.assertLess(len(summary.encode()), 4096)
+        report['equivalent'] = False
+        self.assertIn('FAIL', render(report))
+        self.assertNotIn('PASS', render(report))
+
+
+if __name__ == '__main__':
+    unittest.main()

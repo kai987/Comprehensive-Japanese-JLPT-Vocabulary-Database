@@ -13,11 +13,13 @@ try:
     from .pos_index import POS_KEYS,entry_groups
     from .chinese_references import FILENAME as REFERENCE_FILE,validate as validate_references,candidate_fits_entry
     from .chinese_supplements import FILENAME as SUPPLEMENT_FILE,validate as validate_supplements,validate_entry as validate_supplement_entry
+    from .frozen_validation import load_lock,validate_lock,validate_manifest as validate_frozen_manifest,validate_inventory as validate_frozen_inventory
 except ImportError:
     from kana_index import GROUPS, group_for, shard_name
     from pos_index import POS_KEYS,entry_groups
     from chinese_references import FILENAME as REFERENCE_FILE,validate as validate_references,candidate_fits_entry
     from chinese_supplements import FILENAME as SUPPLEMENT_FILE,validate as validate_supplements,validate_entry as validate_supplement_entry
+    from frozen_validation import load_lock,validate_lock,validate_manifest as validate_frozen_manifest,validate_inventory as validate_frozen_inventory
 
 MIN_COUNTS={'entries':200000,'levelCount':7000,'chineseCount':190000,'exampleCount':25000}
 MAX_AGE_DAYS=31
@@ -41,7 +43,7 @@ def hash_file(path):
         for chunk in iter(lambda:f.read(1024*1024),b''): h.update(chunk)
     return {'bytes':path.stat().st_size,'sha256':h.hexdigest()}
 
-def manifest(root,today=None):
+def manifest(root,today=None,*,frozen=None):
     require(root.is_dir() and not root.is_symlink(),'missing catalog directory')
     p=root/'manifest.json'
     require(p.is_file() and not p.is_symlink(),'missing manifest')
@@ -50,8 +52,10 @@ def manifest(root,today=None):
     require(isinstance(m.get('sources'),list) and set(m['sources'])==SOURCES,'unexpected source set')
     require(re.fullmatch(r'[0-9a-f]{20}',m.get('version','')) is not None,'invalid data version')
     require(re.fullmatch(r'[0-9a-f]{64}',m.get('snapshot','')) is not None,'invalid snapshot hash')
-    created=date.fromisoformat(m['created']);age=((today or date.today())-created).days
-    require(-1<=age<=MAX_AGE_DAYS,'snapshot is stale or future-dated')
+    if frozen is None:
+        created=date.fromisoformat(m['created']);age=((today or date.today())-created).days
+        require(-1<=age<=MAX_AGE_DAYS,'snapshot is stale or future-dated')
+    else:validate_frozen_manifest(frozen,m)
     for k,v in MIN_COUNTS.items():
         require(natural(m.get(k)) and m[k]>=v,f'catalog below minimum: {k}')
         if k!='entries': require(m[k]<=m['entries'],f'invalid count: {k}')
@@ -205,18 +209,20 @@ def summary(m,files):
     return {'created':m['created'],'snapshot':m['snapshot'],'entries':m['entries'],'version':m['version'],
             'files':len(files),'bytes':sum(f['bytes'] for f in files.values())}
 
-def seal(root,producer,today=None,*,workers=1):
+def seal(root,producer,today=None,*,workers=1,frozen=None):
     root=Path(root);producer_valid(producer);workers=checked_workers(workers)
+    if frozen is not None:validate_lock(frozen,'source-pair')
     require(not (root/INVENTORY).exists() and not (root/INVENTORY).is_symlink(),'inventory already exists')
-    m=manifest(root,today);files=file_inventory(root,m,workers=workers);validate_rows(root,m,files,workers=workers)
+    m=manifest(root,today,frozen=frozen);files=file_inventory(root,m,workers=workers);validate_rows(root,m,files,workers=workers)
     data={'schema':1,'producer':producer,'files':files}
     (root/INVENTORY).write_text(json.dumps(data,sort_keys=True,separators=(',',':'))+'\n',encoding='utf-8')
     return summary(m,files)
 
-def check(root,producer,today=None,*,workers=None):
-    root=Path(root);producer_valid(producer);m=manifest(root,today);workers=checked_workers(workers)
+def check(root,producer,today=None,*,workers=None,frozen=None):
+    root=Path(root);producer_valid(producer);m=manifest(root,today,frozen=frozen);workers=checked_workers(workers)
     p=root/INVENTORY
     require(p.is_file() and not p.is_symlink(),'catalog integrity inventory missing')
+    if frozen is not None:validate_frozen_inventory(frozen,p,producer)
     inv=read_json(p)
     require(isinstance(inv,dict) and inv.get('schema')==1 and inv.get('producer')==producer,'producer mismatch')
     files=file_inventory(root,m,workers=workers)
@@ -226,9 +232,11 @@ def check(root,producer,today=None,*,workers=None):
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('command',choices=('seal','check'));p.add_argument('directory',type=Path);p.add_argument('producer');p.add_argument('--workers',type=int,choices=(1,2))
+    p.add_argument('--frozen-lock',type=Path,help='explicit historical source lock for sealing, or pinned catalog lock for checking')
     a=p.parse_args()
     try:
-        print(json.dumps((seal if a.command=='seal' else check)(a.directory,a.producer,workers=a.workers),ensure_ascii=False))
+        frozen=load_lock(a.frozen_lock,'source-pair' if a.command=='seal' else 'catalog') if a.frozen_lock else None
+        print(json.dumps((seal if a.command=='seal' else check)(a.directory,a.producer,workers=a.workers,frozen=frozen),ensure_ascii=False))
     except (OSError,ValueError,KeyError,TypeError,AttributeError) as e:
         p.exit(1,f'Catalog validation failed: {e}\n')
 

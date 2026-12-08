@@ -70,12 +70,8 @@ jobs:
         run: |
           set -euo pipefail
           dest="$RUNNER_TEMP/public-catalog"
-          if ! python3 scripts/public_catalog.py check "$dest" "$PRODUCER"; then
-            rm -rf "$dest"
-            gh run download 47893604585 --repo "$GITHUB_REPOSITORY" --name public-catalog-47893604585-1 --dir "$RUNNER_TEMP/frozen-transfer"
-            python3 ci/catalog_transport.py restore "$RUNNER_TEMP/frozen-transfer" "$dest" "$PRODUCER" --allow-legacy
-          fi
-          python3 scripts/public_catalog.py check "$dest" "$PRODUCER" | tee "$RUNNER_TEMP/quality/source.json"
+          python ci/frozen_artifacts.py catalog "$dest"
+          python3 scripts/public_catalog.py check "$dest" "$PRODUCER" --frozen-lock ci/frozen-browser-catalog.json | tee "$RUNNER_TEMP/quality/source.json"
           python3 -c 'import json,sys;d=json.load(open(sys.argv[1]));assert d["entries"]==219427 and d["files"]==1351 and d["bytes"]==351643141 and d["version"]=="834854b66761feeff3bc"' "$RUNNER_TEMP/quality/source.json"
       - uses: actions/cache/restore@v4
         with:
@@ -84,9 +80,12 @@ jobs:
           restore-keys: |
             edrdg-ng-pair-v1-Linux-
       - name: Rebuild real master for local API stress
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          python scripts/public_sources.py check "$RUNNER_TEMP/vocab/edrdg-pair"
+          python ci/frozen_artifacts.py sources "$RUNNER_TEMP/vocab"
+          python scripts/public_sources.py check "$RUNNER_TEMP/vocab/edrdg-pair" --frozen-lock ci/frozen-source-pair.json
           echo '18bcfffb78a3d3d00b2d54280aa9569bceb712dd251e4cf1b0214f03c392df66  '"$RUNNER_TEMP/vocab/edrdg-pair/JMdict_NG.gz" | sha256sum -c -
           python -m scripts.vocab build "$RUNNER_TEMP/vocab/edrdg-pair/JMdict_NG.gz" "$RUNNER_TEMP/master.sqlite" --expected-entries 219427 --workers 2
       - name: Mixed concurrent real local API stress
