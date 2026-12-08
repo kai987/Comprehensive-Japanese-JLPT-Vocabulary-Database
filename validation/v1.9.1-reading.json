@@ -1,0 +1,173 @@
+{
+  "version": "1.9.1",
+  "status": "published_and_verified",
+  "date": "2026-12-09",
+  "timezone": "Asia/Tokyo",
+  "changes": [
+    "Readable sense filtering retains independent examples and language-specific content",
+    "Empty senses consolidated without renumbering or deleting raw records",
+    "Counted reference/candidate disclosure groups, 12 initial and in-place expansion",
+    "Both learning consumers show 10 readable senses then in-place expansion; scope and pair restrictions retained"
+  ],
+  "core": {
+    "pr": 53,
+    "head": "252af35f9d28f7dee3916ae669995850de5bc3cf",
+    "main": "fc991f094c14f089c8d89bea6ccd384edb65513e",
+    "tree": "1489720df666cea0e62483ac0b1fc87a6e33402c",
+    "prCi": [
+      48142303452,
+      48142303509,
+      48142303681,
+      48142303632
+    ],
+    "mainCi": 48148103505,
+    "pagesRun": 48148103387,
+    "http": {
+      "status": "passed",
+      "mainCommit": "fc991f094c14f089c8d89bea6ccd384edb65513e",
+      "run": 48148103387,
+      "artifact": 16207524725,
+      "artifactSha256": "6bd1b3b2dcf62b44b20052ffd99058f1e68515cd06d4717368c9743cf29235b6",
+      "checkedAt": "2026-12-08T20:03:13.180138+00:00",
+      "files": [
+        {
+          "path": "index.html",
+          "bytes": 749,
+          "sha256": "9c6fa605f83eb2e6dded0baa13835415908592a464122e3bee18e28f6c43497e",
+          "matchesOfficialArtifact": true
+        },
+        {
+          "path": "favicon.ico",
+          "bytes": 5430,
+          "sha256": "83d35fc7b65c1c6d4dedf63272640d7a2f210c95794e61736a818629f91be050",
+          "matchesOfficialArtifact": true
+        },
+        {
+          "path": "favicon.svg",
+          "bytes": 436,
+          "sha256": "0930c8d835e1861ca09cca0cc6c0d3b4c8f92b14456ffd2a6d6dd3a758558abb",
+          "matchesOfficialArtifact": true
+        },
+        {
+          "path": "assets/Study-C5mIWhzP.js",
+          "bytes": 10699,
+          "sha256": "aa49947700038dc6645d12fc7f7b518a16bca5bd84a96db53f0dd9d9f435fb9a",
+          "matchesOfficialArtifact": true
+        },
+        {
+          "path": "assets/index-9YiRO8J0.js",
+          "bytes": 267024,
+          "sha256": "dd20b7981a8b0ce81a277a5e012d3a4e3504ab7b7563751e71104bcbbff65d59",
+          "matchesOfficialArtifact": true
+        },
+        {
+          "path": "assets/index-BEK9-2X5.css",
+          "bytes": 13638,
+          "sha256": "3bcabd619e292a990bd8aebdf26780d47313c6a4f0d9abc994770054bc8f7e03",
+          "matchesOfficialArtifact": true
+        },
+        {
+          "path": "assets/review-CckxXYpm.js",
+          "bytes": 28070,
+          "sha256": "04ca0908a3dcb859b211ec8fb17234d0b8a6d14a4773884d3261c9e3c2c9050d",
+          "matchesOfficialArtifact": true
+        },
+        {
+          "path": "assets/catalog.worker-T50dOBKB.js",
+          "bytes": 31089,
+          "sha256": "23093835b979363e07d5b7baf47353455594503f0241ac4e4b6418576bd2fb38",
+          "matchesOfficialArtifact": true
+        },
+        {
+          "path": "sdk/v1/lexical.mjs",
+          "bytes": 9477,
+          "sha256": "3ce5dfe5bdb3b26a07b252da9558d51bfbc52f1a54863855976a0b8a0a8a3347",
+          "matchesOfficialArtifact": true
+        },
+        {
+          "path": "sdk/v1/client.mjs",
+          "bytes": 26587,
+          "sha256": "7d4d447436e7375a6e52543b33ba50a8a59fb779e25b7801751bc611e7fccc38",
+          "matchesOfficialArtifact": true
+        },
+        {
+          "path": "sdk/v1/client.d.mts",
+          "bytes": 3611,
+          "sha256": "3ffec22be393ff0d0ef54517f13d2322587cc3bad483341bf11c01ca804d5cfd",
+          "matchesOfficialArtifact": true
+        },
+        {
+          "path": "sdk/v1/lexical.d.mts",
+          "bytes": 2350,
+          "sha256": "5fc8703879920e54086439690e8dce395ce4a302973989dd09024eba38e7d829",
+          "matchesOfficialArtifact": true
+        },
+        {
+          "path": "sdk/v1/extension-data.mjs",
+          "bytes": 18471,
+          "sha256": "0e5efea0669ceccf648f186d4815448d0c59ae1978a5f50ae32a21828b0ab898",
+          "matchesOfficialArtifact": true
+        },
+        {
+          "path": "sdk/v1/context-data.mjs",
+          "bytes": 13536,
+          "sha256": "bfd08fafedced2974efd7e4ed625d67d7c71695bf79f8e5ba459001197ba8169",
+          "matchesOfficialArtifact": true
+        }
+      ],
+      "manifest": {
+        "version": "111ea95b775894e4ef1e",
+        "snapshot": "18bcfffb78a3d3d00b2d54280aa9569bceb712dd251e4cf1b0214f03c392df66",
+        "sha256": "6bf23b86397e2622a710388ca34188133593789de7e39d55867b18ccae4cc720"
+      },
+      "liveBrowser": {
+        "status": "passed",
+        "checkedAt": "2026-12-08T20:05:07.641694+00:00",
+        "observations": [
+          "構える: senses 1–7 remain readable; empty IDs 8–18 consolidated with original IDs",
+          "Japanese/Chinese/English switches work; returned to Japanese",
+          "Source attribution and original examples remain accessible; no learning records changed"
+        ]
+      }
+    },
+    "localUnitTests": 101
+  },
+  "n1": {
+    "pr": 66,
+    "head": "ea85e37860dc84bc6646478a6f25a099d65feec8",
+    "main": "08b528bccf43d2a2f34e144174973cb4d17a2713",
+    "mergedTree": "30a8736fbdada41b61f509a1b9b5b39562a3759e",
+    "prCi": 48143050052,
+    "mainCi": 48144937977,
+    "nodeTests": 427,
+    "pythonTests": 28,
+    "browserTests": 430,
+    "browserFailed": 0,
+    "browserFlaky": 0,
+    "browserSkipped": 0,
+    "verifiedFiles": 388,
+    "releaseManifestSha256": "1a62374bc6a567f91db1696fac1f5c3de0f10a539e2539fef071f9829983757e",
+    "liveBrowser": "passed",
+    "cleanup": "inspection completed; active inputs and evidence retained; recycling deferred on Linux without macOS Trash"
+  },
+  "it": {
+    "pr": 52,
+    "head": "743ae0f349b7cf4ec403b2bced07c69333a77b82",
+    "main": "435757488caaa32a91436b8ee0e6e91e86959c22",
+    "tree": "7ea3065aa50d39cdce12f1e57d818a131a371785",
+    "prCi": 48144081554,
+    "mainCi": 48145136033,
+    "unitTests": 353,
+    "pagesBuilt": 500,
+    "http": "Final-run EXPECTED_RELEASE verified independently, sourceCommit and assets match",
+    "dictionaryJavascriptSha256": "98290c46af4f24ed8649af7c4c93a667a01eb017a4bd8fa53ef5ec040de06bf9",
+    "dictionaryCssSha256": "7dd2ce4b65f705e4923553da1cff3c02deacd5dcb18a2f5a781a9eaded01d851",
+    "liveBrowser": "passed"
+  },
+  "boundaries": {
+    "newHumanReviews": 0,
+    "dictionaryCoreChanged": false,
+    "sdkChanged": false,
+    "learningRecordsChanged": false
+  }
+}

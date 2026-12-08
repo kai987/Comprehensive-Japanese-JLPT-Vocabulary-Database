@@ -75,7 +75,17 @@ group, then expose the remaining records without fetching more data. Empty
 public-language records remain in the underlying catalog with their original
 IDs, and senses with standalone Japanese examples remain readable.
 
-The fixed evaluation set in V1.9.2 will distinguish synthetic contract tests,
-AI-assisted assessments and actual human judgments. Tool completion or passing
-regression tests will not be reported as human-verified semantic accuracy.
+V1.9.1 has been published and independently verified on all three sites. See
+[the release evidence](../validation/v1.9.1-reading.json) for exact commits,
+workflow runs, official artifact checksums and live interaction checks.
+
+The fixed evaluation set in V1.9.2 distinguishes synthetic contract tests,
+AI-assisted assessments and actual human judgments. It contains 29 synthetic
+contracts and 28 public cases covering 26 entries, with zero human gold cases.
+Tool completion or passing regression tests is not human-verified semantic accuracy.
+The [review guide](japanese-review-batches.md) documents priority selection,
+atomic decisions, immutable evidence and escaped comparison reports. The
+[evaluation guide](japanese-review-evaluation.md) records denominators and known
+false positives and misses, and the full-source CI evaluates the same fixture
+against the complete sealed production candidate.
 Private frozen sample rows and membership links remain outside the repository.
