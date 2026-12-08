@@ -2,10 +2,10 @@ name: Vocabulary infrastructure CI
 on:
   push:
     branches: [main]
-    paths: ['scripts/**', 'ci/**', 'tests/**', 'requirements*.txt','requirements*.lock','pyproject.toml','uv.lock','poetry.lock', '.github/workflows/ci.yml', '.github/workflows/pages.yml']
+    paths: ['scripts/**', 'ci/**', 'tests/**', 'benchmarks/*.py', 'requirements*.txt','requirements*.lock','pyproject.toml','uv.lock','poetry.lock', '.github/workflows/ci.yml', '.github/workflows/pages.yml']
   pull_request:
     branches: [main]
-    paths: ['scripts/**', 'ci/**', 'tests/**', 'requirements*.txt','requirements*.lock','pyproject.toml','uv.lock','poetry.lock', '.github/workflows/ci.yml', '.github/workflows/pages.yml']
+    paths: ['scripts/**', 'ci/**', 'tests/**', 'benchmarks/*.py', 'requirements*.txt','requirements*.lock','pyproject.toml','uv.lock','poetry.lock', '.github/workflows/ci.yml', '.github/workflows/pages.yml']
   workflow_dispatch:
   workflow_call:
 permissions:

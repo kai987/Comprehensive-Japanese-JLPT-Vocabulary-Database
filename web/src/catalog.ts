@@ -1,8 +1,9 @@
 import {createAsyncLru} from './cache.ts';
 import {openPublicManifest,readVerifiedShard} from './public-integrity.ts';
 import {isChineseGlossPairs} from './chinese-gloss-variants.ts';
+import {pagedBrowse} from './paged-browse.ts';
 import type {ChineseGlossPair} from './chinese-gloss-variants.ts';
-export type Manifest={mode:'local'|'public';kanaIndex?:boolean;kanaCounts?:Record<string,number>;posIndex?:boolean;posCounts?:Record<string,number>;snapshot:string;created:string;version?:string;integrityHash?:string;entries:number;levelCount?:number;chineseCount?:number;chineseReferenceCount?:number;chineseReferenceOnlyCount?:number;chineseCandidateCount?:number;chineseSupplementCount?:number;chineseSupplementEntryCount?:number;exampleCount?:number;sources:string[];credits:Record<string,string>;license:string;modifications?:string};
+export type Manifest={mode:'local'|'public';kanaIndex?:boolean;kanaCounts?:Record<string,number>;posIndex?:boolean;posCounts?:Record<string,number>;browseIndex?:1;browseBlockSize?:number;chineseIndex?:1;chineseBucketCount?:number;snapshot:string;created:string;version?:string;integrityHash?:string;entries:number;levelCount?:number;chineseCount?:number;chineseReferenceCount?:number;chineseReferenceOnlyCount?:number;chineseCandidateCount?:number;chineseSupplementCount?:number;chineseSupplementEntryCount?:number;exampleCount?:number;sources:string[];credits:Record<string,string>;license:string;modifications?:string};
 export type Hit={id:number;form:string;reading:string;tier?:string;score?:number};
 export type IndexRow=[string,number,string,string,string,string];
 export type Sense={id:number;glosses:{lang:string;text:string;kind:string|null}[];pos:string[];restrictions:{type:string;value:string}[];notes:string[]};
@@ -110,14 +111,11 @@ function root(m:Manifest){return publicDataBase+m.version+'/'}
 const searchCache=createAsyncLru<SearchShard>(8,{maxWeight:100000,weight:s=>s.rows.length});
 const detailCache=createAsyncLru<Entry[]>(8,{maxWeight:2500,weight:rows=>rows.length});
 const referenceCache=createAsyncLru<Map<number,ChineseReference[]>>(2);
-async function chineseReferences(m:Manifest){
- const path='chinese-references.json';
- return referenceCache.get(shardKey(m,path),async()=>{
-  const rows=await shardJson<{id:number;references:ChineseReference[]}[]>(m,path);
+function parseReferences(rows:{id:number;references:ChineseReference[]}[],expected:number,bucket?:number){
   const refs=new Map<number,ChineseReference[]>();
   if(!Array.isArray(rows))throw new Error('中文参考释义格式无效');
   for(const row of rows){
-   if(!Number.isSafeInteger(row.id)||row.id<=0||refs.has(row.id)||!Array.isArray(row.references)||!row.references.length||row.references.some(r=>!Number.isSafeInteger(r.sourceSense)||r.sourceSense<0||!['unmatched','ambiguous','restricted_review'].includes(r.status)||!Array.isArray(r.glosses)||!r.glosses.length||r.glosses.some(g=>typeof g!=='string'||!g.trim())))throw new Error('中文参考释义格式无效');
+   if(!row||!Number.isSafeInteger(row.id)||row.id<=0||refs.has(row.id)||(bucket!==undefined&&row.id%CHINESE_BUCKET_COUNT!==bucket)||!Array.isArray(row.references)||!row.references.length||row.references.some(r=>!r||!Number.isSafeInteger(r.sourceSense)||r.sourceSense<0||!['unmatched','ambiguous','restricted_review'].includes(r.status)||!Array.isArray(r.glosses)||!r.glosses.length||r.glosses.some(g=>typeof g!=='string'||!g.trim())))throw new Error('中文参考释义格式无效');
    const sourceSenses=new Set<number>(),candidateSenses=new Set<number>();
    for(const r of row.references){
     if(sourceSenses.has(r.sourceSense))throw new Error('中文参考释义格式无效');sourceSenses.add(r.sourceSense);
@@ -128,23 +126,52 @@ async function chineseReferences(m:Manifest){
    }
    refs.set(row.id,row.references);
   }
-  if(refs.size!==m.chineseReferenceCount)throw new Error('中文参考释义数量不一致');
+  if(refs.size!==expected)throw new Error('中文参考释义数量不一致');
   return refs;
- });
+}
+function chineseReferences(m:Manifest){
+ const path='chinese-references.json';
+ return referenceCache.get(shardKey(m,path),async()=>parseReferences(await shardJson(m,path),m.chineseReferenceCount!));
 }
 const supplementCache=createAsyncLru<Map<number,ChineseSupplement[]>>(2);
-function chineseSupplements(m:Manifest){
- const path='chinese-supplements.json';
- return supplementCache.get(shardKey(m,path),async()=>{
-  const rows=await shardJson<ChineseSupplement[]>(m,path),groups=new Map<number,ChineseSupplement[]>(),keys=new Set<string>();
+function parseSupplements(rows:ChineseSupplement[],expected:number,expectedEntries:number,bucket?:number){
+  const groups=new Map<number,ChineseSupplement[]>(),keys=new Set<string>();
+  if(!Array.isArray(rows))throw new Error('中文补充译文格式无效');
   for(const r of rows){
+   if(!r)throw new Error('中文补充译文格式无效');
    const key=r.id+':'+r.sense;
-   if(!Number.isSafeInteger(r.id)||r.id<=0||!Number.isSafeInteger(r.sense)||r.sense<=0||keys.has(key)||!(/^[a-f0-9]{64}$/).test(r.sourceHash)||r.source!=='JMdict'||!['ai_assisted','human'].includes(r.method)||!['unreviewed','reviewed'].includes(r.reviewStatus)||!Array.isArray(r.glosses)||!r.glosses.length||r.glosses.some(g=>typeof g!=='string'||!g.trim()))throw new Error('中文补充译文格式无效');
+   if(!Number.isSafeInteger(r.id)||r.id<=0||(bucket!==undefined&&r.id%CHINESE_BUCKET_COUNT!==bucket)||!Number.isSafeInteger(r.sense)||r.sense<=0||keys.has(key)||!(/^[a-f0-9]{64}$/).test(r.sourceHash)||r.source!=='JMdict'||!['ai_assisted','human'].includes(r.method)||!['unreviewed','reviewed'].includes(r.reviewStatus)||!Array.isArray(r.glosses)||!r.glosses.length||r.glosses.some(g=>typeof g!=='string'||!g.trim()))throw new Error('中文补充译文格式无效');
    keys.add(key);const list=groups.get(r.id)??[];list.push(r);groups.set(r.id,list);
   }
-  if(keys.size!==m.chineseSupplementCount||groups.size!==m.chineseSupplementEntryCount)throw new Error('中文补充译文数量不一致');
+  if(keys.size!==expected||groups.size!==expectedEntries)throw new Error('中文补充译文数量不一致');
   return groups;
+}
+function chineseSupplements(m:Manifest){
+ const path='chinese-supplements.json';
+ return supplementCache.get(shardKey(m,path),async()=>parseSupplements(await shardJson(m,path),m.chineseSupplementCount!,m.chineseSupplementEntryCount!));
+}
+const CHINESE_BUCKET_COUNT=64;
+type ChineseBucket=[number,number,number,number];
+const chineseIndexCache=createAsyncLru<ChineseBucket[]>(2);
+const referenceBucketCache=createAsyncLru<Map<number,ChineseReference[]>>(16);
+const supplementBucketCache=createAsyncLru<Map<number,ChineseSupplement[]>>(16);
+function chineseIndex(m:Manifest){
+ const path='chinese/index.json';
+ return chineseIndexCache.get(shardKey(m,path),async()=>{
+  const rows=await shardJson<ChineseBucket[]>(m,path);
+  if(m.chineseBucketCount!==CHINESE_BUCKET_COUNT||!Array.isArray(rows)||rows.length!==CHINESE_BUCKET_COUNT||rows.some((r,i)=>!Array.isArray(r)||r.length!==4||r[0]!==i||!r.every(n=>Number.isSafeInteger(n)&&n>=0)||r[1]>m.entries||r[3]>m.entries||r[3]>r[2])||rows.reduce((n,r)=>n+r[1],0)!==m.chineseReferenceCount||rows.reduce((n,r)=>n+r[2],0)!==m.chineseSupplementCount||rows.reduce((n,r)=>n+r[3],0)!==m.chineseSupplementEntryCount)throw new Error('中文附加资料分桶索引无效');
+  return rows;
  });
+}
+async function chineseDetails(m:Manifest,id:number){
+ if(m.chineseIndex!==1)return Promise.all([m.chineseReferenceCount?chineseReferences(m):undefined,m.chineseSupplementCount?chineseSupplements(m):undefined]);
+ if(!m.chineseReferenceCount&&!m.chineseSupplementCount)return [undefined,undefined] as const;
+ const index=await chineseIndex(m),bucket=id%CHINESE_BUCKET_COUNT,[,refs,supplements,entries]=index[bucket];
+ const refPath='chinese/references/'+bucket+'.json',suppPath='chinese/supplements/'+bucket+'.json';
+ return Promise.all([
+  refs?referenceBucketCache.get(shardKey(m,refPath),async()=>parseReferences(await shardJson(m,refPath),refs,bucket)):undefined,
+  supplements?supplementBucketCache.get(shardKey(m,suppPath),async()=>parseSupplements(await shardJson(m,suppPath),supplements,entries,bucket)):undefined,
+ ]);
 }
 const browseCache=createAsyncLru<KanaRow[]>(5,{maxWeight:260000,weight:rows=>rows.length});
 function shardKey(m:Manifest,path:string){return root(m)+path+'|'+(m.integrityHash??'unchecked')}
@@ -175,8 +202,9 @@ export async function search(m:Manifest,q:string,reading:string,level:string,pos
  return chooseIndexed(rows,term,reading,level,60,allowed);
 }
 export async function detail(m:Manifest,id:number,signal?:AbortSignal):Promise<Entry>{
+ if(!Number.isSafeInteger(id)||id<=0)throw new Error('无效的词条编号');
  if(m.mode==='local')return json<Entry>('/api/entry/'+id,false,signal);
- const [rows,refs,supplements]=await Promise.all([detailRows(m,'entries/'+(id%1024)+'.json'),m.chineseReferenceCount?chineseReferences(m):Promise.resolve(undefined),m.chineseSupplementCount?chineseSupplements(m):Promise.resolve(undefined)]);
+ const [rows,[refs,supplements]]=await Promise.all([detailRows(m,'entries/'+(id%1024)+'.json'),chineseDetails(m,id)]);
  const x=rows.find(r=>r.id===id);
  if(!x)throw new Error('当前词典快照没有此词条');
  const found=refs?.get(id),supplement=supplements?.get(id);
@@ -225,6 +253,10 @@ export async function browse(m:Manifest,group:string,level:string,page=1,pos='',
  if((group==='all'||pos)&&!m.posIndex)throw new Error('当前数据尚无词性索引');
  if(pos&&!POS_OPTIONS.some(x=>x.id===pos))throw new Error('无效的词性');
  if(m.mode==='local')return json<BrowsePage>('/api/kana?'+new URLSearchParams({group,level,page:String(page),pos}),false,signal);
+ if(m.browseIndex===1){
+  const scope=group==='all'||group==='other'?group:String(group.codePointAt(0));
+  return pagedBrowse(m,scope,level,page,pos||'all',POS_OPTIONS.map(option=>option.id||'all'),{load:path=>shardJson(m,path),key:path=>shardKey(m,path)});
+ }
  if(group==='all')return cachedKanaPage(await posRows(m,pos),level,page);
  const name=group==='other'?'other':String(group.codePointAt(0));
  const [rows,allowed]=await Promise.all([cachedRows(m,'kana/'+name+'.json'),pos?posMembership(m,pos):Promise.resolve(undefined)]);

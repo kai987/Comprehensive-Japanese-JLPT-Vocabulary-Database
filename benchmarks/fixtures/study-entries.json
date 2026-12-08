@@ -1,0 +1,645 @@
+{
+  "scope": "Fixed actual-entry subset served only by the fast browser API fixture. Full-source browser acceptance uses the real sealed public catalog and no intercepted routes.",
+  "source": {
+    "snapshot": "18bcfffb78a3d3d00b2d54280aa9569bceb712dd251e4cf1b0214f03c392df66",
+    "version": "e5ded0f1e913fb4202f9",
+    "inventory_sha256": "b3e1d7e14ce8b877f38f923172419747a86498089a894f418795f2ec448ef0ff",
+    "files": {
+      "e5ded0f1e913fb4202f9/chinese-references.json": {
+        "bytes": 814170,
+        "sha256": "300ce0b94c0cd00ecbc16daed78eedd5c791657a04ec6b611e5886bf0abe5b1f"
+      },
+      "e5ded0f1e913fb4202f9/chinese-supplements.json": {
+        "bytes": 61792,
+        "sha256": "abbd9e345598d15c1b38193b11e87277a784e6e2e94b8e10cb9ef3b0e561f640"
+      },
+      "e5ded0f1e913fb4202f9/entries/368.json": {
+        "bytes": 482992,
+        "sha256": "ad8bd57a8d450ad0539151611b04160417e584017380e30638818183e94d9d0d"
+      },
+      "e5ded0f1e913fb4202f9/entries/42.json": {
+        "bytes": 457066,
+        "sha256": "411ec41fa7a900ce76ffed2baf156eccfcd85e4921ce3b95b33412b50f4bd9f1"
+      }
+    }
+  },
+  "manifest": {
+    "snapshot": "18bcfffb78a3d3d00b2d54280aa9569bceb712dd251e4cf1b0214f03c392df66",
+    "version": "e5ded0f1e913fb4202f9",
+    "created": "2026-12-07",
+    "sources": [
+      "dictionary",
+      "examples",
+      "chinese",
+      "levels"
+    ],
+    "credits": {
+      "dictionary": "JMdict © EDRDG — https://www.edrdg.org/ ; CC BY-SA 4.0",
+      "examples": "Tanaka Corpus / Tatoeba — https://tatoeba.org/ ; CC BY (source IDs retained)",
+      "chinese": "Tomoshi (Y1Z), JMdict-derived Chinese glosses and usage notes; CC BY-SA 4.0",
+      "levels": "Community estimates: Jonathan Waller / tanos.co.uk lineage, yomitan-jlpt-vocab via Tomoshi; CC BY-SA 4.0; not official JLPT lists"
+    },
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "kanaIndex": true,
+    "posIndex": true,
+    "mode": "local",
+    "entries": 2
+  },
+  "entries": [
+    {
+      "id": 1580400,
+      "forms": [
+        "上手"
+      ],
+      "readings": [
+        "うわて",
+        "かみて"
+      ],
+      "pairs": [
+        {
+          "form": "うわて",
+          "reading": "うわて"
+        },
+        {
+          "form": "かみて",
+          "reading": "かみて"
+        },
+        {
+          "form": "上手",
+          "reading": "うわて"
+        },
+        {
+          "form": "上手",
+          "reading": "かみて"
+        }
+      ],
+      "senses": [
+        {
+          "id": 1,
+          "glosses": [
+            {
+              "lang": "eng",
+              "text": "upper part",
+              "kind": null
+            }
+          ],
+          "pos": [
+            "adj-na",
+            "n"
+          ],
+          "restrictions": [],
+          "notes": []
+        },
+        {
+          "id": 2,
+          "glosses": [
+            {
+              "lang": "eng",
+              "text": "upper stream",
+              "kind": null
+            },
+            {
+              "lang": "eng",
+              "text": "upper course of a river",
+              "kind": null
+            }
+          ],
+          "pos": [
+            "n"
+          ],
+          "restrictions": [
+            {
+              "type": "stagr",
+              "value": "かみて"
+            }
+          ],
+          "notes": []
+        },
+        {
+          "id": 3,
+          "glosses": [
+            {
+              "lang": "eng",
+              "text": "right side of the stage (audience's or camera's POV)",
+              "kind": null
+            },
+            {
+              "lang": "eng",
+              "text": "stage left (actor's POV)",
+              "kind": null
+            }
+          ],
+          "pos": [
+            "n"
+          ],
+          "restrictions": [
+            {
+              "type": "stagr",
+              "value": "かみて"
+            }
+          ],
+          "notes": []
+        },
+        {
+          "id": 4,
+          "glosses": [
+            {
+              "lang": "eng",
+              "text": "skillful (in comparisons)",
+              "kind": null
+            },
+            {
+              "lang": "eng",
+              "text": "dexterity",
+              "kind": null
+            }
+          ],
+          "pos": [
+            "adj-na",
+            "n"
+          ],
+          "restrictions": [
+            {
+              "type": "stagr",
+              "value": "うわて"
+            }
+          ],
+          "notes": []
+        },
+        {
+          "id": 5,
+          "glosses": [
+            {
+              "lang": "eng",
+              "text": "over-arm grip on opponent's belt",
+              "kind": null
+            }
+          ],
+          "pos": [
+            "n"
+          ],
+          "restrictions": [
+            {
+              "type": "stagr",
+              "value": "うわて"
+            }
+          ],
+          "notes": [
+            "&sumo;"
+          ]
+        },
+        {
+          "id": 6,
+          "glosses": [],
+          "pos": [
+            "n"
+          ],
+          "restrictions": [],
+          "notes": []
+        },
+        {
+          "id": 7,
+          "glosses": [],
+          "pos": [
+            "n"
+          ],
+          "restrictions": [],
+          "notes": []
+        },
+        {
+          "id": 8,
+          "glosses": [],
+          "pos": [
+            "n"
+          ],
+          "restrictions": [],
+          "notes": []
+        },
+        {
+          "id": 9,
+          "glosses": [],
+          "pos": [
+            "n"
+          ],
+          "restrictions": [],
+          "notes": []
+        },
+        {
+          "id": 10,
+          "glosses": [],
+          "pos": [
+            "n"
+          ],
+          "restrictions": [],
+          "notes": []
+        },
+        {
+          "id": 11,
+          "glosses": [],
+          "pos": [
+            "n"
+          ],
+          "restrictions": [],
+          "notes": []
+        },
+        {
+          "id": 12,
+          "glosses": [],
+          "pos": [
+            "n"
+          ],
+          "restrictions": [],
+          "notes": []
+        },
+        {
+          "id": 13,
+          "glosses": [],
+          "pos": [
+            "n"
+          ],
+          "restrictions": [],
+          "notes": []
+        },
+        {
+          "id": 14,
+          "glosses": [],
+          "pos": [
+            "n"
+          ],
+          "restrictions": [],
+          "notes": []
+        },
+        {
+          "id": 15,
+          "glosses": [],
+          "pos": [
+            "n"
+          ],
+          "restrictions": [],
+          "notes": []
+        },
+        {
+          "id": 16,
+          "glosses": [],
+          "pos": [
+            "n"
+          ],
+          "restrictions": [],
+          "notes": []
+        },
+        {
+          "id": 17,
+          "glosses": [],
+          "pos": [
+            "n"
+          ],
+          "restrictions": [],
+          "notes": []
+        },
+        {
+          "id": 18,
+          "glosses": [],
+          "pos": [
+            "n"
+          ],
+          "restrictions": [],
+          "notes": []
+        },
+        {
+          "id": 19,
+          "glosses": [],
+          "pos": [
+            "n"
+          ],
+          "restrictions": [],
+          "notes": []
+        },
+        {
+          "id": 20,
+          "glosses": [],
+          "pos": [
+            "n"
+          ],
+          "restrictions": [],
+          "notes": []
+        },
+        {
+          "id": 21,
+          "glosses": [],
+          "pos": [
+            "n"
+          ],
+          "restrictions": [],
+          "notes": []
+        },
+        {
+          "id": 22,
+          "glosses": [],
+          "pos": [
+            "n"
+          ],
+          "restrictions": [],
+          "notes": []
+        }
+      ],
+      "examples": [
+        {
+          "sense": 3,
+          "source_type": "tat",
+          "source_id": "75698",
+          "ja": "妙子は上手から登場して。",
+          "en": "Taeko, come on from stage left.",
+          "target": "上手"
+        }
+      ],
+      "translations": [
+        {
+          "master_sense": 1,
+          "review_status": "source_unreviewed",
+          "source_id": "1580400",
+          "source_sense": 0,
+          "glosses": [
+            {
+              "text": "上部；上方"
+            }
+          ]
+        }
+      ],
+      "notes": [],
+      "levels": [
+        {
+          "source": "Tomoshi/community",
+          "level": "N1"
+        }
+      ],
+      "chineseReferences": [
+        {
+          "sourceSense": 1,
+          "status": "restricted_review",
+          "glosses": [
+            "上游；河流上游"
+          ],
+          "candidate": {
+            "sense": 2,
+            "method": "restricted_exact",
+            "sharedGlosses": [
+              "upper course of a river",
+              "upper stream"
+            ],
+            "restrictions": [
+              {
+                "type": "stagr",
+                "value": "かみて"
+              }
+            ],
+            "sourcePairs": [
+              {
+                "form": "かみて",
+                "reading": "かみて"
+              },
+              {
+                "form": "上手",
+                "reading": "かみて"
+              }
+            ]
+          }
+        },
+        {
+          "sourceSense": 2,
+          "status": "restricted_review",
+          "glosses": [
+            "舞台右侧（观众视角）；舞台左侧（演员视角）"
+          ],
+          "candidate": {
+            "sense": 3,
+            "method": "restricted_exact",
+            "sharedGlosses": [
+              "right side of the stage (audience's or camera's POV)",
+              "stage left (actor's POV)"
+            ],
+            "restrictions": [
+              {
+                "type": "stagr",
+                "value": "かみて"
+              }
+            ],
+            "sourcePairs": [
+              {
+                "form": "かみて",
+                "reading": "かみて"
+              },
+              {
+                "form": "上手",
+                "reading": "かみて"
+              }
+            ]
+          }
+        },
+        {
+          "sourceSense": 3,
+          "status": "restricted_review",
+          "glosses": [
+            "（比较时）更高明；技高一筹；本领更强"
+          ],
+          "candidate": {
+            "sense": 4,
+            "method": "restricted_exact",
+            "sharedGlosses": [
+              "dexterity",
+              "skillful (in comparisons)"
+            ],
+            "restrictions": [
+              {
+                "type": "stagr",
+                "value": "うわて"
+              }
+            ],
+            "sourcePairs": [
+              {
+                "form": "うわて",
+                "reading": "うわて"
+              },
+              {
+                "form": "上手",
+                "reading": "うわて"
+              }
+            ]
+          }
+        },
+        {
+          "sourceSense": 4,
+          "status": "restricted_review",
+          "glosses": [
+            "（相扑）上手（从对方手臂外侧抓住其腰带的握法）"
+          ],
+          "candidate": {
+            "sense": 5,
+            "method": "restricted_exact",
+            "sharedGlosses": [
+              "over-arm grip on opponent's belt"
+            ],
+            "restrictions": [
+              {
+                "type": "stagr",
+                "value": "うわて"
+              }
+            ],
+            "sourcePairs": [
+              {
+                "form": "うわて",
+                "reading": "うわて"
+              },
+              {
+                "form": "上手",
+                "reading": "うわて"
+              }
+            ]
+          }
+        }
+      ],
+      "chineseSupplements": [
+        {
+          "id": 1580400,
+          "sense": 2,
+          "sourceHash": "81a4bd696970150cad247ef679cf3ad3b16327f92123d6ddea42add24e30c65e",
+          "glosses": [
+            "河流上游"
+          ],
+          "source": "JMdict",
+          "method": "ai_assisted",
+          "reviewStatus": "unreviewed"
+        },
+        {
+          "id": 1580400,
+          "sense": 3,
+          "sourceHash": "d33f3cc07d8de9aaffdb94a49f5fd92bb23c482b82712a60ccefd3513aa9cae1",
+          "glosses": [
+            "舞台上首（从观众或摄像机视角看为右侧，从演员视角看为左侧）"
+          ],
+          "source": "JMdict",
+          "method": "ai_assisted",
+          "reviewStatus": "unreviewed"
+        },
+        {
+          "id": 1580400,
+          "sense": 4,
+          "sourceHash": "e3cd0197dd1ce4cb9ce1a480ae950b2b81488caa1cd0a7c59b72e2c0f935b31b",
+          "glosses": [
+            "较高的技艺；更高明；熟练（用于比较）"
+          ],
+          "source": "JMdict",
+          "method": "ai_assisted",
+          "reviewStatus": "unreviewed"
+        },
+        {
+          "id": 1580400,
+          "sense": 5,
+          "sourceHash": "1f4f4842f5ea78f0e4b5679b33be0b9329af7be23891a4416efdab4dcbe60845",
+          "glosses": [
+            "上手（相扑中手臂从对手臂外侧伸入抓住其腰带）"
+          ],
+          "source": "JMdict",
+          "method": "ai_assisted",
+          "reviewStatus": "unreviewed"
+        }
+      ]
+    },
+    {
+      "id": 1143850,
+      "forms": [],
+      "readings": [
+        "ルームサービス",
+        "ルーム・サービス",
+        "ルームサーヴィス",
+        "ルーム・サーヴィス"
+      ],
+      "pairs": [
+        {
+          "form": "ルームサービス",
+          "reading": "ルームサービス"
+        },
+        {
+          "form": "ルームサーヴィス",
+          "reading": "ルームサーヴィス"
+        },
+        {
+          "form": "ルーム・サービス",
+          "reading": "ルーム・サービス"
+        },
+        {
+          "form": "ルーム・サーヴィス",
+          "reading": "ルーム・サーヴィス"
+        }
+      ],
+      "senses": [
+        {
+          "id": 1,
+          "glosses": [
+            {
+              "lang": "eng",
+              "text": "room service",
+              "kind": null
+            }
+          ],
+          "pos": [
+            "n"
+          ],
+          "restrictions": [],
+          "notes": []
+        },
+        {
+          "id": 2,
+          "glosses": [],
+          "pos": [
+            "n"
+          ],
+          "restrictions": [],
+          "notes": []
+        },
+        {
+          "id": 3,
+          "glosses": [],
+          "pos": [
+            "n"
+          ],
+          "restrictions": [],
+          "notes": []
+        }
+      ],
+      "examples": [
+        {
+          "sense": 1,
+          "source_type": "tat",
+          "source_id": "192396",
+          "ja": "ルームサービスはまだやっていますか。",
+          "en": "Is room service still available?",
+          "target": "ルームサービス"
+        }
+      ],
+      "translations": [],
+      "notes": [],
+      "chineseReferences": [
+        {
+          "sourceSense": 0,
+          "status": "unmatched",
+          "glosses": [
+            "客房服务"
+          ],
+          "candidate": {
+            "sense": 1,
+            "method": "spelling_review",
+            "sharedGlosses": [],
+            "glossPairs": [
+              {
+                "kind": "",
+                "source": "room-service",
+                "target": "room service",
+                "rule": "hyphen_phrase"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

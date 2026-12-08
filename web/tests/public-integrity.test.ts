@@ -22,3 +22,18 @@ test('public manifest and shard verification detect mixed snapshots and corrupti
   await assert.rejects(readVerifiedShard('https://worker.test/data/',m,'entries/1.json'),/词库已更新/);
  }finally{globalThis.fetch=prior}
 });
+
+test('public manifest accepts only complete, supported optional paging capabilities',async()=>{
+ const prior=globalThis.fetch,base={mode:'public',version:'d'.repeat(20),snapshot:'e'.repeat(64),entries:1,sources:['dictionary'],kanaIndex:true,posIndex:true,chineseReferenceCount:0,chineseReferenceOnlyCount:0,chineseSupplementCount:0,chineseSupplementEntryCount:0};
+ try{
+  for(const [extra,valid] of [
+   [{},true],[{browseIndex:1,browseBlockSize:960,chineseIndex:1,chineseBucketCount:64},true],
+   [{browseIndex:1},false],[{browseBlockSize:960},false],[{browseIndex:true,browseBlockSize:960},false],[{browseIndex:1,browseBlockSize:60},false],
+   [{chineseIndex:1},false],[{chineseBucketCount:64},false],[{chineseIndex:2,chineseBucketCount:64},false],[{chineseIndex:1,chineseBucketCount:32},false],
+  ] as const){
+   const raw=JSON.stringify({...base,...extra}),inv=JSON.stringify({schema:1,producer:'a'.repeat(64),files:{'manifest.json':info(raw)}});
+   globalThis.fetch=async url=>new Response(String(url).endsWith('catalog-integrity.json')?inv:raw);
+   if(valid)await openPublicManifest('https://paging.invalid/data/');else await assert.rejects(openPublicManifest('https://paging.invalid/data/'),/能力标记无效/);
+  }
+ }finally{globalThis.fetch=prior}
+});

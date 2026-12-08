@@ -13,6 +13,13 @@
 - 归档固定原始输入、浏览器词库和 SDK 历史证据。
 - 日常 CI 增加低成本静态检查；完整构建摘要与审计附件分开。
 
+### 第一批验收结果
+
+- [PR #46](https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/pull/46) 的 9 个远端工作流全部成功，已合并并完成 Pages 部署。
+- 实际线上版本 `78592d2d858544a23eb3`，219,427 个词条；全部公开文件清单与 CI 证据一致，候选中文仍为 1,869 个。
+- [PR #47](https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/pull/47) 修正归档启动时的缓存目录；归档任务 `48042141605` 成功，四项资产独立回读 SHA-256 全部一致。
+- 固定输入已归档至 [regression-fixtures-2026-12-07-v1](https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/releases/tag/regression-fixtures-2026-12-07-v1)。
+
 ## 第二批：浏览与复习性能
 
 - 浏览索引采用保留原排序和代表表记/读音的分页块。

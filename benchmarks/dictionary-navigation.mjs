@@ -1,0 +1,89 @@
+/** Real-browser navigation checks against the built UI and a deterministic API fixture. */
+import assert from 'node:assert/strict';
+import {mkdirSync,writeFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+import {dirname,resolve} from 'node:path';
+import {pathToFileURL} from 'node:url';
+const [base='http://127.0.0.1:8765/',output='dictionary-navigation.json']=process.argv.slice(2);
+mkdirSync(dirname(resolve(output)),{recursive:true});
+const {chromium}=await import(pathToFileURL(resolve(process.env.PLAYWRIGHT_MODULE??'consumer-it/node_modules/playwright/index.mjs')).href);
+const snapshot='a'.repeat(64),version='b'.repeat(20);
+const entries=new Map([[1,'紙','かみ','paper'],[2,'火','ひ','fire']].map(([id,form,reading,text])=>[id,
+ {id,forms:[form],readings:[reading],pairs:[{form,reading}],senses:[{id:1,pos:['n'],restrictions:[],notes:[],glosses:[{lang:'eng',kind:null,text}]}]}]));
+const hit=id=>({id,form:entries.get(id).forms[0],reading:entries.get(id).readings[0]});
+const meta={mode:'local',snapshot,version,created:'2026-12-08',entries:2,sources:['dictionary','levels'],credits:{},license:'fixture',kanaIndex:true,posIndex:true,levelCount:2};
+const fingerprint=entry=>createHash('sha256').update(JSON.stringify({id:entry.id,forms:entry.forms,readings:entry.readings,pairs:entry.pairs,senses:entry.senses})).digest('hex');
+const browser=await chromium.launch({headless:true,...(process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH?{executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH}:{})}),errors=[],checks={};
+let context;
+try{
+ context=await browser.newContext({viewport:{width:1200,height:900}});
+ await context.addInitScript(()=>{
+  window.__navigationScrolls=[];
+  const original=Element.prototype.scrollIntoView;
+  Element.prototype.scrollIntoView=function(...args){
+   if(this.matches('.detail'))window.__navigationScrolls.push({hasEntry:!!this.querySelector('.entryhead'),
+    top:this.getBoundingClientRect().top,height:this.getBoundingClientRect().height,scrollY,visibility:document.visibilityState});
+   return original.apply(this,args);
+  };
+ });
+ await context.route('**/api/**',async route=>{
+  const url=new URL(route.request().url());let value;
+  if(url.pathname==='/api/manifest')value=meta;
+  else if(url.pathname.startsWith('/api/entry/'))value=entries.get(Number(url.pathname.split('/').at(-1)));
+  else if(url.pathname==='/api/search')value=url.searchParams.get('q')==='火'?[hit(2)]:[hit(1),hit(2)];
+  else if(url.pathname==='/api/kana'){
+   const page=Math.min(3,Math.max(1,Number(url.searchParams.get('page')||1)));
+   value={items:[hit(page===2?2:1)],total:121,page,pageSize:60};
+  }
+  if(!value){await route.fulfill({status:404,body:'not found'});return}
+  await route.fulfill({contentType:'application/json',body:JSON.stringify(value)});
+ });
+ const page=await context.newPage();page.on('pageerror',error=>errors.push(String(error)));
+ await page.goto(new URL('?entry=1',base).href);await page.locator('.entryhead h2').filter({hasText:'紙'}).waitFor();
+ await page.getByLabel('日语表记',{exact:true}).fill('火');await page.getByRole('button',{name:'检索词汇',exact:true}).click();
+ await page.locator('.hit-list .hit').filter({hasText:'火'}).click();await page.locator('.entryhead h2').filter({hasText:'火'}).waitFor();
+ assert.equal(new URL(page.url()).searchParams.get('entry'),'2');
+ await page.reload();await page.locator('.entryhead h2').filter({hasText:'火'}).waitFor();checks.selected_entry_url_and_reload=true;
+ await page.goBack();await page.waitForFunction(()=>document.querySelector('.result-heading h2')?.textContent==='检索：火');
+ assert.equal(new URL(page.url()).searchParams.get('q'),'火');
+ await page.goBack();await page.locator('.entryhead h2').filter({hasText:'紙'}).waitFor();
+ await page.goForward();await page.waitForFunction(()=>document.querySelector('.result-heading h2')?.textContent==='检索：火');checks.back_forward_restores_view=true;
+ await page.getByRole('button',{name:'全部读音',exact:true}).click();await page.getByRole('button',{name:'N2',exact:true}).click();
+ await page.getByRole('button',{name:'动词',exact:true}).click();await page.waitForFunction(()=>document.querySelector('.kana-pagination span')?.textContent==='1 / 3');
+ await page.getByRole('button',{name:'下一页',exact:true}).click();await page.waitForFunction(()=>document.querySelector('.kana-pagination span')?.textContent==='2 / 3');
+ assert.deepEqual(Object.fromEntries(new URL(page.url()).searchParams),{view:'browse',kana:'all',level:'N2',pos:'verb',page:'2'});
+ await page.reload();await page.waitForFunction(()=>document.querySelector('.kana-pagination span')?.textContent==='2 / 3');checks.filters_and_page_round_trip=true;
+ const target={entry:'2',form:'火',reading:'ひ',snapshot,version,fingerprint:fingerprint(entries.get(2)),source:'n1'};
+ await page.evaluate(hash=>{location.hash=hash},'#review-add?'+new URLSearchParams(target));
+ await page.locator('[data-shared-review-confirmation]').waitFor();await page.locator('.entryhead h2').filter({hasText:'火'}).waitFor();checks.same_document_handoff_verified=true;
+ await page.evaluate(hash=>{location.hash=hash},'#review-add?'+new URLSearchParams({...target,fingerprint:'d'.repeat(64)}));
+ await page.getByRole('alert').filter({hasText:'未写入任何复习记录'}).waitFor();assert.equal(await page.locator('.entryhead h2').count(),0);checks.changed_handoff_rejected=true;
+ await page.evaluate(()=>{location.hash='#review'});await page.getByRole('heading',{name:'智能复习 · FSRS-6',exact:true}).waitFor();checks.same_document_review_home=true;
+ const mobile=await context.newPage();await mobile.setViewportSize({width:390,height:844});mobile.on('pageerror',error=>errors.push(String(error)));
+ await mobile.goto(new URL('?entry=2',base).href);await mobile.locator('.entryhead h2').filter({hasText:'火'}).waitFor();
+ await mobile.waitForFunction(()=>{
+  const box=document.querySelector('.detail')?.getBoundingClientRect(),title=document.querySelector('.entryhead h2')?.getBoundingClientRect();
+  const atEnd=scrollY+innerHeight>=document.documentElement.scrollHeight-2;
+  // A short entry may reach the document end before block:start can place the
+  // detail at the viewport top. It must still reveal the complete heading.
+  return !!box&&!!title&&box.top>=-2&&(box.top<80||atEnd)&&title.top>=0&&title.bottom<=innerHeight;
+ });checks.mobile_direct_entry_revealed=true;
+ const mobileScrolls=await mobile.evaluate(()=>window.__navigationScrolls);
+ assert.ok(mobileScrolls.some(row=>row.hasEntry),'mobile detail must be revealed after its entry is committed');
+ assert.deepEqual(errors,[]);
+ const report={scope:'Actual Chromium against the built UI with a local API fixture; no production learning records.',checks,mobileScrolls,pageErrors:errors};
+ writeFileSync(output,JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify(report,null,2));
+}catch(error){
+ const pages=[];
+ for(const [index,page] of (context?.pages()??[]).entries()){
+  const diagnostic=await page.evaluate(()=>({url:location.href,viewport:{width:innerWidth,height:innerHeight},scrollY,
+   height:document.documentElement.scrollHeight,visibility:document.visibilityState,
+   detail:document.querySelector('.detail')?.getBoundingClientRect().toJSON(),
+   title:document.querySelector('.entryhead h2')?.getBoundingClientRect().toJSON(),
+   scrolls:window.__navigationScrolls,alerts:[...document.querySelectorAll('[role="alert"]')].map(node=>node.textContent)})).catch(e=>({error:String(e)}));
+  const screenshot=resolve(dirname(output),`navigation-failure-${index}.png`);
+  await page.screenshot({path:screenshot,fullPage:true}).catch(()=>{});pages.push({...diagnostic,screenshot});
+ }
+ writeFileSync(resolve(dirname(output),'dictionary-navigation-failure.json'),JSON.stringify({error:String(error),checks,pages,pageErrors:errors},null,2)+'\n');
+ throw error;
+}finally{await browser.close()}

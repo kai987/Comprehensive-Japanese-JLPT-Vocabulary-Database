@@ -133,7 +133,7 @@ try{
  const download=await downloading,backup=JSON.parse(await readFile(await download.path(),'utf8'));
  assert.equal(backup.schema,1);assert.equal(backup.format,'jlpt-study');assert.deepEqual(backup.cards,rated);
  await review.locator('input[type=file]').setInputFiles({name:'isolated-review-backup.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(backup))});
- await review.getByText('备份合并成功，共 1 张卡片',{exact:true}).waitFor();
+ await review.getByRole('status').filter({hasText:/^备份合并成功，共 1 张卡片(?:；如有其他分卷，请继续导入。)?$/}).waitFor();
  assert.deepEqual(await cards(review),rated);assert.deepEqual(await stored(n1),before);
  mark('backupExportImportPreservesHistory');
  result.status='pass';

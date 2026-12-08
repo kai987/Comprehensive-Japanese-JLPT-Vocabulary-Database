@@ -7,6 +7,7 @@ from pathlib import Path
 from chinese_correction_audit import CorrectionAudit,file_info
 from chinese_matching_audit import MatchingAudit,LEGACY,CURRENT
 from historical_context import verified_sources,catalog_context,validation as frozen_validation
+from paged_catalog_audit import audit as audit_paged_catalog
 
 BASELINE='a2e4f96befb3c9918cda204f42cfcbfebc776d61'
 SOURCE_SHA='18bcfffb78a3d3d00b2d54280aa9569bceb712dd251e4cf1b0214f03c392df66'
@@ -94,6 +95,8 @@ def _single(repo,source,tomoshi,work,producer,layer_cache,matching_policy,valida
         report=production_build.build(source,tomoshi,work,output,producer,workers=2,expected_entries=ENTRIES,inspect_databases=observe,**kwargs)
         inventory=json.loads((output/public_catalog.INVENTORY).read_text())
         manifest=report['manifest']
+        paging=audit_paged_catalog(output,manifest,inventory['files'])
+        if paging['file_count']:evidence['paging_verification']=paging
         if expected_references is not None:
             actual=json.loads((output/manifest['version']/'chinese-references.json').read_text())
             stripped=[{'id':row['id'],'references':[{k:v for k,v in ref.items() if k!='candidate'} for ref in row['references']]} for row in actual]
@@ -238,6 +241,48 @@ def comparison_evidence(evidence):
     result.pop('chinese_matching',None)
     return result
 
+def comparison_pair(reference,candidate):
+    # Preserve actual evidence and independently verified comparison copies.
+    # Every unregistered row/schema/file change remains an equivalence failure.
+    reference_comparison=comparison_evidence(reference);candidate_comparison=comparison_evidence(candidate)
+    def core(e):
+        result=comparison_evidence(e);manifest=dict(result['public_manifest']);version=manifest['version']
+        proved_extensions=set(result.pop('paging_verification',{}).get('files',[]))
+        result['public_files']={k.removeprefix(version+'/'):v for k,v in result['public_files'].items() if k not in ('manifest.json',version+'/chinese-references.json',version+'/chinese-supplements.json') and k not in proved_extensions}
+        for k in ('version','bytes','chineseReferenceCount','chineseReferenceOnlyCount','chineseCandidateCount','chineseSupplementCount','chineseSupplementEntryCount'):manifest.pop(k,None)
+        if proved_extensions:
+            for key in ('browseIndex','browseBlockSize','chineseIndex','chineseBucketCount'):manifest.pop(key,None)
+        result['public_manifest']=manifest
+        result.pop('chinese_references',None)
+        result.pop('chinese_candidates',None)
+        result.pop('chinese_supplements',None)
+        return result
+    extension='chinese_references' not in reference and 'chinese_references' in candidate
+    candidate_extension='chinese_candidates' not in reference and 'chinese_candidates' in candidate
+    supplement_extension='chinese_supplements' not in reference and 'chinese_supplements' in candidate
+    correction_extension='chinese_corrections' in candidate or 'chinese_corrections' in reference
+    matching_extension='chinese_matching' in candidate or 'chinese_matching' in reference
+    paging_extension='paging_verification' in candidate or 'paging_verification' in reference
+    left,right=(core(reference),core(candidate)) if extension or candidate_extension or supplement_extension or correction_extension or matching_extension or paging_extension else (reference_comparison,candidate_comparison)
+    if supplement_extension:
+        for k in ('chinese_references','chinese_candidates'):
+            if reference_comparison.get(k)!=candidate_comparison.get(k):raise ValueError('existing Chinese data changed: '+k)
+    if candidate_extension and reference_comparison.get('chinese_references')!=candidate_comparison.get('chinese_references'):
+        raise ValueError('existing reference glosses changed')
+    if correction_extension or matching_extension or paging_extension:
+        for key in ('chinese_references','chinese_candidates','chinese_supplements'):
+            if key in reference_comparison and reference_comparison[key]!=candidate_comparison.get(key):
+                raise ValueError('unregistered existing Chinese change: '+key)
+        for filename in ('chinese-references.json','chinese-supplements.json'):
+            old_path=reference_comparison['public_manifest']['version']+'/'+filename
+            new_path=candidate_comparison['public_manifest']['version']+'/'+filename
+            if old_path in reference_comparison['public_files'] and not (filename=='chinese-references.json' and candidate_extension):
+                if reference_comparison['public_files'][old_path]!=candidate_comparison['public_files'].get(new_path):
+                    raise ValueError('unregistered Chinese public bytes changed: '+filename)
+    scope='exact rows, schemas and public bytes after independently verified Chinese revisions and candidate-policy changes are reversed; actual evidence retained' if correction_extension or matching_extension else 'existing entry/index bytes and DB fingerprints unchanged; intentional reference extension independently verified' if extension or candidate_extension or supplement_extension else 'exact full public and DB equality'
+    if paging_extension:scope+='; additional paging files independently proved against retained legacy rows'
+    return left,right,scope
+
 def main():
     if len(sys.argv)>1 and sys.argv[1]=='--single':
         _,_,root,source,tomoshi,work,producer,out,matching_policy,frozen_lock,*cache=sys.argv
@@ -260,39 +305,7 @@ def main():
     for mode,root,producer in [('baseline',a.baseline,a.baseline_producer),('candidate',a.candidate,a.candidate_producer)]:
         results[mode]=invoke(root.resolve(),a.source.resolve(),a.tomoshi.resolve(),(a.work/mode).resolve(),producer,retain_public=a.retain_candidate if mode=='candidate' else None,matching_policy=LEGACY if mode=='baseline' else CURRENT,frozen_lock=a.frozen_lock)
     reference=results['baseline'].pop('evidence');candidate=results['candidate'].pop('evidence')
-    # Preserve actual evidence and independently verified comparison copies.
-    # Every unregistered row/schema/file change remains an equivalence failure.
-    reference_comparison=comparison_evidence(reference);candidate_comparison=comparison_evidence(candidate)
-    def core(e):
-        result=comparison_evidence(e);manifest=dict(result['public_manifest']);version=manifest['version']
-        result['public_files']={k.removeprefix(version+'/'):v for k,v in result['public_files'].items() if k not in ('manifest.json',version+'/chinese-references.json',version+'/chinese-supplements.json')}
-        for k in ('version','bytes','chineseReferenceCount','chineseReferenceOnlyCount','chineseCandidateCount','chineseSupplementCount','chineseSupplementEntryCount'):manifest.pop(k,None)
-        result['public_manifest']=manifest
-        result.pop('chinese_references',None)
-        result.pop('chinese_candidates',None)
-        result.pop('chinese_supplements',None)
-        return result
-    extension='chinese_references' not in reference and 'chinese_references' in candidate
-    candidate_extension='chinese_candidates' not in reference and 'chinese_candidates' in candidate
-    supplement_extension='chinese_supplements' not in reference and 'chinese_supplements' in candidate
-    correction_extension='chinese_corrections' in candidate or 'chinese_corrections' in reference
-    matching_extension='chinese_matching' in candidate or 'chinese_matching' in reference
-    left,right=(core(reference),core(candidate)) if extension or candidate_extension or supplement_extension or correction_extension or matching_extension else (reference_comparison,candidate_comparison)
-    if supplement_extension:
-        for k in ('chinese_references','chinese_candidates'):
-            if reference_comparison.get(k)!=candidate_comparison.get(k):raise ValueError('existing Chinese data changed: '+k)
-    if candidate_extension and reference_comparison.get('chinese_references')!=candidate_comparison.get('chinese_references'):
-        raise ValueError('existing reference glosses changed')
-    if correction_extension or matching_extension:
-        for key in ('chinese_references','chinese_candidates','chinese_supplements'):
-            if key in reference_comparison and reference_comparison[key]!=candidate_comparison.get(key):
-                raise ValueError('unregistered existing Chinese change: '+key)
-        for filename in ('chinese-references.json','chinese-supplements.json'):
-            old_path=reference_comparison['public_manifest']['version']+'/'+filename
-            new_path=candidate_comparison['public_manifest']['version']+'/'+filename
-            if old_path in reference_comparison['public_files'] and not (filename=='chinese-references.json' and candidate_extension):
-                if reference_comparison['public_files'][old_path]!=candidate_comparison['public_files'].get(new_path):
-                    raise ValueError('unregistered Chinese public bytes changed: '+filename)
+    left,right,comparison_scope=comparison_pair(reference,candidate)
     different=[k for k in left.keys()|right.keys() if left.get(k)!=right.get(k)]
     equivalent=not different and results['baseline']['sqlite_source_id']==results['candidate']['sqlite_source_id']
     changes={k:round(100*(results['baseline']['phase_seconds'][k]-results['candidate']['phase_seconds'][k])/results['baseline']['phase_seconds'][k],2)
@@ -301,8 +314,9 @@ def main():
             'validation_context':{'kind':'historical-regression','created':frozen['created'],'source_lock_sha256':frozen_validation.digest(a.frozen_lock),'sources':frozen['files']},
             'baseline_commit':BASELINE,'source_sha256':SOURCE_SHA,'examples_sha256':EXAMPLES_SHA,
             'python':sys.version,'equivalent':equivalent,'different':different,'runs':results,'reduction_percent':changes,
-            'public_file_count':len(reference['public_files']),'candidate_public_file_count':len(candidate['public_files']),'reference_extension':candidate.get('chinese_references'),'candidate_extension':candidate.get('chinese_candidates'),'supplement_extension':candidate.get('chinese_supplements'),'correction_verification':candidate.get('chinese_corrections'),'matching_verification':candidate.get('chinese_matching'),'comparison_scope':'exact rows, schemas and public bytes after independently verified Chinese revisions and candidate-policy changes are reversed; actual evidence retained' if correction_extension or matching_extension else 'existing entry/index bytes and DB fingerprints unchanged; intentional reference extension independently verified' if extension or candidate_extension or supplement_extension else 'exact full public and DB equality','master':reference['master'],'examples':reference['examples'],
+            'public_file_count':len(reference['public_files']),'candidate_public_file_count':len(candidate['public_files']),'reference_extension':candidate.get('chinese_references'),'candidate_extension':candidate.get('chinese_candidates'),'supplement_extension':candidate.get('chinese_supplements'),'correction_verification':candidate.get('chinese_corrections'),'matching_verification':candidate.get('chinese_matching'),'comparison_scope':comparison_scope,'master':reference['master'],'examples':reference['examples'],
             'chinese_sidecar':reference['chinese_sidecar'],'translation_statuses':reference['translation_statuses'],'note_statuses':reference['note_statuses']}
+    report['paging_verification']=candidate.get('paging_verification')
     evidence_file=a.output.with_name(a.output.stem+'-evidence.json')
     evidence_file.write_text(json.dumps({'baseline':reference,'candidate':candidate},ensure_ascii=False,indent=2)+'\n')
     report['actual_and_normalized_evidence']={'file':evidence_file.name,'sha256':hashlib.sha256(evidence_file.read_bytes()).hexdigest()}

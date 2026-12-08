@@ -95,6 +95,37 @@ class PublicCatalogTests(unittest.TestCase):
         self.write(self.version+'/pos/noun.json',[[1,'紙','かみ','N1']])
         with self.assertRaisesRegex(ValueError,'POS index membership/order mismatch'):self.seal()
 
+    def add_extensions(self):
+        from scripts.browse_index import write_browse_index
+        from scripts.chinese_buckets import write_chinese_buckets
+        root=self.root/self.version
+        kana={g:[r[:3] for r in pc.read_json(root/'kana'/shard_name(g))] for g in GROUPS}
+        write_browse_index(root,kana,{1:('other',)},{1:'N1'})
+        write_chinese_buckets(root,[],[])
+        self.write(self.version+'/chinese-references.json',[]);self.write(self.version+'/chinese-supplements.json',[])
+        self.m.update(browseIndex=1,browseBlockSize=960,chineseIndex=1,chineseBucketCount=64,chineseReferenceCount=0,chineseReferenceOnlyCount=0,chineseSupplementCount=0,chineseSupplementEntryCount=0)
+        self.write('manifest.json',self.m)
+
+    def test_extension_files_seal_with_full_legacy_indexes(self):
+        self.add_extensions();self.assertEqual(self.seal(),self.check())
+        (self.root/pc.INVENTORY).unlink()
+        path=self.version+'/browse/12363-N1.json';counts=pc.read_json(self.root/path)
+        counts[0][2][0][1]='違う';self.write(path,counts)
+        with self.assertRaisesRegex(ValueError,'membership or order mismatch'):self.seal()
+
+    def test_extension_capability_and_allowlist_fail_closed(self):
+        self.add_extensions();correct=dict(self.m)
+        for patch in [{'browseIndex':True},{'browseBlockSize':60},{'chineseIndex':2},{'chineseBucketCount':32}]:
+            with self.subTest(patch=patch):
+                self.write('manifest.json',{**correct,**patch})
+                with self.assertRaisesRegex(ValueError,'capability'):self.seal()
+        self.write('manifest.json',correct)
+        path=self.version+'/browse/all-all-all-0.json';self.write(path,[])
+        with self.assertRaisesRegex(ValueError,'unexpected browse block'):self.seal()
+        (self.root/path).unlink()
+        (self.root/self.version/'chinese/references/63.json').unlink()
+        with self.assertRaisesRegex(ValueError,'missing required'):self.seal()
+
     def test_transport_roundtrip_and_digest(self):
         self.seal()
         bundle=Path(self.tmp.name)/'transfer';bundle.mkdir()
@@ -134,6 +165,15 @@ class PublicCatalogTests(unittest.TestCase):
             payload.seek(0)
             with tempfile.TemporaryDirectory() as temp,patch.object(ct,'MAX_ARCHIVE_BYTES',limit):
                 with self.assertRaisesRegex(ValueError,message):ct.extract_stream(payload,Path(temp))
+
+    def test_transport_member_budget_stays_bounded(self):
+        payload=io.BytesIO()
+        with tarfile.open(fileobj=payload,mode='w') as t:
+            for name in ['first.json','second.json']:
+                member=tarfile.TarInfo(name);member.size=2;t.addfile(member,io.BytesIO(b'[]'))
+        payload.seek(0)
+        with tempfile.TemporaryDirectory() as temp,patch.object(ct,'MAX_MEMBERS',1):
+            with self.assertRaisesRegex(ValueError,'too many catalog archive members'):ct.extract_stream(payload,Path(temp))
 
     def test_chinese_reference_seal_and_counts(self):
         self.m.update(chineseReferenceCount=1,chineseReferenceOnlyCount=0)

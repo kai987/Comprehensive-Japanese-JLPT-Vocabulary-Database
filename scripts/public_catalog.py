@@ -14,12 +14,16 @@ try:
     from .chinese_references import FILENAME as REFERENCE_FILE,validate as validate_references,candidate_fits_entry
     from .chinese_supplements import FILENAME as SUPPLEMENT_FILE,validate as validate_supplements,validate_entry as validate_supplement_entry
     from .frozen_validation import load_lock,validate_lock,validate_manifest as validate_frozen_manifest,validate_inventory as validate_frozen_inventory
+    from .browse_index import SCHEMA as BROWSE_SCHEMA,BLOCK_SIZE as BROWSE_BLOCK_SIZE,COUNT_FILES as BROWSE_COUNTS,allowed_file as browse_file,validate_browse_index
+    from .chinese_buckets import SCHEMA as CHINESE_BUCKET_SCHEMA,BUCKET_COUNT as CHINESE_BUCKET_COUNT,FILES as CHINESE_BUCKET_FILES,validate_chinese_buckets
 except ImportError:
     from kana_index import GROUPS, group_for, shard_name
     from pos_index import POS_KEYS,entry_groups
     from chinese_references import FILENAME as REFERENCE_FILE,validate as validate_references,candidate_fits_entry
     from chinese_supplements import FILENAME as SUPPLEMENT_FILE,validate as validate_supplements,validate_entry as validate_supplement_entry
     from frozen_validation import load_lock,validate_lock,validate_manifest as validate_frozen_manifest,validate_inventory as validate_frozen_inventory
+    from browse_index import SCHEMA as BROWSE_SCHEMA,BLOCK_SIZE as BROWSE_BLOCK_SIZE,COUNT_FILES as BROWSE_COUNTS,allowed_file as browse_file,validate_browse_index
+    from chinese_buckets import SCHEMA as CHINESE_BUCKET_SCHEMA,BUCKET_COUNT as CHINESE_BUCKET_COUNT,FILES as CHINESE_BUCKET_FILES,validate_chinese_buckets
 
 MIN_COUNTS={'entries':200000,'levelCount':7000,'chineseCount':190000,'exampleCount':25000}
 MAX_AGE_DAYS=31
@@ -76,6 +80,10 @@ def manifest(root,today=None,*,frozen=None):
     pc=m.get('posCounts')
     require(isinstance(pc,dict) and set(pc)==set(POS_KEYS),'invalid POS groups')
     require(all(natural(n) and n<=m['entries'] for n in pc.values()) and pc['all']==m['entries'],'invalid POS counts')
+    if 'browseIndex' in m or 'browseBlockSize' in m:
+        require(type(m.get('browseIndex')) is int and m['browseIndex']==BROWSE_SCHEMA and type(m.get('browseBlockSize')) is int and m['browseBlockSize']==BROWSE_BLOCK_SIZE,'invalid paged browse capability')
+    if 'chineseIndex' in m or 'chineseBucketCount' in m:
+        require(type(m.get('chineseIndex')) is int and m['chineseIndex']==CHINESE_BUCKET_SCHEMA and type(m.get('chineseBucketCount')) is int and m['chineseBucketCount']==CHINESE_BUCKET_COUNT and 'chineseReferenceCount' in m and 'chineseSupplementCount' in m,'invalid Chinese bucket capability')
     return m
 
 def available_workers():
@@ -99,6 +107,10 @@ def file_inventory(root,m,*,workers=1):
     pos_files={f'{version}/pos/{g}.json' for g in POS_KEYS}
     reference_files={f'{version}/{REFERENCE_FILE}'} if 'chineseReferenceCount' in m else set()
     if 'chineseSupplementCount' in m:reference_files.add(f'{version}/{SUPPLEMENT_FILE}')
+    browse_required={f'{version}/browse/{name}' for name in BROWSE_COUNTS} if m.get('browseIndex')==BROWSE_SCHEMA else set()
+    chinese_bucket_files={f'{version}/{name}' for name in CHINESE_BUCKET_FILES} if m.get('chineseIndex')==CHINESE_BUCKET_SCHEMA else set()
+    if browse_required:dirs.add(version+'/browse')
+    if chinese_bucket_files:dirs.update(version+'/'+name for name in ('chinese','chinese/references','chinese/supplements'))
     for p in sorted(root.rglob('*')):
         rel=p.relative_to(root).as_posix()
         require(not p.is_symlink(),f'symlink not allowed: {rel}')
@@ -107,7 +119,10 @@ def file_inventory(root,m,*,workers=1):
         require(p.is_file(),f'not a regular file: {rel}')
         if rel==INVENTORY:continue
         allowed=(rel=='manifest.json' or rel in kana_files or rel in pos_files or rel in reference_files or
+                 rel in chinese_bucket_files or
                  re.fullmatch(re.escape(version)+r'/levels/N[1-5]\.json',rel) is not None)
+        if browse_required and rel.startswith(version+'/browse/'):
+            allowed=browse_file(rel.removeprefix(version+'/browse/'),m['entries'])
         for directory,limit in [('entries',1024),('search',256)]:
             match=re.fullmatch(re.escape(version)+rf'/{directory}/(0|[1-9][0-9]*)\.json',rel)
             if match and int(match[1])<limit:allowed=True
@@ -124,7 +139,7 @@ def file_inventory(root,m,*,workers=1):
     else:
         files=dict(hash_chunk(paths))
     total=sum(info['bytes'] for info in files.values())
-    require('manifest.json' in files and (kana_files|pos_files|reference_files)<=files.keys(),'missing required catalog files')
+    require('manifest.json' in files and (kana_files|pos_files|reference_files|browse_required|chinese_bucket_files)<=files.keys(),'missing required catalog files')
     require(any(k.startswith(version+'/entries/') for k in files),'missing entries')
     require(any(k.startswith(version+'/search/') for k in files),'missing search index')
     require(all(f'{version}/levels/N{i}.json' in files for i in range(1,6)),'missing level index')
@@ -160,7 +175,8 @@ def validate_rows(root,m,files,*,workers=1):
     version=m['version']
     references=read_json(root/version/REFERENCE_FILE) if 'chineseReferenceCount' in m else []
     reference_ids=frozenset(validate_references(references))
-    supplements=validate_supplements(read_json(root/version/SUPPLEMENT_FILE)) if 'chineseSupplementCount' in m else {}
+    supplement_rows=read_json(root/version/SUPPLEMENT_FILE) if 'chineseSupplementCount' in m else []
+    supplements=validate_supplements(supplement_rows) if 'chineseSupplementCount' in m else {}
     require(sum(map(len,supplements.values()))==m.get('chineseSupplementCount',0) and len(supplements)==m.get('chineseSupplementEntryCount',0),'Chinese supplement count mismatch')
     candidate_targets={row['id']:{ref['candidate']['sense']:ref['candidate'] for ref in row['references'] if 'candidate' in ref} for row in references if any('candidate' in ref for ref in row['references'])}
     require(sum(map(len,candidate_targets.values()))==m.get('chineseCandidateCount',0),'Chinese candidate count mismatch')
@@ -201,6 +217,9 @@ def validate_rows(root,m,files,*,workers=1):
     for g in POS_KEYS:
         rows=read_json(root/version/'pos'/f'{g}.json')
         require(isinstance(rows,list) and len(rows)==m['posCounts'][g] and rows==expected[g],f'POS index membership/order mismatch: {g}')
+    del expected,rows
+    if m.get('browseIndex')==BROWSE_SCHEMA:validate_browse_index(root,m,files,entries)
+    if m.get('chineseIndex')==CHINESE_BUCKET_SCHEMA:validate_chinese_buckets(root,m,files,references,supplement_rows)
 
 def producer_valid(producer):
     require(re.fullmatch(r'[0-9a-f]{64}',producer) is not None,'invalid producer fingerprint')
