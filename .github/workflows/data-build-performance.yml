@@ -2,7 +2,7 @@ name: Production dictionary build equivalence
 on:
   pull_request:
     branches: [main]
-    paths: ['scripts/vocab.py','scripts/chinese.py','scripts/chinese_references.py','scripts/catalog.py','scripts/catalog_common.py','scripts/catalog_export.py','scripts/public_tomoshi.py','scripts/catalog_local.py','scripts/examples.py','scripts/kana_index.py','scripts/pos_index.py','scripts/json_shards.py','scripts/public_catalog.py','scripts/production_build.py','scripts/layer_cache.py','scripts/prepare_public_inputs.sh','scripts/build_public_catalog.sh','benchmarks/data-build-performance.py','.github/workflows/data-build-performance.yml']
+    paths: ['scripts/vocab.py','scripts/chinese.py','scripts/chinese_references.py','scripts/chinese_sense_match.py','scripts/catalog.py','scripts/catalog_common.py','scripts/catalog_export.py','scripts/public_tomoshi.py','scripts/catalog_local.py','scripts/examples.py','scripts/kana_index.py','scripts/pos_index.py','scripts/json_shards.py','scripts/public_catalog.py','scripts/production_build.py','scripts/layer_cache.py','scripts/prepare_public_inputs.sh','scripts/build_public_catalog.sh','benchmarks/data-build-performance.py','.github/workflows/data-build-performance.yml']
   workflow_dispatch:
   workflow_call:
 permissions:
@@ -20,7 +20,7 @@ jobs:
           persist-credentials: false
       - uses: actions/checkout@v4
         with:
-          ref: c1f6c83ff3053acc64415ff987298bfb8c009cf2
+          ref: 4b81d09ac07e4d07bcedb8854452d2f4e6f7cb42
           path: baseline
           sparse-checkout: |
             scripts
@@ -60,8 +60,39 @@ jobs:
           PRODUCER: ${{ hashFiles('requirements.txt','scripts/*.py','scripts/*.sh') }}
           BASELINE_PRODUCER: ${{ hashFiles('baseline/requirements.txt','baseline/scripts/*.py','baseline/scripts/*.sh') }}
         run: |
-          python benchmarks/data-build-performance.py --baseline baseline --candidate . --source "$RUNNER_TEMP/vocab/edrdg-pair" --tomoshi "$RUNNER_TEMP/vocab/tomoshi.db" --work "$RUNNER_TEMP/comparison" --output "$RUNNER_TEMP/build-report/full-build.json" --candidate-producer "$PRODUCER" --baseline-producer "$BASELINE_PRODUCER"
+          python benchmarks/data-build-performance.py --baseline baseline --candidate . --source "$RUNNER_TEMP/vocab/edrdg-pair" --tomoshi "$RUNNER_TEMP/vocab/tomoshi.db" --work "$RUNNER_TEMP/comparison" --output "$RUNNER_TEMP/build-report/full-build.json" --candidate-producer "$PRODUCER" --baseline-producer "$BASELINE_PRODUCER" --retain-candidate "$RUNNER_TEMP/verified-candidate"
           cat "$RUNNER_TEMP/build-report/full-build.json" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - name: Build site for actual reference placement check
+        run: |
+          npm ci --prefix web --prefer-offline --no-audit --no-fund
+          npm run build --prefix web
+          ln -s "$RUNNER_TEMP/verified-candidate" web/dist/data
+      - uses: actions/checkout@v4
+        with:
+          repository: kai987/japan-it-ai-daily
+          ref: a12eee165213d1aa639114f7d31b40882e54c19e
+          path: consumer-it
+          sparse-checkout: |
+            package.json
+            package-lock.json
+          persist-credentials: false
+      - name: Install Chromium for layout regression
+        working-directory: consumer-it
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          npx playwright install --with-deps chromium
+      - name: Verify Chinese reference and original translation positions on real data
+        run: |
+          set -euo pipefail
+          python -m http.server 8765 --bind 127.0.0.1 --directory web/dist > "$RUNNER_TEMP/layout-server.log" 2>&1 &
+          pid=$!; trap 'kill "$pid" 2>/dev/null || true' EXIT
+          for i in $(seq 1 20); do if curl -fsS http://127.0.0.1:8765/ >/dev/null; then break; fi; sleep 1; done
+          node benchmarks/chinese-reference-layout.mjs http://127.0.0.1:8765/ "$RUNNER_TEMP/build-report" --require-candidate
       - uses: actions/upload-artifact@v4
         if: always()
         with:
