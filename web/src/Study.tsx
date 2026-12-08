@@ -8,11 +8,13 @@ import {loadCards,createStudySession,dueFromSchedule,preview,appendReview,bindin
 import type {StudyCard,StudySnapshot} from './review.ts';
 import {createLatestRequest} from './request-queue.ts';
 import {createBackupVolumes,readBackupFile} from './study-backup.ts';
+import {definitionLanguage,rememberDefinitionLanguage} from './japanese-definitions.ts';
 
 const grades:Record<number,string>={[Rating.Again]:'忘记',[Rating.Hard]:'困难',[Rating.Good]:'记得',[Rating.Easy]:'容易'};
 const date=(n:number)=>new Date(n).toLocaleString('zh-CN',{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'});
 type Active={card:StudyCard;entry?:Entry;sig?:string;status:'ready'|'changed'|'unavailable'};
 export function StudyPanel({meta}:{meta:Manifest}){
+ const [language,setLanguage]=useState(definitionLanguage);
  const [session]=useState(createStudySession),[snapshot,setSnapshot]=useState<StudySnapshot>({cards:[],schedule:[]});
  const [active,setActive]=useState<Active>(),[reveal,setReveal]=useState(false),[busy,setBusy]=useState(false),[message,setMessage]=useState(''),[now,setNow]=useState(Date.now());
  const {cards,schedule}=snapshot;
@@ -86,10 +88,11 @@ export function StudyPanel({meta}:{meta:Manifest}){
   catch(e){setMessage((imported?'备份已合并，但列表刷新失败，请重新加载：':'未修改原记录：')+String(e))}finally{release()}
  }
  const current=active?.card,e=active?.entry;
- const meaning=studyMeaning(e,current);
+ const meaning=studyMeaning(e,current,language);
  return <section className="study">
  <div className="studyhead"><div><h2>智能复习 · FSRS-6</h2><p className="muted">学习记录仅保存在当前浏览器，不上传服务器。可导出备份。</p></div><button className="secondary" disabled={busy} onClick={()=>{skipped.current.clear();void next()}}>开始 / 刷新复习</button></div>
  <div className="metrics"><div><small>卡片总数</small><strong>{cards.length}</strong></div><div><small>已到期</small><strong>{queue.length}</strong></div><div><small>复习次数</small><strong>{reviewCount}</strong></div></div>
+ <div className="definition-toolbar" aria-label="复习释义语言"><span>释义语言</span><div className="language-buttons">{([['ja','日文优先'],['zh','中文'],['en','英文']] as const).map(([value,label])=><button type="button" key={value} aria-pressed={language===value} onClick={()=>{setLanguage(value);rememberDefinitionLanguage(value)}}>{label}</button>)}</div></div>
  {message&&<p role="status" className="info">{message}</p>}
  {active&&current&&<article className="flash"><small>JMdict #{current.entryId} · 已复习 {current.reviews.length} 次</small><h2 lang="ja">{current.form}</h2>
  {active.status==='changed'?<><p>该词条的表记、读音或义项已变化，请核对后再复习。历史不会自动覆盖。</p><p>{current.reading} · {e?.forms.join('・')} · {e?.readings.join('・')}</p><p>{meaning}</p><button disabled={busy} onClick={()=>void approve()}>确认仍为同一学习词条，保留历史</button></>:active.status==='unavailable'?<p>原表记与读音无法安全绑定到当前词典，保留旧卡片与备份。</p>:reveal?<><p lang="ja">{current.reading}</p><p className="zh">{meaning}</p><div className="ratings">{preview(current,Date.now()).map(x=><button key={x.grade} disabled={busy} onClick={()=>void rate(x.grade as Grade)}>{grades[x.grade]}<small>{date(x.due)}</small></button>)}</div></>:<button disabled={busy} onClick={()=>setReveal(true)}>显示读音与释义</button>}

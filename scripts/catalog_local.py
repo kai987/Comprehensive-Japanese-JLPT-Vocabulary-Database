@@ -1,7 +1,7 @@
 """Loopback-only catalog query service and HTTP boundary."""
 import json,re
 from contextlib import closing, ExitStack
-from collections import defaultdict
+from collections import defaultdict, OrderedDict
 from pathlib import Path
 from threading import RLock
 from http.server import SimpleHTTPRequestHandler
@@ -20,7 +20,7 @@ except ImportError:
     from catalog_common import LICENSE,CREDITS,meta,js,qrows,base_entry,example_rows
 
 class Catalog:
-    def __init__(self, master, **paths):
+    def __init__(self, master, *, japanese_catalog=None, **paths):
         self.master=Path(master); self.paths={k:Path(v) for k,v in paths.items() if v is not None}
         with closing(ro(master)) as db:
             self.metadata=meta(db); self.count=db.execute('SELECT count(*) FROM entries').fetchone()[0]
@@ -36,8 +36,38 @@ class Catalog:
         self._kana=None;self._pos=None
         self._pos_members={};self._level_members={}
         self._last_browse=None
+        self._japanese=None;self._japanese_buckets=OrderedDict()
+        if japanese_catalog is not None:
+            try:
+                from . import public_catalog
+                from .japanese_layer import validate_layer
+            except ImportError:
+                import public_catalog
+                from japanese_layer import validate_layer
+            root=Path(japanese_catalog)
+            inventory=json.loads((root/public_catalog.INVENTORY).read_text(encoding='utf-8'))
+            public_catalog.check(root,inventory['producer'])
+            manifest=json.loads((root/'manifest.json').read_text(encoding='utf-8'))
+            if manifest['snapshot']!=self.metadata['sha256'] or manifest.get('japaneseIndex')!=1:
+                raise ValueError('Japanese catalog snapshot/capability mismatch')
+            version=root/manifest['version'];validate_layer(version,manifest)
+            sources=json.loads((version/'japanese/sources.json').read_text(encoding='utf-8'))
+            self._japanese=(version,manifest,sources)
     def manifest(self):
-        return dict(mode='local',snapshot=self.metadata['sha256'],created=self.metadata['created'],entries=self.count,sources=['dictionary',*self.paths],credits=CREDITS,license=LICENSE,kanaIndex=True,posIndex=True)
+        result=dict(mode='local',snapshot=self.metadata['sha256'],created=self.metadata['created'],entries=self.count,sources=['dictionary',*self.paths],credits=CREDITS,license=LICENSE,kanaIndex=True,posIndex=True)
+        if self._japanese:result.update({k:v for k,v in self._japanese[1].items() if k.startswith('japanese')})
+        return result
+    def japanese_detail(self,eid):
+        if self._japanese is None:return {}
+        version,_,sources=self._japanese;bucket=eid%256
+        with self._index_lock:
+            if bucket not in self._japanese_buckets:
+                rows=json.loads((version/'japanese/entries'/f'{bucket}.json').read_text(encoding='utf-8'))
+                self._japanese_buckets[bucket]={row['id']:row['definitions'] for row in rows}
+                while len(self._japanese_buckets)>4:self._japanese_buckets.popitem(last=False)
+            self._japanese_buckets.move_to_end(bucket)
+            definitions=self._japanese_buckets[bucket].get(eid,[])
+        return dict(japaneseDefinitions=definitions,japaneseSources=sources,japaneseStatus='available' if definitions else 'missing')
     def search(self,q,reading='',limit=60,level='',pos=''):
         key=norm(q or reading); read=norm(reading); limit=max(1,min(100,int(limit)))
         if pos and pos not in POS_GROUPS: raise ValueError('invalid POS')
@@ -119,6 +149,7 @@ class Catalog:
                     if row: result['priority']=dict(tier=row[0],score=row[1],features=json.loads(row[2]))
                 elif key=='exams':
                     result['examEvidence']=qrows(db,"SELECT w.word_id,w.lemma,e.session,e.role,e.evidence_class,coalesce(r.status,'unreviewed') AS review_status,(SELECT count(*) FROM candidates WHERE word_id=w.word_id) AS candidates FROM candidates c JOIN words w USING(word_id) JOIN events e USING(word_id) LEFT JOIN event_reviews r ON r.event_id=e.id WHERE c.ent_seq=? ORDER BY e.session DESC",(eid,))
+            result.update(self.japanese_detail(eid))
             return result
     def ranked(self,limit=100):
         if 'priority' not in self.paths: return []

@@ -44,7 +44,7 @@ def candidate_summary(rows):
             'sha256':hashlib.sha256(encode(candidates)).hexdigest(),
             'sample':next((p for eid,i,p in candidates if eid==1400800 and i==0),None)}
 
-def single(repo,source,tomoshi,work,producer,layer_cache=None,matching_policy=CURRENT,*,frozen_lock,export_cache=None):
+def single(repo,source,tomoshi,work,producer,layer_cache=None,matching_policy=CURRENT,*,frozen_lock,export_cache=None,japanese_sources=None):
     frozen=verified_sources(source,frozen_lock)
     if frozen['files']['JMdict_NG.gz']['sha256']!=SOURCE_SHA or frozen['files']['JMdict_e_NG_examp.gz']['sha256']!=EXAMPLES_SHA:
         raise ValueError('benchmark requires its declared frozen source pair')
@@ -52,9 +52,9 @@ def single(repo,source,tomoshi,work,producer,layer_cache=None,matching_policy=CU
     sys.path.insert(0,str(repo.resolve()))
     from scripts import public_catalog
     with catalog_context(public_catalog,frozen) as validation_options:
-        return _single(repo,source,tomoshi,work,producer,layer_cache,matching_policy,validation_options,export_cache)
+        return _single(repo,source,tomoshi,work,producer,layer_cache,matching_policy,validation_options,export_cache,japanese_sources)
 
-def _single(repo,source,tomoshi,work,producer,layer_cache,matching_policy,validation_options,export_cache=None):
+def _single(repo,source,tomoshi,work,producer,layer_cache,matching_policy,validation_options,export_cache=None,japanese_sources=None):
     sys.path.insert(0,str(repo.resolve()))
     from scripts import vocab,examples,catalog,public_catalog
     from contextlib import closing
@@ -96,11 +96,16 @@ def _single(repo,source,tomoshi,work,producer,layer_cache,matching_policy,valida
                 reference_only=len(grouped.keys()-aligned)
         kwargs={**validation_options,**({'layer_cache':layer_cache} if layer_cache is not None else {})}
         if export_cache is not None:kwargs['export_cache']=export_cache
+        if japanese_sources is not None:kwargs['japanese_sources']=japanese_sources
         report=production_build.build(source,tomoshi,work,output,producer,workers=2,expected_entries=ENTRIES,inspect_databases=observe,**kwargs)
         inventory=json.loads((output/public_catalog.INVENTORY).read_text())
         manifest=report['manifest']
         paging=audit_paged_catalog(output,manifest,inventory['files'])
         if paging['file_count']:evidence['paging_verification']=paging
+        if manifest.get('japaneseIndex')==1:
+            from japanese_catalog_audit import audit as audit_japanese_catalog
+            if japanese_sources is None:raise ValueError('Japanese source proof required')
+            evidence['japanese_verification']=audit_japanese_catalog(output,manifest,inventory['files'],japanese_sources)
         if expected_references is not None:
             actual=json.loads((output/manifest['version']/'chinese-references.json').read_text())
             stripped=[{'id':row['id'],'references':[{k:v for k,v in ref.items() if k!='candidate'} for ref in row['references']]} for row in actual]
@@ -222,10 +227,10 @@ def _single(repo,source,tomoshi,work,producer,layer_cache,matching_policy,valida
             'sqlite_source_id':sqlite3.connect(':memory:').execute('select sqlite_source_id()').fetchone()[0],
             'public_summary':seal,'evidence':evidence}
 
-def invoke(root,source,tomoshi,work,producer,layer_cache=None,retain_public=None,matching_policy=CURRENT,*,frozen_lock,export_cache=None):
+def invoke(root,source,tomoshi,work,producer,layer_cache=None,retain_public=None,matching_policy=CURRENT,*,frozen_lock,export_cache=None,japanese_sources=None):
     path=work.with_suffix('.result.json')
     args=[sys.executable,__file__,'--single',str(root),str(source),str(tomoshi),str(work),producer,str(path),matching_policy,str(frozen_lock)]
-    args.extend([str(layer_cache) if layer_cache is not None else '-',str(export_cache) if export_cache is not None else '-'])
+    args.extend([str(layer_cache) if layer_cache is not None else '-',str(export_cache) if export_cache is not None else '-',str(japanese_sources) if japanese_sources is not None else '-'])
     subprocess.run(args,check=True)
     result=json.loads(path.read_text());path.unlink()
     if retain_public is not None:
@@ -252,10 +257,15 @@ def comparison_pair(reference,candidate):
     reference_comparison=comparison_evidence(reference);candidate_comparison=comparison_evidence(candidate)
     def core(e):
         result=comparison_evidence(e);manifest=dict(result['public_manifest']);version=manifest['version']
-        proved_extensions=set(result.pop('paging_verification',{}).get('files',[]))
+        paging_proof=result.pop('paging_verification',{})
+        proved_extensions=set(paging_proof.get('files',[]))
+        japanese_proof=result.pop('japanese_verification',None)
+        if japanese_proof is not None:
+            proved_extensions.update(japanese_proof['files'])
+            for key in ('japaneseIndex','japaneseBucketCount','japaneseEntryCount','japaneseDefinitionCount','japaneseCandidateCount','japaneseSupplementCount','japaneseReviewedCount'):manifest.pop(key,None)
         result['public_files']={k.removeprefix(version+'/'):v for k,v in result['public_files'].items() if k not in ('manifest.json',version+'/chinese-references.json',version+'/chinese-supplements.json') and k not in proved_extensions}
         for k in ('version','bytes','chineseReferenceCount','chineseReferenceOnlyCount','chineseCandidateCount','chineseSupplementCount','chineseSupplementEntryCount'):manifest.pop(k,None)
-        if proved_extensions:
+        if paging_proof:
             for key in ('browseIndex','browseBlockSize','chineseIndex','chineseBucketCount'):manifest.pop(key,None)
         result['public_manifest']=manifest
         result.pop('chinese_references',None)
@@ -268,13 +278,14 @@ def comparison_pair(reference,candidate):
     correction_extension='chinese_corrections' in candidate or 'chinese_corrections' in reference
     matching_extension='chinese_matching' in candidate or 'chinese_matching' in reference
     paging_extension='paging_verification' in candidate or 'paging_verification' in reference
-    left,right=(core(reference),core(candidate)) if extension or candidate_extension or supplement_extension or correction_extension or matching_extension or paging_extension else (reference_comparison,candidate_comparison)
+    japanese_extension='japanese_verification' in candidate or 'japanese_verification' in reference
+    left,right=(core(reference),core(candidate)) if extension or candidate_extension or supplement_extension or correction_extension or matching_extension or paging_extension or japanese_extension else (reference_comparison,candidate_comparison)
     if supplement_extension:
         for k in ('chinese_references','chinese_candidates'):
             if reference_comparison.get(k)!=candidate_comparison.get(k):raise ValueError('existing Chinese data changed: '+k)
     if candidate_extension and reference_comparison.get('chinese_references')!=candidate_comparison.get('chinese_references'):
         raise ValueError('existing reference glosses changed')
-    if correction_extension or matching_extension or paging_extension:
+    if correction_extension or matching_extension or paging_extension or japanese_extension:
         for key in ('chinese_references','chinese_candidates','chinese_supplements'):
             if key in reference_comparison and reference_comparison[key]!=candidate_comparison.get(key):
                 raise ValueError('unregistered existing Chinese change: '+key)
@@ -286,16 +297,18 @@ def comparison_pair(reference,candidate):
                     raise ValueError('unregistered Chinese public bytes changed: '+filename)
     scope='exact rows, schemas and public bytes after independently verified Chinese revisions and candidate-policy changes are reversed; actual evidence retained' if correction_extension or matching_extension else 'existing entry/index bytes and DB fingerprints unchanged; intentional reference extension independently verified' if extension or candidate_extension or supplement_extension else 'exact full public and DB equality'
     if paging_extension:scope+='; additional paging files independently proved against retained legacy rows'
+    if japanese_extension:scope+='; Japanese files independently checked against pinned original sources, target pairs and editorial records'
     return left,right,scope
 
 def main():
     if len(sys.argv)>1 and sys.argv[1]=='--single':
         _,_,root,source,tomoshi,work,producer,out,matching_policy,frozen_lock,*cache=sys.argv
-        if len(cache)>2:raise ValueError('unexpected cache arguments')
+        if len(cache)>3:raise ValueError('unexpected cache arguments')
         layer=Path(cache[0]) if cache and cache[0]!='-' else None
         export=Path(cache[1]) if len(cache)>1 and cache[1]!='-' else None
+        japanese=Path(cache[2]) if len(cache)>2 and cache[2]!='-' else None
         r=single(Path(root),Path(source),Path(tomoshi),Path(work),producer,layer,matching_policy,
-                 frozen_lock=Path(frozen_lock),export_cache=export)
+                 frozen_lock=Path(frozen_lock),export_cache=export,japanese_sources=japanese)
         Path(out).write_text(json.dumps(r,ensure_ascii=False))
         print('Completed',root,json.dumps(r['phase_seconds']),flush=True)
         return
@@ -304,7 +317,9 @@ def main():
     p.add_argument('--source',type=Path,required=True);p.add_argument('--tomoshi',type=Path,required=True)
     p.add_argument('--work',type=Path,required=True);p.add_argument('--output',type=Path,required=True)
     p.add_argument('--candidate-producer',required=True);p.add_argument('--baseline-producer',required=True);p.add_argument('--retain-candidate',type=Path)
-    p.add_argument('--frozen-lock',type=Path,required=True,help='explicit exact-input/date lock for this historical comparison');a=p.parse_args()
+    p.add_argument('--frozen-lock',type=Path,required=True,help='explicit exact-input/date lock for this historical comparison')
+    p.add_argument('--japanese-sources',type=Path);a=p.parse_args()
+    if a.japanese_sources is not None:a.japanese_sources=a.japanese_sources.resolve()
     a.frozen_lock=a.frozen_lock.resolve();frozen=verified_sources(a.source,a.frozen_lock)
     a.work.mkdir(parents=True,exist_ok=True)
     for name,expected in [('JMdict_NG.gz',SOURCE_SHA),('JMdict_e_NG_examp.gz',EXAMPLES_SHA)]:
@@ -312,7 +327,7 @@ def main():
             if hashlib.file_digest(f,'sha256').hexdigest()!=expected:raise ValueError('unexpected frozen source: '+name)
     results={}
     for mode,root,producer in [('baseline',a.baseline,a.baseline_producer),('candidate',a.candidate,a.candidate_producer)]:
-        results[mode]=invoke(root.resolve(),a.source.resolve(),a.tomoshi.resolve(),(a.work/mode).resolve(),producer,retain_public=a.retain_candidate if mode=='candidate' else None,matching_policy=LEGACY if mode=='baseline' else CURRENT,frozen_lock=a.frozen_lock)
+        results[mode]=invoke(root.resolve(),a.source.resolve(),a.tomoshi.resolve(),(a.work/mode).resolve(),producer,retain_public=a.retain_candidate if mode=='candidate' else None,matching_policy=LEGACY if mode=='baseline' else CURRENT,frozen_lock=a.frozen_lock,japanese_sources=a.japanese_sources if mode=='candidate' else None)
     reference=results['baseline'].pop('evidence');candidate=results['candidate'].pop('evidence')
     left,right,comparison_scope=comparison_pair(reference,candidate)
     different=[k for k in left.keys()|right.keys() if left.get(k)!=right.get(k)]
@@ -326,6 +341,7 @@ def main():
             'public_file_count':len(reference['public_files']),'candidate_public_file_count':len(candidate['public_files']),'reference_extension':candidate.get('chinese_references'),'candidate_extension':candidate.get('chinese_candidates'),'supplement_extension':candidate.get('chinese_supplements'),'correction_verification':candidate.get('chinese_corrections'),'matching_verification':candidate.get('chinese_matching'),'comparison_scope':comparison_scope,'master':reference['master'],'examples':reference['examples'],
             'chinese_sidecar':reference['chinese_sidecar'],'translation_statuses':reference['translation_statuses'],'note_statuses':reference['note_statuses']}
     report['paging_verification']=candidate.get('paging_verification')
+    report['japanese_verification']=candidate.get('japanese_verification')
     evidence_file=a.output.with_name(a.output.stem+'-evidence.json')
     evidence_file.write_text(json.dumps({'baseline':reference,'candidate':candidate},ensure_ascii=False,indent=2)+'\n')
     report['actual_and_normalized_evidence']={'file':evidence_file.name,'sha256':hashlib.sha256(evidence_file.read_bytes()).hexdigest()}
@@ -337,7 +353,7 @@ def main():
                   'partial':{'master':True,'examples':False,'chinese':True}}
         for scenario in expected:
             if scenario=='partial':shutil.rmtree(layers/'examples')
-            r=invoke(a.candidate.resolve(),a.source.resolve(),a.tomoshi.resolve(),(a.work/scenario).resolve(),a.candidate_producer,layers,frozen_lock=a.frozen_lock)
+            r=invoke(a.candidate.resolve(),a.source.resolve(),a.tomoshi.resolve(),(a.work/scenario).resolve(),a.candidate_producer,layers,frozen_lock=a.frozen_lock,japanese_sources=a.japanese_sources)
             observed=r.pop('evidence')
             if observed!=candidate:
                 raise RuntimeError('layer '+scenario+' output differs: '+str([k for k in candidate.keys()|observed.keys() if candidate.get(k)!=observed.get(k)]))
@@ -359,7 +375,7 @@ def main():
                         with target.open('ab') as stream:stream.write(b'\n')
                 result=invoke(a.candidate.resolve(),a.source.resolve(),a.tomoshi.resolve(),
                     (a.work/('core-'+scenario)).resolve(),a.candidate_producer,layers,
-                    frozen_lock=a.frozen_lock,export_cache=cores)
+                    frozen_lock=a.frozen_lock,export_cache=cores,japanese_sources=a.japanese_sources)
                 observed=result.pop('evidence')
                 if observed!=candidate:
                     raise RuntimeError('export core '+scenario+' output differs: '+str([k for k in candidate.keys()|observed.keys() if candidate.get(k)!=observed.get(k)]))

@@ -47,12 +47,17 @@ function pathsForBrowse(scope,level,total){
  const prefix=`${meta.version}/browse/${scope}-${level||'all'}`;
  return [prefix+'.json',...(total>960?[prefix+'-all-0.json']:[])];
 }
+async function japanesePaths(id){
+ if(meta.japaneseIndex!==1)return [];
+ const prefix=meta.version+'/japanese/',index=await source(prefix+'index.json');
+ return [prefix+'index.json',prefix+'sources.json',...(index[id%256][1]?[prefix+'entries/'+id%256+'.json']:[])];
+}
 async function pathsForDetail(id){
  const bucket=id%64,index=await source(meta.version+'/chinese/index.json');
  assert.equal(index.length,64);assert.equal(index[bucket][0],bucket);
  return [`${meta.version}/entries/${id%1024}.json`,`${meta.version}/chinese/index.json`,
   ...(index[bucket][1]?[`${meta.version}/chinese/references/${bucket}.json`]:[]),
-  ...(index[bucket][2]?[`${meta.version}/chinese/supplements/${bucket}.json`]:[])];
+  ...(index[bucket][2]?[`${meta.version}/chinese/supplements/${bucket}.json`]:[]),...await japanesePaths(id)];
 }
 function byteModels(records,legacyPaths){
  const controls=records.filter(row=>row.path==='manifest.json'||row.path==='catalog-integrity.json');
@@ -173,7 +178,7 @@ try{
  for(const [id,kind] of [[1400800,'supplement'],[1325680,'revised'],[1143850,'candidate']]){
   const entryPath=`${meta.version}/entries/${id%1024}.json`,entry=(await source(entryPath)).find(row=>row.id===id);assert.ok(entry);
   await exercise({name:`detail-${kind}`,query:{entry:String(id)},expectedPaths:await pathsForDetail(id),
-   legacyPaths:[entryPath,...(meta.chineseReferenceCount?[meta.version+'/chinese-references.json']:[]),...(meta.chineseSupplementCount?[meta.version+'/chinese-supplements.json']:[])],
+   legacyPaths:[entryPath,...(meta.chineseReferenceCount?[meta.version+'/chinese-references.json']:[]),...(meta.chineseSupplementCount?[meta.version+'/chinese-supplements.json']:[]),...await japanesePaths(id)],
    check:(page,ready)=>checkDetail(page,ready,entry,kind,references,supplements)});
  }
  const report={scope:'Actual built Chromium UI and full sealed catalog on the supplied localhost/CI server. Each case has a fresh browser context and worker cache; server/OS caches are not reset. One observation per route, not WAN latency or a statistical speed claim. No data interception or API fixture is used.',

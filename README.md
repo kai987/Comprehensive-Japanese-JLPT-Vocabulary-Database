@@ -1,6 +1,6 @@
 # Comprehensive Japanese JLPT Vocabulary Database
 
-独立的日语词汇数据基础设施。以 N1 为首期学习场景，面向 N1–N5、通用日语、其他学习应用。当前发布验收阶段 V1.8.9：独立词汇库、IT 日报及 N1 沉浸式陪练共享词汇服务。
+独立的日语词汇数据基础设施。以 N1 为首期学习场景，面向 N1–N5、通用日语、其他学习应用。当前开发版本 V1.9.0：独立词汇库、IT 日报及 N1 沉浸式陪练共享词汇服务。
 
 ## 快速开始
 
@@ -66,3 +66,21 @@ python scripts/vocab.py coverage data/processed/dictionary.sqlite data/private/s
 ## V1.8.6–V1.8.9 历史词汇关联与核查
 
 独立解析器、正文/原形读音证据、39 组扩展项及 25 条限定语境的歧义候选。参见 [词汇解析与回归口径](docs/lexical-resolution.md)。
+
+
+## V1.9 日文释义与多语言显示
+
+引入 Japanese WordNet 2.1 和国立国语研究所《基本動詞ハンドブック》开放数据。来源许可、下载校验和导入边界见 [日文来源说明](docs/japanese-sources.md)；固定 N1 样本的来源覆盖与实际发布覆盖分开记录于 [覆盖率汇总](docs/japanese-coverage.json)。
+
+日文释义以独立、可校验的分片发布。网页默认日文优先，可切换中文和英文；未确认义项对应的来源参考独立展示，原创补充保留 AI 辅助与人工审校状态。表记、读音限制、词条指纹和原复习记录继续沿用。
+
+```sh
+python -m scripts.japanese_sources download --directory data/raw/japanese
+python -m scripts.japanese_sources inspect --directory data/raw/japanese
+python scripts/catalog.py export data/processed/dictionary.sqlite data/public \
+  --examples data/processed/examples.sqlite --tomoshi data/raw/tomoshi.db \
+  --japanese-sources data/raw/japanese
+python -m scripts.japanese_review queue data/public data/private/japanese-review.json --kind all --limit 200
+```
+
+完整发布仍使用 `scripts.production_build` 的核验和 seal；本地服务可通过 `--japanese-catalog <同快照已seal的公开词库目录>` 加载日文资料。操作、审校、SDK 兼容说明见 [日文释义维护说明](docs/japanese-definitions.md)。
