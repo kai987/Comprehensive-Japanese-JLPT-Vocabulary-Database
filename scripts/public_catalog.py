@@ -11,12 +11,12 @@ from pathlib import Path
 try:
     from .kana_index import GROUPS, group_for, shard_name
     from .pos_index import POS_KEYS,entry_groups
-    from .chinese_references import FILENAME as REFERENCE_FILE,validate as validate_references
+    from .chinese_references import FILENAME as REFERENCE_FILE,validate as validate_references,candidate_fits_entry
     from .chinese_supplements import FILENAME as SUPPLEMENT_FILE,validate as validate_supplements,validate_entry as validate_supplement_entry
 except ImportError:
     from kana_index import GROUPS, group_for, shard_name
     from pos_index import POS_KEYS,entry_groups
-    from chinese_references import FILENAME as REFERENCE_FILE,validate as validate_references
+    from chinese_references import FILENAME as REFERENCE_FILE,validate as validate_references,candidate_fits_entry
     from chinese_supplements import FILENAME as SUPPLEMENT_FILE,validate as validate_supplements,validate_entry as validate_supplement_entry
 
 MIN_COUNTS={'entries':200000,'levelCount':7000,'chineseCount':190000,'exampleCount':25000}
@@ -140,9 +140,11 @@ def validate_entry_chunk(root,rels,reference_ids=frozenset(),candidate_targets=N
             for k in ('forms','readings','pairs','senses'):
                 require(isinstance(r.get(k),list),f'missing entry field: {k}')
             if candidate_targets and eid in candidate_targets:
-                eligible={s['id'] for s in r['senses'] if not s.get('restrictions') and any(g.get('lang')=='eng' for g in s.get('glosses',[]))}
+                senses={s['id']:s for s in r['senses']}
                 reserved={t.get('master_sense') for t in r.get('translations',[])}
-                require(candidate_targets[eid]<=(eligible-reserved),'Chinese candidate targets missing, restricted or already aligned sense')
+                require(all(no in senses and no not in reserved and candidate_fits_entry(candidate,senses[no],r)
+                            for no,candidate in candidate_targets[eid].items()),
+                        'Chinese candidate targets missing, unsupported, restricted or already aligned sense')
             if supplements and eid in supplements:validate_supplement_entry(r,supplements[eid])
             entries[eid]=entry_groups(r)
             tagged+=bool(r.get('levels'));chinese+=bool(r.get('translations'));examples+=bool(r.get('examples'))
@@ -156,7 +158,7 @@ def validate_rows(root,m,files,*,workers=1):
     reference_ids=frozenset(validate_references(references))
     supplements=validate_supplements(read_json(root/version/SUPPLEMENT_FILE)) if 'chineseSupplementCount' in m else {}
     require(sum(map(len,supplements.values()))==m.get('chineseSupplementCount',0) and len(supplements)==m.get('chineseSupplementEntryCount',0),'Chinese supplement count mismatch')
-    candidate_targets={row['id']:{ref['candidate']['sense'] for ref in row['references'] if 'candidate' in ref} for row in references if any('candidate' in ref for ref in row['references'])}
+    candidate_targets={row['id']:{ref['candidate']['sense']:ref['candidate'] for ref in row['references'] if 'candidate' in ref} for row in references if any('candidate' in ref for ref in row['references'])}
     require(sum(map(len,candidate_targets.values()))==m.get('chineseCandidateCount',0),'Chinese candidate count mismatch')
     require(len(reference_ids)==m.get('chineseReferenceCount',0),'Chinese reference count mismatch')
     rels=[rel for rel in files if rel.startswith(version+'/entries/')]

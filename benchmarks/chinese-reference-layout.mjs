@@ -2,9 +2,10 @@ import assert from 'node:assert/strict';
 import {writeFileSync} from 'node:fs';
 import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
-const [root,out,flag]=process.argv.slice(2);
-const {chromium}=await import(pathToFileURL(resolve('consumer-it/node_modules/playwright/index.mjs')).href);
-const browser=await chromium.launch({headless:true});
+const [root,out,...flags]=process.argv.slice(2);
+const requires=name=>flags.includes(name);
+const {chromium}=await import(pathToFileURL(resolve(process.env.PLAYWRIGHT_MODULE??'consumer-it/node_modules/playwright/index.mjs')).href);
+const browser=await chromium.launch({headless:true,...(process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH?{executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH}:{})});
 const context=await browser.newContext({viewport:{width:1400,height:1050}}),page=await context.newPage(),errors=[];
 page.on('pageerror',e=>errors.push(String(e)));
 async function open(id,word){
@@ -20,7 +21,7 @@ try{
  await open(1400800,'相');
  const refs=page.locator('[data-chinese-reference]');await refs.first().waitFor();
  const candidate=page.locator('.sense[data-sense-id="1"] [data-chinese-candidate]');
- if(flag==='--require-candidate')assert.equal(await candidate.count(),1);
+ if(requires('--require-candidate'))assert.equal(await candidate.count(),1);
  const reference=(await candidate.count())?candidate:refs.first();
  assert.ok((await reference.innerText()).includes('互；相；共；同'));
  assert.equal(await page.locator('.info[data-chinese-reference]').count(),0);
@@ -31,7 +32,7 @@ try{
   assert.equal(await page.locator('.sense[data-sense-id="2"] [data-chinese-reference]').count(),0);
   assert.ok((await candidate.innerText()).includes('待审校'));
  }
- if(flag==='--require-supplement'){
+ if(requires('--require-supplement')){
   const supplement=page.locator('.sense[data-sense-id="2"] [data-chinese-supplement]');await supplement.waitFor();
   assert.equal(await supplement.count(),1);assert.ok((await supplement.innerText()).includes('增添庄重、郑重或正式的语气'));
   assert.ok((await supplement.innerText()).includes('JMdict 补充译文 · AI 辅助 · 待审校'));
@@ -51,8 +52,8 @@ try{
  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
  await page.screenshot({path:resolve(out,'reference-mobile.png'),fullPage:true});
  assert.deepEqual(errors,[]);
- const report={supplement_in_sense_1:flag==='--require-supplement',supplement_in_sense_2:flag==='--require-supplement',url:page.url(),candidate_in_sense_1:!!(await candidate.count()),same_typography_as_aligned:font,reference_after_section_heading:true,reference_before_english:!!(await candidate.count()),no_top_reference_panel:true,no_reference_in_sense_2:true,mobile_no_overflow:true,pageErrors:errors};
- if(process.argv.includes('--require-corrections')){
+ const report={supplement_in_sense_1:requires('--require-supplement'),supplement_in_sense_2:requires('--require-supplement'),url:page.url(),candidate_in_sense_1:!!(await candidate.count()),same_typography_as_aligned:font,reference_after_section_heading:true,reference_before_english:!!(await candidate.count()),no_top_reference_panel:true,no_reference_in_sense_2:true,mobile_no_overflow:true,pageErrors:errors};
+ if(requires('--require-corrections')){
   await open(1325680,'主人公');
   const revised=page.locator('.sense[data-sense-id="1"] .zh').first();await revised.waitFor();
   const text=await revised.innerText();assert.ok(text.includes('男主角'));assert.ok(!text.includes('英雄'));
@@ -65,6 +66,64 @@ try{
   await page.screenshot({path:resolve(out,'revised-reference-mobile.png'),fullPage:true});
   assert.deepEqual(errors,[]);
   report.corrections={aligned_entry:1325680,reference_entry:1348370,revised_glosses:true,ai_unreviewed_labels:true,mobile_no_overflow:true};
+ }
+ if(requires('--require-matching')){
+  const checks=[];
+  async function candidateAt(sense,method,meaning,label){
+   const row=page.locator(`.sense[data-sense-id="${sense}"] [data-chinese-candidate][data-candidate-method="${method}"]`);
+   await row.waitFor();assert.equal(await row.count(),1);
+   const text=await row.innerText();assert.ok(text.includes(meaning));assert.ok(text.includes(label));
+   assert.deepEqual(await row.evaluate(e=>({fontSize:getComputedStyle(e).fontSize,fontWeight:getComputedStyle(e).fontWeight,color:getComputedStyle(e).color})),font);
+   assert.ok(await row.evaluate(e=>Boolean(e.compareDocumentPosition(e.closest('.sense').querySelector('[data-original-gloss]'))&Node.DOCUMENT_POSITION_FOLLOWING)));
+   return row;
+  }
+  await page.setViewportSize({width:1400,height:1050});
+  await open(1004690,'この間・此の間');
+  const restricted=await candidateAt(2,'restricted_exact','与此同时；在此期间','限定用法待审校');
+  const scope=page.locator('.sense[data-sense-id="2"] [data-sense-restrictions]');
+  assert.ok((await scope.innerText()).includes('读音 このかん'));
+  assert.equal(await page.locator('.sense[data-sense-id="1"] [data-chinese-candidate]').count(),0);
+  await page.screenshot({path:resolve(out,'restricted-candidate-desktop.png'),fullPage:true});
+  await page.setViewportSize({width:390,height:844});await restricted.scrollIntoViewIfNeeded();
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+  await page.screenshot({path:resolve(out,'restricted-candidate-mobile.png'),fullPage:true});
+  checks.push({entry:1004690,sense:2,method:'restricted_exact',scope_visible:true,same_typography:true,before_english:true,mobile_no_overflow:true});
+
+  await open(1004780,'こら');
+  await candidateAt(1,'notes_equal','训斥、责备','用法说明一致，待审校');
+  await candidateAt(2,'notes_equal','招呼人','用法说明一致，待审校');
+  assert.equal(await page.locator('[data-unassigned-references]').count(),0);
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+  await page.screenshot({path:resolve(out,'notes-candidates-mobile.png'),fullPage:true});
+  checks.push({entry:1004780,senses:[1,2],method:'notes_equal',distinct_notes_preserved:true,same_typography:true,before_english:true,mobile_no_overflow:true});
+
+  await open(1276110,'口紅');
+  await candidateAt(1,'metadata_review','口红','英文释义一致，词性／用法标记待审校');
+  assert.equal(await page.locator('[data-unassigned-references]').count(),0);
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+  await page.screenshot({path:resolve(out,'metadata-candidate-mobile.png'),fullPage:true});
+  checks.push({entry:1276110,sense:1,method:'metadata_review',review_label_visible:true,same_typography:true,before_english:true,mobile_no_overflow:true});
+
+  await open(1597790,'付き合う・つき合う・付きあう・付合う');
+  assert.equal(await page.locator('[data-chinese-candidate]').count(),0);
+  const split=page.locator('[data-unassigned-references] [data-chinese-reference]');await split.first().waitFor();
+  assert.equal(await split.count(),2);assert.ok((await split.first().innerText()).includes('谈恋爱'));
+  await page.screenshot({path:resolve(out,'split-sense-references-mobile.png'),fullPage:true});
+  checks.push({entry:1597790,split_senses_stay_unassigned:true});
+
+  await open(1339160,'出し・出汁');
+  assert.equal(await page.locator('.sense[data-sense-id="2"] [data-chinese-candidate]').count(),0);
+  assert.equal(await page.locator('[data-unassigned-references] [data-chinese-reference]').filter({hasText:'幌子'}).count(),1);
+  checks.push({entry:1339160,incompatible_restricted_pair_stays_unassigned:true});
+
+  await open(1251750,'継ぐ・嗣ぐ・続ぐ・襲ぐ');
+  for(const sense of [2,3,4]){
+   assert.equal(await page.locator(`.sense[data-sense-id="${sense}"] [data-chinese-candidate]`).count(),0);
+   assert.equal(await page.locator(`.sense[data-sense-id="${sense}"] [data-chinese-supplement]`).count(),1);
+  }
+  assert.ok(await page.locator('[data-unassigned-references] [data-chinese-reference]').count()>=3);
+  checks.push({entry:1251750,supplement_priority_preserved:true});
+  assert.deepEqual(errors,[]);report.matching={checks,pageErrors:errors};
  }
  writeFileSync(resolve(out,'chinese-reference-layout.json'),JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify(report,null,2));
 }finally{await browser.close()}

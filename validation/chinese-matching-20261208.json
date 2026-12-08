@@ -1,0 +1,834 @@
+{
+  "date": "2026-12-08",
+  "policy": "candidates-v2",
+  "scope": "Reference candidates and their placement; existing exact alignments are unchanged.",
+  "reviewStatus": "ai_assisted_unreviewed",
+  "baselineCommit": "82e3239401d8932188a8198d38339b65a53bcd13",
+  "fixedInputs": {
+    "jmdictSha256": "18bcfffb78a3d3d00b2d54280aa9569bceb712dd251e4cf1b0214f03c392df66",
+    "exampleSha256": "0c27a0f4e78d48dc5951664859caf95e7ed8ac51f764497b86305f94e0d89d20",
+    "tomoshiArchiveSha256": "793d26a8963bff8b4dc39e83190d6f1608449f25aa5a8b5f9163c44e8c39b684",
+    "masterEntries": 219427
+  },
+  "frozenProjection": {
+    "referenceEntries": 2503,
+    "referenceSenses": 3132,
+    "statuses": {
+      "unmatched": 1495,
+      "restricted_review": 1635,
+      "ambiguous": 2
+    },
+    "oldCandidates": 174,
+    "newCandidates": 1841,
+    "candidateEntries": 1434,
+    "retainedOld": 144,
+    "removedOld": 30,
+    "retargetedOld": 0,
+    "newAssociations": 1697,
+    "netIncrease": 1667,
+    "withoutCandidate": 1291,
+    "methods": {
+      "normalized_equal": 0,
+      "metadata_review": 34,
+      "gloss_subset_review": 120,
+      "overlap_review": 59,
+      "restricted_exact": 1626,
+      "notes_equal": 2
+    },
+    "evidence": "2501 entries match current XML projection completely; 2009650 and 9999999 are separately checked against the frozen published projection. Full raw fixed-input reconstruction is required by CI."
+  },
+  "display": {
+    "oldPlaced": 165,
+    "newPlaced": 1723,
+    "netIncrease": 1558,
+    "oldPlacedEntries": 159,
+    "newPlacedEntries": 1355,
+    "supplementTakesPriority": 118,
+    "schemaFailures": 0,
+    "scopeFailures": 0,
+    "unchangedLearningSignatures": 2503
+  },
+  "preserved": {
+    "alignedTranslations": 248523,
+    "sourceBoundCorrections": 379,
+    "supplements": 271,
+    "formalAlignmentPromotions": 0,
+    "masterSensesChanged": 0
+  },
+  "aiReview": {
+    "allNewUnmatchedCandidates": 69,
+    "allOldCandidatesExamined": 174,
+    "newUnmatchedMismatchesFound": 0,
+    "humanReviewed": false,
+    "fullOriginalChineseAccuracyClaim": false,
+    "restrictedCoverage": "Complete structural and scope verification with boundary-case AI review; not a full human semantic review."
+  },
+  "localTests": {
+    "python": 144,
+    "frontend": 47,
+    "integration": 10,
+    "typescriptAndVite": "passed"
+  },
+  "fullProductionGate": {
+    "workflow": ".github/workflows/data-build-performance.yml",
+    "auditor": "benchmarks/chinese_matching_audit.py",
+    "requirements": [
+      "Reconstruct and compare every candidate from original fixed master and Tomoshi inputs.",
+      "Reverse only independently verified candidate fields and registered Chinese revisions in comparison copies.",
+      "Keep database rows, entry shards, indices, notes and supplements equivalent.",
+      "Compare complete actual evidence across cold, warm and partial cache builds.",
+      "Run Chromium desktop/mobile checks with --require-matching."
+    ]
+  },
+  "matcherSha256": "d5475beaa61eb82dc8ed1e7c8f041b09945976f13bbf71ea455955da50db2392",
+  "newUnmatchedCandidates": [
+    {
+      "id": 1005870,
+      "headword": "凝と",
+      "sourceSense": 1,
+      "masterSense": 2,
+      "method": "metadata_review",
+      "reviewStatus": "ai_assisted_unreviewed"
+    },
+    {
+      "id": 1008220,
+      "headword": "つるつる",
+      "sourceSense": 0,
+      "masterSense": 1,
+      "method": "metadata_review",
+      "reviewStatus": "ai_assisted_unreviewed"
+    },
+    {
+      "id": 1008220,
+      "headword": "つるつる",
+      "sourceSense": 1,
+      "masterSense": 2,
+      "method": "metadata_review",
+      "reviewStatus": "ai_assisted_unreviewed"
+    },
+    {
+      "id": 1010150,
+      "headword": "はっきり",
+      "sourceSense": 1,
+      "masterSense": 2,
+      "method": "metadata_review",
+      "reviewStatus": "ai_assisted_unreviewed"
+    },
+    {
+      "id": 1029440,
+      "headword": "エネルギッシュ",
+      "sourceSense": 0,
+      "masterSense": 1,
+      "method": "gloss_subset_review",
+      "reviewStatus": "ai_assisted_unreviewed"
+    },
+    {
+      "id": 1127810,
+      "headword": "マスを掻く",
+      "sourceSense": 0,
+      "masterSense": 1,
+      "method": "metadata_review",
+      "reviewStatus": "ai_assisted_unreviewed"
+    },
+    {
+      "id": 1155300,
+      "headword": "伊達",
+      "sourceSense": 0,
+      "masterSense": 1,
+      "method": "metadata_review",
+      "reviewStatus": "ai_assisted_unreviewed"
+    },
+    {
+      "id": 1171030,
+      "headword": "右と言えば左",
+      "sourceSense": 0,
+      "masterSense": 1,
+      "method": "gloss_subset_review",
+      "reviewStatus": "ai_assisted_unreviewed"
+    },
+    {
+      "id": 1187780,
+      "headword": "仮葬",
+      "sourceSense": 0,
+      "masterSense": 1,
+      "method": "gloss_subset_review",
+      "reviewStatus": "ai_assisted_unreviewed"
+    },
+    {
+      "id": 1196870,
+      "headword": "我先に",
+      "sourceSense": 0,
+      "masterSense": 1,
+      "method": "metadata_review",
+      "reviewStatus": "ai_assisted_unreviewed"
+    },
+    {
+      "id": 1203890,
+      "headword": "外戚",
+      "sourceSense": 0,
+      "masterSense": 1,
+      "method": "gloss_subset_review",
+      "reviewStatus": "ai_assisted_unreviewed"
+    },
+    {
+      "id": 1215410,
+      "headword": "間隙",
+      "sourceSense": 0,
+      "masterSense": 1,
+      "method": "metadata_review",
+      "reviewStatus": "ai_assisted_unreviewed"
+    },
+    {
+      "id": 1274990,
+      "headword": "公理",
+      "sourceSense": 0,
+      "masterSense": 1,
+      "method": "metadata_review",
+      "reviewStatus": "ai_assisted_unreviewed"
+    },
+    {
+      "id": 1276110,
+      "headword": "口紅",
+      "sourceSense": 0,
+      "masterSense": 1,
+      "method": "metadata_review",
+      "reviewStatus": "ai_assisted_unreviewed"
+    },
+    {
+      "id": 1284670,
+      "headword": "合間",
+      "sourceSense": 0,
+      "masterSense": 1,
+      "method": "metadata_review",
+      "reviewStatus": "ai_assisted_unreviewed"
+    },
+    {
+      "id": 1289430,
+      "headword": "今日日",
+      "sourceSense": 0,
+      "masterSense": 1,
+      "method": "gloss_subset_review",
+      "reviewStatus": "ai_assisted_unreviewed"
+    },
+    {
+      "id": 1296350,
+      "headword": "際物",
+      "sourceSense": 0,
+      "masterSense": 1,
+      "method": "metadata_review",
+      "reviewStatus": "ai_assisted_unreviewed"
+    },
+    {
+      "id": 1296350,
+      "headword": "際物",
+      "sourceSense": 1,
+      "masterSense": 2,
+      "method": "metadata_review",
+      "reviewStatus": "ai_assisted_unreviewed"
+    },
+    {
+      "id": 1296350,
+      "headword": "際物",
+      "sourceSense": 2,
+      "masterSense": 3,
+      "method": "metadata_review",
+      "reviewStatus": "ai_assisted_unreviewed"
+    },
+    {
+      "id": 1316630,
+      "headword": "次席",
+      "sourceSense": 0,
+      "masterSense": 1,
+      "method": "metadata_review",
+      "reviewStatus": "ai_assisted_unreviewed"
+    },
+    {
+      "id": 1330050,
+      "headword": "受容",
+      "sourceSense": 0,
+      "masterSense": 1,
+      "method": "gloss_subset_review",
+      "reviewStatus": "ai_assisted_unreviewed"
+    },
+    {
+      "id": 1359700,
+      "headword": "信用組合",
+      "sourceSense": 0,
+      "masterSense": 1,
+      "method": "gloss_subset_review",
+      "reviewStatus": "ai_assisted_unreviewed"
+    },
+    {
+      "id": 1362100,
+      "headword": "新鮮",
+      "sourceSense": 0,
+      "masterSense": 1,
+      "method": "gloss_subset_review",
+      "reviewStatus": "ai_assisted_unreviewed"
+    },
+    {
+      "id": 1368020,
+      "headword": "人種",
+      "sourceSense": 0,
+      "masterSense": 1,
+      "method": "metadata_review",
+      "reviewStatus": "ai_assisted_unreviewed"
+    },
+    {
+      "id": 1371820,
+      "headword": "水族館",
+      "sourceSense": 0,
+      "masterSense": 1,
+      "method": "gloss_subset_review",
+      "reviewStatus": "ai_assisted_unreviewed"
+    },
+    {
+      "id": 1408280,
+      "headword": "太鼓",
+      "sourceSense": 0,
+      "masterSense": 1,
+      "method": "metadata_review",
+      "reviewStatus": "ai_assisted_unreviewed"
+    },
+    {
+      "id": 1414010,
+      "headword": "大手",
+      "sourceSense": 1,
+      "masterSense": 2,
+      "method": "metadata_review",
+      "reviewStatus": "ai_assisted_unreviewed"
+    },
+    {
+      "id": 1414010,
+      "headword": "大手",
+      "sourceSense": 2,
+      "masterSense": 3,
+      "method": "metadata_review",
+      "reviewStatus": "ai_assisted_unreviewed"
+    },
+    {
+      "id": 1446365,
+      "headword": "霜焼け",
+      "sourceSense": 0,
+      "masterSense": 1,
+      "method": "metadata_review",
+      "reviewStatus": "ai_assisted_unreviewed"
+    },
+    {
+      "id": 1482800,
+      "headword": "卑賤",
+      "sourceSense": 0,
+      "masterSense": 1,
+      "method": "metadata_review",
+      "reviewStatus": "ai_assisted_unreviewed"
+    },
+    {
+      "id": 1491890,
+      "headword": "不義",
+      "sourceSense": 0,
+      "masterSense": 1,
+      "method": "metadata_review",
+      "reviewStatus": "ai_assisted_unreviewed"
+    },
+    {
+      "id": 1495430,
+      "headword": "不老",
+      "sourceSense": 0,
+      "masterSense": 1,
+      "method": "gloss_subset_review",
+      "reviewStatus": "ai_assisted_unreviewed"
+    },
+    {
+      "id": 1524330,
+      "headword": "麻疹",
+      "sourceSense": 0,
+      "masterSense": 1,
+      "method": "metadata_review",
+      "reviewStatus": "ai_assisted_unreviewed"
+    },
+    {
+      "id": 1531360,
+      "headword": "名案",
+      "sourceSense": 0,
+      "masterSense": 1,
+      "method": "gloss_subset_review",
+      "reviewStatus": "ai_assisted_unreviewed"
+    },
+    {
+      "id": 1533700,
+      "headword": "模倣",
+      "sourceSense": 0,
+      "masterSense": 1,
+      "method": "metadata_review",
+      "reviewStatus": "ai_assisted_unreviewed"
+    },
+    {
+      "id": 1538900,
+      "headword": "只",
+      "sourceSense": 3,
+      "masterSense": 4,
+      "method": "metadata_review",
+      "reviewStatus": "ai_assisted_unreviewed"
+    },
+    {
+      "id": 1546080,
+      "headword": "溶け合う",
+      "sourceSense": 0,
+      "masterSense": 1,
+      "method": "gloss_subset_review",
+      "reviewStatus": "ai_assisted_unreviewed"
+    },
+    {
+      "id": 1550780,
+      "headword": "里芋",
+      "sourceSense": 0,
+      "masterSense": 1,
+      "method": "metadata_review",
+      "reviewStatus": "ai_assisted_unreviewed"
+    },
+    {
+      "id": 1553870,
+      "headword": "両断",
+      "sourceSense": 0,
+      "masterSense": 1,
+      "method": "gloss_subset_review",
+      "reviewStatus": "ai_assisted_unreviewed"
+    },
+    {
+      "id": 1571070,
+      "headword": "膠原病",
+      "sourceSense": 0,
+      "masterSense": 1,
+      "method": "gloss_subset_review",
+      "reviewStatus": "ai_assisted_unreviewed"
+    },
+    {
+      "id": 1635540,
+      "headword": "女婿",
+      "sourceSense": 0,
+      "masterSense": 1,
+      "method": "gloss_subset_review",
+      "reviewStatus": "ai_assisted_unreviewed"
+    },
+    {
+      "id": 1646290,
+      "headword": "接写",
+      "sourceSense": 0,
+      "masterSense": 1,
+      "method": "gloss_subset_review",
+      "reviewStatus": "ai_assisted_unreviewed"
+    },
+    {
+      "id": 1673440,
+      "headword": "無電",
+      "sourceSense": 0,
+      "masterSense": 1,
+      "method": "gloss_subset_review",
+      "reviewStatus": "ai_assisted_unreviewed"
+    },
+    {
+      "id": 1683080,
+      "headword": "感官",
+      "sourceSense": 0,
+      "masterSense": 1,
+      "method": "gloss_subset_review",
+      "reviewStatus": "ai_assisted_unreviewed"
+    },
+    {
+      "id": 1735440,
+      "headword": "政治屋",
+      "sourceSense": 0,
+      "masterSense": 1,
+      "method": "gloss_subset_review",
+      "reviewStatus": "ai_assisted_unreviewed"
+    },
+    {
+      "id": 1736090,
+      "headword": "船虫",
+      "sourceSense": 0,
+      "masterSense": 1,
+      "method": "metadata_review",
+      "reviewStatus": "ai_assisted_unreviewed"
+    },
+    {
+      "id": 1750000,
+      "headword": "青そこひ",
+      "sourceSense": 0,
+      "masterSense": 1,
+      "method": "metadata_review",
+      "reviewStatus": "ai_assisted_unreviewed"
+    },
+    {
+      "id": 1754510,
+      "headword": "砂埃",
+      "sourceSense": 0,
+      "masterSense": 1,
+      "method": "gloss_subset_review",
+      "reviewStatus": "ai_assisted_unreviewed"
+    },
+    {
+      "id": 1793980,
+      "headword": "渋皮",
+      "sourceSense": 0,
+      "masterSense": 1,
+      "method": "gloss_subset_review",
+      "reviewStatus": "ai_assisted_unreviewed"
+    },
+    {
+      "id": 1832030,
+      "headword": "燃えカス",
+      "sourceSense": 0,
+      "masterSense": 1,
+      "method": "gloss_subset_review",
+      "reviewStatus": "ai_assisted_unreviewed"
+    },
+    {
+      "id": 1848980,
+      "headword": "引きずり出す",
+      "sourceSense": 0,
+      "masterSense": 1,
+      "method": "gloss_subset_review",
+      "reviewStatus": "ai_assisted_unreviewed"
+    },
+    {
+      "id": 1857530,
+      "headword": "安保理",
+      "sourceSense": 0,
+      "masterSense": 1,
+      "method": "gloss_subset_review",
+      "reviewStatus": "ai_assisted_unreviewed"
+    },
+    {
+      "id": 1963890,
+      "headword": "コーヒーの木",
+      "sourceSense": 0,
+      "masterSense": 1,
+      "method": "gloss_subset_review",
+      "reviewStatus": "ai_assisted_unreviewed"
+    },
+    {
+      "id": 1980230,
+      "headword": "厚生労働省",
+      "sourceSense": 0,
+      "masterSense": 1,
+      "method": "gloss_subset_review",
+      "reviewStatus": "ai_assisted_unreviewed"
+    },
+    {
+      "id": 2008010,
+      "headword": "剣もほろろ",
+      "sourceSense": 0,
+      "masterSense": 1,
+      "method": "metadata_review",
+      "reviewStatus": "ai_assisted_unreviewed"
+    },
+    {
+      "id": 2055490,
+      "headword": "厚労省",
+      "sourceSense": 0,
+      "masterSense": 1,
+      "method": "gloss_subset_review",
+      "reviewStatus": "ai_assisted_unreviewed"
+    },
+    {
+      "id": 2076390,
+      "headword": "澱",
+      "sourceSense": 0,
+      "masterSense": 1,
+      "method": "metadata_review",
+      "reviewStatus": "ai_assisted_unreviewed"
+    },
+    {
+      "id": 2130600,
+      "headword": "くけ縫い",
+      "sourceSense": 0,
+      "masterSense": 1,
+      "method": "gloss_subset_review",
+      "reviewStatus": "ai_assisted_unreviewed"
+    },
+    {
+      "id": 2535020,
+      "headword": "構音障害",
+      "sourceSense": 0,
+      "masterSense": 1,
+      "method": "gloss_subset_review",
+      "reviewStatus": "ai_assisted_unreviewed"
+    },
+    {
+      "id": 2584710,
+      "headword": "ゴム草履",
+      "sourceSense": 0,
+      "masterSense": 1,
+      "method": "metadata_review",
+      "reviewStatus": "ai_assisted_unreviewed"
+    },
+    {
+      "id": 2610510,
+      "headword": "魔法の杖",
+      "sourceSense": 0,
+      "masterSense": 1,
+      "method": "gloss_subset_review",
+      "reviewStatus": "ai_assisted_unreviewed"
+    },
+    {
+      "id": 2616980,
+      "headword": "梛",
+      "sourceSense": 0,
+      "masterSense": 1,
+      "method": "gloss_subset_review",
+      "reviewStatus": "ai_assisted_unreviewed"
+    },
+    {
+      "id": 2664060,
+      "headword": "一向聴",
+      "sourceSense": 0,
+      "masterSense": 1,
+      "method": "metadata_review",
+      "reviewStatus": "ai_assisted_unreviewed"
+    },
+    {
+      "id": 2666130,
+      "headword": "信組",
+      "sourceSense": 0,
+      "masterSense": 1,
+      "method": "gloss_subset_review",
+      "reviewStatus": "ai_assisted_unreviewed"
+    },
+    {
+      "id": 2701140,
+      "headword": "パッチン留め",
+      "sourceSense": 0,
+      "masterSense": 1,
+      "method": "metadata_review",
+      "reviewStatus": "ai_assisted_unreviewed"
+    },
+    {
+      "id": 2831692,
+      "headword": "安保理事会",
+      "sourceSense": 0,
+      "masterSense": 1,
+      "method": "gloss_subset_review",
+      "reviewStatus": "ai_assisted_unreviewed"
+    },
+    {
+      "id": 2831980,
+      "headword": "粗粗",
+      "sourceSense": 0,
+      "masterSense": 1,
+      "method": "metadata_review",
+      "reviewStatus": "ai_assisted_unreviewed"
+    },
+    {
+      "id": 2852212,
+      "headword": "ライバー",
+      "sourceSense": 0,
+      "masterSense": 1,
+      "method": "gloss_subset_review",
+      "reviewStatus": "ai_assisted_unreviewed"
+    },
+    {
+      "id": 2854250,
+      "headword": "膣錠",
+      "sourceSense": 0,
+      "masterSense": 1,
+      "method": "gloss_subset_review",
+      "reviewStatus": "ai_assisted_unreviewed"
+    }
+  ],
+  "withdrawnCandidates": [
+    {
+      "id": 1148100,
+      "sourceSense": 0,
+      "oldTarget": 1
+    },
+    {
+      "id": 1177510,
+      "sourceSense": 0,
+      "oldTarget": 2
+    },
+    {
+      "id": 1198180,
+      "sourceSense": 0,
+      "oldTarget": 1
+    },
+    {
+      "id": 1213400,
+      "sourceSense": 3,
+      "oldTarget": 4
+    },
+    {
+      "id": 1214600,
+      "sourceSense": 0,
+      "oldTarget": 2
+    },
+    {
+      "id": 1296710,
+      "sourceSense": 0,
+      "oldTarget": 1
+    },
+    {
+      "id": 1319660,
+      "sourceSense": 0,
+      "oldTarget": 1
+    },
+    {
+      "id": 1324520,
+      "sourceSense": 0,
+      "oldTarget": 1
+    },
+    {
+      "id": 1356620,
+      "sourceSense": 0,
+      "oldTarget": 1
+    },
+    {
+      "id": 1450900,
+      "sourceSense": 1,
+      "oldTarget": 2
+    },
+    {
+      "id": 1510790,
+      "sourceSense": 2,
+      "oldTarget": 3
+    },
+    {
+      "id": 1512830,
+      "sourceSense": 0,
+      "oldTarget": 1
+    },
+    {
+      "id": 1585480,
+      "sourceSense": 0,
+      "oldTarget": 1
+    },
+    {
+      "id": 1589290,
+      "sourceSense": 0,
+      "oldTarget": 1
+    },
+    {
+      "id": 1591260,
+      "sourceSense": 0,
+      "oldTarget": 1
+    },
+    {
+      "id": 1591290,
+      "sourceSense": 0,
+      "oldTarget": 1
+    },
+    {
+      "id": 1597790,
+      "sourceSense": 0,
+      "oldTarget": 1
+    },
+    {
+      "id": 1599920,
+      "sourceSense": 0,
+      "oldTarget": 1
+    },
+    {
+      "id": 1603160,
+      "sourceSense": 0,
+      "oldTarget": 1
+    },
+    {
+      "id": 1609150,
+      "sourceSense": 1,
+      "oldTarget": 2
+    },
+    {
+      "id": 1654920,
+      "sourceSense": 0,
+      "oldTarget": 2
+    },
+    {
+      "id": 1720140,
+      "sourceSense": 1,
+      "oldTarget": 2
+    },
+    {
+      "id": 1750300,
+      "sourceSense": 1,
+      "oldTarget": 2
+    },
+    {
+      "id": 1783920,
+      "sourceSense": 0,
+      "oldTarget": 1
+    },
+    {
+      "id": 2009470,
+      "sourceSense": 0,
+      "oldTarget": 1
+    },
+    {
+      "id": 2028990,
+      "sourceSense": 0,
+      "oldTarget": 1
+    },
+    {
+      "id": 2028990,
+      "sourceSense": 1,
+      "oldTarget": 2
+    },
+    {
+      "id": 2133220,
+      "sourceSense": 0,
+      "oldTarget": 1
+    },
+    {
+      "id": 2186050,
+      "sourceSense": 0,
+      "oldTarget": 1
+    },
+    {
+      "id": 2574750,
+      "sourceSense": 0,
+      "oldTarget": 1
+    }
+  ],
+  "negativeExamples": [
+    {
+      "id": 1597790,
+      "word": "付き合う",
+      "reason": "Old source spans association and dating after target sense split."
+    },
+    {
+      "id": 1177510,
+      "word": "縁の下",
+      "reason": "Former literal location is a separate target sense."
+    },
+    {
+      "id": 1654920,
+      "word": "走狗",
+      "reason": "Old source spans hound and figurative tool of another person."
+    },
+    {
+      "id": 1339160,
+      "word": "出し／出汁",
+      "reason": "Exact 出し／ダシ pair is not supported by both dictionaries."
+    },
+    {
+      "id": 1109380,
+      "word": "フィルム",
+      "reason": "Single English film is not sufficient to disambiguate a polysemous entry."
+    },
+    {
+      "id": 1089600,
+      "word": "ナーサリー",
+      "reason": "Single English nursery does not distinguish day nursery and children's room."
+    }
+  ],
+  "conservativeDeferrals": [
+    {
+      "id": 1450900,
+      "word": "頭脳",
+      "reason": "brains appears in both body and intellect senses."
+    },
+    {
+      "id": 1609150,
+      "word": "行き過ぎる",
+      "reason": "to go too far appears in physical and figurative senses."
+    }
+  ]
+}
