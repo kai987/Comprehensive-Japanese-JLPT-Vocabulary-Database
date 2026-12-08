@@ -48,29 +48,46 @@ jobs:
       - name: Install locked IT archive parser dependencies
         working-directory: consumer-it
         run: npm ci --ignore-scripts --no-audit --no-fund
-      - name: Restore verified catalog
+      - name: Resolve exact successfully deployed catalog revision
+        id: deployed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          run=$(gh api "/repos/$GITHUB_REPOSITORY/actions/workflows/pages.yml/runs?branch=main&status=success&per_page=1" --jq '.workflow_runs[0] | [.id,.head_sha,.run_attempt] | @tsv')
+          IFS=$'\t' read -r id sha attempt <<< "$run"
+          [[ "$id" =~ ^[0-9]+$ && "$sha" =~ ^[a-f0-9]{40}$ && "$attempt" =~ ^[0-9]+$ ]]
+          printf 'run=%s\nsha=%s\nattempt=%s\n' "$id" "$sha" "$attempt" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ steps.deployed.outputs.sha }}
+          path: deployed-catalog-source
+          persist-credentials: false
+          sparse-checkout: |
+            scripts
+            requirements.txt
+      - name: Restore verified deployed catalog
         uses: actions/cache/restore@v4
         continue-on-error: true
         with:
           path: ${{ runner.temp }}/public-catalog
-          key: public-catalog-v3-${{ runner.os }}-${{ hashFiles('requirements.txt','scripts/*.py','scripts/*.sh') }}-registry-${{ github.run_id }}
-          restore-keys: |
-            public-catalog-v3-${{ runner.os }}-${{ hashFiles('requirements.txt','scripts/*.py','scripts/*.sh') }}-
+          key: public-catalog-v3-${{ runner.os }}-${{ hashFiles('deployed-catalog-source/requirements.txt','deployed-catalog-source/scripts/*.py','deployed-catalog-source/scripts/*.sh','deployed-catalog-source/scripts/chinese-supplements.json') }}-${{ steps.deployed.outputs.run }}-${{ steps.deployed.outputs.attempt }}
       - name: Verify or recover public catalog artifact
         env:
           GH_TOKEN: ${{ github.token }}
-          PRODUCER: ${{ hashFiles('requirements.txt','scripts/*.py','scripts/*.sh') }}
+          PRODUCER: ${{ hashFiles('deployed-catalog-source/requirements.txt','deployed-catalog-source/scripts/*.py','deployed-catalog-source/scripts/*.sh','deployed-catalog-source/scripts/chinese-supplements.json') }}
+          DEPLOYED_RUN: ${{ steps.deployed.outputs.run }}
+          DEPLOYED_ATTEMPT: ${{ steps.deployed.outputs.attempt }}
         run: |
           set -euo pipefail
+          test -n "$PRODUCER"
           dest="$RUNNER_TEMP/public-catalog"
           if ! python3 scripts/public_catalog.py check "$dest" "$PRODUCER"; then
             rm -rf "$dest" "$RUNNER_TEMP/registry-catalog-transfer"
-            run=$(gh api "/repos/$GITHUB_REPOSITORY/actions/workflows/pages.yml/runs?branch=main&status=success&per_page=1" --jq '.workflow_runs[0].id')
-            test -n "$run"
-            gh run download "$run" --repo "$GITHUB_REPOSITORY" --pattern 'public-catalog-*' --dir "$RUNNER_TEMP/registry-catalog-transfer"
-            # Accept both historical direct JSON and the new compressed transport.
+            gh run download "$DEPLOYED_RUN" --repo "$GITHUB_REPOSITORY" --name "public-catalog-$DEPLOYED_RUN-$DEPLOYED_ATTEMPT" --dir "$RUNNER_TEMP/registry-catalog-transfer"
             python3 ci/catalog_transport.py restore "$RUNNER_TEMP/registry-catalog-transfer" "$dest" "$PRODUCER" --allow-legacy
           fi
+          python3 scripts/public_catalog.py check "$dest" "$PRODUCER"
       - name: Verify shared SDK source equality
         run: |
           for p in client.mjs client.d.mts; do

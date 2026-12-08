@@ -3,6 +3,7 @@ import {Rating} from 'ts-fsrs';
 import type {Grade} from 'ts-fsrs';
 import {detail} from './catalog-client.ts';
 import type {Entry,Manifest} from './catalog.ts';
+import {studyMeaning} from './study-meaning.ts';
 import {loadCards,dueCards,scheduleCards,dueFromSchedule,preview,appendReview,bindingStatus,rebind,signature,updateCard,backup,importCards} from './review.ts';
 import type {StudyCard} from './review.ts';
 import {createLatestRequest} from './request-queue.ts';
@@ -58,9 +59,7 @@ export function StudyPanel({meta}:{meta:Manifest}){
   catch(e){setMessage('未修改原记录：'+String(e))}finally{setBusy(false)}
  }
  const current=active?.card,e=active?.entry;
- const meanings=e?.translations?.flatMap(t=>t.glosses.map(g=>g.text))??[];
- const references=e?.chineseReferences?.flatMap(r=>r.glosses)??[];
- const meaning=meanings.join('；')||(references.length?'参考释义（未匹配义项）：'+references.join('；'):e?.senses.flatMap(s=>s.glosses.map(g=>g.text)).join('；'));
+ const meaning=studyMeaning(e);
  return <section className="study">
  <div className="studyhead"><div><h2>智能复习 · FSRS-6</h2><p className="muted">学习记录仅保存在当前浏览器，不上传服务器。可导出备份。</p></div><button className="secondary" disabled={busy} onClick={()=>{skipped.current.clear();void next()}}>开始 / 刷新复习</button></div>
  <div className="metrics"><div><small>卡片总数</small><strong>{cards.length}</strong></div><div><small>已到期</small><strong>{queue.length}</strong></div><div><small>复习次数</small><strong>{reviewCount}</strong></div></div>

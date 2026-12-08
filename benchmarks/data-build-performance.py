@@ -4,7 +4,7 @@ All logical SQLite rows, schemas, status summaries and public shard bytes must m
 import argparse, hashlib, json, resource, shutil, statistics, subprocess, sys, time
 from pathlib import Path
 
-BASELINE='4b81d09ac07e4d07bcedb8854452d2f4e6f7cb42'
+BASELINE='a2e4f96befb3c9918cda204f42cfcbfebc776d61'
 SOURCE_SHA='18bcfffb78a3d3d00b2d54280aa9569bceb712dd251e4cf1b0214f03c392df66'
 EXAMPLES_SHA='0c27a0f4e78d48dc5951664859caf95e7ed8ac51f764497b86305f94e0d89d20'
 ENTRIES=219427
@@ -80,6 +80,21 @@ def single(repo,source,tomoshi,work,producer,layer_cache=None):
                 if sample!={'sense':1,'method':'overlap_review','sharedGlosses':['mutually','together']}:
                     raise ValueError('相 candidate differs from audit')
                 evidence['chinese_candidates']={'count':len(candidates),'entries':len({r[0] for r in candidates}),'sha256':hashlib.sha256(encode(candidates)).hexdigest(),'sample':sample}
+        if 'chineseSupplementCount' in manifest:
+            rows=json.loads((output/manifest['version']/'chinese-supplements.json').read_text())
+            if len(rows)!=manifest['chineseSupplementCount'] or len({r['id'] for r in rows})!=manifest['chineseSupplementEntryCount']:raise ValueError('supplement counts differ')
+            sample=next((r for r in rows if r['id']==1400800 and r['sense']==2),None)
+            if not sample or sample['glosses']!=['增添庄重、郑重或正式的语气'] or sample['source']!='JMdict':raise ValueError('相 supplemental sense absent')
+            approved=json.loads((repo/'scripts'/'chinese-supplements.json').read_text())
+            expected={}
+            for r in approved:
+                key=(r['id'],r['source']['sense']['id'])
+                source_bytes=json.dumps({'id':r['id'],'source':r['source']},ensure_ascii=False,sort_keys=True,separators=(',',':')).encode('utf-8')
+                expected[key]={'id':key[0],'sense':key[1],'sourceHash':hashlib.sha256(source_bytes).hexdigest(),'glosses':r['glosses'],'source':'JMdict','method':r['method'],'reviewStatus':r['reviewStatus']}
+            if len(expected)!=len(approved) or rows!=[expected[k] for k in sorted(expected)]:raise ValueError('frozen supplement input not fully published')
+            first=next((r for r in rows if r['id']==1400800 and r['sense']==1),None)
+            if not first or first['glosses']!=['相互；共同；彼此；同等地']:raise ValueError('相 sense 1 supplement absent')
+            evidence['chinese_supplements']={'count':len(rows),'entries':len({r['id'] for r in rows}),'sha256':hashlib.sha256(encode(rows)).hexdigest(),'sample':sample,'sample_sense1':first}
         checks=[]
         for _ in range(3):
             t=time.perf_counter()
@@ -178,15 +193,20 @@ def main():
     # every logical database fingerprint must still match.
     def core(e):
         result=dict(e);manifest=dict(result['public_manifest']);version=manifest['version']
-        result['public_files']={k.removeprefix(version+'/'):v for k,v in result['public_files'].items() if k not in ('manifest.json',version+'/chinese-references.json')}
-        for k in ('version','bytes','chineseReferenceCount','chineseReferenceOnlyCount','chineseCandidateCount'):manifest.pop(k,None)
+        result['public_files']={k.removeprefix(version+'/'):v for k,v in result['public_files'].items() if k not in ('manifest.json',version+'/chinese-references.json',version+'/chinese-supplements.json')}
+        for k in ('version','bytes','chineseReferenceCount','chineseReferenceOnlyCount','chineseCandidateCount','chineseSupplementCount','chineseSupplementEntryCount'):manifest.pop(k,None)
         result['public_manifest']=manifest
         result.pop('chinese_references',None)
         result.pop('chinese_candidates',None)
+        result.pop('chinese_supplements',None)
         return result
     extension='chinese_references' not in reference and 'chinese_references' in candidate
     candidate_extension='chinese_candidates' not in reference and 'chinese_candidates' in candidate
-    left,right=(core(reference),core(candidate)) if extension or candidate_extension else (reference,candidate)
+    supplement_extension='chinese_supplements' not in reference and 'chinese_supplements' in candidate
+    left,right=(core(reference),core(candidate)) if extension or candidate_extension or supplement_extension else (reference,candidate)
+    if supplement_extension:
+        for k in ('chinese_references','chinese_candidates'):
+            if reference.get(k)!=candidate.get(k):raise ValueError('existing Chinese data changed: '+k)
     if candidate_extension and reference.get('chinese_references')!=candidate.get('chinese_references'):
         raise ValueError('existing reference glosses changed')
     different=[k for k in left.keys()|right.keys() if left.get(k)!=right.get(k)]
@@ -196,7 +216,7 @@ def main():
     report={'scope':'one paired full production cold build on the same runner, identical source archives; network and CI deployment excluded; candidate uses actual parallel production entry point',
             'baseline_commit':BASELINE,'source_sha256':SOURCE_SHA,'examples_sha256':EXAMPLES_SHA,
             'python':sys.version,'equivalent':equivalent,'different':different,'runs':results,'reduction_percent':changes,
-            'public_file_count':len(reference['public_files']),'candidate_public_file_count':len(candidate['public_files']),'reference_extension':candidate.get('chinese_references'),'candidate_extension':candidate.get('chinese_candidates'),'comparison_scope':'existing entry/index bytes and DB fingerprints unchanged; intentional reference extension independently verified' if extension or candidate_extension else 'exact full public and DB equality','master':reference['master'],'examples':reference['examples'],
+            'public_file_count':len(reference['public_files']),'candidate_public_file_count':len(candidate['public_files']),'reference_extension':candidate.get('chinese_references'),'candidate_extension':candidate.get('chinese_candidates'),'supplement_extension':candidate.get('chinese_supplements'),'comparison_scope':'existing entry/index bytes and DB fingerprints unchanged; intentional reference extension independently verified' if extension or candidate_extension or supplement_extension else 'exact full public and DB equality','master':reference['master'],'examples':reference['examples'],
             'chinese_sidecar':reference['chinese_sidecar'],'translation_statuses':reference['translation_statuses'],'note_statuses':reference['note_statuses']}
     if (a.candidate/'scripts'/'layer_cache.py').is_file() and equivalent:
         layers=(a.work/'layers').resolve()

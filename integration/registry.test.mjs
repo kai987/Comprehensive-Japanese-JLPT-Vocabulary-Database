@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {buildRegistry,relatedOccurrences,itOccurrences,n1Occurrences} from './registry.mjs';
+import {buildRegistry,relatedOccurrences,itOccurrences,n1Occurrences,sourceLink} from './registry.mjs';
 import {referenceKey} from '../web/public/sdk/v1/client.mjs';
 const metadata={snapshot:'a'.repeat(64),version:'b'.repeat(20),created:'2026-12-07',credits:{dictionary:'JMdict'},license:'CC BY-SA 4.0'};
 const make=(project,id,word,reading)=>({project,scope:'lesson',date:'2026-12-07',id,word,reading,level:'N1'});
@@ -26,4 +26,9 @@ test('only extracts public structured vocab; reading identity is stable, source 
 });
 test('snapshot mismatch is a failure not a missing result',async()=>{
  await assert.rejects(buildRegistry([make('it-daily','x','紙','かみ')],{...snapshot,lookupMany:async()=>[{snapshot:'wrong',version:metadata.version,candidates:[],status:'missing'}]}),/Mixed dictionary snapshots/);
+});
+
+test('reading vocabulary stays linked to the report after removal from learning pages',()=>{
+ assert.equal(sourceLink({project:'it-daily',scope:'reading',date:'2026-12-07'}),'https://kai987.github.io/japan-it-ai-daily/ja/daily/2026-12-07/');
+ assert.equal(sourceLink({project:'it-daily',scope:'new',date:'2026-12-07'}),'https://kai987.github.io/japan-it-ai-daily/ja/japanese/2026-12-07/');
 });

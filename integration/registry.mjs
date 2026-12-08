@@ -8,7 +8,7 @@ const identity=x=>JSON.stringify([x.project,x.scope,x.date,x.id]);
 export function sourceLink(x){
  if(!PROJECTS.includes(x.project)||!validDate(x.date))throw Error('Invalid source');
  return x.project==='it-daily'
-  ?'https://kai987.github.io/japan-it-ai-daily/ja/japanese/'+x.date+'/'
+  ?'https://kai987.github.io/japan-it-ai-daily/ja/'+(x.scope==='reading'?'daily/':'japanese/')+x.date+'/'
   :'https://kai987.github.io/Japanese-N1-Immersive-Sparring-Partner/?'+new URLSearchParams({date:x.date,section:'vocabulary'});
 }
 export function itOccurrences(archive,includeContext=false){

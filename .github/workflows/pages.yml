@@ -48,7 +48,7 @@ jobs:
       - name: Derive catalog cache identity
         id: identity
         env:
-          PRODUCER_HASH: ${{ hashFiles('requirements.txt', 'scripts/*.py', 'scripts/*.sh') }}
+          PRODUCER_HASH: ${{ hashFiles('requirements.txt', 'scripts/*.py', 'scripts/*.sh','scripts/chinese-supplements.json') }}
         run: |
           test -n "$PRODUCER_HASH"
           echo "CATALOG_DIR=$RUNNER_TEMP/public-catalog" >> "$GITHUB_ENV"

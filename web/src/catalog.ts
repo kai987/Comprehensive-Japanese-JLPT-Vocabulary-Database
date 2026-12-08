@@ -1,11 +1,12 @@
 import {createAsyncLru} from './cache.ts';
 import {openPublicManifest,readVerifiedShard} from './public-integrity.ts';
-export type Manifest={mode:'local'|'public';kanaIndex?:boolean;kanaCounts?:Record<string,number>;posIndex?:boolean;posCounts?:Record<string,number>;snapshot:string;created:string;version?:string;integrityHash?:string;entries:number;levelCount?:number;chineseCount?:number;chineseReferenceCount?:number;chineseReferenceOnlyCount?:number;chineseCandidateCount?:number;exampleCount?:number;sources:string[];credits:Record<string,string>;license:string;modifications?:string};
+export type Manifest={mode:'local'|'public';kanaIndex?:boolean;kanaCounts?:Record<string,number>;posIndex?:boolean;posCounts?:Record<string,number>;snapshot:string;created:string;version?:string;integrityHash?:string;entries:number;levelCount?:number;chineseCount?:number;chineseReferenceCount?:number;chineseReferenceOnlyCount?:number;chineseCandidateCount?:number;chineseSupplementCount?:number;chineseSupplementEntryCount?:number;exampleCount?:number;sources:string[];credits:Record<string,string>;license:string;modifications?:string};
 export type Hit={id:number;form:string;reading:string;tier?:string;score?:number};
 export type IndexRow=[string,number,string,string,string,string];
 export type Sense={id:number;glosses:{lang:string;text:string;kind:string|null}[];pos:string[];restrictions:{type:string;value:string}[];notes:string[]};
 export type ChineseReference={sourceSense:number;status:'unmatched'|'ambiguous'|'restricted_review';glosses:string[];candidate?:{sense:number;method:'normalized_equal'|'overlap_review';sharedGlosses:string[]}};
-export type Entry={chineseReferences?:ChineseReference[];id:number;forms:string[];readings:string[];pairs?:{form:string;reading:string}[];senses:Sense[];levels?:{source:string;level:string}[];translations?:{master_sense:number;glosses:{text:string}[];review_status:string}[];examples?:{sense:number;source_type:string;source_id:string;ja:string;en:string;target:string}[];notes?:{id:number;source_table:string;source_key:string;locale:string;data:unknown;review_status:string}[];frequencies?:Record<string,{lemma:string;reading:string;pos:string;rank:number;frequency:number;pmw:number}[]>;priority?:{tier:string;score:number;features:unknown};examEvidence?:{word_id:string;lemma:string;session:string;role:string;evidence_class:string;review_status:string;candidates:number}[]};
+export type ChineseSupplement={id:number;sense:number;sourceHash:string;glosses:string[];source:'JMdict';method:'ai_assisted'|'human';reviewStatus:'unreviewed'|'reviewed'};
+export type Entry={chineseSupplements?:ChineseSupplement[];chineseReferences?:ChineseReference[];id:number;forms:string[];readings:string[];pairs?:{form:string;reading:string}[];senses:Sense[];levels?:{source:string;level:string}[];translations?:{master_sense:number;glosses:{text:string}[];review_status:string}[];examples?:{sense:number;source_type:string;source_id:string;ja:string;en:string;target:string}[];notes?:{id:number;source_table:string;source_key:string;locale:string;data:unknown;review_status:string}[];frequencies?:Record<string,{lemma:string;reading:string;pos:string;rank:number;frequency:number;pmw:number}[]>;priority?:{tier:string;score:number;features:unknown};examEvidence?:{word_id:string;lemma:string;session:string;role:string;evidence_class:string;review_status:string;candidates:number}[]};
 export function norm(s:string){return s.trim().normalize('NFKC').replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-96))}
 /** SQLite sorts UTF-8 text by Unicode code point, not JavaScript UTF-16 units. */
 function compareKeys(a:string,b:string):number{
@@ -79,6 +80,20 @@ async function chineseReferences(m:Manifest){
   return refs;
  });
 }
+const supplementCache=createAsyncLru<Map<number,ChineseSupplement[]>>(2);
+function chineseSupplements(m:Manifest){
+ const path='chinese-supplements.json';
+ return supplementCache.get(shardKey(m,path),async()=>{
+  const rows=await shardJson<ChineseSupplement[]>(m,path),groups=new Map<number,ChineseSupplement[]>(),keys=new Set<string>();
+  for(const r of rows){
+   const key=r.id+':'+r.sense;
+   if(!Number.isSafeInteger(r.id)||r.id<=0||!Number.isSafeInteger(r.sense)||r.sense<=0||keys.has(key)||!(/^[a-f0-9]{64}$/).test(r.sourceHash)||r.source!=='JMdict'||!['ai_assisted','human'].includes(r.method)||!['unreviewed','reviewed'].includes(r.reviewStatus)||!Array.isArray(r.glosses)||!r.glosses.length||r.glosses.some(g=>typeof g!=='string'||!g.trim()))throw new Error('中文补充译文格式无效');
+   keys.add(key);const list=groups.get(r.id)??[];list.push(r);groups.set(r.id,list);
+  }
+  if(keys.size!==m.chineseSupplementCount||groups.size!==m.chineseSupplementEntryCount)throw new Error('中文补充译文数量不一致');
+  return groups;
+ });
+}
 const browseCache=createAsyncLru<KanaRow[]>(5,{maxWeight:260000,weight:rows=>rows.length});
 function shardKey(m:Manifest,path:string){return root(m)+path+'|'+(m.integrityHash??'unchecked')}
 function shardJson<T>(m:Manifest,path:string,missing=false){
@@ -109,10 +124,11 @@ export async function search(m:Manifest,q:string,reading:string,level:string,pos
 }
 export async function detail(m:Manifest,id:number,signal?:AbortSignal):Promise<Entry>{
  if(m.mode==='local')return json<Entry>('/api/entry/'+id,false,signal);
- const [rows,refs]=await Promise.all([detailRows(m,'entries/'+(id%1024)+'.json'),m.chineseReferenceCount?chineseReferences(m):Promise.resolve(undefined)]);
+ const [rows,refs,supplements]=await Promise.all([detailRows(m,'entries/'+(id%1024)+'.json'),m.chineseReferenceCount?chineseReferences(m):Promise.resolve(undefined),m.chineseSupplementCount?chineseSupplements(m):Promise.resolve(undefined)]);
  const x=rows.find(r=>r.id===id);
  if(!x)throw new Error('当前词典快照没有此词条');
- const found=refs?.get(id);if(found?.length)return {...x,chineseReferences:found};
+ const found=refs?.get(id),supplement=supplements?.get(id);
+ if(found?.length||supplement?.length)return {...x,...(found?.length?{chineseReferences:found}:{}),...(supplement?.length?{chineseSupplements:supplement}:{})};
  return x;
 }
 export async function ranked(signal?:AbortSignal):Promise<Hit[]>{return json<Hit[]>('/api/ranked',false,signal)}
