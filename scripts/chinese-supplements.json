@@ -1,5 +1,6228 @@
 [
   {
+    "id": 1000750,
+    "source": {
+      "forms": [],
+      "readings": [
+        "いざ"
+      ],
+      "sense": {
+        "id": 2,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "when it comes to",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "when actually",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "when the time comes",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "adv"
+        ],
+        "restrictions": [],
+        "notes": [
+          "when actually facing or undertaking something"
+        ]
+      }
+    },
+    "glosses": [
+      "到了真正要做的时候；实际面对某事时；到了关键时刻"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1003390,
+    "source": {
+      "forms": [],
+      "readings": [
+        "きちっと"
+      ],
+      "sense": {
+        "id": 1,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "properly",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "accurately",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "exactly",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "precisely",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "regularly",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "adv",
+          "vs"
+        ],
+        "restrictions": [],
+        "notes": [
+          "&on-mim;"
+        ]
+      }
+    },
+    "glosses": [
+      "规规矩矩地；准确地；精确地；有规律地"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1003390,
+    "source": {
+      "forms": [],
+      "readings": [
+        "きちっと"
+      ],
+      "sense": {
+        "id": 2,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "neatly",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "tidily",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "orderly",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "adv",
+          "vs"
+        ],
+        "restrictions": [],
+        "notes": [
+          "&on-mim;"
+        ]
+      }
+    },
+    "glosses": [
+      "整整齐齐地；有条不紊地"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1008490,
+    "source": {
+      "forms": [],
+      "readings": [
+        "と"
+      ],
+      "sense": {
+        "id": 2,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "and",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "as well as",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "prt",
+          "conj"
+        ],
+        "restrictions": [],
+        "notes": []
+      }
+    },
+    "glosses": [
+      "和；与；以及"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1008490,
+    "source": {
+      "forms": [],
+      "readings": [
+        "と"
+      ],
+      "sense": {
+        "id": 3,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "with",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "together with",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "accompanied by",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "prt"
+        ],
+        "restrictions": [],
+        "notes": []
+      }
+    },
+    "glosses": [
+      "和……一起；与……共同；伴随……"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1008490,
+    "source": {
+      "forms": [],
+      "readings": [
+        "と"
+      ],
+      "sense": {
+        "id": 5,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "when",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "once",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "prt",
+          "conj"
+        ],
+        "restrictions": [],
+        "notes": [
+          "indicates natural or certain outcome"
+        ]
+      }
+    },
+    "glosses": [
+      "一……就……；当……时（表示自然或必然的结果）"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1008490,
+    "source": {
+      "forms": [],
+      "readings": [
+        "と"
+      ],
+      "sense": {
+        "id": 6,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "with",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "against",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "to",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "prt"
+        ],
+        "restrictions": [],
+        "notes": [
+          "indicates target of action"
+        ]
+      }
+    },
+    "glosses": [
+      "与……；对……；向……（表示动作的对象）"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1008490,
+    "source": {
+      "forms": [],
+      "readings": [
+        "と"
+      ],
+      "sense": {
+        "id": 7,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "indicates manner of action",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "forms an adverb of manner",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "prt"
+        ],
+        "restrictions": [],
+        "notes": []
+      }
+    },
+    "glosses": [
+      "表示动作的方式；构成方式副词"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1008490,
+    "source": {
+      "forms": [],
+      "readings": [
+        "と"
+      ],
+      "sense": {
+        "id": 8,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "with",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "to (as in \"similar to\")",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "from (as in \"different from\")",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "than",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "prt"
+        ],
+        "restrictions": [],
+        "notes": [
+          "marks the thing being compared to, or taken as a basis"
+        ]
+      }
+    },
+    "glosses": [
+      "同……；与……相比；以……为比较基准；比……"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1008490,
+    "source": {
+      "forms": [],
+      "readings": [
+        "と"
+      ],
+      "sense": {
+        "id": 9,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "when",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "as",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "as soon as",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "upon",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "the moment that",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "after",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "prt",
+          "conj"
+        ],
+        "restrictions": [],
+        "notes": [
+          "indicates simultaneity, impetus or sequence"
+        ]
+      }
+    },
+    "glosses": [
+      "当……时；刚一……就……；……之后（表示同时、契机或先后顺序）"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1008490,
+    "source": {
+      "forms": [],
+      "readings": [
+        "と"
+      ],
+      "sense": {
+        "id": 10,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "as",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "to",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "prt"
+        ],
+        "restrictions": [],
+        "notes": [
+          "indicates designation or specification"
+        ]
+      }
+    },
+    "glosses": [
+      "作为……；指定为……；规定为……"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1008490,
+    "source": {
+      "forms": [],
+      "readings": [
+        "と"
+      ],
+      "sense": {
+        "id": 11,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "marks the outcome of a change",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "marks the result of an action",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "prt"
+        ],
+        "restrictions": [],
+        "notes": [
+          "oft. as ～なる; more formal than に"
+        ]
+      }
+    },
+    "glosses": [
+      "表示变化或动作的结果（常用于「～となる」，较「に」正式）"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1008490,
+    "source": {
+      "forms": [],
+      "readings": [
+        "と"
+      ],
+      "sense": {
+        "id": 12,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "what's this?",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "what do you mean ...?",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "how can you ...",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "prt"
+        ],
+        "restrictions": [],
+        "notes": [
+          "at sentence end, with rising intonation; indicates scrutiny, mistrust or retort"
+        ]
+      }
+    },
+    "glosses": [
+      "什么？；你说什么？；怎么能……呢？（句末升调，表示质疑或反驳）"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1008490,
+    "source": {
+      "forms": [],
+      "readings": [
+        "と"
+      ],
+      "sense": {
+        "id": 13,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "... I think",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "I guess ...",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "it's that ...",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "... you mean?",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "... you're saying?",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "prt"
+        ],
+        "restrictions": [],
+        "notes": [
+          "&col;",
+          "at sentence end; ellipsis of ～思う, 言う, etc."
+        ]
+      }
+    },
+    "glosses": [
+      "我想……；我觉得……；你是说……吗？（句末省略「思う」「言う」等）"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1008490,
+    "source": {
+      "forms": [],
+      "readings": [
+        "と"
+      ],
+      "sense": {
+        "id": 14,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "... right",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "... OK",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "... there",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "let's see...",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "... check",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "prt"
+        ],
+        "restrictions": [],
+        "notes": [
+          "&col;",
+          "at sentence end; self-confirmatory utterance when talking to oneself"
+        ]
+      }
+    },
+    "glosses": [
+      "好；行；这样就好；让我看看（自言自语时的确认语气）"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1008490,
+    "source": {
+      "forms": [],
+      "readings": [
+        "と"
+      ],
+      "sense": {
+        "id": 15,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "be it ... or ...",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "no matter (what, who, etc.)",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "prt",
+          "conj"
+        ],
+        "restrictions": [],
+        "notes": [
+          "after (repeated) volitionals"
+        ]
+      }
+    },
+    "glosses": [
+      "无论……还是……；不管……（接意志形，可重复使用）"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1008490,
+    "source": {
+      "forms": [],
+      "readings": [
+        "と"
+      ],
+      "sense": {
+        "id": 16,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "indicates the order something is done in",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "prt"
+        ],
+        "restrictions": [],
+        "notes": [
+          "e.g. as Ａ、Ｂ、Ｃ～する, where する is any verb"
+        ]
+      }
+    },
+    "glosses": [
+      "表示依次进行动作的顺序"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1008490,
+    "source": {
+      "forms": [],
+      "readings": [
+        "と"
+      ],
+      "sense": {
+        "id": 17,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "(not) even",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "(less) than",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "(not) as much as",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "within",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "prt"
+        ],
+        "restrictions": [],
+        "notes": [
+          "with neg. sentence; after a small amount; emphatic"
+        ]
+      }
+    },
+    "glosses": [
+      "连……都不；不到……；不足……（少量词后接否定，表示强调）"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1008490,
+    "source": {
+      "forms": [],
+      "readings": [
+        "と"
+      ],
+      "sense": {
+        "id": 18,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "like",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "as",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "prt"
+        ],
+        "restrictions": [],
+        "notes": [
+          "indicates similarity"
+        ]
+      }
+    },
+    "glosses": [
+      "像……一样；如同……（表示相似）"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1008490,
+    "source": {
+      "forms": [],
+      "readings": [
+        "と"
+      ],
+      "sense": {
+        "id": 19,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "(and) then",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "and",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "thereupon",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "whereupon",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "conj"
+        ],
+        "restrictions": [],
+        "notes": []
+      }
+    },
+    "glosses": [
+      "于是；接着；然后"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1019950,
+    "source": {
+      "forms": [],
+      "readings": [
+        "アンコール"
+      ],
+      "sense": {
+        "id": 1,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "encore",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "n",
+          "vs",
+          "vt",
+          "vi"
+        ],
+        "restrictions": [],
+        "notes": [
+          "&music;"
+        ]
+      }
+    },
+    "glosses": [
+      "安可；返场；要求再演奏或演唱"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1019950,
+    "source": {
+      "forms": [],
+      "readings": [
+        "アンコール"
+      ],
+      "sense": {
+        "id": 2,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "repeat performance",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "rerun",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "repeat broadcast",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "n"
+        ],
+        "restrictions": [],
+        "notes": []
+      }
+    },
+    "glosses": [
+      "再次演出；重演；重播"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1041530,
+    "source": {
+      "forms": [],
+      "readings": [
+        "キャッチ"
+      ],
+      "sense": {
+        "id": 7,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "tout",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "n"
+        ],
+        "restrictions": [],
+        "notes": [
+          "&sl;"
+        ]
+      }
+    },
+    "glosses": [
+      "拉客的人；招揽顾客者（俚语）"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1052830,
+    "source": {
+      "forms": [],
+      "readings": [
+        "コントロール"
+      ],
+      "sense": {
+        "id": 2,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "control (of a pitch)",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "pitching accuracy",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "n"
+        ],
+        "restrictions": [],
+        "notes": [
+          "&baseb;"
+        ]
+      }
+    },
+    "glosses": [
+      "控球；投球的准确度（棒球）"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1059450,
+    "source": {
+      "forms": [],
+      "readings": [
+        "シート"
+      ],
+      "sense": {
+        "id": 2,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "defensive position (in baseball, volleyball, etc.)",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "fielding position",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "n"
+        ],
+        "restrictions": [],
+        "notes": [
+          "&sports;"
+        ]
+      }
+    },
+    "glosses": [
+      "防守位置；守备位置（棒球、排球等）"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1065840,
+    "source": {
+      "forms": [],
+      "readings": [
+        "ジャンパー",
+        "ジャンパ",
+        "ジャンバー"
+      ],
+      "sense": {
+        "id": 2,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "ski jumper",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "jumping event athlete",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "n"
+        ],
+        "restrictions": [
+          {
+            "type": "stagr",
+            "value": "ジャンパー"
+          },
+          {
+            "type": "stagr",
+            "value": "ジャンパ"
+          }
+        ],
+        "notes": []
+      }
+    },
+    "glosses": [
+      "跳台滑雪运动员；跳跃项目选手"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1065840,
+    "source": {
+      "forms": [],
+      "readings": [
+        "ジャンパー",
+        "ジャンパ",
+        "ジャンバー"
+      ],
+      "sense": {
+        "id": 3,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "jumper lead",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "jumper wire",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "n"
+        ],
+        "restrictions": [
+          {
+            "type": "stagr",
+            "value": "ジャンパー"
+          },
+          {
+            "type": "stagr",
+            "value": "ジャンパ"
+          }
+        ],
+        "notes": []
+      }
+    },
+    "glosses": [
+      "跨接线；跳线"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1071490,
+    "source": {
+      "forms": [],
+      "readings": [
+        "ストレス"
+      ],
+      "sense": {
+        "id": 1,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "stress (mental or physical)",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "strain",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "n"
+        ],
+        "restrictions": [],
+        "notes": []
+      }
+    },
+    "glosses": [
+      "精神或身体上的压力；紧张；负担"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1071490,
+    "source": {
+      "forms": [],
+      "readings": [
+        "ストレス"
+      ],
+      "sense": {
+        "id": 2,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "stress (in pronunciation)",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "emphasis",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "n"
+        ],
+        "restrictions": [],
+        "notes": [
+          "&ling;"
+        ]
+      }
+    },
+    "glosses": [
+      "重音；重读（语音学）"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1071490,
+    "source": {
+      "forms": [],
+      "readings": [
+        "ストレス"
+      ],
+      "sense": {
+        "id": 3,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "mechanical stress",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "n"
+        ],
+        "restrictions": [],
+        "notes": [
+          "&physics;"
+        ]
+      }
+    },
+    "glosses": [
+      "应力（物理学）"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1072310,
+    "source": {
+      "forms": [],
+      "readings": [
+        "スピード"
+      ],
+      "sense": {
+        "id": 2,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "speed (amphetamine or methamphetamine)",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "n"
+        ],
+        "restrictions": [],
+        "notes": [
+          "&sl;"
+        ]
+      }
+    },
+    "glosses": [
+      "苯丙胺或甲基苯丙胺的俚称"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1075900,
+    "source": {
+      "forms": [],
+      "readings": [
+        "タイトル"
+      ],
+      "sense": {
+        "id": 1,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "title (of a book, film, etc.)",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "heading",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "n"
+        ],
+        "restrictions": [],
+        "notes": []
+      }
+    },
+    "glosses": [
+      "标题；题名；书名；片名"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1075900,
+    "source": {
+      "forms": [],
+      "readings": [
+        "タイトル"
+      ],
+      "sense": {
+        "id": 2,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "title (of rank or office)",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "n"
+        ],
+        "restrictions": [],
+        "notes": []
+      }
+    },
+    "glosses": [
+      "头衔；职衔；称号"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1075900,
+    "source": {
+      "forms": [],
+      "readings": [
+        "タイトル"
+      ],
+      "sense": {
+        "id": 3,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "championship title",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "n"
+        ],
+        "restrictions": [],
+        "notes": []
+      }
+    },
+    "glosses": [
+      "冠军头衔；冠军称号"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1075900,
+    "source": {
+      "forms": [],
+      "readings": [
+        "タイトル"
+      ],
+      "sense": {
+        "id": 4,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "screen titles (in film or television)",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "credits",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "n"
+        ],
+        "restrictions": [],
+        "notes": []
+      }
+    },
+    "glosses": [
+      "影视字幕；片头或片尾演职员表"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1075900,
+    "source": {
+      "forms": [],
+      "readings": [
+        "タイトル"
+      ],
+      "sense": {
+        "id": 5,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "title (published or released work)",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "n"
+        ],
+        "restrictions": [],
+        "notes": []
+      }
+    },
+    "glosses": [
+      "出版或发行的作品；出版物品种"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1077960,
+    "source": {
+      "forms": [],
+      "readings": [
+        "チャンネル",
+        "チャネル"
+      ],
+      "sense": {
+        "id": 1,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "broadcast channel (on television, radio, etc.)",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "n"
+        ],
+        "restrictions": [],
+        "notes": []
+      }
+    },
+    "glosses": [
+      "电视、广播等的播出频道"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1077960,
+    "source": {
+      "forms": [],
+      "readings": [
+        "チャンネル",
+        "チャネル"
+      ],
+      "sense": {
+        "id": 2,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "channel selector (on a television)",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "n"
+        ],
+        "restrictions": [],
+        "notes": []
+      }
+    },
+    "glosses": [
+      "电视机的频道选择器"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1077960,
+    "source": {
+      "forms": [],
+      "readings": [
+        "チャンネル",
+        "チャネル"
+      ],
+      "sense": {
+        "id": 3,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "channel (of communication, distribution, etc.)",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "route",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "n"
+        ],
+        "restrictions": [],
+        "notes": []
+      }
+    },
+    "glosses": [
+      "沟通渠道；流通渠道；途径"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1077960,
+    "source": {
+      "forms": [],
+      "readings": [
+        "チャンネル",
+        "チャネル"
+      ],
+      "sense": {
+        "id": 4,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "channel (for sound, data, etc.)",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "n"
+        ],
+        "restrictions": [],
+        "notes": [
+          "&elec;"
+        ]
+      }
+    },
+    "glosses": [
+      "声道；数据通道；信道（电子技术）"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1077960,
+    "source": {
+      "forms": [],
+      "readings": [
+        "チャンネル",
+        "チャネル"
+      ],
+      "sense": {
+        "id": 5,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "channel (on a video-sharing platform)",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "n"
+        ],
+        "restrictions": [],
+        "notes": []
+      }
+    },
+    "glosses": [
+      "视频分享平台的频道"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1077960,
+    "source": {
+      "forms": [],
+      "readings": [
+        "チャンネル",
+        "チャネル"
+      ],
+      "sense": {
+        "id": 6,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "waterway",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "strait",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "n"
+        ],
+        "restrictions": [],
+        "notes": []
+      }
+    },
+    "glosses": [
+      "水道；海峡"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1077960,
+    "source": {
+      "forms": [],
+      "readings": [
+        "チャンネル",
+        "チャネル"
+      ],
+      "sense": {
+        "id": 7,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "membrane channel",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "n"
+        ],
+        "restrictions": [],
+        "notes": [
+          "&biol;"
+        ]
+      }
+    },
+    "glosses": [
+      "膜通道；细胞膜通道（生物学）"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1077960,
+    "source": {
+      "forms": [],
+      "readings": [
+        "チャンネル",
+        "チャネル"
+      ],
+      "sense": {
+        "id": 8,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "channel (in a field-effect transistor)",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "n"
+        ],
+        "restrictions": [],
+        "notes": [
+          "&elec;"
+        ]
+      }
+    },
+    "glosses": [
+      "场效应晶体管的沟道"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1084780,
+    "source": {
+      "forms": [],
+      "readings": [
+        "トーン"
+      ],
+      "sense": {
+        "id": 1,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "tone",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "n"
+        ],
+        "restrictions": [],
+        "notes": [
+          "&music;"
+        ]
+      }
+    },
+    "glosses": [
+      "音调；音色（音乐）"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1084780,
+    "source": {
+      "forms": [],
+      "readings": [
+        "トーン"
+      ],
+      "sense": {
+        "id": 2,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "tone (color)",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "n"
+        ],
+        "restrictions": [],
+        "notes": []
+      }
+    },
+    "glosses": [
+      "色调"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1084780,
+    "source": {
+      "forms": [],
+      "readings": [
+        "トーン"
+      ],
+      "sense": {
+        "id": 3,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "sound (e.g. dial tone)",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "beep",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "n"
+        ],
+        "restrictions": [],
+        "notes": []
+      }
+    },
+    "glosses": [
+      "提示音；拨号音；蜂鸣声"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1084780,
+    "source": {
+      "forms": [],
+      "readings": [
+        "トーン"
+      ],
+      "sense": {
+        "id": 4,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "screentone",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "n"
+        ],
+        "restrictions": [],
+        "notes": [
+          "&manga;",
+          "&abbr;"
+        ]
+      }
+    },
+    "glosses": [
+      "漫画网点；网点纸"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1110340,
+    "source": {
+      "forms": [],
+      "readings": [
+        "フォーム"
+      ],
+      "sense": {
+        "id": 1,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "form",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "shape",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "format",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "n"
+        ],
+        "restrictions": [],
+        "notes": []
+      }
+    },
+    "glosses": [
+      "形式；形状；格式"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1110340,
+    "source": {
+      "forms": [],
+      "readings": [
+        "フォーム"
+      ],
+      "sense": {
+        "id": 2,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "form (of a swing, throw, etc.)",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "posture",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "n"
+        ],
+        "restrictions": [],
+        "notes": [
+          "&sports;"
+        ]
+      }
+    },
+    "glosses": [
+      "动作姿势；挥拍或投掷的动作规范"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1110340,
+    "source": {
+      "forms": [],
+      "readings": [
+        "フォーム"
+      ],
+      "sense": {
+        "id": 3,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "form (for data entry)",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "n"
+        ],
+        "restrictions": [],
+        "notes": [
+          "&comp;"
+        ]
+      }
+    },
+    "glosses": [
+      "数据输入表单"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1133620,
+    "source": {
+      "forms": [],
+      "readings": [
+        "メディア"
+      ],
+      "sense": {
+        "id": 1,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "media",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "medium (of communication)",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "n"
+        ],
+        "restrictions": [],
+        "notes": []
+      }
+    },
+    "glosses": [
+      "媒体；传播媒介"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1133620,
+    "source": {
+      "forms": [],
+      "readings": [
+        "メディア"
+      ],
+      "sense": {
+        "id": 2,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "storage medium",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "storage media",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "n"
+        ],
+        "restrictions": [],
+        "notes": [
+          "&comp;"
+        ]
+      }
+    },
+    "glosses": [
+      "存储介质；存储媒体"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1139720,
+    "source": {
+      "forms": [],
+      "readings": [
+        "ラベル",
+        "レーベル"
+      ],
+      "sense": {
+        "id": 2,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "(record) label",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "n"
+        ],
+        "restrictions": [
+          {
+            "type": "stagr",
+            "value": "レーベル"
+          }
+        ],
+        "notes": []
+      }
+    },
+    "glosses": [
+      "唱片品牌；唱片厂牌"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1154780,
+    "source": {
+      "forms": [
+        "案じる",
+        "按じる"
+      ],
+      "readings": [
+        "あんじる"
+      ],
+      "sense": {
+        "id": 1,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "to be anxious (about)",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "to be concerned (about)",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "to worry (about)",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "to fear",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "v1",
+          "vt"
+        ],
+        "restrictions": [
+          {
+            "type": "stagk",
+            "value": "案じる"
+          }
+        ],
+        "notes": []
+      }
+    },
+    "glosses": [
+      "担心；忧虑；挂念；害怕"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1154780,
+    "source": {
+      "forms": [
+        "案じる",
+        "按じる"
+      ],
+      "readings": [
+        "あんじる"
+      ],
+      "sense": {
+        "id": 4,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "to stroke",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "to rub",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "to pat",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "to grasp (the hilt of one's sword)",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "v1",
+          "vt"
+        ],
+        "restrictions": [
+          {
+            "type": "stagk",
+            "value": "按じる"
+          }
+        ],
+        "notes": []
+      }
+    },
+    "glosses": [
+      "抚摸；摩擦；轻拍；握住刀柄"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1167450,
+    "source": {
+      "forms": [
+        "一連",
+        "一嗹"
+      ],
+      "readings": [
+        "いちれん"
+      ],
+      "sense": {
+        "id": 1,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "series",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "chain",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "sequence",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "n",
+          "adj-no"
+        ],
+        "restrictions": [
+          {
+            "type": "stagk",
+            "value": "一連"
+          }
+        ],
+        "notes": []
+      }
+    },
+    "glosses": [
+      "一系列；一连串；序列"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1167450,
+    "source": {
+      "forms": [
+        "一連",
+        "一嗹"
+      ],
+      "readings": [
+        "いちれん"
+      ],
+      "sense": {
+        "id": 3,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "verse",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "stanza",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "n"
+        ],
+        "restrictions": [
+          {
+            "type": "stagk",
+            "value": "一連"
+          }
+        ],
+        "notes": []
+      }
+    },
+    "glosses": [
+      "一节诗；诗节"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1172690,
+    "source": {
+      "forms": [
+        "運営"
+      ],
+      "readings": [
+        "うんえい"
+      ],
+      "sense": {
+        "id": 2,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "management team",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "organizers",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "n"
+        ],
+        "restrictions": [],
+        "notes": []
+      }
+    },
+    "glosses": [
+      "管理团队；运营人员；组织者"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1177490,
+    "source": {
+      "forms": [
+        "縁",
+        "江に"
+      ],
+      "readings": [
+        "えん",
+        "えにし",
+        "えに",
+        "え"
+      ],
+      "sense": {
+        "id": 4,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "opportunity",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "chance (to meet someone and start a relationship)",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "n"
+        ],
+        "restrictions": [
+          {
+            "type": "stagr",
+            "value": "えん"
+          }
+        ],
+        "notes": []
+      }
+    },
+    "glosses": [
+      "机会；结识某人并建立关系的机缘"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1177490,
+    "source": {
+      "forms": [
+        "縁",
+        "江に"
+      ],
+      "readings": [
+        "えん",
+        "えにし",
+        "えに",
+        "え"
+      ],
+      "sense": {
+        "id": 5,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "pratyaya (indirect conditions, as opposed to direct causes)",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "n"
+        ],
+        "restrictions": [
+          {
+            "type": "stagr",
+            "value": "えん"
+          }
+        ],
+        "notes": [
+          "&Buddh;"
+        ]
+      }
+    },
+    "glosses": [
+      "缘；间接条件（佛教，与直接原因「因」相对）"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1177490,
+    "source": {
+      "forms": [
+        "縁",
+        "江に"
+      ],
+      "readings": [
+        "えん",
+        "えにし",
+        "えに",
+        "え"
+      ],
+      "sense": {
+        "id": 6,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "narrow open-air veranda",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "n"
+        ],
+        "restrictions": [
+          {
+            "type": "stagr",
+            "value": "えん"
+          }
+        ],
+        "notes": [
+          "also written as 椽"
+        ]
+      }
+    },
+    "glosses": [
+      "狭窄的露天廊缘；外廊"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1177630,
+    "source": {
+      "forms": [
+        "縁側",
+        "椽側"
+      ],
+      "readings": [
+        "えんがわ"
+      ],
+      "sense": {
+        "id": 2,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "bone at the base of a fin (esp. of a flatfish)",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "meat at the base of a fin",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "n"
+        ],
+        "restrictions": [
+          {
+            "type": "stagk",
+            "value": "縁側"
+          }
+        ],
+        "notes": []
+      }
+    },
+    "glosses": [
+      "鱼鳍根部的骨头；鱼鳍根部的肉（尤指比目鱼）"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1177650,
+    "source": {
+      "forms": [
+        "縁談"
+      ],
+      "readings": [
+        "えんだん"
+      ],
+      "sense": {
+        "id": 2,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "adoption proposal",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "adoption talks",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "n"
+        ],
+        "restrictions": [],
+        "notes": []
+      }
+    },
+    "glosses": [
+      "收养提议；收养事宜的商谈"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1177930,
+    "source": {
+      "forms": [
+        "遠回り",
+        "遠まわり",
+        "遠周り",
+        "遠廻り"
+      ],
+      "readings": [
+        "とおまわり"
+      ],
+      "sense": {
+        "id": 2,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "indirect (approach)",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "time-consuming",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "roundabout",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "adj-na",
+          "n"
+        ],
+        "restrictions": [],
+        "notes": []
+      }
+    },
+    "glosses": [
+      "迂回的；间接的；费时的；绕弯子的"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1184580,
+    "source": {
+      "forms": [
+        "下火"
+      ],
+      "readings": [
+        "したび"
+      ],
+      "sense": {
+        "id": 1,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "dying down (of a fire)",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "waning",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "n"
+        ],
+        "restrictions": [],
+        "notes": []
+      }
+    },
+    "glosses": [
+      "火势减弱；火渐渐熄灭"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1184580,
+    "source": {
+      "forms": [
+        "下火"
+      ],
+      "readings": [
+        "したび"
+      ],
+      "sense": {
+        "id": 2,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "waning (of a trend, fad, popularity, epidemic, etc.)",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "declining",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "ebbing",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "n"
+        ],
+        "restrictions": [],
+        "notes": []
+      }
+    },
+    "glosses": [
+      "势头减弱；热度消退；流行或疫情趋缓"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1184580,
+    "source": {
+      "forms": [
+        "下火"
+      ],
+      "readings": [
+        "したび"
+      ],
+      "sense": {
+        "id": 3,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "heat applied from below (e.g. in an oven or grill)",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "n"
+        ],
+        "restrictions": [],
+        "notes": [
+          "&food;"
+        ]
+      }
+    },
+    "glosses": [
+      "从下方施加的热量；底火（烤箱、烤架等）"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1206040,
+    "source": {
+      "forms": [
+        "覚え"
+      ],
+      "readings": [
+        "おぼえ"
+      ],
+      "sense": {
+        "id": 2,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "confidence in one's skill or ability",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "n"
+        ],
+        "restrictions": [],
+        "notes": []
+      }
+    },
+    "glosses": [
+      "对自己技艺或能力的自信；把握"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1206040,
+    "source": {
+      "forms": [
+        "覚え"
+      ],
+      "readings": [
+        "おぼえ"
+      ],
+      "sense": {
+        "id": 3,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "favour",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "trust",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "confidence (of a superior)",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "n"
+        ],
+        "restrictions": [],
+        "notes": []
+      }
+    },
+    "glosses": [
+      "受到上司的信赖；器重；信任"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1206040,
+    "source": {
+      "forms": [
+        "覚え"
+      ],
+      "readings": [
+        "おぼえ"
+      ],
+      "sense": {
+        "id": 4,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "learning",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "acquisition (of a skill, etc.)",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "n"
+        ],
+        "restrictions": [],
+        "notes": []
+      }
+    },
+    "glosses": [
+      "学习；掌握（技能等）"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1206040,
+    "source": {
+      "forms": [
+        "覚え"
+      ],
+      "readings": [
+        "おぼえ"
+      ],
+      "sense": {
+        "id": 5,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "memo",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "note",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "n"
+        ],
+        "restrictions": [],
+        "notes": []
+      }
+    },
+    "glosses": [
+      "备忘录；笔记"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1209350,
+    "source": {
+      "forms": [
+        "粥"
+      ],
+      "readings": [
+        "かゆ",
+        "しゅく",
+        "かい"
+      ],
+      "sense": {
+        "id": 2,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "breakfast (in Zen temples)",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "n"
+        ],
+        "restrictions": [
+          {
+            "type": "stagr",
+            "value": "しゅく"
+          }
+        ],
+        "notes": []
+      }
+    },
+    "glosses": [
+      "禅寺的早餐"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1212050,
+    "source": {
+      "forms": [
+        "干渉",
+        "関渉"
+      ],
+      "readings": [
+        "かんしょう"
+      ],
+      "sense": {
+        "id": 2,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "interference (between waves)",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "n",
+          "vs",
+          "vi"
+        ],
+        "restrictions": [],
+        "notes": [
+          "&physics;"
+        ]
+      }
+    },
+    "glosses": [
+      "波的干涉（物理学）"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1212050,
+    "source": {
+      "forms": [
+        "干渉",
+        "関渉"
+      ],
+      "readings": [
+        "かんしょう"
+      ],
+      "sense": {
+        "id": 3,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "interference (during crossing over)",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "n",
+          "vs",
+          "vi"
+        ],
+        "restrictions": [],
+        "notes": [
+          "&genet;"
+        ]
+      }
+    },
+    "glosses": [
+      "干涉（遗传学，染色体交换过程中的干涉）"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1216210,
+    "source": {
+      "forms": [
+        "館",
+        "屋形"
+      ],
+      "readings": [
+        "やかた"
+      ],
+      "sense": {
+        "id": 3,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "cabin (on a boat or carriage)",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "large roofed area on a boat (resembling a house)",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "n"
+        ],
+        "restrictions": [
+          {
+            "type": "stagk",
+            "value": "屋形"
+          }
+        ],
+        "notes": [
+          "&arch;"
+        ]
+      }
+    },
+    "glosses": [
+      "船上或车上的舱室；船上像房屋一样的大型有顶空间"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1216210,
+    "source": {
+      "forms": [
+        "館",
+        "屋形"
+      ],
+      "readings": [
+        "やかた"
+      ],
+      "sense": {
+        "id": 4,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "large houseboat (oft. used for tours and pastime activities)",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "n"
+        ],
+        "restrictions": [
+          {
+            "type": "stagk",
+            "value": "屋形"
+          }
+        ],
+        "notes": [
+          "&abbr;",
+          "&hist;"
+        ]
+      }
+    },
+    "glosses": [
+      "大型屋形船（常用于游览、娱乐）"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1226280,
+    "source": {
+      "forms": [
+        "鞠",
+        "毬",
+        "球"
+      ],
+      "readings": [
+        "まり"
+      ],
+      "sense": {
+        "id": 2,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "kemari",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "type of football played by courtiers in ancient Japan",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "n"
+        ],
+        "restrictions": [
+          {
+            "type": "stagk",
+            "value": "鞠"
+          },
+          {
+            "type": "stagk",
+            "value": "毬"
+          }
+        ],
+        "notes": []
+      }
+    },
+    "glosses": [
+      "蹴鞠（古代日本贵族进行的踢球游戏）"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1228490,
+    "source": {
+      "forms": [
+        "弓"
+      ],
+      "readings": [
+        "ゆみ",
+        "ゆ"
+      ],
+      "sense": {
+        "id": 2,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "archery",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "n"
+        ],
+        "restrictions": [
+          {
+            "type": "stagr",
+            "value": "ゆみ"
+          }
+        ],
+        "notes": []
+      }
+    },
+    "glosses": [
+      "射箭；弓术"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1228490,
+    "source": {
+      "forms": [
+        "弓"
+      ],
+      "readings": [
+        "ゆみ",
+        "ゆ"
+      ],
+      "sense": {
+        "id": 3,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "bow (for a violin, etc.)",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "n"
+        ],
+        "restrictions": [
+          {
+            "type": "stagr",
+            "value": "ゆみ"
+          }
+        ],
+        "notes": []
+      }
+    },
+    "glosses": [
+      "琴弓（小提琴等）"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1250390,
+    "source": {
+      "forms": [
+        "形態",
+        "形体"
+      ],
+      "readings": [
+        "けいたい"
+      ],
+      "sense": {
+        "id": 2,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "morph",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "n"
+        ],
+        "restrictions": [
+          {
+            "type": "stagk",
+            "value": "形態"
+          }
+        ],
+        "notes": [
+          "&ling;"
+        ]
+      }
+    },
+    "glosses": [
+      "语素的具体形式；形素（语言学）"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1250680,
+    "source": {
+      "forms": [
+        "携帯"
+      ],
+      "readings": [
+        "けいたい",
+        "ケータイ",
+        "ケイタイ"
+      ],
+      "sense": {
+        "id": 1,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "carrying (on one's person or in the hand)",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "n",
+          "vs",
+          "vt"
+        ],
+        "restrictions": [
+          {
+            "type": "stagr",
+            "value": "けいたい"
+          }
+        ],
+        "notes": []
+      }
+    },
+    "glosses": [
+      "随身携带；手持"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1251750,
+    "source": {
+      "forms": [
+        "継ぐ",
+        "嗣ぐ",
+        "続ぐ",
+        "襲ぐ"
+      ],
+      "readings": [
+        "つぐ",
+        "ツぐ"
+      ],
+      "sense": {
+        "id": 2,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "to patch (clothes)",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "to mend",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "to repair",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "v5g",
+          "vt"
+        ],
+        "restrictions": [
+          {
+            "type": "stagk",
+            "value": "継ぐ"
+          }
+        ],
+        "notes": []
+      }
+    },
+    "glosses": [
+      "缝补（衣服）；修补；修理"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1251750,
+    "source": {
+      "forms": [
+        "継ぐ",
+        "嗣ぐ",
+        "続ぐ",
+        "襲ぐ"
+      ],
+      "readings": [
+        "つぐ",
+        "ツぐ"
+      ],
+      "sense": {
+        "id": 3,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "to add (e.g. charcoal to the fire)",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "to replenish with",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "to feed with",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "to follow up with (e.g. remarks)",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "to gather (one's breath)",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "v5g",
+          "vt"
+        ],
+        "restrictions": [
+          {
+            "type": "stagk",
+            "value": "継ぐ"
+          }
+        ],
+        "notes": []
+      }
+    },
+    "glosses": [
+      "添加；补充（如添炭）；接着说；喘口气"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1251750,
+    "source": {
+      "forms": [
+        "継ぐ",
+        "嗣ぐ",
+        "続ぐ",
+        "襲ぐ"
+      ],
+      "readings": [
+        "つぐ",
+        "ツぐ"
+      ],
+      "sense": {
+        "id": 4,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "to connect (stones)",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "v5g",
+          "vt"
+        ],
+        "restrictions": [
+          {
+            "type": "stagk",
+            "value": "継ぐ"
+          }
+        ],
+        "notes": [
+          "&go;",
+          "&uk;",
+          "usu. ツぐ"
+        ]
+      }
+    },
+    "glosses": [
+      "连接棋子；粘（围棋）"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1255810,
+    "source": {
+      "forms": [
+        "月並み",
+        "月並",
+        "月次"
+      ],
+      "readings": [
+        "つきなみ",
+        "げつじ"
+      ],
+      "sense": {
+        "id": 2,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "trite",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "commonplace",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "conventional",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "hackneyed",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "adj-na",
+          "n"
+        ],
+        "restrictions": [
+          {
+            "type": "stagr",
+            "value": "つきなみ"
+          }
+        ],
+        "notes": [
+          "orig. used as an insult towards old-fashioned poets who would meet monthly to write poetry"
+        ]
+      }
+    },
+    "glosses": [
+      "陈词滥调的；平庸的；老套的；司空见惯的"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1255930,
+    "source": {
+      "forms": [
+        "件"
+      ],
+      "readings": [
+        "くだん"
+      ],
+      "sense": {
+        "id": 3,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "kudan",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "yōkai resembling a human-headed bovine, said to prophesize misfortune or bountiful harvest",
+            "kind": "expl"
+          }
+        ],
+        "pos": [
+          "n"
+        ],
+        "restrictions": [],
+        "notes": [
+          "from the kanji components 亻and 牛"
+        ]
+      }
+    },
+    "glosses": [
+      "件（一种人面牛身的日本妖怪，据说会预言灾祸或丰收）"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1266810,
+    "source": {
+      "forms": [
+        "孤児",
+        "孤",
+        "みなし子"
+      ],
+      "readings": [
+        "こじ",
+        "みなしご"
+      ],
+      "sense": {
+        "id": 2,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "person without friends",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "n"
+        ],
+        "restrictions": [
+          {
+            "type": "stagr",
+            "value": "こじ"
+          }
+        ],
+        "notes": []
+      }
+    },
+    "glosses": [
+      "没有朋友的人；孤独无友者"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1278100,
+    "source": {
+      "forms": [
+        "工作"
+      ],
+      "readings": [
+        "こうさく"
+      ],
+      "sense": {
+        "id": 3,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "maneuvering",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "manoeuvring",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "n",
+          "vs",
+          "vt"
+        ],
+        "restrictions": [],
+        "notes": []
+      }
+    },
+    "glosses": [
+      "谋划；策动；运作"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1282470,
+    "source": {
+      "forms": [
+        "購買",
+        "校売"
+      ],
+      "readings": [
+        "こうばい"
+      ],
+      "sense": {
+        "id": 1,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "procurement",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "purchase",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "buying",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "n",
+          "vs",
+          "vt"
+        ],
+        "restrictions": [
+          {
+            "type": "stagk",
+            "value": "購買"
+          }
+        ],
+        "notes": []
+      }
+    },
+    "glosses": [
+      "采购；购买"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1282570,
+    "source": {
+      "forms": [
+        "鉱山"
+      ],
+      "readings": [
+        "こうざん"
+      ],
+      "sense": {
+        "id": 1,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "mine (gold, coal, etc.)",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "n"
+        ],
+        "restrictions": [],
+        "notes": []
+      }
+    },
+    "glosses": [
+      "矿山；矿井（金矿、煤矿等）"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1283220,
+    "source": {
+      "forms": [
+        "高まる",
+        "昂まる"
+      ],
+      "readings": [
+        "たかまる"
+      ],
+      "sense": {
+        "id": 1,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "to rise",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "to swell",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "to intensify",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "to increase",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "to grow stronger",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "to get higher",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "v5r",
+          "vi"
+        ],
+        "restrictions": [],
+        "notes": [
+          "occ. written 昂まる"
+        ]
+      }
+    },
+    "glosses": [
+      "升高；增强；加剧；增大；愈来愈强"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1284460,
+    "source": {
+      "forms": [
+        "合わす",
+        "合す"
+      ],
+      "readings": [
+        "あわす"
+      ],
+      "sense": {
+        "id": 1,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "to match (rhythm, actions, clothes, etc.)",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "to do in line with",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "to adapt to",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "to fit",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "to do (something) to (e.g. \"dance to the music\")",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "to coordinate (e.g. one's story) with",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "v5s",
+          "vt"
+        ],
+        "restrictions": [],
+        "notes": []
+      }
+    },
+    "glosses": [
+      "配合；与……一致；适应；使合拍；协调（节奏、动作、衣着、说法等）"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1284460,
+    "source": {
+      "forms": [
+        "合わす",
+        "合す"
+      ],
+      "readings": [
+        "あわす"
+      ],
+      "sense": {
+        "id": 2,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "to combine",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "to unite",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "to bring together",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "to join (forces)",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "to merge (e.g. organizations)",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "to add up",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "to total",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "v5s",
+          "vt"
+        ],
+        "restrictions": [],
+        "notes": []
+      }
+    },
+    "glosses": [
+      "合并；联合；汇集；合力；相加；合计"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1284460,
+    "source": {
+      "forms": [
+        "合わす",
+        "合す"
+      ],
+      "readings": [
+        "あわす"
+      ],
+      "sense": {
+        "id": 3,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "to put together (physically)",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "to place together",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "to bring into contact",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "to join",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "to press together (e.g. one's palms)",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "to overlap",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "v5s",
+          "vt"
+        ],
+        "restrictions": [],
+        "notes": []
+      }
+    },
+    "glosses": [
+      "拼合；并拢；使接触；贴合；重叠"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1284460,
+    "source": {
+      "forms": [
+        "合わす",
+        "合す"
+      ],
+      "readings": [
+        "あわす"
+      ],
+      "sense": {
+        "id": 4,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "to mix",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "to blend",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "to compound (e.g. medicine)",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "v5s",
+          "vt"
+        ],
+        "restrictions": [],
+        "notes": []
+      }
+    },
+    "glosses": [
+      "混合；调和；配制（药品等）"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1284460,
+    "source": {
+      "forms": [
+        "合わす",
+        "合す"
+      ],
+      "readings": [
+        "あわす"
+      ],
+      "sense": {
+        "id": 5,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "to compare (e.g. notes, answers)",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "to check against",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "to check",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "v5s",
+          "vt"
+        ],
+        "restrictions": [],
+        "notes": []
+      }
+    },
+    "glosses": [
+      "比对；核对；检查（答案、笔记等）"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1284460,
+    "source": {
+      "forms": [
+        "合わす",
+        "合す"
+      ],
+      "readings": [
+        "あわす"
+      ],
+      "sense": {
+        "id": 6,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "to adjust",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "to set (e.g. a clock)",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "to tune",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "to focus (e.g. a camera)",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "v5s",
+          "vt"
+        ],
+        "restrictions": [],
+        "notes": []
+      }
+    },
+    "glosses": [
+      "调整；校准；调谐；对焦（钟表、相机等）"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1284460,
+    "source": {
+      "forms": [
+        "合わす",
+        "合す"
+      ],
+      "readings": [
+        "あわす"
+      ],
+      "sense": {
+        "id": 7,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "to cross (swords)",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "to fight (with swords)",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "v5s",
+          "vt"
+        ],
+        "restrictions": [],
+        "notes": []
+      }
+    },
+    "glosses": [
+      "交剑；用剑交锋"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1284460,
+    "source": {
+      "forms": [
+        "合わす",
+        "合す"
+      ],
+      "readings": [
+        "あわす"
+      ],
+      "sense": {
+        "id": 8,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "to do at the same time",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "to take (e.g. into consideration) together",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "to do in addition to",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "v5s",
+          "vt"
+        ],
+        "restrictions": [],
+        "notes": []
+      }
+    },
+    "glosses": [
+      "同时进行；一并考虑；兼做"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1284460,
+    "source": {
+      "forms": [
+        "合わす",
+        "合す"
+      ],
+      "readings": [
+        "あわす"
+      ],
+      "sense": {
+        "id": 9,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "to match (sumo wrestlers) against each other",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "to have (sumo wrestlers) fight",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "v5s",
+          "vt"
+        ],
+        "restrictions": [],
+        "notes": [
+          "&sumo;",
+          "of a referee"
+        ]
+      }
+    },
+    "glosses": [
+      "安排相扑力士对阵（裁判的动作）"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1284670,
+    "source": {
+      "forms": [
+        "合間",
+        "合い間"
+      ],
+      "readings": [
+        "あいま"
+      ],
+      "sense": {
+        "id": 1,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "interval",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "break",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "pause",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "spare moment",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "n"
+        ],
+        "restrictions": [],
+        "notes": []
+      }
+    },
+    "glosses": [
+      "间歇；休息时间；空闲片刻"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1284670,
+    "source": {
+      "forms": [
+        "合間",
+        "合い間"
+      ],
+      "readings": [
+        "あいま"
+      ],
+      "sense": {
+        "id": 2,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "gap (between objects)",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "interval",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "opening",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "n"
+        ],
+        "restrictions": [],
+        "notes": []
+      }
+    },
+    "glosses": [
+      "间隙；空隙；缝隙"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1291660,
+    "source": {
+      "forms": [
+        "砂利"
+      ],
+      "readings": [
+        "じゃり",
+        "ざり"
+      ],
+      "sense": {
+        "id": 2,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "child",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "rugrat",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "ankle-biter",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "n",
+          "adj-no"
+        ],
+        "restrictions": [
+          {
+            "type": "stagr",
+            "value": "じゃり"
+          }
+        ],
+        "notes": [
+          "&col;",
+          "&uk;"
+        ]
+      }
+    },
+    "glosses": [
+      "小孩；小鬼（口语）"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1305120,
+    "source": {
+      "forms": [
+        "仕上がり",
+        "仕上り"
+      ],
+      "readings": [
+        "しあがり"
+      ],
+      "sense": {
+        "id": 2,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "fitness for competition",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "pre-match form",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "n"
+        ],
+        "restrictions": [],
+        "notes": [
+          "&sports;"
+        ]
+      }
+    },
+    "glosses": [
+      "竞技状态；赛前状态"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1312690,
+    "source": {
+      "forms": [
+        "資格"
+      ],
+      "readings": [
+        "しかく"
+      ],
+      "sense": {
+        "id": 2,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "capacity (such as that of a representative)",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "status",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "standing",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "n"
+        ],
+        "restrictions": [],
+        "notes": []
+      }
+    },
+    "glosses": [
+      "身份；地位；资格（如代表身份）"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1312880,
+    "source": {
+      "forms": [
+        "雌",
+        "牝",
+        "牸"
+      ],
+      "readings": [
+        "めす",
+        "メス",
+        "めん"
+      ],
+      "sense": {
+        "id": 2,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "female (connector, part, etc.)",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "n",
+          "adj-no"
+        ],
+        "restrictions": [
+          {
+            "type": "stagk",
+            "value": "雌"
+          },
+          {
+            "type": "stagr",
+            "value": "めす"
+          },
+          {
+            "type": "stagr",
+            "value": "メス"
+          }
+        ],
+        "notes": [
+          "&uk;"
+        ]
+      }
+    },
+    "glosses": [
+      "母接头；母端；雌性连接器或零件"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1317490,
+    "source": {
+      "forms": [
+        "自覚"
+      ],
+      "readings": [
+        "じかく"
+      ],
+      "sense": {
+        "id": 1,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "self-awareness",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "awareness (of one's position, abilities, duty, etc.)",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "consciousness",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "realization",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "n",
+          "vs",
+          "vt",
+          "vi"
+        ],
+        "restrictions": [],
+        "notes": []
+      }
+    },
+    "glosses": [
+      "自觉；自我认识；意识到自己的地位、能力或职责"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1317490,
+    "source": {
+      "forms": [
+        "自覚"
+      ],
+      "readings": [
+        "じかく"
+      ],
+      "sense": {
+        "id": 2,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "perceiving (something)",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "taking in (a sensation)",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "sensing",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "feeling",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "n",
+          "vs",
+          "vt",
+          "vi"
+        ],
+        "restrictions": [],
+        "notes": []
+      }
+    },
+    "glosses": [
+      "感知；觉察；感觉到（某种刺激）"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1317490,
+    "source": {
+      "forms": [
+        "自覚"
+      ],
+      "readings": [
+        "じかく"
+      ],
+      "sense": {
+        "id": 3,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "self-consciousness",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "n",
+          "vs",
+          "vi"
+        ],
+        "restrictions": [],
+        "notes": [
+          "&phil;"
+        ]
+      }
+    },
+    "glosses": [
+      "自我意识（哲学）"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1320800,
+    "source": {
+      "forms": [
+        "実"
+      ],
+      "readings": [
+        "じつ",
+        "じち"
+      ],
+      "sense": {
+        "id": 2,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "sincerity",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "honesty",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "fidelity",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "n",
+          "adj-no"
+        ],
+        "restrictions": [
+          {
+            "type": "stagr",
+            "value": "じつ"
+          }
+        ],
+        "notes": []
+      }
+    },
+    "glosses": [
+      "诚实；真诚；忠诚"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1320800,
+    "source": {
+      "forms": [
+        "実"
+      ],
+      "readings": [
+        "じつ",
+        "じち"
+      ],
+      "sense": {
+        "id": 3,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "content",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "substance",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "n",
+          "adj-no"
+        ],
+        "restrictions": [
+          {
+            "type": "stagr",
+            "value": "じつ"
+          }
+        ],
+        "notes": []
+      }
+    },
+    "glosses": [
+      "内容；实质"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1320800,
+    "source": {
+      "forms": [
+        "実"
+      ],
+      "readings": [
+        "じつ",
+        "じち"
+      ],
+      "sense": {
+        "id": 4,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "(good) result",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "n",
+          "adj-no"
+        ],
+        "restrictions": [
+          {
+            "type": "stagr",
+            "value": "じつ"
+          }
+        ],
+        "notes": []
+      }
+    },
+    "glosses": [
+      "成果；成效；好的结果"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1323540,
+    "source": {
+      "forms": [
+        "借り"
+      ],
+      "readings": [
+        "かり"
+      ],
+      "sense": {
+        "id": 2,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "favour owed",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "obligation",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "n"
+        ],
+        "restrictions": [],
+        "notes": []
+      }
+    },
+    "glosses": [
+      "欠下的人情；义务"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1323540,
+    "source": {
+      "forms": [
+        "借り"
+      ],
+      "readings": [
+        "かり"
+      ],
+      "sense": {
+        "id": 3,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "score to settle",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "grudge",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "n"
+        ],
+        "restrictions": [],
+        "notes": []
+      }
+    },
+    "glosses": [
+      "过节；怨恨；待了结的恩怨"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1323540,
+    "source": {
+      "forms": [
+        "借り"
+      ],
+      "readings": [
+        "かり"
+      ],
+      "sense": {
+        "id": 4,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "debtor",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "debit",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "n"
+        ],
+        "restrictions": [],
+        "notes": [
+          "&abbr;"
+        ]
+      }
+    },
+    "glosses": [
+      "债务人；借方（会计）"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1327900,
+    "source": {
+      "forms": [
+        "手錠",
+        "手鎖"
+      ],
+      "readings": [
+        "てじょう",
+        "てぐさり"
+      ],
+      "sense": {
+        "id": 2,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "confinement in chains (Edo-era judicial corporal punishment)",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "n"
+        ],
+        "restrictions": [
+          {
+            "type": "stagk",
+            "value": "手鎖"
+          }
+        ],
+        "notes": [
+          "&hist;"
+        ]
+      }
+    },
+    "glosses": [
+      "以锁链束缚的刑罚（江户时代的司法体罚）"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1327970,
+    "source": {
+      "forms": [
+        "手数"
+      ],
+      "readings": [
+        "てすう",
+        "てかず"
+      ],
+      "sense": {
+        "id": 2,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "number of moves",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "n"
+        ],
+        "restrictions": [
+          {
+            "type": "stagr",
+            "value": "てかず"
+          }
+        ],
+        "notes": [
+          "&go;",
+          "&shogi;"
+        ]
+      }
+    },
+    "glosses": [
+      "着数；步数（围棋、将棋）"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1327970,
+    "source": {
+      "forms": [
+        "手数"
+      ],
+      "readings": [
+        "てすう",
+        "てかず"
+      ],
+      "sense": {
+        "id": 3,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "number of punches",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "n"
+        ],
+        "restrictions": [
+          {
+            "type": "stagr",
+            "value": "てかず"
+          }
+        ],
+        "notes": [
+          "&boxing;"
+        ]
+      }
+    },
+    "glosses": [
+      "出拳次数（拳击）"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1327970,
+    "source": {
+      "forms": [
+        "手数"
+      ],
+      "readings": [
+        "てすう",
+        "てかず"
+      ],
+      "sense": {
+        "id": 4,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "number of liberties",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "n"
+        ],
+        "restrictions": [],
+        "notes": [
+          "&go;"
+        ]
+      }
+    },
+    "glosses": [
+      "气数；棋子的气（围棋）"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1328990,
+    "source": {
+      "forms": [
+        "趣旨",
+        "主旨"
+      ],
+      "readings": [
+        "しゅし"
+      ],
+      "sense": {
+        "id": 2,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "goal",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "intent",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "object",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "aim",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "point",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "n"
+        ],
+        "restrictions": [
+          {
+            "type": "stagk",
+            "value": "趣旨"
+          }
+        ],
+        "notes": []
+      }
+    },
+    "glosses": [
+      "目的；意图；宗旨；要点"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1330490,
+    "source": {
+      "forms": [
+        "収まる",
+        "納まる",
+        "収る"
+      ],
+      "readings": [
+        "おさまる"
+      ],
+      "sense": {
+        "id": 4,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "to be delivered",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "to be paid (e.g. taxes)",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "v5r",
+          "vi"
+        ],
+        "restrictions": [
+          {
+            "type": "stagk",
+            "value": "納まる"
+          }
+        ],
+        "notes": []
+      }
+    },
+    "glosses": [
+      "交付；缴纳（如税款）"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1330490,
+    "source": {
+      "forms": [
+        "収まる",
+        "納まる",
+        "収る"
+      ],
+      "readings": [
+        "おさまる"
+      ],
+      "sense": {
+        "id": 5,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "to be settled (dispute, conflict, etc.)",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "to be sorted",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "to subside (e.g. wind)",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "to calm down",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "to abate",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "v5r",
+          "vi"
+        ],
+        "restrictions": [
+          {
+            "type": "stagk",
+            "value": "収まる"
+          }
+        ],
+        "notes": []
+      }
+    },
+    "glosses": [
+      "平息；解决；妥善处理；减弱（争端、风势等）"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1331590,
+    "source": {
+      "forms": [
+        "就業"
+      ],
+      "readings": [
+        "しゅうぎょう"
+      ],
+      "sense": {
+        "id": 1,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "starting work (for the day)",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "n",
+          "vs",
+          "vi"
+        ],
+        "restrictions": [],
+        "notes": []
+      }
+    },
+    "glosses": [
+      "开始工作；上工；当天开工"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1331590,
+    "source": {
+      "forms": [
+        "就業"
+      ],
+      "readings": [
+        "しゅうぎょう"
+      ],
+      "sense": {
+        "id": 2,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "employment",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "work",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "n",
+          "vs",
+          "vi"
+        ],
+        "restrictions": [],
+        "notes": []
+      }
+    },
+    "glosses": [
+      "就业；工作；从事职业"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1335590,
+    "source": {
+      "forms": [
+        "獣"
+      ],
+      "readings": [
+        "けもの",
+        "けだもの",
+        "じゅう",
+        "ケモノ",
+        "ケダモノ"
+      ],
+      "sense": {
+        "id": 2,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "animal with human characteristics",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "n"
+        ],
+        "restrictions": [
+          {
+            "type": "stagr",
+            "value": "ケモノ"
+          }
+        ],
+        "notes": [
+          "&sl;",
+          "term used by members of the furry subculture"
+        ]
+      }
+    },
+    "glosses": [
+      "拟人化动物（兽迷亚文化中的用语）"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1356620,
+    "source": {
+      "forms": [
+        "杖"
+      ],
+      "readings": [
+        "つえ"
+      ],
+      "sense": {
+        "id": 2,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "wand",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "n"
+        ],
+        "restrictions": [],
+        "notes": []
+      }
+    },
+    "glosses": [
+      "魔杖；手杖状道具"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1360910,
+    "source": {
+      "forms": [
+        "心得"
+      ],
+      "readings": [
+        "こころえ"
+      ],
+      "sense": {
+        "id": 1,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "knowledge (of a skill, art, etc.)",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "proficiency",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "understanding",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "command",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "experience",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "n"
+        ],
+        "restrictions": [],
+        "notes": []
+      }
+    },
+    "glosses": [
+      "掌握的知识；技能；熟练程度；心得；经验"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1360910,
+    "source": {
+      "forms": [
+        "心得"
+      ],
+      "readings": [
+        "こころえ"
+      ],
+      "sense": {
+        "id": 2,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "essentials",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "know-how",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "guidelines",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "rules",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "basics",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "precautions",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "directions",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "n"
+        ],
+        "restrictions": [],
+        "notes": []
+      }
+    },
+    "glosses": [
+      "要领；诀窍；指南；规则；基本知识；注意事项"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1360910,
+    "source": {
+      "forms": [
+        "心得"
+      ],
+      "readings": [
+        "こころえ"
+      ],
+      "sense": {
+        "id": 3,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "preparedness",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "readiness",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "mental attitude",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "frame of mind",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "n"
+        ],
+        "restrictions": [],
+        "notes": []
+      }
+    },
+    "glosses": [
+      "思想准备；心理准备；心态"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1365070,
+    "source": {
+      "forms": [
+        "親しむ"
+      ],
+      "readings": [
+        "したしむ"
+      ],
+      "sense": {
+        "id": 2,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "to become familiar with",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "to enjoy (books, nature, etc.)",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "v5m",
+          "vi"
+        ],
+        "restrictions": [],
+        "notes": []
+      }
+    },
+    "glosses": [
+      "熟悉；亲近；喜爱（书籍、自然等）"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1366730,
+    "source": {
+      "forms": [
+        "人格"
+      ],
+      "readings": [
+        "じんかく"
+      ],
+      "sense": {
+        "id": 2,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "legal personality",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "capacity to hold rights and duties",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "n"
+        ],
+        "restrictions": [],
+        "notes": [
+          "&law;"
+        ]
+      }
+    },
+    "glosses": [
+      "法律人格；权利义务能力（法律）"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1366730,
+    "source": {
+      "forms": [
+        "人格"
+      ],
+      "readings": [
+        "じんかく"
+      ],
+      "sense": {
+        "id": 3,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "legal subject",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "subject of rights and duties",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "n"
+        ],
+        "restrictions": [],
+        "notes": [
+          "&law;"
+        ]
+      }
+    },
+    "glosses": [
+      "法律主体；权利义务主体"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1366730,
+    "source": {
+      "forms": [
+        "人格"
+      ],
+      "readings": [
+        "じんかく"
+      ],
+      "sense": {
+        "id": 4,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "personality",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "n"
+        ],
+        "restrictions": [],
+        "notes": [
+          "&psych;"
+        ]
+      }
+    },
+    "glosses": [
+      "人格；个性（心理学）"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1370070,
+    "source": {
+      "forms": [
+        "尽きる",
+        "竭きる"
+      ],
+      "readings": [
+        "つきる"
+      ],
+      "sense": {
+        "id": 2,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "to come down to",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "to boil down to",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "to be nothing other than",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "v1",
+          "vi"
+        ],
+        "restrictions": [],
+        "notes": [
+          "as ...に尽きる"
+        ]
+      }
+    },
+    "glosses": [
+      "归结为……；无非是……；完全在于……（「～に尽きる」）"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1370860,
+    "source": {
+      "forms": [
+        "垂れ",
+        "垂"
+      ],
+      "readings": [
+        "たれ",
+        "だれ",
+        "タレ",
+        "ダレ"
+      ],
+      "sense": {
+        "id": 2,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "hanging",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "something hanging (flap, lappet, etc.)",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "n"
+        ],
+        "restrictions": [
+          {
+            "type": "stagr",
+            "value": "たれ"
+          }
+        ],
+        "notes": []
+      }
+    },
+    "glosses": [
+      "下垂；垂挂物；垂片"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1370860,
+    "source": {
+      "forms": [
+        "垂れ",
+        "垂"
+      ],
+      "readings": [
+        "たれ",
+        "だれ",
+        "タレ",
+        "ダレ"
+      ],
+      "sense": {
+        "id": 3,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "(kendo) loin guard",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "n"
+        ],
+        "restrictions": [
+          {
+            "type": "stagr",
+            "value": "たれ"
+          }
+        ],
+        "notes": [
+          "&MA;"
+        ]
+      }
+    },
+    "glosses": [
+      "垂（剑道护具，保护腰胯部）"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1370860,
+    "source": {
+      "forms": [
+        "垂れ",
+        "垂"
+      ],
+      "readings": [
+        "たれ",
+        "だれ",
+        "タレ",
+        "ダレ"
+      ],
+      "sense": {
+        "id": 4,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "kanji radical enclosing the top-left corner of a character",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "n"
+        ],
+        "restrictions": [
+          {
+            "type": "stagr",
+            "value": "たれ"
+          }
+        ],
+        "notes": []
+      }
+    },
+    "glosses": [
+      "垂部；包围汉字左上部的部首"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1370860,
+    "source": {
+      "forms": [
+        "垂れ",
+        "垂"
+      ],
+      "readings": [
+        "たれ",
+        "だれ",
+        "タレ",
+        "ダレ"
+      ],
+      "sense": {
+        "id": 5,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "woman",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "n"
+        ],
+        "restrictions": [
+          {
+            "type": "stagr",
+            "value": "たれ"
+          },
+          {
+            "type": "stagr",
+            "value": "タレ"
+          }
+        ],
+        "notes": [
+          "&sl;",
+          "&uk;",
+          "comedian jargon"
+        ]
+      }
+    },
+    "glosses": [
+      "女人（艺人、喜剧演员行话）"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1370860,
+    "source": {
+      "forms": [
+        "垂れ",
+        "垂"
+      ],
+      "readings": [
+        "たれ",
+        "だれ",
+        "タレ",
+        "ダレ"
+      ],
+      "sense": {
+        "id": 6,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "-ass",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "-head",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "n-suf"
+        ],
+        "restrictions": [
+          {
+            "type": "stagr",
+            "value": "たれ"
+          },
+          {
+            "type": "stagr",
+            "value": "タレ"
+          }
+        ],
+        "notes": [
+          "&uk;",
+          "&derog;",
+          "used after a noun or na-adjective; also ったれ"
+        ]
+      }
+    },
+    "glosses": [
+      "……鬼；……家伙（接名词或ナ形容词后的贬义称呼，也作「ったれ」）"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1371390,
+    "source": {
+      "forms": [
+        "水気",
+        "水け"
+      ],
+      "readings": [
+        "みずけ",
+        "すいき"
+      ],
+      "sense": {
+        "id": 2,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "water vapor (vapour)",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "steam",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "n"
+        ],
+        "restrictions": [
+          {
+            "type": "stagr",
+            "value": "すいき"
+          }
+        ],
+        "notes": []
+      }
+    },
+    "glosses": [
+      "水蒸气；蒸汽"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1371390,
+    "source": {
+      "forms": [
+        "水気",
+        "水け"
+      ],
+      "readings": [
+        "みずけ",
+        "すいき"
+      ],
+      "sense": {
+        "id": 3,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "dropsy",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "edema",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "oedema",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "n"
+        ],
+        "restrictions": [
+          {
+            "type": "stagr",
+            "value": "すいき"
+          }
+        ],
+        "notes": []
+      }
+    },
+    "glosses": [
+      "水肿；浮肿"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1379060,
+    "source": {
+      "forms": [
+        "生死"
+      ],
+      "readings": [
+        "せいし",
+        "しょうじ",
+        "しょうし"
+      ],
+      "sense": {
+        "id": 2,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "samsara (cycle of death and rebirth)",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "n"
+        ],
+        "restrictions": [
+          {
+            "type": "stagr",
+            "value": "しょうじ"
+          },
+          {
+            "type": "stagr",
+            "value": "しょうし"
+          }
+        ],
+        "notes": [
+          "&Buddh;"
+        ]
+      }
+    },
+    "glosses": [
+      "生死轮回（佛教）"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1379060,
+    "source": {
+      "forms": [
+        "生死"
+      ],
+      "readings": [
+        "せいし",
+        "しょうじ",
+        "しょうし"
+      ],
+      "sense": {
+        "id": 3,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "death",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "n"
+        ],
+        "restrictions": [
+          {
+            "type": "stagr",
+            "value": "しょうじ"
+          },
+          {
+            "type": "stagr",
+            "value": "しょうし"
+          }
+        ],
+        "notes": []
+      }
+    },
+    "glosses": [
+      "死亡"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1383800,
+    "source": {
+      "forms": [
+        "切り",
+        "限り",
+        "切",
+        "限"
+      ],
+      "readings": [
+        "きり",
+        "キリ"
+      ],
+      "sense": {
+        "id": 3,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "delivery date (of a futures contract)",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "n"
+        ],
+        "restrictions": [
+          {
+            "type": "stagk",
+            "value": "限り"
+          },
+          {
+            "type": "stagk",
+            "value": "限"
+          }
+        ],
+        "notes": [
+          "&finc;"
+        ]
+      }
+    },
+    "glosses": [
+      "期货合约的交割日（金融）"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1385450,
+    "source": {
+      "forms": [
+        "接触"
+      ],
+      "readings": [
+        "せっしょく"
+      ],
+      "sense": {
+        "id": 2,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "contact (with people)",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "dealings",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "relations",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "n",
+          "vs",
+          "vi"
+        ],
+        "restrictions": [],
+        "notes": []
+      }
+    },
+    "glosses": [
+      "与人接触；交往；往来"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1385450,
+    "source": {
+      "forms": [
+        "接触"
+      ],
+      "readings": [
+        "せっしょく"
+      ],
+      "sense": {
+        "id": 3,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "tangency",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "n"
+        ],
+        "restrictions": [],
+        "notes": [
+          "&math;"
+        ]
+      }
+    },
+    "glosses": [
+      "相切；切触（数学）"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1385900,
+    "source": {
+      "forms": [
+        "折り返す",
+        "折返す",
+        "折りかえす",
+        "おり返す"
+      ],
+      "readings": [
+        "おりかえす"
+      ],
+      "sense": {
+        "id": 1,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "to turn up (hem, sleeves, etc.)",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "to fold back (e.g. a page)",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "v5s",
+          "vt"
+        ],
+        "restrictions": [],
+        "notes": []
+      }
+    },
+    "glosses": [
+      "翻起；折回（衣边、袖口、书页等）"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1385900,
+    "source": {
+      "forms": [
+        "折り返す",
+        "折返す",
+        "折りかえす",
+        "おり返す"
+      ],
+      "readings": [
+        "おりかえす"
+      ],
+      "sense": {
+        "id": 2,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "to turn back",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "to double back",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "to return",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "v5s",
+          "vi"
+        ],
+        "restrictions": [],
+        "notes": []
+      }
+    },
+    "glosses": [
+      "折返；掉头；返回"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1385900,
+    "source": {
+      "forms": [
+        "折り返す",
+        "折返す",
+        "折りかえす",
+        "おり返す"
+      ],
+      "readings": [
+        "おりかえす"
+      ],
+      "sense": {
+        "id": 3,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "to enter (the second half; e.g. of a match)",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "v5s",
+          "vi"
+        ],
+        "restrictions": [],
+        "notes": []
+      }
+    },
+    "glosses": [
+      "进入后半程（如比赛下半场）"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1385900,
+    "source": {
+      "forms": [
+        "折り返す",
+        "折返す",
+        "折りかえす",
+        "おり返す"
+      ],
+      "readings": [
+        "おりかえす"
+      ],
+      "sense": {
+        "id": 4,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "to do immediately (e.g. call back, answer an email)",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "to do right away",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "v5s",
+          "vi"
+        ],
+        "restrictions": [],
+        "notes": [
+          "adverbially as 折り返して"
+        ]
+      }
+    },
+    "glosses": [
+      "立即；马上（如回电话、回邮件；常用「折り返して」）"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1388150,
+    "source": {
+      "forms": [
+        "先着"
+      ],
+      "readings": [
+        "せんちゃく"
+      ],
+      "sense": {
+        "id": 2,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "first to arrive",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "n"
+        ],
+        "restrictions": [],
+        "notes": []
+      }
+    },
+    "glosses": [
+      "最先到达"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1388150,
+    "source": {
+      "forms": [
+        "先着"
+      ],
+      "readings": [
+        "せんちゃく"
+      ],
+      "sense": {
+        "id": 3,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "moving first",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "n",
+          "vs",
+          "vi"
+        ],
+        "restrictions": [],
+        "notes": [
+          "&go;",
+          "&shogi;"
+        ]
+      }
+    },
+    "glosses": [
+      "先行；先手（围棋、将棋）"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
     "id": 1400800,
     "source": {
       "forms": [
@@ -28,6 +6251,1959 @@
     },
     "glosses": [
       "增添庄重、郑重或正式的语气"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1410020,
+    "source": {
+      "forms": [
+        "対抗"
+      ],
+      "readings": [
+        "たいこう"
+      ],
+      "sense": {
+        "id": 2,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "principal challenger to the predicted winner (in a race)",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "second choice",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "n"
+        ],
+        "restrictions": [],
+        "notes": [
+          "&sports;"
+        ]
+      }
+    },
+    "glosses": [
+      "预计冠军的主要竞争者；第二热门选手（赛跑等）"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1412300,
+    "source": {
+      "forms": [
+        "代弁",
+        "代辨",
+        "代辯"
+      ],
+      "readings": [
+        "だいべん"
+      ],
+      "sense": {
+        "id": 1,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "speaking by proxy",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "speaking for (someone else)",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "acting as spokesman (for)",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "representing (the views, feelings, etc. of)",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "n",
+          "vs",
+          "vt"
+        ],
+        "restrictions": [
+          {
+            "type": "stagk",
+            "value": "代弁"
+          },
+          {
+            "type": "stagk",
+            "value": "代辯"
+          }
+        ],
+        "notes": []
+      }
+    },
+    "glosses": [
+      "代言；代为发言；代表他人的意见或感情"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1412300,
+    "source": {
+      "forms": [
+        "代弁",
+        "代辨",
+        "代辯"
+      ],
+      "readings": [
+        "だいべん"
+      ],
+      "sense": {
+        "id": 2,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "payment by proxy",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "compensation by proxy",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "paying on behalf (of)",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "n",
+          "vs",
+          "vt"
+        ],
+        "restrictions": [
+          {
+            "type": "stagk",
+            "value": "代弁"
+          },
+          {
+            "type": "stagk",
+            "value": "代辨"
+          }
+        ],
+        "notes": []
+      }
+    },
+    "glosses": [
+      "代付；代为偿付；代为赔偿"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1412300,
+    "source": {
+      "forms": [
+        "代弁",
+        "代辨",
+        "代辯"
+      ],
+      "readings": [
+        "だいべん"
+      ],
+      "sense": {
+        "id": 3,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "acting for (someone else)",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "carrying out (on someone's behalf)",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "n",
+          "vs",
+          "vt"
+        ],
+        "restrictions": [
+          {
+            "type": "stagk",
+            "value": "代弁"
+          },
+          {
+            "type": "stagk",
+            "value": "代辨"
+          }
+        ],
+        "notes": []
+      }
+    },
+    "glosses": [
+      "代理；代为执行；替他人办理"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1426480,
+    "source": {
+      "forms": [
+        "柱"
+      ],
+      "readings": [
+        "はしら"
+      ],
+      "sense": {
+        "id": 4,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "running head (book, document)",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "running heading",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "n"
+        ],
+        "restrictions": [],
+        "notes": []
+      }
+    },
+    "glosses": [
+      "页眉；书眉（书籍、文档）"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1426480,
+    "source": {
+      "forms": [
+        "柱"
+      ],
+      "readings": [
+        "はしら"
+      ],
+      "sense": {
+        "id": 5,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "adductor muscle of a bivalve",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "n"
+        ],
+        "restrictions": [],
+        "notes": [
+          "&abbr;"
+        ]
+      }
+    },
+    "glosses": [
+      "双壳贝类的闭壳肌；贝柱"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1427420,
+    "source": {
+      "forms": [
+        "丁目"
+      ],
+      "readings": [
+        "ちょうめ"
+      ],
+      "sense": {
+        "id": 1,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "nth district of a town",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "nth city block",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "suf"
+        ],
+        "restrictions": [],
+        "notes": [
+          "after a number"
+        ]
+      }
+    },
+    "glosses": [
+      "町的第几丁目；街区编号（数字之后）"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1428240,
+    "source": {
+      "forms": [
+        "挑戦"
+      ],
+      "readings": [
+        "ちょうせん"
+      ],
+      "sense": {
+        "id": 2,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "trying (something new or unusual)",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "having a go (at)",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "n",
+          "vs",
+          "vi"
+        ],
+        "restrictions": [],
+        "notes": []
+      }
+    },
+    "glosses": [
+      "尝试新事物或不寻常的事；试一试"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1429260,
+    "source": {
+      "forms": [
+        "調停"
+      ],
+      "readings": [
+        "ちょうてい"
+      ],
+      "sense": {
+        "id": 1,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "mediation",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "arbitration",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "intervention",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "n",
+          "vs",
+          "vt"
+        ],
+        "restrictions": [],
+        "notes": []
+      }
+    },
+    "glosses": [
+      "调解；仲裁；斡旋；介入"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1429260,
+    "source": {
+      "forms": [
+        "調停"
+      ],
+      "readings": [
+        "ちょうてい"
+      ],
+      "sense": {
+        "id": 2,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "conciliation (e.g. in civil or family court, leading to a settlement based on mutual concessions)",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "n",
+          "vs",
+          "vt"
+        ],
+        "restrictions": [],
+        "notes": [
+          "&law;"
+        ]
+      }
+    },
+    "glosses": [
+      "民事或家庭纠纷调解（双方互让以达成和解）"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1429260,
+    "source": {
+      "forms": [
+        "調停"
+      ],
+      "readings": [
+        "ちょうてい"
+      ],
+      "sense": {
+        "id": 3,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "mediation (of a labor dispute, by a labor relations commission)",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "n",
+          "vs",
+          "vt"
+        ],
+        "restrictions": [],
+        "notes": [
+          "&law;"
+        ]
+      }
+    },
+    "glosses": [
+      "劳动争议调解（由劳动关系委员会进行）"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1429340,
+    "source": {
+      "forms": [
+        "超",
+        "走召"
+      ],
+      "readings": [
+        "ちょう",
+        "チョー"
+      ],
+      "sense": {
+        "id": 1,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "super-",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "ultra-",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "hyper-",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "extreme",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "pref"
+        ],
+        "restrictions": [
+          {
+            "type": "stagr",
+            "value": "ちょう"
+          }
+        ],
+        "notes": []
+      }
+    },
+    "glosses": [
+      "超……；极……；超级；极端"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1429340,
+    "source": {
+      "forms": [
+        "超",
+        "走召"
+      ],
+      "readings": [
+        "ちょう",
+        "チョー"
+      ],
+      "sense": {
+        "id": 4,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "over",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "more than",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "exceeding",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "n-suf"
+        ],
+        "restrictions": [
+          {
+            "type": "stagr",
+            "value": "ちょう"
+          }
+        ],
+        "notes": [
+          "after an amount"
+        ]
+      }
+    },
+    "glosses": [
+      "超过……；多于……（接数量之后）"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1431990,
+    "source": {
+      "forms": [
+        "賃金",
+        "賃銀"
+      ],
+      "readings": [
+        "ちんぎん",
+        "ちんきん"
+      ],
+      "sense": {
+        "id": 2,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "rental payment",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "n"
+        ],
+        "restrictions": [
+          {
+            "type": "stagr",
+            "value": "ちんきん"
+          }
+        ],
+        "notes": []
+      }
+    },
+    "glosses": [
+      "租金；租赁费用"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1432330,
+    "source": {
+      "forms": [
+        "追い込む",
+        "追いこむ"
+      ],
+      "readings": [
+        "おいこむ"
+      ],
+      "sense": {
+        "id": 5,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "to get two strikes on (a batter)",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "v5m",
+          "vt"
+        ],
+        "restrictions": [],
+        "notes": [
+          "&baseb;"
+        ]
+      }
+    },
+    "glosses": [
+      "将击球员逼到两好球（棒球）"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1433870,
+    "source": {
+      "forms": [
+        "壺",
+        "壷",
+        "壼"
+      ],
+      "readings": [
+        "つぼ",
+        "ツボ"
+      ],
+      "sense": {
+        "id": 7,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "point that appeals to one's sense of humor",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "something one finds amusing",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "n"
+        ],
+        "restrictions": [],
+        "notes": [
+          "&uk;",
+          "&col;"
+        ]
+      }
+    },
+    "glosses": [
+      "笑点；让人觉得好笑的地方或事物"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1435010,
+    "source": {
+      "forms": [
+        "停滞"
+      ],
+      "readings": [
+        "ていたい"
+      ],
+      "sense": {
+        "id": 2,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "retention (of food in the stomach)",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "n"
+        ],
+        "restrictions": [],
+        "notes": [
+          "&med;"
+        ]
+      }
+    },
+    "glosses": [
+      "胃内食物潴留（医学）"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1435650,
+    "source": {
+      "forms": [
+        "定食"
+      ],
+      "readings": [
+        "ていしょく"
+      ],
+      "sense": {
+        "id": 1,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "set meal",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "fixed-price meal",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "n"
+        ],
+        "restrictions": [],
+        "notes": []
+      }
+    },
+    "glosses": [
+      "套餐；定食；固定价格的餐食"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1435740,
+    "source": {
+      "forms": [
+        "定年",
+        "停年"
+      ],
+      "readings": [
+        "ていねん"
+      ],
+      "sense": {
+        "id": 3,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "minimum years of service at a particular rank before eligibility for promotion (in the Imperial Japanese Army and Navy)",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "n"
+        ],
+        "restrictions": [
+          {
+            "type": "stagk",
+            "value": "停年"
+          }
+        ],
+        "notes": [
+          "&hist;"
+        ]
+      }
+    },
+    "glosses": [
+      "旧日本陆海军晋升前在某一军衔必须服役的最低年限"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1438340,
+    "source": {
+      "forms": [
+        "天井"
+      ],
+      "readings": [
+        "てんじょう"
+      ],
+      "sense": {
+        "id": 2,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "ceiling (e.g. of share price)",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "ceiling price",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "n"
+        ],
+        "restrictions": [],
+        "notes": [
+          "&finc;"
+        ]
+      }
+    },
+    "glosses": [
+      "上限；最高价（如股价）"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1444050,
+    "source": {
+      "forms": [
+        "兎角",
+        "左右"
+      ],
+      "readings": [
+        "とかく"
+      ],
+      "sense": {
+        "id": 5,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "things that do not exist",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "rabbit horns",
+            "kind": "lit"
+          }
+        ],
+        "pos": [
+          "n"
+        ],
+        "restrictions": [
+          {
+            "type": "stagk",
+            "value": "兎角"
+          }
+        ],
+        "notes": [
+          "&Buddh;",
+          "&id;"
+        ]
+      }
+    },
+    "glosses": [
+      "不存在的事物；兔角（佛教惯用语）"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1447430,
+    "source": {
+      "forms": [
+        "東",
+        "吾妻",
+        "吾嬬"
+      ],
+      "readings": [
+        "あずま",
+        "あづま"
+      ],
+      "sense": {
+        "id": 4,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "my spouse",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "n"
+        ],
+        "restrictions": [
+          {
+            "type": "stagk",
+            "value": "吾妻"
+          },
+          {
+            "type": "stagk",
+            "value": "吾嬬"
+          }
+        ],
+        "notes": []
+      }
+    },
+    "glosses": [
+      "自己的配偶；爱人"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1448820,
+    "source": {
+      "forms": [
+        "当て",
+        "宛",
+        "宛て"
+      ],
+      "readings": [
+        "あて"
+      ],
+      "sense": {
+        "id": 7,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "addressed to",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "suf"
+        ],
+        "restrictions": [
+          {
+            "type": "stagk",
+            "value": "宛"
+          },
+          {
+            "type": "stagk",
+            "value": "宛て"
+          }
+        ],
+        "notes": []
+      }
+    },
+    "glosses": [
+      "寄给……；收件人为……"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1464070,
+    "source": {
+      "forms": [
+        "日頃",
+        "日ごろ",
+        "日比",
+        "日来"
+      ],
+      "readings": [
+        "ひごろ"
+      ],
+      "sense": {
+        "id": 1,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "usual",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "normal",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "everyday",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "habitual",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "ordinary",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "daily",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "adj-no",
+          "adv",
+          "n"
+        ],
+        "restrictions": [],
+        "notes": []
+      }
+    },
+    "glosses": [
+      "平时的；日常的；惯常的；通常的"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1464070,
+    "source": {
+      "forms": [
+        "日頃",
+        "日ごろ",
+        "日比",
+        "日来"
+      ],
+      "readings": [
+        "ひごろ"
+      ],
+      "sense": {
+        "id": 2,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "long (of time)",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "old",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "long-standing",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "adj-no",
+          "n"
+        ],
+        "restrictions": [],
+        "notes": []
+      }
+    },
+    "glosses": [
+      "长久的；由来已久的"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1464070,
+    "source": {
+      "forms": [
+        "日頃",
+        "日ごろ",
+        "日比",
+        "日来"
+      ],
+      "readings": [
+        "ひごろ"
+      ],
+      "sense": {
+        "id": 3,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "for a long time",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "for a while",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "adv"
+        ],
+        "restrictions": [],
+        "notes": []
+      }
+    },
+    "glosses": [
+      "长时间；一段时间以来"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1464980,
+    "source": {
+      "forms": [
+        "乳"
+      ],
+      "readings": [
+        "ちち",
+        "ち"
+      ],
+      "sense": {
+        "id": 3,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "loop",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "n"
+        ],
+        "restrictions": [
+          {
+            "type": "stagr",
+            "value": "ち"
+          }
+        ],
+        "notes": []
+      }
+    },
+    "glosses": [
+      "环；绳环"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1464980,
+    "source": {
+      "forms": [
+        "乳"
+      ],
+      "readings": [
+        "ちち",
+        "ち"
+      ],
+      "sense": {
+        "id": 4,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "decorative bump (on a hanging bell)",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "n"
+        ],
+        "restrictions": [
+          {
+            "type": "stagr",
+            "value": "ち"
+          }
+        ],
+        "notes": []
+      }
+    },
+    "glosses": [
+      "悬钟上的装饰性乳钉"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1472680,
+    "source": {
+      "forms": [
+        "背く",
+        "叛く"
+      ],
+      "readings": [
+        "そむく"
+      ],
+      "sense": {
+        "id": 2,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "to turn one's back on (someone)",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "to abandon",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "v5k",
+          "vi"
+        ],
+        "restrictions": [],
+        "notes": []
+      }
+    },
+    "glosses": [
+      "背弃；抛弃；对……置之不理"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1473220,
+    "source": {
+      "forms": [
+        "配列",
+        "排列"
+      ],
+      "readings": [
+        "はいれつ"
+      ],
+      "sense": {
+        "id": 3,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "array",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "n"
+        ],
+        "restrictions": [
+          {
+            "type": "stagk",
+            "value": "配列"
+          }
+        ],
+        "notes": [
+          "&comp;"
+        ]
+      }
+    },
+    "glosses": [
+      "数组（计算机）"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1475870,
+    "source": {
+      "forms": [
+        "爆弾"
+      ],
+      "readings": [
+        "ばくだん",
+        "バクダン"
+      ],
+      "sense": {
+        "id": 3,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "deep-fried fishcake containing a boiled egg (used in oden)",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "n"
+        ],
+        "restrictions": [],
+        "notes": [
+          "&food;"
+        ]
+      }
+    },
+    "glosses": [
+      "包有煮鸡蛋的油炸鱼糜制品（关东煮食材）"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1478120,
+    "source": {
+      "forms": [
+        "抜かす",
+        "吐かす"
+      ],
+      "readings": [
+        "ぬかす"
+      ],
+      "sense": {
+        "id": 1,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "to omit",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "to leave out",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "to skip",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "v5s",
+          "vt"
+        ],
+        "restrictions": [
+          {
+            "type": "stagk",
+            "value": "抜かす"
+          }
+        ],
+        "notes": []
+      }
+    },
+    "glosses": [
+      "省略；漏掉；跳过"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1478120,
+    "source": {
+      "forms": [
+        "抜かす",
+        "吐かす"
+      ],
+      "readings": [
+        "ぬかす"
+      ],
+      "sense": {
+        "id": 2,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "to overtake",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "to pass",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "v5s",
+          "vt"
+        ],
+        "restrictions": [
+          {
+            "type": "stagk",
+            "value": "抜かす"
+          }
+        ],
+        "notes": []
+      }
+    },
+    "glosses": [
+      "超越；超过"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1478440,
+    "source": {
+      "forms": [
+        "判"
+      ],
+      "readings": [
+        "はん",
+        "ばん"
+      ],
+      "sense": {
+        "id": 1,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "seal",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "stamp",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "monogram signature",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "n"
+        ],
+        "restrictions": [
+          {
+            "type": "stagr",
+            "value": "はん"
+          }
+        ],
+        "notes": []
+      }
+    },
+    "glosses": [
+      "印章；图章；花押"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1478440,
+    "source": {
+      "forms": [
+        "判"
+      ],
+      "readings": [
+        "はん",
+        "ばん"
+      ],
+      "sense": {
+        "id": 2,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "judgment",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "judgement",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "n"
+        ],
+        "restrictions": [
+          {
+            "type": "stagr",
+            "value": "はん"
+          }
+        ],
+        "notes": []
+      }
+    },
+    "glosses": [
+      "判断；判定"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1502500,
+    "source": {
+      "forms": [
+        "物好き",
+        "もの好き",
+        "物数奇"
+      ],
+      "readings": [
+        "ものずき"
+      ],
+      "sense": {
+        "id": 2,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "person with unusual tastes",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "eccentric",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "oddball",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "n"
+        ],
+        "restrictions": [],
+        "notes": []
+      }
+    },
+    "glosses": [
+      "有奇特爱好的人；怪人；异类"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1512830,
+    "source": {
+      "forms": [
+        "弁護",
+        "辯護"
+      ],
+      "readings": [
+        "べんご"
+      ],
+      "sense": {
+        "id": 2,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "legal defense",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "pleading",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "representation",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "n",
+          "vs",
+          "vt"
+        ],
+        "restrictions": [],
+        "notes": [
+          "&law;"
+        ]
+      }
+    },
+    "glosses": [
+      "法律辩护；辩论；诉讼代理"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1513440,
+    "source": {
+      "forms": [
+        "保険"
+      ],
+      "readings": [
+        "ほけん"
+      ],
+      "sense": {
+        "id": 3,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "insurance payout",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "insurance proceeds",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "n"
+        ],
+        "restrictions": [],
+        "notes": []
+      }
+    },
+    "glosses": [
+      "保险赔付；保险金"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1513440,
+    "source": {
+      "forms": [
+        "保険"
+      ],
+      "readings": [
+        "ほけん"
+      ],
+      "sense": {
+        "id": 4,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "health insurance",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "n"
+        ],
+        "restrictions": [],
+        "notes": [
+          "&abbr;"
+        ]
+      }
+    },
+    "glosses": [
+      "医疗保险；健康保险"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1522370,
+    "source": {
+      "forms": [
+        "本気"
+      ],
+      "readings": [
+        "ほんき"
+      ],
+      "sense": {
+        "id": 2,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "sanity",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "normal state of mind",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "n"
+        ],
+        "restrictions": [],
+        "notes": []
+      }
+    },
+    "glosses": [
+      "神志清醒；正常的精神状态"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1530080,
+    "source": {
+      "forms": [
+        "無邪気"
+      ],
+      "readings": [
+        "むじゃき"
+      ],
+      "sense": {
+        "id": 1,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "innocent",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "childlike",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "sweet and innocent",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "artless",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "adj-na",
+          "n"
+        ],
+        "restrictions": [],
+        "notes": []
+      }
+    },
+    "glosses": [
+      "天真无邪的；孩子气的；纯真的；不加掩饰的"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1530080,
+    "source": {
+      "forms": [
+        "無邪気"
+      ],
+      "readings": [
+        "むじゃき"
+      ],
+      "sense": {
+        "id": 2,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "guileless",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "free of malice",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "ingenuous",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "adj-na",
+          "n"
+        ],
+        "restrictions": [],
+        "notes": []
+      }
+    },
+    "glosses": [
+      "毫无恶意的；诚朴的；坦率天真的"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1530080,
+    "source": {
+      "forms": [
+        "無邪気"
+      ],
+      "readings": [
+        "むじゃき"
+      ],
+      "sense": {
+        "id": 3,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "thoughtless",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "simple-minded",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "lacking consideration",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "adj-na",
+          "n"
+        ],
+        "restrictions": [],
+        "notes": []
+      }
+    },
+    "glosses": [
+      "欠考虑的；单纯得不顾他人的"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1533700,
+    "source": {
+      "forms": [
+        "模倣",
+        "摸倣"
+      ],
+      "readings": [
+        "もほう"
+      ],
+      "sense": {
+        "id": 1,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "imitation",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "copying",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "n",
+          "vs",
+          "vt"
+        ],
+        "restrictions": [],
+        "notes": []
+      }
+    },
+    "glosses": [
+      "模仿；仿效；复制"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1541060,
+    "source": {
+      "forms": [
+        "有様",
+        "有り様",
+        "あり様",
+        "有りさま"
+      ],
+      "readings": [
+        "ありさま",
+        "ありよう"
+      ],
+      "sense": {
+        "id": 2,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "the way things should be",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "ideal state",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "n"
+        ],
+        "restrictions": [
+          {
+            "type": "stagr",
+            "value": "ありよう"
+          }
+        ],
+        "notes": []
+      }
+    },
+    "glosses": [
+      "应有的状态；理想状态"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1541060,
+    "source": {
+      "forms": [
+        "有様",
+        "有り様",
+        "あり様",
+        "有りさま"
+      ],
+      "readings": [
+        "ありさま",
+        "ありよう"
+      ],
+      "sense": {
+        "id": 3,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "truth",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "n"
+        ],
+        "restrictions": [
+          {
+            "type": "stagr",
+            "value": "ありよう"
+          }
+        ],
+        "notes": []
+      }
+    },
+    "glosses": [
+      "实情；真相"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1544380,
+    "source": {
+      "forms": [
+        "余地",
+        "餘地"
+      ],
+      "readings": [
+        "よち"
+      ],
+      "sense": {
+        "id": 1,
+        "glosses": [
+          {
+            "lang": "eng",
+            "text": "space",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "room",
+            "kind": null
+          },
+          {
+            "lang": "eng",
+            "text": "unused land",
+            "kind": null
+          }
+        ],
+        "pos": [
+          "n"
+        ],
+        "restrictions": [],
+        "notes": []
+      }
+    },
+    "glosses": [
+      "空间；余地；空地"
     ],
     "method": "ai_assisted",
     "reviewStatus": "unreviewed"

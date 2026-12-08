@@ -85,7 +85,14 @@ def single(repo,source,tomoshi,work,producer,layer_cache=None):
             if len(rows)!=manifest['chineseSupplementCount'] or len({r['id'] for r in rows})!=manifest['chineseSupplementEntryCount']:raise ValueError('supplement counts differ')
             sample=next((r for r in rows if r['id']==1400800 and r['sense']==2),None)
             if not sample or sample['glosses']!=['增添庄重、郑重或正式的语气'] or sample['source']!='JMdict':raise ValueError('相 supplemental sense absent')
-            evidence['chinese_supplements']={'count':len(rows),'sha256':hashlib.sha256(encode(rows)).hexdigest(),'sample':sample}
+            approved=json.loads((repo/'scripts'/'chinese-supplements.json').read_text())
+            expected={}
+            for r in approved:
+                key=(r['id'],r['source']['sense']['id'])
+                source_bytes=json.dumps({'id':r['id'],'source':r['source']},ensure_ascii=False,sort_keys=True,separators=(',',':')).encode('utf-8')
+                expected[key]={'id':key[0],'sense':key[1],'sourceHash':hashlib.sha256(source_bytes).hexdigest(),'glosses':r['glosses'],'source':'JMdict','method':r['method'],'reviewStatus':r['reviewStatus']}
+            if len(expected)!=len(approved) or rows!=[expected[k] for k in sorted(expected)]:raise ValueError('frozen supplement input not fully published')
+            evidence['chinese_supplements']={'count':len(rows),'entries':len({r['id'] for r in rows}),'sha256':hashlib.sha256(encode(rows)).hexdigest(),'sample':sample}
         checks=[]
         for _ in range(3):
             t=time.perf_counter()
