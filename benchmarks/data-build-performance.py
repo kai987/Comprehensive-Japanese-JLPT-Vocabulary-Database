@@ -141,12 +141,16 @@ def single(repo,source,tomoshi,work,producer,layer_cache=None):
             'sqlite_source_id':sqlite3.connect(':memory:').execute('select sqlite_source_id()').fetchone()[0],
             'public_summary':seal,'evidence':evidence}
 
-def invoke(root,source,tomoshi,work,producer,layer_cache=None):
+def invoke(root,source,tomoshi,work,producer,layer_cache=None,retain_public=None):
     path=work.with_suffix('.result.json')
     args=[sys.executable,__file__,'--single',str(root),str(source),str(tomoshi),str(work),producer,str(path)]
     if layer_cache is not None:args.append(str(layer_cache))
     subprocess.run(args,check=True)
-    result=json.loads(path.read_text());path.unlink();shutil.rmtree(work)
+    result=json.loads(path.read_text());path.unlink()
+    if retain_public is not None:
+        retain_public.parent.mkdir(parents=True,exist_ok=True)
+        shutil.move(str(work/'public'),str(retain_public))
+    shutil.rmtree(work)
     return result
 
 def main():
@@ -160,14 +164,14 @@ def main():
     p.add_argument('--baseline',type=Path,required=True);p.add_argument('--candidate',type=Path,required=True)
     p.add_argument('--source',type=Path,required=True);p.add_argument('--tomoshi',type=Path,required=True)
     p.add_argument('--work',type=Path,required=True);p.add_argument('--output',type=Path,required=True)
-    p.add_argument('--candidate-producer',required=True);p.add_argument('--baseline-producer',required=True);a=p.parse_args()
+    p.add_argument('--candidate-producer',required=True);p.add_argument('--baseline-producer',required=True);p.add_argument('--retain-candidate',type=Path);a=p.parse_args()
     a.work.mkdir(parents=True,exist_ok=True)
     for name,expected in [('JMdict_NG.gz',SOURCE_SHA),('JMdict_e_NG_examp.gz',EXAMPLES_SHA)]:
         with (a.source/name).open('rb') as f:
             if hashlib.file_digest(f,'sha256').hexdigest()!=expected:raise ValueError('unexpected frozen source: '+name)
     results={}
     for mode,root,producer in [('baseline',a.baseline,a.baseline_producer),('candidate',a.candidate,a.candidate_producer)]:
-        results[mode]=invoke(root.resolve(),a.source.resolve(),a.tomoshi.resolve(),(a.work/mode).resolve(),producer)
+        results[mode]=invoke(root.resolve(),a.source.resolve(),a.tomoshi.resolve(),(a.work/mode).resolve(),producer,retain_public=a.retain_candidate if mode=='candidate' else None)
     reference=results['baseline'].pop('evidence');candidate=results['candidate'].pop('evidence')
     # The only intentional public-format extension in this release is the
     # separately verified reference sidecar. Existing entry/index bytes and
