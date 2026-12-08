@@ -19,12 +19,12 @@ jobs:
       - run: python -m pip install --timeout 30 --retries 2 -r requirements.txt
       - uses: actions/cache/restore@v4
         with:
-          path: ${{ runner.temp }}/audit-layers/master/24da71592e693d172938738545fc26ada4276b8c59f6cf32c8c9c12c386863db
+          path: ${{ runner.temp }}/catalog-layers/master/24da71592e693d172938738545fc26ada4276b8c59f6cf32c8c9c12c386863db
           key: public-db-layer-v1-Linux-master-24da71592e693d172938738545fc26ada4276b8c59f6cf32c8c9c12c386863db
           fail-on-cache-miss: true
       - uses: actions/cache/restore@v4
         with:
-          path: ${{ runner.temp }}/audit-layers/chinese/7b7c3eebace442d734682aaab67ede6a665cbf55439337cba552051368fd5ea8
+          path: ${{ runner.temp }}/catalog-layers/chinese/7b7c3eebace442d734682aaab67ede6a665cbf55439337cba552051368fd5ea8
           key: public-db-layer-v1-Linux-chinese-7b7c3eebace442d734682aaab67ede6a665cbf55439337cba552051368fd5ea8
           fail-on-cache-miss: true
       - uses: actions/cache/restore@v4

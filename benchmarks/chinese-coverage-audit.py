@@ -7,7 +7,7 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from scripts import layer_cache as lc, chinese
 root=Path(os.environ["RUNNER_TEMP"])
 def sealed(name,key):
-    folder=root/"audit-layers"/name/key
+    folder=root/"catalog-layers"/name/key
     info=json.loads((folder/lc.MANIFEST).read_text())
     db=folder/lc.DB
     assert info["key"]==key and lc.fingerprint(info["identity"])==key
