@@ -10,8 +10,19 @@ const {chromium}=await import(pathToFileURL(resolve(process.env.PLAYWRIGHT_MODUL
 const snapshot='a'.repeat(64),version='b'.repeat(20);
 const entries=new Map([[1,'紙','かみ','paper'],[2,'火','ひ','fire']].map(([id,form,reading,text])=>[id,
  {id,forms:[form],readings:[reading],pairs:[{form,reading}],senses:[{id:1,pos:['n'],restrictions:[],notes:[],glosses:[{lang:'eng',kind:null,text}]}]}]));
+// Synthetic presentation cases, distinct from the sealed-catalog acceptance.
+const readability={id:3,forms:['表示試験'],readings:['ひょうじしけん'],pairs:[{form:'表示試験',reading:'ひょうじしけん'}],
+ senses:[1,2,3,4,5].map(id=>({id,pos:['n'],restrictions:[],notes:[],glosses:id===2?[{lang:'eng',kind:null,text:'readable definition'}]:[]})),
+ translations:[{master_sense:4,glosses:[{text:'仅中文测试说明'}],review_status:'source_unreviewed'}],
+ examples:[{sense:3,ja:'例文だけを表示する。',en:'Display the example.',source_type:'fixture',source_id:'1',target:''}],
+ japaneseStatus:'available',japaneseDefinitions:[],japaneseSources:[]};
+for(const [status,count] of [['reference',14],['candidate',13]])for(let i=1;i<=count;i++)readability.japaneseDefinitions.push({
+ key:status+':'+i,source:'wordnet',sourceEntry:'fixture',sourceSense:String(i),pairs:readability.pairs,
+ text:'表示試験用の説明 '+status+' '+i,examples:[],status,reviewStatus:'unreviewed',
+ ...(status==='candidate'?{candidates:[{sense:2}]}:{})});
+entries.set(3,readability);
 const hit=id=>({id,form:entries.get(id).forms[0],reading:entries.get(id).readings[0]});
-const meta={mode:'local',snapshot,version,created:'2026-12-08',entries:2,sources:['dictionary','levels'],credits:{},license:'fixture',kanaIndex:true,posIndex:true,levelCount:2};
+const meta={mode:'local',snapshot,version,created:'2026-12-08',entries:3,sources:['dictionary','levels'],credits:{},license:'fixture',kanaIndex:true,posIndex:true,levelCount:2};
 const fingerprint=entry=>createHash('sha256').update(JSON.stringify({id:entry.id,forms:entry.forms,readings:entry.readings,pairs:entry.pairs,senses:entry.senses})).digest('hex');
 const browser=await chromium.launch({headless:true,...(process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH?{executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH}:{})}),errors=[],checks={};
 let context;
@@ -70,6 +81,33 @@ try{
  });checks.mobile_direct_entry_revealed=true;
  const mobileScrolls=await mobile.evaluate(()=>window.__navigationScrolls);
  assert.ok(mobileScrolls.some(row=>row.hasEntry),'mobile detail must be revealed after its entry is committed');
+ const readingPage=await context.newPage(),readingRequests=[];
+ readingPage.on('pageerror',error=>errors.push(String(error)));
+ readingPage.on('request',request=>{if(/\/(api|data)\//.test(request.url()))readingRequests.push(request.url())});
+ await readingPage.goto(new URL('?entry=3',base).href);await readingPage.locator('.entryhead h2').waitFor();
+ assert.deepEqual(await readingPage.locator('.sense[data-sense-id]').evaluateAll(rows=>rows.map(row=>Number(row.dataset.senseId))),[2,3,4]);
+ assert.ok((await readingPage.locator('[data-empty-senses] summary').innerText()).includes('2 个义项'));
+ assert.ok((await readingPage.locator('[data-sense-id="3"]').innerText()).includes('例文だけを表示する。'));
+ assert.equal(await readingPage.locator('[data-sense-id="3"] [data-original-gloss]').count(),0);
+ const requestCount=readingRequests.length;
+ for(const [status,count] of [['reference',14],['candidate',13]]){
+  const group=readingPage.locator(`[data-japanese-group="${status}"]`);
+  assert.equal(await group.getAttribute('open'),null);
+  assert.ok((await group.locator('summary').first().innerText()).includes(`（${count} 条）`));
+  await group.locator('summary').first().click();
+  assert.equal(await group.locator('[data-japanese-reference]').count(),12);
+  await group.getByRole('button',{name:`显示其余 ${count-12} 条来源`,exact:true}).click();
+  assert.equal(await group.locator('[data-japanese-reference]').count(),count);
+  await group.getByRole('button',{name:'收起其余来源',exact:true}).click();
+  assert.equal(await group.locator('[data-japanese-reference]').count(),12);
+ }
+ await readingPage.getByRole('button',{name:'英文',exact:true}).click();
+ assert.deepEqual(await readingPage.locator('.sense[data-sense-id]').evaluateAll(rows=>rows.map(row=>Number(row.dataset.senseId))),[2,3]);
+ assert.ok((await readingPage.locator('[data-empty-senses] summary').innerText()).includes('3 个义项'));
+ await readingPage.getByRole('button',{name:'日文优先',exact:true}).click();
+ assert.equal(await readingPage.locator('[data-japanese-group="reference"]').getAttribute('open'),null);
+ assert.equal(readingRequests.length,requestCount,'reading controls must not request catalog data again');
+ checks.empty_senses_and_standalone_examples=true;checks.source_groups_expand_all_without_requests=true;
  assert.deepEqual(errors,[]);
  const report={scope:'Actual Chromium against the built UI with a local API fixture; no production learning records.',checks,mobileScrolls,pageErrors:errors};
  writeFileSync(output,JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify(report,null,2));

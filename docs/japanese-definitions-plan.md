@@ -56,3 +56,26 @@ See the [release record](japanese-definitions-release.md),
 [production verification](../validation/v1.9.0-japanese-live.json). Historical
 local-build evidence, final CI artifacts and exact deployed versions are
 recorded separately.
+
+## Accepted follow-up releases
+
+The user authorized sequential development, validation and deployment through
+V1.9.3 on 2026-12-09 (Asia/Tokyo). Each version completes its existing release
+gates before the next version is published.
+
+| Version | Deliverable | Validation focus |
+| --- | --- | --- |
+| V1.9.1 | Readable-sense filtering, consolidated empty records, complete in-place expansion in both learning consumers, counted and collapsible Japanese source groups | Original IDs and lesson scope; example-only senses; language changes; no additional catalog requests while expanding |
+| V1.9.2 | Extend the existing review queue with explicit word/N1 priorities, fingerprinted batch tracking, side-by-side review reports and a fixed evaluation set | Deterministic order; stale targets/sources require recheck; escaping; correct/incorrect/missed/ambiguous metrics with honest label provenance |
+| V1.9.3 | Publish an initial bounded batch of priority N1 original explanations, examples, Chinese learning notes and usage guidance | Actual target senses and pairs; originality and clear AI-assisted/unreviewed status; independent content checks; full catalog and consumer verification |
+
+V1.9.1 keeps the main dictionary's complete readable-sense list. The learning
+consumers initially show ten readable senses and twelve records per source
+group, then expose the remaining records without fetching more data. Empty
+public-language records remain in the underlying catalog with their original
+IDs, and senses with standalone Japanese examples remain readable.
+
+The fixed evaluation set in V1.9.2 will distinguish synthetic contract tests,
+AI-assisted assessments and actual human judgments. Tool completion or passing
+regression tests will not be reported as human-verified semantic accuracy.
+Private frozen sample rows and membership links remain outside the repository.
