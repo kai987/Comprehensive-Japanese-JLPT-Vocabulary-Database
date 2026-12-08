@@ -89,3 +89,26 @@ atomic decisions, immutable evidence and escaped comparison reports. The
 false positives and misses, and the full-source CI evaluates the same fixture
 against the complete sealed production candidate.
 Private frozen sample rows and membership links remain outside the repository.
+
+## V1.9.3 implemented content and release gate
+
+The initial bounded registry adds 47 original Japanese explanations and examples
+to the seven retained 構える records. Its 54 learning notes cover 31 entries, with
+52 complete bilingual example pairs and 108 collocations. Every note remains
+AI-assisted and unreviewed; human-reviewed count is zero. No lesson is rewritten
+and no dictionary sense is assigned to a lesson merely because its word was
+selected. The 手数 lesson step-count mapping remains unresolved.
+
+The optional learning file is bound to an exact Japanese project definition,
+actual target sense and allowed spelling/reading pairs. SDK 1.2 uses explicit
+dual opt-in; the local catalog service returns the same advertised capability.
+The main dictionary and both consumers preserve successful dictionary content
+when this optional layer fails. Content, usage and example boundaries are
+documented in [the batch record](japanese-learning-batch-001.md), the exact data
+contract in [the learning guide](japanese-learning.md), and final release status
+in [the V1.9.3 validation record](../validation/v1.9.3-learning.json).
+
+Full-source comparison, original-source and learning audits, fixed evaluation,
+browser behavior, consumer CI and independent online artifact verification
+remain release requirements. Local implementation completion does not by itself
+mean these deployment gates have completed.

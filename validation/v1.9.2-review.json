@@ -2,7 +2,7 @@
   "version": "1.9.2",
   "date": "2026-12-09",
   "timezone": "Asia/Tokyo",
-  "status": "implementation_validated_pending_release_ci",
+  "status": "merged_deployment_in_progress",
   "scope": [
     "Explicit public word priorities before preferred community JLPT level",
     "Deterministic bounded top-k over the complete catalog",
@@ -127,5 +127,62 @@
     "Priority changes selection order only; it does not supply semantic evidence",
     "New human approvals: zero",
     "Real dictionary batch contexts and HTML remain outside Git; only synthetic tests and public IDs/hashes/assessments are versioned"
-  ]
+  ],
+  "release": {
+    "pr": 54,
+    "head": "8943a9f9cb0a8d9398bef241afdb899f701e6198",
+    "merge": "b8b731c70715f302b3263220fde8c4c05f95e31c",
+    "mainPagesRun": 48154957646,
+    "prRuns": {
+      "fullSource": 48149986976,
+      "infrastructure": 48149986835,
+      "catalogPerformance": 48149986946,
+      "web": 48149986858
+    },
+    "allPrGates": "success",
+    "mainDeployment": "in_progress",
+    "onlineVerification": "pending",
+    "productionComparisonArtifact": {
+      "id": 16213310000,
+      "bytes": 8170233,
+      "sha256": "8a13fdebb7135812ce9ab217719e428b214a53de6130071503b4ff111f8e30da"
+    }
+  },
+  "fullSourceCI": {
+    "comparisonEquivalent": true,
+    "scope": "exact rows, schemas and public bytes after independently verified Chinese revisions and candidate-policy changes are reversed; actual evidence retained; additional paging files independently proved against retained legacy rows; Japanese files independently checked against pinned original sources, target pairs and editorial records",
+    "layerCacheScenarios": 3,
+    "exportCacheScenarios": 4,
+    "realEvaluationMatchesLocal": true,
+    "evaluatedCatalog": {
+      "schema": 1,
+      "kind": "catalog",
+      "created": "2026-12-07",
+      "snapshot": "18bcfffb78a3d3d00b2d54280aa9569bceb712dd251e4cf1b0214f03c392df66",
+      "version": "0a03b7e51c3cc37de0b2",
+      "producer": "fcdd649f7f05ef45406539d0089104aa6a4b585f7de4499850332dc43bbc64c7",
+      "inventory_sha256": "af8869f50b1155cd88c837401c81074ee5794d6ede840b62322e08854cda14f6"
+    },
+    "humanGoldCases": 0,
+    "browserChecks": 9,
+    "browser": "153.0.8010.12",
+    "pageErrors": [],
+    "navigationChecks": {
+      "selected_entry_url_and_reload": true,
+      "back_forward_restores_view": true,
+      "filters_and_page_round_trip": true,
+      "same_document_handoff_verified": true,
+      "changed_handoff_rejected": true,
+      "same_document_review_home": true,
+      "mobile_direct_entry_revealed": true,
+      "empty_senses_and_standalone_examples": true,
+      "source_groups_expand_all_without_requests": true
+    },
+    "reportSha256": {
+      "full-build.json": "c75afd739fbb088e3cb7c5f24e365216c7fb61544a1b0a2def5c7fae4fe5d186",
+      "japanese-review-evaluation.json": "18695d7c7236b92522c1a00b6ef3fff4eff725e08ba300518cc8e52e51f4232d",
+      "japanese-definitions.json": "4900f10d9e8bec3def277d39ee6363ae98312fcda135f6626a572c7fbae2a587",
+      "dictionary-navigation.json": "03b4ddeb8943c2d8f9d947aae003f99921f9fe21b9390297011350e91c4bf16d"
+    }
+  }
 }

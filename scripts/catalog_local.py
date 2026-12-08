@@ -2,6 +2,7 @@
 import json,re
 from contextlib import closing, ExitStack
 from collections import defaultdict, OrderedDict
+from copy import deepcopy
 from pathlib import Path
 from threading import RLock
 from http.server import SimpleHTTPRequestHandler
@@ -36,7 +37,7 @@ class Catalog:
         self._kana=None;self._pos=None
         self._pos_members={};self._level_members={}
         self._last_browse=None
-        self._japanese=None;self._japanese_buckets=OrderedDict()
+        self._japanese=None;self._japanese_buckets=OrderedDict();self._japanese_learning=None
         if japanese_catalog is not None:
             try:
                 from . import public_catalog
@@ -53,6 +54,13 @@ class Catalog:
             version=root/manifest['version'];validate_layer(version,manifest)
             sources=json.loads((version/'japanese/sources.json').read_text(encoding='utf-8'))
             self._japanese=(version,manifest,sources)
+            if manifest.get('japaneseLearning')==1:
+                try:from .japanese_learning import FILENAME,validate_layer as validate_learning
+                except ImportError:from japanese_learning import FILENAME,validate_layer as validate_learning
+                validate_learning(version,manifest)
+                notes=defaultdict(list)
+                for row in json.loads((version/FILENAME).read_text(encoding='utf-8')):notes[row['id']].append(row)
+                self._japanese_learning=dict(notes)
     def manifest(self):
         result=dict(mode='local',snapshot=self.metadata['sha256'],created=self.metadata['created'],entries=self.count,sources=['dictionary',*self.paths],credits=CREDITS,license=LICENSE,kanaIndex=True,posIndex=True)
         if self._japanese:result.update({k:v for k,v in self._japanese[1].items() if k.startswith('japanese')})
@@ -67,7 +75,11 @@ class Catalog:
                 while len(self._japanese_buckets)>4:self._japanese_buckets.popitem(last=False)
             self._japanese_buckets.move_to_end(bucket)
             definitions=self._japanese_buckets[bucket].get(eid,[])
-        return dict(japaneseDefinitions=definitions,japaneseSources=sources,japaneseStatus='available' if definitions else 'missing')
+        result=dict(japaneseDefinitions=definitions,japaneseSources=sources,japaneseStatus='available' if definitions else 'missing')
+        if self._japanese_learning is not None:
+            notes=self._japanese_learning.get(eid,[])
+            result.update(japaneseLearningNotes=deepcopy(notes),japaneseLearningStatus='available' if notes else 'missing')
+        return result
     def search(self,q,reading='',limit=60,level='',pos=''):
         key=norm(q or reading); read=norm(reading); limit=max(1,min(100,int(limit)))
         if pos and pos not in POS_GROUPS: raise ValueError('invalid POS')

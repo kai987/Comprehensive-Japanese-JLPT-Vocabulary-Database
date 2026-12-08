@@ -22,6 +22,7 @@ export function preloadStudy(){void loadStudy().catch(()=>{})}
 export function useDictionaryModel(){
  const [meta,setMeta]=useState<Manifest>(),[query,setQuery]=useState(''),[reading,setReading]=useState(''),[level,setLevel]=useState('N1');
  const [hits,setHits]=useState<Hit[]>([]),[entry,setEntry]=useState<Entry>(),[error,setError]=useState(''),[busy,setBusy]=useState(false),[detailBusy,setDetailBusy]=useState(false),[heading,setHeading]=useState('词汇浏览');
+ const [learningBusy,setLearningBusy]=useState(false);
  const [mode,updateMode]=useState<'dictionary'|'review'>('dictionary'),[view,setView]=useState<'browse'|'search'|'ranked'>('browse');
  const [StudyView,setStudyView]=useState<StudyView>(),[studyError,setStudyError]=useState('');
  const [kana,setKana]=useState('あ'),[pos,setPos]=useState(''),[pageInfo,setPageInfo]=useState<BrowsePage>();
@@ -30,6 +31,7 @@ export function useDictionaryModel(){
  const [detailReveal,setDetailReveal]=useState<{isCurrent:()=>boolean}>();
  const requests=useRef(createLatestRequest()),selections=useRef(createLatestRequest());
  const request=useRef(0),selection=useRef(0),resultsRef=useRef<HTMLElement>(null),detailRef=useRef<HTMLElement>(null);
+ const learningRequest=useRef(0);
  const navigation=useRef<ReturnType<typeof createDictionaryNavigation>>(undefined),dictionaryRoute=useRef<DictionaryRoute>(undefined);
  useEffect(()=>applyTheme(theme),[theme]);
  // Load asynchronously without a Suspense reveal delay; hover/focus may start it
@@ -51,6 +53,7 @@ export function useDictionaryModel(){
   return()=>cancelAnimationFrame(frame);
  },[entry,detailReveal,mode]);
  function begin(){
+  ++learningRequest.current;setLearningBusy(false);
   const token=++request.current;++selection.current;selections.current.cancel();const signal=requests.current.start();updateMode('dictionary');setBusy(true);setError('');setIncoming(undefined);setEntry(undefined);setDetailReveal(undefined);setDetailBusy(false);setHits([]);setPageInfo(undefined);return {token,signal};
  }
  function remember(route:DictionaryRoute,action:NavigationAction){
@@ -134,14 +137,25 @@ export function useDictionaryModel(){
    router=createDictionaryNavigation(window,route=>applyRoute(m,route));navigation.current=router;
    applyRoute(m,router.current());
   }).catch(e=>{if(active)setError('词典尚未加载：'+String(e))});
-  return()=>{active=false;router?.dispose();if(navigation.current===router)navigation.current=undefined;++request.current;++selection.current;requests.current.cancel();selections.current.cancel()};
+  return()=>{active=false;router?.dispose();if(navigation.current===router)navigation.current=undefined;++request.current;++selection.current;++learningRequest.current;requests.current.cancel();selections.current.cancel()};
  },[]);
  async function open(id:number){
+  ++learningRequest.current;setLearningBusy(false);
   if(!meta)return;const token=++selection.current;const signal=selections.current.start();setIncoming(undefined);setEntry(undefined);setDetailReveal(undefined);setDetailBusy(true);setError('');
   remember({kind:'entry',id},'push');
   try{const x=await detail(meta,id,signal);if(token===selection.current){setEntry(x);revealDetail(()=>token===selection.current)}}
   catch(e){if(token===selection.current)setError(String(e))}
   finally{if(token===selection.current)setDetailBusy(false)}
+ }
+ async function retryLearning(){
+  if(!meta||!entry||learningBusy)return;
+  const current=entry,ticket=++learningRequest.current;setLearningBusy(true);
+  try{
+   const updated=await detail(meta,current.id);
+   if(ticket===learningRequest.current)setEntry(previous=>previous===current?{...previous,japaneseLearningNotes:updated.japaneseLearningNotes??[],japaneseLearningStatus:updated.japaneseLearningStatus??'unsupported'}:previous);
+  }catch{
+   if(ticket===learningRequest.current)setEntry(previous=>previous===current?{...previous,japaneseLearningNotes:[],japaneseLearningStatus:'error'}:previous);
+  }finally{if(ticket===learningRequest.current)setLearningBusy(false)}
  }
  function applyFilters(l:string,p:string){
   setLevel(l);setPos(p);
@@ -166,6 +180,6 @@ export function useDictionaryModel(){
   else if(meta){navigation.current?.write({kind:'default'});applyRoute(meta,{kind:'default'})}
   else updateMode('dictionary');
  }
- return {meta,query,reading,level,hits,entry,error,busy,detailBusy,heading,mode,view,StudyView,studyError,kana,pos,pageInfo,theme,incoming,resultsRef,detailRef,setQuery,setReading,setLevel,setPos,setTheme,setMode,run,loadBrowse,open,applyFilters,submit,reset};
+ return {meta,query,reading,level,hits,entry,error,busy,detailBusy,learningBusy,retryLearning,heading,mode,view,StudyView,studyError,kana,pos,pageInfo,theme,incoming,resultsRef,detailRef,setQuery,setReading,setLevel,setPos,setTheme,setMode,run,loadBrowse,open,applyFilters,submit,reset};
 }
 export type DictionaryModel=ReturnType<typeof useDictionaryModel>;

@@ -2,14 +2,32 @@ import {useState} from 'react';
 import type {Entry} from './catalog.ts';
 import type {JapaneseDefinition} from './japanese-definitions.ts';
 import {japaneseReviewLabel} from './japanese-definitions.ts';
+import {learningExampleTranslation} from './japanese-learning.ts';
+import type {JapaneseLearningNote} from './japanese-learning.ts';
 
-export function JapaneseText({definition:d,entry}:{definition:JapaneseDefinition;entry:Entry}){
+export function JapaneseText({definition:d,entry,learning}:{definition:JapaneseDefinition;entry:Entry;learning?:JapaneseLearningNote}){
  const source=entry.japaneseSources?.find(s=>s.id===d.source);
- return <div className="japanese-definition" data-japanese-definition data-japanese-status={d.status}>
+ return <div className="japanese-definition" data-japanese-definition data-definition-key={d.key} data-japanese-status={d.status}>
   <p lang="ja" className="ja-definition">{d.text}</p>
   <small>{japaneseReviewLabel(d)}{source&&<> · <a href={source.url} target="_blank" rel="noreferrer">{source.name}</a></>}{d.sourceSense&&d.status!=='supplement'&&' · 来源义项 '+d.sourceSense}</small>
-  {d.examples.slice(0,2).map((text,i)=><div className="example" key={i}><div lang="ja">{text}</div><small>来源例句</small></div>)}
+  {(learning?d.examples:d.examples.slice(0,2)).map((text,i)=>{
+   const translation=learningExampleTranslation(learning,d,i);
+   return <div className="example" key={i}><div lang="ja">{text}</div>{translation&&<p lang="zh" data-learning-example-translation>{translation}</p>}<small>{d.status==='supplement'?'项目原创例句':'来源例句'}{translation&&' · 中文译文为 AI 辅助学习补充，未审校'}</small></div>;
+  })}
  </div>;
+}
+export function JapaneseLearning({note,entry,language}:{note:JapaneseLearningNote;entry:Entry;language:'ja'|'zh'}){
+ const source=entry.japaneseSources?.find(s=>s.id==='jmdict_ja_supplement');
+ return <section className="japanese-learning" data-japanese-learning data-learning-sense={note.sense}>
+  <small>项目原创学习补充 · AI辅助 · 未审校{source&&<> · <a href={source.url} target="_blank" rel="noreferrer">项目署名</a> · <a href={source.licenseUrl} target="_blank" rel="noreferrer">CC BY-SA 4.0</a></>}</small>
+  <p className="zh" lang="zh" data-learning-explanation>{note.explanationZh}</p>
+  {language==='zh'&&note.exampleTranslations.map((example,i)=><div className="example" key={i}><div lang="ja">{example.ja}</div><p lang="zh" data-learning-example-translation>{example.zh}</p><small>项目原创例句 · 中文译文为 AI 辅助学习补充，未审校</small></div>)}
+  <details data-learning-usage><summary>用法、搭配与辨析</summary>
+   <p lang="zh">{note.usageZh}</p>
+   <h4>搭配</h4><ul>{note.collocations.map((pair,i)=><li key={i}><span lang="ja">{pair.ja}</span> · <span lang="zh">{pair.zh}</span></li>)}</ul>
+   <h4>辨析</h4><p lang="zh">{note.distinctionZh}</p>
+  </details>
+ </section>;
 }
 export function JapaneseReferences({entry}:{entry:Entry}){
  const rows=(entry.japaneseDefinitions??[]).filter(d=>d.status==='reference'||d.status==='candidate');

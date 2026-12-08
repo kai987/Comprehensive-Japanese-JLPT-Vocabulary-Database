@@ -10,6 +10,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 from scripts import japanese_layer as ja, public_catalog as pc, production_build as pb
+from scripts import japanese_learning as learning
 from scripts.catalog_local import Catalog
 from tests import test_production_build as production_fixture
 
@@ -43,10 +44,13 @@ class JapaneseProductionIntegrationTests(unittest.TestCase):
         self.source_dir.mkdir()
         sources = patch('scripts.japanese_sources.load_sources', return_value=source_fixture())
         editorial = patch.object(ja, 'load_editorial', return_value=[])
+        learning_registry = patch.object(learning, 'load', return_value=[])
         sources.start()
         editorial.start()
+        learning_registry.start()
         self.addCleanup(sources.stop)
         self.addCleanup(editorial.stop)
+        self.addCleanup(learning_registry.stop)
 
     def test_optional_layer_keeps_every_legacy_public_file_byte(self):
         old, old_inventory = self.fixture.build(1, 'legacy')
@@ -106,10 +110,13 @@ class JapaneseProductionIntegrationTests(unittest.TestCase):
         self.assertNotIn('japaneseDefinitions', legacy.detail(1))
         attached = Catalog(master, japanese_catalog=self.fixture.root / 'local')
         self.assertEqual(attached.manifest()['japaneseIndex'], 1)
+        self.assertNotIn('japaneseLearning', attached.manifest())
         detail = attached.detail(1)
         self.assertEqual(detail['japaneseStatus'], 'available')
         self.assertEqual(detail['japaneseDefinitions'][0]['status'], 'candidate')
         self.assertNotIn('sense', detail['japaneseDefinitions'][0])
+        self.assertNotIn('japaneseLearningNotes', detail)
+        self.assertNotIn('japaneseLearningStatus', detail)
         self.assertEqual(attached.detail(2)['japaneseStatus'], 'missing')
         self.assertEqual(attached.detail(2)['japaneseDefinitions'], [])
         self.assertIsNone(attached.detail(99))

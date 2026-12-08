@@ -106,6 +106,10 @@ def _single(repo,source,tomoshi,work,producer,layer_cache,matching_policy,valida
             from japanese_catalog_audit import audit as audit_japanese_catalog
             if japanese_sources is None:raise ValueError('Japanese source proof required')
             evidence['japanese_verification']=audit_japanese_catalog(output,manifest,inventory['files'],japanese_sources)
+            from japanese_learning_audit import audit as audit_japanese_learning
+            learning=audit_japanese_learning(output,manifest,inventory['files'],
+                registry_path=repo/'scripts'/'japanese-learning.json',editorial_path=repo/'scripts'/'japanese-supplements.json')
+            if learning['file_count']:evidence['japanese_learning_verification']=learning
         if expected_references is not None:
             actual=json.loads((output/manifest['version']/'chinese-references.json').read_text())
             stripped=[{'id':row['id'],'references':[{k:v for k,v in ref.items() if k!='candidate'} for ref in row['references']]} for row in actual]
@@ -263,6 +267,18 @@ def comparison_pair(reference,candidate):
         if japanese_proof is not None:
             proved_extensions.update(japanese_proof['files'])
             for key in ('japaneseIndex','japaneseBucketCount','japaneseEntryCount','japaneseDefinitionCount','japaneseCandidateCount','japaneseSupplementCount','japaneseReviewedCount'):manifest.pop(key,None)
+        learning_proof=result.pop('japanese_learning_verification',None)
+        if learning_proof is not None:
+            expected=version+'/japanese-learning.json'
+            if learning_proof.get('files')!=[expected] or learning_proof.get('file_count')!=1 or expected not in result['public_files']:
+                raise ValueError('Japanese learning comparison proof does not identify its exact optional file')
+            if learning_proof.get('files_sha256')!=evidence_digest({expected:result['public_files'][expected]}):
+                raise ValueError('Japanese learning comparison proof differs from the actual file inventory')
+            counts=learning_proof.get('counts',{})
+            if any(type(manifest.get(key)) is not int for key in ('japaneseLearning','japaneseLearningEntryCount','japaneseLearningNoteCount')) or any(type(counts.get(key)) is not int for key in ('entry','note','reviewed')) or manifest.get('japaneseLearning')!=1 or counts.get('entry')!=manifest.get('japaneseLearningEntryCount') or counts.get('note')!=manifest.get('japaneseLearningNoteCount') or counts.get('reviewed')!=0:
+                raise ValueError('Japanese learning comparison counts differ from the actual manifest')
+            proved_extensions.add(expected)
+            for key in ('japaneseLearning','japaneseLearningEntryCount','japaneseLearningNoteCount'):manifest.pop(key,None)
         result['public_files']={k.removeprefix(version+'/'):v for k,v in result['public_files'].items() if k not in ('manifest.json',version+'/chinese-references.json',version+'/chinese-supplements.json') and k not in proved_extensions}
         for k in ('version','bytes','chineseReferenceCount','chineseReferenceOnlyCount','chineseCandidateCount','chineseSupplementCount','chineseSupplementEntryCount'):manifest.pop(k,None)
         if paging_proof:
@@ -279,13 +295,14 @@ def comparison_pair(reference,candidate):
     matching_extension='chinese_matching' in candidate or 'chinese_matching' in reference
     paging_extension='paging_verification' in candidate or 'paging_verification' in reference
     japanese_extension='japanese_verification' in candidate or 'japanese_verification' in reference
-    left,right=(core(reference),core(candidate)) if extension or candidate_extension or supplement_extension or correction_extension or matching_extension or paging_extension or japanese_extension else (reference_comparison,candidate_comparison)
+    learning_extension='japanese_learning_verification' in candidate or 'japanese_learning_verification' in reference
+    left,right=(core(reference),core(candidate)) if extension or candidate_extension or supplement_extension or correction_extension or matching_extension or paging_extension or japanese_extension or learning_extension else (reference_comparison,candidate_comparison)
     if supplement_extension:
         for k in ('chinese_references','chinese_candidates'):
             if reference_comparison.get(k)!=candidate_comparison.get(k):raise ValueError('existing Chinese data changed: '+k)
     if candidate_extension and reference_comparison.get('chinese_references')!=candidate_comparison.get('chinese_references'):
         raise ValueError('existing reference glosses changed')
-    if correction_extension or matching_extension or paging_extension or japanese_extension:
+    if correction_extension or matching_extension or paging_extension or japanese_extension or learning_extension:
         for key in ('chinese_references','chinese_candidates','chinese_supplements'):
             if key in reference_comparison and reference_comparison[key]!=candidate_comparison.get(key):
                 raise ValueError('unregistered existing Chinese change: '+key)
@@ -298,6 +315,7 @@ def comparison_pair(reference,candidate):
     scope='exact rows, schemas and public bytes after independently verified Chinese revisions and candidate-policy changes are reversed; actual evidence retained' if correction_extension or matching_extension else 'existing entry/index bytes and DB fingerprints unchanged; intentional reference extension independently verified' if extension or candidate_extension or supplement_extension else 'exact full public and DB equality'
     if paging_extension:scope+='; additional paging files independently proved against retained legacy rows'
     if japanese_extension:scope+='; Japanese files independently checked against pinned original sources, target pairs and editorial records'
+    if learning_extension:scope+='; only the independently proved Japanese learning file and three capability fields excluded, with exact committed text, parent definition/target/pair binding and complete example translations verified'
     return left,right,scope
 
 def main():
@@ -342,6 +360,7 @@ def main():
             'chinese_sidecar':reference['chinese_sidecar'],'translation_statuses':reference['translation_statuses'],'note_statuses':reference['note_statuses']}
     report['paging_verification']=candidate.get('paging_verification')
     report['japanese_verification']=candidate.get('japanese_verification')
+    report['japanese_learning_verification']=candidate.get('japanese_learning_verification')
     evidence_file=a.output.with_name(a.output.stem+'-evidence.json')
     evidence_file.write_text(json.dumps({'baseline':reference,'candidate':candidate},ensure_ascii=False,indent=2)+'\n')
     report['actual_and_normalized_evidence']={'file':evidence_file.name,'sha256':hashlib.sha256(evidence_file.read_bytes()).hexdigest()}
