@@ -13,6 +13,7 @@ try:
     from .pos_index import groups_for, entry_groups, write_pos_index
     from .catalog_common import LICENSE,CREDITS,meta,js,example_query,example_rows_many,base_entries,EXPORT_BATCH_ENTRIES
     from .public_tomoshi import open_tomoshi
+    from .chinese_references import collect as collect_references,FILENAME as REFERENCE_FILE
 except ImportError:
     from frequencies import ro, digest
     from chinese import lookup_many as chinese_lookup_many
@@ -21,6 +22,7 @@ except ImportError:
     from pos_index import groups_for, entry_groups, write_pos_index
     from catalog_common import LICENSE,CREDITS,meta,js,example_query,example_rows_many,base_entries,EXPORT_BATCH_ENTRIES
     from public_tomoshi import open_tomoshi
+    from chinese_references import collect as collect_references,FILENAME as REFERENCE_FILE
 
 def export(master,output,examples=None,tomoshi=None):
     """Whitelist-only public derivative; never accepts exams, frequencies or private scores."""
@@ -79,7 +81,9 @@ def _export(master,output,examples=None,tomoshi=None,*,prepared_chinese=None,ind
                 else:
                     z=stack.enter_context(closing(ro(prepared_chinese)))
                 levels=dict(z.execute('SELECT ent_seq,level FROM public_levels')); sources+=['chinese','levels']
-            version=hashlib.sha256(js([md['sha256'],*extra_hashes,'catalog-4-pos']).encode()).hexdigest()[:20]
+            references=collect_references(z) if z is not None else []
+            reference_ids={r['id'] for r in references};reference_only=0
+            version=hashlib.sha256(js([md['sha256'],*extra_hashes,'catalog-5-zh-references' if z is not None else 'catalog-4-pos']).encode()).hexdigest()[:20]
             root=tmp/version; (root/'entries').mkdir(parents=True); (root/'search').mkdir(); (root/'levels').mkdir(); (root/'kana').mkdir()
             future=None
             if index_workers==2:
@@ -101,6 +105,7 @@ def _export(master,output,examples=None,tomoshi=None,*,prepared_chinese=None,ind
                         row['translations']=zz['translations'] if zz else []
                         row['notes']=zz['notes'] if zz else []
                         chinese_count+=bool(row['translations'])
+                        reference_only+=eid in reference_ids and not row['translations']
                     if eid in levels:
                         level=levels[eid];row['levels']=[dict(source='Tomoshi/community',level=level)]
                         level_rows[level].append([eid,(row['forms'] or row['readings'])[0],row['readings'][0]])
@@ -113,6 +118,9 @@ def _export(master,output,examples=None,tomoshi=None,*,prepared_chinese=None,ind
                 covered,kana_counts,pos_counts=write_public_indices(m,root,levels,pos_tags)
             if covered!=count:raise ValueError('kana index does not cover all dictionary entries')
             manifest=dict(posIndex=True,posCounts=pos_counts,kanaIndex=True,kanaCounts=kana_counts,mode='public',snapshot=md['sha256'],created=md['created'],version=version,entries=count,levelCount=len(levels),chineseCount=chinese_count,exampleCount=ex_count,sources=sources,credits={k:CREDITS[k] for k in sources},license=LICENSE,modifications='Restructured into JSON shards; selected languages, aligned example and Chinese senses, filtered unresolved links, indexed form/reading and source POS; no official JLPT data.')
+            if z is not None:
+                (root/REFERENCE_FILE).write_text(js(references),encoding='utf-8')
+                manifest.update(chineseReferenceCount=len(references),chineseReferenceOnlyCount=reference_only)
             (tmp/'manifest.json').write_text(js(manifest),encoding='utf-8')
         (tmp/'chinese.sqlite').unlink(missing_ok=True)
         size=sum(p.stat().st_size for p in tmp.rglob('*') if p.is_file())

@@ -43,6 +43,10 @@ export async function openPublicManifest(base:string):Promise<Manifest>{
  await checked(raw,proof(inv,'manifest.json'));
  const value=parse(raw);
  require(validObject(value)&&value.mode==='public'&&typeof value.version==='string'&&VERSION.test(value.version)&&typeof value.snapshot==='string'&&HASH.test(value.snapshot)&&typeof value.entries==='number'&&Number.isSafeInteger(value.entries)&&value.entries>0&&Array.isArray(value.sources)&&value.sources.every(s=>['dictionary','examples','chinese','levels'].includes(String(s)))&&value.sources.includes('dictionary'),'公开词库 manifest 无效');
+ if('chineseReferenceCount' in value||'chineseReferenceOnlyCount' in value){
+  const n=value.chineseReferenceCount,o=value.chineseReferenceOnlyCount;
+  require(typeof n==='number'&&Number.isSafeInteger(n)&&n>=0&&n<=Number(value.entries)&&typeof o==='number'&&Number.isSafeInteger(o)&&o>=0&&o<=n,'中文参考释义数量无效');
+ }
  const integrityHash=await sha(rawInventory);
  await inventoryCache.get(inventoryKey(base,integrityHash),async()=>inv);
  return {...value,integrityHash} as unknown as Manifest;

@@ -11,9 +11,11 @@ from pathlib import Path
 try:
     from .kana_index import GROUPS, group_for, shard_name
     from .pos_index import POS_KEYS,entry_groups
+    from .chinese_references import FILENAME as REFERENCE_FILE,validate as validate_references
 except ImportError:
     from kana_index import GROUPS, group_for, shard_name
     from pos_index import POS_KEYS,entry_groups
+    from chinese_references import FILENAME as REFERENCE_FILE,validate as validate_references
 
 MIN_COUNTS={'entries':200000,'levelCount':7000,'chineseCount':190000,'exampleCount':25000}
 MAX_AGE_DAYS=31
@@ -51,6 +53,9 @@ def manifest(root,today=None):
     for k,v in MIN_COUNTS.items():
         require(natural(m.get(k)) and m[k]>=v,f'catalog below minimum: {k}')
         if k!='entries': require(m[k]<=m['entries'],f'invalid count: {k}')
+    if 'chineseReferenceCount' in m or 'chineseReferenceOnlyCount' in m:
+        count,only=m.get('chineseReferenceCount'),m.get('chineseReferenceOnlyCount')
+        require(natural(count) and natural(only) and 0<=only<=count<=m['entries'] and m['chineseCount']+only<=m['entries'],'invalid Chinese reference counts')
     require(m.get('kanaIndex') is True,'kana index missing')
     counts=m.get('kanaCounts')
     require(isinstance(counts,dict) and set(counts)==set(GROUPS),'invalid kana groups')
@@ -81,6 +86,7 @@ def file_inventory(root,m,*,workers=1):
     dirs={version,*[f'{version}/{k}' for k in ('entries','search','levels','kana','pos')]}
     kana_files={f'{version}/kana/{shard_name(g)}' for g in GROUPS}
     pos_files={f'{version}/pos/{g}.json' for g in POS_KEYS}
+    reference_files={f'{version}/{REFERENCE_FILE}'} if 'chineseReferenceCount' in m else set()
     for p in sorted(root.rglob('*')):
         rel=p.relative_to(root).as_posix()
         require(not p.is_symlink(),f'symlink not allowed: {rel}')
@@ -88,7 +94,7 @@ def file_inventory(root,m,*,workers=1):
             require(rel in dirs,f'unexpected directory: {rel}');continue
         require(p.is_file(),f'not a regular file: {rel}')
         if rel==INVENTORY:continue
-        allowed=(rel=='manifest.json' or rel in kana_files or rel in pos_files or
+        allowed=(rel=='manifest.json' or rel in kana_files or rel in pos_files or rel in reference_files or
                  re.fullmatch(re.escape(version)+r'/levels/N[1-5]\.json',rel) is not None)
         for directory,limit in [('entries',1024),('search',256)]:
             match=re.fullmatch(re.escape(version)+rf'/{directory}/(0|[1-9][0-9]*)\.json',rel)
@@ -106,16 +112,16 @@ def file_inventory(root,m,*,workers=1):
     else:
         files=dict(hash_chunk(paths))
     total=sum(info['bytes'] for info in files.values())
-    require('manifest.json' in files and (kana_files|pos_files)<=files.keys(),'missing required catalog files')
+    require('manifest.json' in files and (kana_files|pos_files|reference_files)<=files.keys(),'missing required catalog files')
     require(any(k.startswith(version+'/entries/') for k in files),'missing entries')
     require(any(k.startswith(version+'/search/') for k in files),'missing search index')
     require(all(f'{version}/levels/N{i}.json' in files for i in range(1,6)),'missing level index')
     require(total<=MAX_BYTES,'public catalog exceeds size budget')
     return files
 
-def validate_entry_chunk(root,rels):
+def validate_entry_chunk(root,rels,reference_ids=frozenset()):
     """Validate independent entry buckets; return only IDs, POS and counts."""
-    entries={};tagged=chinese=examples=0
+    entries={};tagged=chinese=examples=reference_only=0
     for rel in rels:
         rows=read_json(root/rel);require(isinstance(rows,list),'entry shard must be an array')
         bucket=int(Path(rel).stem)
@@ -127,26 +133,30 @@ def validate_entry_chunk(root,rels):
                 require(isinstance(r.get(k),list),f'missing entry field: {k}')
             entries[eid]=entry_groups(r)
             tagged+=bool(r.get('levels'));chinese+=bool(r.get('translations'));examples+=bool(r.get('examples'))
-    return entries,(tagged,chinese,examples)
+            reference_only+=eid in reference_ids and not r.get('translations')
+    return entries,(tagged,chinese,examples,reference_only)
 
 def validate_rows(root,m,files,*,workers=1):
     workers=checked_workers(workers)
     version=m['version']
+    reference_ids=frozenset(validate_references(read_json(root/version/REFERENCE_FILE))) if 'chineseReferenceCount' in m else frozenset()
+    require(len(reference_ids)==m.get('chineseReferenceCount',0),'Chinese reference count mismatch')
     rels=[rel for rel in files if rel.startswith(version+'/entries/')]
     if workers==2 and len(rels)>=2:
         # A spawned interpreter receives paths only and independently parses
         # each original JSON shard. Never reuse exporter metadata as evidence.
         with ProcessPoolExecutor(max_workers=1,mp_context=multiprocessing.get_context('spawn')) as pool:
-            future=pool.submit(validate_entry_chunk,root,rels[1::2])
-            entries,counts=validate_entry_chunk(root,rels[::2])
+            future=pool.submit(validate_entry_chunk,root,rels[1::2],reference_ids)
+            entries,counts=validate_entry_chunk(root,rels[::2],reference_ids)
             other,other_counts=future.result()
         require(entries.keys().isdisjoint(other.keys()),'invalid/duplicate entry ID')
         entries.update(other);del other
         counts=tuple(a+b for a,b in zip(counts,other_counts))
     else:
-        entries,counts=validate_entry_chunk(root,rels)
+        entries,counts=validate_entry_chunk(root,rels,reference_ids)
     require(len(entries)==m['entries'],'entry count mismatch')
-    require(counts==(m['levelCount'],m['chineseCount'],m['exampleCount']),'entry feature count mismatch')
+    require(counts==(m['levelCount'],m['chineseCount'],m['exampleCount'],m.get('chineseReferenceOnlyCount',0)),'entry feature count mismatch')
+    require(reference_ids<=entries.keys(),'Chinese reference contains unknown entry')
     covered=set();expected={g:[] for g in POS_KEYS}
     for group in GROUPS:
         rows=read_json(root/version/'kana'/shard_name(group))

@@ -59,12 +59,14 @@ export function StudyPanel({meta}:{meta:Manifest}){
  }
  const current=active?.card,e=active?.entry;
  const meanings=e?.translations?.flatMap(t=>t.glosses.map(g=>g.text))??[];
+ const references=e?.chineseReferences?.flatMap(r=>r.glosses)??[];
+ const meaning=meanings.join('；')||(references.length?'参考释义（未匹配义项）：'+references.join('；'):e?.senses.flatMap(s=>s.glosses.map(g=>g.text)).join('；'));
  return <section className="study">
  <div className="studyhead"><div><h2>智能复习 · FSRS-6</h2><p className="muted">学习记录仅保存在当前浏览器，不上传服务器。可导出备份。</p></div><button className="secondary" disabled={busy} onClick={()=>{skipped.current.clear();void next()}}>开始 / 刷新复习</button></div>
  <div className="metrics"><div><small>卡片总数</small><strong>{cards.length}</strong></div><div><small>已到期</small><strong>{queue.length}</strong></div><div><small>复习次数</small><strong>{reviewCount}</strong></div></div>
  {message&&<p role="status" className="info">{message}</p>}
  {active&&current&&<article className="flash"><small>JMdict #{current.entryId} · 已复习 {current.reviews.length} 次</small><h2 lang="ja">{current.form}</h2>
- {active.status==='changed'?<><p>该词条的表记、读音或义项已变化，请核对后再复习。历史不会自动覆盖。</p><p>{current.reading} · {e?.forms.join('・')} · {e?.readings.join('・')}</p><p>{meanings.join('；')||e?.senses.flatMap(s=>s.glosses.map(g=>g.text)).join('；')}</p><button disabled={busy} onClick={()=>void approve()}>确认仍为同一学习词条，保留历史</button></>:active.status==='unavailable'?<p>原表记与读音无法安全绑定到当前词典，保留旧卡片与备份。</p>:reveal?<><p lang="ja">{current.reading}</p><p className="zh">{meanings.join('；')||e?.senses.flatMap(s=>s.glosses.map(g=>g.text)).join('；')}</p><div className="ratings">{preview(current,Date.now()).map(x=><button key={x.grade} disabled={busy} onClick={()=>void rate(x.grade as Grade)}>{grades[x.grade]}<small>{date(x.due)}</small></button>)}</div></>:<button disabled={busy} onClick={()=>setReveal(true)}>显示读音与释义</button>}
+ {active.status==='changed'?<><p>该词条的表记、读音或义项已变化，请核对后再复习。历史不会自动覆盖。</p><p>{current.reading} · {e?.forms.join('・')} · {e?.readings.join('・')}</p><p>{meaning}</p><button disabled={busy} onClick={()=>void approve()}>确认仍为同一学习词条，保留历史</button></>:active.status==='unavailable'?<p>原表记与读音无法安全绑定到当前词典，保留旧卡片与备份。</p>:reveal?<><p lang="ja">{current.reading}</p><p className="zh">{meaning}</p><div className="ratings">{preview(current,Date.now()).map(x=><button key={x.grade} disabled={busy} onClick={()=>void rate(x.grade as Grade)}>{grades[x.grade]}<small>{date(x.due)}</small></button>)}</div></>:<button disabled={busy} onClick={()=>setReveal(true)}>显示读音与释义</button>}
  <button className="secondary" disabled={busy} onClick={()=>{skipped.current.add(current.key);void next()}}>本轮跳过（不记分）</button></article>}
  <div className="backup"><button className="secondary" disabled={busy} onClick={()=>void download()}>导出学习备份</button><label>导入并安全合并<input type="file" accept=".json,application/json" disabled={busy} onChange={ev=>{void restore(ev.target.files?.[0]);ev.target.value=''}}/></label></div>
  <details><summary>已加入的卡片（显示前 100 张）</summary>{cards.slice(0,100).map(c=><p key={c.key}>{c.form}（{c.reading}） · {c.reviews.length} 次复习</p>)}</details>

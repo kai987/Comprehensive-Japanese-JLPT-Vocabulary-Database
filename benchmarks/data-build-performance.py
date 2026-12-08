@@ -4,7 +4,7 @@ All logical SQLite rows, schemas, status summaries and public shard bytes must m
 import argparse, hashlib, json, resource, shutil, statistics, subprocess, sys, time
 from pathlib import Path
 
-BASELINE='81a90dfed9fcadbc422eebbb2ec3755f714e4a99'
+BASELINE='c1f6c83ff3053acc64415ff987298bfb8c009cf2'
 SOURCE_SHA='18bcfffb78a3d3d00b2d54280aa9569bceb712dd251e4cf1b0214f03c392df66'
 EXAMPLES_SHA='0c27a0f4e78d48dc5951664859caf95e7ed8ac51f764497b86305f94e0d89d20'
 ENTRIES=219427
@@ -38,12 +38,37 @@ def single(repo,source,tomoshi,work,producer,layer_cache=None):
     phase={};evidence={}; validation_seconds=0.0
     if (repo/'scripts'/'production_build.py').is_file():
         from scripts import production_build
+        expected_references=None
+        reference_only=None
         def observe(m,x,z):
+            nonlocal expected_references,reference_only
             for name,path in [('master',m),('examples',x),('chinese_sidecar',z)]:
                 with closing(sqlite3.connect(path)) as db:evidence[name]=validate_db(db)
+            # Independently reconstruct the allowed entry-level references
+            # from the verified sidecar, not from the exporter's collector.
+            if (repo/'scripts'/'chinese_references.py').is_file():
+                grouped={}
+                with closing(sqlite3.connect(z)) as db:
+                    for eid,sid,method,no,master_sense,status,raw in db.execute("SELECT l.ent_seq,l.source_id,l.method,t.source_sense,t.master_sense,t.status,t.glosses_json FROM translations t JOIN entry_links l USING(source_id) ORDER BY l.ent_seq,t.source_sense"):
+                        if method!='id_and_form' or eid is None or str(eid)!=sid or master_sense is not None or status not in ('unmatched','ambiguous','restricted_review'):continue
+                        texts=[g['text'] for g in json.loads(raw) if g['text'].strip()]
+                        if texts:grouped.setdefault(eid,[]).append({'sourceSense':no,'status':status,'glosses':texts})
+                    aligned={r[0] for r in db.execute("SELECT DISTINCT l.ent_seq FROM translations t JOIN entry_links l USING(source_id) WHERE t.status='aligned_candidate'")}
+                expected_references=[{'id':eid,'references':refs} for eid,refs in grouped.items()]
+                reference_only=len(grouped.keys()-aligned)
         kwargs={'layer_cache':layer_cache} if layer_cache is not None else {}
         report=production_build.build(source,tomoshi,work,output,producer,workers=2,expected_entries=ENTRIES,inspect_databases=observe,**kwargs)
         inventory=json.loads((output/public_catalog.INVENTORY).read_text())
+        manifest=report['manifest']
+        if expected_references is not None:
+            actual=json.loads((output/manifest['version']/'chinese-references.json').read_text())
+            if actual!=expected_references or manifest['chineseReferenceCount']!=len(actual) or manifest['chineseReferenceOnlyCount']!=reference_only:
+                raise ValueError('Chinese reference source/count mismatch')
+            example=next((r for r in actual if r['id']==1400800),None)
+            if example is None or not any('互；相；共；同' in r['glosses'] for r in example['references']):
+                raise ValueError('expected 相 reference absent')
+            evidence['chinese_references']={'count':len(actual),'reference_only':reference_only,
+                 'sha256':hashlib.sha256(encode(actual)).hexdigest(),'sample':example}
         checks=[]
         for _ in range(3):
             t=time.perf_counter()
@@ -133,14 +158,26 @@ def main():
     for mode,root,producer in [('baseline',a.baseline,a.baseline_producer),('candidate',a.candidate,a.candidate_producer)]:
         results[mode]=invoke(root.resolve(),a.source.resolve(),a.tomoshi.resolve(),(a.work/mode).resolve(),producer)
     reference=results['baseline'].pop('evidence');candidate=results['candidate'].pop('evidence')
-    different=[k for k in reference if reference[k]!=candidate.get(k)]
+    # The only intentional public-format extension in this release is the
+    # separately verified reference sidecar. Existing entry/index bytes and
+    # every logical database fingerprint must still match.
+    def core(e):
+        result=dict(e);manifest=dict(result['public_manifest']);version=manifest['version']
+        result['public_files']={k.removeprefix(version+'/'):v for k,v in result['public_files'].items() if k not in ('manifest.json',version+'/chinese-references.json')}
+        for k in ('version','bytes','chineseReferenceCount','chineseReferenceOnlyCount'):manifest.pop(k,None)
+        result['public_manifest']=manifest
+        result.pop('chinese_references',None)
+        return result
+    extension='chinese_references' not in reference and 'chinese_references' in candidate
+    left,right=(core(reference),core(candidate)) if extension else (reference,candidate)
+    different=[k for k in left.keys()|right.keys() if left.get(k)!=right.get(k)]
     equivalent=not different and results['baseline']['sqlite_source_id']==results['candidate']['sqlite_source_id']
     changes={k:round(100*(results['baseline']['phase_seconds'][k]-results['candidate']['phase_seconds'][k])/results['baseline']['phase_seconds'][k],2)
              for k in results['baseline']['phase_seconds'] if k in results['candidate']['phase_seconds'] and results['baseline']['phase_seconds'][k]>0}
     report={'scope':'one paired full production cold build on the same runner, identical source archives; network and CI deployment excluded; candidate uses actual parallel production entry point',
             'baseline_commit':BASELINE,'source_sha256':SOURCE_SHA,'examples_sha256':EXAMPLES_SHA,
             'python':sys.version,'equivalent':equivalent,'different':different,'runs':results,'reduction_percent':changes,
-            'public_file_count':len(reference['public_files']),'master':reference['master'],'examples':reference['examples'],
+            'public_file_count':len(reference['public_files']),'candidate_public_file_count':len(candidate['public_files']),'reference_extension':candidate.get('chinese_references'),'comparison_scope':'existing entry/index bytes and DB fingerprints unchanged; intentional reference extension independently verified' if extension else 'exact full public and DB equality','master':reference['master'],'examples':reference['examples'],
             'chinese_sidecar':reference['chinese_sidecar'],'translation_statuses':reference['translation_statuses'],'note_statuses':reference['note_statuses']}
     if (a.candidate/'scripts'/'layer_cache.py').is_file() and equivalent:
         layers=(a.work/'layers').resolve()
@@ -152,8 +189,8 @@ def main():
             if scenario=='partial':shutil.rmtree(layers/'examples')
             r=invoke(a.candidate.resolve(),a.source.resolve(),a.tomoshi.resolve(),(a.work/scenario).resolve(),a.candidate_producer,layers)
             observed=r.pop('evidence')
-            if observed!=reference:
-                raise RuntimeError('layer '+scenario+' output differs: '+str([k for k in reference if reference[k]!=observed.get(k)]))
+            if observed!=candidate:
+                raise RuntimeError('layer '+scenario+' output differs: '+str([k for k in candidate.keys()|observed.keys() if candidate.get(k)!=observed.get(k)]))
             if r['layer_reuse']!=expected[scenario]:raise RuntimeError('unexpected cache reuse: '+scenario)
             scenarios[scenario]=r
         report['layer_cache_scenarios']=scenarios

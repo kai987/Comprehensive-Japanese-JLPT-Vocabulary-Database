@@ -1,10 +1,11 @@
 import {createAsyncLru} from './cache.ts';
 import {openPublicManifest,readVerifiedShard} from './public-integrity.ts';
-export type Manifest={mode:'local'|'public';kanaIndex?:boolean;kanaCounts?:Record<string,number>;posIndex?:boolean;posCounts?:Record<string,number>;snapshot:string;created:string;version?:string;integrityHash?:string;entries:number;levelCount?:number;chineseCount?:number;exampleCount?:number;sources:string[];credits:Record<string,string>;license:string;modifications?:string};
+export type Manifest={mode:'local'|'public';kanaIndex?:boolean;kanaCounts?:Record<string,number>;posIndex?:boolean;posCounts?:Record<string,number>;snapshot:string;created:string;version?:string;integrityHash?:string;entries:number;levelCount?:number;chineseCount?:number;chineseReferenceCount?:number;chineseReferenceOnlyCount?:number;exampleCount?:number;sources:string[];credits:Record<string,string>;license:string;modifications?:string};
 export type Hit={id:number;form:string;reading:string;tier?:string;score?:number};
 export type IndexRow=[string,number,string,string,string,string];
 export type Sense={id:number;glosses:{lang:string;text:string;kind:string|null}[];pos:string[];restrictions:{type:string;value:string}[];notes:string[]};
-export type Entry={id:number;forms:string[];readings:string[];pairs?:{form:string;reading:string}[];senses:Sense[];levels?:{source:string;level:string}[];translations?:{master_sense:number;glosses:{text:string}[];review_status:string}[];examples?:{sense:number;source_type:string;source_id:string;ja:string;en:string;target:string}[];notes?:{id:number;source_table:string;source_key:string;locale:string;data:unknown;review_status:string}[];frequencies?:Record<string,{lemma:string;reading:string;pos:string;rank:number;frequency:number;pmw:number}[]>;priority?:{tier:string;score:number;features:unknown};examEvidence?:{word_id:string;lemma:string;session:string;role:string;evidence_class:string;review_status:string;candidates:number}[]};
+export type ChineseReference={sourceSense:number;status:'unmatched'|'ambiguous'|'restricted_review';glosses:string[]};
+export type Entry={chineseReferences?:ChineseReference[];id:number;forms:string[];readings:string[];pairs?:{form:string;reading:string}[];senses:Sense[];levels?:{source:string;level:string}[];translations?:{master_sense:number;glosses:{text:string}[];review_status:string}[];examples?:{sense:number;source_type:string;source_id:string;ja:string;en:string;target:string}[];notes?:{id:number;source_table:string;source_key:string;locale:string;data:unknown;review_status:string}[];frequencies?:Record<string,{lemma:string;reading:string;pos:string;rank:number;frequency:number;pmw:number}[]>;priority?:{tier:string;score:number;features:unknown};examEvidence?:{word_id:string;lemma:string;session:string;role:string;evidence_class:string;review_status:string;candidates:number}[]};
 export function norm(s:string){return s.trim().normalize('NFKC').replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-96))}
 /** SQLite sorts UTF-8 text by Unicode code point, not JavaScript UTF-16 units. */
 function compareKeys(a:string,b:string):number{
@@ -60,6 +61,20 @@ export function setPublicDataBase(base:string){publicDataBase=base}
 function root(m:Manifest){return publicDataBase+m.version+'/'}
 const searchCache=createAsyncLru<SearchShard>(8,{maxWeight:100000,weight:s=>s.rows.length});
 const detailCache=createAsyncLru<Entry[]>(8,{maxWeight:2500,weight:rows=>rows.length});
+const referenceCache=createAsyncLru<Map<number,ChineseReference[]>>(2);
+async function chineseReferences(m:Manifest){
+ const path='chinese-references.json';
+ return referenceCache.get(shardKey(m,path),async()=>{
+  const rows=await shardJson<{id:number;references:ChineseReference[]}[]>(m,path);
+  const refs=new Map<number,ChineseReference[]>();
+  for(const row of rows){
+   if(!Number.isSafeInteger(row.id)||row.id<=0||refs.has(row.id)||!Array.isArray(row.references)||!row.references.length||row.references.some(r=>!Number.isSafeInteger(r.sourceSense)||r.sourceSense<0||!['unmatched','ambiguous','restricted_review'].includes(r.status)||!Array.isArray(r.glosses)||!r.glosses.length||r.glosses.some(g=>typeof g!=='string'||!g.trim())))throw new Error('中文参考释义格式无效');
+   refs.set(row.id,row.references);
+  }
+  if(refs.size!==m.chineseReferenceCount)throw new Error('中文参考释义数量不一致');
+  return refs;
+ });
+}
 const browseCache=createAsyncLru<KanaRow[]>(5,{maxWeight:260000,weight:rows=>rows.length});
 function shardKey(m:Manifest,path:string){return root(m)+path+'|'+(m.integrityHash??'unchecked')}
 function shardJson<T>(m:Manifest,path:string,missing=false){
@@ -90,8 +105,11 @@ export async function search(m:Manifest,q:string,reading:string,level:string,pos
 }
 export async function detail(m:Manifest,id:number,signal?:AbortSignal):Promise<Entry>{
  if(m.mode==='local')return json<Entry>('/api/entry/'+id,false,signal);
- const rows=await detailRows(m,'entries/'+(id%1024)+'.json');const x=rows.find(r=>r.id===id);
- if(!x)throw new Error('当前词典快照没有此词条');return x;
+ const [rows,refs]=await Promise.all([detailRows(m,'entries/'+(id%1024)+'.json'),m.chineseReferenceCount?chineseReferences(m):Promise.resolve(undefined)]);
+ const x=rows.find(r=>r.id===id);
+ if(!x)throw new Error('当前词典快照没有此词条');
+ const found=refs?.get(id);if(found?.length)return {...x,chineseReferences:found};
+ return x;
 }
 export async function ranked(signal?:AbortSignal):Promise<Hit[]>{return json<Hit[]>('/api/ranked',false,signal)}
 
