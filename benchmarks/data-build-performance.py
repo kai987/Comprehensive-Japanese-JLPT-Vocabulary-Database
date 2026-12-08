@@ -6,6 +6,7 @@ import argparse, hashlib, json, resource, shutil, statistics, subprocess, sys, t
 from pathlib import Path
 from chinese_correction_audit import CorrectionAudit,file_info
 from chinese_matching_audit import MatchingAudit,LEGACY,CURRENT
+from historical_context import verified_sources,catalog_context,validation as frozen_validation
 
 BASELINE='a2e4f96befb3c9918cda204f42cfcbfebc776d61'
 SOURCE_SHA='18bcfffb78a3d3d00b2d54280aa9569bceb712dd251e4cf1b0214f03c392df66'
@@ -39,7 +40,17 @@ def candidate_summary(rows):
             'sha256':hashlib.sha256(encode(candidates)).hexdigest(),
             'sample':next((p for eid,i,p in candidates if eid==1400800 and i==0),None)}
 
-def single(repo,source,tomoshi,work,producer,layer_cache=None,matching_policy=CURRENT):
+def single(repo,source,tomoshi,work,producer,layer_cache=None,matching_policy=CURRENT,*,frozen_lock):
+    frozen=verified_sources(source,frozen_lock)
+    if frozen['files']['JMdict_NG.gz']['sha256']!=SOURCE_SHA or frozen['files']['JMdict_e_NG_examp.gz']['sha256']!=EXAMPLES_SHA:
+        raise ValueError('benchmark requires its declared frozen source pair')
+    if file_info(tomoshi)['sha256']!=TOMOSHI_SHA:raise ValueError('unexpected frozen Tomoshi source')
+    sys.path.insert(0,str(repo.resolve()))
+    from scripts import public_catalog
+    with catalog_context(public_catalog,frozen) as validation_options:
+        return _single(repo,source,tomoshi,work,producer,layer_cache,matching_policy,validation_options)
+
+def _single(repo,source,tomoshi,work,producer,layer_cache,matching_policy,validation_options):
     sys.path.insert(0,str(repo.resolve()))
     from scripts import vocab,examples,catalog,public_catalog
     from contextlib import closing
@@ -79,7 +90,7 @@ def single(repo,source,tomoshi,work,producer,layer_cache=None,matching_policy=CU
                     aligned={r[0] for r in db.execute("SELECT DISTINCT l.ent_seq FROM translations t JOIN entry_links l USING(source_id) WHERE t.status='aligned_candidate'")}
                 expected_references=[{'id':eid,'references':refs} for eid,refs in grouped.items()]
                 reference_only=len(grouped.keys()-aligned)
-        kwargs={'layer_cache':layer_cache} if layer_cache is not None else {}
+        kwargs={**validation_options,**({'layer_cache':layer_cache} if layer_cache is not None else {})}
         report=production_build.build(source,tomoshi,work,output,producer,workers=2,expected_entries=ENTRIES,inspect_databases=observe,**kwargs)
         inventory=json.loads((output/public_catalog.INVENTORY).read_text())
         manifest=report['manifest']
@@ -145,7 +156,7 @@ def single(repo,source,tomoshi,work,producer,layer_cache=None,matching_policy=CU
         checks=[]
         for _ in range(3):
             t=time.perf_counter()
-            checked=public_catalog.check(output,producer)
+            checked=public_catalog.check(output,producer,**validation_options)
             if checked!=report['summary']:raise ValueError('cache verification summary mismatch')
             checks.append(round(time.perf_counter()-t,3))
         report['phase_seconds']['cache_check_median']=round(statistics.median(checks),3)
@@ -188,7 +199,7 @@ def single(repo,source,tomoshi,work,producer,layer_cache=None,matching_policy=CU
         catalog.import_translations=original_import;catalog.import_notes=original_notes;catalog.open_tomoshi=original_open
     phase['public_export_including_tomoshi']-=validation_seconds
     phase['public_export_excluding_tomoshi']=phase['public_export_including_tomoshi']-phase['tomoshi_total']
-    seal=measure('seal',public_catalog.seal,output,producer)
+    seal=measure('seal',public_catalog.seal,output,producer,**validation_options)
     phase['cold_build_total']=sum(phase[k] for k in ('master_build','examples_build','public_export_including_tomoshi','seal'))
     for name,path in [('master',master),('examples',example)]:
         with closing(sqlite3.connect(path)) as db:
@@ -203,9 +214,9 @@ def single(repo,source,tomoshi,work,producer,layer_cache=None,matching_policy=CU
             'sqlite_source_id':sqlite3.connect(':memory:').execute('select sqlite_source_id()').fetchone()[0],
             'public_summary':seal,'evidence':evidence}
 
-def invoke(root,source,tomoshi,work,producer,layer_cache=None,retain_public=None,matching_policy=CURRENT):
+def invoke(root,source,tomoshi,work,producer,layer_cache=None,retain_public=None,matching_policy=CURRENT,*,frozen_lock):
     path=work.with_suffix('.result.json')
-    args=[sys.executable,__file__,'--single',str(root),str(source),str(tomoshi),str(work),producer,str(path),matching_policy]
+    args=[sys.executable,__file__,'--single',str(root),str(source),str(tomoshi),str(work),producer,str(path),matching_policy,str(frozen_lock)]
     if layer_cache is not None:args.append(str(layer_cache))
     subprocess.run(args,check=True)
     result=json.loads(path.read_text());path.unlink()
@@ -229,8 +240,8 @@ def comparison_evidence(evidence):
 
 def main():
     if len(sys.argv)>1 and sys.argv[1]=='--single':
-        _,_,root,source,tomoshi,work,producer,out,matching_policy,*cache=sys.argv
-        r=single(Path(root),Path(source),Path(tomoshi),Path(work),producer,Path(cache[0]) if cache else None,matching_policy)
+        _,_,root,source,tomoshi,work,producer,out,matching_policy,frozen_lock,*cache=sys.argv
+        r=single(Path(root),Path(source),Path(tomoshi),Path(work),producer,Path(cache[0]) if cache else None,matching_policy,frozen_lock=Path(frozen_lock))
         Path(out).write_text(json.dumps(r,ensure_ascii=False))
         print('Completed',root,json.dumps(r['phase_seconds']),flush=True)
         return
@@ -238,14 +249,16 @@ def main():
     p.add_argument('--baseline',type=Path,required=True);p.add_argument('--candidate',type=Path,required=True)
     p.add_argument('--source',type=Path,required=True);p.add_argument('--tomoshi',type=Path,required=True)
     p.add_argument('--work',type=Path,required=True);p.add_argument('--output',type=Path,required=True)
-    p.add_argument('--candidate-producer',required=True);p.add_argument('--baseline-producer',required=True);p.add_argument('--retain-candidate',type=Path);a=p.parse_args()
+    p.add_argument('--candidate-producer',required=True);p.add_argument('--baseline-producer',required=True);p.add_argument('--retain-candidate',type=Path)
+    p.add_argument('--frozen-lock',type=Path,required=True,help='explicit exact-input/date lock for this historical comparison');a=p.parse_args()
+    a.frozen_lock=a.frozen_lock.resolve();frozen=verified_sources(a.source,a.frozen_lock)
     a.work.mkdir(parents=True,exist_ok=True)
     for name,expected in [('JMdict_NG.gz',SOURCE_SHA),('JMdict_e_NG_examp.gz',EXAMPLES_SHA)]:
         with (a.source/name).open('rb') as f:
             if hashlib.file_digest(f,'sha256').hexdigest()!=expected:raise ValueError('unexpected frozen source: '+name)
     results={}
     for mode,root,producer in [('baseline',a.baseline,a.baseline_producer),('candidate',a.candidate,a.candidate_producer)]:
-        results[mode]=invoke(root.resolve(),a.source.resolve(),a.tomoshi.resolve(),(a.work/mode).resolve(),producer,retain_public=a.retain_candidate if mode=='candidate' else None,matching_policy=LEGACY if mode=='baseline' else CURRENT)
+        results[mode]=invoke(root.resolve(),a.source.resolve(),a.tomoshi.resolve(),(a.work/mode).resolve(),producer,retain_public=a.retain_candidate if mode=='candidate' else None,matching_policy=LEGACY if mode=='baseline' else CURRENT,frozen_lock=a.frozen_lock)
     reference=results['baseline'].pop('evidence');candidate=results['candidate'].pop('evidence')
     # Preserve actual evidence and independently verified comparison copies.
     # Every unregistered row/schema/file change remains an equivalence failure.
@@ -285,6 +298,7 @@ def main():
     changes={k:round(100*(results['baseline']['phase_seconds'][k]-results['candidate']['phase_seconds'][k])/results['baseline']['phase_seconds'][k],2)
              for k in results['baseline']['phase_seconds'] if k in results['candidate']['phase_seconds'] and results['baseline']['phase_seconds'][k]>0}
     report={'scope':'one paired full production cold build on the same runner, identical source archives; network and CI deployment excluded; candidate uses actual parallel production entry point',
+            'validation_context':{'kind':'historical-regression','created':frozen['created'],'source_lock_sha256':frozen_validation.digest(a.frozen_lock),'sources':frozen['files']},
             'baseline_commit':BASELINE,'source_sha256':SOURCE_SHA,'examples_sha256':EXAMPLES_SHA,
             'python':sys.version,'equivalent':equivalent,'different':different,'runs':results,'reduction_percent':changes,
             'public_file_count':len(reference['public_files']),'candidate_public_file_count':len(candidate['public_files']),'reference_extension':candidate.get('chinese_references'),'candidate_extension':candidate.get('chinese_candidates'),'supplement_extension':candidate.get('chinese_supplements'),'correction_verification':candidate.get('chinese_corrections'),'matching_verification':candidate.get('chinese_matching'),'comparison_scope':'exact rows, schemas and public bytes after independently verified Chinese revisions and candidate-policy changes are reversed; actual evidence retained' if correction_extension or matching_extension else 'existing entry/index bytes and DB fingerprints unchanged; intentional reference extension independently verified' if extension or candidate_extension or supplement_extension else 'exact full public and DB equality','master':reference['master'],'examples':reference['examples'],
@@ -300,7 +314,7 @@ def main():
                   'partial':{'master':True,'examples':False,'chinese':True}}
         for scenario in expected:
             if scenario=='partial':shutil.rmtree(layers/'examples')
-            r=invoke(a.candidate.resolve(),a.source.resolve(),a.tomoshi.resolve(),(a.work/scenario).resolve(),a.candidate_producer,layers)
+            r=invoke(a.candidate.resolve(),a.source.resolve(),a.tomoshi.resolve(),(a.work/scenario).resolve(),a.candidate_producer,layers,frozen_lock=a.frozen_lock)
             observed=r.pop('evidence')
             if observed!=candidate:
                 raise RuntimeError('layer '+scenario+' output differs: '+str([k for k in candidate.keys()|observed.keys() if candidate.get(k)!=observed.get(k)]))

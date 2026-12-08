@@ -12,6 +12,7 @@ export type Binding={snapshot:string;signature:string;at:number;reason:'created'
 export type Review={at:number;grade:Grade};
 export type StudyCard={key:string;entryId:number;form:string;reading:string;createdAt:number;bindings:Binding[];reviews:Review[]};
 export type Backup={format:'jlpt-study';schema:1;engine:string;cards:StudyCard[]};
+export const MAX_BACKUP_CARDS=100000;
 const validHash=(x:unknown)=>typeof x==='string'&&/^[0-9a-f]{64}$/.test(x);
 const validTime=(x:unknown):x is number=>typeof x==='number'&&Number.isSafeInteger(x)&&x>=0&&x<=8.64e15;
 const validText=(x:unknown):x is string=>typeof x==='string'&&x.trim().length>0&&x.length<=1000;
@@ -82,20 +83,35 @@ export function backup(cards:StudyCard[]):Backup{return {format:'jlpt-study',sch
 export function parseBackup(input:unknown):StudyCard[]{
  if(!input||typeof input!=='object')throw new Error('备份格式无效');
  const b=input as Backup;
- if(b.format!=='jlpt-study'||b.schema!==1||b.engine!==ENGINE||!Array.isArray(b.cards)||b.cards.length>100000)throw new Error('不兼容的备份版本或算法');
+ if(b.format!=='jlpt-study'||b.schema!==1||b.engine!==ENGINE||!Array.isArray(b.cards)||b.cards.length>MAX_BACKUP_CARDS)throw new Error('不兼容的备份版本或算法');
  const seen=new Set<string>();
  return b.cards.map(x=>{const c=record(x);if(seen.has(c.key))throw new Error('备份有重复词条');seen.add(c.key);return c});
 }
 function prefix<T>(a:T[],b:T[]){return a.length<=b.length&&a.every((v,i)=>JSON.stringify(v)===JSON.stringify(b[i]))}
+function bindingPrefix(a:Binding[],b:Binding[]){
+ return a.length<=b.length&&a.every((x,i)=>{
+  const y=b[i]!;
+  return x.snapshot===y.snapshot&&x.signature===y.signature&&x.reason===y.reason&&(x.at===y.at||x.reason==='unchanged');
+ });
+}
+function mergedBindings(a:Binding[],b:Binding[],longer:Binding[]){
+ // Equivalent automatic observations retain the earliest real observation.
+ // Pointwise minima of two monotone prefixes remain monotone; manual and
+ // creation times have already been required to agree exactly.
+ return longer.map((binding,i)=>i<a.length&&i<b.length&&binding.reason==='unchanged'
+  ?{...binding,at:Math.min(a[i]!.at,b[i]!.at)}:binding);
+}
 export function mergeCards(existing:StudyCard[],incoming:StudyCard[]):StudyCard[]{
  const out=new Map(existing.map(c=>[c.key,c]));
  for(const b of incoming){
   const a=out.get(b.key);if(!a){out.set(b.key,b);continue}
   if(a.createdAt!==b.createdAt||a.form!==b.form||a.reading!==b.reading)throw new Error('独立创建的同词条发生冲突，保留原库：'+b.form);
-  if(prefix(a.bindings,b.bindings)&&prefix(a.reviews,b.reviews)){
-   if(a.bindings.length!==b.bindings.length||a.reviews.length!==b.reviews.length)out.set(b.key,b);
-  }
-  else if(!(prefix(b.bindings,a.bindings)&&prefix(b.reviews,a.reviews)))throw new Error('复习历史分叉，保留原库：'+b.form);
+  const extendsA=bindingPrefix(a.bindings,b.bindings)&&prefix(a.reviews,b.reviews);
+  const extendsB=bindingPrefix(b.bindings,a.bindings)&&prefix(b.reviews,a.reviews);
+  if(!extendsA&&!extendsB)throw new Error('复习历史分叉，保留原库：'+b.form);
+  const longer=extendsA?b:a;
+  const merged={...longer,bindings:mergedBindings(a.bindings,b.bindings,longer.bindings)};
+  if(JSON.stringify(merged)!==JSON.stringify(a))out.set(b.key,merged);
  }return [...out.values()];
 }
 function req<T>(r:IDBRequest<T>):Promise<T>{return new Promise((resolve,reject)=>{r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})}

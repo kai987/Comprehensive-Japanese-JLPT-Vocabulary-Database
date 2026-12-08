@@ -71,11 +71,11 @@ jobs:
         continue-on-error: true
         with:
           path: ${{ runner.temp }}/public-catalog
-          key: public-catalog-v3-${{ runner.os }}-${{ hashFiles('deployed-catalog-source/requirements.txt','deployed-catalog-source/scripts/*.py','deployed-catalog-source/scripts/*.sh','deployed-catalog-source/scripts/chinese-supplements.json','deployed-catalog-source/scripts/chinese-corrections.json') }}-${{ steps.deployed.outputs.run }}-${{ steps.deployed.outputs.attempt }}
+          key: public-catalog-v3-${{ runner.os }}-${{ hashFiles('deployed-catalog-source/requirements.txt','deployed-catalog-source/requirements*.txt','deployed-catalog-source/requirements*.lock','deployed-catalog-source/pyproject.toml','deployed-catalog-source/uv.lock','deployed-catalog-source/poetry.lock','deployed-catalog-source/scripts/**','!deployed-catalog-source/scripts/**/__pycache__/**','!deployed-catalog-source/scripts/**/*.pyc','!deployed-catalog-source/scripts/**/*.pyo') }}-${{ steps.deployed.outputs.run }}-${{ steps.deployed.outputs.attempt }}
       - name: Verify or recover public catalog artifact
         env:
           GH_TOKEN: ${{ github.token }}
-          PRODUCER: ${{ hashFiles('deployed-catalog-source/requirements.txt','deployed-catalog-source/scripts/*.py','deployed-catalog-source/scripts/*.sh','deployed-catalog-source/scripts/chinese-supplements.json','deployed-catalog-source/scripts/chinese-corrections.json') }}
+          PRODUCER: ${{ hashFiles('deployed-catalog-source/requirements.txt','deployed-catalog-source/requirements*.txt','deployed-catalog-source/requirements*.lock','deployed-catalog-source/pyproject.toml','deployed-catalog-source/uv.lock','deployed-catalog-source/poetry.lock','deployed-catalog-source/scripts/**','!deployed-catalog-source/scripts/**/__pycache__/**','!deployed-catalog-source/scripts/**/*.pyc','!deployed-catalog-source/scripts/**/*.pyo') }}
           DEPLOYED_RUN: ${{ steps.deployed.outputs.run }}
           DEPLOYED_ATTEMPT: ${{ steps.deployed.outputs.attempt }}
         run: |

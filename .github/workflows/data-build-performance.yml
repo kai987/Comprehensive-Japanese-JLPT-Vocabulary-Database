@@ -2,11 +2,12 @@ name: Production dictionary build equivalence
 on:
   pull_request:
     branches: [main]
-    paths: ['scripts/vocab.py','scripts/chinese.py','scripts/chinese_corrections.py','scripts/chinese_audit.py','scripts/chinese_references.py','scripts/chinese_sense_match.py','scripts/chinese_gloss_variants.py','scripts/chinese_supplements.py','scripts/chinese-supplements.json','scripts/chinese-corrections.json','scripts/catalog.py','scripts/catalog_common.py','scripts/catalog_export.py','scripts/public_tomoshi.py','scripts/catalog_local.py','scripts/examples.py','scripts/kana_index.py','scripts/pos_index.py','scripts/json_shards.py','scripts/public_catalog.py','scripts/production_build.py','scripts/layer_cache.py','scripts/prepare_public_inputs.sh','scripts/build_public_catalog.sh','benchmarks/data-build-performance.py','benchmarks/chinese_correction_audit.py','benchmarks/chinese_matching_audit.py','.github/workflows/data-build-performance.yml']
+    paths: ['scripts/**','requirements*.txt','requirements*.lock','pyproject.toml','uv.lock','poetry.lock','ci/frozen*','ci/catalog_transport.py','ci/build_summary.py','benchmarks/data-build-performance.py','benchmarks/chinese_correction_audit.py','benchmarks/chinese_matching_audit.py','.github/workflows/data-build-performance.yml']
   workflow_dispatch:
   workflow_call:
 permissions:
   contents: read
+  actions: read
 concurrency:
   group: data-build-performance-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
@@ -45,11 +46,14 @@ jobs:
           path: ${{ runner.temp }}/vocab/tomoshi.db.zst
           key: tomoshi-v2026-11-16-793d26a8-Linux
       - name: Validate exact full source inputs
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           mkdir -p "$RUNNER_TEMP/build-report"
-          bash scripts/acquire_public_sources.sh "$RUNNER_TEMP/vocab"
-          python scripts/public_sources.py check "$RUNNER_TEMP/vocab/edrdg-pair" > "$RUNNER_TEMP/build-report/source-pair.json"
+          python ci/frozen_artifacts.py sources "$RUNNER_TEMP/vocab"
+          bash scripts/acquire_public_sources.sh --tomoshi-only "$RUNNER_TEMP/vocab"
+          python scripts/public_sources.py check "$RUNNER_TEMP/vocab/edrdg-pair" --frozen-lock ci/frozen-source-pair.json > "$RUNNER_TEMP/build-report/source-pair.json"
           echo '18bcfffb78a3d3d00b2d54280aa9569bceb712dd251e4cf1b0214f03c392df66  '"$RUNNER_TEMP/vocab/edrdg-pair/JMdict_NG.gz" | sha256sum -c -
           echo '0c27a0f4e78d48dc5951664859caf95e7ed8ac51f764497b86305f94e0d89d20  '"$RUNNER_TEMP/vocab/edrdg-pair/JMdict_e_NG_examp.gz" | sha256sum -c -
           echo '793d26a8963bff8b4dc39e83190d6f1608449f25aa5a8b5f9163c44e8c39b684  '"$RUNNER_TEMP/vocab/tomoshi.db.zst" | sha256sum -c -
@@ -57,15 +61,15 @@ jobs:
           lscpu > "$RUNNER_TEMP/build-report/hardware.txt"
       - name: Compare complete old and optimized production builds
         env:
-          PRODUCER: ${{ hashFiles('requirements.txt','scripts/*.py','scripts/*.sh','scripts/chinese-supplements.json','scripts/chinese-corrections.json') }}
-          BASELINE_PRODUCER: ${{ hashFiles('baseline/requirements.txt','baseline/scripts/*.py','baseline/scripts/*.sh','baseline/scripts/chinese-supplements.json','baseline/scripts/chinese-corrections.json') }}
+          PRODUCER: ${{ hashFiles('requirements.txt','requirements*.txt','requirements*.lock','pyproject.toml','uv.lock','poetry.lock','scripts/**','!scripts/**/__pycache__/**','!scripts/**/*.pyc','!scripts/**/*.pyo') }}
+          BASELINE_PRODUCER: ${{ hashFiles('baseline/requirements.txt','baseline/requirements*.txt','baseline/requirements*.lock','baseline/pyproject.toml','baseline/uv.lock','baseline/poetry.lock','baseline/scripts/**','!baseline/scripts/**/__pycache__/**','!baseline/scripts/**/*.pyc','!baseline/scripts/**/*.pyo') }}
         run: |
-          python benchmarks/data-build-performance.py --baseline baseline --candidate . --source "$RUNNER_TEMP/vocab/edrdg-pair" --tomoshi "$RUNNER_TEMP/vocab/tomoshi.db" --work "$RUNNER_TEMP/comparison" --output "$RUNNER_TEMP/build-report/full-build.json" --candidate-producer "$PRODUCER" --baseline-producer "$BASELINE_PRODUCER" --retain-candidate "$RUNNER_TEMP/verified-candidate"
-          cat "$RUNNER_TEMP/build-report/full-build.json" >> "$GITHUB_STEP_SUMMARY"
+          python benchmarks/data-build-performance.py --baseline baseline --candidate . --source "$RUNNER_TEMP/vocab/edrdg-pair" --tomoshi "$RUNNER_TEMP/vocab/tomoshi.db" --work "$RUNNER_TEMP/comparison" --output "$RUNNER_TEMP/build-report/full-build.json" --candidate-producer "$PRODUCER" --baseline-producer "$BASELINE_PRODUCER" --retain-candidate "$RUNNER_TEMP/verified-candidate" --frozen-lock ci/frozen-source-pair.json
+          python ci/build_summary.py "$RUNNER_TEMP/build-report/full-build.json" >> "$GITHUB_STEP_SUMMARY"
       - name: Screen original and revised Chinese glosses
         run: python -m scripts.chinese_audit "$RUNNER_TEMP/vocab/tomoshi.db" "$RUNNER_TEMP/build-report/chinese-source-screening.json"
       - name: Audit missing senses and generate next translation batch
-        run: python -m scripts.chinese_supplements "$RUNNER_TEMP/verified-candidate" "$RUNNER_TEMP/build-report/chinese-translation-queue.json" --level N1 --limit 200
+        run: python -m scripts.chinese_supplements "$RUNNER_TEMP/verified-candidate" "$RUNNER_TEMP/build-report/chinese-translation-queue.json" --level N1 --limit 200 --frozen-lock ci/frozen-source-pair.json
       - uses: actions/setup-node@v4
         with:
           node-version: '24'

@@ -1,0 +1,38 @@
+name: Archive verified regression inputs
+on:
+  push:
+    branches: [main]
+    paths: ['ci/frozen*', 'docs/frozen-regression-data.md', '.github/workflows/archive-regression.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: archive-regression-fixtures
+  cancel-in-progress: false
+jobs:
+  archive:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: requirements.txt
+      - run: python -m pip install --timeout 30 --retries 2 -r requirements.txt
+      - name: Restore original verified raw source pair for first archive
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ runner.temp }}/frozen/edrdg-pair
+          key: edrdg-ng-pair-v1-Linux-47837313105-1
+      - name: Publish missing archive assets and verify exact downloaded copies
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python ci/frozen_artifacts.py publish "$RUNNER_TEMP/frozen"

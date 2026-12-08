@@ -2,7 +2,7 @@ name: Catalog memory and browser performance
 on:
   pull_request:
     branches: [main]
-    paths: ['scripts/catalog.py','scripts/catalog_common.py','scripts/catalog_export.py','scripts/public_tomoshi.py','scripts/catalog_local.py','scripts/json_shards.py','scripts/vocab.py','web/src/**','web/package*.json','benchmarks/catalog-memory.py','benchmarks/sqlite-profile.py','benchmarks/browser-performance.mjs','.github/workflows/catalog-performance.yml']
+    paths: ['ci/frozen*','scripts/catalog.py','scripts/catalog_common.py','scripts/catalog_export.py','scripts/public_tomoshi.py','scripts/catalog_local.py','scripts/json_shards.py','scripts/vocab.py','web/src/**','web/package*.json','benchmarks/catalog-memory.py','benchmarks/sqlite-profile.py','benchmarks/browser-performance.mjs','.github/workflows/catalog-performance.yml']
   workflow_dispatch:
   workflow_call:
 permissions:
@@ -50,12 +50,8 @@ jobs:
         run: |
           set -euo pipefail
           dest="$RUNNER_TEMP/public-catalog"
-          if ! python3 scripts/public_catalog.py check "$dest" "$PRODUCER"; then
-            rm -rf "$dest" "$RUNNER_TEMP/frozen-transfer"
-            gh run download 47893604585 --repo "$GITHUB_REPOSITORY" --name public-catalog-47893604585-1 --dir "$RUNNER_TEMP/frozen-transfer"
-            python3 ci/catalog_transport.py restore "$RUNNER_TEMP/frozen-transfer" "$dest" "$PRODUCER" --allow-legacy
-          fi
-          python3 scripts/public_catalog.py check "$dest" "$PRODUCER" > "$RUNNER_TEMP/frozen-catalog-summary.json"
+          python ci/frozen_artifacts.py catalog "$dest"
+          python3 scripts/public_catalog.py check "$dest" "$PRODUCER" --frozen-lock ci/frozen-browser-catalog.json > "$RUNNER_TEMP/frozen-catalog-summary.json"
           python3 -c 'import json,sys;d=json.load(open(sys.argv[1]));assert d["entries"]==219427 and d["files"]==1351 and d["bytes"]==351643141 and d["version"]=="834854b66761feeff3bc"' "$RUNNER_TEMP/frozen-catalog-summary.json"
           mkdir -p "$RUNNER_TEMP/performance"
       - name: Measure JSON serialization and SQLite build profile

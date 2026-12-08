@@ -92,11 +92,11 @@ def validate_entry(entry,supplements):
         if s is None or not eligible(entry,s) or source_hash(entry['id'],source_of(entry,s))!=row['sourceHash']:
             raise ValueError('supplement target changed, missing or already translated')
 
-def queue(root,limit=200,level=None):
+def queue(root,limit=200,level=None,*,frozen=None):
     if not 1<=limit<=5000 or level not in (None,*LEVELS):raise ValueError('invalid queue selection')
     if __package__:from . import public_catalog as pc
     else:import public_catalog as pc
-    root=Path(root);inv=pc.read_json(root/pc.INVENTORY);pc.check(root,inv['producer'])
+    root=Path(root);inv=pc.read_json(root/pc.INVENTORY);pc.check(root,inv['producer'],frozen=frozen)
     manifest=pc.read_json(root/'manifest.json');version=manifest['version'];base=root/version
     existing=validate(pc.read_json(base/FILENAME)) if (base/FILENAME).is_file() else {}
     refs=pc.read_json(base/'chinese-references.json') if (base/'chinese-references.json').is_file() else []
@@ -125,7 +125,11 @@ def queue(root,limit=200,level=None):
 
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('catalog',type=Path);p.add_argument('output',type=Path)
-    p.add_argument('--level',choices=LEVELS);p.add_argument('--limit',type=int,default=200);a=p.parse_args()
-    report=queue(a.catalog,a.limit,a.level);a.output.write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+    p.add_argument('--level',choices=LEVELS);p.add_argument('--limit',type=int,default=200)
+    p.add_argument('--frozen-lock',type=Path);a=p.parse_args()
+    if __package__:from .frozen_validation import load_lock
+    else:from frozen_validation import load_lock
+    frozen=load_lock(a.frozen_lock) if a.frozen_lock else None
+    report=queue(a.catalog,a.limit,a.level,frozen=frozen);a.output.write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     print(json.dumps({k:v for k,v in report.items() if k!='queue'},ensure_ascii=False,indent=2))
 if __name__=='__main__':main()
