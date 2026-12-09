@@ -143,3 +143,12 @@ N1 可读义项覆盖达到 **5,387 / 5,390（99.9443%）**，
 [验收汇总](validation/sense-examples-n1-20261209.json)和[逐条 AI 复核记录](validation/sense-examples-n1-20261209-review.json)。
 
 正式来源重建、浏览器检查与发布后回读均已通过，详见[N1 发布凭据](validation/sense-examples-n1-20261209-release.json)。
+
+### N2 全量缺口处理（2026-12-09）
+
+逐项处理 N2 的 1,321 个缺例句义项，新增 **1,312 组原创日中例句**，
+覆盖达到 **3,231 / 3,240（99.7222%）**。
+全部 1,737 个 N2 词条至少有一条例句，另有 9 个来源疑点保留缺口及依据。
+新增内容全部完成独立 AI 逐项复核，仍标为未人工审校；原有 2,530 条学习记录保持不变。
+详见[N2 补充记录](docs/sense-example-n2-20261209.md)、[验收汇总](validation/sense-examples-n2-20261209.json)
+和[逐条 AI 复核记录](validation/sense-examples-n2-20261209-review.json)。

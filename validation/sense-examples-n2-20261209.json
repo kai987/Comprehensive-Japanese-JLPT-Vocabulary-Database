@@ -1,0 +1,754 @@
+{
+  "schema": 1,
+  "batch": "sense-examples-n2-20261209",
+  "date": "2026-12-09",
+  "timezone": "Asia/Tokyo",
+  "baseline": {
+    "commit": "be2cd39f7764050a2a9579f42d31cb125c7f8c17",
+    "deployedCatalog": {
+      "version": "5a4b6ac02d1da2daa712",
+      "snapshot": "18bcfffb78a3d3d00b2d54280aa9569bceb712dd251e4cf1b0214f03c392df66",
+      "sourceDate": "2026-12-07",
+      "producer": "a14c5698bbe186cb14e6b6fd94fe5dd1eecdc649de03a98990b4017b2ee154dd",
+      "inventorySha256": "4d7a143c05d7f3e14a63c0294f62fb5952b36837f637e3ade43645991c164bce",
+      "frozenLockSha256": "e9d7a9dac4beb9cc205f965ef41238b0d4bc42e027c3ecd32839f81e607b10b3"
+    }
+  },
+  "content": {
+    "complete": false,
+    "queueAccountedFor": true,
+    "selectedMissingSenses": 1321,
+    "addedNotes": 1312,
+    "addedEntries": 802,
+    "preservedNotes": 2530,
+    "learningEntries": 2301,
+    "learningNotes": 3842,
+    "learningExamplePairs": 3842,
+    "learningCollocations": 3968,
+    "learningBytes": 3403224,
+    "duplicateExamples": {}
+  },
+  "sourceQuestions": [
+    {
+      "id": 1307250,
+      "sense": 2,
+      "targetHash": "e14baab64b9b807f1bf56a2fc21a0232a9b588605528a88fc02e04246be0602f",
+      "forms": [
+        "四捨五入"
+      ],
+      "readings": [
+        "ししゃごにゅう"
+      ],
+      "reason": "源英文为把意见取舍并归结到共同意见。已见四捨五入的宽泛比喻（约略得到结果），但暂未在独立日语出版辞典或可靠语料中确认该特指“意见趋同”用法。不能用数学取整义或一般意见整理替代。",
+      "sources": [
+        "https://imidas.jp/fourchars/detail/X-01-S-12-3-0010.html"
+      ],
+      "status": "source_question_unresolved",
+      "excludedFromDenominator": false
+    },
+    {
+      "id": 1309310,
+      "sense": 2,
+      "targetHash": "bbde1135f99a980bd6ffb92d61caf514516f51b78d24515c00b03347cdaffa91",
+      "forms": [
+        "思いっきり",
+        "思いっ切り"
+      ],
+      "readings": [
+        "おもいっきり"
+      ],
+      "reason": "目标限定读音おもいっきり且词性为名词、释义为决断/死心。日本国语大辞典思切将名词义列为おもいきり，おもいっきり明确列为副词强调形式。暂未确认目标读音可用于这一名词义，不能换成不在目标内的おもいきり。",
+      "sources": [
+        "https://kotobank.jp/word/思切-2017957",
+        "https://www.jlogos.com/d001/704916520.html"
+      ],
+      "status": "source_question_unresolved",
+      "excludedFromDenominator": false
+    },
+    {
+      "id": 1438010,
+      "sense": 2,
+      "targetHash": "32ce8ac274193374d1d828006e53b5aecbea36a61fa827d833fa0be3e9e5d7b1",
+      "forms": [
+        "鉄砲",
+        "鉄炮"
+      ],
+      "readings": [
+        "てっぽう"
+      ],
+      "reason": "源英文特指相扑练习用木柱。日本相扑协会及小学馆辞典把鉄砲解释为击柱训练/突张动作，而木柱称鉄砲柱。暂未确认鉄砲单独指木柱，不能以训练动作或复合词替换目标物件义。",
+      "sources": [
+        "https://www.sumo.or.jp/Entertainment/quiz/134",
+        "https://kotobank.jp/word/鉄砲-176927"
+      ],
+      "status": "source_question_unresolved",
+      "excludedFromDenominator": false
+    },
+    {
+      "id": 1331300,
+      "sense": 2,
+      "targetHash": "be264959bc3c2e770506cfcc0ee699e7cef5759a5158e445733da6abfd6b8af5",
+      "forms": [
+        "周辺"
+      ],
+      "readings": [
+        "しゅうへん"
+      ],
+      "reason": "源义把周辺单独列为计算机外设名词。独立技术来源确认的是完整词周辺装置／周辺機器，未确认周辺单用可指外设；不以复合词中的修饰成分替代独立物件义。",
+      "sources": [
+        "https://www.ny.ics.keio.ac.jp/ipsjts1/3rd-ver/htm/jx0010c8.htm",
+        "https://www.iodata.jp/product/storage/info/base/glossary.htm"
+      ],
+      "status": "source_question_unresolved",
+      "excludedFromDenominator": false
+    },
+    {
+      "id": 1489600,
+      "sense": 2,
+      "targetHash": "829da5bfd6260f103b1ed598e06b5f960eb66dad291633d133e07519115a0e96",
+      "forms": [
+        "表紙"
+      ],
+      "readings": [
+        "ひょうし"
+      ],
+      "reason": "源义项把表紙列为vs/vi，释为登上杂志封面。独立出版辞典中的表紙主要为名词，未确认表紙する这一サ变俚语。表紙になる、表紙を飾る只能证明名词用法，不能据此为目标动词造例句。现有讨论亦明确质疑该动词，但讨论本身不足以最终判定源条目错误。",
+      "sources": [
+        "https://kotobank.jp/word/表紙-613249",
+        "https://japanese.stackexchange.com/questions/57964/does-the-verb-%E8%A1%A8%E7%B4%99%E3%81%99%E3%82%8B-exist"
+      ],
+      "status": "source_question_unresolved",
+      "excludedFromDenominator": false
+    },
+    {
+      "id": 1524630,
+      "sense": 2,
+      "targetHash": "e2933847dca08cb982079ef5f2471b364380ead5859e14ea52d2116315441b08",
+      "forms": [
+        "枚数"
+      ],
+      "readings": [
+        "まいすう"
+      ],
+      "reason": "源释义是影响相扑排名的胜负差。独立来源区分胜负差（胜越、负越的星数）与番付名次的枚数；目前不能确认枚数本身等于胜负差。不可用表示名次、升降几位的句子冒充这一源义项。",
+      "sources": [
+        "https://kotobank.jp/word/枚数-632965",
+        "https://kotobank.jp/word/枚-598357",
+        "https://www.guidoor.jp/katsuragi-city/news/sumo-column-1-yokozuna-banzuke/"
+      ],
+      "status": "source_question_unresolved",
+      "excludedFromDenominator": false
+    },
+    {
+      "id": 1571470,
+      "sense": 2,
+      "targetHash": "cdbafd6a38d4f503dfb9e4c95944bcc47bb324bb184a7cc22349d1ecb3a9b9dd",
+      "forms": [
+        "茹でる",
+        "煠でる"
+      ],
+      "readings": [
+        "ゆでる",
+        "うでる"
+      ],
+      "reason": "源释为用药用蒸汽治疗患处。已见Wiktionary及JMdict衍生站重复该古义，但未取得独立出版辞典的完整支持；茹づ的辞典页仅指向ゆでる。不能用煮食材的常用例句充数，也不把未经核实的疗法写成现实建议。",
+      "sources": [
+        "https://ja.wiktionary.org/wiki/ゆでる",
+        "https://kotobank.jp/word/茹づ-651853",
+        "https://www.jlogos.com/ausp/word.html?id=705421970",
+        "https://www.kanjipedia.jp/kotoba/0003324500"
+      ],
+      "status": "source_question_unresolved",
+      "excludedFromDenominator": false
+    },
+    {
+      "id": 1601420,
+      "sense": 2,
+      "targetHash": "65813430017cc633f7eefcdb4f11a2ad4c0386efdef6656f90bcd7bbe6208f2e",
+      "forms": [
+        "日当たり",
+        "日当り",
+        "陽当り",
+        "陽当たり",
+        "陽あたり",
+        "日当",
+        "日あたり"
+      ],
+      "readings": [
+        "ひあたり"
+      ],
+      "reason": "目标仅有读音ひあたり，释义却是per day。独立出版辞典日当り（ひあたり）只确认日照。通常的一日当たり读いちにちあたり，不能借该复合词的日当たり字串来满足ひあたり的目标读音。",
+      "sources": [
+        "https://kotobank.jp/word/日当り-607636",
+        "https://japanese.stackexchange.com/questions/101907/how-to-count-trains-per-day"
+      ],
+      "status": "source_question_unresolved",
+      "excludedFromDenominator": false
+    },
+    {
+      "id": 1601520,
+      "sense": 4,
+      "targetHash": "6c6781b54a731c9069af30ae1fd126655ac73951296e637f8f111454a5abaf2a",
+      "forms": [
+        "引き受ける",
+        "引受ける",
+        "引きうける",
+        "引受る"
+      ],
+      "readings": [
+        "ひきうける"
+      ],
+      "reason": "源义释为感染疾病。独立出版辞典引受ける未列该义；接受疾病这一处境、代为承担病人的工作、承保疾病风险均不同于感染。检索到的日语用法题资料还把風邪を引き受ける视为误用，但第三方试题页面只作为疑点线索，不当作最终证据。",
+      "sources": [
+        "https://kotobank.jp/word/引受ける-608987",
+        "https://learnwithsubs.uk/en/jlpt/n3/2017-07/"
+      ],
+      "status": "source_question_unresolved",
+      "excludedFromDenominator": false
+    }
+  ],
+  "allNewTargetsWereMeasuredMissing": true,
+  "allNewTargetsHaveOnlyN2Tag": true,
+  "coverage": {
+    "method": "exact-sense-example-coverage-v1",
+    "language": "ja",
+    "scope": "Complete entry details, without a selected spelling/reading pair.",
+    "before": {
+      "all": {
+        "entries": 219427,
+        "structuralSenses": 680123,
+        "readableSenses": 255065,
+        "hiddenSenses": 425058,
+        "entriesWithCoreExamples": 28944,
+        "entriesWithBoundJapaneseExamples": 1499,
+        "entriesWithAnySenseExamples": 29536,
+        "entriesWithBilingualLearningExamples": 1499,
+        "entriesWithMissingReadableExamples": 196256,
+        "readableEntriesWithoutAnyExamples": 189891,
+        "coreExampleSenses": 32477,
+        "boundJapaneseExampleSenses": 2530,
+        "bilingualLearningExampleSenses": 2530,
+        "readableSensesWithExamples": 34974,
+        "readableSensesWithoutExamples": 220091,
+        "readableSensesWithDisplayedExamples": 34974,
+        "readableSensesWithoutDisplayedExamples": 220091,
+        "coreExampleRecords": 35995,
+        "boundJapaneseExampleRecords": 2530,
+        "bilingualLearningExamplePairs": 2530,
+        "unalignedJapaneseExampleRecordsExcluded": 239629,
+        "readableExampleCoveragePercent": 13.7118
+      },
+      "N1": {
+        "entries": 3054,
+        "structuralSenses": 30409,
+        "readableSenses": 5390,
+        "hiddenSenses": 25019,
+        "entriesWithCoreExamples": 2462,
+        "entriesWithBoundJapaneseExamples": 1496,
+        "entriesWithAnySenseExamples": 3054,
+        "entriesWithBilingualLearningExamples": 1496,
+        "entriesWithMissingReadableExamples": 3,
+        "readableEntriesWithoutAnyExamples": 0,
+        "coreExampleSenses": 2890,
+        "boundJapaneseExampleSenses": 2527,
+        "bilingualLearningExampleSenses": 2527,
+        "readableSensesWithExamples": 5387,
+        "readableSensesWithoutExamples": 3,
+        "readableSensesWithDisplayedExamples": 5387,
+        "readableSensesWithoutDisplayedExamples": 3,
+        "coreExampleRecords": 3368,
+        "boundJapaneseExampleRecords": 2527,
+        "bilingualLearningExamplePairs": 2527,
+        "unalignedJapaneseExampleRecordsExcluded": 20213,
+        "readableExampleCoveragePercent": 99.9443
+      },
+      "N2": {
+        "entries": 1737,
+        "structuralSenses": 18215,
+        "readableSenses": 3240,
+        "hiddenSenses": 14975,
+        "entriesWithCoreExamples": 1543,
+        "entriesWithBoundJapaneseExamples": 0,
+        "entriesWithAnySenseExamples": 1543,
+        "entriesWithBilingualLearningExamples": 0,
+        "entriesWithMissingReadableExamples": 807,
+        "readableEntriesWithoutAnyExamples": 194,
+        "coreExampleSenses": 1919,
+        "boundJapaneseExampleSenses": 0,
+        "bilingualLearningExampleSenses": 0,
+        "readableSensesWithExamples": 1919,
+        "readableSensesWithoutExamples": 1321,
+        "readableSensesWithDisplayedExamples": 1919,
+        "readableSensesWithoutDisplayedExamples": 1321,
+        "coreExampleRecords": 2374,
+        "boundJapaneseExampleRecords": 0,
+        "bilingualLearningExamplePairs": 0,
+        "unalignedJapaneseExampleRecordsExcluded": 12571,
+        "readableExampleCoveragePercent": 59.2284
+      },
+      "N3": {
+        "entries": 1648,
+        "structuralSenses": 20578,
+        "readableSenses": 3916,
+        "hiddenSenses": 16662,
+        "entriesWithCoreExamples": 1596,
+        "entriesWithBoundJapaneseExamples": 0,
+        "entriesWithAnySenseExamples": 1596,
+        "entriesWithBilingualLearningExamples": 0,
+        "entriesWithMissingReadableExamples": 789,
+        "readableEntriesWithoutAnyExamples": 52,
+        "coreExampleSenses": 2286,
+        "boundJapaneseExampleSenses": 0,
+        "bilingualLearningExampleSenses": 0,
+        "readableSensesWithExamples": 2286,
+        "readableSensesWithoutExamples": 1630,
+        "readableSensesWithDisplayedExamples": 2286,
+        "readableSensesWithoutDisplayedExamples": 1630,
+        "coreExampleRecords": 2878,
+        "boundJapaneseExampleRecords": 0,
+        "bilingualLearningExamplePairs": 0,
+        "unalignedJapaneseExampleRecordsExcluded": 18730,
+        "readableExampleCoveragePercent": 58.3759
+      },
+      "N4": {
+        "entries": 646,
+        "structuralSenses": 8986,
+        "readableSenses": 1865,
+        "hiddenSenses": 7121,
+        "entriesWithCoreExamples": 635,
+        "entriesWithBoundJapaneseExamples": 0,
+        "entriesWithAnySenseExamples": 635,
+        "entriesWithBilingualLearningExamples": 0,
+        "entriesWithMissingReadableExamples": 335,
+        "readableEntriesWithoutAnyExamples": 11,
+        "coreExampleSenses": 1125,
+        "boundJapaneseExampleSenses": 0,
+        "bilingualLearningExampleSenses": 0,
+        "readableSensesWithExamples": 1125,
+        "readableSensesWithoutExamples": 740,
+        "readableSensesWithDisplayedExamples": 1125,
+        "readableSensesWithoutDisplayedExamples": 740,
+        "coreExampleRecords": 1603,
+        "boundJapaneseExampleRecords": 0,
+        "bilingualLearningExamplePairs": 0,
+        "unalignedJapaneseExampleRecordsExcluded": 9660,
+        "readableExampleCoveragePercent": 60.3217
+      },
+      "N5": {
+        "entries": 692,
+        "structuralSenses": 10884,
+        "readableSenses": 2313,
+        "hiddenSenses": 8571,
+        "entriesWithCoreExamples": 673,
+        "entriesWithBoundJapaneseExamples": 0,
+        "entriesWithAnySenseExamples": 673,
+        "entriesWithBilingualLearningExamples": 0,
+        "entriesWithMissingReadableExamples": 376,
+        "readableEntriesWithoutAnyExamples": 19,
+        "coreExampleSenses": 1375,
+        "boundJapaneseExampleSenses": 0,
+        "bilingualLearningExampleSenses": 0,
+        "readableSensesWithExamples": 1375,
+        "readableSensesWithoutExamples": 938,
+        "readableSensesWithDisplayedExamples": 1375,
+        "readableSensesWithoutDisplayedExamples": 938,
+        "coreExampleRecords": 1942,
+        "boundJapaneseExampleRecords": 0,
+        "bilingualLearningExamplePairs": 0,
+        "unalignedJapaneseExampleRecordsExcluded": 11765,
+        "readableExampleCoveragePercent": 59.4466
+      },
+      "untagged": {
+        "entries": 211650,
+        "structuralSenses": 591051,
+        "readableSenses": 238341,
+        "hiddenSenses": 352710,
+        "entriesWithCoreExamples": 22035,
+        "entriesWithBoundJapaneseExamples": 3,
+        "entriesWithAnySenseExamples": 22035,
+        "entriesWithBilingualLearningExamples": 3,
+        "entriesWithMissingReadableExamples": 193946,
+        "readableEntriesWithoutAnyExamples": 189615,
+        "coreExampleSenses": 22882,
+        "boundJapaneseExampleSenses": 3,
+        "bilingualLearningExampleSenses": 3,
+        "readableSensesWithExamples": 22882,
+        "readableSensesWithoutExamples": 215459,
+        "readableSensesWithDisplayedExamples": 22882,
+        "readableSensesWithoutDisplayedExamples": 215459,
+        "coreExampleRecords": 23830,
+        "boundJapaneseExampleRecords": 3,
+        "bilingualLearningExamplePairs": 3,
+        "unalignedJapaneseExampleRecordsExcluded": 166690,
+        "readableExampleCoveragePercent": 9.6005
+      }
+    },
+    "after": {
+      "all": {
+        "entries": 219427,
+        "structuralSenses": 680123,
+        "readableSenses": 255065,
+        "hiddenSenses": 425058,
+        "entriesWithCoreExamples": 28944,
+        "entriesWithBoundJapaneseExamples": 2301,
+        "entriesWithAnySenseExamples": 29730,
+        "entriesWithBilingualLearningExamples": 2301,
+        "entriesWithMissingReadableExamples": 195458,
+        "readableEntriesWithoutAnyExamples": 189697,
+        "coreExampleSenses": 32477,
+        "boundJapaneseExampleSenses": 3842,
+        "bilingualLearningExampleSenses": 3842,
+        "readableSensesWithExamples": 36286,
+        "readableSensesWithoutExamples": 218779,
+        "readableSensesWithDisplayedExamples": 36286,
+        "readableSensesWithoutDisplayedExamples": 218779,
+        "coreExampleRecords": 35995,
+        "boundJapaneseExampleRecords": 3842,
+        "bilingualLearningExamplePairs": 3842,
+        "unalignedJapaneseExampleRecordsExcluded": 239629,
+        "readableExampleCoveragePercent": 14.2262
+      },
+      "N1": {
+        "entries": 3054,
+        "structuralSenses": 30409,
+        "readableSenses": 5390,
+        "hiddenSenses": 25019,
+        "entriesWithCoreExamples": 2462,
+        "entriesWithBoundJapaneseExamples": 1496,
+        "entriesWithAnySenseExamples": 3054,
+        "entriesWithBilingualLearningExamples": 1496,
+        "entriesWithMissingReadableExamples": 3,
+        "readableEntriesWithoutAnyExamples": 0,
+        "coreExampleSenses": 2890,
+        "boundJapaneseExampleSenses": 2527,
+        "bilingualLearningExampleSenses": 2527,
+        "readableSensesWithExamples": 5387,
+        "readableSensesWithoutExamples": 3,
+        "readableSensesWithDisplayedExamples": 5387,
+        "readableSensesWithoutDisplayedExamples": 3,
+        "coreExampleRecords": 3368,
+        "boundJapaneseExampleRecords": 2527,
+        "bilingualLearningExamplePairs": 2527,
+        "unalignedJapaneseExampleRecordsExcluded": 20213,
+        "readableExampleCoveragePercent": 99.9443
+      },
+      "N2": {
+        "entries": 1737,
+        "structuralSenses": 18215,
+        "readableSenses": 3240,
+        "hiddenSenses": 14975,
+        "entriesWithCoreExamples": 1543,
+        "entriesWithBoundJapaneseExamples": 802,
+        "entriesWithAnySenseExamples": 1737,
+        "entriesWithBilingualLearningExamples": 802,
+        "entriesWithMissingReadableExamples": 9,
+        "readableEntriesWithoutAnyExamples": 0,
+        "coreExampleSenses": 1919,
+        "boundJapaneseExampleSenses": 1312,
+        "bilingualLearningExampleSenses": 1312,
+        "readableSensesWithExamples": 3231,
+        "readableSensesWithoutExamples": 9,
+        "readableSensesWithDisplayedExamples": 3231,
+        "readableSensesWithoutDisplayedExamples": 9,
+        "coreExampleRecords": 2374,
+        "boundJapaneseExampleRecords": 1312,
+        "bilingualLearningExamplePairs": 1312,
+        "unalignedJapaneseExampleRecordsExcluded": 12571,
+        "readableExampleCoveragePercent": 99.7222
+      },
+      "N3": {
+        "entries": 1648,
+        "structuralSenses": 20578,
+        "readableSenses": 3916,
+        "hiddenSenses": 16662,
+        "entriesWithCoreExamples": 1596,
+        "entriesWithBoundJapaneseExamples": 0,
+        "entriesWithAnySenseExamples": 1596,
+        "entriesWithBilingualLearningExamples": 0,
+        "entriesWithMissingReadableExamples": 789,
+        "readableEntriesWithoutAnyExamples": 52,
+        "coreExampleSenses": 2286,
+        "boundJapaneseExampleSenses": 0,
+        "bilingualLearningExampleSenses": 0,
+        "readableSensesWithExamples": 2286,
+        "readableSensesWithoutExamples": 1630,
+        "readableSensesWithDisplayedExamples": 2286,
+        "readableSensesWithoutDisplayedExamples": 1630,
+        "coreExampleRecords": 2878,
+        "boundJapaneseExampleRecords": 0,
+        "bilingualLearningExamplePairs": 0,
+        "unalignedJapaneseExampleRecordsExcluded": 18730,
+        "readableExampleCoveragePercent": 58.3759
+      },
+      "N4": {
+        "entries": 646,
+        "structuralSenses": 8986,
+        "readableSenses": 1865,
+        "hiddenSenses": 7121,
+        "entriesWithCoreExamples": 635,
+        "entriesWithBoundJapaneseExamples": 0,
+        "entriesWithAnySenseExamples": 635,
+        "entriesWithBilingualLearningExamples": 0,
+        "entriesWithMissingReadableExamples": 335,
+        "readableEntriesWithoutAnyExamples": 11,
+        "coreExampleSenses": 1125,
+        "boundJapaneseExampleSenses": 0,
+        "bilingualLearningExampleSenses": 0,
+        "readableSensesWithExamples": 1125,
+        "readableSensesWithoutExamples": 740,
+        "readableSensesWithDisplayedExamples": 1125,
+        "readableSensesWithoutDisplayedExamples": 740,
+        "coreExampleRecords": 1603,
+        "boundJapaneseExampleRecords": 0,
+        "bilingualLearningExamplePairs": 0,
+        "unalignedJapaneseExampleRecordsExcluded": 9660,
+        "readableExampleCoveragePercent": 60.3217
+      },
+      "N5": {
+        "entries": 692,
+        "structuralSenses": 10884,
+        "readableSenses": 2313,
+        "hiddenSenses": 8571,
+        "entriesWithCoreExamples": 673,
+        "entriesWithBoundJapaneseExamples": 0,
+        "entriesWithAnySenseExamples": 673,
+        "entriesWithBilingualLearningExamples": 0,
+        "entriesWithMissingReadableExamples": 376,
+        "readableEntriesWithoutAnyExamples": 19,
+        "coreExampleSenses": 1375,
+        "boundJapaneseExampleSenses": 0,
+        "bilingualLearningExampleSenses": 0,
+        "readableSensesWithExamples": 1375,
+        "readableSensesWithoutExamples": 938,
+        "readableSensesWithDisplayedExamples": 1375,
+        "readableSensesWithoutDisplayedExamples": 938,
+        "coreExampleRecords": 1942,
+        "boundJapaneseExampleRecords": 0,
+        "bilingualLearningExamplePairs": 0,
+        "unalignedJapaneseExampleRecordsExcluded": 11765,
+        "readableExampleCoveragePercent": 59.4466
+      },
+      "untagged": {
+        "entries": 211650,
+        "structuralSenses": 591051,
+        "readableSenses": 238341,
+        "hiddenSenses": 352710,
+        "entriesWithCoreExamples": 22035,
+        "entriesWithBoundJapaneseExamples": 3,
+        "entriesWithAnySenseExamples": 22035,
+        "entriesWithBilingualLearningExamples": 3,
+        "entriesWithMissingReadableExamples": 193946,
+        "readableEntriesWithoutAnyExamples": 189615,
+        "coreExampleSenses": 22882,
+        "boundJapaneseExampleSenses": 3,
+        "bilingualLearningExampleSenses": 3,
+        "readableSensesWithExamples": 22882,
+        "readableSensesWithoutExamples": 215459,
+        "readableSensesWithDisplayedExamples": 22882,
+        "readableSensesWithoutDisplayedExamples": 215459,
+        "coreExampleRecords": 23830,
+        "boundJapaneseExampleRecords": 3,
+        "bilingualLearningExamplePairs": 3,
+        "unalignedJapaneseExampleRecordsExcluded": 166690,
+        "readableExampleCoveragePercent": 9.6005
+      }
+    }
+  },
+  "review": {
+    "method": "independent_ai_review",
+    "publishedTargets": 1312,
+    "correctedFields": 85,
+    "humanReviewed": 0
+  },
+  "registrySha256": {
+    "japanese-supplements.json": "8def667c22baa855d4ea062a3f8bf8392a65709ac6b3e5480cbb75824b14dddb",
+    "japanese-learning.json": "1468479bf418b3a2f9ccd963baffeeb661311a612e4f7cd355b942e91f2246be"
+  },
+  "localPreview": {
+    "inventorySha256": "5a1544f7d6648d9a0233fa83ddc7fca7f9ac671d87278506475ae9a0cd28c897",
+    "kind": "local-editorial-overlay-not-full-source-build",
+    "producer": "5694730007af16485e15a14acbba8148cdae31f4422681896a6e4e5ba0f23a0c",
+    "summary": {
+      "bytes": 547753580,
+      "created": "2026-12-07",
+      "entries": 219427,
+      "files": 3039,
+      "snapshot": "18bcfffb78a3d3d00b2d54280aa9569bceb712dd251e4cf1b0214f03c392df66",
+      "version": "bfe4744896c9f1c17959"
+    },
+    "unchangedCoreShards": 1024
+  },
+  "productionSdkAndUiSelectors": {
+    "scope": "Production SDK and actual UI sense/translation selectors against the sealed local catalog; not a browser rendering test.",
+    "sdkVersion": "1.2.0",
+    "catalogVersion": "bfe4744896c9f1c17959",
+    "manifestSha256": "be55ba0ec39858012b85409598d75c7d8869f814a10423341d7b14503277bc25",
+    "inventorySha256": "5a1544f7d6648d9a0233fa83ddc7fca7f9ac671d87278506475ae9a0cd28c897",
+    "registrySha256": "1468479bf418b3a2f9ccd963baffeeb661311a612e4f7cd355b942e91f2246be",
+    "parentEditorialRegistrySha256": "8def667c22baa855d4ea062a3f8bf8392a65709ac6b3e5480cbb75824b14dddb",
+    "entries": 2301,
+    "notesVerified": 3842,
+    "examplesVerified": 3842,
+    "learningRequests": 1,
+    "uniqueVerifiedFiles": 682,
+    "allExactSenseBindings": true,
+    "humanReviewed": 0
+  },
+  "independentLearningAudit": {
+    "files": [
+      "bfe4744896c9f1c17959/japanese-learning.json"
+    ],
+    "file_count": 1,
+    "bytes": 3403224,
+    "file_sha256": "4595c89af0d8809af5c842b5b27a2bdba13597ed832454b3e7724ade3cfa5496",
+    "files_sha256": "e1fb870e551507f9d8274330ff50bec64afe76a792731fe73187007f2c49ea45",
+    "counts": {
+      "entry": 2301,
+      "note": 3842,
+      "collocation": 3968,
+      "exampleTranslation": 3842,
+      "reviewed": 0
+    },
+    "registry": {
+      "bytes": 4284437,
+      "sha256": "1468479bf418b3a2f9ccd963baffeeb661311a612e4f7cd355b942e91f2246be"
+    },
+    "parent_editorial_registry": {
+      "bytes": 1426180,
+      "sha256": "8def667c22baa855d4ea062a3f8bf8392a65709ac6b3e5480cbb75824b14dddb"
+    },
+    "dependency_file_count": 678,
+    "dependency_files_sha256": "8363b65a764120a864fecc05f6bb7b9980f286da5477f7eee2029ce36ffb0e9a",
+    "project_credit_sha256": "de202fa400c2e67628dab798037aa2ee25b12cdc57dd7754356cf8a60479e568",
+    "definition_bindings_sha256": "fa66c3f56b499597231abe2a42aa6c86178e8f96b725214fe82203aae1c97e56",
+    "scope": "Exact project-authored registry text; independent JMdict target and Japanese editorial fingerprints; actual pair restrictions and complete ordered example translations; AI-assisted, human-reviewed count zero."
+  },
+  "tests": {
+    "python": {
+      "run": 357,
+      "skipped": 2,
+      "passed": 355
+    },
+    "web": {
+      "run": 114,
+      "failed": 0
+    },
+    "build": "passed",
+    "logs": {
+      "n2-python-tests.log": {
+        "sha256": "8299c69066038144fbc2853e93b924ce310a8e131b247157975f13403a173e9f",
+        "passed": true
+      },
+      "n2-web-tests.log": {
+        "sha256": "7e9cf86aa0a27873da301a2d0fdf6140d0dcdfa23015da09f37b8e9b3c981df3",
+        "passed": true
+      },
+      "n2-web-build.log": {
+        "sha256": "a79c204ac9114c74b6616f392f79968c36a75431a5af101ef9ff07661a669024",
+        "passed": true
+      }
+    }
+  },
+  "formalSourceRebuild": {
+    "status": "required_before_merge",
+    "note": "The local overlay is not represented as a full source rebuild. Exact CI and deployment results are recorded in a later release receipt."
+  },
+  "independentRegistryReview": {
+    "baselineCommit": "be2cd39f7764050a2a9579f42d31cb125c7f8c17",
+    "issues": [],
+    "japanese-supplements.json": {
+      "count": 3842,
+      "baselineCount": 2530,
+      "newCount": 1312,
+      "oldRowsExactlyRetained": 2530,
+      "sha256": "8def667c22baa855d4ea062a3f8bf8392a65709ac6b3e5480cbb75824b14dddb",
+      "matchesAssemblyHash": true
+    },
+    "japanese-learning.json": {
+      "count": 3842,
+      "baselineCount": 2530,
+      "newCount": 1312,
+      "oldRowsExactlyRetained": 2530,
+      "sha256": "1468479bf418b3a2f9ccd963baffeeb661311a612e4f7cd355b942e91f2246be",
+      "matchesAssemblyHash": true
+    },
+    "newSenses": 1312,
+    "newEntries": 802,
+    "queueSize": 1321,
+    "sourceQuestionCount": 9,
+    "allNewRowsMapToReviewedDrafts": true,
+    "queueSha256": "769901016ba6d40553424f8e71532bb72d9d6e80b041261e0646cc09c818b262",
+    "baselineCatalogVersion": "5a4b6ac02d1da2daa712",
+    "previewCatalogVersion": "bfe4744896c9f1c17959",
+    "sourceProjectionKeysVerified": 1312,
+    "coreShardsComparedByteForByte": 1024,
+    "duplicateNewJapaneseSentences": [],
+    "duplicateNewChineseTranslations": [],
+    "exactSubstitutionTemplateDuplicates": [],
+    "newSentencesReusingOldSentences": [],
+    "topRepeated14CharacterFragments": [
+      [
+        "事業拡大に必要な資金を得るた",
+        1
+      ],
+      [
+        "資金を得るため新株の募集を行",
+        1
+      ],
+      [
+        "拡大に必要な資金を得るため新",
+        1
+      ],
+      [
+        "必要な資金を得るため新株の募",
+        1
+      ],
+      [
+        "社は事業拡大に必要な資金を得",
+        1
+      ],
+      [
+        "要な資金を得るため新株の募集",
+        1
+      ],
+      [
+        "金を得るため新株の募集を行っ",
+        1
+      ],
+      [
+        "は事業拡大に必要な資金を得る",
+        1
+      ],
+      [
+        "大に必要な資金を得るため新株",
+        1
+      ],
+      [
+        "会社は事業拡大に必要な資金を",
+        1
+      ],
+      [
+        "に必要な資金を得るため新株の",
+        1
+      ],
+      [
+        "な資金を得るため新株の募集を",
+        1
+      ]
+    ],
+    "testedBy": "independent JSON/object/hash comparison; no test suite rerun",
+    "documentationAndValidation": {
+      "coverageMatchesBeforeAndAfterEvidence": true,
+      "unchangedOtherLevelCounters": true,
+      "publishedReviewedKeysMatchExactly": true,
+      "publishedReviewedKeys": 1312,
+      "correctedFieldsVerifiedApplied": 85,
+      "humanReviewed": 0,
+      "readableN2Coverage": "3231/3240 (99.7222%)",
+      "retainedSourceQuestions": 9,
+      "completionClaim": "complete=false; documentation explicitly retains nine gaps",
+      "testLogHashesMatched": true,
+      "formalSourceRebuildStatus": "required_before_merge"
+    }
+  }
+}
