@@ -1,0 +1,329 @@
+{
+  "schema": 1,
+  "reviewMethod": "independent_ai",
+  "humanReviewed": false,
+  "status": "passed",
+  "repository": "/workspace/scratch/45efe437844c/vocab-n345",
+  "comparisonBase": "6a483459e5ddd8ac5d3cf47eb93c16424adf0b07",
+  "reviewedHeadAtStart": "7fe25adf6eb8a8e68cadfddfb7830f5a883de883",
+  "sourceProof": {
+    "lexicon": {
+      "bytes": 275464163,
+      "sha256": "bd00a695ba897a3250965257341e1929ae062dfa2e63b223a05bcc02f22e74a2",
+      "rows": 1027505
+    },
+    "sourceLock": {
+      "bytes": 3889,
+      "sha256": "1a9e8ee1a223a624353094cf8c9a59b09cb236c0f4a67e72862573e199004bb6"
+    },
+    "excerpt": {
+      "bytes": 2682039,
+      "sha256": "1a65065c76d077b147d1de5a020c5843aff6db950e11070fcc9d390ab34a0522"
+    },
+    "excerptRows": 10933,
+    "sourceLinesIndividuallyCompared": 10933,
+    "exactFullSourceReextraction": true,
+    "oldRowsExactlyPreserved": 6593,
+    "addedRows": 4340,
+    "oldLockChangedFields": [
+      "excerptRows",
+      "excerptSha256",
+      "modifications",
+      "scope"
+    ],
+    "licenseFiles": {
+      "licenseText": {
+        "localSource": "full-license-BSD",
+        "bytes": 1523,
+        "sha256": "9980b1824f0d1dac41ea93dc96780c222e5cca3c4d1b5677ac8ab923a8533c3f",
+        "normalizedTextMatchesLock": true
+      },
+      "readme": {
+        "localSource": "full-README.md",
+        "bytes": 903,
+        "sha256": "817105f883a32884de3680d44601ac4eb3ee674843569a13127a1c5ca5ba12df",
+        "normalizedTextMatchesLock": true
+      },
+      "licenseSelection": {
+        "localSource": "full-license-COPYING",
+        "bytes": 230,
+        "sha256": "2694852d16fccf37701a2fb85435a860bd0be9d697e8ff2e35b7d35b50129fe0",
+        "normalizedTextMatchesLock": true
+      }
+    },
+    "canonicalCsvColumns": 33,
+    "mecabLeadingColumns": 4,
+    "unidicFeatureColumns": 29,
+    "matchingFunctionAstUnchanged": [
+      "canonical",
+      "digest",
+      "kana",
+      "morae",
+      "target_projection",
+      "source_record",
+      "compatible",
+      "match_entry",
+      "collect",
+      "write_layer",
+      "validate_capability",
+      "validate_layer"
+    ],
+    "csvFields": [
+      "surface",
+      "left_context_id",
+      "right_context_id",
+      "cost",
+      "pos1",
+      "pos2",
+      "pos3",
+      "pos4",
+      "cType",
+      "cForm",
+      "lForm",
+      "lemma",
+      "orth",
+      "pron",
+      "orthBase",
+      "pronBase",
+      "goshu",
+      "iType",
+      "iForm",
+      "fType",
+      "fForm",
+      "iConType",
+      "fConType",
+      "type",
+      "kana",
+      "kanaBase",
+      "form",
+      "formBase",
+      "aType",
+      "aConType",
+      "aModType",
+      "lid",
+      "lemma_id"
+    ],
+    "keyZeroBasedCsvPositions": {
+      "orthBase": 14,
+      "pronBase": 15,
+      "kanaBase": 25,
+      "aType": 28,
+      "aConType": 29,
+      "aModType": 30,
+      "lid": 31,
+      "lemma_id": 32
+    }
+  },
+  "matchingProof": {
+    "baselineVersion": "e5834d509637995f27ae",
+    "coreEntriesExamined": 219427,
+    "coreBuckets": 1024,
+    "coreBucketsDigest": "711bcb0d3d7fb4f46c4bbba150eab228903a6dd857748de983521f0d6d351d04",
+    "allLevelTargetsCompared": 7777,
+    "newMatchedEntries": 7152,
+    "newPatterns": 10924,
+    "productionEqualsIndependentReconstruction": true,
+    "independentMatchesEqualExpansionArtifact": true,
+    "independentCanonicalRecordsSha256": "71d4eb17e1466981ae78a561fb9c74cbe79c2221caef0fbee78511ea49abcfe5",
+    "oldN1N2TargetsCompared": 4791,
+    "oldN1N2MatchedEntriesCompared": 4442,
+    "oldN1N2FullRecordsUnchanged": true,
+    "coverage": {
+      "N1": {
+        "targets": 3054,
+        "matched": 2864,
+        "patterns": 4156,
+        "missing": 190
+      },
+      "N2": {
+        "targets": 1737,
+        "matched": 1578,
+        "patterns": 2423,
+        "missing": 159
+      },
+      "N3": {
+        "targets": 1648,
+        "matched": 1547,
+        "patterns": 2251,
+        "missing": 101
+      },
+      "N4": {
+        "targets": 646,
+        "matched": 572,
+        "patterns": 973,
+        "missing": 74
+      },
+      "N5": {
+        "targets": 692,
+        "matched": 591,
+        "patterns": 1121,
+        "missing": 101
+      }
+    },
+    "expansionReport": {
+      "bytes": 12281,
+      "sha256": "1408e3419749593e42b58c30b4203b31554199f4d48d1a94e0ece83ad2367c71"
+    }
+  },
+  "findings": [],
+  "limitProof": {
+    "productionRecord10000": "accept",
+    "independentAuditRecord10000": "accept",
+    "productionRecord10001": "invalid Japanese learning record array",
+    "independentAuditRecord10001": "invalid Japanese learning audit record array",
+    "syntheticProbeScope": "Structural count/identity/hash validation only; these records are not represented as real published bindings.",
+    "productionCapability10000": "accept",
+    "productionCapability10001": "inconsistent Japanese learning counts",
+    "productionBytes33554432": "accept",
+    "independentAuditBytes33554432": "accept",
+    "productionBytes33554433": "invalid or oversized Japanese learning input file",
+    "independentAuditBytes33554433": "invalid Japanese learning audit input file: bounded.json",
+    "pitchTarget10000": "accept",
+    "pitchTarget10001": "invalid pitch accent capability",
+    "learningRecordLimit": 10000,
+    "learningByteLimit": 33554432,
+    "pitchTargetLimit": 10000,
+    "pitchByteLimit": 16777216,
+    "residual5000Checks": "Remaining 5000 limits in scripts are review-queue/batch/priority selection limits, not published learning validators; unchanged and unrelated to the total registry."
+  },
+  "ciControlFlowProof": {
+    "kind": "source_and_control_flow_review_not_formal_run_result",
+    "builds": 9,
+    "independentPitchAudits": 8,
+    "independentLearningAudits": 8,
+    "baselineBuilds": 1,
+    "candidateBuilds": 1,
+    "layerCacheScenarios": [
+      "seed",
+      "warm",
+      "partial"
+    ],
+    "exportCacheScenarios": [
+      "seed",
+      "warm",
+      "missing",
+      "corrupt"
+    ],
+    "baselineCommit": "a2e4f96befb3c9918cda204f42cfcbfebc776d61",
+    "benchmarkExactlyUnchangedExceptScopeDescription": true,
+    "workflowExactlyUnchangedExceptCommentsAndNewBrowserGate": true,
+    "timeoutMinutes": 60,
+    "allExistingBrowserCommandsRetained": true,
+    "newBrowserCommandFailsJobThroughSharedStatus": true,
+    "fullSourcePinsAndDatabaseIntegrityChecksRetained": true,
+    "cacheEvidenceComparedAsCompleteObjects": true,
+    "pitchComparisonExcludesOnlyProvedFiles": [
+      "pitch-accent.json",
+      "pitch-accent-sources.json"
+    ],
+    "pitchExcludedCapabilityFieldCount": 4,
+    "learningComparisonExcludesOnlyProvedFiles": [
+      "japanese-learning.json"
+    ],
+    "learningExcludedCapabilityFieldCount": 3,
+    "proofInventoryDigestsAndCountsRequiredBeforeExclusion": true,
+    "unmodifiedPublicationAndCacheFiles": [
+      "scripts/pitch_accent_import.py",
+      "scripts/public_catalog.py",
+      "scripts/catalog_export.py",
+      "scripts/export_cache.py",
+      "scripts/recover_public_catalog.py",
+      ".github/workflows/pages.yml"
+    ],
+    "formalCiStillRequired": true
+  },
+  "implementationNotes": [
+    "All five levels are declared identically by source lock, production target selection and independent reconstruction. No JLPT label remains outside scope; unlabeled entries remain out_of_scope.",
+    "Local Catalog.detail reads scope from the validated source metadata. The changed fixture now checks N3 as missing with source attribution, while the unlabeled/out_of_scope assertion remains.",
+    "Source records retain exact csv text and line identity. Dictionary-form filters, proper-name exclusion, inherited POS, stagk/stagr pair restrictions and v1/v5 class matching are unchanged by AST comparison.",
+    "Mora splitting and source accent arrays remain unchanged; alternative accent nuclei keep source order and duplicate semantic candidates retain their source rows. No new pronunciation or accent inference was introduced.",
+    "The legacy N1/N2 targetHash, pattern order, candidate values and source-row evidence were compared as full objects against the published baseline, not merely counts.",
+    "The learning limit change affects production record/capability validation and independent audit together. All target, definition, content hash and ordered bilingual-example bindings remain byte-for-byte unchanged in code.",
+    "Registry content assembly and formal CI/Pages artifacts are separate acceptance steps. This report does not claim current deployment or new human semantic approval."
+  ],
+  "fileFingerprints": {
+    "scripts/pitch_accent.py": {
+      "bytes": 11431,
+      "sha256": "0a09f3943ba33e1c61807d389365fc8f278aabc9dd7c31b66258c60f93bd0fa8"
+    },
+    "scripts/pitch-accent-source.json": {
+      "bytes": 3889,
+      "sha256": "1a9e8ee1a223a624353094cf8c9a59b09cb236c0f4a67e72862573e199004bb6"
+    },
+    "scripts/pitch-accent-unidic.json": {
+      "bytes": 2682039,
+      "sha256": "1a65065c76d077b147d1de5a020c5843aff6db950e11070fcc9d390ab34a0522"
+    },
+    "scripts/pitch_accent_import.py": {
+      "bytes": 2737,
+      "sha256": "4f2761ff6f9c2a97a3d806309f8ad2ea6b6676c9b21d73ef43c5e462f5da2ac2"
+    },
+    "scripts/japanese_learning.py": {
+      "bytes": 11067,
+      "sha256": "532cc8ea4bd7393c5bc8e1adf9e6ae1f52ba9c29a3a30a3af5e69aa96c1e7c1f"
+    },
+    "scripts/catalog_local.py": {
+      "bytes": 14306,
+      "sha256": "ecbb28dffa35d3a5a4442fadec8c8d75ee251a900ad15fbe907e9427f641d6ae"
+    },
+    "benchmarks/pitch_accent_audit.py": {
+      "bytes": 11477,
+      "sha256": "43e5b147074afd4c56dd64833101448f4d87dd11669b3804796dcc247b8aaa66"
+    },
+    "benchmarks/japanese_learning_audit.py": {
+      "bytes": 18055,
+      "sha256": "1fe625b32b784137f2c0339a17427e9b3df623da9e215293b99ec46bd78fccff"
+    },
+    "benchmarks/data-build-performance.py": {
+      "bytes": 37089,
+      "sha256": "9106b049f739a7bc29b40175cc7d9f0d1fed19d0c43ceacef586b1100cb2e5e7"
+    },
+    ".github/workflows/data-build-performance.yml": {
+      "bytes": 10865,
+      "sha256": "d00c52bb3ffc05e0e17bcd4bf0960e9f42ab62c310385eef6945068a517c8c2e"
+    },
+    "tests/test_pitch_accent.py": {
+      "bytes": 8731,
+      "sha256": "46e9a2dcf72aed085bec5000020c5eb6bea9876aa2221a800a883d4ad0b3f81d"
+    },
+    "tests/test_japanese_learning_integration.py": {
+      "bytes": 15057,
+      "sha256": "98a528dda30cbd563b489162d64ef05ae759f12c5f091e84fb760860f80b5921"
+    },
+    "scripts/public_catalog.py": {
+      "bytes": 19708,
+      "sha256": "c38502c78f1630b999abde8ad0853c7663799a550cf22ecda4eacfc2010075a9"
+    },
+    "scripts/catalog_export.py": {
+      "bytes": 9006,
+      "sha256": "fb827ed551228f684652e5baad6d8c70ff0d52618e77218bc5a5dcb481aaf124"
+    },
+    "scripts/export_cache.py": {
+      "bytes": 13119,
+      "sha256": "8421056168f3e9381cdc83fdeaed6b0f0bb6d6931d448e108a8c87ae5b076e41"
+    },
+    "scripts/recover_public_catalog.py": {
+      "bytes": 5924,
+      "sha256": "674a8f08a71670724a824a0d0195f6dcec3508f7aac8359ba7ce9e4b8408d43f"
+    },
+    ".github/workflows/pages.yml": {
+      "bytes": 16803,
+      "sha256": "331669db68db5784417c52140258f4bddaeafb8fc1036c7aa1a7e0d9185f325b"
+    }
+  },
+  "observedExistingTestEvidence": {
+    "ownFullSuiteRerun": false,
+    "pythonRunLog": {
+      "bytes": 4176,
+      "sha256": "bf1ee8fcdeb43a87d23715dda710dc41da3e5e4782be655391f00076af00628a"
+    },
+    "summary": "Existing log reports 366 tests, OK, 2 skipped; independently executed only the source/reconstruction and targeted boundary probes described above."
+  },
+  "reviewedHeadAtFinish": "7fe25adf6eb8a8e68cadfddfb7830f5a883de883",
+  "reviewedTreeAtFinish": "5240c608f6310b39964589bc518696422e98d861",
+  "limitations": [
+    "Source fidelity and contract correctness do not establish per-sense human phonological review.",
+    "No full production build, network performance claim or deployment verification was performed by this review.",
+    "The review is pinned to file hashes; subsequent substantive changes need a scoped follow-up."
+  ]
+}

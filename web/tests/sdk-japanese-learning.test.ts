@@ -4,7 +4,7 @@ import {SDK_VERSION,hasJapaneseLearning,validateJapaneseLearning,validateJapanes
 import {learningCatalogFixture,learningFixtureEntry,rehashLearning} from './fixtures/japanese-learning.mjs';
 
 test('learning requires double opt-in and legacy/default reads never request it',async()=>{
- assert.equal(SDK_VERSION,'1.3.0');
+ assert.equal(SDK_VERSION,'1.4.0');
  for(const capability of [false,true]){
   const f=await learningCatalogFixture({capability}),s=await f.client.openSnapshot();
   const before=f.calls.length;
@@ -62,7 +62,7 @@ test('a failed parent layer never exposes orphan learning notes or requests the 
 
 test('capability counts and a declared inventory entry are required without hiding Japanese',async()=>{
  assert.equal(hasJapaneseLearning({}),false);
- for(const changes of [{japaneseLearning:2},{japaneseLearningNoteCount:5001},{japaneseLearningEntryCount:3},{japaneseLearningEntryCount:0}]){
+ for(const changes of [{japaneseLearning:2},{japaneseLearningNoteCount:10001},{japaneseLearningEntryCount:3},{japaneseLearningEntryCount:0}]){
   const f=await learningCatalogFixture();Object.assign(f.metadata,changes);f.set('manifest.json',f.metadata);f.seal();
   const result=await (await f.client.openSnapshot()).getEntry(f.entry.id,{japanese:true,learning:true});
   assert.equal(result?.japaneseStatus,'available');assert.equal(result?.japaneseLearningStatus,'error');
@@ -83,6 +83,18 @@ test('flat catalog checks exact schema, sorted unique id/sense pairs, counts and
  for(const patch of [{collocations:[]},{usageZh:' '},{distinctionZh:''},{pairs:[]},{pairs:[...f.notes[0].pairs,...f.notes[0].pairs]},{exampleTranslations:[{ja:'only Japanese'}]},{method:'human'},{reviewStatus:'reviewed'}]){
   await assert.rejects(validateJapaneseLearningCatalog([rehashLearning({...f.notes[0],...patch}),f.notes[1]],f.metadata));
  }
+});
+
+test('learning supports a complete five-level batch above 5000 notes with a finite record budget',async()=>{
+ const f=await learningCatalogFixture();
+ const rows=Array.from({length:5001},(_,i)=>rehashLearning({...f.notes[0],id:100000+i,
+  definitionKey:`jmdict_ja_supplement:${100000+i}:${f.notes[0].sense}`}));
+ const metadata={...f.metadata,entries:5001,japaneseEntryCount:5001,japaneseDefinitionCount:5001,japaneseSupplementCount:5001,
+  japaneseLearningEntryCount:5001,japaneseLearningNoteCount:5001};
+ assert.equal((await validateJapaneseLearningCatalog(rows,metadata)).size,5001);
+ assert.throws(()=>hasJapaneseLearning({...metadata,entries:10001,japaneseEntryCount:10001,
+  japaneseSupplementCount:10001,japaneseLearningEntryCount:10001,japaneseLearningNoteCount:10001}),{code:'schema'});
+ await assert.rejects(validateJapaneseLearningCatalog([...rows,rows[0]],metadata));
 });
 
 test('content hashes cannot override exact parent, target, pair or complete example-column binding',async()=>{

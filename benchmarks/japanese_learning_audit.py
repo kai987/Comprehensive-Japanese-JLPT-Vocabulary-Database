@@ -91,7 +91,7 @@ def pairs(value):
 
 
 def _records(rows):
-    require(isinstance(rows, list) and len(rows) <= 5000, 'invalid Japanese learning audit record array')
+    require(isinstance(rows, list) and len(rows) <= 10000, 'invalid Japanese learning audit record array')
     previous = (0, 0)
     for row in rows:
         require(isinstance(row, dict) and set(row) == FIELDS, 'invalid Japanese learning audit record fields')

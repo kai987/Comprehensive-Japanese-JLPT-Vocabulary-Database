@@ -1,4 +1,4 @@
-"""Source-backed dictionary-form pitch accents for exact N1/N2 spelling pairs.
+"""Source-backed dictionary-form pitch accents for exact N1–N5 spelling pairs.
 
 The input excerpt contains unchanged CSV records from a pinned UniDic lexicon.
 No accent inference, conjugation generation, reading aliases or fuzzy matching.
@@ -23,7 +23,7 @@ DATA = Path(__file__).with_name('pitch-accent-unidic.json')
 LOCK = Path(__file__).with_name('pitch-accent-source.json')
 FILES = ('pitch-accent.json', 'pitch-accent-sources.json')
 FIELDS = ('pitchAccent', 'pitchAccentEntryCount', 'pitchAccentPatternCount', 'pitchAccentTargetCount')
-LEVELS = frozenset(('N1', 'N2'))
+LEVELS = frozenset(('N1', 'N2', 'N3', 'N4', 'N5'))
 MAX_BYTES = 16 * 1024 * 1024
 MAX_ENTRIES = 10000
 SMALL = frozenset('ァィゥェォャュョヮ')
@@ -150,7 +150,7 @@ def read(path):
 def load_source():
     lock = read(LOCK)
     require(lock['id'] == 'unidic-cwj-202512' and lock['version'] == '2025.12'
-            and lock['license'] == 'BSD-3-Clause' and lock['scope'] == ['N1', 'N2'],
+            and lock['license'] == 'BSD-3-Clause' and lock['scope'] == sorted(LEVELS),
             'unsupported pitch accent source lock')
     require(hashlib.sha256(DATA.read_bytes()).hexdigest() == lock['excerptSha256'],
             'UniDic excerpt fingerprint changed')

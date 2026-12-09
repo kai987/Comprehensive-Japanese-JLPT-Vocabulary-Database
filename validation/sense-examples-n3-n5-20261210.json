@@ -1,0 +1,2491 @@
+{
+  "schema": 1,
+  "batch": "sense-examples-n3-n5-20261210",
+  "date": "2026-12-10",
+  "timezone": "Asia/Tokyo",
+  "scope": {
+    "exampleLevels": [
+      "N3",
+      "N4",
+      "N5"
+    ],
+    "pitchLevels": [
+      "N1",
+      "N2",
+      "N3",
+      "N4",
+      "N5"
+    ],
+    "communityJlptLabelsAreNotOfficialSenseLists": true,
+    "exactSenseBindings": true
+  },
+  "baselineCommit": "6a483459e5ddd8ac5d3cf47eb93c16424adf0b07",
+  "queueSha256": "f7c455898047842e9660d4ed796773fde62debfa6257ebc827f33c98e6145266",
+  "selectedN345": 3308,
+  "addedSenses": 3280,
+  "addedN345": 3279,
+  "addedByLevel": {
+    "N3": 1614,
+    "N4": 736,
+    "N5": 929
+  },
+  "confirmedN2YuderuAdded": 1,
+  "affectedEntries": 1495,
+  "pendingByLevel": {
+    "N3": 16,
+    "N4": 4,
+    "N5": 9
+  },
+  "oldNotesRetained": 3842,
+  "totalNotes": 7122,
+  "totalLearningEntries": 3796,
+  "totalCollocations": 7248,
+  "registrySha256": {
+    "japanese-supplements.json": "3d167c7bc86865d428f3f4acd22d4904896215561612da88dbb4547c31ade88c",
+    "japanese-learning.json": "4a9c6a8ae52d3d2e7ff97bfa619a7a01de86d03a1eb78991877b644b3fe9f0f5"
+  },
+  "humanReviewed": 0,
+  "exampleCoverage": {
+    "N1": {
+      "before": {
+        "entries": 3054,
+        "readableSenses": 5390,
+        "readableSensesWithExamples": 5387,
+        "readableSensesWithoutExamples": 3,
+        "readableExampleCoveragePercent": 99.9443,
+        "entriesWithAnySenseExamples": 3054,
+        "readableEntriesWithoutAnyExamples": 0
+      },
+      "after": {
+        "entries": 3054,
+        "readableSenses": 5390,
+        "readableSensesWithExamples": 5387,
+        "readableSensesWithoutExamples": 3,
+        "readableExampleCoveragePercent": 99.9443,
+        "entriesWithAnySenseExamples": 3054,
+        "readableEntriesWithoutAnyExamples": 0
+      }
+    },
+    "N2": {
+      "before": {
+        "entries": 1737,
+        "readableSenses": 3240,
+        "readableSensesWithExamples": 3231,
+        "readableSensesWithoutExamples": 9,
+        "readableExampleCoveragePercent": 99.7222,
+        "entriesWithAnySenseExamples": 1737,
+        "readableEntriesWithoutAnyExamples": 0
+      },
+      "after": {
+        "entries": 1737,
+        "readableSenses": 3240,
+        "readableSensesWithExamples": 3232,
+        "readableSensesWithoutExamples": 8,
+        "readableExampleCoveragePercent": 99.7531,
+        "entriesWithAnySenseExamples": 1737,
+        "readableEntriesWithoutAnyExamples": 0
+      }
+    },
+    "N3": {
+      "before": {
+        "entries": 1648,
+        "readableSenses": 3916,
+        "readableSensesWithExamples": 2286,
+        "readableSensesWithoutExamples": 1630,
+        "readableExampleCoveragePercent": 58.3759,
+        "entriesWithAnySenseExamples": 1596,
+        "readableEntriesWithoutAnyExamples": 52
+      },
+      "after": {
+        "entries": 1648,
+        "readableSenses": 3916,
+        "readableSensesWithExamples": 3900,
+        "readableSensesWithoutExamples": 16,
+        "readableExampleCoveragePercent": 99.5914,
+        "entriesWithAnySenseExamples": 1648,
+        "readableEntriesWithoutAnyExamples": 0
+      }
+    },
+    "N4": {
+      "before": {
+        "entries": 646,
+        "readableSenses": 1865,
+        "readableSensesWithExamples": 1125,
+        "readableSensesWithoutExamples": 740,
+        "readableExampleCoveragePercent": 60.3217,
+        "entriesWithAnySenseExamples": 635,
+        "readableEntriesWithoutAnyExamples": 11
+      },
+      "after": {
+        "entries": 646,
+        "readableSenses": 1865,
+        "readableSensesWithExamples": 1861,
+        "readableSensesWithoutExamples": 4,
+        "readableExampleCoveragePercent": 99.7855,
+        "entriesWithAnySenseExamples": 646,
+        "readableEntriesWithoutAnyExamples": 0
+      }
+    },
+    "N5": {
+      "before": {
+        "entries": 692,
+        "readableSenses": 2313,
+        "readableSensesWithExamples": 1375,
+        "readableSensesWithoutExamples": 938,
+        "readableExampleCoveragePercent": 59.4466,
+        "entriesWithAnySenseExamples": 673,
+        "readableEntriesWithoutAnyExamples": 19
+      },
+      "after": {
+        "entries": 692,
+        "readableSenses": 2313,
+        "readableSensesWithExamples": 2304,
+        "readableSensesWithoutExamples": 9,
+        "readableExampleCoveragePercent": 99.6109,
+        "entriesWithAnySenseExamples": 692,
+        "readableEntriesWithoutAnyExamples": 0
+      }
+    }
+  },
+  "sourceQuestions": [
+    {
+      "id": 1083590,
+      "sense": 2,
+      "levels": [
+        "N5"
+      ],
+      "forms": [],
+      "readings": [
+        "デパート"
+      ],
+      "targetHash": "2345316feb702e8c99afc671980bab1b949d5562cbbd1c607bb15cea4b45e4c6",
+      "sourcePos": [
+        "n"
+      ],
+      "reason": "队列要求デパート作为department部門，但完整大辞泉和日国仅确认百货店/比喻聚集；部門义独立属于デパートメント，不能以较长词替代。需要独立证据说明简称デパート确实可以指组织部门。",
+      "urls": [
+        "https://kotobank.jp/word/でぱーと-3160398",
+        "https://kotobank.jp/word/でぱーとめんと-3221325"
+      ],
+      "status": "source_question_pending"
+    },
+    {
+      "id": 1177800,
+      "sense": 6,
+      "levels": [
+        "N5"
+      ],
+      "forms": [
+        "遠い"
+      ],
+      "readings": [
+        "とおい"
+      ],
+      "targetHash": "9339ede5aa5f7185d8c19ec24c583ba62e1ffefabfa06f6375ae263c60c7777b",
+      "sourcePos": [
+        "adj-i"
+      ],
+      "reason": "源义 nearsighted（近视）且注 as 目が遠い，与完整出版辞典大辞泉的遠視、日国的老眼存在明确方向冲突；不能用远视例句绑定原义项。待源义修订或更充分证据。",
+      "urls": [
+        "https://kotobank.jp/word/遠い-581784",
+        "https://kotobank.jp/word/目が遠い-642670"
+      ],
+      "status": "source_question_pending"
+    },
+    {
+      "id": 1182500,
+      "sense": 2,
+      "levels": [
+        "N3"
+      ],
+      "forms": [
+        "沖",
+        "澳"
+      ],
+      "readings": [
+        "おき"
+      ],
+      "targetHash": "932c915cf2418a703e69a82af7daef7f69429b7a6ee9c071e89b9c7ddd36a487",
+      "sourcePos": [
+        "n"
+      ],
+      "reason": "独立资料可证实「沖」用于冲绳或冲绳本岛的书面省略，但均未给出该简称读作おき的证据。原目标仅允许沖／おき；原稿读音依据仍只有原目标，不能把书面简称证据当成读音匹配证据。因此暂不绑定此例句，保留原义项待查证。",
+      "urls": [
+        "https://www.pref.okinawa.jp/shin-ishigaki/kankyou/jigochosapdf/jigochosasiryou_06siryou-2-1.pdf#page=111",
+        "https://upload.wikimedia.org/wikipedia/commons/3/33/NDL953963_%E6%9B%B8%E7%BF%B0%E6%96%87%E7%B2%BE%E7%BE%A9_%E4%B8%8A%E5%B7%BB_part4.pdf#page=27"
+      ],
+      "status": "source_question_pending"
+    },
+    {
+      "id": 1195430,
+      "sense": 3,
+      "levels": [
+        "N5"
+      ],
+      "forms": [
+        "荷物"
+      ],
+      "readings": [
+        "にもつ"
+      ],
+      "targetHash": "cd389e1e615343760fde8d6073d098a69aa332baab5817ea0d8597738852b1e6",
+      "sourcePos": [
+        "n"
+      ],
+      "reason": "原义payload(of a packet,cell,etc.)；两引擎检索和已打开大学讲义仅取得以荷物比喻数据的说明，未确认独立术语用法；暂待核，不用普通行李义句充数。",
+      "urls": [
+        "https://gunma-u.repo.nii.ac.jp/record/797/files/tcpip.pdf"
+      ],
+      "status": "source_question_pending"
+    },
+    {
+      "id": 1207590,
+      "sense": 8,
+      "levels": [
+        "N5"
+      ],
+      "forms": [
+        "掛かる",
+        "掛る",
+        "懸かる",
+        "懸る"
+      ],
+      "readings": [
+        "かかる"
+      ],
+      "targetHash": "3f8d3869faed6f872ddc126aea5b9cfa8b3cfd82614fd8992fcbbb727e653a7b",
+      "sourcePos": [
+        "v5r",
+        "vi"
+      ],
+      "reason": "队列要求抽象信息/手册内容重叠或涵盖。完整出版词典与国立国语研究所可核实物理覆盖、时间范围及语法修饰关系，但暂未找到与此独立义严格对应的用法；不能把かぶる或物理覆盖义替代。需独立辞典或真实手册语料确认。",
+      "urls": [
+        "https://kotobank.jp/word/掛る-459476",
+        "https://www2.ninjal.ac.jp/verbhandbook/headwords/掛かる・懸かる・架かる・係る.html"
+      ],
+      "status": "source_question_pending"
+    },
+    {
+      "id": 1220240,
+      "sense": 3,
+      "levels": [
+        "N3"
+      ],
+      "forms": [
+        "旗",
+        "幡",
+        "旌"
+      ],
+      "readings": [
+        "はた"
+      ],
+      "targetHash": "4d776dc1127f54155ed5057ba8594058c5da6509694e41549e575c641f28179a",
+      "sourcePos": [
+        "n"
+      ],
+      "reason": "内蒙古行政区划旗在平凡社世界大百科与Britannica完整词条中明确读き；当前目标唯一读音はた，不能挪用き的专门义。需独立证据支持はた也能作这一行政区划名或上游修订。",
+      "urls": [
+        "https://kotobank.jp/word/旗-49803"
+      ],
+      "status": "source_question_pending"
+    },
+    {
+      "id": 1240530,
+      "sense": 17,
+      "levels": [
+        "N3"
+      ],
+      "forms": [
+        "玉",
+        "球",
+        "珠",
+        "弾",
+        "璧"
+      ],
+      "readings": [
+        "たま"
+      ],
+      "targetHash": "ce396554f0bdb0bb8dc0b9a7b85b63e1144f0ecea5356bc710090e94da2db8e8",
+      "sourcePos": [
+        "n-suf"
+      ],
+      "reason": "目标词性仅n-suf，含义珍贵/美丽/优秀；完整大辞泉玉たま只将此含义列为接头词。不能以玉垣/玉藻等接头复合词冒充接尾词。需确认上游词性或独立接尾用例。",
+      "urls": [
+        "https://kotobank.jp/word/玉-53197"
+      ],
+      "status": "source_question_pending"
+    },
+    {
+      "id": 1241750,
+      "sense": 13,
+      "levels": [
+        "N3"
+      ],
+      "forms": [
+        "筋",
+        "条"
+      ],
+      "readings": [
+        "すじ",
+        "スジ"
+      ],
+      "targetHash": "6d4383ca02a0f033aae6cdc55ad3160374bee99d75da7dfb28581275cc5b22ac",
+      "sourcePos": [
+        "n"
+      ],
+      "reason": "原英文ninth vertical line把筋限定为第九纵列；完整大辞泉及日本将棋シリーズ官方指南均定义九条纵列中的每一列，存在明确源释义范围冲突。不能把一般纵列义例句绑定此英文。",
+      "urls": [
+        "https://kotobank.jp/word/筋-186214",
+        "https://www.jti.co.jp/culture/shogi/guide/01/index.html"
+      ],
+      "status": "source_question_pending"
+    },
+    {
+      "id": 1251900,
+      "sense": 5,
+      "levels": [
+        "N3"
+      ],
+      "forms": [
+        "繋ぐ",
+        "繫ぐ"
+      ],
+      "readings": [
+        "つなぐ"
+      ],
+      "targetHash": "e301e75732abdbe34847f08a3abf105855061d517230fa705c8a9c6aa73b23f4",
+      "sourcePos": [
+        "v5g",
+        "vt"
+      ],
+      "reason": "已找到旧书《株式と米》术语索引的搜索片段繋ぐ=現物を定期で賣る，但原PDF web打开失败且本地GET403，尚不能按要求核完整上下文。现代可靠资料只证つなぎ売り复合名词；需完整原书或独立つなぐ动词资料。",
+      "urls": [
+        "https://upload.wikimedia.org/wikipedia/commons/c/c4/NDL955281_%E6%A0%AA%E5%BC%8F%E3%81%A8%E7%B1%B3_-_%E5%85%BC%E8%BE%B2%E5%AE%B6%E7%B1%B3%E5%95%86%E7%B1%B3%E3%81%AE%E5%A3%B2%E6%B3%95%E8%B2%B7%E6%B3%95.pdf",
+        "https://kabu.com/item/shinyo/technique/default.html"
+      ],
+      "status": "source_question_pending"
+    },
+    {
+      "id": 1260330,
+      "sense": 2,
+      "levels": [
+        "N3"
+      ],
+      "forms": [
+        "軒",
+        "簷",
+        "檐",
+        "宇"
+      ],
+      "readings": [
+        "のき"
+      ],
+      "targetHash": "94789e67fea730298a9f386286c47ed2c8dae1359f02a5e7cadd93319022eb76",
+      "sourcePos": [
+        "n"
+      ],
+      "reason": "目标要求寺院母屋周围的狭窄通道；完整大辞泉軒のき仅为屋顶突出部/庇，日国另有軒下。庇ひさし确有母屋周围空间的专门义，但不能据庇的多义性直接继承到軒。需要独立建築辞典或真实寺院资料确认軒のき有此通道义。",
+      "urls": [
+        "https://kotobank.jp/word/軒-491275",
+        "https://kotobank.jp/word/庇-607562"
+      ],
+      "status": "source_question_pending"
+    },
+    {
+      "id": 1270810,
+      "sense": 2,
+      "levels": [
+        "N4"
+      ],
+      "forms": [
+        "お礼",
+        "御礼"
+      ],
+      "readings": [
+        "おれい",
+        "おんれい"
+      ],
+      "targetHash": "aa4e831fb284ff307d92ce240ef1c19c8bb140c6c84f8c06cb885ef2891dd105",
+      "sourcePos": [
+        "n"
+      ],
+      "reason": "来源待核：原英文 manners/etiquette 指一般礼仪；已打开的御礼完整出版辞典仅确认感谢、谢礼、问候及特定历史拜谒等，尚无独立证据证明可将裸词礼的一般礼仪义移给御礼。",
+      "urls": [
+        "https://kotobank.jp/word/御礼-455498",
+        "https://eng.nihongodecarenavi.jp/sp/jpn/entry_7994.html",
+        "https://osumi.niye.go.jp/pdf/kankoubutu/3-007.pdf"
+      ],
+      "status": "source_question_pending"
+    },
+    {
+      "id": 1270810,
+      "sense": 3,
+      "levels": [
+        "N4"
+      ],
+      "forms": [
+        "お礼",
+        "御礼"
+      ],
+      "readings": [
+        "おれい",
+        "おんれい"
+      ],
+      "targetHash": "08c62b04b88e03a4419c381fe9779df88d6a5400c89fcff8ac2a5e9317530abf",
+      "sourcePos": [
+        "n"
+      ],
+      "reason": "来源待核：原英文 bow 指身体鞠躬；已打开的御礼完整出版辞典未独立列此义。礼仪资料中お礼を言う与一礼的分别，以及感谢时鞠躬的行为，均不足以证明御礼本身等于鞠躬。",
+      "urls": [
+        "https://kotobank.jp/word/御礼-455498",
+        "https://eng.nihongodecarenavi.jp/sp/jpn/entry_7994.html",
+        "https://osumi.niye.go.jp/pdf/kankoubutu/3-007.pdf"
+      ],
+      "status": "source_question_pending"
+    },
+    {
+      "id": 1327410,
+      "sense": 3,
+      "levels": [
+        "N3"
+      ],
+      "forms": [
+        "手間"
+      ],
+      "readings": [
+        "てま"
+      ],
+      "targetHash": "8da0753ec658cd76995223994570a88e57d73f23ba22e97a5bb3b2cceb97cc6c",
+      "sourcePos": [
+        "n"
+      ],
+      "reason": "来源待核：原英文为 tedious/troublesome/time-consuming job，并标略语。完整手間辞典只确认时间劳力、工钱及受雇劳动；手間仕事确有费工的工作义，但日国仅在受雇劳动义下明确简称てま。不能用第1义手間がかかる或复合词手間仕事冒充本目标。",
+      "urls": [
+        "https://kotobank.jp/word/手間-576791",
+        "https://kotobank.jp/word/手間仕事-576815"
+      ],
+      "status": "source_question_pending"
+    },
+    {
+      "id": 1333150,
+      "sense": 4,
+      "levels": [
+        "N3"
+      ],
+      "forms": [
+        "臭い"
+      ],
+      "readings": [
+        "くさい",
+        "くせー",
+        "くっせー"
+      ],
+      "targetHash": "82121bbf285ac9e098e03ee779e5e0f85a05277b05a99ee01f799bbec5bdfe1b",
+      "sourcePos": [
+        "adj-i"
+      ],
+      "reason": "来源待核：原英文 clumsy/unskilled，目标为独立形容词臭い。大辞泉、日国和集英社完整条目未确认此独立义；夸张做作及素人臭い等后缀义已各有目标，不宜替代笨拙/不熟练义。",
+      "urls": [
+        "https://kotobank.jp/word/臭い-482993",
+        "https://imidas.jp/kojiten/detail/W-08-0-183-06.html"
+      ],
+      "status": "source_question_pending"
+    },
+    {
+      "id": 1343460,
+      "sense": 2,
+      "levels": [
+        "N5"
+      ],
+      "forms": [
+        "暑い"
+      ],
+      "readings": [
+        "あつい",
+        "あづい",
+        "あぢぃ",
+        "あぢー",
+        "あぢい",
+        "あっつい",
+        "アツイ",
+        "アツい"
+      ],
+      "targetHash": "6ead7becfad5a79dcf9e442bad24f9873011f284d9dc6a3d4d2d05e0c75a5105",
+      "sourcePos": [
+        "adj-i"
+      ],
+      "reason": "目标词条全部汉字表记仅暑い；需填的热情/热门义在完整福武国語辞典明确写熱い，而暑い仅指气温高。即便词条有あつい/アツイ读音，也不能无证据将熱い独立词义归入暑い。需要核查上游义项/表记归属或独立语料证明此词条可承载目标义。",
+      "urls": [
+        "https://s.jlogos.com/d001/704858770.html"
+      ],
+      "status": "source_question_pending"
+    },
+    {
+      "id": 1343460,
+      "sense": 3,
+      "levels": [
+        "N5"
+      ],
+      "forms": [
+        "暑い"
+      ],
+      "readings": [
+        "あつい",
+        "あづい",
+        "あぢぃ",
+        "あぢー",
+        "あぢい",
+        "あっつい",
+        "アツイ",
+        "アツい"
+      ],
+      "targetHash": "0af293d8943e3bed7a8956634850e8844accd82e1f10a8a3fb39b3c5a36b715e",
+      "sourcePos": [
+        "adj-i"
+      ],
+      "reason": "目标词条全部汉字表记仅暑い；需填的热情/热门义在完整福武国語辞典明确写熱い，而暑い仅指气温高。即便词条有あつい/アツイ读音，也不能无证据将熱い独立词义归入暑い。需要核查上游义项/表记归属或独立语料证明此词条可承载目标义。",
+      "urls": [
+        "https://s.jlogos.com/d001/704858770.html"
+      ],
+      "status": "source_question_pending"
+    },
+    {
+      "id": 1410410,
+      "sense": 4,
+      "levels": [
+        "N3"
+      ],
+      "forms": [
+        "帯",
+        "帶"
+      ],
+      "readings": [
+        "おび"
+      ],
+      "targetHash": "cb1575705b2d3ec5c3615ae5a1d3d4302c71d506f17f01ece8bda8987859324a",
+      "sourcePos": [
+        "n"
+      ],
+      "reason": "目标是cingulum且只允许おび。完整大辞泉/日国おび未列此解剖学义；TA日语术语页面把歯帯；帯（歯の）读作したい；たい，日本兽医解剖学会也列歯帯したい。现有证据只支持不同读音或复合术语，不能用泛泛带状物例句冒充cingulum；待找到独立完整来源证明おび单词在该专业义的实际用法。",
+      "urls": [
+        "https://kotobank.jp/word/帯-41029",
+        "https://funatoya.com/funatoka/anatomy/A05/A05_1.html",
+        "https://www.jpn-ava.com/terminology/term-05/page/3/?cnt=50"
+      ],
+      "status": "source_question_pending"
+    },
+    {
+      "id": 1430580,
+      "sense": 2,
+      "levels": [
+        "N3"
+      ],
+      "forms": [
+        "直"
+      ],
+      "readings": [
+        "なお"
+      ],
+      "targetHash": "2c09b05a06f00158364c6fb8c57749ba81795b46b3b9a76b3a7d0f9d97bca72a",
+      "sourcePos": [
+        "adj-na"
+      ],
+      "reason": "来源词性待核：原义项仅标 adj-na，允许读音仅なお。完整大辞泉和精选日国把本义列为副词，形容动词ナリ只对应另一个straight义。含义本身有出版辞典支持，但暂未取得本义作形容动词的独立支持，不造出现代なおな，也不用元语言例句掩盖POS差异。",
+      "urls": [
+        "https://kotobank.jp/word/直-25740"
+      ],
+      "status": "source_question_pending"
+    },
+    {
+      "id": 1430580,
+      "sense": 3,
+      "levels": [
+        "N3"
+      ],
+      "forms": [
+        "直"
+      ],
+      "readings": [
+        "なお"
+      ],
+      "targetHash": "00214689a6986ac5f4c18992f8238d1ebfb6a8965e46a83956ac1a4a0313367c",
+      "sourcePos": [
+        "adj-na"
+      ],
+      "reason": "来源词性待核：原义项仅标 adj-na，允许读音仅なお。完整大辞泉和精选日国把本义列为副词，形容动词ナリ只对应另一个straight义。含义本身有出版辞典支持，但暂未取得本义作形容动词的独立支持，不造出现代なおな，也不用元语言例句掩盖POS差异。",
+      "urls": [
+        "https://kotobank.jp/word/直-25740"
+      ],
+      "status": "source_question_pending"
+    },
+    {
+      "id": 1436570,
+      "sense": 7,
+      "levels": [
+        "N5"
+      ],
+      "forms": [
+        "締める"
+      ],
+      "readings": [
+        "しめる",
+        "シメる"
+      ],
+      "targetHash": "4d39035fd3750525214076f3580f1cdf2beb8b8d8c7a61eee71a4e14ad2e28b2",
+      "sourcePos": [
+        "v1",
+        "vi"
+      ],
+      "reason": "源释义为他动词用法，但队列词性明确为 v1,vi；不能在保留该标签的情况下写出准确的自动词示例。",
+      "urls": [
+        "https://kotobank.jp/word/締める-524084"
+      ],
+      "status": "source_question_pending"
+    },
+    {
+      "id": 1436570,
+      "sense": 8,
+      "levels": [
+        "N5"
+      ],
+      "forms": [
+        "締める"
+      ],
+      "readings": [
+        "しめる",
+        "シメる"
+      ],
+      "targetHash": "56161b3582d5db02da26c3210bfc6e6226dc19192e3ea68c7206853cd0782383",
+      "sourcePos": [
+        "v1",
+        "vi"
+      ],
+      "reason": "源释义为他动词用法，但队列词性明确为 v1,vi；不能在保留该标签的情况下写出准确的自动词示例。",
+      "urls": [
+        "https://kotobank.jp/word/締める-524084"
+      ],
+      "status": "source_question_pending"
+    },
+    {
+      "id": 1478200,
+      "sense": 9,
+      "levels": [
+        "N3"
+      ],
+      "forms": [
+        "抜ける",
+        "脱ける"
+      ],
+      "readings": [
+        "ぬける"
+      ],
+      "targetHash": "7fd6d053ab583ac7a3183fc837a3d927632897019229a1e8ef41cded991f0b5d",
+      "sourcePos": [
+        "v1",
+        "vt"
+      ],
+      "reason": "花札八八中取札超过88点的语义，有游戏作者规则独立直接用例支持；但目标明确标v1/vt，而已打开的实际用例均为主语＋抜けた的不及物形式。完整大辞泉/日国抜ける未列花札义，也未找到八十八点を抜ける这类可确认的及物用例。为避免更改源词性或硬造不自然宾语，待独立确认及物用法或由上游纠正POS后补句。",
+      "urls": [
+        "https://kotobank.jp/word/抜ける-594159",
+        "https://marguerite.gingerbeardman.com/Nihongo/Games/しらぎく花札/はちはちの役/からす.html"
+      ],
+      "status": "source_question_pending"
+    },
+    {
+      "id": 1484330,
+      "sense": 4,
+      "levels": [
+        "N3"
+      ],
+      "forms": [
+        "被る",
+        "冠る"
+      ],
+      "readings": [
+        "かぶる",
+        "かむる"
+      ],
+      "targetHash": "ca197f64013e047bb656e0acd9151d25f17e012aa908a31fd411d2cb99fd2b20",
+      "sourcePos": [
+        "v5r",
+        "vt"
+      ],
+      "reason": "源义为重叠或雷同，队列却标 v5r,vt；可靠日语辞典将重なる・ダブる明确列为自动词，用例也使用が结构。",
+      "urls": [
+        "https://kotobank.jp/word/被る-459370"
+      ],
+      "status": "source_question_pending"
+    },
+    {
+      "id": 1484330,
+      "sense": 5,
+      "levels": [
+        "N3"
+      ],
+      "forms": [
+        "被る",
+        "冠る"
+      ],
+      "readings": [
+        "かぶる",
+        "かむる"
+      ],
+      "targetHash": "e5175f11c91ba5da053c01b057d70a67780483d524b450ffee7d9be10650ed1e",
+      "sourcePos": [
+        "v5r",
+        "vt"
+      ],
+      "reason": "源义为重叠或雷同，队列却标 v5r,vt；可靠日语辞典将重なる・ダブる明确列为自动词，用例也使用が结构。",
+      "urls": [
+        "https://kotobank.jp/word/被る-459370"
+      ],
+      "status": "source_question_pending"
+    },
+    {
+      "id": 1504770,
+      "sense": 2,
+      "levels": [
+        "N3"
+      ],
+      "forms": [
+        "粉"
+      ],
+      "readings": [
+        "こな",
+        "こ"
+      ],
+      "targetHash": "62527cf4d53d7c98c556ed7f027cd65050f6cfc31caa1b3af5118348862a5e27",
+      "sourcePos": [
+        "n"
+      ],
+      "reason": "目标只允许こな且专指ヘロイン。JMdict 2025-06-17编辑史的搜索索引追溯到三省堂国語辞典第二义〔俗〕ヘロイン，并注明其他国语辞典和网络难独立确认；完整编辑史打开被Site Access挡住。独立媒体仅明确ナコ为ヘロイン并说来自粉的倒读，尚不足以证明粉本身的这一独立义；不能用一般白色药粉或ヘロインの粉替代。待打开三国原词条或独立真实语料。",
+      "urls": [
+        "https://www.edrdg.org/jmwsgi/updates.py?d=17&m=6&svc=jmdict&y=2025",
+        "https://woman.mynavi.jp/article/130724-050/"
+      ],
+      "status": "source_question_pending"
+    },
+    {
+      "id": 1551530,
+      "sense": 24,
+      "levels": [
+        "N4"
+      ],
+      "forms": [
+        "立てる",
+        "起てる",
+        "閉てる"
+      ],
+      "readings": [
+        "たてる"
+      ],
+      "targetHash": "383101ede1a4c7b3d548b7d5e764d297a1868358f74a987548d40c015a633bf9",
+      "sourcePos": [
+        "v1",
+        "vt"
+      ],
+      "reason": "源义仅为to divide by。独立出版辞典未找到此精确义及构式；权威教学和珠算术语资料可确认商を立てる，但这是确定或记下商，不等于以某数除，不能以近义偷换后声称补齐。",
+      "urls": [
+        "https://kotobank.jp/word/立てる-561733",
+        "https://www.rs.tottori-u.ac.jp/mathedu/mt/xue_sheng_zuo_pin_files/2008a_division.pdf#page=3",
+        "https://soroban-museum.note.jp/n/n06a424241351"
+      ],
+      "status": "source_question_pending"
+    },
+    {
+      "id": 1576250,
+      "sense": 2,
+      "levels": [
+        "N4"
+      ],
+      "forms": [
+        "一度",
+        "１度",
+        "一たび",
+        "ひと度",
+        "一とたび"
+      ],
+      "readings": [
+        "いちど",
+        "ひとたび"
+      ],
+      "targetHash": "11eaf4189debb595d0d6d97278fb384ae6a120ef9a04725bfa95c11e31ed74e1",
+      "sourcePos": [
+        "n",
+        "adv"
+      ],
+      "reason": "指定ひとたび读音的temporarily/for a moment义未获独立精确支持。大辞泉的いったん同列もし并采用条件结构，日国释一次或交替发生的あるとき；博士论文印刷p46也把ひとたび释一次或重要局面，p48的暂时语料只写一度，没有证明ひとたび读音。现句的短暂来自后文，不能据此证明该词自身的指定义。保留来源待核，不能替换为いちど或单纯once义。",
+      "urls": [
+        "https://kotobank.jp/word/一度-433481",
+        "https://dwcla.repo.nii.ac.jp/record/1492/files/NK9_honbun.pdf"
+      ],
+      "status": "source_question_pending"
+    },
+    {
+      "id": 1578850,
+      "sense": 12,
+      "levels": [
+        "N5"
+      ],
+      "forms": [
+        "行く",
+        "往く"
+      ],
+      "readings": [
+        "いく",
+        "ゆく",
+        "イク"
+      ],
+      "targetHash": "c470c8d65ea20bad2ed3fd8be98a2d296363fba82487d7f93f59b5dcd1995a89",
+      "sourcePos": [
+        "v5k-s",
+        "vi"
+      ],
+      "reason": "来源待核：原义限定为药物引起的兴奋或幻觉。已查询完整出版辞典与两种检索引擎，尚未取得能明确区分此义与精神失常、一般兴奋、用药本身的独立用例；普通移动义或药物风险资料均不能作为此义证据。并非判定源义必错。",
+      "urls": [
+        "https://kotobank.jp/word/行く-431393"
+      ],
+      "status": "source_question_pending"
+    },
+    {
+      "id": 2771700,
+      "sense": 3,
+      "levels": [
+        "N3"
+      ],
+      "forms": [],
+      "readings": [
+        "やや"
+      ],
+      "targetHash": "50004aab4609183faa86d832ce5be92d112e1dbf77a312d94dd8f3e4e9a371ba",
+      "sourcePos": [
+        "int"
+      ],
+      "reason": "来源待核：原义限定为关西方言表示嫌恶的感叹词。方言采录可确认同形やや表示拒绝（已补第2义），尚未核实可独立对应本义oh no/yuck/eew的语境；不将拒绝义或惊讶义句移作嫌恶义。",
+      "urls": [
+        "https://ohyamanet.info/~waguben/img/8ku15.pdf",
+        "https://kotobank.jp/word/やや-649773"
+      ],
+      "status": "source_question_pending"
+    }
+  ],
+  "confirmedN2Yuderu": {
+    "id": 1571470,
+    "sense": 2,
+    "example": {
+      "id": 1571470,
+      "sense": 2,
+      "text": "患部に湯気を当てて治療する。古典などに見られる用法。",
+      "exampleJa": "その時代小説では、医者が患者の腫れた腕を湯気で茹でていた。",
+      "exampleZh": "那部历史小说中，医生正用蒸汽熏蒸患者肿胀的手臂。",
+      "explanationZh": "指用蒸汽熏治患处的用法，古典文献中有实例。",
+      "usageZh": "例句中的茹でる读作ゆでる，用在历史叙事语境中。",
+      "collocationJa": "患部を湯気で茹でる",
+      "collocationZh": "用蒸汽熏治患处",
+      "distinctionZh": "常用义以食材为对象，表示煮熟；此处以患处为对象，表示熏治。"
+    },
+    "previousSourceQuestionSuperseded": true,
+    "remainingN2SourceQuestions": 8
+  },
+  "independentAiReview": {
+    "reviewedTargets": 3282,
+    "publishedReviewedTargets": 3280,
+    "correctedFields": 209,
+    "humanReviewed": 0
+  },
+  "localCatalog": {
+    "inventorySha256": "046dd26e6ad823361707db2e8ed22645d5bb31dc6b51d7de6c921290b06c718f",
+    "kind": "local-editorial-overlay-not-full-source-build",
+    "learningAudit": {
+      "bytes": 6502635,
+      "counts": {
+        "collocation": 7248,
+        "entry": 3796,
+        "exampleTranslation": 7122,
+        "note": 7122,
+        "reviewed": 0
+      },
+      "definition_bindings_sha256": "187ea02dcd6878f6fac5a5cfec210db0e04ab91ddaa555d116da157884f063d6",
+      "dependency_file_count": 714,
+      "dependency_files_sha256": "7f16d24a8a28d8c4cf968bf3c62af3d50252c7c41e4a62bce3bc26652b81e117",
+      "file_count": 1,
+      "file_sha256": "091f817d4d3dfaa47a39fb04a5a56d93c81a58a339f7e856919ddbb38f20f7f1",
+      "files": [
+        "1e687af0dc4d47c9c36b/japanese-learning.json"
+      ],
+      "files_sha256": "e3e38a209a705cbd904d5ae296c749a1e442a76bdbd98247bb8873b246f1f5d7",
+      "parent_editorial_registry": {
+        "bytes": 2642706,
+        "sha256": "3d167c7bc86865d428f3f4acd22d4904896215561612da88dbb4547c31ade88c"
+      },
+      "project_credit_sha256": "de202fa400c2e67628dab798037aa2ee25b12cdc57dd7754356cf8a60479e568",
+      "registry": {
+        "bytes": 8304548,
+        "sha256": "4a9c6a8ae52d3d2e7ff97bfa619a7a01de86d03a1eb78991877b644b3fe9f0f5"
+      },
+      "scope": "Exact project-authored registry text; independent JMdict target and Japanese editorial fingerprints; actual pair restrictions and complete ordered example translations; AI-assisted, human-reviewed count zero."
+    },
+    "pitchAudit": {
+      "counts": {
+        "entry": 7152,
+        "pattern": 10924,
+        "target": 7777
+      },
+      "coverage": {
+        "N1": {
+          "actualPairs": 5094,
+          "entries": 3054,
+          "entryCoveragePercent": 93.7787,
+          "matchedEntries": 2864,
+          "matchedPairs": 4065,
+          "multipleAccentEntries": 464,
+          "patterns": 4156,
+          "unmatchedIds": [
+            1000660,
+            1000910,
+            1001790,
+            1001810,
+            1001960,
+            1001980,
+            1002250,
+            1004080,
+            1005200,
+            1005340,
+            1006430,
+            1006720,
+            1007920,
+            1008770,
+            1008990,
+            1009020,
+            1009500,
+            1012100,
+            1012520,
+            1012710,
+            1019060,
+            1019210,
+            1036080,
+            1058250,
+            1058420,
+            1073250,
+            1076650,
+            1077100,
+            1079110,
+            1088480,
+            1088590,
+            1091340,
+            1119560,
+            1154340,
+            1155020,
+            1156450,
+            1161390,
+            1165660,
+            1166200,
+            1168610,
+            1176790,
+            1178920,
+            1188350,
+            1188360,
+            1188370,
+            1188410,
+            1188460,
+            1188530,
+            1188630,
+            1194060,
+            1195960,
+            1204110,
+            1204570,
+            1212620,
+            1216410,
+            1226090,
+            1226200,
+            1239000,
+            1241480,
+            1244710,
+            1260070,
+            1260440,
+            1261130,
+            1267110,
+            1270190,
+            1270770,
+            1273110,
+            1277090,
+            1277440,
+            1280050,
+            1281120,
+            1283050,
+            1287210,
+            1288710,
+            1291920,
+            1292290,
+            1294940,
+            1298520,
+            1302210,
+            1303850,
+            1306280,
+            1311125,
+            1316230,
+            1317310,
+            1318220,
+            1318390,
+            1320950,
+            1325680,
+            1333260,
+            1334750,
+            1335070,
+            1335250,
+            1335730,
+            1335950,
+            1339500,
+            1341520,
+            1344210,
+            1344360,
+            1344750,
+            1348200,
+            1351000,
+            1351820,
+            1356690,
+            1356740,
+            1357350,
+            1362270,
+            1363280,
+            1366410,
+            1378350,
+            1381160,
+            1382190,
+            1385510,
+            1387280,
+            1388200,
+            1394760,
+            1400800,
+            1401470,
+            1404190,
+            1406080,
+            1407290,
+            1407870,
+            1409820,
+            1415260,
+            1418410,
+            1419070,
+            1421990,
+            1425430,
+            1427420,
+            1428410,
+            1428920,
+            1429340,
+            1437260,
+            1438200,
+            1442650,
+            1445110,
+            1451730,
+            1468900,
+            1473060,
+            1477120,
+            1482410,
+            1484590,
+            1492120,
+            1494220,
+            1502650,
+            1505150,
+            1506000,
+            1508350,
+            1515660,
+            1516690,
+            1524640,
+            1525750,
+            1529590,
+            1529610,
+            1532250,
+            1539020,
+            1552090,
+            1554270,
+            1555700,
+            1579220,
+            1579450,
+            1579580,
+            1582125,
+            1589400,
+            1590280,
+            1597470,
+            1599570,
+            1603820,
+            1605970,
+            1609040,
+            1609220,
+            1609750,
+            1610080,
+            1612900,
+            1631750,
+            1634040,
+            1659920,
+            2177300,
+            2210780,
+            2220320,
+            2259610,
+            2542020,
+            2545840,
+            2713240,
+            2773660,
+            2826481,
+            2836694,
+            2837087,
+            2837102,
+            2857308,
+            2859332
+          ]
+        },
+        "N2": {
+          "actualPairs": 3189,
+          "entries": 1737,
+          "entryCoveragePercent": 90.8463,
+          "matchedEntries": 1578,
+          "matchedPairs": 2380,
+          "multipleAccentEntries": 218,
+          "patterns": 2423,
+          "unmatchedIds": [
+            1001010,
+            1001720,
+            1001950,
+            1002030,
+            1002050,
+            1002110,
+            1002280,
+            1002360,
+            1002390,
+            1002790,
+            1004610,
+            1005030,
+            1005550,
+            1006850,
+            1006880,
+            1006900,
+            1008960,
+            1012510,
+            1012530,
+            1080030,
+            1098340,
+            1139190,
+            1146810,
+            1149240,
+            1156740,
+            1158780,
+            1184360,
+            1188690,
+            1188850,
+            1190390,
+            1190730,
+            1196380,
+            1199520,
+            1201520,
+            1210100,
+            1215290,
+            1215910,
+            1216010,
+            1220880,
+            1250430,
+            1250450,
+            1260660,
+            1264080,
+            1268300,
+            1269140,
+            1270220,
+            1270520,
+            1270530,
+            1270650,
+            1270690,
+            1272320,
+            1278440,
+            1282000,
+            1291050,
+            1291980,
+            1301340,
+            1305510,
+            1307250,
+            1307520,
+            1315960,
+            1318110,
+            1320570,
+            1322720,
+            1330090,
+            1338475,
+            1344550,
+            1344980,
+            1347880,
+            1350220,
+            1350370,
+            1359070,
+            1361590,
+            1364920,
+            1369140,
+            1371660,
+            1372060,
+            1374400,
+            1377920,
+            1378660,
+            1378790,
+            1379410,
+            1386700,
+            1390760,
+            1401310,
+            1401820,
+            1410630,
+            1412340,
+            1413250,
+            1429290,
+            1430130,
+            1435510,
+            1435540,
+            1460180,
+            1460570,
+            1464910,
+            1470710,
+            1483600,
+            1487500,
+            1491840,
+            1505620,
+            1517060,
+            1517700,
+            1519050,
+            1519650,
+            1520890,
+            1531970,
+            1533560,
+            1542170,
+            1545260,
+            1552800,
+            1557710,
+            1561640,
+            1591990,
+            1592540,
+            1595610,
+            1596200,
+            1599730,
+            1600920,
+            1601940,
+            1602190,
+            1603720,
+            1604650,
+            1605250,
+            1608630,
+            1609260,
+            1609380,
+            1609650,
+            1610020,
+            1610630,
+            1610700,
+            1611130,
+            1612040,
+            1612100,
+            1612360,
+            1612680,
+            1612780,
+            1612800,
+            1612910,
+            1622630,
+            1625780,
+            1647360,
+            1672130,
+            1794470,
+            1888910,
+            1982210,
+            1983710,
+            1983740,
+            1983760,
+            2008040,
+            2055520,
+            2088750,
+            2149180,
+            2149640,
+            2167510,
+            2197150,
+            2411600,
+            2547920,
+            2742080,
+            2847540
+          ]
+        },
+        "N3": {
+          "actualPairs": 2715,
+          "entries": 1648,
+          "entryCoveragePercent": 93.8714,
+          "matchedEntries": 1547,
+          "matchedPairs": 2170,
+          "multipleAccentEntries": 198,
+          "patterns": 2251,
+          "unmatchedIds": [
+            1000730,
+            1000920,
+            1002450,
+            1002970,
+            1004830,
+            1004890,
+            1005390,
+            1005480,
+            1005600,
+            1006930,
+            1007010,
+            1007370,
+            1008430,
+            1008570,
+            1008790,
+            1009340,
+            1009410,
+            1013980,
+            1046840,
+            1064250,
+            1121390,
+            1137570,
+            1181700,
+            1188270,
+            1188420,
+            1188490,
+            1188790,
+            1188880,
+            1189000,
+            1211340,
+            1221740,
+            1229060,
+            1234260,
+            1237020,
+            1237510,
+            1270680,
+            1270700,
+            1288940,
+            1288950,
+            1289400,
+            1295040,
+            1295060,
+            1298200,
+            1309460,
+            1320830,
+            1335230,
+            1343110,
+            1347530,
+            1348900,
+            1352140,
+            1355970,
+            1383030,
+            1394770,
+            1406030,
+            1406060,
+            1406090,
+            1410800,
+            1414850,
+            1420020,
+            1421440,
+            1430580,
+            1430690,
+            1435080,
+            1454500,
+            1466950,
+            1474720,
+            1487410,
+            1492680,
+            1509480,
+            1535140,
+            1546620,
+            1547710,
+            1577130,
+            1582710,
+            1592100,
+            1595480,
+            1605840,
+            1609210,
+            1610740,
+            1611020,
+            1611030,
+            1612000,
+            1612050,
+            1632200,
+            1660100,
+            1922780,
+            1979930,
+            1981450,
+            2055530,
+            2068840,
+            2078590,
+            2080530,
+            2234080,
+            2252690,
+            2269050,
+            2396190,
+            2423740,
+            2643970,
+            2820720,
+            2825960,
+            2826528
+          ]
+        },
+        "N4": {
+          "actualPairs": 1301,
+          "entries": 646,
+          "entryCoveragePercent": 88.5449,
+          "matchedEntries": 572,
+          "matchedPairs": 944,
+          "multipleAccentEntries": 59,
+          "patterns": 973,
+          "unmatchedIds": [
+            1000940,
+            1001180,
+            1001540,
+            1001740,
+            1001870,
+            1002000,
+            1002170,
+            1002500,
+            1004690,
+            1004790,
+            1005180,
+            1006140,
+            1006280,
+            1007000,
+            1007040,
+            1007060,
+            1007310,
+            1007660,
+            1010240,
+            1015840,
+            1040260,
+            1149830,
+            1155090,
+            1164010,
+            1172870,
+            1198380,
+            1213870,
+            1227370,
+            1247260,
+            1258570,
+            1270390,
+            1270550,
+            1270810,
+            1274820,
+            1282770,
+            1283510,
+            1283860,
+            1293640,
+            1293650,
+            1313080,
+            1314400,
+            1340460,
+            1347870,
+            1350080,
+            1358680,
+            1362400,
+            1394730,
+            1413260,
+            1420410,
+            1423650,
+            1426920,
+            1438770,
+            1440660,
+            1451490,
+            1483090,
+            1484930,
+            1485520,
+            1486460,
+            1524990,
+            1537980,
+            1593570,
+            1593590,
+            1599800,
+            1604135,
+            1612690,
+            1612770,
+            1929050,
+            2005990,
+            2008740,
+            2015610,
+            2070970,
+            2217040,
+            2429350,
+            2524270
+          ]
+        },
+        "N5": {
+          "actualPairs": 1710,
+          "entries": 692,
+          "entryCoveragePercent": 85.4046,
+          "matchedEntries": 591,
+          "matchedPairs": 1066,
+          "multipleAccentEntries": 67,
+          "patterns": 1121,
+          "unmatchedIds": [
+            1001710,
+            1001780,
+            1001820,
+            1001830,
+            1001990,
+            1002100,
+            1002120,
+            1002320,
+            1002330,
+            1002340,
+            1002430,
+            1002590,
+            1002650,
+            1004510,
+            1006730,
+            1006980,
+            1007340,
+            1008190,
+            1008450,
+            1008460,
+            1009000,
+            1009030,
+            1046810,
+            1074260,
+            1078810,
+            1123590,
+            1138900,
+            1148640,
+            1160820,
+            1162130,
+            1173750,
+            1179330,
+            1184270,
+            1188890,
+            1194290,
+            1194480,
+            1202170,
+            1203650,
+            1219960,
+            1226440,
+            1228260,
+            1243320,
+            1243600,
+            1243850,
+            1255890,
+            1268070,
+            1268570,
+            1293660,
+            1299685,
+            1299740,
+            1301330,
+            1307040,
+            1307320,
+            1318290,
+            1318400,
+            1318610,
+            1319220,
+            1320240,
+            1329015,
+            1335000,
+            1370420,
+            1372190,
+            1406050,
+            1413890,
+            1416220,
+            1416840,
+            1419110,
+            1420900,
+            1430620,
+            1445590,
+            1461160,
+            1462900,
+            1464900,
+            1466940,
+            1476920,
+            1485470,
+            1513065,
+            1524610,
+            1526360,
+            1534890,
+            1542430,
+            1552750,
+            1557110,
+            1561470,
+            1576260,
+            1579630,
+            1582300,
+            1583095,
+            1583370,
+            1585315,
+            1592970,
+            1600850,
+            1612860,
+            2005860,
+            2006560,
+            2216120,
+            2220600,
+            2261490,
+            2261500,
+            2276200,
+            2546180
+          ]
+        }
+      },
+      "dependency_file_count": 1024,
+      "dependency_files_sha256": "31a67200f7d5d6068cfddcca13fcac4c5b140e949fac182217cd7d084fb7f272",
+      "excerpt": {
+        "bytes": 2682039,
+        "sha256": "1a65065c76d077b147d1de5a020c5843aff6db950e11070fcc9d390ab34a0522"
+      },
+      "file_count": 2,
+      "files": [
+        "1e687af0dc4d47c9c36b/pitch-accent.json",
+        "1e687af0dc4d47c9c36b/pitch-accent-sources.json"
+      ],
+      "files_sha256": "d054e912a30d29554c08cbf9d9f80c1f257adb527c50e9fc088c923a7ba8cb71",
+      "humanSemanticReview": false,
+      "scope": "Exact actual spelling/reading plus inherited, pair-restricted POS and verb class; dictionary forms only; alternative source records retained.",
+      "source": {
+        "bytes": 3889,
+        "sha256": "1a9e8ee1a223a624353094cf8c9a59b09cb236c0f4a67e72862573e199004bb6"
+      }
+    },
+    "producer": "c5e9a3096063a3c26564c368fc334534aa633f65091d9ac54bea9e43ce7c0ca2",
+    "summary": {
+      "bytes": 558236824,
+      "created": "2026-12-07",
+      "entries": 219427,
+      "files": 3041,
+      "snapshot": "18bcfffb78a3d3d00b2d54280aa9569bceb712dd251e4cf1b0214f03c392df66",
+      "version": "1e687af0dc4d47c9c36b"
+    },
+    "unchangedCoreShards": 1024
+  },
+  "pitchSourceExpansion": {
+    "baselineVersion": "e5834d509637995f27ae",
+    "oldRows": 6593,
+    "oldExcerptSha256": "140b5c7f2673151decd1e684693f4a8be5cc99fd61976888a475f88b745e0675",
+    "newRows": 10933,
+    "newExcerptBytes": 2682039,
+    "newExcerptSha256": "1a65065c76d077b147d1de5a020c5843aff6db950e11070fcc9d390ab34a0522",
+    "lexiconUnchanged": true,
+    "allOldSourceRowsUnchanged": true,
+    "oldN1N2TargetsExactlyPreserved": 4791,
+    "targets": 7777,
+    "matched": 7152,
+    "patterns": 10924,
+    "coverage": {
+      "N1": {
+        "targets": 3054,
+        "matched": 2864,
+        "missing": 190,
+        "patterns": 4156,
+        "actualPairs": 5094,
+        "matchedPairs": 4065,
+        "unmatchedIds": [
+          1000660,
+          1000910,
+          1001790,
+          1001810,
+          1001960,
+          1001980,
+          1002250,
+          1004080,
+          1005200,
+          1005340,
+          1006430,
+          1006720,
+          1007920,
+          1008770,
+          1008990,
+          1009020,
+          1009500,
+          1012100,
+          1012520,
+          1012710,
+          1019060,
+          1019210,
+          1036080,
+          1058250,
+          1058420,
+          1073250,
+          1076650,
+          1077100,
+          1079110,
+          1088480,
+          1088590,
+          1091340,
+          1119560,
+          1154340,
+          1155020,
+          1156450,
+          1161390,
+          1165660,
+          1166200,
+          1168610,
+          1176790,
+          1178920,
+          1188350,
+          1188360,
+          1188370,
+          1188410,
+          1188460,
+          1188530,
+          1188630,
+          1194060,
+          1195960,
+          1204110,
+          1204570,
+          1212620,
+          1216410,
+          1226090,
+          1226200,
+          1239000,
+          1241480,
+          1244710,
+          1260070,
+          1260440,
+          1261130,
+          1267110,
+          1270190,
+          1270770,
+          1273110,
+          1277090,
+          1277440,
+          1280050,
+          1281120,
+          1283050,
+          1287210,
+          1288710,
+          1291920,
+          1292290,
+          1294940,
+          1298520,
+          1302210,
+          1303850,
+          1306280,
+          1311125,
+          1316230,
+          1317310,
+          1318220,
+          1318390,
+          1320950,
+          1325680,
+          1333260,
+          1334750,
+          1335070,
+          1335250,
+          1335730,
+          1335950,
+          1339500,
+          1341520,
+          1344210,
+          1344360,
+          1344750,
+          1348200,
+          1351000,
+          1351820,
+          1356690,
+          1356740,
+          1357350,
+          1362270,
+          1363280,
+          1366410,
+          1378350,
+          1381160,
+          1382190,
+          1385510,
+          1387280,
+          1388200,
+          1394760,
+          1400800,
+          1401470,
+          1404190,
+          1406080,
+          1407290,
+          1407870,
+          1409820,
+          1415260,
+          1418410,
+          1419070,
+          1421990,
+          1425430,
+          1427420,
+          1428410,
+          1428920,
+          1429340,
+          1437260,
+          1438200,
+          1442650,
+          1445110,
+          1451730,
+          1468900,
+          1473060,
+          1477120,
+          1482410,
+          1484590,
+          1492120,
+          1494220,
+          1502650,
+          1505150,
+          1506000,
+          1508350,
+          1515660,
+          1516690,
+          1524640,
+          1525750,
+          1529590,
+          1529610,
+          1532250,
+          1539020,
+          1552090,
+          1554270,
+          1555700,
+          1579220,
+          1579450,
+          1579580,
+          1582125,
+          1589400,
+          1590280,
+          1597470,
+          1599570,
+          1603820,
+          1605970,
+          1609040,
+          1609220,
+          1609750,
+          1610080,
+          1612900,
+          1631750,
+          1634040,
+          1659920,
+          2177300,
+          2210780,
+          2220320,
+          2259610,
+          2542020,
+          2545840,
+          2713240,
+          2773660,
+          2826481,
+          2836694,
+          2837087,
+          2837102,
+          2857308,
+          2859332
+        ],
+        "percent": 93.7787
+      },
+      "N2": {
+        "targets": 1737,
+        "matched": 1578,
+        "missing": 159,
+        "patterns": 2423,
+        "actualPairs": 3189,
+        "matchedPairs": 2380,
+        "unmatchedIds": [
+          1001010,
+          1001720,
+          1001950,
+          1002030,
+          1002050,
+          1002110,
+          1002280,
+          1002360,
+          1002390,
+          1002790,
+          1004610,
+          1005030,
+          1005550,
+          1006850,
+          1006880,
+          1006900,
+          1008960,
+          1012510,
+          1012530,
+          1080030,
+          1098340,
+          1139190,
+          1146810,
+          1149240,
+          1156740,
+          1158780,
+          1184360,
+          1188690,
+          1188850,
+          1190390,
+          1190730,
+          1196380,
+          1199520,
+          1201520,
+          1210100,
+          1215290,
+          1215910,
+          1216010,
+          1220880,
+          1250430,
+          1250450,
+          1260660,
+          1264080,
+          1268300,
+          1269140,
+          1270220,
+          1270520,
+          1270530,
+          1270650,
+          1270690,
+          1272320,
+          1278440,
+          1282000,
+          1291050,
+          1291980,
+          1301340,
+          1305510,
+          1307250,
+          1307520,
+          1315960,
+          1318110,
+          1320570,
+          1322720,
+          1330090,
+          1338475,
+          1344550,
+          1344980,
+          1347880,
+          1350220,
+          1350370,
+          1359070,
+          1361590,
+          1364920,
+          1369140,
+          1371660,
+          1372060,
+          1374400,
+          1377920,
+          1378660,
+          1378790,
+          1379410,
+          1386700,
+          1390760,
+          1401310,
+          1401820,
+          1410630,
+          1412340,
+          1413250,
+          1429290,
+          1430130,
+          1435510,
+          1435540,
+          1460180,
+          1460570,
+          1464910,
+          1470710,
+          1483600,
+          1487500,
+          1491840,
+          1505620,
+          1517060,
+          1517700,
+          1519050,
+          1519650,
+          1520890,
+          1531970,
+          1533560,
+          1542170,
+          1545260,
+          1552800,
+          1557710,
+          1561640,
+          1591990,
+          1592540,
+          1595610,
+          1596200,
+          1599730,
+          1600920,
+          1601940,
+          1602190,
+          1603720,
+          1604650,
+          1605250,
+          1608630,
+          1609260,
+          1609380,
+          1609650,
+          1610020,
+          1610630,
+          1610700,
+          1611130,
+          1612040,
+          1612100,
+          1612360,
+          1612680,
+          1612780,
+          1612800,
+          1612910,
+          1622630,
+          1625780,
+          1647360,
+          1672130,
+          1794470,
+          1888910,
+          1982210,
+          1983710,
+          1983740,
+          1983760,
+          2008040,
+          2055520,
+          2088750,
+          2149180,
+          2149640,
+          2167510,
+          2197150,
+          2411600,
+          2547920,
+          2742080,
+          2847540
+        ],
+        "percent": 90.8463
+      },
+      "N3": {
+        "targets": 1648,
+        "matched": 1547,
+        "missing": 101,
+        "patterns": 2251,
+        "actualPairs": 2715,
+        "matchedPairs": 2170,
+        "unmatchedIds": [
+          1000730,
+          1000920,
+          1002450,
+          1002970,
+          1004830,
+          1004890,
+          1005390,
+          1005480,
+          1005600,
+          1006930,
+          1007010,
+          1007370,
+          1008430,
+          1008570,
+          1008790,
+          1009340,
+          1009410,
+          1013980,
+          1046840,
+          1064250,
+          1121390,
+          1137570,
+          1181700,
+          1188270,
+          1188420,
+          1188490,
+          1188790,
+          1188880,
+          1189000,
+          1211340,
+          1221740,
+          1229060,
+          1234260,
+          1237020,
+          1237510,
+          1270680,
+          1270700,
+          1288940,
+          1288950,
+          1289400,
+          1295040,
+          1295060,
+          1298200,
+          1309460,
+          1320830,
+          1335230,
+          1343110,
+          1347530,
+          1348900,
+          1352140,
+          1355970,
+          1383030,
+          1394770,
+          1406030,
+          1406060,
+          1406090,
+          1410800,
+          1414850,
+          1420020,
+          1421440,
+          1430580,
+          1430690,
+          1435080,
+          1454500,
+          1466950,
+          1474720,
+          1487410,
+          1492680,
+          1509480,
+          1535140,
+          1546620,
+          1547710,
+          1577130,
+          1582710,
+          1592100,
+          1595480,
+          1605840,
+          1609210,
+          1610740,
+          1611020,
+          1611030,
+          1612000,
+          1612050,
+          1632200,
+          1660100,
+          1922780,
+          1979930,
+          1981450,
+          2055530,
+          2068840,
+          2078590,
+          2080530,
+          2234080,
+          2252690,
+          2269050,
+          2396190,
+          2423740,
+          2643970,
+          2820720,
+          2825960,
+          2826528
+        ],
+        "percent": 93.8714
+      },
+      "N4": {
+        "targets": 646,
+        "matched": 572,
+        "missing": 74,
+        "patterns": 973,
+        "actualPairs": 1301,
+        "matchedPairs": 944,
+        "unmatchedIds": [
+          1000940,
+          1001180,
+          1001540,
+          1001740,
+          1001870,
+          1002000,
+          1002170,
+          1002500,
+          1004690,
+          1004790,
+          1005180,
+          1006140,
+          1006280,
+          1007000,
+          1007040,
+          1007060,
+          1007310,
+          1007660,
+          1010240,
+          1015840,
+          1040260,
+          1149830,
+          1155090,
+          1164010,
+          1172870,
+          1198380,
+          1213870,
+          1227370,
+          1247260,
+          1258570,
+          1270390,
+          1270550,
+          1270810,
+          1274820,
+          1282770,
+          1283510,
+          1283860,
+          1293640,
+          1293650,
+          1313080,
+          1314400,
+          1340460,
+          1347870,
+          1350080,
+          1358680,
+          1362400,
+          1394730,
+          1413260,
+          1420410,
+          1423650,
+          1426920,
+          1438770,
+          1440660,
+          1451490,
+          1483090,
+          1484930,
+          1485520,
+          1486460,
+          1524990,
+          1537980,
+          1593570,
+          1593590,
+          1599800,
+          1604135,
+          1612690,
+          1612770,
+          1929050,
+          2005990,
+          2008740,
+          2015610,
+          2070970,
+          2217040,
+          2429350,
+          2524270
+        ],
+        "percent": 88.5449
+      },
+      "N5": {
+        "targets": 692,
+        "matched": 591,
+        "missing": 101,
+        "patterns": 1121,
+        "actualPairs": 1710,
+        "matchedPairs": 1066,
+        "unmatchedIds": [
+          1001710,
+          1001780,
+          1001820,
+          1001830,
+          1001990,
+          1002100,
+          1002120,
+          1002320,
+          1002330,
+          1002340,
+          1002430,
+          1002590,
+          1002650,
+          1004510,
+          1006730,
+          1006980,
+          1007340,
+          1008190,
+          1008450,
+          1008460,
+          1009000,
+          1009030,
+          1046810,
+          1074260,
+          1078810,
+          1123590,
+          1138900,
+          1148640,
+          1160820,
+          1162130,
+          1173750,
+          1179330,
+          1184270,
+          1188890,
+          1194290,
+          1194480,
+          1202170,
+          1203650,
+          1219960,
+          1226440,
+          1228260,
+          1243320,
+          1243600,
+          1243850,
+          1255890,
+          1268070,
+          1268570,
+          1293660,
+          1299685,
+          1299740,
+          1301330,
+          1307040,
+          1307320,
+          1318290,
+          1318400,
+          1318610,
+          1319220,
+          1320240,
+          1329015,
+          1335000,
+          1370420,
+          1372190,
+          1406050,
+          1413890,
+          1416220,
+          1416840,
+          1419110,
+          1420900,
+          1430620,
+          1445590,
+          1461160,
+          1462900,
+          1464900,
+          1466940,
+          1476920,
+          1485470,
+          1513065,
+          1524610,
+          1526360,
+          1534890,
+          1542430,
+          1552750,
+          1557110,
+          1561470,
+          1576260,
+          1579630,
+          1582300,
+          1583095,
+          1583370,
+          1585315,
+          1592970,
+          1600850,
+          1612860,
+          2005860,
+          2006560,
+          2216120,
+          2220600,
+          2261490,
+          2261500,
+          2276200,
+          2546180
+        ],
+        "percent": 85.4046
+      }
+    },
+    "matchingRulesChanged": false,
+    "humanSemanticReview": false
+  },
+  "sdkLearningReadback": {
+    "scope": "Production SDK and actual UI sense/translation selectors against the sealed local catalog; not a browser rendering test.",
+    "sdkVersion": "1.4.0",
+    "catalogVersion": "1e687af0dc4d47c9c36b",
+    "manifestSha256": "6530bae651e1b0d3f1bf681b8483f9c736edd445c015993e0e06603bf4d721eb",
+    "inventorySha256": "046dd26e6ad823361707db2e8ed22645d5bb31dc6b51d7de6c921290b06c718f",
+    "registrySha256": "4a9c6a8ae52d3d2e7ff97bfa619a7a01de86d03a1eb78991877b644b3fe9f0f5",
+    "parentEditorialRegistrySha256": "3d167c7bc86865d428f3f4acd22d4904896215561612da88dbb4547c31ade88c",
+    "entries": 3796,
+    "notesVerified": 7122,
+    "examplesVerified": 7122,
+    "learningRequests": 1,
+    "uniqueVerifiedFiles": 718,
+    "allExactSenseBindings": true,
+    "humanReviewed": 0
+  },
+  "sdkPitchReadback": {
+    "scope": "All in-scope core entries read through production SDK, including every matched pattern and every missing entry; not a browser rendering test.",
+    "sdkVersion": "1.4.0",
+    "catalogVersion": "1e687af0dc4d47c9c36b",
+    "inventorySha256": "046dd26e6ad823361707db2e8ed22645d5bb31dc6b51d7de6c921290b06c718f",
+    "dataSha256": "71d4eb17e1466981ae78a561fb9c74cbe79c2221caef0fbee78511ea49abcfe5",
+    "sourceSha256": "6aa0bad08ad4a6453b7e92a91e4ea700c200aba935cc9dd5c377afae984136bf",
+    "targets": 7777,
+    "matched": 7152,
+    "missing": 625,
+    "patterns": 10924,
+    "coverage": {
+      "N1": {
+        "targets": 3054,
+        "matched": 2864,
+        "missing": 190
+      },
+      "N2": {
+        "targets": 1737,
+        "matched": 1578,
+        "missing": 159
+      },
+      "N3": {
+        "targets": 1648,
+        "matched": 1547,
+        "missing": 101
+      },
+      "N4": {
+        "targets": 646,
+        "matched": 572,
+        "missing": 74
+      },
+      "N5": {
+        "targets": 692,
+        "matched": 591,
+        "missing": 101
+      }
+    },
+    "sharedPitchFileRequests": 2,
+    "uniqueVerifiedFiles": 572,
+    "coreFieldsUnchanged": true,
+    "allSourceOrderingPreserved": true,
+    "noJapaneseLayerRequests": true
+  },
+  "independentTechnicalReviews": [
+    {
+      "path": "validation/sense-examples-n3-n5-20261210-backend-source-review.json",
+      "bytes": 11968,
+      "sha256": "a48fe33b041beb70201beef0b9242c85794f961ab73f2ce48f75d75399205270",
+      "status": "passed"
+    },
+    {
+      "path": "validation/sense-examples-n3-n5-20261210-sdk-consumer-review.json",
+      "bytes": 20867,
+      "sha256": "729b0912914e5bd76ca578321d323cb93d8da54c0cc77c4260be33c467d01020",
+      "status": "passed_static_review_pending_hosted_browser_gates"
+    }
+  ],
+  "browserLearningReadback": null,
+  "browserPitchReadback": null,
+  "localBrowserStatus": "blocked_no_installed_chromium",
+  "localBrowserBoundary": "The installed chromium wrapper has no browser binary; the official Playwright browser download is unavailable in this environment. Existing and newly added real Chromium CI gates remain mandatory. Local SDK verification is not represented as a browser test.",
+  "localVerification": {
+    "python": {
+      "run": 366,
+      "passed": 364,
+      "skipped": 2,
+      "failed": 0
+    },
+    "web": {
+      "run": 121,
+      "passed": 121,
+      "failed": 0
+    },
+    "productionBuild": "passed",
+    "logDigests": {
+      "python-tests-final.log": {
+        "bytes": 4176,
+        "sha256": "bf1ee8fcdeb43a87d23715dda710dc41da3e5e4782be655391f00076af00628a"
+      },
+      "web-tests-final.log": {
+        "bytes": 12245,
+        "sha256": "5d52de3dec37c7a77d434ac82a979cbcf7ebd1c917747b89fab235bfe6ef1b3d"
+      },
+      "web-build-final.log": {
+        "bytes": 795,
+        "sha256": "e04f82a0e7790b6458d1b21c02d1c2cb5a9f194441ca07790bd879fe0442d335"
+      }
+    }
+  },
+  "proofFiles": [
+    {
+      "path": "validation/sense-examples-n3-n5-20261210-review.json",
+      "bytes": 162493,
+      "sha256": "6b4dd10f5aa8960b36aeefcb26a74f5fdd434812cdf3e81eb1b79904080d66c9"
+    },
+    {
+      "path": "validation/sense-examples-n3-n5-20261210-source-checks.json",
+      "bytes": 371855,
+      "sha256": "130acfadbe9c8d0e04791e0c3f174be73357975066b55abc25174da721b5b1cc"
+    }
+  ],
+  "formalRelease": {
+    "status": "pending",
+    "localPreviewIsFullSourceRebuild": false,
+    "requiredBeforeMerge": [
+      "Exact-head checks",
+      "Nine full builds and eight independent complete candidate audits",
+      "All existing and new built-browser gates"
+    ],
+    "requiredAfterMerge": [
+      "Successful Pages deployment",
+      "Full live catalog/SDK readback",
+      "Live browser checks"
+    ]
+  },
+  "limitations": [
+    "Unresolved source questions remain in exact-sense missing-example denominators; no similar sense is substituted.",
+    "The 625 pitch-missing entries remain explicitly missing; zero is an attested flat pattern, never a fallback.",
+    "An entry with one compatible pitch pattern does not imply coverage of every spelling, reading, sense or inflection.",
+    "All original examples and learning notes remain AI-assisted and unreviewed by a human."
+  ],
+  "consumerExpandedReadback": {
+    "path": "validation/sense-examples-n3-n5-20261210-consumer-readback.json",
+    "bytes": 10982,
+    "sha256": "a414ea11030320bd8800e4e29073603c796973dfea5252d8e4028791c1daf4e7",
+    "notesVerifiedPerConsumer": 7122,
+    "entriesVerifiedPerConsumer": 3796,
+    "humanReviewed": 0,
+    "browserRenderingTest": false
+  }
+}

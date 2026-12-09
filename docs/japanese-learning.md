@@ -35,7 +35,7 @@ Tomoshi 或 WordNet 原文，也不是人工核准的词义映射。来源及许
 | `reviewStatus` | 固定为 `unreviewed` |
 | `contentHash` | 本条其他全部字段的规范 JSON SHA-256 |
 
-每个整数必须可由 JavaScript 安全表示。单文件上限为 32 MiB，记录上限为 5000，
+每个整数必须可由 JavaScript 安全表示。单文件上限为 32 MiB，记录上限为 10000，
 每条记录中的数组上限为 1000 项。正文保留完整文本，不截断或自动修订。
 
 `exampleTranslations[].ja` 必须与父定义 `examples` 同长度、同顺序且逐字一致；

@@ -23,7 +23,9 @@ MANIFEST_FIELDS = ('japaneseLearning', 'japaneseLearningEntryCount', 'japaneseLe
 FIELDS = frozenset(('id', 'sense', 'definitionKey', 'definitionHash', 'targetHash', 'pairs',
                     'explanationZh', 'usageZh', 'collocations', 'distinctionZh',
                     'exampleTranslations', 'method', 'reviewStatus', 'contentHash'))
-MAX_RECORDS = 5000
+# All five community JLPT levels share this optional layer. Keep a finite
+# record budget as well as the independent 32 MiB byte budget.
+MAX_RECORDS = 10000
 MAX_LIST = 1000
 MAX_BYTES = 32 * 1024 * 1024
 MAX_INTEGER = 2 ** 53 - 1

@@ -29,7 +29,7 @@ export function PitchAccent({entry}:{entry:Entry}){
   const p=pairs.find(p=>pitchForPair(patterns,p).length)??pairs[0];
   return p?JSON.stringify([p.form,p.reading]):'';
  });
- if(!pitchInScope(entry))return null;
+ if(!pitchInScope(entry)||entry.pitchAccentStatus==='out_of_scope')return null;
  const pair=pairs.find(p=>JSON.stringify([p.form,p.reading])===chosen)??pairs[0];
  const shown=pair?pitchForPair(patterns,pair):[];
  const source=entry.pitchAccentSources?.[0];

@@ -170,7 +170,7 @@ class Catalog:
                 elif key=='exams':
                     result['examEvidence']=qrows(db,"SELECT w.word_id,w.lemma,e.session,e.role,e.evidence_class,coalesce(r.status,'unreviewed') AS review_status,(SELECT count(*) FROM candidates WHERE word_id=w.word_id) AS candidates FROM candidates c JOIN words w USING(word_id) JOIN events e USING(word_id) LEFT JOIN event_reviews r ON r.event_id=e.id WHERE c.ent_seq=? ORDER BY e.session DESC",(eid,))
             result.update(self.japanese_detail(eid))
-            if self._pitch is not None and not any(row['level'] in ('N1','N2') for row in result.get('levels',[])):
+            if self._pitch is not None and not any(row['level'] in self._pitch[1][0]['scope'] for row in result.get('levels',[])):
                 result.update(pitchAccents=[],pitchAccentSources=[],pitchAccentStatus='out_of_scope')
             return result
     def ranked(self,limit=100):

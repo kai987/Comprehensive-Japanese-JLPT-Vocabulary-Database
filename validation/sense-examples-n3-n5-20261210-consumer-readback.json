@@ -1,0 +1,288 @@
+{
+  "schema": 1,
+  "status": "passed",
+  "findings": [],
+  "scope": "Actual vendored SDKs and actual consumer presentation selectors against the complete sealed local preview; all learning entries read. This is not a browser rendering, hosted CI, production build or deployed-site verification.",
+  "catalog": {
+    "kind": "local-editorial-overlay-not-full-source-build",
+    "version": "1e687af0dc4d47c9c36b",
+    "producer": "c5e9a3096063a3c26564c368fc334534aa633f65091d9ac54bea9e43ce7c0ca2",
+    "manifestSha256": "6530bae651e1b0d3f1bf681b8483f9c736edd445c015993e0e06603bf4d721eb",
+    "inventorySha256": "046dd26e6ad823361707db2e8ed22645d5bb31dc6b51d7de6c921290b06c718f",
+    "previewReportSha256": "7607c6327601379d6d160173e1341172f274e41e96ad75aa584fb53c8eff798c",
+    "assemblyReportSha256": "605e0948804c24dd1081830e91b15a8c5d2298360a9fe332672512abe7c33f28",
+    "learningRegistry": {
+      "bytes": 8304548,
+      "sha256": "4a9c6a8ae52d3d2e7ff97bfa619a7a01de86d03a1eb78991877b644b3fe9f0f5",
+      "notes": 7122,
+      "entries": 3796
+    },
+    "parentEditorialRegistry": {
+      "bytes": 2642706,
+      "sha256": "3d167c7bc86865d428f3f4acd22d4904896215561612da88dbb4547c31ade88c"
+    },
+    "sourceSdkCommit": "3b9709222d58ff5e213c522771a1dc3fee8ee145"
+  },
+  "consumers": [
+    {
+      "repository": "consumer-it-n345",
+      "commit": "f29760dec1301e8471d4cccf75b50f59f1bd2eef",
+      "tree": "818e3ab5c3120309b6f40ded33167dc3e3bf79c2",
+      "sdkVersion": "1.4.0",
+      "upstreamCommit": "3b9709222d58ff5e213c522771a1dc3fee8ee145",
+      "sdkFiles": {
+        "client.mjs": {
+          "bytes": 42577,
+          "sha256": "48c5edb7f6e515d7915eca8c7ebcf05668fa3da9eaf041b66ab7d53529000723",
+          "gitBlob": "d4a6910987385ed3954ed361ae2cfe5fac7faba3",
+          "exactUpstreamBytes": true,
+          "exactConsumerCommitBytes": true
+        },
+        "client.d.mts": {
+          "bytes": 6153,
+          "sha256": "ff23f49412e4dd399056fb3b4bf8906865dfab6495618afad9b767dd3b352ad5",
+          "gitBlob": "e588f09989d225d3cf6dc0b324a769bdf07e4673",
+          "exactUpstreamBytes": true,
+          "exactConsumerCommitBytes": true
+        }
+      },
+      "upstreamLock": {
+        "bytes": 902,
+        "sha256": "bf1399f2b4abba2af71c793cb26f00afd29f48dfe05a729037bce9f9dd838c24"
+      },
+      "presentationHelper": {
+        "path": "src/lib/dictionaryPresentation.ts",
+        "bytes": 4118,
+        "sha256": "3cf5f2932bdd9da93d536f74dc899a547023e6c89e121df20741f40823c52e35"
+      },
+      "entryCount": 3796,
+      "notesVerified": 7122,
+      "examplesVerified": 7122,
+      "collocationsVerified": 7248,
+      "pairBindingsVerified": 16633,
+      "observedCanonicalNotesSha256": "cfe3088b1823dfb223827bddee06a8f72ad070d126bfc74f9ba06992d49db473",
+      "allLearningStatusesAvailable": true,
+      "allParentObjectsExact": true,
+      "allTargetHashesIndependentlyRebuilt": true,
+      "allNotesEqualRegistry": true,
+      "allBilingualExamplesInParentOrder": true,
+      "actualConsumerPresentationSelectorsPassed": true,
+      "invalidPairHidden": true,
+      "emptySupportedSenseScopeRemainsEmpty": true,
+      "requests": {
+        "defaultCoreOperations": {
+          "total": 4,
+          "uniquePaths": 4,
+          "responseBytes": 2279298,
+          "categories": {
+            "manifest": 1,
+            "inventory": 1,
+            "coreEntries": 1,
+            "japaneseEntries": 0,
+            "japaneseSources": 0,
+            "japaneseIndex": 0,
+            "learning": 0,
+            "pitchData": 0,
+            "pitchSources": 0,
+            "other": 1
+          },
+          "requestSequenceSha256": "570eaabae9c2b69eea07df2b87fa6f67f93781d4807fd2e495f4cd4cb39f6013",
+          "perPathCountsSha256": "a8b879c5242c2586e6c80852718c4be640dec05b384720e3bdbd578140ce7dab",
+          "paths": [
+            "manifest.json",
+            "catalog-integrity.json",
+            "1e687af0dc4d47c9c36b/entries/896.json",
+            "1e687af0dc4d47c9c36b/search/66.json"
+          ]
+        },
+        "japaneseOnly": {
+          "total": 6,
+          "uniquePaths": 6,
+          "responseBytes": 2078404,
+          "categories": {
+            "manifest": 1,
+            "inventory": 1,
+            "coreEntries": 1,
+            "japaneseEntries": 1,
+            "japaneseSources": 1,
+            "japaneseIndex": 1,
+            "learning": 0,
+            "pitchData": 0,
+            "pitchSources": 0,
+            "other": 0
+          },
+          "requestSequenceSha256": "f5196dbe24a6d99c9325f24201acd86d5b5531d2ae766f17b798e77d88af725d",
+          "perPathCountsSha256": "416d7d70fc66375666da00de7c2908a2da2bfbfe2a6fdfe7da2095c5de963114",
+          "paths": [
+            "manifest.json",
+            "catalog-integrity.json",
+            "1e687af0dc4d47c9c36b/entries/896.json",
+            "1e687af0dc4d47c9c36b/japanese/index.json",
+            "1e687af0dc4d47c9c36b/japanese/sources.json",
+            "1e687af0dc4d47c9c36b/japanese/entries/128.json"
+          ]
+        },
+        "fullLearning": {
+          "total": 1108,
+          "uniquePaths": 718,
+          "responseBytes": 809607250,
+          "categories": {
+            "manifest": 1,
+            "inventory": 1,
+            "coreEntries": 552,
+            "japaneseEntries": 551,
+            "japaneseSources": 1,
+            "japaneseIndex": 1,
+            "learning": 1,
+            "pitchData": 0,
+            "pitchSources": 0,
+            "other": 0
+          },
+          "requestSequenceSha256": "09310e30b0421e6a8c14a983d277e1cb4dfd45b7d518b61ae7e40a963aa9e128",
+          "perPathCountsSha256": "c31a52f8a3c196aeb1f077e2e858ba3e614ac75b226476e8309c605a423d9b48"
+        },
+        "defaultAfterLearningAdditionalRequests": 1
+      },
+      "noPitchRequests": true,
+      "humanReviewed": 0,
+      "trackedCheckoutUnchanged": true
+    },
+    {
+      "repository": "consumer-n1-n345",
+      "commit": "8153e1b3158d54ec836a7da0e9c00f50d8c88eed",
+      "tree": "7fb4ee2c832973c12ff6fc0ca57b4acf0ec38fcf",
+      "sdkVersion": "1.4.0",
+      "upstreamCommit": "3b9709222d58ff5e213c522771a1dc3fee8ee145",
+      "sdkFiles": {
+        "client.mjs": {
+          "bytes": 42577,
+          "sha256": "48c5edb7f6e515d7915eca8c7ebcf05668fa3da9eaf041b66ab7d53529000723",
+          "gitBlob": "d4a6910987385ed3954ed361ae2cfe5fac7faba3",
+          "exactUpstreamBytes": true,
+          "exactConsumerCommitBytes": true
+        },
+        "client.d.mts": {
+          "bytes": 6153,
+          "sha256": "ff23f49412e4dd399056fb3b4bf8906865dfab6495618afad9b767dd3b352ad5",
+          "gitBlob": "e588f09989d225d3cf6dc0b324a769bdf07e4673",
+          "exactUpstreamBytes": true,
+          "exactConsumerCommitBytes": true
+        }
+      },
+      "upstreamLock": {
+        "bytes": 902,
+        "sha256": "bf1399f2b4abba2af71c793cb26f00afd29f48dfe05a729037bce9f9dd838c24"
+      },
+      "presentationHelper": {
+        "path": "src/lib/dictionaryPresentation.ts",
+        "bytes": 4118,
+        "sha256": "3cf5f2932bdd9da93d536f74dc899a547023e6c89e121df20741f40823c52e35"
+      },
+      "entryCount": 3796,
+      "notesVerified": 7122,
+      "examplesVerified": 7122,
+      "collocationsVerified": 7248,
+      "pairBindingsVerified": 16633,
+      "observedCanonicalNotesSha256": "cfe3088b1823dfb223827bddee06a8f72ad070d126bfc74f9ba06992d49db473",
+      "allLearningStatusesAvailable": true,
+      "allParentObjectsExact": true,
+      "allTargetHashesIndependentlyRebuilt": true,
+      "allNotesEqualRegistry": true,
+      "allBilingualExamplesInParentOrder": true,
+      "actualConsumerPresentationSelectorsPassed": true,
+      "invalidPairHidden": true,
+      "emptySupportedSenseScopeRemainsEmpty": true,
+      "requests": {
+        "defaultCoreOperations": {
+          "total": 4,
+          "uniquePaths": 4,
+          "responseBytes": 2279298,
+          "categories": {
+            "manifest": 1,
+            "inventory": 1,
+            "coreEntries": 1,
+            "japaneseEntries": 0,
+            "japaneseSources": 0,
+            "japaneseIndex": 0,
+            "learning": 0,
+            "pitchData": 0,
+            "pitchSources": 0,
+            "other": 1
+          },
+          "requestSequenceSha256": "570eaabae9c2b69eea07df2b87fa6f67f93781d4807fd2e495f4cd4cb39f6013",
+          "perPathCountsSha256": "a8b879c5242c2586e6c80852718c4be640dec05b384720e3bdbd578140ce7dab",
+          "paths": [
+            "manifest.json",
+            "catalog-integrity.json",
+            "1e687af0dc4d47c9c36b/entries/896.json",
+            "1e687af0dc4d47c9c36b/search/66.json"
+          ]
+        },
+        "japaneseOnly": {
+          "total": 6,
+          "uniquePaths": 6,
+          "responseBytes": 2078404,
+          "categories": {
+            "manifest": 1,
+            "inventory": 1,
+            "coreEntries": 1,
+            "japaneseEntries": 1,
+            "japaneseSources": 1,
+            "japaneseIndex": 1,
+            "learning": 0,
+            "pitchData": 0,
+            "pitchSources": 0,
+            "other": 0
+          },
+          "requestSequenceSha256": "f5196dbe24a6d99c9325f24201acd86d5b5531d2ae766f17b798e77d88af725d",
+          "perPathCountsSha256": "416d7d70fc66375666da00de7c2908a2da2bfbfe2a6fdfe7da2095c5de963114",
+          "paths": [
+            "manifest.json",
+            "catalog-integrity.json",
+            "1e687af0dc4d47c9c36b/entries/896.json",
+            "1e687af0dc4d47c9c36b/japanese/index.json",
+            "1e687af0dc4d47c9c36b/japanese/sources.json",
+            "1e687af0dc4d47c9c36b/japanese/entries/128.json"
+          ]
+        },
+        "fullLearning": {
+          "total": 1108,
+          "uniquePaths": 718,
+          "responseBytes": 809607250,
+          "categories": {
+            "manifest": 1,
+            "inventory": 1,
+            "coreEntries": 552,
+            "japaneseEntries": 551,
+            "japaneseSources": 1,
+            "japaneseIndex": 1,
+            "learning": 1,
+            "pitchData": 0,
+            "pitchSources": 0,
+            "other": 0
+          },
+          "requestSequenceSha256": "09310e30b0421e6a8c14a983d277e1cb4dfd45b7d518b61ae7e40a963aa9e128",
+          "perPathCountsSha256": "c31a52f8a3c196aeb1f077e2e858ba3e614ac75b226476e8309c605a423d9b48"
+        },
+        "defaultAfterLearningAdditionalRequests": 1
+      },
+      "noPitchRequests": true,
+      "humanReviewed": 0,
+      "trackedCheckoutUnchanged": true
+    }
+  ],
+  "transport": {
+    "kind": "Instrumented local filesystem Response transport through each actual SDK fetchImpl",
+    "allFetchedSealedFilesIndependentlyHashed": true,
+    "uniqueFilesVerified": 719,
+    "fileProofsSha256": "5dca083e21e2c1107b0025e21e0fd3a6a5dfbf8145cf6ddec6e2530ef21afe52",
+    "wanPerformanceClaim": false
+  },
+  "script": {
+    "path": "n345-completion/verify_consumer_expanded.mjs",
+    "bytes": 17271,
+    "sha256": "daee323266448cfb29cb401210663ac9e703a00e25ed562e55815793a976faba"
+  },
+  "humanReviewed": false,
+  "browserTestPerformed": false
+}
