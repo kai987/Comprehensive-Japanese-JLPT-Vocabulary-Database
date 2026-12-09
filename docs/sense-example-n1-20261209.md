@@ -81,3 +81,22 @@ IPA 将 crash firmware 译作程序受损，不能据此确认所有应用闪退
 
 详见[本轮验收汇总](../validation/sense-examples-n1-20261209.json)和
 [逐条 AI 复核与来源疑点记录](../validation/sense-examples-n1-20261209-review.json)。
+
+## 正式发布验证
+
+[PR #61](https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/pull/61) 已合并，内容提交 `a300cc9894d9c51fa7b8547575b89bed5397fbc3`，
+合并提交 `b8bdbe61eced5bb7d47c725adbbbff24ebe4a3bc`。
+[正式全来源构建与等价检查](https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/48274711818)通过，包含完整重建、缓存场景、冻结评估与 Chromium 检查；
+Python 3.10 / 3.12 检查通过。[Pages 发布](https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/48280588990)成功。
+
+正式目录版本为 `5a4b6ac02d1da2daa712`，源快照日期仍为
+`2026-12-07`。正式重计与本地结果完全一致：N1 的 **5,387 / 5,390**
+个可读义项已有例句，剩余上述三个来源疑点。
+
+发布后回读 **639 个文件**，逐条核对全部 **2,530 条学习记录**及其核心词条、
+日文父释义与中文例句翻译。线上完整 inventory 的字节摘要与正式 CI 产物一致：
+`4d7a143c05d7f3e14a63c0294f62fb5952b36837f637e3ade43645991c164bce`。
+回读范围为完整学习层及其全部依赖，没有把局部下载描述为全库下载。
+
+运行编号、产物摘要、覆盖计数及线上回读结果见
+[正式发布凭据](../validation/sense-examples-n1-20261209-release.json)。

@@ -141,3 +141,5 @@ N1 可读义项覆盖达到 **5,387 / 5,390（99.9443%）**，
 
 范围、例句、三个待核实条目及验证方式见[N1 补充记录](docs/sense-example-n1-20261209.md)、
 [验收汇总](validation/sense-examples-n1-20261209.json)和[逐条 AI 复核记录](validation/sense-examples-n1-20261209-review.json)。
+
+正式来源重建、浏览器检查与发布后回读均已通过，详见[N1 发布凭据](validation/sense-examples-n1-20261209-release.json)。
