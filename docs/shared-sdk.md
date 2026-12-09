@@ -169,3 +169,15 @@ the snapshot inventory checks. `pitchMorae` and `pitchLevels` expose the same
 mora segmentation and schematic contour used by the UI. Retain the complete
 source attribution and BSD license. See [pitch accent data](pitch-accent.md) for
 source hashes, matching policy, measured entry/pair coverage and missing data.
+
+## SDK 1.4.0: N1–N5 pitch accents and full-level learning capacity
+
+Pitch matching now covers entries tagged with any of N1–N5. The original four capability
+fields and `/sdk/v1/` contract remain unchanged. Source declarations may describe the
+historical N1/N2 scope or the full five-level scope; the reader checks the actual source
+scope before exposing a result. Untagged entries remain out of scope.
+
+The optional Japanese learning layer accepts up to 10,000 notes while retaining its
+32 MiB file limit, exact parent/target hashes, complete Japanese–Chinese example binding,
+and AI-assisted/unreviewed status. This accommodates the N3–N5 expansion without dropping
+existing notes. Default lexical reads still request neither optional layer.

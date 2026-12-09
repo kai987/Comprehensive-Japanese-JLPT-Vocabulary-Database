@@ -22,6 +22,7 @@ export async function attachPitchAccent(entry:Entry,data:PitchData|Error|undefin
  try{
   if(data instanceof Error||!entry.pairs)throw new Error('音调数据不可用');
   if(data===undefined)return {...entry,pitchAccents:[],pitchAccentSources:[],pitchAccentStatus:'unsupported'};
+  if(!pitchInScope(entry,data.sources[0].scope))return {...entry,pitchAccents:[],pitchAccentSources:[],pitchAccentStatus:'out_of_scope'};
   const patterns=await validatePitchEntry(data.record,entry as SdkEntry);
   return {...entry,pitchAccents:patterns,pitchAccentSources:data.sources,pitchAccentStatus:patterns.length?'available':'missing'};
  }catch{return {...entry,pitchAccents:[],pitchAccentSources:[],pitchAccentStatus:'error'}}

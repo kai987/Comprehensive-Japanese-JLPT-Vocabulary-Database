@@ -333,7 +333,7 @@ def comparison_pair(reference,candidate):
     if paging_extension:scope+='; additional paging files independently proved against retained legacy rows'
     if japanese_extension:scope+='; Japanese files independently checked against pinned original sources, target pairs and editorial records'
     if learning_extension:scope+='; only the independently proved Japanese learning file and three capability fields excluded, with exact committed text, parent definition/target/pair binding and complete example translations verified'
-    if pitch_extension:scope+='; only the two independently reconstructed UniDic accent files and four capability fields excluded; exact pair/restricted POS, verb class, ordered accent types, attribution and complete N1/N2 coverage checked'
+    if pitch_extension:scope+='; only the two independently reconstructed UniDic accent files and four capability fields excluded; exact pair/restricted POS, verb class, ordered accent types, attribution and complete declared JLPT coverage checked'
     return left,right,scope
 
 def main():

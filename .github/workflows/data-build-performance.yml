@@ -26,6 +26,7 @@ on:
       - 'benchmarks/japanese_learning_audit.py'
       - 'benchmarks/pitch_accent_audit.py'
       - 'benchmarks/pitch-accent-browser.mjs'
+      - 'benchmarks/jlpt-examples-browser.mjs'
       - 'tests/test_pitch_accent.py'
       - 'benchmarks/japanese-definitions.mjs'
       - 'tests/fixtures/japanese-review-evaluation-v1.json'
@@ -51,8 +52,8 @@ concurrency:
 jobs:
   full-source:
     runs-on: ubuntu-latest
-    # Nine builds and eight independent audits now verify over 2,500 learning
-    # records. Keep every gate and allow room beyond the prior 34-minute run.
+    # Nine builds and eight independent audits verify the complete learning
+    # and pitch layers. Keep every gate and allow room for all five JLPT levels.
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
@@ -172,6 +173,7 @@ jobs:
           node benchmarks/paged-browser-performance.mjs http://127.0.0.1:8765/ "$RUNNER_TEMP/build-report" || browser_status=1
           node benchmarks/japanese-definitions.mjs http://127.0.0.1:8765/ "$RUNNER_TEMP/build-report" || browser_status=1
           node benchmarks/pitch-accent-browser.mjs http://127.0.0.1:8765/ "$RUNNER_TEMP/build-report" || browser_status=1
+          node benchmarks/jlpt-examples-browser.mjs http://127.0.0.1:8765/ "$RUNNER_TEMP/build-report" || browser_status=1
           node --experimental-strip-types benchmarks/study-scheduling.mjs "$RUNNER_TEMP/build-report/study-scheduling.json" || browser_status=1
           exit "$browser_status"
       - uses: actions/upload-artifact@v4

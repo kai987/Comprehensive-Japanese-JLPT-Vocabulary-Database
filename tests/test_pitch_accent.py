@@ -40,7 +40,7 @@ class PitchAccentTests(unittest.TestCase):
         self.assertEqual(pattern['sourceRows'][0]['line'], 783403)
         for change in ({'forms': ['引っかける'], 'pairs': [{'form': '引っ掛ける', 'reading': 'ひっかける'}]},
                        {'pairs': [{'form': '引っ掛ける', 'reading': 'ひかける'}]},
-                       {'levels': [{'source': 'fixture', 'level': 'N3'}]}):
+                       {'levels': []}):
             self.assertIsNone(pitch.match_entry({**entry(), **change}, self.index))
 
     def test_mora_boundaries_and_invalid_pronunciation(self):
@@ -51,6 +51,14 @@ class PitchAccentTests(unittest.TestCase):
         for bad in ('', 'ァ', 'ッャ', 'キャュ', 'かな', 'カ・ナ'):
             with self.assertRaises(ValueError):
                 pitch.morae(bad)
+
+    def test_each_jlpt_level_matches_and_unlabelled_entries_stay_outside(self):
+        expected = pitch.match_entry(entry(), self.index)['patterns']
+        for level in ('N1', 'N2', 'N3', 'N4', 'N5'):
+            candidate = {**entry(), 'levels': [{'source': 'fixture', 'level': level}]}
+            with self.subTest(level=level):
+                self.assertEqual(pitch.match_entry(candidate, self.index)['patterns'], expected)
+        self.assertIsNone(pitch.match_entry({**entry(), 'levels': []}, self.index))
 
     def test_nonbase_forms_names_unknown_and_out_of_bounds_accents_are_excluded(self):
         raw = next(row for row in pitch.read(pitch.DATA) if row['line'] == 783403)

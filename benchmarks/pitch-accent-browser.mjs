@@ -13,13 +13,15 @@ const manifestBytes=await get('manifest.json'),m=JSON.parse(manifestBytes),inven
 const proof=bytes=>({bytes:bytes.length,sha256:createHash('sha256').update(bytes).digest('hex')});
 assert.deepEqual(proof(manifestBytes),inventory.files['manifest.json']);assert.equal(m.pitchAccent,1);assert.ok(m.entries>=200000);
 async function source(path){const key=m.version+'/'+path,bytes=await get(key);assert.deepEqual(proof(bytes),inventory.files[key]);return JSON.parse(bytes)}
-const [accents,sources,n1,n2]=await Promise.all([source('pitch-accent.json'),source('pitch-accent-sources.json'),source('levels/N1.json'),source('levels/N2.json')]);
-const ids={N1:new Set(n1.map(r=>r[0])),N2:new Set(n2.map(r=>r[0]))};
+const levels=['N1','N2','N3','N4','N5'];
+const [accents,sources,...levelRows]=await Promise.all([source('pitch-accent.json'),source('pitch-accent-sources.json'),...levels.map(level=>source('levels/'+level+'.json'))]);
+const ids=Object.fromEntries(levels.map((level,i)=>[level,new Set(levelRows[i].map(r=>r[0]))]));
 assert.equal(accents.length,m.pitchAccentEntryCount);assert.equal(sources[0].version,'2025.12');
+assert.deepEqual(sources[0].scope,levels);
 const byId=new Map(accents.map(row=>[row.id,row])),coreCache=new Map();
 async function entry(id){const bucket=id%1024;if(!coreCache.has(bucket))coreCache.set(bucket,await source('entries/'+bucket+'.json'));return coreCache.get(bucket).find(e=>e.id===id)}
 const selected=[];
-for(const level of ['N1','N2']){
+for(const level of levels){
  const row=accents.find(r=>ids[level].has(r.id)&&r.patterns.some(p=>p.accentTypes.length>1&&p.morae.length<=7));assert.ok(row);
  selected.push({level,row,entry:await entry(row.id)});
 }
@@ -60,7 +62,7 @@ try{
  await fault.route('**/pitch-accent.json',route=>route.fulfill({status:503,body:'unavailable'}));
  await open(faultPage,selected[0].row.id);assert.equal(await faultPage.locator('.pitch-section').getAttribute('data-pitch-status'),'error');assert.ok(await faultPage.locator('.sense').count()>0);await fault.close();
  assert.equal(errors.length,0,errors.join('\n'));
- const report={scope:'Built Chromium UI with real SHA-verified full-catalog accents; one explicit HTTP failure interception.',catalog:{version:m.version,snapshot:m.snapshot,entries:m.entries,pitchAccentEntryCount:m.pitchAccentEntryCount,pitchAccentPatternCount:m.pitchAccentPatternCount,pitchAccentTargetCount:m.pitchAccentTargetCount},examples:selected.map(({level,row})=>({level,id:row.id})),pairSwitch:{id:pairSwitch.row.id,missing:pairSwitch.missing},missingId,browser:browser.version(),pageErrors:errors,checks:['N1 real multiple accents','N2 real multiple accents','source order and exact pair selection','English mode preserves pronunciation data','visible source and BSD attribution','missing pair is not replaced by another reading','pair switching makes no new requests','390px responsive overflow check','missing entry preserves senses','accent failure preserves senses','no framework error overlay','no page runtime errors']};
+ const report={scope:'Built Chromium UI with real SHA-verified full-catalog accents; one explicit HTTP failure interception.',catalog:{version:m.version,snapshot:m.snapshot,entries:m.entries,pitchAccentEntryCount:m.pitchAccentEntryCount,pitchAccentPatternCount:m.pitchAccentPatternCount,pitchAccentTargetCount:m.pitchAccentTargetCount},examples:selected.map(({level,row})=>({level,id:row.id})),pairSwitch:{id:pairSwitch.row.id,missing:pairSwitch.missing},missingId,browser:browser.version(),pageErrors:errors,checks:[...levels.map(level=>level+' real multiple accents'),'source order and exact pair selection','English mode preserves pronunciation data','visible source and BSD attribution','missing pair is not replaced by another reading','pair switching makes no new requests','390px responsive overflow check','missing entry preserves senses','accent failure preserves senses','no framework error overlay','no page runtime errors']};
  writeFileSync(resolve(out,'pitch-accent-browser.json'),JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify(report));
 }catch(error){await page.screenshot({path:resolve(out,'pitch-accent-failure.png'),fullPage:true}).catch(()=>{});throw error}
 finally{await browser.close()}

@@ -165,11 +165,11 @@ class JapaneseLearningProductionTests(unittest.TestCase):
         self.assertEqual({key: content for key, content in value.items() if not key.startswith(('japanese', 'pitchAccent'))}, original)
         self.assertEqual(value.get('pitchAccentStatus'), 'missing')
         self.assertEqual(value.get('pitchAccents'), [])
-        outside = local.detail(3)
-        self.assertEqual(outside['levels'], [{'source': 'fixture', 'level': 'N3'}])
-        self.assertEqual(outside['pitchAccentStatus'], 'out_of_scope')
-        self.assertEqual(outside['pitchAccents'], [])
-        self.assertEqual(outside['pitchAccentSources'], [])
+        newly_in_scope = local.detail(3)
+        self.assertEqual(newly_in_scope['levels'], [{'source': 'fixture', 'level': 'N3'}])
+        self.assertEqual(newly_in_scope['pitchAccentStatus'], 'missing')
+        self.assertEqual(newly_in_scope['pitchAccents'], [])
+        self.assertEqual(newly_in_scope['pitchAccentSources'][0]['scope'], ['N1', 'N2', 'N3', 'N4', 'N5'])
         self.assertEqual(Catalog(master, japanese_catalog=root).detail(1)['pitchAccentStatus'], 'out_of_scope')
         value['japaneseLearningNotes'][0]['explanationZh'] = 'Caller mutation must not change the cache'
         read_text = Path.read_text

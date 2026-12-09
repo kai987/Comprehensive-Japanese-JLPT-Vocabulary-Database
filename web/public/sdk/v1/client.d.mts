@@ -29,9 +29,9 @@ export function createVocabularyClient(options?:{baseUrl?:string;fetchImpl?:type
 export type PitchStatus=JapaneseStatus|'out_of_scope';
 export type PitchPattern=Pair&{senseIds:number[];pronunciation:string;morae:string[];accentTypes:number[];pos:string[];conjugationType:string;lemma:string;lemmaId:string;accentConnection:string;sourceRows:{line:number;lexiconId:string;rowSha256:string}[]};
 export type PitchRecord={id:number;targetHash:string;patterns:PitchPattern[]};
-export type PitchSource={schema:1;id:'unidic-cwj-202512';name:string;version:string;url:string;downloadUrl:string;license:'BSD-3-Clause';licenseUrl:string;licenseText:string;attribution:string;readme:string;licenseSelection:string;modifications:string;scope:['N1','N2'];lexiconFile:'lex.csv';lexiconSha256:string;lexiconBytes:number;lexiconRows:number;lexiconZipCrc32:number;excerptSha256:string;excerptRows:number};
+export type PitchSource={schema:1;id:'unidic-cwj-202512';name:string;version:string;url:string;downloadUrl:string;license:'BSD-3-Clause';licenseUrl:string;licenseText:string;attribution:string;readme:string;licenseSelection:string;modifications:string;scope:['N1','N2']|['N1','N2','N3','N4','N5'];lexiconFile:'lex.csv';lexiconSha256:string;lexiconBytes:number;lexiconRows:number;lexiconZipCrc32:number;excerptSha256:string;excerptRows:number};
 export function hasPitchAccent(metadata:Record<string,unknown>):boolean;
-export function pitchInScope(entry:{levels?:{level:string}[]}):boolean;
+export function pitchInScope(entry:{levels?:{level:string}[]},scope?:readonly string[]):boolean;
 export function pitchMorae(value:string):string[];
 export function pitchLevels(length:number,accent:number):('H'|'L')[];
 export function pitchTargetHash(entry:Entry):Promise<string>;

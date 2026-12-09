@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {hasPitchAccent,pitchLevels,pitchMorae,pitchTargetHash,validatePitchCatalog,validatePitchEntry,validatePitchSources} from '../public/sdk/v1/client.mjs';
 import {learningCatalogFixture} from './fixtures/japanese-learning.mjs';
-import {pitchForPair,pitchType} from '../src/pitch-accent.ts';
+import {attachPitchAccent,pitchForPair,pitchType} from '../src/pitch-accent.ts';
 
 // Invented accent patterns exercise the contract; they are not vocabulary data.
 async function fixture(capability=true){
@@ -60,7 +60,7 @@ test('scope, pair selection, source order, sharing and detached ownership remain
  a!.pitchAccents![0].accentTypes[0]=1;
  assert.deepEqual(b?.pitchAccents,[f.pattern]);
  assert.equal((await s.getEntry(f.missing.id,{pitchAccent:true}))?.pitchAccentStatus,'missing');
- const g=await fixture();g.entry.levels=[{source:'fixture',level:'N5'}];g.set(g.version+'/entries/'+g.entry.id%1024+'.json',[g.entry]);g.seal();
+ const g=await fixture();g.entry.levels=[];g.set(g.version+'/entries/'+g.entry.id%1024+'.json',[g.entry]);g.seal();
  const outside=await (await g.client.openSnapshot()).getEntry(g.entry.id,{pitchAccent:true});
  assert.equal(outside?.pitchAccentStatus,'out_of_scope');assert.equal(g.calls.some(p=>p.includes('/pitch-accent')),false);
 });
@@ -77,6 +77,31 @@ test('accent HTTP/checksum faults preserve both Japanese layers and retry only f
   assert.equal((await s.getEntry(f.entry.id,{japanese:true,learning:true,pitchAccent:true}))?.pitchAccentStatus,'available');
   assert.equal(f.calls.filter(p=>p.includes('/japanese')).length,successfulCalls);
  }
+});
+
+test('all five levels load accents while legacy two-level source scope stays explicit',async()=>{
+ for(const level of ['N1','N2','N3','N4','N5']){
+  const f=await fixture();f.entry.levels=[{source:'fixture',level}];
+  f.record.targetHash=await pitchTargetHash(f.entry);
+  f.set(f.version+'/entries/'+f.entry.id%1024+'.json',[f.entry]);
+  f.set(f.version+'/pitch-accent.json',[f.record]);f.seal();
+  const result=await (await f.client.openSnapshot()).getEntry(f.entry.id,{pitchAccent:true});
+  assert.equal(result?.pitchAccentStatus,'available',level);
+  assert.deepEqual(result?.pitchAccents,[f.pattern]);
+ }
+ const legacy=await fixture();legacy.sources[0].scope=['N1','N2'];
+ legacy.missing.levels=[{source:'fixture',level:'N3'}];legacy.metadata.pitchAccentTargetCount=1;
+ legacy.set('manifest.json',legacy.metadata);
+ legacy.set(legacy.version+'/entries/'+legacy.missing.id%1024+'.json',[legacy.missing]);
+ legacy.set(legacy.version+'/pitch-accent-sources.json',legacy.sources);legacy.seal();
+ const snapshot=await legacy.client.openSnapshot();
+ assert.equal((await snapshot.getEntry(legacy.entry.id,{pitchAccent:true}))?.pitchAccentStatus,'available');
+ const outside=await snapshot.getEntry(legacy.missing.id,{pitchAccent:true});
+ assert.equal(outside?.pitchAccentStatus,'out_of_scope');
+ assert.deepEqual(outside?.pitchAccentSources,[]);
+ const ui=await attachPitchAccent(legacy.missing,{record:undefined,sources:validatePitchSources(legacy.sources)});
+ assert.equal(ui.pitchAccentStatus,'out_of_scope');assert.deepEqual(ui.pitchAccents,[]);
+ assert.throws(()=>validatePitchSources([{...legacy.sources[0],scope:['N1','N2','N9']}]),{code:'schema'});
 });
 
 test('resealing cannot authorize wrong target pairs, POS, morae, counts or source attribution',async()=>{

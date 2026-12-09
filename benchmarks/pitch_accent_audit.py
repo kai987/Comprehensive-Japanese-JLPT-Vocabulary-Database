@@ -136,7 +136,7 @@ def audit(root, manifest, files, *, source_path=None, excerpt_path=None):
     excerpt_path = Path(excerpt_path or ROOT / 'scripts/pitch-accent-unidic.json')
     lock = read(source_path)
     require(lock['id'] == 'unidic-cwj-202512' and lock['version'] == '2025.12' and
-            lock['license'] == 'BSD-3-Clause' and lock['scope'] == ['N1', 'N2'] and
+            lock['license'] == 'BSD-3-Clause' and lock['scope'] == ['N1', 'N2', 'N3', 'N4', 'N5'] and
             lock['lexiconSha256'] == 'bd00a695ba897a3250965257341e1929ae062dfa2e63b223a05bcc02f22e74a2' and
             lock['lexiconRows'] == 1027505 and lock['lexiconBytes'] == 275464163 and
             lock['excerptSha256'] == file_info(excerpt_path)['sha256'], 'pitch source lock mismatch')
@@ -161,7 +161,7 @@ def audit(root, manifest, files, *, source_path=None, excerpt_path=None):
     expected = []
     dependencies = {}
     coverage = {level: {'entries': 0, 'matchedEntries': 0, 'actualPairs': 0, 'matchedPairs': 0,
-                        'patterns': 0, 'multipleAccentEntries': 0, 'unmatchedIds': []} for level in ('N1', 'N2')}
+                        'patterns': 0, 'multipleAccentEntries': 0, 'unmatchedIds': []} for level in ('N1', 'N2', 'N3', 'N4', 'N5')}
     targets = 0
     seen = set()
     for relative in sorted(k for k in files if k.startswith(version + '/entries/')):
@@ -171,7 +171,7 @@ def audit(root, manifest, files, *, source_path=None, excerpt_path=None):
         for entry in read(root / relative):
             require(entry['id'] not in seen, 'duplicate core entry')
             seen.add(entry['id'])
-            levels = {r['level'] for r in entry.get('levels', [])} & {'N1', 'N2'}
+            levels = {r['level'] for r in entry.get('levels', [])} & {'N1', 'N2', 'N3', 'N4', 'N5'}
             if not levels:
                 continue
             targets += 1

@@ -1,9 +1,9 @@
 /**
- * JLPT Vocabulary SDK 1.3; stable lexical contract 1.0.
+ * JLPT Vocabulary SDK 1.4; stable lexical contract 1.0.
  * MIT code; dictionary data retains its per-source attribution and license terms.
  * Do not load this file as a remote executable dependency: vendor a pinned revision.
  */
-export const SDK_VERSION='1.3.0';
+export const SDK_VERSION='1.4.0';
 export const DEFAULT_BASE='https://kai987.github.io/Comprehensive-Japanese-JLPT-Vocabulary-Database/';
 const HEX64=/^[a-f0-9]{64}$/;
 const VERSION=/^[a-f0-9]{20}$/;
@@ -13,6 +13,7 @@ const JAPANESE_SOURCES=new Set(['wordnet','wordnet_english','verb_handbook','jmd
 const JAPANESE_DEFINITION_FIELDS=new Set(['key','source','sourceEntry','sourceSense','sourceHash','text','examples','pairs','status','method','reviewStatus','candidates','sense','targetHash','reviewer','reviewDate']);
 const JAPANESE_BASE_FIELDS=['key','source','sourceEntry','sourceSense','sourceHash','text','examples','pairs','status','method','reviewStatus'];
 const JAPANESE_SOURCE_FIELDS=['id','name','version','url','license','licenseUrl','licenseText','attribution','modifications'];
+const MAX_LEARNING_RECORDS=10000;
 const LEARNING_CAPABILITY=['japaneseLearning','japaneseLearningEntryCount','japaneseLearningNoteCount'];
 const LEARNING_FIELDS=['id','sense','definitionKey','definitionHash','targetHash','pairs','explanationZh','usageZh','collocations','distinctionZh','exampleTranslations','method','reviewStatus','contentHash'];
 // Unicode case-fold expansions/differences from lowercase (Python's matching
@@ -83,7 +84,8 @@ function pitchCompatible(tags,source){
  }
  return has(({'代名詞':['pn'],'形容詞':['adj-i','adj-ix'],'形状詞':['adj-na','adj-t','adj-nari'],'副詞':['adv','adv-to'],'連体詞':['adj-pn','adj-f'],'接続詞':['conj'],'感動詞':['int'],'接頭辞':['pref','n-pref'],'接尾辞':['suf','n-suf','ctr'],'助詞':['prt'],'助動詞':['aux','aux-v','aux-adj']})[p[0]]??[]);
 }
-export function pitchInScope(entry){return entry.levels?.some(r=>r.level==='N1'||r.level==='N2')??false}
+const PITCH_LEVELS=['N1','N2','N3','N4','N5'];
+export function pitchInScope(entry,scope=PITCH_LEVELS){return entry.levels?.some(r=>scope.includes(r.level))??false}
 export async function pitchTargetHash(entry){
  let pos=[];
  const senses=[];
@@ -97,7 +99,7 @@ export async function pitchTargetHash(entry){
 export function validatePitchSources(rows){
  if(!Array.isArray(rows)||rows.length!==1)fail('schema','Invalid pitch accent sources');
  const source=rows[0];
- if(!obj(source)||Object.keys(source).length!==PITCH_SOURCE_FIELDS.length||!PITCH_SOURCE_FIELDS.every(k=>Object.hasOwn(source,k))||source.schema!==1||source.id!=='unidic-cwj-202512'||source.version!=='2025.12'||source.license!=='BSD-3-Clause'||source.lexiconFile!=='lex.csv'||JSON.stringify(source.scope)!=='["N1","N2"]'||!['name','licenseText','attribution','readme','licenseSelection','modifications'].every(k=>nonempty(source[k]))||!['url','downloadUrl','licenseUrl'].every(k=>sourceUrl(source[k]))||!['lexiconSha256','excerptSha256'].every(k=>HEX64.test(source[k]))||!['lexiconBytes','lexiconRows','lexiconZipCrc32','excerptRows'].every(k=>idOk(source[k]))||source.excerptRows>source.lexiconRows)fail('schema','Invalid pitch accent source attribution');
+ if(!obj(source)||Object.keys(source).length!==PITCH_SOURCE_FIELDS.length||!PITCH_SOURCE_FIELDS.every(k=>Object.hasOwn(source,k))||source.schema!==1||source.id!=='unidic-cwj-202512'||source.version!=='2025.12'||source.license!=='BSD-3-Clause'||source.lexiconFile!=='lex.csv'||!['["N1","N2"]','["N1","N2","N3","N4","N5"]'].includes(JSON.stringify(source.scope))||!['name','licenseText','attribution','readme','licenseSelection','modifications'].every(k=>nonempty(source[k]))||!['url','downloadUrl','licenseUrl'].every(k=>sourceUrl(source[k]))||!['lexiconSha256','excerptSha256'].every(k=>HEX64.test(source[k]))||!['lexiconBytes','lexiconRows','lexiconZipCrc32','excerptRows'].every(k=>idOk(source[k]))||source.excerptRows>source.lexiconRows)fail('schema','Invalid pitch accent source attribution');
  return rows;
 }
 function checkPitchPattern(p){
@@ -227,7 +229,7 @@ export async function validateJapaneseDefinitions(definitions,entry,sources){
 export function hasJapaneseLearning(metadata){
  if(!obj(metadata))fail('schema','Invalid Japanese learning metadata');
  if(!LEARNING_CAPABILITY.some(k=>Object.hasOwn(metadata,k)))return false;
- if(!LEARNING_CAPABILITY.every(k=>Object.hasOwn(metadata,k))||metadata.japaneseLearning!==1||metadata.japaneseIndex!==1||metadata.japaneseBucketCount!==256||!['entries','japaneseEntryCount','japaneseSupplementCount','japaneseLearningEntryCount','japaneseLearningNoteCount'].every(k=>count(metadata[k]))||metadata.japaneseLearningNoteCount>5000||metadata.japaneseLearningEntryCount>Math.min(metadata.entries,metadata.japaneseLearningNoteCount)||metadata.japaneseLearningEntryCount>metadata.japaneseEntryCount||metadata.japaneseLearningNoteCount>metadata.japaneseSupplementCount||(metadata.japaneseLearningEntryCount===0)!==(metadata.japaneseLearningNoteCount===0))fail('schema','Invalid Japanese learning capability');
+ if(!LEARNING_CAPABILITY.every(k=>Object.hasOwn(metadata,k))||metadata.japaneseLearning!==1||metadata.japaneseIndex!==1||metadata.japaneseBucketCount!==256||!['entries','japaneseEntryCount','japaneseSupplementCount','japaneseLearningEntryCount','japaneseLearningNoteCount'].every(k=>count(metadata[k]))||metadata.japaneseLearningNoteCount>MAX_LEARNING_RECORDS||metadata.japaneseLearningEntryCount>Math.min(metadata.entries,metadata.japaneseLearningNoteCount)||metadata.japaneseLearningEntryCount>metadata.japaneseEntryCount||metadata.japaneseLearningNoteCount>metadata.japaneseSupplementCount||(metadata.japaneseLearningEntryCount===0)!==(metadata.japaneseLearningNoteCount===0))fail('schema','Invalid Japanese learning capability');
  return true
 }
 function learningRow(row){
@@ -241,7 +243,7 @@ async function learningHash(row){
 /** The file is flat: duplicate entry IDs are valid for different ordered senses.
  * Context binding is checked separately by validateJapaneseLearning. */
 export async function validateJapaneseLearningCatalog(rows,metadata){
- if(!hasJapaneseLearning(metadata)||!Array.isArray(rows)||rows.length>5000||rows.length!==metadata.japaneseLearningNoteCount||new TextEncoder().encode(JSON.stringify(rows)).byteLength>MAX_FILE)fail('schema','Invalid Japanese learning catalog');
+ if(!hasJapaneseLearning(metadata)||!Array.isArray(rows)||rows.length>MAX_LEARNING_RECORDS||rows.length!==metadata.japaneseLearningNoteCount||new TextEncoder().encode(JSON.stringify(rows)).byteLength>MAX_FILE)fail('schema','Invalid Japanese learning catalog');
  const groups=new Map();let previous;
  for(const row of rows){
   learningRow(row);
@@ -255,7 +257,7 @@ export async function validateJapaneseLearningCatalog(rows,metadata){
 /** Bind only to verified, original AI supplements. Translations match the exact
  * complete parent example column, in order; no normalized/fuzzy attachment. */
 export async function validateJapaneseLearning(notes,entry){
- if(!Array.isArray(notes)||notes.length>5000||new TextEncoder().encode(JSON.stringify(notes)).byteLength>MAX_FILE)fail('schema','Invalid Japanese learning notes');
+ if(!Array.isArray(notes)||notes.length>MAX_LEARNING_RECORDS||new TextEncoder().encode(JSON.stringify(notes)).byteLength>MAX_FILE)fail('schema','Invalid Japanese learning notes');
  const parents=new Map();let last=0;
  for(const row of notes){
   learningRow(row);await learningHash(row);
@@ -384,6 +386,7 @@ export function createVocabularyClient({baseUrl=DEFAULT_BASE,fetchImpl=globalThi
    if(!pitchInScope(entry))return {pitchAccents:[],pitchAccentSources:[],pitchAccentStatus:'out_of_scope'};
    if(!pitchCatalog)pitchCatalog=Promise.all([requiredJapanese('pitch-accent.json'),requiredJapanese('pitch-accent-sources.json')]).then(([rows,sources])=>({index:validatePitchCatalog(rows.rows,m),sources:validatePitchSources(sources.rows)})).catch(e=>{pitchCatalog=undefined;throw e});
    const {index,sources}=await pitchCatalog,row=index.get(entry.id);
+   if(!pitchInScope(entry,sources[0].scope))return {pitchAccents:[],pitchAccentSources:[],pitchAccentStatus:'out_of_scope'};
    if(!row)return {pitchAccents:[],pitchAccentSources:sources,pitchAccentStatus:'missing'};
    if(!validatedPitch.has(row))validatedPitch.set(row,validatePitchEntry(row,entry).catch(e=>{validatedPitch.delete(row);throw e}));
    return {pitchAccents:await validatedPitch.get(row),pitchAccentSources:sources,pitchAccentStatus:'available'};
