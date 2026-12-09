@@ -1,31 +1,43 @@
 import {useState} from 'react';
+import type {ReactNode} from 'react';
 import type {Entry} from './catalog.ts';
 import type {JapaneseDefinition} from './japanese-definitions.ts';
 import {japaneseReviewLabel} from './japanese-definitions.ts';
 import {learningExampleTranslation} from './japanese-learning.ts';
 import type {JapaneseLearningNote} from './japanese-learning.ts';
 
-export function JapaneseText({definition:d,entry,learning}:{definition:JapaneseDefinition;entry:Entry;learning?:JapaneseLearningNote}){
+export function JapaneseText({definition:d,entry,learning,children}:{definition:JapaneseDefinition;entry:Entry;learning?:JapaneseLearningNote;children?:ReactNode}){
  const source=entry.japaneseSources?.find(s=>s.id===d.source);
+ const examples=learning?d.examples:d.examples.slice(0,2);
+ const review=d.reviewStatus==='reviewed'?'人工审校':d.status==='supplement'?(d.method==='ai_assisted'?'AI辅助 · 未审校':'原创补充 · 未审校'):d.status==='candidate'?'义项候选 · 待审校':'来源参考 · 未对应义项';
  return <div className="japanese-definition" data-japanese-definition data-definition-key={d.key} data-japanese-status={d.status}>
   <p lang="ja" className="ja-definition">{d.text}</p>
-  <small>{japaneseReviewLabel(d)}{source&&<> · <a href={source.url} target="_blank" rel="noreferrer">{source.name}</a></>}{d.sourceSense&&d.status!=='supplement'&&' · 来源义项 '+d.sourceSense}</small>
-  {(learning?d.examples:d.examples.slice(0,2)).map((text,i)=>{
+  <small className="definition-status">{review}</small>
+  {children}
+  {examples.length>0&&<section className="sense-examples" aria-label="日文释义例句"><h4 className="content-label">例句 <span>{d.status==='supplement'?'项目原创':'来源例句'}{learning&&' · 中文译文 AI辅助，未审校'}</span></h4>{examples.map((text,i)=>{
    const translation=learningExampleTranslation(learning,d,i);
-   return <div className="example" key={i}><div lang="ja">{text}</div>{translation&&<p lang="zh" data-learning-example-translation>{translation}</p>}<small>{d.status==='supplement'?'项目原创例句':'来源例句'}{translation&&' · 中文译文为 AI 辅助学习补充，未审校'}</small></div>;
-  })}
+   return <div className="example" key={i}><div lang="ja">{text}</div>{translation&&<p lang="zh" data-learning-example-translation>{translation}</p>}</div>;
+  })}</section>}
+  {learning&&<JapaneseLearning key={learning.contentHash} note={learning} entry={entry} language="ja"/>}
+  <details className="definition-source reading-disclosure" data-definition-source><summary>日文释义与例句来源</summary>
+   <p>{japaneseReviewLabel(d)}{source&&<> · <a href={source.url} target="_blank" rel="noreferrer">{source.name}</a></>}{d.sourceSense&&d.status!=='supplement'&&' · 来源义项 '+d.sourceSense}</p>
+   {source&&<p><a href={source.licenseUrl} target="_blank" rel="noreferrer">{source.license}</a> · {source.attribution}</p>}
+   {examples.length>0&&<p>{d.status==='supplement'?'项目原创例句':'例句出自上述日文来源'}{learning&&'；中文译文为项目原创 AI 辅助学习补充，未审校。学习补充的署名和许可见「学习解读与用法」。'}</p>}
+  </details>
  </div>;
 }
-export function JapaneseLearning({note,entry,language}:{note:JapaneseLearningNote;entry:Entry;language:'ja'|'zh'}){
+export function JapaneseLearning({note,entry,language,primary=false}:{note:JapaneseLearningNote;entry:Entry;language:'ja'|'zh';primary?:boolean}){
  const source=entry.japaneseSources?.find(s=>s.id==='jmdict_ja_supplement');
  return <section className="japanese-learning" data-japanese-learning data-learning-sense={note.sense}>
-  <small>项目原创学习补充 · AI辅助 · 未审校{source&&<> · <a href={source.url} target="_blank" rel="noreferrer">项目署名</a> · <a href={source.licenseUrl} target="_blank" rel="noreferrer">CC BY-SA 4.0</a></>}</small>
-  <p className="zh" lang="zh" data-learning-explanation>{note.explanationZh}</p>
-  {language==='zh'&&note.exampleTranslations.map((example,i)=><div className="example" key={i}><div lang="ja">{example.ja}</div><p lang="zh" data-learning-example-translation>{example.zh}</p><small>项目原创例句 · 中文译文为 AI 辅助学习补充，未审校</small></div>)}
-  <details data-learning-usage><summary>用法、搭配与辨析</summary>
+  {primary&&<><p className="zh primary-learning" lang="zh" data-learning-explanation>{note.explanationZh}</p><small className="definition-status">项目原创学习补充 · AI辅助 · 未审校</small></>}
+  {language==='zh'&&note.exampleTranslations.length>0&&<section className="sense-examples" aria-label="学习补充例句"><h4 className="content-label">例句 <span>项目原创 · 中文译文 AI辅助，未审校</span></h4>{note.exampleTranslations.map((example,i)=><div className="example" key={i}><div lang="ja">{example.ja}</div><p lang="zh" data-learning-example-translation>{example.zh}</p></div>)}</section>}
+  <details className="reading-disclosure learning-disclosure" data-learning-usage><summary><span>学习解读与用法</span><small>AI辅助 · 未审校</small></summary>
+   {!primary&&<><h4>中文解读</h4><p className="learning-explanation" lang="zh" data-learning-explanation>{note.explanationZh}</p></>}
+   <h4>用法</h4>
    <p lang="zh">{note.usageZh}</p>
    <h4>搭配</h4><ul>{note.collocations.map((pair,i)=><li key={i}><span lang="ja">{pair.ja}</span> · <span lang="zh">{pair.zh}</span></li>)}</ul>
    <h4>辨析</h4><p lang="zh">{note.distinctionZh}</p>
+   <p className="learning-source">项目原创学习补充 · AI辅助 · 未审校{source&&<> · <a href={source.url} target="_blank" rel="noreferrer">项目署名</a> · <a href={source.licenseUrl} target="_blank" rel="noreferrer">CC BY-SA 4.0</a></>}</p>
   </details>
  </section>;
 }

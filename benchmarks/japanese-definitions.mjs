@@ -31,21 +31,50 @@ try{
  await open(page,id);
  assert.equal(await page.getByRole('button',{name:'日文优先',exact:true}).getAttribute('aria-pressed'),'true');
  assert.equal(await page.locator('[data-japanese-definition]').count(),7);
- for(const d of kamaeru.definitions){const target=page.locator(`.sense[data-sense-id="${d.sense}"] [data-japanese-definition]`);assert.ok((await target.innerText()).includes(d.text));assert.ok((await target.innerText()).includes('未人工审校'))}
+ const beforeRequests=requests.length,databases=await page.evaluate(async()=>await indexedDB.databases());
+ for(const d of kamaeru.definitions){
+  const target=page.locator(`.sense[data-sense-id="${d.sense}"] [data-japanese-definition][data-definition-key="${d.key}"]`);
+  assert.equal(await target.count(),1);assert.ok((await target.innerText()).includes(d.text));
+  const provenance=target.locator('[data-definition-source]');
+  assert.equal(await provenance.getAttribute('open'),null,'definition sources start collapsed');
+  await provenance.locator('summary').first().click();
+  assert.ok((await provenance.innerText()).includes('未人工审校'),'full definition review status remains available in its own source disclosure');
+ }
  assert.equal(await page.locator('[data-japanese-reference]').count(),0,'supplement must not be labelled as a dictionary quotation');
  assert.equal(await page.locator('[data-japanese-learning]').count(),learning.length);
  for(const note of learning){
-  const shown=page.locator(`.sense[data-sense-id="${note.sense}"] [data-japanese-learning]`);
-  assert.ok((await shown.innerText()).includes(note.explanationZh));assert.ok((await shown.innerText()).includes('AI辅助 · 未审校'));
-  assert.equal(await shown.locator('a').filter({hasText:'CC BY-SA 4.0'}).count(),1);
-  const translations=page.locator(`[data-definition-key="${note.definitionKey}"] [data-learning-example-translation]`);
+  const parent=page.locator(`.sense[data-sense-id="${note.sense}"] [data-definition-key="${note.definitionKey}"]`),shown=parent.locator('[data-japanese-learning]');
+  assert.equal(await shown.count(),1,'learning content belongs to its exact source definition');
+  const usage=shown.locator('[data-learning-usage]'),summary=usage.locator('summary').first(),explanation=shown.locator('[data-learning-explanation]');
+  assert.equal(await usage.getAttribute('open'),null,'learning details start collapsed');
+  assert.equal(await summary.isVisible(),true);
+  assert.ok((await summary.innerText()).includes('学习解读与用法'));assert.ok((await summary.innerText()).includes('AI辅助 · 未审校'));
+  assert.equal(await explanation.isVisible(),false);
+  await summary.click();
+  assert.equal(await explanation.isVisible(),true);assert.equal(await explanation.innerText(),note.explanationZh);
+  const expanded=await usage.innerText();
+  assert.ok(expanded.includes('项目原创学习补充 · AI辅助 · 未审校'));
+  assert.ok(expanded.includes(note.usageZh));assert.ok(expanded.includes(note.distinctionZh));
+  for(const pair of note.collocations){assert.ok(expanded.includes(pair.ja));assert.ok(expanded.includes(pair.zh))}
+  assert.equal(await usage.locator('details').count(),0,'learning content is readable after one expansion');
+  const license=usage.locator('a').filter({hasText:'CC BY-SA 4.0'});
+  assert.equal(await license.count(),1);assert.equal(await license.isVisible(),true);
+  const translations=parent.locator('[data-learning-example-translation]');
   assert.deepEqual(await translations.allTextContents(),note.exampleTranslations.map(example=>example.zh));
  }
- const beforeRequests=requests.length,databases=await page.evaluate(async()=>await indexedDB.databases());
  await page.getByRole('button',{name:'中文',exact:true}).click();assert.equal(await page.locator('[data-japanese-definition]').count(),0);assert.ok(await page.locator('.sense .zh').count()>0);assert.equal(await page.locator('[data-japanese-learning]').count(),learning.length);
+ for(const note of learning){
+  const shown=page.locator(`.sense[data-sense-id="${note.sense}"] [data-japanese-learning]`),usage=shown.locator('[data-learning-usage]');
+  assert.equal(await usage.getAttribute('open'),null,'language switching resets learning disclosures');
+  assert.ok((await usage.locator('summary').first().innerText()).includes('AI辅助 · 未审校'));
+  const translations=shown.locator('[data-learning-example-translation]');
+  assert.deepEqual(await translations.allTextContents(),note.exampleTranslations.map(example=>example.zh));
+  for(const translation of await translations.all())assert.equal(await translation.isVisible(),true,'Chinese examples stay visible with learning details collapsed');
+ }
  await page.getByRole('button',{name:'英文',exact:true}).click();assert.equal(await page.locator('.sense .zh').count(),0);assert.equal(await page.locator('[data-japanese-learning]').count(),0);assert.ok((await page.locator('.sense[data-sense-id="1"] [data-original-gloss]').innerText()).includes('to set up'));
  await page.getByRole('button',{name:'日文优先',exact:true}).click();assert.equal(await page.locator('[data-japanese-definition]').count(),7);
- assert.equal(requests.length,beforeRequests,'language switching must not redownload sidecars');
+ for(const usage of await page.locator('[data-learning-usage]').all())assert.equal(await usage.getAttribute('open'),null);
+ assert.equal(requests.length,beforeRequests,'source/learning disclosures and language switching must not redownload sidecars');
  assert.deepEqual(await page.evaluate(async()=>await indexedDB.databases()),databases,'language preference must not create or replace study databases');
  await page.screenshot({path:resolve(out,'japanese-kamaeru-desktop.png'),fullPage:true});
  await page.setViewportSize({width:390,height:844});await page.screenshot({path:resolve(out,'japanese-kamaeru-mobile.png'),fullPage:true});
@@ -77,7 +106,7 @@ try{
   await learningFault.close();
  }
  assert.equal(errors.length,0,errors.join('\n'));
- const report={scope:'Built Chromium UI against the full sealed catalog; explicit HTTP and checksum fault cases intercept optional Japanese/learning sidecars.',catalog:{version:m.version,snapshot:m.snapshot,entries:m.entries,japaneseEntryCount:m.japaneseEntryCount,japaneseDefinitionCount:m.japaneseDefinitionCount,japaneseLearningEntryCount:m.japaneseLearningEntryCount,japaneseLearningNoteCount:m.japaneseLearningNoteCount},kamaeru:{id,supplements:7,learningNotes:learning.length,humanReviewed:0},referenceEntry:sourceEntry.id,missingEntry:missing.id,checks:['exact source-bound Japanese text','unreviewed provenance','three display languages','no requests during language switching','study database names and versions unchanged','mobile layout','references outside formal senses','missing fallback','optional-sidecar failure fallback','original learning notes and exact parent example translations','learning failure preserves Japanese and core','learning-only retry after HTTP and checksum faults'],browser:browser.version(),pageErrors:errors};
+ const report={scope:'Built Chromium UI against the full sealed catalog; explicit HTTP and checksum fault cases intercept optional Japanese/learning sidecars.',catalog:{version:m.version,snapshot:m.snapshot,entries:m.entries,japaneseEntryCount:m.japaneseEntryCount,japaneseDefinitionCount:m.japaneseDefinitionCount,japaneseLearningEntryCount:m.japaneseLearningEntryCount,japaneseLearningNoteCount:m.japaneseLearningNoteCount},kamaeru:{id,supplements:7,learningNotes:learning.length,humanReviewed:0},referenceEntry:sourceEntry.id,missingEntry:missing.id,checks:['exact source-bound Japanese text','unreviewed provenance in independent source disclosures','collapsed learning details keep AI status visible','one learning expansion reveals explanation usage and license','language switching resets learning disclosures','Chinese examples stay visible outside collapsed learning details','three display languages','no requests during language switching','study database names and versions unchanged','mobile layout','references outside formal senses','missing fallback','optional-sidecar failure fallback','original learning notes and exact parent example translations','learning failure preserves Japanese and core','learning-only retry after HTTP and checksum faults'],browser:browser.version(),pageErrors:errors};
  writeFileSync(resolve(out,'japanese-definitions.json'),JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify(report));
 }catch(error){await page.screenshot({path:resolve(out,'japanese-definitions-failure.png'),fullPage:true}).catch(()=>{});throw error}
 finally{await browser.close()}
