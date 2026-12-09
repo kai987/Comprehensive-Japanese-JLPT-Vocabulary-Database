@@ -1,0 +1,825 @@
+{
+  "schema": 1,
+  "batch": "sense-examples-n1-20261209",
+  "date": "2026-12-09",
+  "timezone": "Asia/Tokyo",
+  "contentPullRequest": {
+    "number": 61,
+    "url": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/pull/61",
+    "head": "a300cc9894d9c51fa7b8547575b89bed5397fbc3",
+    "merge": "b8bdbe61eced5bb7d47c725adbbbff24ebe4a3bc"
+  },
+  "productionCI": {
+    "runId": 48274711818,
+    "jobId": 148201350388,
+    "headSha": "a300cc9894d9c51fa7b8547575b89bed5397fbc3",
+    "runAttempt": 1,
+    "conclusion": "success",
+    "runUrl": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/48274711818",
+    "jobUrl": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/48274711818/job/148201350388",
+    "workflow": ".github/workflows/data-build-performance.yml",
+    "requiredSteps": [
+      "Validate exact full source inputs",
+      "Compare complete old and optimized production builds",
+      "Evaluate fixed Japanese matching cases on the sealed candidate",
+      "Screen original and revised Chinese glosses",
+      "Audit missing senses and generate next translation batch",
+      "Measure exact sense example coverage on the sealed candidate",
+      "Build site for actual reference placement check",
+      "Install Chromium for layout regression",
+      "Verify Chinese reference and original translation positions on real data"
+    ],
+    "artifactId": 16270757804,
+    "artifactName": "production-build-comparison",
+    "artifactDigest": "sha256:ea5c7a9db434bfe0bfb29b5ea5d2d082875dbb7105d0af9619177240a29a1767",
+    "download": {
+      "path": "/workspace/scratch/45efe437844c/n1-completion/production-build.zip",
+      "bytes": 8914741,
+      "sha256": "ea5c7a9db434bfe0bfb29b5ea5d2d082875dbb7105d0af9619177240a29a1767"
+    },
+    "rawRun": {
+      "bytes": 17350,
+      "sha256": "80a128f3699811f9ec87cb6b2930eb9f0dcf97e14c46f5aa3dd6330ec2aa6a36"
+    },
+    "metadata": {
+      "bytes": 8704,
+      "sha256": "4a4184f0455a3f0df27bcad644ddfefe31c29e1851fba37038817f9cbd2fe066"
+    },
+    "completeJobLog": {
+      "bytes": 3203298,
+      "sha256": "d61ca5859a6397dbb2bd59b20e89aac79c778a0a0516f08a4683d1f40a2e635f"
+    },
+    "extractedFileCount": 43,
+    "extractedFiles": {
+      "aligned-desktop.png": {
+        "bytes": 453380,
+        "sha256": "1a6637899e82ac6fce46b05b450ce4e8f47f9247358527b27c85ed78e6358055"
+      },
+      "chinese-reference-layout.json": {
+        "bytes": 2599,
+        "sha256": "7fc67de44834d2efc3cb1a7ab455e4d06732aea815e740354a3db5226b8352dd"
+      },
+      "chinese-source-screening.json": {
+        "bytes": 1195,
+        "sha256": "69dd457e2be0543ed568d7c8ebbff899038167eac709c91814d7947067600cc7"
+      },
+      "chinese-translation-queue.json": {
+        "bytes": 1401,
+        "sha256": "8aa5aeaa52a7c6697d0460c0b5473554f2cee121a293d0d1e21c4c69e10074da"
+      },
+      "dictionary-navigation.json": {
+        "bytes": 3715,
+        "sha256": "4a9a310c1340a867cd8d56386c3a8fd4fbb823c90832aaaba03e3b7e3881e948"
+      },
+      "full-build-evidence.json": {
+        "bytes": 2955051,
+        "sha256": "b2322e33fb355e0f2354cf92a39938549d5925e301afc88a72736d19e4ac2037"
+      },
+      "full-build.json": {
+        "bytes": 1340335,
+        "sha256": "c829ced92c99bd5931ec57dfa271e5fd73c298e0a16f5541f5e3000856a75708"
+      },
+      "hardware.txt": {
+        "bytes": 3339,
+        "sha256": "d53395eb22c253f3a0299c1dbdbdd80d7487a420a47f2f957b93828db88909cc"
+      },
+      "japanese-definitions.json": {
+        "bytes": 1488,
+        "sha256": "a487d29ea5dcb2fd6cc7e99a98b11f70e5661b43e97ca3d1f52d735147854319"
+      },
+      "japanese-kamaeru-desktop.png": {
+        "bytes": 729499,
+        "sha256": "1ed9ccc393a4fe115d61eff8c30301edd9a20a8a8ed18fd23d9f0be620ec16d1"
+      },
+      "japanese-kamaeru-mobile.png": {
+        "bytes": 710807,
+        "sha256": "e4990b70c37d7f2f9664c33cfc94b4ff940b2e263226b3415ecacf1eacaae84a"
+      },
+      "japanese-review-evaluation.json": {
+        "bytes": 145492,
+        "sha256": "a8726dc9024136aae2c7c373d9415e0c216eddbbed01afddd3ff120b3328cd90"
+      },
+      "learning-desktop-light.png": {
+        "bytes": 68417,
+        "sha256": "d3088c949eaa0cc63ee7f10a97cca5af6be34b9c3b44c01905b348f47dd7f5fe"
+      },
+      "learning-mobile-dark.png": {
+        "bytes": 66397,
+        "sha256": "1a59a9c5942d46526880b9728975d080ade32d3bec8e686ad306e23798d963c9"
+      },
+      "learning-mobile-light.png": {
+        "bytes": 66720,
+        "sha256": "6286e832bfc31ad29cf09268679aa44665fa0d35c55c3cc1fe79a938a943c438"
+      },
+      "metadata-candidate-mobile.png": {
+        "bytes": 276286,
+        "sha256": "ddb6472e4a5064b85f4caa78c35a9ea4bb82ae6aa3a7db0309cdebf4b43e7854"
+      },
+      "metadata-region-mobile.png": {
+        "bytes": 346375,
+        "sha256": "8b0bf695aff091fd2c41d8cc9e49b19fb685c1096177d6d8342ae2840806c4c8"
+      },
+      "notes-candidates-mobile.png": {
+        "bytes": 273353,
+        "sha256": "53f7bf5ac018c861c90391f4e590f8206583f9cdfd1c3c05618976780e2979af"
+      },
+      "paged-all-all.png": {
+        "bytes": 249708,
+        "sha256": "cd2d78d9e0c0acb6fbc5ff1eeadb3f0e7418e809fc8188423515f2d687671a5a"
+      },
+      "paged-browser-performance.json": {
+        "bytes": 26472,
+        "sha256": "2ab92058b76678c1b9aca186027795c616e74e2b8154e6b75d906ddd7aa0ffc1"
+      },
+      "paged-default-n1-a.png": {
+        "bytes": 252965,
+        "sha256": "9903c14e6983ae8dffee06ca945616bc98b8b87f3b166d6355cd08e823682823"
+      },
+      "paged-detail-candidate.png": {
+        "bytes": 274360,
+        "sha256": "57506fdfd9dd7d6bf33f6a007107ff636709626c5c181cbb8eb1ce9e72f33005"
+      },
+      "paged-detail-revised.png": {
+        "bytes": 357939,
+        "sha256": "e6939bbb2c40da59ae638ccb9bd8a2ff83584894ca02aff522d97930d0d8a01c"
+      },
+      "paged-detail-supplement.png": {
+        "bytes": 368067,
+        "sha256": "d650d30b04a2fb1e5b369560c633fd49403a32a56f9ff6c57e8d252cc0c0b9fe"
+      },
+      "reference-desktop.png": {
+        "bytes": 336435,
+        "sha256": "9cd6c4f0be4753352da1d19bcae28cb0a3dc2b1bdbbeb97687c98d1859d97e50"
+      },
+      "paged-n1-all.png": {
+        "bytes": 252732,
+        "sha256": "32a27a26e1558ef55343f5008d165907775cede9d781e7bd0c6a13723e70fd2b"
+      },
+      "restricted-candidate-desktop.png": {
+        "bytes": 314838,
+        "sha256": "a11057da7efd6b48a4d3dc1e5ef0027c8f5f2418985ed51c4486be0692887984"
+      },
+      "restricted-candidate-mobile.png": {
+        "bytes": 313287,
+        "sha256": "399ccdd77c5de6d0e9d935c3bc869524b1a5a9deb8a39e3ad9b876ba81c869f2"
+      },
+      "reference-mobile.png": {
+        "bytes": 335584,
+        "sha256": "c5c58d8838f9e54381884348635ad1edaf2f57b93ff0cb9d543435c0f3dffbf5"
+      },
+      "revised-aligned-mobile.png": {
+        "bytes": 323385,
+        "sha256": "eedbc023a821c414de972b1380c0915bb37876ea9288b26b0c0596b7eb4973a2"
+      },
+      "revised-reference-mobile.png": {
+        "bytes": 263793,
+        "sha256": "97e42c4c1de466e2a303466430dd740799638f35b80954395f20ed6a009c963c"
+      },
+      "sense-example-coverage.json": {
+        "bytes": 8687,
+        "sha256": "7656768688cea73e2d1f581a5c25239c4615b56c71501b1b2633676d6eefb5eb"
+      },
+      "source-pair.json": {
+        "bytes": 372,
+        "sha256": "45261e29c3400ca3023059840bc5bec8a4844d33986ad982821b27eb4e67ed4d"
+      },
+      "spelling-candidate-desktop.png": {
+        "bytes": 265030,
+        "sha256": "467945fd49d65a5ba3201ffd39a2fa2f50d49484326826a2e9a827548d4caa2b"
+      },
+      "spelling-candidate-mobile.png": {
+        "bytes": 266590,
+        "sha256": "d4ded664314f47b7d996b37496aabc1404b50bfb3faf72143e2c4123e5b03f68"
+      },
+      "spelling-date-mobile.png": {
+        "bytes": 265426,
+        "sha256": "1cb7892e90fac65c2f23a9a863ac52db9bca7c497afe5d2ed6601ca29d358d27"
+      },
+      "split-sense-references-mobile.png": {
+        "bytes": 426365,
+        "sha256": "c4a74077775d8dc784e443ec9412d1320d88a7de40034185adbaaaf9f3e4684f"
+      },
+      "study-kamite-desktop.png": {
+        "bytes": 191447,
+        "sha256": "29bf635ab4a4e3675e4e1be9e8a1606f714b0c8fe901d3e113d76a4d9a4bb7b3"
+      },
+      "study-kamite-mobile.png": {
+        "bytes": 183937,
+        "sha256": "adf08977845c2463cf93be8f161df26addad0b6d97889fdf5353fdda02ce5d2e"
+      },
+      "study-reliability.json": {
+        "bytes": 6449,
+        "sha256": "05c9cee403d36b88fc70857845a135e1027e883b601a1996db087cb22c71b2ad"
+      },
+      "study-scheduling.json": {
+        "bytes": 4115,
+        "sha256": "1148576d31ba028327de23636ad0219922618ebfe2b3e4b10d7a721a83250b2f"
+      },
+      "study-uwate-desktop.png": {
+        "bytes": 209661,
+        "sha256": "a24430e5821c9778b3ac88ce5c4fad24d212dfc3cb36201d390ecea72904efa3"
+      },
+      "study-uwate-mobile.png": {
+        "bytes": 203226,
+        "sha256": "626a0949bf3a40e5793ce78132f07e43da51a623886cd5cd49201657638ee360"
+      }
+    },
+    "build": {
+      "fullBuild": {
+        "bytes": 1340335,
+        "sha256": "c829ced92c99bd5931ec57dfa271e5fd73c298e0a16f5541f5e3000856a75708"
+      },
+      "evidence": {
+        "bytes": 2955051,
+        "sha256": "b2322e33fb355e0f2354cf92a39938549d5925e301afc88a72736d19e4ac2037"
+      },
+      "equivalent": true,
+      "different": [],
+      "recomputedComparisonPassed": true,
+      "baselineCommit": "a2e4f96befb3c9918cda204f42cfcbfebc776d61",
+      "comparisonScope": "exact rows, schemas and public bytes after independently verified Chinese revisions and candidate-policy changes are reversed; actual evidence retained; additional paging files independently proved against retained legacy rows; Japanese files independently checked against pinned original sources, target pairs and editorial records; only the independently proved Japanese learning file and three capability fields excluded, with exact committed text, parent definition/target/pair binding and complete example translations verified",
+      "comparatorSha256": "f6fae1179a2ab7cfda4c1dfb98739f8edc2c6d9045b9929e942923bec2fc04e7"
+    },
+    "cache": {
+      "fullBuilds": 9,
+      "candidateBuildsWithLearningAudit": 8,
+      "layerScenarios": {
+        "seed": {
+          "master": false,
+          "examples": false,
+          "chinese": false
+        },
+        "warm": {
+          "master": true,
+          "examples": true,
+          "chinese": true
+        },
+        "partial": {
+          "master": true,
+          "examples": false,
+          "chinese": true
+        }
+      },
+      "exportScenarios": {
+        "seed": false,
+        "warm": true,
+        "missing": false,
+        "corrupt": false
+      },
+      "candidateEvidenceSha256": "f1fb55ed8c72d10449e44e0e8e2fdbfc08fd62ac77201516df2e3dcd17f22125",
+      "exportCacheKey": "5c9c7bcd451d154fcdfcc4b1620de139a30066f7a0e9e746b35ca14d8ccceac9",
+      "allScenariosPassed": true,
+      "layerScope": "local content-addressed layers on same runner; includes hashing and SQLite checks; excludes Actions remote cache upload/download; fresh public export every scenario",
+      "exportScope": "same verified warm database layers; stable JSON restore uses checked copies; dynamic Chinese output and full seal rerun; cold seed includes verified cache saving; missing and corrupt core files rebuild independently; Actions upload/download excluded",
+      "verificationBoundary": "Export scenarios carry recomputed complete evidence digests. Layer scenarios carry reuse flags and summaries; their complete evidence equality is enforced by the committed benchmark before reporting, backed by this exact job's success."
+    },
+    "learning": {
+      "files": [
+        "5a4b6ac02d1da2daa712/japanese-learning.json"
+      ],
+      "file_count": 1,
+      "bytes": 2117576,
+      "file_sha256": "520b45cd13d2c9134f6dfa275c091e7f271304ad4c65decb10d5422a70906968",
+      "files_sha256": "b26ffc316c0b5f124662946774eea1ce88202c04b20096a2838e5ffe1f1b6610",
+      "counts": {
+        "entry": 1499,
+        "note": 2530,
+        "collocation": 2656,
+        "exampleTranslation": 2530,
+        "reviewed": 0
+      },
+      "registry": {
+        "bytes": 2645809,
+        "sha256": "386387b0781141691da446573ba534e6bffcf7a86c9cd956a43061f3aee38a27"
+      },
+      "parent_editorial_registry": {
+        "bytes": 916500,
+        "sha256": "db4d15dfd90eaa10f298aeb0cab62945416e4a8e542e7917e5167dfa2048dcb1"
+      },
+      "dependency_file_count": 635,
+      "dependency_files_sha256": "a76b1590751aa2b563dfe43d88440f3a6a16f59f946fa3bf04789fbed00d0c8b",
+      "project_credit_sha256": "de202fa400c2e67628dab798037aa2ee25b12cdc57dd7754356cf8a60479e568",
+      "definition_bindings_sha256": "1872065a1ca04762af7c2716448b5b9aea01a3c693129f04af529410f4b7c755",
+      "scope": "Exact project-authored registry text; independent JMdict target and Japanese editorial fingerprints; actual pair restrictions and complete ordered example translations; AI-assisted, human-reviewed count zero.",
+      "currentRegistryMatches": true,
+      "currentEditorialRegistryMatches": true,
+      "exactPublishedBytesFromRegistry": true,
+      "japaneseCounts": {
+        "entry": 68310,
+        "definition": 256481,
+        "candidate": 62537,
+        "supplement": 2530,
+        "reviewed": 0
+      }
+    },
+    "corePreservation": {
+      "scope": "Raw file byte counts and SHA-256 for this release versus PR 59's published catalog; no normalization.",
+      "previousVersion": "97cba25ef6aa9107691d",
+      "previousInventorySha256": "a1c6b5f4b32f29091cb592317111a5a3f8e69de19ac0e44971eccd608ac63baf",
+      "unchangedShards": 1024,
+      "relativePathProofSha256": "75237dfd65a443a4f12720f9b5bbb77cd662cea0752676004078c8b19b971fc8"
+    },
+    "fixedEvaluation": {
+      "contractPassed": true,
+      "humanGoldCases": 0,
+      "fixtureId": "japanese-review-evaluation-v1",
+      "fixtureHash": "8cd9a2a2c7fcea61410538694160482f4aaa20eaffc8996a93fa7af46b59bddc",
+      "fixtureFileSha256": "5752d0a143210f9abfdb3d8bce56baabdefa9b700cf418f9928eeeb9839da00f",
+      "engine": {
+        "call": "scripts.japanese_layer.match_entry",
+        "sourceSha256": "867eea94d1d9b3fb4951f3910a1fc852b39b4e486139f6f12402f4a90f49cbe1"
+      },
+      "strata": {
+        "synthetic_contract": {
+          "cases": 29,
+          "sourceCasePairs": 30,
+          "candidateEdges": 16,
+          "positiveEdges": 22,
+          "negativeEdges": 17,
+          "unassessedEdges": 0,
+          "truePositive": 16,
+          "falsePositive": 0,
+          "falseNegative": 6,
+          "trueNegative": 17,
+          "unassessedPredictions": 0,
+          "retainedSourceFalseNegatives": 6,
+          "referenceOnlyFalseNegatives": 6,
+          "negativeEdgesRetainedAsReference": 2,
+          "contractCases": 29,
+          "contractPassed": 29,
+          "contractFailed": 0,
+          "forcedAssignments": 0,
+          "precision": {
+            "numerator": 16,
+            "denominator": 16,
+            "value": 1.0
+          },
+          "recall": {
+            "numerator": 16,
+            "denominator": 22,
+            "value": 0.7272727272727273
+          },
+          "ambiguity": {
+            "expectedGroups": 2,
+            "preservedGroups": 2,
+            "partialGroups": 0,
+            "referenceOnlyGroups": 0,
+            "missingSourceGroups": 0,
+            "unrepresentedCandidateGroups": 0,
+            "forcedWinnerGroups": 0
+          }
+        },
+        "ai_assessed_public": {
+          "cases": 28,
+          "sourceCasePairs": 28,
+          "candidateEdges": 20,
+          "positiveEdges": 26,
+          "negativeEdges": 25,
+          "unassessedEdges": 275,
+          "truePositive": 18,
+          "falsePositive": 2,
+          "falseNegative": 8,
+          "trueNegative": 23,
+          "unassessedPredictions": 0,
+          "retainedSourceFalseNegatives": 8,
+          "referenceOnlyFalseNegatives": 8,
+          "negativeEdgesRetainedAsReference": 7,
+          "contractCases": 0,
+          "contractPassed": 0,
+          "contractFailed": 0,
+          "forcedAssignments": 0,
+          "precision": {
+            "numerator": 18,
+            "denominator": 20,
+            "value": 0.9
+          },
+          "recall": {
+            "numerator": 18,
+            "denominator": 26,
+            "value": 0.6923076923076923
+          },
+          "ambiguity": {
+            "expectedGroups": 2,
+            "preservedGroups": 1,
+            "partialGroups": 0,
+            "referenceOnlyGroups": 1,
+            "missingSourceGroups": 0,
+            "unrepresentedCandidateGroups": 0,
+            "forcedWinnerGroups": 0
+          }
+        }
+      },
+      "assessmentPolicy": {
+        "publicLabelMethod": "AI-assisted semantic assessment of Japanese source evidence and frozen target senses, not automatic English-overlap labeling and not human gold.",
+        "selection": "Purposive illustrative cases from a public lesson-tagged vocabulary pool; not random, not exhaustive, not an official JLPT sample, not an estimate of population accuracy.",
+        "unit": "One (case ID, source key, target sense ID) candidate edge.",
+        "precision": "TP/(TP+FP) over assessed predicted edges only; unassessed predictions are counted separately and excluded.",
+        "recall": "TP/(TP+FN) over all explicitly positive edges, including semantic relationships the conservative matcher intentionally misses.",
+        "emptyDenominator": "null, never an assumed perfect score.",
+        "referenceBoundary": "A retained lexical source reference is not a correct semantic candidate. Known-negative references and retained positive misses are reported separately.",
+        "ambiguity": "A group is preserved only when all assessed plausible target candidates remain; a source-only reference is reported separately and never counted as candidate preservation.",
+        "noHumanApproval": "All cases have humanReviewed=false. Evaluation never writes editorial approvals or changes the matching algorithm."
+      },
+      "scope": "Fixed matcher cases: synthetic contracts and purposive AI assessments. Not human gold, population accuracy, or semantic certification of the 2,334 new example senses."
+    },
+    "browser": {
+      "actualCatalog": {
+        "checksPassed": 16,
+        "checks": [
+          "exact source-bound Japanese text",
+          "unreviewed provenance in independent source disclosures",
+          "collapsed learning details keep AI status visible",
+          "one learning expansion reveals explanation usage and license",
+          "language switching resets learning disclosures",
+          "Chinese examples stay visible outside collapsed learning details",
+          "three display languages",
+          "no requests during language switching",
+          "study database names and versions unchanged",
+          "mobile layout",
+          "references outside formal senses",
+          "missing fallback",
+          "optional-sidecar failure fallback",
+          "original learning notes and exact parent example translations",
+          "learning failure preserves Japanese and core",
+          "learning-only retry after HTTP and checksum faults"
+        ],
+        "pageErrors": [],
+        "chromium": "153.0.8010.12",
+        "catalog": {
+          "version": "5a4b6ac02d1da2daa712",
+          "snapshot": "18bcfffb78a3d3d00b2d54280aa9569bceb712dd251e4cf1b0214f03c392df66",
+          "entries": 219427,
+          "japaneseEntryCount": 68310,
+          "japaneseDefinitionCount": 256481,
+          "japaneseLearningEntryCount": 1499,
+          "japaneseLearningNoteCount": 2530
+        },
+        "scope": "Built Chromium UI against the full sealed catalog; explicit HTTP and checksum fault cases intercept optional Japanese/learning sidecars."
+      },
+      "pagedActualCatalog": {
+        "routesPassed": 6,
+        "pageErrors": [],
+        "scope": "Actual built Chromium UI and full sealed catalog on the supplied localhost/CI server. Each case has a fresh browser context and worker cache; server/OS caches are not reset. One observation per route, not WAN latency or a statistical speed claim. No data interception or API fixture is used."
+      },
+      "navigationFixture": {
+        "checksPassed": 20,
+        "pageErrors": [],
+        "scope": "Actual Chromium against the built UI with a local API fixture; no production learning records."
+      },
+      "chinesePlacement": {
+        "matchingCases": 10,
+        "pageErrors": []
+      },
+      "studyReliability": {
+        "checksPassed": 4,
+        "pageErrors": [],
+        "dataScope": "Full sealed public catalog served by the built site; no API interception.",
+        "lifecycleScope": "Synthetic lifecycle only: explicitly dispatched window focus after another tab adds a card, and document visibilitychange after another tab rates it. Both documents remain visible under Playwright focus emulation. Event counters, application DOM, and real shared IndexedDB writes are checked; native OS/browser tab activation is not measured."
+      },
+      "scheduling": {
+        "casesPassed": 3,
+        "scope": "Same-process Node function elapsed-time comparison of CPU-bound computation (performance.now, not process CPU accounting) with synthetic valid histories. Existing loadCards validation is represented by parseBackup (same record/replay, plus duplicate-key validation); old next and render replay complete schedules. The new panel-local session rereads injected raw records and reuses validated unchanged schedules. IndexedDB I/O, structured-clone transfer, DOM, and network are excluded. Browser correctness is separately checked by benchmarks/study-reliability.mjs."
+      }
+    },
+    "url": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/48274711818",
+    "pythonRuns": [
+      48274711831,
+      48280589011
+    ]
+  },
+  "deployment": {
+    "runId": 48280588990,
+    "url": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/48280588990",
+    "commit": "b8bdbe61eced5bb7d47c725adbbbff24ebe4a3bc",
+    "conclusion": "success",
+    "updatedAtUtc": "2026-12-09T10:26:10Z",
+    "artifacts": [
+      {
+        "id": 16272855629,
+        "name": "github-pages-1",
+        "bytes": 121184986,
+        "githubReportedDigest": "sha256:b5449689b177bbe50c71b86f1e321ade7a2bd32874d36443009e880edf83428c"
+      },
+      {
+        "id": 16272255710,
+        "name": "public-catalog-48280588990-1",
+        "bytes": 115529887,
+        "githubReportedDigest": "sha256:9416cf6ad1a836d160a225fdd08a9d49954c95a11aea002f9f431735cfda23ff"
+      },
+      {
+        "id": 16270404048,
+        "name": "public-ui-48280588990-1",
+        "bytes": 144827,
+        "githubReportedDigest": "sha256:a57a0bd68db084d7aab45f84995c818f63cca10d6e7b4bcdd9a208b7e188d17b"
+      }
+    ]
+  },
+  "catalog": {
+    "version": "5a4b6ac02d1da2daa712",
+    "snapshot": "18bcfffb78a3d3d00b2d54280aa9569bceb712dd251e4cf1b0214f03c392df66",
+    "sourceDate": "2026-12-07",
+    "producer": "a14c5698bbe186cb14e6b6fd94fe5dd1eecdc649de03a98990b4017b2ee154dd",
+    "inventorySha256": "4d7a143c05d7f3e14a63c0294f62fb5952b36837f637e3ade43645991c164bce",
+    "manifestSha256": "4f86f06ceb79e9f21aa4fcf6eaea492a2f2b9a70a8ef9ca0b61e2fa9d69df343",
+    "inventoryBytes": 417274,
+    "manifestBytes": 2309,
+    "files": 3039,
+    "entries": 219427,
+    "producerSource": "Successful full-source job log, exact env PRODUCER field"
+  },
+  "content": {
+    "addedEntries": 1394,
+    "addedSenses": 2334,
+    "entryCountScope": "addedEntries counts distinct existing dictionary entries receiving new sense examples, including entries already in the learning layer.",
+    "previousLearningEntries": 135,
+    "netNewLearningEntries": 1364,
+    "previousLearningEntriesAugmented": 30,
+    "addedBilingualExamplePairs": 2334,
+    "totalLearningEntries": 1499,
+    "totalLearningNotes": 2530,
+    "totalBilingualExamplePairs": 2530,
+    "totalCollocations": 2656,
+    "previousNotesRetainedUnchanged": 196,
+    "allNewTargetsWereMeasuredMissing": true,
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed",
+    "humanReviewed": 0,
+    "independentAiContentReview": true
+  },
+  "unresolvedSourceQuestions": [
+    {
+      "id": 1239000,
+      "sense": 2,
+      "targetHash": "77ee59b01b7e9270c6bce59e28f00d2fe6ccc173aeac116bd55d4df39883b27c",
+      "reason": "源条目仅允许こごらす，却包含集中注意义。大辞泉与精選日国将集中义列在こらす，こごらす为使凝固；尚未找到该受限读音的独立集中义证据。",
+      "sources": [
+        "https://kotobank.jp/word/凝らす-500443"
+      ],
+      "status": "source_question_unresolved",
+      "excludedFromDenominator": false
+    },
+    {
+      "id": 1471250,
+      "sense": 2,
+      "targetHash": "d194d3e0f1df4262845b846ddd50b18fc69b5ae9796d9d66b47e7e9508dba3c3",
+      "reason": "源英释限定为(application) crash，中文为应用程序崩溃、闪退；可查日语技术资料将程序异常退出称为クラッシュ。IPA资料虽把crash firmware译为破壊する，但不足以确认破壊可独立表示普通应用闪退，不能用数据损坏例句替代此义。",
+      "sources": [
+        "https://developer.android.com/topic/performance/issues/crash?hl=ja",
+        "https://www.ipa.go.jp/jinzai/ics/core_human_resource/final_project/2022/ngi93u0000002jso-att/000099578.pdf",
+        "https://www.jnsa.org/ikusei/glossary/index.html"
+      ],
+      "status": "source_question_unresolved",
+      "excludedFromDenominator": false
+    },
+    {
+      "id": 1583630,
+      "sense": 7,
+      "targetHash": "6ce05ad5ed4b0de0a58d46e31012b32909b9286f118271331b80af58c29f8c17",
+      "reason": "源英释为soup base，但大辞泉、精選日国的付き条目及料理术语资料均未查到此义；不能用付き出し或つけ汁替代原词与读音。",
+      "sources": [
+        "https://kotobank.jp/word/付き-540948",
+        "https://oisiiryouri.com/tsu-ryouriyougo-dictionary/",
+        "https://kotobank.jp/word/日本料理おもな調理用語-1614552"
+      ],
+      "status": "source_question_unresolved",
+      "excludedFromDenominator": false
+    }
+  ],
+  "coverage": {
+    "schema": 1,
+    "method": "exact-sense-example-coverage-v1",
+    "language": "ja",
+    "scope": "Complete entry details, without a selected spelling/reading pair.",
+    "counts": {
+      "all": {
+        "entries": 219427,
+        "structuralSenses": 680123,
+        "readableSenses": 255065,
+        "hiddenSenses": 425058,
+        "entriesWithCoreExamples": 28944,
+        "entriesWithBoundJapaneseExamples": 1499,
+        "entriesWithAnySenseExamples": 29536,
+        "entriesWithBilingualLearningExamples": 1499,
+        "entriesWithMissingReadableExamples": 196256,
+        "readableEntriesWithoutAnyExamples": 189891,
+        "coreExampleSenses": 32477,
+        "boundJapaneseExampleSenses": 2530,
+        "bilingualLearningExampleSenses": 2530,
+        "readableSensesWithExamples": 34974,
+        "readableSensesWithoutExamples": 220091,
+        "readableSensesWithDisplayedExamples": 34974,
+        "readableSensesWithoutDisplayedExamples": 220091,
+        "coreExampleRecords": 35995,
+        "boundJapaneseExampleRecords": 2530,
+        "bilingualLearningExamplePairs": 2530,
+        "unalignedJapaneseExampleRecordsExcluded": 239629,
+        "readableExampleCoveragePercent": 13.7118
+      },
+      "N1": {
+        "entries": 3054,
+        "structuralSenses": 30409,
+        "readableSenses": 5390,
+        "hiddenSenses": 25019,
+        "entriesWithCoreExamples": 2462,
+        "entriesWithBoundJapaneseExamples": 1496,
+        "entriesWithAnySenseExamples": 3054,
+        "entriesWithBilingualLearningExamples": 1496,
+        "entriesWithMissingReadableExamples": 3,
+        "readableEntriesWithoutAnyExamples": 0,
+        "coreExampleSenses": 2890,
+        "boundJapaneseExampleSenses": 2527,
+        "bilingualLearningExampleSenses": 2527,
+        "readableSensesWithExamples": 5387,
+        "readableSensesWithoutExamples": 3,
+        "readableSensesWithDisplayedExamples": 5387,
+        "readableSensesWithoutDisplayedExamples": 3,
+        "coreExampleRecords": 3368,
+        "boundJapaneseExampleRecords": 2527,
+        "bilingualLearningExamplePairs": 2527,
+        "unalignedJapaneseExampleRecordsExcluded": 20213,
+        "readableExampleCoveragePercent": 99.9443
+      },
+      "N2": {
+        "entries": 1737,
+        "structuralSenses": 18215,
+        "readableSenses": 3240,
+        "hiddenSenses": 14975,
+        "entriesWithCoreExamples": 1543,
+        "entriesWithBoundJapaneseExamples": 0,
+        "entriesWithAnySenseExamples": 1543,
+        "entriesWithBilingualLearningExamples": 0,
+        "entriesWithMissingReadableExamples": 807,
+        "readableEntriesWithoutAnyExamples": 194,
+        "coreExampleSenses": 1919,
+        "boundJapaneseExampleSenses": 0,
+        "bilingualLearningExampleSenses": 0,
+        "readableSensesWithExamples": 1919,
+        "readableSensesWithoutExamples": 1321,
+        "readableSensesWithDisplayedExamples": 1919,
+        "readableSensesWithoutDisplayedExamples": 1321,
+        "coreExampleRecords": 2374,
+        "boundJapaneseExampleRecords": 0,
+        "bilingualLearningExamplePairs": 0,
+        "unalignedJapaneseExampleRecordsExcluded": 12571,
+        "readableExampleCoveragePercent": 59.2284
+      },
+      "N3": {
+        "entries": 1648,
+        "structuralSenses": 20578,
+        "readableSenses": 3916,
+        "hiddenSenses": 16662,
+        "entriesWithCoreExamples": 1596,
+        "entriesWithBoundJapaneseExamples": 0,
+        "entriesWithAnySenseExamples": 1596,
+        "entriesWithBilingualLearningExamples": 0,
+        "entriesWithMissingReadableExamples": 789,
+        "readableEntriesWithoutAnyExamples": 52,
+        "coreExampleSenses": 2286,
+        "boundJapaneseExampleSenses": 0,
+        "bilingualLearningExampleSenses": 0,
+        "readableSensesWithExamples": 2286,
+        "readableSensesWithoutExamples": 1630,
+        "readableSensesWithDisplayedExamples": 2286,
+        "readableSensesWithoutDisplayedExamples": 1630,
+        "coreExampleRecords": 2878,
+        "boundJapaneseExampleRecords": 0,
+        "bilingualLearningExamplePairs": 0,
+        "unalignedJapaneseExampleRecordsExcluded": 18730,
+        "readableExampleCoveragePercent": 58.3759
+      },
+      "N4": {
+        "entries": 646,
+        "structuralSenses": 8986,
+        "readableSenses": 1865,
+        "hiddenSenses": 7121,
+        "entriesWithCoreExamples": 635,
+        "entriesWithBoundJapaneseExamples": 0,
+        "entriesWithAnySenseExamples": 635,
+        "entriesWithBilingualLearningExamples": 0,
+        "entriesWithMissingReadableExamples": 335,
+        "readableEntriesWithoutAnyExamples": 11,
+        "coreExampleSenses": 1125,
+        "boundJapaneseExampleSenses": 0,
+        "bilingualLearningExampleSenses": 0,
+        "readableSensesWithExamples": 1125,
+        "readableSensesWithoutExamples": 740,
+        "readableSensesWithDisplayedExamples": 1125,
+        "readableSensesWithoutDisplayedExamples": 740,
+        "coreExampleRecords": 1603,
+        "boundJapaneseExampleRecords": 0,
+        "bilingualLearningExamplePairs": 0,
+        "unalignedJapaneseExampleRecordsExcluded": 9660,
+        "readableExampleCoveragePercent": 60.3217
+      },
+      "N5": {
+        "entries": 692,
+        "structuralSenses": 10884,
+        "readableSenses": 2313,
+        "hiddenSenses": 8571,
+        "entriesWithCoreExamples": 673,
+        "entriesWithBoundJapaneseExamples": 0,
+        "entriesWithAnySenseExamples": 673,
+        "entriesWithBilingualLearningExamples": 0,
+        "entriesWithMissingReadableExamples": 376,
+        "readableEntriesWithoutAnyExamples": 19,
+        "coreExampleSenses": 1375,
+        "boundJapaneseExampleSenses": 0,
+        "bilingualLearningExampleSenses": 0,
+        "readableSensesWithExamples": 1375,
+        "readableSensesWithoutExamples": 938,
+        "readableSensesWithDisplayedExamples": 1375,
+        "readableSensesWithoutDisplayedExamples": 938,
+        "coreExampleRecords": 1942,
+        "boundJapaneseExampleRecords": 0,
+        "bilingualLearningExamplePairs": 0,
+        "unalignedJapaneseExampleRecordsExcluded": 11765,
+        "readableExampleCoveragePercent": 59.4466
+      },
+      "untagged": {
+        "entries": 211650,
+        "structuralSenses": 591051,
+        "readableSenses": 238341,
+        "hiddenSenses": 352710,
+        "entriesWithCoreExamples": 22035,
+        "entriesWithBoundJapaneseExamples": 3,
+        "entriesWithAnySenseExamples": 22035,
+        "entriesWithBilingualLearningExamples": 3,
+        "entriesWithMissingReadableExamples": 193946,
+        "readableEntriesWithoutAnyExamples": 189615,
+        "coreExampleSenses": 22882,
+        "boundJapaneseExampleSenses": 3,
+        "bilingualLearningExampleSenses": 3,
+        "readableSensesWithExamples": 22882,
+        "readableSensesWithoutExamples": 215459,
+        "readableSensesWithDisplayedExamples": 22882,
+        "readableSensesWithoutDisplayedExamples": 215459,
+        "coreExampleRecords": 23830,
+        "boundJapaneseExampleRecords": 3,
+        "bilingualLearningExamplePairs": 3,
+        "unalignedJapaneseExampleRecordsExcluded": 166690,
+        "readableExampleCoveragePercent": 9.6005
+      }
+    },
+    "selection": {
+      "priorityFileSha256": null,
+      "preferLevel": null,
+      "onlyPriority": false,
+      "priorityWordCount": 0,
+      "matchedPriorityWords": 0,
+      "filterLevels": [],
+      "limit": 0,
+      "unmatchedPriorityWordCount": 0
+    },
+    "notes": [
+      "Readable senses follow web/src/readable-senses.ts, including Chinese side layers and Japanese learning notes.",
+      "Available examples require a nonempty Japanese core example or an exact-sense supplement/reviewed Japanese definition. Reference/candidate source examples are excluded.",
+      "Displayed examples reflect the chosen language: ja uses core and bound Japanese examples; zh uses core and bilingual learning examples; en uses core examples only.",
+      "Bilingual counts mean original Japanese-Chinese learning pairs. Core Japanese-English examples do not count as Chinese translations.",
+      "Record counts retain source associations; sense counts deduplicate by entry ID and sense ID. Shared sentences are not globally deduplicated.",
+      "Community N1-N5 labels are entry tags, not official JLPT lists or verified examination-sense assignments. An entry with several tags is counted once in each relevant group.",
+      "manifest.exampleCount counts source-example entries, not covered senses. Hidden structural senses remain separate from readable missing senses.",
+      "Queue ranking and automated validation are not human semantic review; generated drafts remain unreviewed."
+    ],
+    "version": "5a4b6ac02d1da2daa712",
+    "snapshot": "18bcfffb78a3d3d00b2d54280aa9569bceb712dd251e4cf1b0214f03c392df66",
+    "sourceDate": "2026-12-07",
+    "producer": "a14c5698bbe186cb14e6b6fd94fe5dd1eecdc649de03a98990b4017b2ee154dd",
+    "inventorySha256": "4d7a143c05d7f3e14a63c0294f62fb5952b36837f637e3ade43645991c164bce",
+    "frozenLockSha256": "e9d7a9dac4beb9cc205f965ef41238b0d4bc42e027c3ecd32839f81e607b10b3",
+    "manifestSourceExampleEntries": 28944,
+    "matchesAfterCoverageCounts": true,
+    "afterCoverageSha256": "ed37441129b72e654abcc2d883239217495417952a1081fbc5e50ea0af1415f5",
+    "comparisonScope": "All seven complete count groups and semantics/source fields match after-coverage. Catalog identity is checked against formal CI; queue selection options are not coverage filters."
+  },
+  "live": {
+    "checkedAtUtc": "2026-12-09T10:32:51.169819+00:00",
+    "origin": "https://kai987.github.io/Comprehensive-Japanese-JLPT-Vocabulary-Database/",
+    "catalogVersion": "5a4b6ac02d1da2daa712",
+    "snapshot": "18bcfffb78a3d3d00b2d54280aa9569bceb712dd251e4cf1b0214f03c392df66",
+    "manifestSha256": "4f86f06ceb79e9f21aa4fcf6eaea492a2f2b9a70a8ef9ca0b61e2fa9d69df343",
+    "inventorySha256": "4d7a143c05d7f3e14a63c0294f62fb5952b36837f637e3ade43645991c164bce",
+    "producer": "a14c5698bbe186cb14e6b6fd94fe5dd1eecdc649de03a98990b4017b2ee154dd",
+    "verifiedFiles": 639,
+    "reusedVerifiedDownloads": 236,
+    "downloadedThisPass": 403,
+    "allPublishedLearningRecordsMatch": true,
+    "bindings": {
+      "entry": 1499,
+      "note": 2530,
+      "collocation": 2656,
+      "exampleTranslation": 2530,
+      "reviewed": 0
+    },
+    "inventoryMatchesProductionCI": true,
+    "productionRunId": 48274711818,
+    "humanReviewed": 0,
+    "scope": "Published manifest, inventory and all core/Japanese dependencies of the complete committed learning registry. This is not a download of the entire dictionary."
+  },
+  "limitations": [
+    "Three unresolved source questions remain missing and remain in the original N1 readable-sense denominator.",
+    "Coverage counts readable senses in complete entry details, without a selected spelling/reading pair. Hidden empty structural senses and unaligned references/candidates do not count as covered.",
+    "New bilingual examples are displayed in Japanese-priority and Chinese modes; English mode retains core-source examples.",
+    "All authored learning content is AI-assisted and human-unreviewed. Independent AI review and automated validation are not human review.",
+    "Live verification fetched the complete learning registry and all its core/Japanese dependencies, not every dictionary file. The entire published inventory matches the successful production CI candidate byte-for-byte."
+  ]
+}
