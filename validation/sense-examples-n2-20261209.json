@@ -650,8 +650,10 @@
     }
   },
   "formalSourceRebuild": {
-    "status": "required_before_merge",
-    "note": "The local overlay is not represented as a full source rebuild. Exact CI and deployment results are recorded in a later release receipt."
+    "status": "passed",
+    "releaseReceipt": "validation/sense-examples-n2-20261209-release.json",
+    "localPreviewRemainsSeparatelyIdentified": true,
+    "note": "Formal nine-build source reconstruction, exact Pages publication, all learning SDK readback and focused live UI checks completed. The earlier local overlay retains its own identity and known serialization boundary."
   },
   "independentRegistryReview": {
     "baselineCommit": "be2cd39f7764050a2a9579f42d31cb125c7f8c17",
@@ -748,7 +750,8 @@
       "retainedSourceQuestions": 9,
       "completionClaim": "complete=false; documentation explicitly retains nine gaps",
       "testLogHashesMatched": true,
-      "formalSourceRebuildStatus": "required_before_merge"
+      "formalSourceRebuildStatusAtReview": "required_before_merge",
+      "reviewTiming": "Historical pre-merge registry review; current formal and live release status is recorded at top level and in the release receipt."
     }
   }
 }

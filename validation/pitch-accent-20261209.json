@@ -554,7 +554,7 @@
     }
   ],
   "formalRelease": {
-    "status": "pending",
+    "status": "published_and_live_verified",
     "requiredBeforeMerge": [
       "Exact-head infrastructure checks",
       "Nine full source builds and eight independent candidate audits with all existing comparison gates",
@@ -566,7 +566,8 @@
       "Live browser verification"
     ],
     "localPreviewIsFullSourceRebuild": false,
-    "localSdkReadbackIsBrowserRenderingTest": false
+    "localSdkReadbackIsBrowserRenderingTest": false,
+    "releaseReceipt": "validation/pitch-accent-20261209-release.json"
   },
   "limitations": [
     "349 of 4791 N1/N2 entries have no compatible exact-source dictionary-form accent record.",
