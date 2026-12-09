@@ -59,7 +59,9 @@
     "sense": 6,
     "targetHash": "738cb13c928b1149a2d8f0291682f2ffb5603bd0f7282b5a9c1ee6c244d5ae99",
     "text": "相手を欺いたり自分に都合よく見せたりするために、事実でない話や理由などを作る。",
-    "examples": [],
+    "examples": [
+      "役人は不正を隠そうと、言を構えて人々を欺いた。"
+    ],
     "method": "ai_assisted",
     "reviewStatus": "unreviewed"
   },
@@ -68,7 +70,9 @@
     "sense": 7,
     "targetHash": "9b10776f85b94f9fce16f91f3048b75daba9b15367d28746b52b50fa38ab723f",
     "text": "目的を実現するための計画や手段を考え、たくらむ。",
-    "examples": [],
+    "examples": [
+      "家臣たちは主君を追い落とそうと、ひそかに謀計を構えた。"
+    ],
     "method": "ai_assisted",
     "reviewStatus": "unreviewed"
   },

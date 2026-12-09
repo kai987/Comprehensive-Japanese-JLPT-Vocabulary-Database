@@ -227,5 +227,29 @@ class JapaneseLearningTests(LearningFixture):
                                                if key not in learning.MANIFEST_FIELDS})
 
 
+class JapaneseLearningRegistryTests(unittest.TestCase):
+    def test_project_learning_senses_have_complete_bilingual_examples(self):
+        # This is an editorial coverage requirement for the committed project
+        # content, not a schema restriction on sources with no examples.
+        edits = japanese.load_editorial()
+        notes = learning.load()
+        by_target = {(row['id'], row['sense']): row for row in notes}
+        self.assertGreaterEqual(len(edits), 54)
+        self.assertEqual(set(by_target), {(row['id'], row['sense']) for row in edits})
+        for edit in edits:
+            target = (edit['id'], edit['sense'])
+            with self.subTest(target=target):
+                note = by_target[target]
+                self.assertTrue(edit['examples'])
+                self.assertEqual([example['ja'] for example in note['exampleTranslations']],
+                                 edit['examples'])
+                self.assertTrue(all(example['zh'].strip() for example in note['exampleTranslations']))
+                self.assertEqual(note['targetHash'], edit['targetHash'])
+                source = {'source': 'jmdict_ja_supplement', 'sourceEntry': str(edit['id']),
+                          'sourceSense': str(edit['sense']), 'targetHash': edit['targetHash'],
+                          'text': edit['text'], 'examples': edit['examples'], 'method': edit['method']}
+                self.assertEqual(note['definitionHash'], fingerprint(source))
+
+
 if __name__ == '__main__':
     unittest.main()
