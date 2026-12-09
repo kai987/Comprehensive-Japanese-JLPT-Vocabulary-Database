@@ -1,0 +1,4934 @@
+{
+  "schema": 1,
+  "batch": "sense-examples-n2-20261209",
+  "date": "2026-12-09",
+  "timezone": "Asia/Tokyo",
+  "status": "published_and_live_verified",
+  "contentComplete": false,
+  "site": "https://kai987.github.io/Comprehensive-Japanese-JLPT-Vocabulary-Database/",
+  "release": {
+    "pullRequest": 63,
+    "head": "b4c626e4aa969c7596f96a4191d72408a840274e",
+    "merge": "1f30d27f84f571e1d1ac3ef60321223e12236f24",
+    "tree": "36fae3fd56bb6ae9a53d38987c6c709274931f1f",
+    "parents": [
+      "be2cd39f7764050a2a9579f42d31cb125c7f8c17",
+      "b4c626e4aa969c7596f96a4191d72408a840274e"
+    ],
+    "date": "2026-12-09T14:05:00Z"
+  },
+  "outcome": {
+    "addedExamplePairs": 1312,
+    "addedEntries": 802,
+    "N2EntriesWithAnyExample": 1737,
+    "N2ReadableSensesWithExamples": 3231,
+    "N2ReadableSenses": 3240,
+    "coveragePercent": 99.7222,
+    "remainingSourceQuestions": 9,
+    "existingNotesPreserved": 2530,
+    "learningNotes": 3842,
+    "humanReviewed": 0
+  },
+  "productionCI": {
+    "schema": 1,
+    "status": "passed",
+    "reviewer": "n2_examples_a",
+    "repository": "kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database",
+    "pullRequest": 63,
+    "headSha": "b4c626e4aa969c7596f96a4191d72408a840274e",
+    "headTree": "36fae3fd56bb6ae9a53d38987c6c709274931f1f",
+    "runId": 48311327385,
+    "jobId": 148328954590,
+    "runAttempt": 1,
+    "runUrl": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/48311327385",
+    "conclusion": "success",
+    "checkout": {
+      "actualCommitFromJobLog": "24e88c020ce5b1509e9507c8bcf14b6429ff332c",
+      "mergeTree": "36fae3fd56bb6ae9a53d38987c6c709274931f1f",
+      "sameTreeAsHead": true,
+      "allCheckoutCommits": [
+        "24e88c020ce5b1509e9507c8bcf14b6429ff332c",
+        "a2e4f96befb3c9918cda204f42cfcbfebc776d61",
+        "a12eee165213d1aa639114f7d31b40882e54c19e"
+      ]
+    },
+    "requiredStepsPassed": [
+      "Validate exact full source inputs",
+      "Compare complete old and optimized production builds",
+      "Evaluate fixed Japanese matching cases on the sealed candidate",
+      "Screen original and revised Chinese glosses",
+      "Audit missing senses and generate next translation batch",
+      "Measure exact sense example coverage on the sealed candidate",
+      "Build site for actual reference placement check",
+      "Install Chromium for layout regression",
+      "Verify Chinese reference and original translation positions on real data"
+    ],
+    "artifact": {
+      "id": 16293816045,
+      "name": "production-build-comparison",
+      "githubDigest": "sha256:33ee5dfb87b00ebaa76e0a86391fa8cde224bd79ab310d7ba177b9be2e4ed755",
+      "download": {
+        "bytes": 9034567,
+        "sha256": "33ee5dfb87b00ebaa76e0a86391fa8cde224bd79ab310d7ba177b9be2e4ed755"
+      },
+      "extractedFileCount": 43,
+      "extractedFiles": {
+        "aligned-desktop.png": {
+          "bytes": 453380,
+          "sha256": "1a6637899e82ac6fce46b05b450ce4e8f47f9247358527b27c85ed78e6358055"
+        },
+        "chinese-reference-layout.json": {
+          "bytes": 2599,
+          "sha256": "7fc67de44834d2efc3cb1a7ab455e4d06732aea815e740354a3db5226b8352dd"
+        },
+        "chinese-source-screening.json": {
+          "bytes": 1195,
+          "sha256": "69dd457e2be0543ed568d7c8ebbff899038167eac709c91814d7947067600cc7"
+        },
+        "chinese-translation-queue.json": {
+          "bytes": 1401,
+          "sha256": "df1d2c5d38d876f2732cbff44093357f8174ba5cfc1eb08a9e05b343935c9070"
+        },
+        "dictionary-navigation.json": {
+          "bytes": 3715,
+          "sha256": "4a9a310c1340a867cd8d56386c3a8fd4fbb823c90832aaaba03e3b7e3881e948"
+        },
+        "full-build-evidence.json": {
+          "bytes": 2955059,
+          "sha256": "6f0bfcaff981fa3b15a1b0c68a2285f6ad7cb646554d21e4b5e2800aab91ca42"
+        },
+        "full-build.json": {
+          "bytes": 1340363,
+          "sha256": "f0e7b52f90c250dbc7ab29a351921430ee08ce6835c159706373d43ebaac1228"
+        },
+        "hardware.txt": {
+          "bytes": 3189,
+          "sha256": "4476e601951bb5e5dc85ca4b9d2e3bc795bb83c0d4e62b8d9f2bdec6659b0e7a"
+        },
+        "japanese-definitions.json": {
+          "bytes": 1488,
+          "sha256": "71becb36705b1f9d49e301bb051d2d2b8112228c4a75953886b76a8261e4a2d1"
+        },
+        "japanese-kamaeru-desktop.png": {
+          "bytes": 729499,
+          "sha256": "1ed9ccc393a4fe115d61eff8c30301edd9a20a8a8ed18fd23d9f0be620ec16d1"
+        },
+        "japanese-kamaeru-mobile.png": {
+          "bytes": 710807,
+          "sha256": "e4990b70c37d7f2f9664c33cfc94b4ff940b2e263226b3415ecacf1eacaae84a"
+        },
+        "japanese-review-evaluation.json": {
+          "bytes": 145492,
+          "sha256": "b6d15d4eb62c2b6636c770b664aad7cc171c46542d2c197670b198393811872d"
+        },
+        "learning-desktop-light.png": {
+          "bytes": 68417,
+          "sha256": "d3088c949eaa0cc63ee7f10a97cca5af6be34b9c3b44c01905b348f47dd7f5fe"
+        },
+        "learning-mobile-dark.png": {
+          "bytes": 66397,
+          "sha256": "1a59a9c5942d46526880b9728975d080ade32d3bec8e686ad306e23798d963c9"
+        },
+        "learning-mobile-light.png": {
+          "bytes": 66720,
+          "sha256": "6286e832bfc31ad29cf09268679aa44665fa0d35c55c3cc1fe79a938a943c438"
+        },
+        "metadata-candidate-mobile.png": {
+          "bytes": 322915,
+          "sha256": "0b2a77b403f3e576fad762fc96288e3fc2d9ea9309ac40c8fd07d918834dddee"
+        },
+        "metadata-region-mobile.png": {
+          "bytes": 346375,
+          "sha256": "8b0bf695aff091fd2c41d8cc9e49b19fb685c1096177d6d8342ae2840806c4c8"
+        },
+        "notes-candidates-mobile.png": {
+          "bytes": 273353,
+          "sha256": "53f7bf5ac018c861c90391f4e590f8206583f9cdfd1c3c05618976780e2979af"
+        },
+        "paged-all-all.png": {
+          "bytes": 249708,
+          "sha256": "cd2d78d9e0c0acb6fbc5ff1eeadb3f0e7418e809fc8188423515f2d687671a5a"
+        },
+        "paged-browser-performance.json": {
+          "bytes": 26470,
+          "sha256": "8d61ddf84d73247e68b32eb32fbee4727e0133680663d95732effb6d296e50cb"
+        },
+        "paged-default-n1-a.png": {
+          "bytes": 252965,
+          "sha256": "9903c14e6983ae8dffee06ca945616bc98b8b87f3b166d6355cd08e823682823"
+        },
+        "paged-detail-candidate.png": {
+          "bytes": 274360,
+          "sha256": "57506fdfd9dd7d6bf33f6a007107ff636709626c5c181cbb8eb1ce9e72f33005"
+        },
+        "paged-detail-revised.png": {
+          "bytes": 357939,
+          "sha256": "e6939bbb2c40da59ae638ccb9bd8a2ff83584894ca02aff522d97930d0d8a01c"
+        },
+        "paged-detail-supplement.png": {
+          "bytes": 368067,
+          "sha256": "d650d30b04a2fb1e5b369560c633fd49403a32a56f9ff6c57e8d252cc0c0b9fe"
+        },
+        "paged-n1-all.png": {
+          "bytes": 252732,
+          "sha256": "32a27a26e1558ef55343f5008d165907775cede9d781e7bd0c6a13723e70fd2b"
+        },
+        "reference-desktop.png": {
+          "bytes": 336435,
+          "sha256": "9cd6c4f0be4753352da1d19bcae28cb0a3dc2b1bdbbeb97687c98d1859d97e50"
+        },
+        "reference-mobile.png": {
+          "bytes": 335584,
+          "sha256": "c5c58d8838f9e54381884348635ad1edaf2f57b93ff0cb9d543435c0f3dffbf5"
+        },
+        "restricted-candidate-desktop.png": {
+          "bytes": 314838,
+          "sha256": "a11057da7efd6b48a4d3dc1e5ef0027c8f5f2418985ed51c4486be0692887984"
+        },
+        "restricted-candidate-mobile.png": {
+          "bytes": 313287,
+          "sha256": "399ccdd77c5de6d0e9d935c3bc869524b1a5a9deb8a39e3ad9b876ba81c869f2"
+        },
+        "revised-aligned-mobile.png": {
+          "bytes": 323385,
+          "sha256": "eedbc023a821c414de972b1380c0915bb37876ea9288b26b0c0596b7eb4973a2"
+        },
+        "revised-reference-mobile.png": {
+          "bytes": 340090,
+          "sha256": "13392be51332a02336488d8c8702ecaf22db1be235c990327b98baa26750b97e"
+        },
+        "sense-example-coverage.json": {
+          "bytes": 8693,
+          "sha256": "f05b8e4d3cae7441b88187ea1a9379280030c6bcf34541818b0602d3519af3af"
+        },
+        "source-pair.json": {
+          "bytes": 372,
+          "sha256": "45261e29c3400ca3023059840bc5bec8a4844d33986ad982821b27eb4e67ed4d"
+        },
+        "spelling-candidate-desktop.png": {
+          "bytes": 265030,
+          "sha256": "467945fd49d65a5ba3201ffd39a2fa2f50d49484326826a2e9a827548d4caa2b"
+        },
+        "spelling-candidate-mobile.png": {
+          "bytes": 266590,
+          "sha256": "d4ded664314f47b7d996b37496aabc1404b50bfb3faf72143e2c4123e5b03f68"
+        },
+        "spelling-date-mobile.png": {
+          "bytes": 265426,
+          "sha256": "1cb7892e90fac65c2f23a9a863ac52db9bca7c497afe5d2ed6601ca29d358d27"
+        },
+        "split-sense-references-mobile.png": {
+          "bytes": 426365,
+          "sha256": "c4a74077775d8dc784e443ec9412d1320d88a7de40034185adbaaaf9f3e4684f"
+        },
+        "study-kamite-desktop.png": {
+          "bytes": 191918,
+          "sha256": "4bc48a923716a4ef37ca113bd1863d98d48e50b0c113698527f6ff97c620f967"
+        },
+        "study-kamite-mobile.png": {
+          "bytes": 184526,
+          "sha256": "53172605b703e6f1c9eb05e6d3527a2640022ef1ca49a68d452c2a73c8be2dc8"
+        },
+        "study-reliability.json": {
+          "bytes": 6448,
+          "sha256": "ed1c07714498f842caac647d9513229cb0590f06d37d166e6897d03ea3fe3a9a"
+        },
+        "study-scheduling.json": {
+          "bytes": 4138,
+          "sha256": "6506e4a8fbec8d2a6cda64ce577909fbacbd6008c011aa802985db0e693adca0"
+        },
+        "study-uwate-desktop.png": {
+          "bytes": 210140,
+          "sha256": "954ef3f423a366470d9f1119c6e1fc620ef109f46f26eeb9f2a76468c54efe60"
+        },
+        "study-uwate-mobile.png": {
+          "bytes": 203781,
+          "sha256": "a5fc9c9dd4ba3374be37dbfbc6c3b77f2c4e450187b29f518cc0adf239687ea5"
+        }
+      }
+    },
+    "build": {
+      "equivalent": true,
+      "recomputedComparisonPassed": true,
+      "comparisonScope": "exact rows, schemas and public bytes after independently verified Chinese revisions and candidate-policy changes are reversed; actual evidence retained; additional paging files independently proved against retained legacy rows; Japanese files independently checked against pinned original sources, target pairs and editorial records; only the independently proved Japanese learning file and three capability fields excluded, with exact committed text, parent definition/target/pair binding and complete example translations verified",
+      "comparatorSha256": "f6fae1179a2ab7cfda4c1dfb98739f8edc2c6d9045b9929e942923bec2fc04e7",
+      "evidence": {
+        "bytes": 2955059,
+        "sha256": "6f0bfcaff981fa3b15a1b0c68a2285f6ad7cb646554d21e4b5e2800aab91ca42"
+      },
+      "baselineCommit": "a2e4f96befb3c9918cda204f42cfcbfebc776d61",
+      "sourceContext": {
+        "kind": "historical-regression",
+        "created": "2026-12-07",
+        "source_lock_sha256": "e9d7a9dac4beb9cc205f965ef41238b0d4bc42e027c3ecd32839f81e607b10b3",
+        "sources": {
+          "JMdict_NG.gz": {
+            "sha256": "18bcfffb78a3d3d00b2d54280aa9569bceb712dd251e4cf1b0214f03c392df66",
+            "bytes": 22745874
+          },
+          "JMdict_e_NG_examp.gz": {
+            "sha256": "0c27a0f4e78d48dc5951664859caf95e7ed8ac51f764497b86305f94e0d89d20",
+            "bytes": 13782081
+          }
+        }
+      }
+    },
+    "cache": {
+      "fullBuilds": 9,
+      "candidateBuildsWithIndependentAudits": 8,
+      "layerScenarios": {
+        "seed": {
+          "master": false,
+          "examples": false,
+          "chinese": false
+        },
+        "warm": {
+          "master": true,
+          "examples": true,
+          "chinese": true
+        },
+        "partial": {
+          "master": true,
+          "examples": false,
+          "chinese": true
+        }
+      },
+      "exportScenarios": {
+        "seed": false,
+        "warm": true,
+        "missing": false,
+        "corrupt": false
+      },
+      "candidateEvidenceSha256": "b2e86664d5aab0a0f9aefed6692256e8bab02a38e01453f3ef6466457afdabc9",
+      "exportCacheKey": "f28e94e7564ed43dafe06e96d1cd2ad586b72df379f49bfad8c0b42fd4bb1203",
+      "allScenariosPassed": true,
+      "boundary": "Export scenario complete evidence digests were recomputed. Layer scenario complete evidence equality is enforced by the exact committed comparator before it emits the verified summaries; backed by the successful job."
+    },
+    "learning": {
+      "files": [
+        "08a61f3d5c2215e46b6f/japanese-learning.json"
+      ],
+      "file_count": 1,
+      "bytes": 3403224,
+      "file_sha256": "4595c89af0d8809af5c842b5b27a2bdba13597ed832454b3e7724ade3cfa5496",
+      "files_sha256": "24a3690b5cfe46df01ace667034136cdf42f2a8511e5bd78fff8ebdc1c4db26b",
+      "counts": {
+        "entry": 2301,
+        "note": 3842,
+        "collocation": 3968,
+        "exampleTranslation": 3842,
+        "reviewed": 0
+      },
+      "registry": {
+        "bytes": 4284437,
+        "sha256": "1468479bf418b3a2f9ccd963baffeeb661311a612e4f7cd355b942e91f2246be"
+      },
+      "parent_editorial_registry": {
+        "bytes": 1426180,
+        "sha256": "8def667c22baa855d4ea062a3f8bf8392a65709ac6b3e5480cbb75824b14dddb"
+      },
+      "dependency_file_count": 678,
+      "dependency_files_sha256": "6ab62ffdf73763966de53eabb5639951d41d3074642a5be6b8e3c05e6ce3239f",
+      "project_credit_sha256": "de202fa400c2e67628dab798037aa2ee25b12cdc57dd7754356cf8a60479e568",
+      "definition_bindings_sha256": "fa66c3f56b499597231abe2a42aa6c86178e8f96b725214fe82203aae1c97e56",
+      "scope": "Exact project-authored registry text; independent JMdict target and Japanese editorial fingerprints; actual pair restrictions and complete ordered example translations; AI-assisted, human-reviewed count zero.",
+      "exactCommittedRegistryBytesMatched": true,
+      "exactCommittedParentRegistryBytesMatched": true,
+      "canonicalPublishedBytesMatched": true
+    },
+    "corePreservation": {
+      "unchangedShards": 1024,
+      "scope": "Raw bytes/hash metadata versus the prior production inventory, with no normalization.",
+      "previousVersion": "5a4b6ac02d1da2daa712",
+      "relativePathProofSha256": "75237dfd65a443a4f12720f9b5bbb77cd662cea0752676004078c8b19b971fc8"
+    },
+    "fixedJapaneseEvaluation": {
+      "fixtureId": "japanese-review-evaluation-v1",
+      "fixtureHash": "8cd9a2a2c7fcea61410538694160482f4aaa20eaffc8996a93fa7af46b59bddc",
+      "fixtureFileSha256": "5752d0a143210f9abfdb3d8bce56baabdefa9b700cf418f9928eeeb9839da00f",
+      "engine": {
+        "call": "scripts.japanese_layer.match_entry",
+        "sourceSha256": "867eea94d1d9b3fb4951f3910a1fc852b39b4e486139f6f12402f4a90f49cbe1"
+      },
+      "humanGoldCases": 0,
+      "contractPassed": true,
+      "strata": {
+        "synthetic_contract": {
+          "cases": 29,
+          "sourceCasePairs": 30,
+          "candidateEdges": 16,
+          "positiveEdges": 22,
+          "negativeEdges": 17,
+          "unassessedEdges": 0,
+          "truePositive": 16,
+          "falsePositive": 0,
+          "falseNegative": 6,
+          "trueNegative": 17,
+          "unassessedPredictions": 0,
+          "retainedSourceFalseNegatives": 6,
+          "referenceOnlyFalseNegatives": 6,
+          "negativeEdgesRetainedAsReference": 2,
+          "contractCases": 29,
+          "contractPassed": 29,
+          "contractFailed": 0,
+          "forcedAssignments": 0,
+          "precision": {
+            "numerator": 16,
+            "denominator": 16,
+            "value": 1.0
+          },
+          "recall": {
+            "numerator": 16,
+            "denominator": 22,
+            "value": 0.7272727272727273
+          },
+          "ambiguity": {
+            "expectedGroups": 2,
+            "preservedGroups": 2,
+            "partialGroups": 0,
+            "referenceOnlyGroups": 0,
+            "missingSourceGroups": 0,
+            "unrepresentedCandidateGroups": 0,
+            "forcedWinnerGroups": 0
+          }
+        },
+        "ai_assessed_public": {
+          "cases": 28,
+          "sourceCasePairs": 28,
+          "candidateEdges": 20,
+          "positiveEdges": 26,
+          "negativeEdges": 25,
+          "unassessedEdges": 275,
+          "truePositive": 18,
+          "falsePositive": 2,
+          "falseNegative": 8,
+          "trueNegative": 23,
+          "unassessedPredictions": 0,
+          "retainedSourceFalseNegatives": 8,
+          "referenceOnlyFalseNegatives": 8,
+          "negativeEdgesRetainedAsReference": 7,
+          "contractCases": 0,
+          "contractPassed": 0,
+          "contractFailed": 0,
+          "forcedAssignments": 0,
+          "precision": {
+            "numerator": 18,
+            "denominator": 20,
+            "value": 0.9
+          },
+          "recall": {
+            "numerator": 18,
+            "denominator": 26,
+            "value": 0.6923076923076923
+          },
+          "ambiguity": {
+            "expectedGroups": 2,
+            "preservedGroups": 1,
+            "partialGroups": 0,
+            "referenceOnlyGroups": 1,
+            "missingSourceGroups": 0,
+            "unrepresentedCandidateGroups": 0,
+            "forcedWinnerGroups": 0
+          }
+        }
+      },
+      "assessmentPolicy": {
+        "publicLabelMethod": "AI-assisted semantic assessment of Japanese source evidence and frozen target senses, not automatic English-overlap labeling and not human gold.",
+        "selection": "Purposive illustrative cases from a public lesson-tagged vocabulary pool; not random, not exhaustive, not an official JLPT sample, not an estimate of population accuracy.",
+        "unit": "One (case ID, source key, target sense ID) candidate edge.",
+        "precision": "TP/(TP+FP) over assessed predicted edges only; unassessed predictions are counted separately and excluded.",
+        "recall": "TP/(TP+FN) over all explicitly positive edges, including semantic relationships the conservative matcher intentionally misses.",
+        "emptyDenominator": "null, never an assumed perfect score.",
+        "referenceBoundary": "A retained lexical source reference is not a correct semantic candidate. Known-negative references and retained positive misses are reported separately.",
+        "ambiguity": "A group is preserved only when all assessed plausible target candidates remain; a source-only reference is reported separately and never counted as candidate preservation.",
+        "noHumanApproval": "All cases have humanReviewed=false. Evaluation never writes editorial approvals or changes the matching algorithm."
+      }
+    },
+    "browser": {
+      "actualCatalog": {
+        "scope": "Built Chromium UI against the full sealed catalog; explicit HTTP and checksum fault cases intercept optional Japanese/learning sidecars.",
+        "catalog": {
+          "version": "08a61f3d5c2215e46b6f",
+          "snapshot": "18bcfffb78a3d3d00b2d54280aa9569bceb712dd251e4cf1b0214f03c392df66",
+          "entries": 219427,
+          "japaneseEntryCount": 68422,
+          "japaneseDefinitionCount": 257793,
+          "japaneseLearningEntryCount": 2301,
+          "japaneseLearningNoteCount": 3842
+        },
+        "kamaeru": {
+          "id": 1279700,
+          "supplements": 7,
+          "learningNotes": 7,
+          "humanReviewed": 0
+        },
+        "referenceEntry": 1000660,
+        "missingEntry": 1033940,
+        "checks": [
+          "exact source-bound Japanese text",
+          "unreviewed provenance in independent source disclosures",
+          "collapsed learning details keep AI status visible",
+          "one learning expansion reveals explanation usage and license",
+          "language switching resets learning disclosures",
+          "Chinese examples stay visible outside collapsed learning details",
+          "three display languages",
+          "no requests during language switching",
+          "study database names and versions unchanged",
+          "mobile layout",
+          "references outside formal senses",
+          "missing fallback",
+          "optional-sidecar failure fallback",
+          "original learning notes and exact parent example translations",
+          "learning failure preserves Japanese and core",
+          "learning-only retry after HTTP and checksum faults"
+        ],
+        "browser": "153.0.8010.12",
+        "pageErrors": []
+      },
+      "pagedRoutes": 6,
+      "pagedCatalog": {
+        "version": "08a61f3d5c2215e46b6f",
+        "snapshot": "18bcfffb78a3d3d00b2d54280aa9569bceb712dd251e4cf1b0214f03c392df66",
+        "entries": 219427,
+        "files": 3039,
+        "manifest": {
+          "bytes": 2309,
+          "sha256": "c20d910ba13b46c8126c18b73f94f1dd7f7e2e4ebbf9f099d1e597ff62ce4513"
+        },
+        "inventory": {
+          "bytes": 417277,
+          "sha256": "2bd272a4053285f007fd5b737aec957c4447898e0b9f3628bdf86f05f645a85e"
+        }
+      },
+      "navigationFixtureChecks": 20,
+      "chineseMatchingCases": 10,
+      "studyChecks": 4,
+      "studyLifecycleScope": "Synthetic lifecycle only: explicitly dispatched window focus after another tab adds a card, and document visibilitychange after another tab rates it. Both documents remain visible under Playwright focus emulation. Event counters, application DOM, and real shared IndexedDB writes are checked; native OS/browser tab activation is not measured.",
+      "schedulingCases": 3,
+      "pageErrors": []
+    },
+    "coverage": {
+      "schema": 1,
+      "method": "exact-sense-example-coverage-v1",
+      "language": "ja",
+      "scope": "Complete entry details, without a selected spelling/reading pair.",
+      "counts": {
+        "all": {
+          "entries": 219427,
+          "structuralSenses": 680123,
+          "readableSenses": 255065,
+          "hiddenSenses": 425058,
+          "entriesWithCoreExamples": 28944,
+          "entriesWithBoundJapaneseExamples": 2301,
+          "entriesWithAnySenseExamples": 29730,
+          "entriesWithBilingualLearningExamples": 2301,
+          "entriesWithMissingReadableExamples": 195458,
+          "readableEntriesWithoutAnyExamples": 189697,
+          "coreExampleSenses": 32477,
+          "boundJapaneseExampleSenses": 3842,
+          "bilingualLearningExampleSenses": 3842,
+          "readableSensesWithExamples": 36286,
+          "readableSensesWithoutExamples": 218779,
+          "readableSensesWithDisplayedExamples": 36286,
+          "readableSensesWithoutDisplayedExamples": 218779,
+          "coreExampleRecords": 35995,
+          "boundJapaneseExampleRecords": 3842,
+          "bilingualLearningExamplePairs": 3842,
+          "unalignedJapaneseExampleRecordsExcluded": 239629,
+          "readableExampleCoveragePercent": 14.2262
+        },
+        "N1": {
+          "entries": 3054,
+          "structuralSenses": 30409,
+          "readableSenses": 5390,
+          "hiddenSenses": 25019,
+          "entriesWithCoreExamples": 2462,
+          "entriesWithBoundJapaneseExamples": 1496,
+          "entriesWithAnySenseExamples": 3054,
+          "entriesWithBilingualLearningExamples": 1496,
+          "entriesWithMissingReadableExamples": 3,
+          "readableEntriesWithoutAnyExamples": 0,
+          "coreExampleSenses": 2890,
+          "boundJapaneseExampleSenses": 2527,
+          "bilingualLearningExampleSenses": 2527,
+          "readableSensesWithExamples": 5387,
+          "readableSensesWithoutExamples": 3,
+          "readableSensesWithDisplayedExamples": 5387,
+          "readableSensesWithoutDisplayedExamples": 3,
+          "coreExampleRecords": 3368,
+          "boundJapaneseExampleRecords": 2527,
+          "bilingualLearningExamplePairs": 2527,
+          "unalignedJapaneseExampleRecordsExcluded": 20213,
+          "readableExampleCoveragePercent": 99.9443
+        },
+        "N2": {
+          "entries": 1737,
+          "structuralSenses": 18215,
+          "readableSenses": 3240,
+          "hiddenSenses": 14975,
+          "entriesWithCoreExamples": 1543,
+          "entriesWithBoundJapaneseExamples": 802,
+          "entriesWithAnySenseExamples": 1737,
+          "entriesWithBilingualLearningExamples": 802,
+          "entriesWithMissingReadableExamples": 9,
+          "readableEntriesWithoutAnyExamples": 0,
+          "coreExampleSenses": 1919,
+          "boundJapaneseExampleSenses": 1312,
+          "bilingualLearningExampleSenses": 1312,
+          "readableSensesWithExamples": 3231,
+          "readableSensesWithoutExamples": 9,
+          "readableSensesWithDisplayedExamples": 3231,
+          "readableSensesWithoutDisplayedExamples": 9,
+          "coreExampleRecords": 2374,
+          "boundJapaneseExampleRecords": 1312,
+          "bilingualLearningExamplePairs": 1312,
+          "unalignedJapaneseExampleRecordsExcluded": 12571,
+          "readableExampleCoveragePercent": 99.7222
+        },
+        "N3": {
+          "entries": 1648,
+          "structuralSenses": 20578,
+          "readableSenses": 3916,
+          "hiddenSenses": 16662,
+          "entriesWithCoreExamples": 1596,
+          "entriesWithBoundJapaneseExamples": 0,
+          "entriesWithAnySenseExamples": 1596,
+          "entriesWithBilingualLearningExamples": 0,
+          "entriesWithMissingReadableExamples": 789,
+          "readableEntriesWithoutAnyExamples": 52,
+          "coreExampleSenses": 2286,
+          "boundJapaneseExampleSenses": 0,
+          "bilingualLearningExampleSenses": 0,
+          "readableSensesWithExamples": 2286,
+          "readableSensesWithoutExamples": 1630,
+          "readableSensesWithDisplayedExamples": 2286,
+          "readableSensesWithoutDisplayedExamples": 1630,
+          "coreExampleRecords": 2878,
+          "boundJapaneseExampleRecords": 0,
+          "bilingualLearningExamplePairs": 0,
+          "unalignedJapaneseExampleRecordsExcluded": 18730,
+          "readableExampleCoveragePercent": 58.3759
+        },
+        "N4": {
+          "entries": 646,
+          "structuralSenses": 8986,
+          "readableSenses": 1865,
+          "hiddenSenses": 7121,
+          "entriesWithCoreExamples": 635,
+          "entriesWithBoundJapaneseExamples": 0,
+          "entriesWithAnySenseExamples": 635,
+          "entriesWithBilingualLearningExamples": 0,
+          "entriesWithMissingReadableExamples": 335,
+          "readableEntriesWithoutAnyExamples": 11,
+          "coreExampleSenses": 1125,
+          "boundJapaneseExampleSenses": 0,
+          "bilingualLearningExampleSenses": 0,
+          "readableSensesWithExamples": 1125,
+          "readableSensesWithoutExamples": 740,
+          "readableSensesWithDisplayedExamples": 1125,
+          "readableSensesWithoutDisplayedExamples": 740,
+          "coreExampleRecords": 1603,
+          "boundJapaneseExampleRecords": 0,
+          "bilingualLearningExamplePairs": 0,
+          "unalignedJapaneseExampleRecordsExcluded": 9660,
+          "readableExampleCoveragePercent": 60.3217
+        },
+        "N5": {
+          "entries": 692,
+          "structuralSenses": 10884,
+          "readableSenses": 2313,
+          "hiddenSenses": 8571,
+          "entriesWithCoreExamples": 673,
+          "entriesWithBoundJapaneseExamples": 0,
+          "entriesWithAnySenseExamples": 673,
+          "entriesWithBilingualLearningExamples": 0,
+          "entriesWithMissingReadableExamples": 376,
+          "readableEntriesWithoutAnyExamples": 19,
+          "coreExampleSenses": 1375,
+          "boundJapaneseExampleSenses": 0,
+          "bilingualLearningExampleSenses": 0,
+          "readableSensesWithExamples": 1375,
+          "readableSensesWithoutExamples": 938,
+          "readableSensesWithDisplayedExamples": 1375,
+          "readableSensesWithoutDisplayedExamples": 938,
+          "coreExampleRecords": 1942,
+          "boundJapaneseExampleRecords": 0,
+          "bilingualLearningExamplePairs": 0,
+          "unalignedJapaneseExampleRecordsExcluded": 11765,
+          "readableExampleCoveragePercent": 59.4466
+        },
+        "untagged": {
+          "entries": 211650,
+          "structuralSenses": 591051,
+          "readableSenses": 238341,
+          "hiddenSenses": 352710,
+          "entriesWithCoreExamples": 22035,
+          "entriesWithBoundJapaneseExamples": 3,
+          "entriesWithAnySenseExamples": 22035,
+          "entriesWithBilingualLearningExamples": 3,
+          "entriesWithMissingReadableExamples": 193946,
+          "readableEntriesWithoutAnyExamples": 189615,
+          "coreExampleSenses": 22882,
+          "boundJapaneseExampleSenses": 3,
+          "bilingualLearningExampleSenses": 3,
+          "readableSensesWithExamples": 22882,
+          "readableSensesWithoutExamples": 215459,
+          "readableSensesWithDisplayedExamples": 22882,
+          "readableSensesWithoutDisplayedExamples": 215459,
+          "coreExampleRecords": 23830,
+          "boundJapaneseExampleRecords": 3,
+          "bilingualLearningExamplePairs": 3,
+          "unalignedJapaneseExampleRecordsExcluded": 166690,
+          "readableExampleCoveragePercent": 9.6005
+        }
+      },
+      "selection": {
+        "priorityFileSha256": null,
+        "preferLevel": null,
+        "onlyPriority": false,
+        "priorityWordCount": 0,
+        "matchedPriorityWords": 0,
+        "filterLevels": [],
+        "limit": 0,
+        "unmatchedPriorityWordCount": 0
+      },
+      "notes": [
+        "Readable senses follow web/src/readable-senses.ts, including Chinese side layers and Japanese learning notes.",
+        "Available examples require a nonempty Japanese core example or an exact-sense supplement/reviewed Japanese definition. Reference/candidate source examples are excluded.",
+        "Displayed examples reflect the chosen language: ja uses core and bound Japanese examples; zh uses core and bilingual learning examples; en uses core examples only.",
+        "Bilingual counts mean original Japanese-Chinese learning pairs. Core Japanese-English examples do not count as Chinese translations.",
+        "Record counts retain source associations; sense counts deduplicate by entry ID and sense ID. Shared sentences are not globally deduplicated.",
+        "Community N1-N5 labels are entry tags, not official JLPT lists or verified examination-sense assignments. An entry with several tags is counted once in each relevant group.",
+        "manifest.exampleCount counts source-example entries, not covered senses. Hidden structural senses remain separate from readable missing senses.",
+        "Queue ranking and automated validation are not human semantic review; generated drafts remain unreviewed."
+      ],
+      "version": "08a61f3d5c2215e46b6f",
+      "snapshot": "18bcfffb78a3d3d00b2d54280aa9569bceb712dd251e4cf1b0214f03c392df66",
+      "sourceDate": "2026-12-07",
+      "producer": "17b8b15125609ef9195486ea5936b49c83f702e8f1a5346910ffd2a000c66a10",
+      "inventorySha256": "2bd272a4053285f007fd5b737aec957c4447898e0b9f3628bdf86f05f645a85e",
+      "frozenLockSha256": "e9d7a9dac4beb9cc205f965ef41238b0d4bc42e027c3ecd32839f81e607b10b3",
+      "manifestSourceExampleEntries": 28944
+    },
+    "chineseScreening": {
+      "source_sha256": "86d95f8f0760ce6cc8505c467c6b5613010a3ba8a0ea4c9e9427eb521f0e29bc",
+      "scope": "All zh-CN source senses; correction matching here checks the source only. Production additionally requires verified entry identity.",
+      "counts": {
+        "entries": 217506,
+        "senses": 251699,
+        "invalid_sense_keys": 0,
+        "invalid_glosses": 0
+      },
+      "senses_by_level": {
+        "unclassified": 235435,
+        "N1": 5284,
+        "N5": 2222,
+        "N4": 1770,
+        "N3": 3826,
+        "N2": 3162
+      },
+      "flags_before": {
+        "empty": 0,
+        "replacement_character": 3,
+        "entity_residue": 0,
+        "control_character": 0,
+        "html_markup": 0,
+        "repeated_segment": 183,
+        "unbalanced_punctuation": 2,
+        "ascii_only": 73,
+        "placeholder": 2
+      },
+      "flags_after": {
+        "empty": 0,
+        "replacement_character": 0,
+        "entity_residue": 0,
+        "control_character": 0,
+        "html_markup": 0,
+        "repeated_segment": 0,
+        "unbalanced_punctuation": 0,
+        "ascii_only": 73,
+        "placeholder": 2
+      },
+      "corrections": {
+        "source_matched": 379,
+        "source_changed": 0,
+        "missing_source": 0
+      },
+      "note": "Screening flags require review. Passing these rules does not establish semantic accuracy."
+    },
+    "chineseTranslationQueue": {
+      "snapshot": "18bcfffb78a3d3d00b2d54280aa9569bceb712dd251e4cf1b0214f03c392df66",
+      "version": "08a61f3d5c2215e46b6f",
+      "levels": {
+        "N1": {
+          "total": 30409,
+          "aligned_or_native": 5119,
+          "supplemented": 271,
+          "missing": 25019,
+          "eligible": 0,
+          "reference_candidate": 0
+        },
+        "N2": {
+          "total": 18215,
+          "aligned_or_native": 3062,
+          "supplemented": 0,
+          "missing": 15153,
+          "eligible": 178,
+          "reference_candidate": 68
+        },
+        "N3": {
+          "total": 20578,
+          "aligned_or_native": 3672,
+          "supplemented": 0,
+          "missing": 16906,
+          "eligible": 244,
+          "reference_candidate": 108
+        },
+        "N4": {
+          "total": 8986,
+          "aligned_or_native": 1676,
+          "supplemented": 0,
+          "missing": 7310,
+          "eligible": 189,
+          "reference_candidate": 53
+        },
+        "N5": {
+          "total": 10884,
+          "aligned_or_native": 2089,
+          "supplemented": 0,
+          "missing": 8795,
+          "eligible": 224,
+          "reference_candidate": 94
+        },
+        "unclassified": {
+          "total": 591051,
+          "aligned_or_native": 232905,
+          "supplemented": 0,
+          "missing": 358146,
+          "eligible": 5436,
+          "reference_candidate": 1428
+        }
+      },
+      "selected": 0,
+      "queue": [],
+      "note": "Draft input only: fill glosses, independently review if applicable, and merge into versioned input. Empty drafts cannot be published."
+    },
+    "chineseMatching": {
+      "policy": "candidates-v3",
+      "reference_senses": 3132,
+      "count": 1869,
+      "entries": 1461,
+      "methods": {
+        "gloss_subset_review": 120,
+        "metadata_review": 50,
+        "notes_equal": 2,
+        "overlap_review": 59,
+        "restricted_exact": 1626,
+        "spelling_review": 12
+      },
+      "added": 1725,
+      "removed": 30,
+      "retained_targets": 144,
+      "retargeted": 0,
+      "inputs_sha256": "ca23057213aeb44935c27652b1449da0065007043eac3d94125c4e083fa6f1fc",
+      "expected_candidates_sha256": "fcc11f6a596299ba798e671f015d7ecd191928494d6a7d7f52b96b03ada7ffff",
+      "legacy_count": 174,
+      "legacy_candidates_sha256": "a1bd73adb64061f9de24d5358db712779dfd86fa9bbe49517e43f7717a4db328",
+      "v2_candidates": 1841,
+      "v2_candidates_sha256": "2f83942a7f02899724741ffa13441fb2be8450ec327c4afe0b58abf6f649d62d",
+      "vs_v2": {
+        "retained": 1841,
+        "added": 28,
+        "removed": 0,
+        "retargeted": 0,
+        "evidence_changed": 0,
+        "new_target_conflicts": 0
+      },
+      "published_v2_digest_verified": true,
+      "normalized_references_sha256": "17cb8db471db74ff41c1894ea838e7b31272545ff98573a6107df2a82a1e3b0b",
+      "changesEvidence": {
+        "records": 1840,
+        "canonicalSha256": "e6d8a0b9ce9a8ff31e66595b01e7c3a193a4e9b1dca291c68a8bf2a0f7e748f8",
+        "canonicalFormat": "UTF-8 JSON, keys sorted, no whitespace separators, Unicode preserved",
+        "artifactMember": "full-build.json",
+        "jsonPointer": "/matching_verification/changes",
+        "artifactMemberIdentity": {
+          "bytes": 1340363,
+          "sha256": "f0e7b52f90c250dbc7ab29a351921430ee08ce6835c159706373d43ebaac1228"
+        },
+        "note": "Detailed existing Chinese matching records are retained in the verified CI artifact instead of duplicated in this release receipt."
+      }
+    },
+    "chineseCorrections": {
+      "registered": 379,
+      "statuses": {
+        "applied": 379
+      },
+      "registry_sha256": "4ae8284917e31f0a1ce529b87e3ecd3519245e54be381d2c41f2a4279264a59e",
+      "audit_rows_sha256": "301f0f936d2f09cba2bc899d2113d7679e8db16f249bef97598e949ebcc6b8a8",
+      "applied_keys": [
+        [
+          1002320,
+          0
+        ],
+        [
+          1006570,
+          0
+        ],
+        [
+          1007220,
+          0
+        ],
+        [
+          1009610,
+          0
+        ],
+        [
+          1011100,
+          0
+        ],
+        [
+          1012470,
+          0
+        ],
+        [
+          1012490,
+          0
+        ],
+        [
+          1037670,
+          0
+        ],
+        [
+          1077550,
+          4
+        ],
+        [
+          1093920,
+          1
+        ],
+        [
+          1120690,
+          1
+        ],
+        [
+          1151260,
+          7
+        ],
+        [
+          1152090,
+          0
+        ],
+        [
+          1155180,
+          0
+        ],
+        [
+          1158450,
+          0
+        ],
+        [
+          1165790,
+          1
+        ],
+        [
+          1167130,
+          0
+        ],
+        [
+          1170280,
+          0
+        ],
+        [
+          1176510,
+          0
+        ],
+        [
+          1185170,
+          0
+        ],
+        [
+          1190510,
+          0
+        ],
+        [
+          1192910,
+          0
+        ],
+        [
+          1198230,
+          0
+        ],
+        [
+          1198360,
+          0
+        ],
+        [
+          1199580,
+          0
+        ],
+        [
+          1206530,
+          0
+        ],
+        [
+          1206610,
+          0
+        ],
+        [
+          1210750,
+          2
+        ],
+        [
+          1212360,
+          0
+        ],
+        [
+          1212570,
+          0
+        ],
+        [
+          1216300,
+          2
+        ],
+        [
+          1219020,
+          0
+        ],
+        [
+          1221770,
+          1
+        ],
+        [
+          1224760,
+          0
+        ],
+        [
+          1224820,
+          0
+        ],
+        [
+          1226480,
+          3
+        ],
+        [
+          1227610,
+          0
+        ],
+        [
+          1236070,
+          1
+        ],
+        [
+          1236500,
+          1
+        ],
+        [
+          1237270,
+          0
+        ],
+        [
+          1239040,
+          0
+        ],
+        [
+          1239540,
+          0
+        ],
+        [
+          1240200,
+          0
+        ],
+        [
+          1241750,
+          12
+        ],
+        [
+          1249900,
+          1
+        ],
+        [
+          1250750,
+          0
+        ],
+        [
+          1251750,
+          2
+        ],
+        [
+          1253800,
+          0
+        ],
+        [
+          1254760,
+          2
+        ],
+        [
+          1254760,
+          4
+        ],
+        [
+          1260670,
+          4
+        ],
+        [
+          1263630,
+          0
+        ],
+        [
+          1264090,
+          0
+        ],
+        [
+          1269880,
+          0
+        ],
+        [
+          1272730,
+          0
+        ],
+        [
+          1273110,
+          0
+        ],
+        [
+          1274190,
+          0
+        ],
+        [
+          1282100,
+          0
+        ],
+        [
+          1283060,
+          0
+        ],
+        [
+          1288790,
+          3
+        ],
+        [
+          1288940,
+          0
+        ],
+        [
+          1289060,
+          0
+        ],
+        [
+          1291690,
+          0
+        ],
+        [
+          1294780,
+          0
+        ],
+        [
+          1303630,
+          0
+        ],
+        [
+          1306680,
+          0
+        ],
+        [
+          1310950,
+          0
+        ],
+        [
+          1311060,
+          0
+        ],
+        [
+          1315130,
+          2
+        ],
+        [
+          1321530,
+          0
+        ],
+        [
+          1322920,
+          0
+        ],
+        [
+          1323560,
+          1
+        ],
+        [
+          1325680,
+          0
+        ],
+        [
+          1328990,
+          0
+        ],
+        [
+          1329340,
+          0
+        ],
+        [
+          1330170,
+          0
+        ],
+        [
+          1330240,
+          0
+        ],
+        [
+          1330510,
+          0
+        ],
+        [
+          1333510,
+          0
+        ],
+        [
+          1335480,
+          1
+        ],
+        [
+          1335540,
+          0
+        ],
+        [
+          1338820,
+          0
+        ],
+        [
+          1339460,
+          0
+        ],
+        [
+          1344750,
+          0
+        ],
+        [
+          1347830,
+          1
+        ],
+        [
+          1348370,
+          0
+        ],
+        [
+          1352030,
+          0
+        ],
+        [
+          1356730,
+          0
+        ],
+        [
+          1357210,
+          2
+        ],
+        [
+          1357980,
+          0
+        ],
+        [
+          1358180,
+          1
+        ],
+        [
+          1360010,
+          5
+        ],
+        [
+          1360910,
+          2
+        ],
+        [
+          1361850,
+          0
+        ],
+        [
+          1364780,
+          0
+        ],
+        [
+          1364900,
+          0
+        ],
+        [
+          1364940,
+          0
+        ],
+        [
+          1365850,
+          0
+        ],
+        [
+          1370760,
+          1
+        ],
+        [
+          1373810,
+          0
+        ],
+        [
+          1377290,
+          0
+        ],
+        [
+          1378180,
+          1
+        ],
+        [
+          1379530,
+          1
+        ],
+        [
+          1380210,
+          0
+        ],
+        [
+          1384860,
+          8
+        ],
+        [
+          1384980,
+          0
+        ],
+        [
+          1385450,
+          0
+        ],
+        [
+          1388410,
+          0
+        ],
+        [
+          1392570,
+          0
+        ],
+        [
+          1395110,
+          0
+        ],
+        [
+          1395410,
+          0
+        ],
+        [
+          1396160,
+          0
+        ],
+        [
+          1396550,
+          0
+        ],
+        [
+          1396840,
+          0
+        ],
+        [
+          1404040,
+          0
+        ],
+        [
+          1407370,
+          0
+        ],
+        [
+          1408180,
+          0
+        ],
+        [
+          1411070,
+          1
+        ],
+        [
+          1411110,
+          1
+        ],
+        [
+          1412400,
+          0
+        ],
+        [
+          1412560,
+          4
+        ],
+        [
+          1413180,
+          0
+        ],
+        [
+          1414950,
+          0
+        ],
+        [
+          1416000,
+          0
+        ],
+        [
+          1417020,
+          0
+        ],
+        [
+          1418460,
+          0
+        ],
+        [
+          1418630,
+          0
+        ],
+        [
+          1419740,
+          0
+        ],
+        [
+          1420730,
+          4
+        ],
+        [
+          1421290,
+          0
+        ],
+        [
+          1424710,
+          0
+        ],
+        [
+          1427070,
+          0
+        ],
+        [
+          1429060,
+          0
+        ],
+        [
+          1429110,
+          0
+        ],
+        [
+          1429120,
+          0
+        ],
+        [
+          1429160,
+          0
+        ],
+        [
+          1429340,
+          3
+        ],
+        [
+          1431540,
+          0
+        ],
+        [
+          1432460,
+          0
+        ],
+        [
+          1432880,
+          6
+        ],
+        [
+          1433650,
+          1
+        ],
+        [
+          1434180,
+          0
+        ],
+        [
+          1435020,
+          0
+        ],
+        [
+          1435740,
+          0
+        ],
+        [
+          1435740,
+          1
+        ],
+        [
+          1437290,
+          0
+        ],
+        [
+          1438080,
+          0
+        ],
+        [
+          1440640,
+          0
+        ],
+        [
+          1440970,
+          0
+        ],
+        [
+          1445360,
+          2
+        ],
+        [
+          1445660,
+          0
+        ],
+        [
+          1445790,
+          6
+        ],
+        [
+          1446420,
+          0
+        ],
+        [
+          1447300,
+          0
+        ],
+        [
+          1448860,
+          1
+        ],
+        [
+          1448890,
+          0
+        ],
+        [
+          1449670,
+          0
+        ],
+        [
+          1449790,
+          0
+        ],
+        [
+          1451350,
+          2
+        ],
+        [
+          1455810,
+          0
+        ],
+        [
+          1456260,
+          1
+        ],
+        [
+          1467530,
+          5
+        ],
+        [
+          1470330,
+          1
+        ],
+        [
+          1471200,
+          3
+        ],
+        [
+          1472380,
+          0
+        ],
+        [
+          1473030,
+          0
+        ],
+        [
+          1473460,
+          0
+        ],
+        [
+          1478080,
+          0
+        ],
+        [
+          1478750,
+          1
+        ],
+        [
+          1483200,
+          0
+        ],
+        [
+          1483380,
+          0
+        ],
+        [
+          1483390,
+          0
+        ],
+        [
+          1486050,
+          0
+        ],
+        [
+          1486670,
+          1
+        ],
+        [
+          1487570,
+          0
+        ],
+        [
+          1487980,
+          0
+        ],
+        [
+          1488710,
+          0
+        ],
+        [
+          1489350,
+          1
+        ],
+        [
+          1490670,
+          0
+        ],
+        [
+          1490740,
+          1
+        ],
+        [
+          1492680,
+          2
+        ],
+        [
+          1495700,
+          0
+        ],
+        [
+          1496730,
+          0
+        ],
+        [
+          1499460,
+          0
+        ],
+        [
+          1502500,
+          0
+        ],
+        [
+          1502860,
+          4
+        ],
+        [
+          1504090,
+          0
+        ],
+        [
+          1510380,
+          0
+        ],
+        [
+          1512130,
+          4
+        ],
+        [
+          1514110,
+          3
+        ],
+        [
+          1517030,
+          0
+        ],
+        [
+          1517060,
+          0
+        ],
+        [
+          1517400,
+          0
+        ],
+        [
+          1517480,
+          0
+        ],
+        [
+          1522310,
+          0
+        ],
+        [
+          1522910,
+          0
+        ],
+        [
+          1523060,
+          1
+        ],
+        [
+          1523060,
+          2
+        ],
+        [
+          1523270,
+          2
+        ],
+        [
+          1524750,
+          1
+        ],
+        [
+          1526720,
+          0
+        ],
+        [
+          1527010,
+          2
+        ],
+        [
+          1529270,
+          0
+        ],
+        [
+          1532880,
+          0
+        ],
+        [
+          1538850,
+          0
+        ],
+        [
+          1544590,
+          1
+        ],
+        [
+          1546940,
+          2
+        ],
+        [
+          1547170,
+          0
+        ],
+        [
+          1547220,
+          0
+        ],
+        [
+          1547230,
+          0
+        ],
+        [
+          1547530,
+          2
+        ],
+        [
+          1551790,
+          2
+        ],
+        [
+          1552120,
+          3
+        ],
+        [
+          1552120,
+          7
+        ],
+        [
+          1552230,
+          0
+        ],
+        [
+          1553380,
+          0
+        ],
+        [
+          1557170,
+          0
+        ],
+        [
+          1559600,
+          0
+        ],
+        [
+          1562190,
+          0
+        ],
+        [
+          1562510,
+          1
+        ],
+        [
+          1566210,
+          2
+        ],
+        [
+          1567660,
+          2
+        ],
+        [
+          1569170,
+          0
+        ],
+        [
+          1571470,
+          0
+        ],
+        [
+          1572650,
+          0
+        ],
+        [
+          1576150,
+          1
+        ],
+        [
+          1578800,
+          0
+        ],
+        [
+          1579980,
+          0
+        ],
+        [
+          1580600,
+          0
+        ],
+        [
+          1581630,
+          1
+        ],
+        [
+          1582120,
+          0
+        ],
+        [
+          1582360,
+          0
+        ],
+        [
+          1583230,
+          0
+        ],
+        [
+          1584530,
+          1
+        ],
+        [
+          1584800,
+          2
+        ],
+        [
+          1584930,
+          5
+        ],
+        [
+          1586420,
+          0
+        ],
+        [
+          1587290,
+          3
+        ],
+        [
+          1588550,
+          0
+        ],
+        [
+          1589600,
+          0
+        ],
+        [
+          1589840,
+          0
+        ],
+        [
+          1594050,
+          0
+        ],
+        [
+          1595010,
+          0
+        ],
+        [
+          1595750,
+          1
+        ],
+        [
+          1596090,
+          2
+        ],
+        [
+          1596960,
+          0
+        ],
+        [
+          1598690,
+          0
+        ],
+        [
+          1598750,
+          1
+        ],
+        [
+          1599580,
+          4
+        ],
+        [
+          1600290,
+          0
+        ],
+        [
+          1601300,
+          0
+        ],
+        [
+          1601890,
+          0
+        ],
+        [
+          1603930,
+          1
+        ],
+        [
+          1604540,
+          3
+        ],
+        [
+          1605320,
+          5
+        ],
+        [
+          1607070,
+          0
+        ],
+        [
+          1611730,
+          0
+        ],
+        [
+          1612920,
+          0
+        ],
+        [
+          1628340,
+          0
+        ],
+        [
+          1632290,
+          0
+        ],
+        [
+          1633260,
+          0
+        ],
+        [
+          1643970,
+          0
+        ],
+        [
+          1654670,
+          0
+        ],
+        [
+          1660440,
+          0
+        ],
+        [
+          1755500,
+          0
+        ],
+        [
+          1763360,
+          1
+        ],
+        [
+          1796730,
+          0
+        ],
+        [
+          1805230,
+          0
+        ],
+        [
+          1807830,
+          0
+        ],
+        [
+          1809720,
+          0
+        ],
+        [
+          1864180,
+          0
+        ],
+        [
+          1928190,
+          0
+        ],
+        [
+          1943340,
+          0
+        ],
+        [
+          1943880,
+          0
+        ],
+        [
+          1955970,
+          0
+        ],
+        [
+          1960900,
+          0
+        ],
+        [
+          2002150,
+          0
+        ],
+        [
+          2013900,
+          5
+        ],
+        [
+          2029260,
+          0
+        ],
+        [
+          2031030,
+          0
+        ],
+        [
+          2036940,
+          0
+        ],
+        [
+          2045820,
+          0
+        ],
+        [
+          2045830,
+          0
+        ],
+        [
+          2045860,
+          0
+        ],
+        [
+          2055050,
+          0
+        ],
+        [
+          2057030,
+          0
+        ],
+        [
+          2060640,
+          0
+        ],
+        [
+          2061500,
+          0
+        ],
+        [
+          2066260,
+          1
+        ],
+        [
+          2069250,
+          0
+        ],
+        [
+          2103380,
+          0
+        ],
+        [
+          2122200,
+          0
+        ],
+        [
+          2150740,
+          0
+        ],
+        [
+          2154590,
+          0
+        ],
+        [
+          2154640,
+          0
+        ],
+        [
+          2186010,
+          0
+        ],
+        [
+          2193460,
+          0
+        ],
+        [
+          2208180,
+          0
+        ],
+        [
+          2222740,
+          0
+        ],
+        [
+          2261490,
+          0
+        ],
+        [
+          2297940,
+          0
+        ],
+        [
+          2376240,
+          0
+        ],
+        [
+          2382800,
+          0
+        ],
+        [
+          2395490,
+          0
+        ],
+        [
+          2399270,
+          0
+        ],
+        [
+          2405460,
+          0
+        ],
+        [
+          2409000,
+          0
+        ],
+        [
+          2413210,
+          0
+        ],
+        [
+          2424410,
+          0
+        ],
+        [
+          2427120,
+          0
+        ],
+        [
+          2444790,
+          0
+        ],
+        [
+          2456740,
+          0
+        ],
+        [
+          2500780,
+          0
+        ],
+        [
+          2524270,
+          1
+        ],
+        [
+          2532830,
+          0
+        ],
+        [
+          2548690,
+          0
+        ],
+        [
+          2548740,
+          0
+        ],
+        [
+          2558540,
+          1
+        ],
+        [
+          2569160,
+          0
+        ],
+        [
+          2578110,
+          0
+        ],
+        [
+          2618120,
+          0
+        ],
+        [
+          2620070,
+          0
+        ],
+        [
+          2623580,
+          0
+        ],
+        [
+          2660890,
+          0
+        ],
+        [
+          2660900,
+          0
+        ],
+        [
+          2692950,
+          0
+        ],
+        [
+          2694490,
+          0
+        ],
+        [
+          2695200,
+          0
+        ],
+        [
+          2721440,
+          0
+        ],
+        [
+          2749810,
+          0
+        ],
+        [
+          2750130,
+          1
+        ],
+        [
+          2754160,
+          0
+        ],
+        [
+          2757210,
+          0
+        ],
+        [
+          2764970,
+          0
+        ],
+        [
+          2770920,
+          0
+        ],
+        [
+          2782490,
+          0
+        ],
+        [
+          2783710,
+          0
+        ],
+        [
+          2807690,
+          0
+        ],
+        [
+          2808060,
+          0
+        ],
+        [
+          2811910,
+          1
+        ],
+        [
+          2826153,
+          0
+        ],
+        [
+          2828179,
+          0
+        ],
+        [
+          2828181,
+          0
+        ],
+        [
+          2829144,
+          0
+        ],
+        [
+          2830898,
+          0
+        ],
+        [
+          2831771,
+          1
+        ],
+        [
+          2831918,
+          0
+        ],
+        [
+          2833496,
+          0
+        ],
+        [
+          2833503,
+          0
+        ],
+        [
+          2833504,
+          0
+        ],
+        [
+          2834656,
+          0
+        ],
+        [
+          2836242,
+          1
+        ],
+        [
+          2837493,
+          0
+        ],
+        [
+          2838902,
+          0
+        ],
+        [
+          2841786,
+          0
+        ],
+        [
+          2845331,
+          0
+        ],
+        [
+          2846149,
+          0
+        ],
+        [
+          2846527,
+          0
+        ],
+        [
+          2849560,
+          0
+        ],
+        [
+          2850662,
+          0
+        ],
+        [
+          2851156,
+          0
+        ],
+        [
+          2851157,
+          0
+        ],
+        [
+          2852654,
+          0
+        ],
+        [
+          2852973,
+          0
+        ],
+        [
+          2854616,
+          0
+        ],
+        [
+          2855107,
+          0
+        ],
+        [
+          2855992,
+          0
+        ],
+        [
+          2856321,
+          0
+        ],
+        [
+          2856941,
+          0
+        ],
+        [
+          2858625,
+          0
+        ],
+        [
+          2862811,
+          0
+        ],
+        [
+          2863051,
+          1
+        ],
+        [
+          2869183,
+          0
+        ],
+        [
+          2869971,
+          0
+        ],
+        [
+          2870857,
+          1
+        ],
+        [
+          5093626,
+          0
+        ],
+        [
+          5139813,
+          0
+        ],
+        [
+          5222066,
+          0
+        ],
+        [
+          5745212,
+          0
+        ]
+      ],
+      "public": {
+        "restored_keys": [
+          [
+            1002320,
+            0
+          ],
+          [
+            1006570,
+            0
+          ],
+          [
+            1007220,
+            0
+          ],
+          [
+            1009610,
+            0
+          ],
+          [
+            1011100,
+            0
+          ],
+          [
+            1012470,
+            0
+          ],
+          [
+            1012490,
+            0
+          ],
+          [
+            1037670,
+            0
+          ],
+          [
+            1077550,
+            4
+          ],
+          [
+            1093920,
+            1
+          ],
+          [
+            1120690,
+            1
+          ],
+          [
+            1151260,
+            7
+          ],
+          [
+            1152090,
+            0
+          ],
+          [
+            1155180,
+            0
+          ],
+          [
+            1158450,
+            0
+          ],
+          [
+            1165790,
+            1
+          ],
+          [
+            1167130,
+            0
+          ],
+          [
+            1170280,
+            0
+          ],
+          [
+            1176510,
+            0
+          ],
+          [
+            1185170,
+            0
+          ],
+          [
+            1190510,
+            0
+          ],
+          [
+            1192910,
+            0
+          ],
+          [
+            1198230,
+            0
+          ],
+          [
+            1198360,
+            0
+          ],
+          [
+            1199580,
+            0
+          ],
+          [
+            1206530,
+            0
+          ],
+          [
+            1206610,
+            0
+          ],
+          [
+            1210750,
+            2
+          ],
+          [
+            1212360,
+            0
+          ],
+          [
+            1212570,
+            0
+          ],
+          [
+            1216300,
+            2
+          ],
+          [
+            1219020,
+            0
+          ],
+          [
+            1221770,
+            1
+          ],
+          [
+            1224760,
+            0
+          ],
+          [
+            1224820,
+            0
+          ],
+          [
+            1226480,
+            3
+          ],
+          [
+            1227610,
+            0
+          ],
+          [
+            1236070,
+            1
+          ],
+          [
+            1236500,
+            1
+          ],
+          [
+            1237270,
+            0
+          ],
+          [
+            1239040,
+            0
+          ],
+          [
+            1239540,
+            0
+          ],
+          [
+            1240200,
+            0
+          ],
+          [
+            1241750,
+            12
+          ],
+          [
+            1249900,
+            1
+          ],
+          [
+            1250750,
+            0
+          ],
+          [
+            1251750,
+            2
+          ],
+          [
+            1253800,
+            0
+          ],
+          [
+            1254760,
+            2
+          ],
+          [
+            1254760,
+            4
+          ],
+          [
+            1260670,
+            4
+          ],
+          [
+            1263630,
+            0
+          ],
+          [
+            1264090,
+            0
+          ],
+          [
+            1269880,
+            0
+          ],
+          [
+            1272730,
+            0
+          ],
+          [
+            1273110,
+            0
+          ],
+          [
+            1274190,
+            0
+          ],
+          [
+            1282100,
+            0
+          ],
+          [
+            1283060,
+            0
+          ],
+          [
+            1288790,
+            3
+          ],
+          [
+            1288940,
+            0
+          ],
+          [
+            1289060,
+            0
+          ],
+          [
+            1291690,
+            0
+          ],
+          [
+            1294780,
+            0
+          ],
+          [
+            1303630,
+            0
+          ],
+          [
+            1306680,
+            0
+          ],
+          [
+            1310950,
+            0
+          ],
+          [
+            1311060,
+            0
+          ],
+          [
+            1315130,
+            2
+          ],
+          [
+            1321530,
+            0
+          ],
+          [
+            1322920,
+            0
+          ],
+          [
+            1323560,
+            1
+          ],
+          [
+            1325680,
+            0
+          ],
+          [
+            1328990,
+            0
+          ],
+          [
+            1329340,
+            0
+          ],
+          [
+            1330170,
+            0
+          ],
+          [
+            1330240,
+            0
+          ],
+          [
+            1330510,
+            0
+          ],
+          [
+            1333510,
+            0
+          ],
+          [
+            1335480,
+            1
+          ],
+          [
+            1335540,
+            0
+          ],
+          [
+            1338820,
+            0
+          ],
+          [
+            1339460,
+            0
+          ],
+          [
+            1344750,
+            0
+          ],
+          [
+            1347830,
+            1
+          ],
+          [
+            1348370,
+            0
+          ],
+          [
+            1352030,
+            0
+          ],
+          [
+            1356730,
+            0
+          ],
+          [
+            1357210,
+            2
+          ],
+          [
+            1357980,
+            0
+          ],
+          [
+            1358180,
+            1
+          ],
+          [
+            1360010,
+            5
+          ],
+          [
+            1360910,
+            2
+          ],
+          [
+            1361850,
+            0
+          ],
+          [
+            1364780,
+            0
+          ],
+          [
+            1364900,
+            0
+          ],
+          [
+            1364940,
+            0
+          ],
+          [
+            1365850,
+            0
+          ],
+          [
+            1370760,
+            1
+          ],
+          [
+            1373810,
+            0
+          ],
+          [
+            1377290,
+            0
+          ],
+          [
+            1378180,
+            1
+          ],
+          [
+            1379530,
+            1
+          ],
+          [
+            1380210,
+            0
+          ],
+          [
+            1384860,
+            8
+          ],
+          [
+            1384980,
+            0
+          ],
+          [
+            1385450,
+            0
+          ],
+          [
+            1388410,
+            0
+          ],
+          [
+            1392570,
+            0
+          ],
+          [
+            1395110,
+            0
+          ],
+          [
+            1395410,
+            0
+          ],
+          [
+            1396160,
+            0
+          ],
+          [
+            1396550,
+            0
+          ],
+          [
+            1396840,
+            0
+          ],
+          [
+            1404040,
+            0
+          ],
+          [
+            1407370,
+            0
+          ],
+          [
+            1408180,
+            0
+          ],
+          [
+            1411070,
+            1
+          ],
+          [
+            1411110,
+            1
+          ],
+          [
+            1412400,
+            0
+          ],
+          [
+            1412560,
+            4
+          ],
+          [
+            1413180,
+            0
+          ],
+          [
+            1414950,
+            0
+          ],
+          [
+            1416000,
+            0
+          ],
+          [
+            1417020,
+            0
+          ],
+          [
+            1418460,
+            0
+          ],
+          [
+            1418630,
+            0
+          ],
+          [
+            1419740,
+            0
+          ],
+          [
+            1420730,
+            4
+          ],
+          [
+            1421290,
+            0
+          ],
+          [
+            1424710,
+            0
+          ],
+          [
+            1427070,
+            0
+          ],
+          [
+            1429060,
+            0
+          ],
+          [
+            1429110,
+            0
+          ],
+          [
+            1429120,
+            0
+          ],
+          [
+            1429160,
+            0
+          ],
+          [
+            1429340,
+            3
+          ],
+          [
+            1431540,
+            0
+          ],
+          [
+            1432460,
+            0
+          ],
+          [
+            1432880,
+            6
+          ],
+          [
+            1433650,
+            1
+          ],
+          [
+            1434180,
+            0
+          ],
+          [
+            1435020,
+            0
+          ],
+          [
+            1435740,
+            0
+          ],
+          [
+            1435740,
+            1
+          ],
+          [
+            1437290,
+            0
+          ],
+          [
+            1438080,
+            0
+          ],
+          [
+            1440640,
+            0
+          ],
+          [
+            1440970,
+            0
+          ],
+          [
+            1445360,
+            2
+          ],
+          [
+            1445660,
+            0
+          ],
+          [
+            1445790,
+            6
+          ],
+          [
+            1446420,
+            0
+          ],
+          [
+            1447300,
+            0
+          ],
+          [
+            1448860,
+            1
+          ],
+          [
+            1448890,
+            0
+          ],
+          [
+            1449670,
+            0
+          ],
+          [
+            1449790,
+            0
+          ],
+          [
+            1451350,
+            2
+          ],
+          [
+            1455810,
+            0
+          ],
+          [
+            1456260,
+            1
+          ],
+          [
+            1467530,
+            5
+          ],
+          [
+            1470330,
+            1
+          ],
+          [
+            1471200,
+            3
+          ],
+          [
+            1472380,
+            0
+          ],
+          [
+            1473030,
+            0
+          ],
+          [
+            1473460,
+            0
+          ],
+          [
+            1478080,
+            0
+          ],
+          [
+            1478750,
+            1
+          ],
+          [
+            1483200,
+            0
+          ],
+          [
+            1483380,
+            0
+          ],
+          [
+            1483390,
+            0
+          ],
+          [
+            1486050,
+            0
+          ],
+          [
+            1486670,
+            1
+          ],
+          [
+            1487570,
+            0
+          ],
+          [
+            1487980,
+            0
+          ],
+          [
+            1488710,
+            0
+          ],
+          [
+            1489350,
+            1
+          ],
+          [
+            1490670,
+            0
+          ],
+          [
+            1490740,
+            1
+          ],
+          [
+            1492680,
+            2
+          ],
+          [
+            1495700,
+            0
+          ],
+          [
+            1496730,
+            0
+          ],
+          [
+            1499460,
+            0
+          ],
+          [
+            1502500,
+            0
+          ],
+          [
+            1502860,
+            4
+          ],
+          [
+            1504090,
+            0
+          ],
+          [
+            1510380,
+            0
+          ],
+          [
+            1512130,
+            4
+          ],
+          [
+            1514110,
+            3
+          ],
+          [
+            1517030,
+            0
+          ],
+          [
+            1517060,
+            0
+          ],
+          [
+            1517400,
+            0
+          ],
+          [
+            1517480,
+            0
+          ],
+          [
+            1522310,
+            0
+          ],
+          [
+            1522910,
+            0
+          ],
+          [
+            1523060,
+            1
+          ],
+          [
+            1523060,
+            2
+          ],
+          [
+            1523270,
+            2
+          ],
+          [
+            1524750,
+            1
+          ],
+          [
+            1526720,
+            0
+          ],
+          [
+            1527010,
+            2
+          ],
+          [
+            1529270,
+            0
+          ],
+          [
+            1532880,
+            0
+          ],
+          [
+            1538850,
+            0
+          ],
+          [
+            1544590,
+            1
+          ],
+          [
+            1546940,
+            2
+          ],
+          [
+            1547170,
+            0
+          ],
+          [
+            1547220,
+            0
+          ],
+          [
+            1547230,
+            0
+          ],
+          [
+            1547530,
+            2
+          ],
+          [
+            1551790,
+            2
+          ],
+          [
+            1552120,
+            3
+          ],
+          [
+            1552120,
+            7
+          ],
+          [
+            1552230,
+            0
+          ],
+          [
+            1553380,
+            0
+          ],
+          [
+            1557170,
+            0
+          ],
+          [
+            1559600,
+            0
+          ],
+          [
+            1562190,
+            0
+          ],
+          [
+            1562510,
+            1
+          ],
+          [
+            1566210,
+            2
+          ],
+          [
+            1567660,
+            2
+          ],
+          [
+            1569170,
+            0
+          ],
+          [
+            1571470,
+            0
+          ],
+          [
+            1572650,
+            0
+          ],
+          [
+            1576150,
+            1
+          ],
+          [
+            1578800,
+            0
+          ],
+          [
+            1579980,
+            0
+          ],
+          [
+            1580600,
+            0
+          ],
+          [
+            1581630,
+            1
+          ],
+          [
+            1582120,
+            0
+          ],
+          [
+            1582360,
+            0
+          ],
+          [
+            1583230,
+            0
+          ],
+          [
+            1584530,
+            1
+          ],
+          [
+            1584800,
+            2
+          ],
+          [
+            1584930,
+            5
+          ],
+          [
+            1586420,
+            0
+          ],
+          [
+            1587290,
+            3
+          ],
+          [
+            1588550,
+            0
+          ],
+          [
+            1589600,
+            0
+          ],
+          [
+            1589840,
+            0
+          ],
+          [
+            1594050,
+            0
+          ],
+          [
+            1595010,
+            0
+          ],
+          [
+            1595750,
+            1
+          ],
+          [
+            1596090,
+            2
+          ],
+          [
+            1596960,
+            0
+          ],
+          [
+            1598690,
+            0
+          ],
+          [
+            1598750,
+            1
+          ],
+          [
+            1599580,
+            4
+          ],
+          [
+            1600290,
+            0
+          ],
+          [
+            1601300,
+            0
+          ],
+          [
+            1601890,
+            0
+          ],
+          [
+            1603930,
+            1
+          ],
+          [
+            1604540,
+            3
+          ],
+          [
+            1605320,
+            5
+          ],
+          [
+            1607070,
+            0
+          ],
+          [
+            1611730,
+            0
+          ],
+          [
+            1612920,
+            0
+          ],
+          [
+            1628340,
+            0
+          ],
+          [
+            1632290,
+            0
+          ],
+          [
+            1633260,
+            0
+          ],
+          [
+            1643970,
+            0
+          ],
+          [
+            1654670,
+            0
+          ],
+          [
+            1660440,
+            0
+          ],
+          [
+            1755500,
+            0
+          ],
+          [
+            1763360,
+            1
+          ],
+          [
+            1796730,
+            0
+          ],
+          [
+            1805230,
+            0
+          ],
+          [
+            1807830,
+            0
+          ],
+          [
+            1809720,
+            0
+          ],
+          [
+            1864180,
+            0
+          ],
+          [
+            1928190,
+            0
+          ],
+          [
+            1943340,
+            0
+          ],
+          [
+            1943880,
+            0
+          ],
+          [
+            1955970,
+            0
+          ],
+          [
+            1960900,
+            0
+          ],
+          [
+            2002150,
+            0
+          ],
+          [
+            2013900,
+            5
+          ],
+          [
+            2029260,
+            0
+          ],
+          [
+            2031030,
+            0
+          ],
+          [
+            2036940,
+            0
+          ],
+          [
+            2045820,
+            0
+          ],
+          [
+            2045830,
+            0
+          ],
+          [
+            2045860,
+            0
+          ],
+          [
+            2055050,
+            0
+          ],
+          [
+            2057030,
+            0
+          ],
+          [
+            2060640,
+            0
+          ],
+          [
+            2061500,
+            0
+          ],
+          [
+            2066260,
+            1
+          ],
+          [
+            2069250,
+            0
+          ],
+          [
+            2103380,
+            0
+          ],
+          [
+            2122200,
+            0
+          ],
+          [
+            2150740,
+            0
+          ],
+          [
+            2154590,
+            0
+          ],
+          [
+            2154640,
+            0
+          ],
+          [
+            2186010,
+            0
+          ],
+          [
+            2193460,
+            0
+          ],
+          [
+            2208180,
+            0
+          ],
+          [
+            2222740,
+            0
+          ],
+          [
+            2261490,
+            0
+          ],
+          [
+            2297940,
+            0
+          ],
+          [
+            2376240,
+            0
+          ],
+          [
+            2382800,
+            0
+          ],
+          [
+            2395490,
+            0
+          ],
+          [
+            2399270,
+            0
+          ],
+          [
+            2405460,
+            0
+          ],
+          [
+            2409000,
+            0
+          ],
+          [
+            2413210,
+            0
+          ],
+          [
+            2424410,
+            0
+          ],
+          [
+            2427120,
+            0
+          ],
+          [
+            2444790,
+            0
+          ],
+          [
+            2456740,
+            0
+          ],
+          [
+            2500780,
+            0
+          ],
+          [
+            2524270,
+            1
+          ],
+          [
+            2532830,
+            0
+          ],
+          [
+            2548690,
+            0
+          ],
+          [
+            2548740,
+            0
+          ],
+          [
+            2558540,
+            1
+          ],
+          [
+            2569160,
+            0
+          ],
+          [
+            2578110,
+            0
+          ],
+          [
+            2618120,
+            0
+          ],
+          [
+            2620070,
+            0
+          ],
+          [
+            2623580,
+            0
+          ],
+          [
+            2660890,
+            0
+          ],
+          [
+            2660900,
+            0
+          ],
+          [
+            2692950,
+            0
+          ],
+          [
+            2694490,
+            0
+          ],
+          [
+            2695200,
+            0
+          ],
+          [
+            2721440,
+            0
+          ],
+          [
+            2749810,
+            0
+          ],
+          [
+            2750130,
+            1
+          ],
+          [
+            2754160,
+            0
+          ],
+          [
+            2757210,
+            0
+          ],
+          [
+            2764970,
+            0
+          ],
+          [
+            2770920,
+            0
+          ],
+          [
+            2782490,
+            0
+          ],
+          [
+            2783710,
+            0
+          ],
+          [
+            2807690,
+            0
+          ],
+          [
+            2808060,
+            0
+          ],
+          [
+            2811910,
+            1
+          ],
+          [
+            2826153,
+            0
+          ],
+          [
+            2828179,
+            0
+          ],
+          [
+            2828181,
+            0
+          ],
+          [
+            2829144,
+            0
+          ],
+          [
+            2830898,
+            0
+          ],
+          [
+            2831771,
+            1
+          ],
+          [
+            2831918,
+            0
+          ],
+          [
+            2833496,
+            0
+          ],
+          [
+            2833503,
+            0
+          ],
+          [
+            2833504,
+            0
+          ],
+          [
+            2834656,
+            0
+          ],
+          [
+            2836242,
+            1
+          ],
+          [
+            2837493,
+            0
+          ],
+          [
+            2838902,
+            0
+          ],
+          [
+            2841786,
+            0
+          ],
+          [
+            2845331,
+            0
+          ],
+          [
+            2846149,
+            0
+          ],
+          [
+            2846527,
+            0
+          ],
+          [
+            2849560,
+            0
+          ],
+          [
+            2850662,
+            0
+          ],
+          [
+            2851156,
+            0
+          ],
+          [
+            2851157,
+            0
+          ],
+          [
+            2852654,
+            0
+          ],
+          [
+            2852973,
+            0
+          ],
+          [
+            2854616,
+            0
+          ],
+          [
+            2855107,
+            0
+          ],
+          [
+            2855992,
+            0
+          ],
+          [
+            2856321,
+            0
+          ],
+          [
+            2856941,
+            0
+          ],
+          [
+            2858625,
+            0
+          ],
+          [
+            2862811,
+            0
+          ],
+          [
+            2863051,
+            1
+          ],
+          [
+            2869183,
+            0
+          ],
+          [
+            2869971,
+            0
+          ],
+          [
+            2870857,
+            1
+          ],
+          [
+            5093626,
+            0
+          ],
+          [
+            5139813,
+            0
+          ],
+          [
+            5222066,
+            0
+          ],
+          [
+            5745212,
+            0
+          ]
+        ],
+        "restored_files": [
+          "entries/0.json",
+          "entries/4.json",
+          "entries/6.json",
+          "entries/10.json",
+          "entries/14.json",
+          "entries/32.json",
+          "entries/34.json",
+          "entries/38.json",
+          "entries/40.json",
+          "entries/48.json",
+          "entries/50.json",
+          "entries/52.json",
+          "entries/56.json",
+          "entries/60.json",
+          "entries/64.json",
+          "entries/68.json",
+          "entries/78.json",
+          "entries/84.json",
+          "entries/88.json",
+          "entries/90.json",
+          "entries/92.json",
+          "entries/94.json",
+          "entries/95.json",
+          "entries/96.json",
+          "entries/102.json",
+          "entries/104.json",
+          "entries/108.json",
+          "entries/109.json",
+          "entries/110.json",
+          "entries/116.json",
+          "entries/120.json",
+          "entries/126.json",
+          "entries/130.json",
+          "entries/132.json",
+          "entries/136.json",
+          "entries/138.json",
+          "entries/144.json",
+          "entries/150.json",
+          "entries/154.json",
+          "entries/156.json",
+          "entries/164.json",
+          "entries/170.json",
+          "entries/172.json",
+          "entries/180.json",
+          "entries/184.json",
+          "entries/186.json",
+          "entries/188.json",
+          "entries/195.json",
+          "entries/202.json",
+          "entries/204.json",
+          "entries/220.json",
+          "entries/222.json",
+          "entries/224.json",
+          "entries/226.json",
+          "entries/230.json",
+          "entries/238.json",
+          "entries/240.json",
+          "entries/244.json",
+          "entries/250.json",
+          "entries/252.json",
+          "entries/258.json",
+          "entries/262.json",
+          "entries/278.json",
+          "entries/280.json",
+          "entries/282.json",
+          "entries/284.json",
+          "entries/286.json",
+          "entries/288.json",
+          "entries/302.json",
+          "entries/304.json",
+          "entries/306.json",
+          "entries/312.json",
+          "entries/314.json",
+          "entries/324.json",
+          "entries/326.json",
+          "entries/328.json",
+          "entries/334.json",
+          "entries/338.json",
+          "entries/340.json",
+          "entries/341.json",
+          "entries/342.json",
+          "entries/346.json",
+          "entries/350.json",
+          "entries/352.json",
+          "entries/354.json",
+          "entries/356.json",
+          "entries/357.json",
+          "entries/358.json",
+          "entries/360.json",
+          "entries/364.json",
+          "entries/370.json",
+          "entries/372.json",
+          "entries/374.json",
+          "entries/382.json",
+          "entries/384.json",
+          "entries/385.json",
+          "entries/388.json",
+          "entries/390.json",
+          "entries/394.json",
+          "entries/396.json",
+          "entries/398.json",
+          "entries/402.json",
+          "entries/410.json",
+          "entries/411.json",
+          "entries/412.json",
+          "entries/414.json",
+          "entries/422.json",
+          "entries/424.json",
+          "entries/426.json",
+          "entries/430.json",
+          "entries/434.json",
+          "entries/436.json",
+          "entries/438.json",
+          "entries/442.json",
+          "entries/444.json",
+          "entries/446.json",
+          "entries/448.json",
+          "entries/450.json",
+          "entries/452.json",
+          "entries/453.json",
+          "entries/454.json",
+          "entries/460.json",
+          "entries/464.json",
+          "entries/470.json",
+          "entries/472.json",
+          "entries/474.json",
+          "entries/476.json",
+          "entries/478.json",
+          "entries/486.json",
+          "entries/496.json",
+          "entries/498.json",
+          "entries/500.json",
+          "entries/502.json",
+          "entries/514.json",
+          "entries/516.json",
+          "entries/518.json",
+          "entries/532.json",
+          "entries/536.json",
+          "entries/538.json",
+          "entries/544.json",
+          "entries/548.json",
+          "entries/552.json",
+          "entries/558.json",
+          "entries/560.json",
+          "entries/562.json",
+          "entries/568.json",
+          "entries/570.json",
+          "entries/572.json",
+          "entries/574.json",
+          "entries/580.json",
+          "entries/582.json",
+          "entries/585.json",
+          "entries/588.json",
+          "entries/590.json",
+          "entries/592.json",
+          "entries/598.json",
+          "entries/602.json",
+          "entries/618.json",
+          "entries/620.json",
+          "entries/622.json",
+          "entries/624.json",
+          "entries/626.json",
+          "entries/628.json",
+          "entries/630.json",
+          "entries/634.json",
+          "entries/638.json",
+          "entries/640.json",
+          "entries/641.json",
+          "entries/642.json",
+          "entries/646.json",
+          "entries/648.json",
+          "entries/652.json",
+          "entries/654.json",
+          "entries/659.json",
+          "entries/660.json",
+          "entries/662.json",
+          "entries/666.json",
+          "entries/672.json",
+          "entries/678.json",
+          "entries/680.json",
+          "entries/690.json",
+          "entries/698.json",
+          "entries/700.json",
+          "entries/702.json",
+          "entries/706.json",
+          "entries/710.json",
+          "entries/712.json",
+          "entries/716.json",
+          "entries/722.json",
+          "entries/723.json",
+          "entries/728.json",
+          "entries/731.json",
+          "entries/736.json",
+          "entries/748.json",
+          "entries/750.json",
+          "entries/752.json",
+          "entries/758.json",
+          "entries/760.json",
+          "entries/770.json",
+          "entries/776.json",
+          "entries/778.json",
+          "entries/786.json",
+          "entries/788.json",
+          "entries/792.json",
+          "entries/794.json",
+          "entries/796.json",
+          "entries/802.json",
+          "entries/810.json",
+          "entries/812.json",
+          "entries/814.json",
+          "entries/816.json",
+          "entries/820.json",
+          "entries/828.json",
+          "entries/830.json",
+          "entries/831.json",
+          "entries/832.json",
+          "entries/838.json",
+          "entries/846.json",
+          "entries/848.json",
+          "entries/852.json",
+          "entries/854.json",
+          "entries/856.json",
+          "entries/858.json",
+          "entries/862.json",
+          "entries/868.json",
+          "entries/870.json",
+          "entries/872.json",
+          "entries/882.json",
+          "entries/890.json",
+          "entries/892.json",
+          "entries/896.json",
+          "entries/900.json",
+          "entries/902.json",
+          "entries/906.json",
+          "entries/908.json",
+          "entries/910.json",
+          "entries/915.json",
+          "entries/917.json",
+          "entries/922.json",
+          "entries/924.json",
+          "entries/926.json",
+          "entries/930.json",
+          "entries/932.json",
+          "entries/936.json",
+          "entries/937.json",
+          "entries/940.json",
+          "entries/942.json",
+          "entries/948.json",
+          "entries/954.json",
+          "entries/956.json",
+          "entries/958.json",
+          "entries/959.json",
+          "entries/960.json",
+          "entries/964.json",
+          "entries/968.json",
+          "entries/970.json",
+          "entries/971.json",
+          "entries/972.json",
+          "entries/974.json",
+          "entries/976.json",
+          "entries/978.json",
+          "entries/980.json",
+          "entries/990.json",
+          "entries/996.json",
+          "entries/1000.json",
+          "entries/1002.json",
+          "entries/1004.json",
+          "entries/1005.json",
+          "entries/1012.json",
+          "entries/1013.json",
+          "entries/1018.json",
+          "entries/1022.json",
+          "chinese-references.json"
+        ],
+        "actual_files_sha256": "82b70a0900305a474f7f810f53bc190049b8952303788dadef65fc9be033b63e",
+        "normalized_files_sha256": "916e3bec5037c80b9fe52a6d556a2d984cd366b3378db5163adf3909a11f7339"
+      }
+    },
+    "japaneseSourceAudit": {
+      "files": [
+        "08a61f3d5c2215e46b6f/japanese/entries/0.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/1.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/10.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/100.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/101.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/102.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/103.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/104.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/105.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/106.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/107.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/108.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/109.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/11.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/110.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/111.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/112.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/113.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/114.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/115.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/116.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/117.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/118.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/119.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/12.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/120.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/121.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/122.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/123.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/124.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/125.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/126.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/127.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/128.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/129.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/13.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/130.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/131.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/132.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/133.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/134.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/135.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/136.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/137.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/138.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/139.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/14.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/140.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/141.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/142.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/143.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/144.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/145.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/146.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/147.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/148.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/149.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/15.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/150.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/151.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/152.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/153.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/154.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/155.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/156.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/157.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/158.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/159.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/16.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/160.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/161.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/162.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/163.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/164.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/165.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/166.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/167.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/168.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/169.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/17.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/170.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/171.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/172.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/173.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/174.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/175.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/176.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/177.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/178.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/179.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/18.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/180.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/181.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/182.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/183.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/184.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/185.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/186.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/187.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/188.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/189.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/19.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/190.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/191.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/192.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/193.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/194.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/195.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/196.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/197.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/198.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/199.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/2.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/20.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/200.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/201.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/202.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/203.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/204.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/205.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/206.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/207.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/208.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/209.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/21.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/210.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/211.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/212.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/213.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/214.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/215.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/216.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/217.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/218.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/219.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/22.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/220.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/221.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/222.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/223.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/224.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/225.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/226.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/227.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/228.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/229.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/23.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/230.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/231.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/232.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/233.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/234.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/235.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/236.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/237.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/238.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/239.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/24.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/240.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/241.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/242.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/243.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/244.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/245.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/246.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/247.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/248.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/249.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/25.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/250.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/251.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/252.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/253.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/254.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/255.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/26.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/27.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/28.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/29.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/3.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/30.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/31.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/32.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/33.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/34.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/35.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/36.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/37.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/38.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/39.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/4.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/40.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/41.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/42.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/43.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/44.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/45.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/46.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/47.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/48.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/49.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/5.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/50.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/51.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/52.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/53.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/54.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/55.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/56.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/57.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/58.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/59.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/6.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/60.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/61.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/62.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/63.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/64.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/65.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/66.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/67.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/68.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/69.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/7.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/70.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/71.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/72.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/73.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/74.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/75.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/76.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/77.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/78.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/79.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/8.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/80.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/81.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/82.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/83.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/84.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/85.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/86.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/87.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/88.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/89.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/9.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/90.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/91.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/92.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/93.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/94.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/95.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/96.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/97.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/98.json",
+        "08a61f3d5c2215e46b6f/japanese/entries/99.json",
+        "08a61f3d5c2215e46b6f/japanese/index.json",
+        "08a61f3d5c2215e46b6f/japanese/sources.json"
+      ],
+      "file_count": 258,
+      "bytes": 141950256,
+      "files_sha256": "743aff8e11ed7a8ab28ec891b63425c71baabb1843fa860cdeeef2c4cdb964d7",
+      "counts": {
+        "entry": 68422,
+        "definition": 257793,
+        "candidate": 62537,
+        "supplement": 3842,
+        "reviewed": 0
+      },
+      "core_entries_checked": 219427,
+      "source_records_checked": 150123,
+      "source_records_sha256": "72763ba9ed7b268fad8a8273912a4c8bcd7d4e2a2a2252061692afa917fdee3c",
+      "credits_sha256": "fbdcbb1041e14303f8b94da30dababca17d412721a4c3391e8a4e25fee31841f",
+      "editorial_registry": {
+        "bytes": 1426180,
+        "sha256": "8def667c22baa855d4ea062a3f8bf8392a65709ac6b3e5480cbb75824b14dddb"
+      },
+      "raw_source_provenance": [
+        {
+          "id": "verb_handbook",
+          "version": "2023-12-04",
+          "filename": "handbook-xml.zip",
+          "url": "https://repository.ninjal.ac.jp/record/2000145/files/xml.zip",
+          "bytes": 2469130,
+          "sha256": "0de03462b7ec86d3e934c70931172cd69b107cb8e42394afefff28a50130d4d9"
+        },
+        {
+          "id": "wordnet",
+          "version": "2.1",
+          "filename": "wordnet-2.1.tar.xz",
+          "url": "https://github.com/bond-lab/wnja/releases/download/v2.1/wnja-2.1.tar.xz",
+          "bytes": 4563920,
+          "sha256": "e6f141db243a78c729f5ef29a0dd2bdf434087dae170ad49b01034f19d9ff584"
+        },
+        {
+          "id": "wordnet_english",
+          "version": "2.0",
+          "filename": "omw-en-2.0.tar.xz",
+          "url": "https://github.com/omwn/omw-data/releases/download/v2.0/omw-en-2.0.tar.xz",
+          "bytes": 11288332,
+          "sha256": "0e09dfb7f096bc3f10b9de68ffecf13839fa22ae46fd9b227cec890d204ca1dc"
+        }
+      ],
+      "raw_source_provenance_sha256": "99992de26dd0edcbc3660d4a172c68893be6bf0092e9c60d333915a6fa091826"
+    },
+    "metadata": {
+      "run.json": {
+        "bytes": 17340,
+        "sha256": "70e8fd260af15633e98ea674dbd45c22734f92e6f4d1eeb303e78b56b3660e86"
+      },
+      "jobs.json": {
+        "bytes": 8056,
+        "sha256": "12b5e4ec55d71b8277fb41933ec15e3d2287ed309fb141c8698a988578a222ac"
+      },
+      "artifact-metadata.json": {
+        "bytes": 874,
+        "sha256": "a613fda769c2b12c6620fcec742e48bef4e4445e2f97ad5bbb1b6445e7968397"
+      },
+      "merge-commit.json": {
+        "bytes": 3090,
+        "sha256": "1250f94ac44269606d0c5dee9a1f4aabdb811e4e87fdd49d223798fa91eef6e4"
+      },
+      "complete-job.log": {
+        "bytes": 3203128,
+        "sha256": "d1ce52c6a48f8a5bb979900521ebad686b556c0cb228ae782eaf9bd8491391dc"
+      }
+    },
+    "limitations": [
+      "This is CI evidence acceptance, not deployment or live-site verification.",
+      "The content remains AI-assisted and human-unreviewed.",
+      "Nine N2 source questions remain in the denominator; sense coverage is 99.7222%.",
+      "Fixed matcher AI cases are not human gold or population accuracy.",
+      "Navigation uses a local API fixture; actual catalog and synthetic study lifecycle scopes are retained in the raw evidence.",
+      "Local preview is a separately sealed editorial overlay, not the formal artifact. All data values and array order agree, but the 257 raw-byte differences, separate producers, versions, manifest bytes and inventory identities must not be conflated.",
+      "Chinese screening retains 73 ASCII-only and 2 placeholder flags; automated structure checks are not semantic accuracy certification.",
+      "Manually inspected Japanese browser screenshot covers existing N1 構える; it does not constitute visual review of every new N2 record."
+    ],
+    "localPreviewComparison": {
+      "status": "passed_with_explicit_serialization_difference",
+      "formalIdentity": {
+        "kind": "formal-full-source-ci-build",
+        "version": "08a61f3d5c2215e46b6f",
+        "producer": "17b8b15125609ef9195486ea5936b49c83f702e8f1a5346910ffd2a000c66a10",
+        "inventorySha256": "2bd272a4053285f007fd5b737aec957c4447898e0b9f3628bdf86f05f645a85e"
+      },
+      "localIdentity": {
+        "kind": "local-editorial-overlay-not-full-source-build",
+        "version": "bfe4744896c9f1c17959",
+        "producer": "5694730007af16485e15a14acbba8148cdae31f4422681896a6e4e5ba0f23a0c",
+        "inventorySha256": "5a1544f7d6648d9a0233fa83ddc7fca7f9ac671d87278506475ae9a0cd28c897"
+      },
+      "countExcludingManifest": 3038,
+      "rawByteIdentical": 2781,
+      "serializationOnlyDifferences": 257,
+      "dataValuesAndArrayOrderEqual": true,
+      "allNonVersionManifestFieldsEqual": true,
+      "boundary": "Local preview is a separately sealed editorial overlay, not the formal artifact. All data values and array order agree, but the 257 raw-byte differences, separate producers, versions, manifest bytes and inventory identities must not be conflated.",
+      "evidenceFile": {
+        "name": "local-preview-data-comparison.json",
+        "bytes": 208714,
+        "sha256": "249b790fe365c99c19c3240847b0d7574290f8372fb428e27d54a769eb0aade6"
+      }
+    },
+    "focusedAcceptance": {
+      "chineseScreening": "251,699 source senses valid; all 379 corrections source-matched and applied; no changed/missing sources. Remaining 73 ASCII-only and 2 placeholder screening flags retained; this is not semantic accuracy certification.",
+      "chineseMatching": "1,869 candidates, zero retargeted; all 1,841 v2 edges retained, 28 added, no conflicts or changed evidence.",
+      "chineseLayout": "All expected true and false placement contracts asserted, including 10 matching cases and unreviewed labels.",
+      "navigation": "All 20 fixture checks true; three desktop/mobile light/dark visual measurements preserve hierarchy and no overflow.",
+      "manualScreenshot": {
+        "image": "japanese-kamaeru-mobile.png",
+        "file": {
+          "bytes": 710807,
+          "sha256": "e4990b70c37d7f2f9664c33cfc94b4ff940b2e263226b3415ecacf1eacaae84a"
+        },
+        "observed": [
+          "Seven visible senses of 構える each show their distinct Japanese example and Chinese translation.",
+          "AI-assisted/unreviewed provenance remains visible outside collapsed explanation and usage disclosures.",
+          "Source/reference areas remain separate and readable; no visible horizontal overflow."
+        ],
+        "scope": "One existing N1 fixture viewed manually. This does not claim to render all 1,312 new N2 records or replace semantic review."
+      }
+    },
+    "completeIndependentReview": {
+      "bytes": 1274180,
+      "sha256": "84399b1eb7021977e7c110f69a1d2b88d7812fc3492f9f4711c24c10e7e5aaff"
+    }
+  },
+  "localPreviewBoundary": {
+    "schema": 2,
+    "status": "passed_with_explicit_serialization_difference",
+    "formalIdentity": {
+      "kind": "formal-full-source-ci-build",
+      "version": "08a61f3d5c2215e46b6f",
+      "producer": "17b8b15125609ef9195486ea5936b49c83f702e8f1a5346910ffd2a000c66a10",
+      "inventorySha256": "2bd272a4053285f007fd5b737aec957c4447898e0b9f3628bdf86f05f645a85e"
+    },
+    "localIdentity": {
+      "kind": "local-editorial-overlay-not-full-source-build",
+      "version": "bfe4744896c9f1c17959",
+      "producer": "5694730007af16485e15a14acbba8148cdae31f4422681896a6e4e5ba0f23a0c",
+      "inventorySha256": "5a1544f7d6648d9a0233fa83ddc7fca7f9ac671d87278506475ae9a0cd28c897"
+    },
+    "countExcludingManifest": 3038,
+    "rawByteIdentical": 2781,
+    "serializationOnlyDifferences": 257,
+    "dataValuesAndArrayOrderEqual": true,
+    "allNonVersionManifestFieldsEqual": true,
+    "formalManifestBytesReconstructedFromArtifactAndHashMatched": true,
+    "evidenceManifestBytesField": "Exporter return-summary field; not part of the on-disk manifest.",
+    "method": "Read and SHA-256 hash every local data file. Remove only catalog-version directory prefix for mapping. For 256 Japanese shards reorder dictionaries according to the exact committed writer and omit local terminal LF; for Japanese index omit only terminal LF. Assert deep object and array equality and exact formal bytes/hash for each reconstructed file. No file content or gate is modified.",
+    "boundary": "Local preview is a separately sealed editorial overlay, not the formal artifact. All data values and array order agree, but the 257 raw-byte differences, separate producers, versions, manifest bytes and inventory identities must not be conflated.",
+    "detailedComparisonProof": {
+      "bytes": 208714,
+      "sha256": "249b790fe365c99c19c3240847b0d7574290f8372fb428e27d54a769eb0aade6"
+    }
+  },
+  "pages": {
+    "schema": 1,
+    "reviewer": "/root/n2_examples_b",
+    "recordedAtUtc": "2026-12-09T14:12:46+00:00",
+    "result": "passed",
+    "findingCount": 0,
+    "findings": [],
+    "repository": "kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database",
+    "release": "N2 missing-sense examples, PR #63",
+    "pagesRun": {
+      "id": 48319577929,
+      "url": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/48319577929",
+      "attempt": 1,
+      "event": "push",
+      "status": "completed",
+      "conclusion": "success",
+      "headSha": "1f30d27f84f571e1d1ac3ef60321223e12236f24",
+      "treeSha": "36fae3fd56bb6ae9a53d38987c6c709274931f1f",
+      "completedMetadataUpdatedAt": "2026-12-09T14:10:59Z"
+    },
+    "jobs": [
+      {
+        "id": 148358117983,
+        "name": "frontend",
+        "status": "completed",
+        "conclusion": "success",
+        "failedSteps": []
+      },
+      {
+        "id": 148358118607,
+        "name": "catalog",
+        "status": "completed",
+        "conclusion": "success",
+        "failedSteps": []
+      },
+      {
+        "id": 148358120890,
+        "name": "validate",
+        "status": "completed",
+        "conclusion": "skipped",
+        "failedSteps": []
+      },
+      {
+        "id": 148359669246,
+        "name": "deploy",
+        "status": "completed",
+        "conclusion": "success",
+        "failedSteps": []
+      }
+    ],
+    "skippedJobExplanation": "validate is PR-only and is correctly skipped for this push deployment.",
+    "infrastructureRun": {
+      "id": 48319577923,
+      "url": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/48319577923",
+      "conclusion": "success",
+      "headSha": "1f30d27f84f571e1d1ac3ef60321223e12236f24",
+      "treeSha": "36fae3fd56bb6ae9a53d38987c6c709274931f1f",
+      "jobs": [
+        {
+          "id": 148358116852,
+          "name": "tests (3.12)",
+          "conclusion": "success"
+        },
+        {
+          "id": 148358117346,
+          "name": "tests (3.10)",
+          "conclusion": "success"
+        }
+      ]
+    },
+    "sourceCache": {
+      "catalogCacheHit": false,
+      "sourcePairCacheHit": true,
+      "sourcePairCacheKey": "edrdg-ng-pair-v1-Linux-48280588990-1",
+      "tomoshiCacheKey": "tomoshi-v2026-11-16-793d26a8-Linux",
+      "databaseLayerReuse": {
+        "master": true,
+        "examples": true,
+        "chinese": true
+      },
+      "exportCacheReuse": false,
+      "exportCacheKey": "f28e94e7564ed43dafe06e96d1cd2ad586b72df379f49bfad8c0b42fd4bb1203",
+      "buildSummary": {
+        "created": "2026-12-07",
+        "snapshot": "18bcfffb78a3d3d00b2d54280aa9569bceb712dd251e4cf1b0214f03c392df66",
+        "entries": 219427,
+        "version": "08a61f3d5c2215e46b6f",
+        "files": 3039,
+        "bytes": 547753322
+      },
+      "buildSeconds": {
+        "master_build": 3.24,
+        "examples_build": 0.149,
+        "tomoshi_total": 0.863,
+        "examples_and_tomoshi_wall": 1.011,
+        "public_export_excluding_tomoshi": 63.309,
+        "seal": 26.6,
+        "export_cache_save": 1.081,
+        "cold_build_total": 96.407
+      },
+      "sourceManifests": [
+        {
+          "schema": 1,
+          "files": {
+            "JMdict_NG.gz": {
+              "created": "2026-12-07",
+              "sha256": "18bcfffb78a3d3d00b2d54280aa9569bceb712dd251e4cf1b0214f03c392df66",
+              "bytes": 22745874
+            },
+            "JMdict_e_NG_examp.gz": {
+              "created": "2026-12-07",
+              "sha256": "0c27a0f4e78d48dc5951664859caf95e7ed8ac51f764497b86305f94e0d89d20",
+              "bytes": 13782081
+            }
+          },
+          "created": "2026-12-07",
+          "source": "EDRDG official HTTPS"
+        },
+        {
+          "schema": 1,
+          "files": {
+            "JMdict_NG.gz": {
+              "created": "2026-12-07",
+              "sha256": "18bcfffb78a3d3d00b2d54280aa9569bceb712dd251e4cf1b0214f03c392df66",
+              "bytes": 22745874
+            },
+            "JMdict_e_NG_examp.gz": {
+              "created": "2026-12-07",
+              "sha256": "0c27a0f4e78d48dc5951664859caf95e7ed8ac51f764497b86305f94e0d89d20",
+              "bytes": 13782081
+            }
+          },
+          "created": "2026-12-07",
+          "source": "EDRDG official HTTPS"
+        }
+      ],
+      "oldDeploymentRecoveryUsed": false,
+      "recoveryStepConclusion": "skipped",
+      "freshBuildStepConclusion": "success"
+    },
+    "catalogArtifact": {
+      "id": 16293292683,
+      "name": "public-catalog-48319577929-1",
+      "githubDigest": "sha256:aaf4beba0021f1ecdf067e91fa7fc1268d6af4595146a4031349a6ca490679b1",
+      "githubDigestMatched": true,
+      "zip": {
+        "bytes": 116237248,
+        "sha256": "aaf4beba0021f1ecdf067e91fa7fc1268d6af4595146a4031349a6ca490679b1"
+      },
+      "transport": {
+        "bytes": 116237104,
+        "sha256": "f11175b3b3673cd0da934db6a3218ade3196d2d8cce2a22968c90d996312481c"
+      }
+    },
+    "catalogVerification": {
+      "path": "/workspace/scratch/45efe437844c/n2-completion/n2-pages/catalog",
+      "helper": "/workspace/scratch/45efe437844c/n2-completion/restore_release_catalog.py",
+      "helperInvocationEvidence": "restore-invocation.json",
+      "producer": "17b8b15125609ef9195486ea5936b49c83f702e8f1a5346910ffd2a000c66a10",
+      "summary": {
+        "created": "2026-12-07",
+        "snapshot": "18bcfffb78a3d3d00b2d54280aa9569bceb712dd251e4cf1b0214f03c392df66",
+        "entries": 219427,
+        "version": "08a61f3d5c2215e46b6f",
+        "files": 3039,
+        "bytes": 547753322
+      },
+      "manifest": {
+        "bytes": 2309,
+        "sha256": "c20d910ba13b46c8126c18b73f94f1dd7f7e2e4ebbf9f099d1e597ff62ce4513"
+      },
+      "inventory": {
+        "bytes": 417277,
+        "sha256": "2bd272a4053285f007fd5b737aec957c4447898e0b9f3628bdf86f05f645a85e"
+      },
+      "allInventoryFilesVerified": 3039,
+      "matchesFormalCiInventoryExactly": true,
+      "formalCiCoverage": "/workspace/scratch/45efe437844c/n2-completion/n2-formal-ci/artifact/sense-example-coverage.json",
+      "localReviewComparison": {
+        "localVersion": "bfe4744896c9f1c17959",
+        "manifestFieldsEqualExceptVersion": true,
+        "dataFilesCompared": 3038,
+        "rawByteEqualFiles": 2781,
+        "exactJsonEqualFilesWithKnownSerializationDifference": 257,
+        "allDataContentEqual": true
+      },
+      "detailReport": "catalog-restoration.json"
+    },
+    "uiArtifact": {
+      "id": 16292542933,
+      "name": "public-ui-48319577929-1",
+      "zipBytes": 144827,
+      "zipSha256": "4b3c51a904e057254294637a81232ec7b912858f1a44561f99fd98063564b0c8",
+      "githubDigestMatched": true,
+      "structureValid": true,
+      "files": 14,
+      "sdkVersion": "1.2.0",
+      "allIndexReferencesExist": true
+    },
+    "onlineUi": {
+      "base": "https://kai987.github.io/Comprehensive-Japanese-JLPT-Vocabulary-Database/",
+      "checkedAtUtc": "2026-12-09T14:12:00+00:00",
+      "method": "Independent HTTPS GET for every file in the verified public-ui artifact, plus the deployed manifest and complete inventory. Requests use a release-specific query parameter and no-cache header; returned bytes are compared exactly. No Browser session is used.",
+      "uiFiles": 14,
+      "uiAllBytesMatch": true,
+      "deployedManifestAndInventoryMatch": true,
+      "allRequestsHttp200": true,
+      "report": "live-ui-verification.json"
+    },
+    "frontendTests": {
+      "tests": 114,
+      "pass": 114,
+      "fail": 0,
+      "skipped": 0,
+      "productionBuild": "success"
+    },
+    "boundaries": {
+      "repositoryChanged": false,
+      "mergeOrDeploymentTriggered": false,
+      "gatesRelaxed": false,
+      "browserSessionUsed": false,
+      "fullRemoteCatalogSdkAcceptance": "Delegated to root after delivery of the fully verified local catalog. This review checks the complete downloaded catalog and live manifest/inventory, plus every UI-artifact file; it does not claim an HTTP read of every remote data shard."
+    }
+  },
+  "liveReadback": {
+    "schema": 1,
+    "phase": "n2",
+    "startedAt": "2026-12-09T14:12:45.186Z",
+    "completedAt": "2026-12-09T14:13:25.658Z",
+    "site": "https://kai987.github.io/Comprehensive-Japanese-JLPT-Vocabulary-Database/",
+    "scope": "Direct HTTPS readback of every SDK-required data file, byte-identical to the sealed release; reviewed production SDK and actual UI sense selectors verified all scoped records. This is not a browser rendering test.",
+    "catalog": {
+      "version": "08a61f3d5c2215e46b6f",
+      "snapshot": "18bcfffb78a3d3d00b2d54280aa9569bceb712dd251e4cf1b0214f03c392df66",
+      "producer": "17b8b15125609ef9195486ea5936b49c83f702e8f1a5346910ffd2a000c66a10",
+      "manifest": {
+        "bytes": 2309,
+        "sha256": "c20d910ba13b46c8126c18b73f94f1dd7f7e2e4ebbf9f099d1e597ff62ce4513"
+      },
+      "inventory": {
+        "bytes": 417277,
+        "sha256": "2bd272a4053285f007fd5b737aec957c4447898e0b9f3628bdf86f05f645a85e"
+      }
+    },
+    "sdkVersion": "1.2.0",
+    "publishedSdkFilesVerified": [
+      "client.d.mts",
+      "client.mjs",
+      "context-data.mjs",
+      "extension-data.mjs",
+      "lexical.d.mts",
+      "lexical.mjs"
+    ],
+    "learning": {
+      "entries": 2301,
+      "notesVerified": 3842,
+      "examplesVerified": 3842,
+      "humanReviewed": 0
+    },
+    "pitch": null,
+    "coreEntriesVerified": 2301,
+    "allCoreFieldsUnchanged": true,
+    "allExactSenseBindings": true,
+    "uniqueDataFiles": 682,
+    "verifiedDataBytes": 388023761,
+    "transportRetries": [],
+    "completeReadbackReport": {
+      "bytes": 286473,
+      "sha256": "76e8a9f46c5f95ab034fb57e3b4af6fa41dc7041f83a1632774b73936ed7d4df"
+    },
+    "requestEvidence": {
+      "files": 688,
+      "canonicalSha256": "d4458d31024b743782f8b2e4fffc685a8b90645ee95a540070ac5c36468adf33",
+      "allFinalResponsesHttp200": true
+    },
+    "pitchOrderingCheck": "not_applicable_to_the_N2_only_release"
+  },
+  "liveBrowser": {
+    "scope": "Live connected-browser DOM after N2 Pages deployment; no synthetic fixtures.",
+    "entry": 1385480,
+    "before": {
+      "url": "https://kai987.github.io/Comprehensive-Japanese-JLPT-Vocabulary-Database/?entry=1385480",
+      "detail": "WORD DETAIL · JMDICT #1385480\n接続\n\nせつぞく\n\nTomoshi/community · N2\n复习卡片表记\nせつぞく（せつぞく）\n接続（せつぞく）\n加入复习\n释义与例句\n日文优先\n中文\n英文\n义项 1\n名词\nサ变动词\n他动词\n自动词\n中文释义\n\n连接；接合；联结；接头；连接点\n源译文 · 未独立审校\n\nJMdict 原始释义\n词库例句\nインターネットの接続が遮断された。\n英文译文\n\nTatoeba #76852\n\n义项 2\n名词\nサ变动词\n他动词\n自动词\n中文释义\n\n换乘；转车\n源译文 · 未独立审校\n\nJMdict 原始释义\n义项 3\n名词\nサ变动词\n他动词\n自动词\n中文释义\n\n连接词；连词\n源译文 · 未独立审校\n\nJMdict 原始释义\n缩略语\n8 个义项在当前语言中暂无可读内容\n使用区别与搭配\n中日词汇辨析 · 接\n中日词汇辨析 · 接轨\n中日词汇辨析 · 衔接\n中日词汇辨析 · 连接\n近义词与语体 · 1385480"
+    },
+    "after": {
+      "url": "https://kai987.github.io/Comprehensive-Japanese-JLPT-Vocabulary-Database/?entry=1385480",
+      "detail": "WORD DETAIL · JMDICT #1385480\n接続\n\nせつぞく\n\nTomoshi/community · N2\n复习卡片表记\nせつぞく（せつぞく）\n接続（せつぞく）\n加入复习\n释义与例句\n日文优先\n中文\n英文\n义项 1\n名词\nサ变动词\n他动词\n自动词\n中文释义\n\n连接；接合；联结；接头；连接点\n源译文 · 未独立审校\n\nJMdict 原始释义\n词库例句\nインターネットの接続が遮断された。\n英文译文\n\nTatoeba #76852\n\n义项 2\n名词\nサ变动词\n他动词\n自动词\n中文释义\n\n换乘；转车\n源译文 · 未独立审校\n\n例句\n项目原创 · 中文译文 AI辅助，未审校\nこの列車は、終点で空港行きのバスに接続する。\n\n这趟列车在终点站可以接续开往机场的公交车。\n\n学习解读与用法AI辅助 · 未审校\nJMdict 原始释义\n义项 3\n名词\nサ变动词\n他动词\n自动词\n中文释义\n\n连接词；连词\n源译文 · 未独立审校\n\n例句\n项目原创 · 中文译文 AI辅助，未审校\n辞書の品詞欄にある「接続」は、前後の文をつなぐ語を示している。\n\n词典词性栏中的“接続”表示连接前后句子的连词。\n\n学习解读与用法AI辅助 · 未审校\nJMdict 原始释义\n缩略语\n8 个义项在当前语言中暂无可读内容\n日文来源与使用许可\n使用区别与搭配\n中日词汇辨析 · 接\n中日词汇辨析 · 接轨\n中日词汇辨析 · 衔接\n中日词汇辨析 · 连接\n近义词与语体 · 1385480",
+      "errors": [
+        {
+          "level": "error",
+          "message": "Error: A listener indicated an asynchronous response by returning true, but the message channel closed before a response was received",
+          "timestamp": "2026-12-09T13:55:09.533Z",
+          "url": "https://kai987.github.io/Comprehensive-Japanese-JLPT-Vocabulary-Database/?entry=1385480"
+        },
+        {
+          "level": "error",
+          "message": "Error: A listener indicated an asynchronous response by returning true, but the message channel closed before a response was received",
+          "timestamp": "2026-12-09T13:55:09.533Z",
+          "url": "https://kai987.github.io/Comprehensive-Japanese-JLPT-Vocabulary-Database/?entry=1385480"
+        },
+        {
+          "level": "error",
+          "message": "Error: A listener indicated an asynchronous response by returning true, but the message channel closed before a response was received",
+          "timestamp": "2026-12-09T13:55:09.534Z",
+          "url": "https://kai987.github.io/Comprehensive-Japanese-JLPT-Vocabulary-Database/?entry=1385480"
+        }
+      ]
+    },
+    "checks": {
+      "newSense2ExampleVisible": true,
+      "newSense3ExampleVisible": true,
+      "exactChineseTranslationVisible": true,
+      "aiUnreviewedStatusVisible": true
+    },
+    "consoleBoundary": "The three returned asynchronous-listener messages are timestamped 13:55 UTC, before the 14:10:59 UTC N2 deployment. No new error is present in this post-reload log result."
+  },
+  "firstLiveReadbackAttempt": {
+    "status": "interrupted_by_transient_http_503",
+    "path": "08a61f3d5c2215e46b6f/japanese/entries/178.json",
+    "httpStatus": 503,
+    "log": {
+      "bytes": 1252,
+      "sha256": "68aa8c43a27e4dfd00cd6c9b86f633f034ba9df47e05540b7973e2dbc38037dc"
+    },
+    "resolution": "Reduced concurrent reads from eight to four and reran the entire live readback. All 682 required data files and all 3842 example pairs then passed; the successful run needed no HTTP retries."
+  },
+  "releaseOrder": {
+    "N2LiveReadbackCompletedAt": "2026-12-09T14:13:25.658Z",
+    "pitchMergedAfterN2LiveVerification": "2026-12-09T14:15:28Z"
+  },
+  "scope": "Complete source-build and exact deployed-file validation plus all learning SDK records and focused live UI checks. The nine unresolved source questions remain in the coverage denominator; automated and AI-assisted review are not human semantic certification."
+}

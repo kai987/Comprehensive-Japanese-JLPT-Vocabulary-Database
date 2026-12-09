@@ -1,0 +1,1308 @@
+{
+  "schema": 1,
+  "batch": "pitch-accent-20261209",
+  "date": "2026-12-09",
+  "timezone": "Asia/Tokyo",
+  "status": "published_and_live_verified",
+  "allTargetsHaveAccentData": false,
+  "site": "https://kai987.github.io/Comprehensive-Japanese-JLPT-Vocabulary-Database/",
+  "release": {
+    "pullRequest": 64,
+    "head": "8c3b77a97d32a0c9f69b9567dd8f177043318755",
+    "merge": "ab3adddc14a765a4b08af07b0f9da03e3cb157fd",
+    "tree": "fd741a5168f168d59d2df8a381fe20c9e9d299d6",
+    "parents": [
+      "1f30d27f84f571e1d1ac3ef60321223e12236f24",
+      "8c3b77a97d32a0c9f69b9567dd8f177043318755"
+    ],
+    "date": "2026-12-09T14:15:28Z",
+    "n2LiveVerifiedAt": "2026-12-09T14:13:25.658Z"
+  },
+  "releaseOrder": {
+    "previousN2Merge": "1f30d27f84f571e1d1ac3ef60321223e12236f24",
+    "N2LiveVerifiedAt": "2026-12-09T14:13:25.658Z",
+    "pitchMergeAt": "2026-12-09T14:15:28Z"
+  },
+  "coverage": {
+    "N1": {
+      "targets": 3054,
+      "matched": 2864,
+      "missing": 190,
+      "percent": 93.7787
+    },
+    "N2": {
+      "targets": 1737,
+      "matched": 1578,
+      "missing": 159,
+      "percent": 90.8463
+    },
+    "total": {
+      "targets": 4791,
+      "matched": 4442,
+      "missing": 349,
+      "sourceCandidates": 6579
+    }
+  },
+  "source": {
+    "name": "現代書き言葉 UniDic",
+    "version": "2025.12",
+    "license": "BSD-3-Clause",
+    "dictionaryFormsOnly": true,
+    "humanSemanticReview": false
+  },
+  "productionCI": {
+    "schema": 1,
+    "reviewedAtUtc": "2026-12-09T14:11:06.387318+00:00",
+    "reviewMethod": "Independent AI-assisted read-only CI and artifact review; separately delegated screenshot/report review",
+    "repository": "kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database",
+    "pullRequest": 64,
+    "headSha": "8c3b77a97d32a0c9f69b9567dd8f177043318755",
+    "headTree": "fd741a5168f168d59d2df8a381fe20c9e9d299d6",
+    "testedMergeCommit": "53d1ee825a12a8d40e247202f2b2db224434bfec",
+    "testedMergeTree": "fd741a5168f168d59d2df8a381fe20c9e9d299d6",
+    "testedTreeEqualsReviewedHead": true,
+    "overall": "pass",
+    "findings": [],
+    "requiredFix": null,
+    "workflows": [
+      {
+        "id": 48312668642,
+        "name": "Production dictionary build equivalence",
+        "url": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/48312668642",
+        "attempt": 1,
+        "headSha": "8c3b77a97d32a0c9f69b9567dd8f177043318755",
+        "status": "completed",
+        "conclusion": "success",
+        "startedAt": "2026-12-09T13:28:28Z",
+        "completedAt": "2026-12-09T14:01:37Z",
+        "jobId": 148333678143,
+        "successfulSteps": 25
+      },
+      {
+        "id": 48312668401,
+        "name": "Vocabulary infrastructure CI",
+        "url": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/48312668401",
+        "attempt": 1,
+        "headSha": "8c3b77a97d32a0c9f69b9567dd8f177043318755",
+        "status": "completed",
+        "conclusion": "success",
+        "jobs": [
+          {
+            "jobId": 148333678198,
+            "python": "3.12",
+            "status": "success",
+            "tests": 365,
+            "passed": 363,
+            "skipped": 2,
+            "seconds": 35.724,
+            "skipReason": "Two existing real Japanese package acceptance tests require VOCAB_JA_SOURCE_DIR; full raw source acceptance is separately exercised by the production workflow."
+          },
+          {
+            "jobId": 148333678561,
+            "python": "3.10",
+            "status": "success",
+            "tests": 365,
+            "passed": 363,
+            "skipped": 2,
+            "seconds": 19.984,
+            "skipReason": "Two existing real Japanese package acceptance tests require VOCAB_JA_SOURCE_DIR; full raw source acceptance is separately exercised by the production workflow."
+          }
+        ]
+      },
+      {
+        "id": 48312668386,
+        "name": "SDK performance and historical equivalence",
+        "url": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/48312668386",
+        "attempt": 1,
+        "headSha": "8c3b77a97d32a0c9f69b9567dd8f177043318755",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 48312668331,
+        "name": "Catalog memory and browser performance",
+        "url": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/48312668331",
+        "attempt": 1,
+        "headSha": "8c3b77a97d32a0c9f69b9567dd8f177043318755",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 48312668549,
+        "name": "Vocabulary web CI",
+        "url": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/48312668549",
+        "attempt": 1,
+        "headSha": "8c3b77a97d32a0c9f69b9567dd8f177043318755",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ],
+    "artifact": {
+      "artifactId": 16293261748,
+      "name": "production-build-comparison",
+      "bytes": 10212360,
+      "githubDigest": "sha256:4a0a4b7f8670aa8371e98cdb8ccd222ba962b90a445ac5426f66c83353fd6eb7",
+      "actualDigest": "sha256:4a0a4b7f8670aa8371e98cdb8ccd222ba962b90a445ac5426f66c83353fd6eb7",
+      "digestMatches": true,
+      "expandedBytes": 14509900
+    },
+    "formalCatalog": {
+      "version": "e5834d509637995f27ae",
+      "snapshot": "18bcfffb78a3d3d00b2d54280aa9569bceb712dd251e4cf1b0214f03c392df66",
+      "producer": "069896f2f04eb6dedda1b6b2badd86c765ec318db2933c74bc47d35795fa27d6",
+      "inventorySha256": "e95b3a8b0287030405e1394fb230a76dff657ea74bd941398e81c55b8e5661a5",
+      "files": 3041,
+      "entries": 219427
+    },
+    "fullBuildValidation": {
+      "checksPassed": 384,
+      "fullBuilds": 9,
+      "candidateIndependentAuditExecutions": 8,
+      "persistedCanonicalProofObjectsPerLayer": 1,
+      "proofRetentionBoundary": "Each of eight candidate invocations executes independent pitch and learning audits. The seven cached candidates must equal the entire canonical candidate evidence object; the four JSON-cache digests are also persisted explicitly. Nine exact log/report phase matches and all scenario completions confirm execution. There are not eight separately persisted proof files.",
+      "allNineLogPhaseResultsMatchReport": true,
+      "pairedEquivalenceRecomputed": true,
+      "pairedDifferences": [],
+      "databaseCacheScenarios": [
+        "seed",
+        "warm",
+        "partial"
+      ],
+      "jsonCacheScenarios": [
+        "seed",
+        "warm",
+        "missing",
+        "corrupt"
+      ],
+      "allCacheReuseMatricesVerified": true,
+      "allFourJsonCacheEvidenceHashesMatchUncached": true,
+      "candidateEvidenceSha256": "d355345c4db8d72cefaa49a1e56f6ec480ed071ec3187f160bc782034a904774",
+      "originalCoreShardsByteExact": 1024,
+      "originalFormalN2DataFilesByteExact": 3038,
+      "onlyAddedFormalDataFiles": [
+        "pitch-accent.json",
+        "pitch-accent-sources.json"
+      ]
+    },
+    "pitch": {
+      "counts": {
+        "entry": 4442,
+        "pattern": 6579,
+        "target": 4791
+      },
+      "coverage": {
+        "N1": {
+          "entries": 3054,
+          "matchedEntries": 2864,
+          "actualPairs": 5094,
+          "matchedPairs": 4065,
+          "patterns": 4156,
+          "multipleAccentEntries": 464,
+          "entryCoveragePercent": 93.7787
+        },
+        "N2": {
+          "entries": 1737,
+          "matchedEntries": 1578,
+          "actualPairs": 3189,
+          "matchedPairs": 2380,
+          "patterns": 2423,
+          "multipleAccentEntries": 218,
+          "entryCoveragePercent": 90.8463
+        }
+      },
+      "fullCoreDependencyShards": 1024,
+      "sourceExcerptSha256": "140b5c7f2673151decd1e684693f4a8be5cc99fd61976888a475f88b745e0675",
+      "sourceLockMatchesReviewedCommit": true,
+      "candidateOrderAndMoraDataPreserved": true,
+      "humanSemanticReview": false
+    },
+    "learning": {
+      "counts": {
+        "entry": 2301,
+        "note": 3842,
+        "collocation": 3968,
+        "exampleTranslation": 3842,
+        "reviewed": 0
+      },
+      "dependencyFiles": 678,
+      "all3842PublishedBindingsRecomputed": true,
+      "registryAndParentEditorialHashesVerified": true,
+      "allExistingDataAndExactSenseExampleCountsUnchanged": true,
+      "n1N2Coverage": {
+        "N1": {
+          "readableSenses": 5390,
+          "readableSensesWithExamples": 5387,
+          "readableSensesWithoutExamples": 3,
+          "bilingualLearningExamplePairs": 2527
+        },
+        "N2": {
+          "readableSenses": 3240,
+          "readableSensesWithExamples": 3231,
+          "readableSensesWithoutExamples": 9,
+          "bilingualLearningExamplePairs": 1312
+        }
+      }
+    },
+    "browser": {
+      "independentVisualReview": "pass",
+      "visualInputHashesVerified": true,
+      "screenshotsReviewed": 3,
+      "reportsReviewed": 7,
+      "pitchChecks": 12,
+      "japaneseLearningChecks": 16,
+      "navigationChecks": 20,
+      "pagedCases": 6,
+      "allPageErrorsEmpty": true,
+      "chromium": "153.0.8010.12",
+      "n1VisibleOrder": [
+        1,
+        0,
+        2
+      ],
+      "n2VisibleOrder": [
+        3,
+        1,
+        0
+      ],
+      "mobileWidth": 390,
+      "missingAndHttpFailureFallbackVerified": true,
+      "exactPairSwitchMakesNoNewRequests": true,
+      "sourceAndBsdAttributionVisible": true,
+      "originalStudyAndSchedulingChecksPreserved": true,
+      "scopeLimits": [
+        "A fresh in-scope entry in the paged-browser report downloads 3,185,946 decoded bytes for pitch-accent.json plus 3,760 bytes for sources. The pitch browser report confirms pair changes make no new requests. These local uncompressed-byte measurements do not establish WAN loading time.",
+        "The three screenshots show the recorded available states; missing and HTTP-failure behavior is supported by the CI assertions/report, not by additional screenshots. Full-catalog pitch and Japanese acceptance are separate from the dictionary-navigation API fixture and the explicitly synthetic study lifecycle events."
+      ]
+    },
+    "auxiliaryCi": {
+      "source": "../accent-frontend-ci/summary.json",
+      "sourceProof": {
+        "bytes": 7658,
+        "sha256": "463e85de41b506a3bd29d6a6ddc47ac97dfbe22bd1799ec672c04cb75e7e48df"
+      },
+      "sdkVersion": "1.3.0",
+      "historicalSdkBaseline": "1.0.0",
+      "historicalOutputsEqual": true,
+      "webTests": 119,
+      "frontendFindingCount": 0
+    },
+    "localVsFormal": {
+      "schema": 1,
+      "localVersion": "293008e557fc5994822a",
+      "formalVersion": "e5834d509637995f27ae",
+      "localProducer": "a8da5045b48eed854b1018dda94a10055a835b75139cced310c8caf013a08d54",
+      "formalProducer": "069896f2f04eb6dedda1b6b2badd86c765ec318db2933c74bc47d35795fa27d6",
+      "formalInventorySha256": "e95b3a8b0287030405e1394fb230a76dff657ea74bd941398e81c55b8e5661a5",
+      "sameDataPathCount": 3040,
+      "rawByteEqualFiles": 2783,
+      "actualManifestOnlyDifferentFields": [
+        "version"
+      ],
+      "exporterReturnBytesIsNotDiskManifestField": true,
+      "formalN2ExistingRawByteEqualFiles": 3038,
+      "formalAddedFiles": [
+        "pitch-accent.json",
+        "pitch-accent-sources.json"
+      ],
+      "independentSerializationProof": {
+        "path": "../n2-formal-ci/local-preview-data-comparison.json",
+        "bytes": 208714,
+        "sha256": "249b790fe365c99c19c3240847b0d7574290f8372fb428e27d54a769eb0aade6"
+      },
+      "independentSerializationMethod": "The N2 reviewer restores exact committed writer dictionary key order while asserting deep values and all array order unchanged, then verifies all 257 resulting file lengths/SHA-256 against the formal inventory. This review proves the local 257 inputs and the formal 257 outputs are byte-identical to those independently verified N2 inputs/outputs."
+    },
+    "existingJapaneseEvaluation": {
+      "syntheticCases": 29,
+      "publicAiAssessedCases": 28,
+      "contractPassed": true,
+      "forcedAssignments": 0,
+      "humanGoldCases": 0,
+      "publicFalsePositives": 2,
+      "publicFalseNegatives": 8,
+      "unchangedFromFormalN2Release": true,
+      "scope": "Existing purposive source-definition matching evaluation; not an accuracy estimate for this new accent layer."
+    },
+    "evidenceFiles": {
+      "artifact-audit.json": {
+        "bytes": 45312,
+        "sha256": "a4a7942808cc80279fb3733dda1203ae6d19dfbf13fb1f059c7bacb6d84b6a0a"
+      },
+      "local-formal-comparison.json": {
+        "bytes": 9671,
+        "sha256": "458182fc069f828bcbe3bbbc5419143f950b098a8d2afb5670fdf997b1a61ec5"
+      },
+      "visual-browser-audit.json": {
+        "bytes": 10058,
+        "sha256": "a80ccad2ad9dc825d7e50b88db0878810f6692a839a0efb7cff758740b0bf066"
+      },
+      "artifact-download.json": {
+        "bytes": 7924,
+        "sha256": "67c369f95d520e3b25daee2ca5140b86eeb205cba13e7220949d2c995c1936ce"
+      },
+      "production-run-final.json": {
+        "bytes": 17300,
+        "sha256": "60f7923b4499d68adeef52d7841648cdc3221e573b6624892f9d55f00af2c844"
+      },
+      "production-jobs-final.json": {
+        "bytes": 4492,
+        "sha256": "ab5a5e8b8ed572641d5e414487a36d70406c9728df06e061e4ae9619a4dc1898"
+      },
+      "production-artifacts.json": {
+        "bytes": 920,
+        "sha256": "5388011b2909338d2058afce4983139afff856d806a39a8ee03a4bc694745be6"
+      },
+      "head-git-commit.json": {
+        "bytes": 1507,
+        "sha256": "8550c183c5581adfbd34c3616d86fa0e60e5c2431ba990f566448eee4f56e046"
+      },
+      "ci-merge-git-commit.json": {
+        "bytes": 3090,
+        "sha256": "462747efd48413299a89d1ba921526367269a16bedd7792565a13fbe48fad065"
+      },
+      "formal-manifest.json": {
+        "bytes": 2415,
+        "sha256": "87c9e6f91271c60c152eabaf5b61ee2106ee096b341a1b5e9e9e51ac8b5b1216"
+      },
+      "formal-catalog-integrity.json": {
+        "bytes": 417552,
+        "sha256": "e95b3a8b0287030405e1394fb230a76dff657ea74bd941398e81c55b8e5661a5"
+      },
+      "production-build-comparison/full-build.json": {
+        "bytes": 1348716,
+        "sha256": "e592bd4d73753acce2b22dfcc55a15278c9109bbea33e251557ff4274dcc2202"
+      },
+      "production-build-comparison/full-build-evidence.json": {
+        "bytes": 2964839,
+        "sha256": "8c954780956f6363f2612c52dd11b0b29e104b31a66e2f547092795c42dfa9a2"
+      },
+      "production-build-comparison/sense-example-coverage.json": {
+        "bytes": 8693,
+        "sha256": "a0e8c4d07f9b41f63b63d7c3c8fcc71853d4491132abbc3b5668c4d1ab0240ad"
+      },
+      "production-build-comparison/pitch-accent-browser.json": {
+        "bytes": 1216,
+        "sha256": "0e69e5ed8ea128eefc13493553a53dec266633c30880220568694102cac7d3a2"
+      }
+    },
+    "boundaries": [
+      "No repository file was changed, and no merge, push or workflow rerun was performed by this CI-review task.",
+      "Formal artifact-to-artifact comparisons remain raw byte/SHA checks; only the separately proved 257 local preview Japanese serialization differences use exact writer reconstruction with unchanged values and array order.",
+      "The full-build evidence exporter return value has a summary bytes field; it is absent from the physical manifest, whose exact serialized bytes were separately reconstructed and SHA verified.",
+      "All data values match the local preview, while local placeholder and formal producers, versions, manifest bytes and inventory identities remain distinct.",
+      "Production CI succeeds on pinned historical full sources. Pages deployment and exact live inventory/SDK readback are separate release checks delegated to root."
+    ]
+  },
+  "frontendCI": {
+    "schema": 1,
+    "reviewer": "/root/n2_examples_b",
+    "recordedAtUtc": "2026-12-09T13:33:01+00:00",
+    "repository": "kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database",
+    "pullRequest": 64,
+    "headSha": "8c3b77a97d32a0c9f69b9567dd8f177043318755",
+    "treeSha": "fd741a5168f168d59d2df8a381fe20c9e9d299d6",
+    "testedMergeCommit": "53d1ee825a12a8d40e247202f2b2db224434bfec",
+    "testedMergeTreeMatchesHead": true,
+    "overall": "success",
+    "findingCount": 0,
+    "findings": [],
+    "workflows": [
+      {
+        "id": 48312668386,
+        "name": "SDK performance and historical equivalence",
+        "url": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/48312668386",
+        "status": "completed",
+        "conclusion": "success",
+        "attempt": 1,
+        "headSha": "8c3b77a97d32a0c9f69b9567dd8f177043318755",
+        "headTree": "fd741a5168f168d59d2df8a381fe20c9e9d299d6",
+        "jobIds": [
+          148333677360
+        ],
+        "failedSteps": [],
+        "artifacts": [
+          {
+            "id": 16291431256,
+            "name": "sdk-performance-report",
+            "digest": "sha256:bd20fd1119a1fe84dc28afd2ce5fdba82782edf70db2033ff314404d7d4c31bd",
+            "bytes": 733,
+            "expired": false
+          }
+        ]
+      },
+      {
+        "id": 48312668331,
+        "name": "Catalog memory and browser performance",
+        "url": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/48312668331",
+        "status": "completed",
+        "conclusion": "success",
+        "attempt": 1,
+        "headSha": "8c3b77a97d32a0c9f69b9567dd8f177043318755",
+        "headTree": "fd741a5168f168d59d2df8a381fe20c9e9d299d6",
+        "jobIds": [
+          148333677436
+        ],
+        "failedSteps": [],
+        "artifacts": [
+          {
+            "id": 16291586977,
+            "name": "catalog-performance-reports",
+            "digest": "sha256:3914f1e2b6c5aa6bd173c6996b9498a34f9beb4cc99b14b886eccf85512d9361",
+            "bytes": 1887,
+            "expired": false
+          }
+        ]
+      },
+      {
+        "id": 48312668549,
+        "name": "Vocabulary web CI",
+        "url": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/48312668549",
+        "status": "completed",
+        "conclusion": "success",
+        "attempt": 1,
+        "headSha": "8c3b77a97d32a0c9f69b9567dd8f177043318755",
+        "headTree": "fd741a5168f168d59d2df8a381fe20c9e9d299d6",
+        "jobIds": [
+          148333677788
+        ],
+        "failedSteps": [],
+        "artifacts": [
+          {
+            "id": 16288732645,
+            "name": "browser-navigation",
+            "digest": "sha256:65daca7d5afe347e64137897031f060da173553847c5be8890dbbf5a249e93d6",
+            "bytes": 834275,
+            "expired": false
+          }
+        ]
+      }
+    ],
+    "sdkHistoricalCompatibility": {
+      "candidateSdkVersion": "1.3.0",
+      "baselineSdkVersion": "1.0.0",
+      "baselineCommit": "3a690b03d3636636c7ff57d55be4f180f1c395d1",
+      "catalog": {
+        "snapshot": "18bcfffb78a3d3d00b2d54280aa9569bceb712dd251e4cf1b0214f03c392df66",
+        "version": "834854b66761feeff3bc"
+      },
+      "occurrences": 4125,
+      "distinctQueries": 1515,
+      "referenceChecks": 1230,
+      "lexicalCases": 294,
+      "repetitions": 3,
+      "matchedOutputs": true,
+      "versionCompatibility": "passed",
+      "reason": "The historical benchmark compares exact lookup, warm lookup, reference identity/fingerprint, and lexical-resolution outputs against the frozen SDK and catalog. It does not require the SDK_VERSION export to equal the historical version. All compared outputs matched after the candidate advanced to 1.3.0.",
+      "scope": "Legacy lexical/default SDK workloads against frozen catalog 834854b66761feeff3bc; these do not opt into the new pitch-accent sidecar."
+    },
+    "catalogMemoryAndBrowser": {
+      "browserEquivalent": true,
+      "iterations": 3,
+      "stress": {
+        "rapid_filter_changes": 60,
+        "final_results_equal": true,
+        "corrupted_shards_rejected": 1,
+        "page_errors": 0
+      },
+      "browserScope": "real Chromium UI against identical verified public catalog on localhost; not WAN performance",
+      "baselineCommit": "81a90dfed9fcadbc422eebbb2ec3755f714e4a99",
+      "serializationEqualBytes": true,
+      "serializationFiles": 1280,
+      "serializationRecords": 736416,
+      "peakRssMiB": {
+        "baseline": 1428.12,
+        "stream": 38.51
+      },
+      "entryJsBytes": {
+        "baseline": 221268,
+        "candidate": 289264
+      },
+      "scope": "Historical compatibility and performance against the same frozen public catalog. Results cover the general browser flows; they do not constitute the dedicated full-catalog pitch-accent acceptance. Baseline differences are cumulative and must not be attributed solely to this PR."
+    },
+    "webCi": {
+      "tests": 119,
+      "passed": 119,
+      "failed": 0,
+      "skipped": 0,
+      "unusedTypeScriptCheck": "success",
+      "productionBuild": "success",
+      "navigationChecks": 20,
+      "navigationAllPassed": true,
+      "navigationPageErrors": [],
+      "studyPageErrors": [],
+      "studyRestrictedReadings": [
+        "うわて",
+        "かみて"
+      ],
+      "studyDataScope": "Fast acceptance using an explicit fixed two-entry API subset from e5ded0f1e913fb4202f9. Full-catalog acceptance runs separately without this fixture.",
+      "studyLifecycleScope": "Synthetic lifecycle only: explicitly dispatched window focus after another tab adds a card, and document visibilitychange after another tab rates it. Both documents remain visible under Playwright focus emulation. Event counters, application DOM, and real shared IndexedDB writes are checked; native OS/browser tab activation is not measured.",
+      "artifactScreenshots": 7
+    },
+    "artifacts": [
+      {
+        "id": 16291431256,
+        "name": "sdk-performance-report",
+        "path": "/workspace/scratch/45efe437844c/n2-completion/accent-frontend-ci/sdk-performance-report.zip",
+        "bytes": 733,
+        "digest": "sha256:bd20fd1119a1fe84dc28afd2ce5fdba82782edf70db2033ff314404d7d4c31bd",
+        "files": [
+          "sdk-performance.json"
+        ]
+      },
+      {
+        "id": 16291586977,
+        "name": "catalog-performance-reports",
+        "path": "/workspace/scratch/45efe437844c/n2-completion/accent-frontend-ci/catalog-performance-reports.zip",
+        "bytes": 1887,
+        "digest": "sha256:3914f1e2b6c5aa6bd173c6996b9498a34f9beb4cc99b14b886eccf85512d9361",
+        "files": [
+          "browser.json",
+          "catalog-memory.json",
+          "sqlite-profile.json"
+        ]
+      },
+      {
+        "id": 16288732645,
+        "name": "browser-navigation",
+        "path": "/workspace/scratch/45efe437844c/n2-completion/accent-frontend-ci/browser-navigation.zip",
+        "bytes": 834275,
+        "digest": "sha256:65daca7d5afe347e64137897031f060da173553847c5be8890dbbf5a249e93d6",
+        "files": [
+          "dictionary-navigation.json",
+          "learning-desktop-light.png",
+          "learning-mobile-dark.png",
+          "learning-mobile-light.png",
+          "server.log",
+          "study-kamite-desktop.png",
+          "study-kamite-mobile.png",
+          "study-reliability.json",
+          "study-uwate-desktop.png",
+          "study-uwate-mobile.png"
+        ]
+      }
+    ],
+    "boundaries": {
+      "repositoryModified": false,
+      "gatesModified": false,
+      "runsTriggeredOrRerun": false,
+      "localTestsExecuted": false,
+      "evidenceMethod": "Read-only GitHub Actions metadata and decoded job logs, downloaded artifacts checked against the GitHub artifact SHA-256 digests, and inspection of the corresponding benchmark scope.",
+      "pitchSpecificBrowserAcceptance": "Handled by the production workflow reviewer; the three workflows here must not be substituted for that acceptance."
+    },
+    "minimalFixRequired": null
+  },
+  "visualReview": {
+    "schema": 1,
+    "reviewer": "/root/n2_examples_b",
+    "recordedAtUtc": "2026-12-09T14:04:41+00:00",
+    "workflowRunId": 48312668642,
+    "catalogVersion": "e5834d509637995f27ae",
+    "browser": "153.0.8010.12",
+    "verdict": "pass",
+    "findingCount": 0,
+    "findings": [],
+    "method": "Independent visual inspection of three local CI-produced PNGs using view_image, plus read-only inspection of seven report JSON files and relevant benchmark assertions. No new browser session or local test suite was run.",
+    "inputs": [
+      {
+        "path": "production-build-comparison/pitch-n1-desktop.png",
+        "sha256": "365185c1564229d68d47c795178930e4cbe8c92c7b58cf707623b2ef7e949d15",
+        "bytes": 323803,
+        "dimensions": {
+          "width": 1400,
+          "height": 2197
+        }
+      },
+      {
+        "path": "production-build-comparison/pitch-n2-desktop.png",
+        "sha256": "3419b77e23cccf54e6a52cd817c7596a628e68110efdd46b9e5900534cb0c056",
+        "bytes": 344518,
+        "dimensions": {
+          "width": 1400,
+          "height": 2136
+        }
+      },
+      {
+        "path": "production-build-comparison/pitch-pair-switch-mobile.png",
+        "sha256": "9c556c309336169d03646c2364595ab7dfad37496ae11225e06cc81137aaceee",
+        "bytes": 316844,
+        "dimensions": {
+          "width": 390,
+          "height": 3774
+        }
+      },
+      {
+        "path": "production-build-comparison/pitch-accent-browser.json",
+        "sha256": "0e69e5ed8ea128eefc13493553a53dec266633c30880220568694102cac7d3a2",
+        "bytes": 1216
+      },
+      {
+        "path": "production-build-comparison/japanese-definitions.json",
+        "sha256": "e5b8eb1883ca31779912697eaca79b52d34a9ca4f61937eab7f632a4eda18c05",
+        "bytes": 1488
+      },
+      {
+        "path": "production-build-comparison/paged-browser-performance.json",
+        "sha256": "4df92171803453a07c70779fbd26e20b7d84819b3bc17d8493b0fe15a649fad0",
+        "bytes": 28335
+      },
+      {
+        "path": "production-build-comparison/study-reliability.json",
+        "sha256": "7b41b94d285718c55e7d21f586b3d44f6ee0fa357314ddd4343130080d233507",
+        "bytes": 6449
+      },
+      {
+        "path": "production-build-comparison/dictionary-navigation.json",
+        "sha256": "4a9a310c1340a867cd8d56386c3a8fd4fbb823c90832aaaba03e3b7e3881e948",
+        "bytes": 3715
+      },
+      {
+        "path": "production-build-comparison/chinese-reference-layout.json",
+        "sha256": "7fc67de44834d2efc3cb1a7ab455e4d06732aea815e740354a3db5226b8352dd",
+        "bytes": 2599
+      },
+      {
+        "path": "production-build-comparison/study-scheduling.json",
+        "sha256": "8897c13dd5f32da012a33f0d000d83a3fb2789364e1c56cb8723cf60a1fa40ef",
+        "bytes": 4137
+      }
+    ],
+    "screenshots": [
+      {
+        "file": "pitch-n1-desktop.png",
+        "entry": 1000520,
+        "level": "N1",
+        "visibleAccentsInOrder": [
+          1,
+          0,
+          2
+        ],
+        "observations": [
+          "All three labeled contours are visible and remain distinct; zero is labeled 平板型.",
+          "UniDic 2025.12, BSD-3-Clause, NINJAL copyright attribution, the dictionary-form limitation, and the note that candidates have not been manually assigned per sense are visibly present.",
+          "English mode preserves the pitch section; the ordinary sense and example remain visible below it."
+        ],
+        "visualIssueFound": false
+      },
+      {
+        "file": "pitch-n2-desktop.png",
+        "entry": 1005970,
+        "level": "N2",
+        "visibleAccentsInOrder": [
+          3,
+          1,
+          0
+        ],
+        "observations": [
+          "The contracted mora ジャ occupies one point, followed by ン・ケ・ン; the three patterns visibly preserve source order.",
+          "The schematic following point distinguishes zero from a falling contour; source and attribution details remain readable.",
+          "No overlap or clipping was observed in the three side-by-side desktop contours or the ordinary entry content."
+        ],
+        "visualIssueFound": false
+      },
+      {
+        "file": "pitch-pair-switch-mobile.png",
+        "entry": 1000225,
+        "viewportWidth": 390,
+        "selectedPair": {
+          "form": "白地",
+          "reading": "あからさま"
+        },
+        "visibleAccentsInOrder": [
+          0
+        ],
+        "observations": [
+          "The exact selected pair is displayed beside a zero contour; the full diagram, pair selector, labels and following-mora marker fit within the mobile detail panel.",
+          "No horizontal clipping or page overflow is visible; ordinary senses, examples and footer wrap inside the screenshot width.",
+          "The source disclosure is collapsed in this shot and retains a visible UniDic 2025.12 summary."
+        ],
+        "visualIssueFound": false
+      }
+    ],
+    "reportReview": {
+      "pitchAccent": {
+        "checks": 12,
+        "pageErrors": [],
+        "coverage": [
+          "N1 real multiple accents",
+          "N2 real multiple accents",
+          "source order and exact pair selection",
+          "English mode preserves pronunciation data",
+          "visible source and BSD attribution",
+          "missing pair is not replaced by another reading",
+          "pair switching makes no new requests",
+          "390px responsive overflow check",
+          "missing entry preserves senses",
+          "accent failure preserves senses",
+          "no framework error overlay",
+          "no page runtime errors"
+        ],
+        "interpretation": "The formal CI browser exercised real multiple accents, exact pairs, missing pair and missing entry states, source order, English mode, source attribution, no refetch on pair change, 390 px layout, and an explicit HTTP-failure fallback."
+      },
+      "japaneseDefinitionsAndLearning": {
+        "checks": 16,
+        "pageErrors": [],
+        "kamaeru": {
+          "id": 1279700,
+          "supplements": 7,
+          "learningNotes": 7,
+          "humanReviewed": 0
+        },
+        "interpretation": "Existing source-bound Japanese text, seven matched learning notes, original example translations, visible unreviewed provenance, language modes, unchanged study database names/versions, optional-layer error fallback and HTTP/checksum retry checks passed."
+      },
+      "pagedBrowser": {
+        "cases": 6,
+        "allPageErrorsEmpty": true,
+        "allColdByteReductionAssertionsPassed": true,
+        "allCasesHaveOneInventoryDownload": true,
+        "fullCatalog": 219427,
+        "interpretation": "Six actual full-catalog routes retained their exact result/order or original-gloss checks. Byte comparisons are file-size models; route timings are single CI/localhost observations, not WAN speed evidence."
+      },
+      "studyReliability": {
+        "pageErrors": [],
+        "dataScope": "Full sealed public catalog served by the built site; no API interception.",
+        "restrictedReadingChecks": [
+          {
+            "entry": 1580400,
+            "reading": "うわて",
+            "restricted_senses_filtered": true,
+            "mobile_no_overflow": true
+          },
+          {
+            "entry": 1580400,
+            "reading": "かみて",
+            "restricted_senses_filtered": true,
+            "mobile_no_overflow": true
+          }
+        ],
+        "backupRoundTrip": true,
+        "crossTabStateChecks": {
+          "foreground_detected_other_tab_addition": true,
+          "foreground_detected_other_tab_rating": true,
+          "stale_active_card_cleared": true,
+          "total_cards": 3,
+          "total_reviews": 3
+        },
+        "lifecycleScope": "Synthetic lifecycle only: explicitly dispatched window focus after another tab adds a card, and document visibilitychange after another tab rates it. Both documents remain visible under Playwright focus emulation. Event counters, application DOM, and real shared IndexedDB writes are checked; native OS/browser tab activation is not measured."
+      },
+      "dictionaryNavigation": {
+        "checks": 20,
+        "allPassed": true,
+        "pageErrors": [],
+        "scope": "Actual Chromium against the built UI with a local API fixture; no production learning records."
+      },
+      "chineseReferenceLayout": {
+        "pageErrors": [],
+        "matchingChecks": 10,
+        "matchingPageErrors": [],
+        "mobileNoOverflow": true,
+        "expectedFalseFields": [
+          "candidate_in_sense_1",
+          "reference_before_english"
+        ],
+        "falseFieldExplanation": "These fields record whether an old candidate row exists. In --require-supplement mode, the script explicitly requires candidate.count() == 0 while checking both supplements before the original gloss; false is expected and is not a failed layout assertion."
+      },
+      "studyScheduling": {
+        "cardCounts": [
+          250,
+          1000,
+          2000
+        ],
+        "allSchedulesAndDueOrderEqual": true,
+        "scope": "Same-process Node function elapsed-time comparison of CPU-bound computation (performance.now, not process CPU accounting) with synthetic valid histories. Existing loadCards validation is represented by parseBackup (same record/replay, plus duplicate-key validation); old next and render replay complete schedules. The new panel-local session rereads injected raw records and reuses validated unchanged schedules. IndexedDB I/O, structured-clone transfer, DOM, and network are excluded. Browser correctness is separately checked by benchmarks/study-reliability.mjs."
+      }
+    },
+    "risksAndLimits": [
+      {
+        "kind": "observed_payload_cost",
+        "blocking": false,
+        "description": "A fresh in-scope entry in the paged-browser report downloads 3,185,946 decoded bytes for pitch-accent.json plus 3,760 bytes for sources. The pitch browser report confirms pair changes make no new requests. These local uncompressed-byte measurements do not establish WAN loading time."
+      },
+      {
+        "kind": "evidence_scope",
+        "blocking": false,
+        "description": "The three screenshots show the recorded available states; missing and HTTP-failure behavior is supported by the CI assertions/report, not by additional screenshots. Full-catalog pitch and Japanese acceptance are separate from the dictionary-navigation API fixture and the explicitly synthetic study lifecycle events."
+      }
+    ],
+    "repositoryModified": false,
+    "requiredFix": null
+  },
+  "pages": {
+    "schema": 1,
+    "reviewer": "/root/n2_examples_b",
+    "recordedAtUtc": "2026-12-09T14:26:40+00:00",
+    "result": "passed",
+    "findingCount": 0,
+    "findings": [],
+    "repository": "kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database",
+    "release": "N1/N2 source-verified pitch accents, PR #64, after the completed N2 examples deployment",
+    "pagesRun": {
+      "id": 48321657025,
+      "url": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/48321657025",
+      "attempt": 1,
+      "event": "push",
+      "status": "completed",
+      "conclusion": "success",
+      "headSha": "ab3adddc14a765a4b08af07b0f9da03e3cb157fd",
+      "treeSha": "fd741a5168f168d59d2df8a381fe20c9e9d299d6",
+      "completedMetadataUpdatedAt": "2026-12-09T14:23:55Z",
+      "deploymentReportedSuccessAtUtc": "2026-12-09T14:23:53.1302872Z"
+    },
+    "jobs": [
+      {
+        "id": 148365514234,
+        "name": "frontend",
+        "status": "completed",
+        "conclusion": "success",
+        "failedSteps": []
+      },
+      {
+        "id": 148365514955,
+        "name": "catalog",
+        "status": "completed",
+        "conclusion": "success",
+        "failedSteps": []
+      },
+      {
+        "id": 148365517110,
+        "name": "validate",
+        "status": "completed",
+        "conclusion": "skipped",
+        "failedSteps": []
+      },
+      {
+        "id": 148366822552,
+        "name": "deploy",
+        "status": "completed",
+        "conclusion": "success",
+        "failedSteps": []
+      }
+    ],
+    "skippedJobExplanation": "validate is PR-only and is correctly skipped for this push deployment.",
+    "pushInfrastructureCi": {
+      "id": 48321657214,
+      "url": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/48321657214",
+      "conclusion": "success",
+      "headSha": "ab3adddc14a765a4b08af07b0f9da03e3cb157fd",
+      "treeSha": "fd741a5168f168d59d2df8a381fe20c9e9d299d6",
+      "jobs": [
+        {
+          "id": 148365515541,
+          "name": "tests (3.12)",
+          "conclusion": "success"
+        },
+        {
+          "id": 148365515875,
+          "name": "tests (3.10)",
+          "conclusion": "success"
+        }
+      ],
+      "pythonResults": [
+        {
+          "version": "3.10",
+          "tests": 365,
+          "skipped": 2,
+          "conclusion": "OK"
+        },
+        {
+          "version": "3.12",
+          "tests": 365,
+          "skipped": 2,
+          "conclusion": "OK"
+        }
+      ]
+    },
+    "pushWebCi": {
+      "id": 48321657099,
+      "url": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/48321657099",
+      "conclusion": "success",
+      "headSha": "ab3adddc14a765a4b08af07b0f9da03e3cb157fd",
+      "treeSha": "fd741a5168f168d59d2df8a381fe20c9e9d299d6",
+      "jobs": [
+        {
+          "id": 148365514043,
+          "name": "web",
+          "conclusion": "success"
+        }
+      ],
+      "tests": 119,
+      "pass": 119,
+      "fail": 0,
+      "skipped": 0,
+      "unusedTypeScriptCheck": "success",
+      "productionBuild": "success",
+      "browserArtifact": {
+        "artifactId": 16294103832,
+        "artifactDigest": "sha256:9ad225e836c22cb821c02e602e0a14d774fe3204edd187be4a76a7aeef10d560",
+        "zipSha256": "9ad225e836c22cb821c02e602e0a14d774fe3204edd187be4a76a7aeef10d560",
+        "githubDigestMatched": true,
+        "zipBytes": 834487,
+        "files": [
+          "dictionary-navigation.json",
+          "learning-mobile-light.png",
+          "learning-desktop-light.png",
+          "learning-mobile-dark.png",
+          "server.log",
+          "study-kamite-desktop.png",
+          "study-kamite-mobile.png",
+          "study-reliability.json",
+          "study-uwate-desktop.png",
+          "study-uwate-mobile.png"
+        ],
+        "navigationChecks": 20,
+        "navigationAllPassed": true,
+        "navigationPageErrors": [],
+        "studyPageErrors": [],
+        "studyDataScope": "Fast acceptance using an explicit fixed two-entry API subset from e5ded0f1e913fb4202f9. Full-catalog acceptance runs separately without this fixture."
+      }
+    },
+    "sourceCache": {
+      "catalogCacheHit": false,
+      "sourcePairCacheHit": true,
+      "sourcePairCacheKey": "edrdg-ng-pair-v1-Linux-48319577929-1",
+      "tomoshiCacheKey": "tomoshi-v2026-11-16-793d26a8-Linux",
+      "databaseLayerReuse": {
+        "master": true,
+        "examples": true,
+        "chinese": true
+      },
+      "exportCacheReuse": false,
+      "exportCacheKey": "f4615670a40be0737538e5a5541b8907a1e61c060695df085392f68281e6ee6c",
+      "buildSummary": {
+        "created": "2026-12-07",
+        "snapshot": "18bcfffb78a3d3d00b2d54280aa9569bceb712dd251e4cf1b0214f03c392df66",
+        "entries": 219427,
+        "version": "e5834d509637995f27ae",
+        "files": 3041,
+        "bytes": 550943134
+      },
+      "buildSeconds": {
+        "master_build": 2.19,
+        "examples_build": 0.112,
+        "tomoshi_total": 0.604,
+        "examples_and_tomoshi_wall": 0.703,
+        "public_export_excluding_tomoshi": 48.07,
+        "seal": 19.031,
+        "export_cache_save": 0.806,
+        "cold_build_total": 71.545
+      },
+      "sourceManifests": [
+        {
+          "schema": 1,
+          "files": {
+            "JMdict_NG.gz": {
+              "created": "2026-12-07",
+              "sha256": "18bcfffb78a3d3d00b2d54280aa9569bceb712dd251e4cf1b0214f03c392df66",
+              "bytes": 22745874
+            },
+            "JMdict_e_NG_examp.gz": {
+              "created": "2026-12-07",
+              "sha256": "0c27a0f4e78d48dc5951664859caf95e7ed8ac51f764497b86305f94e0d89d20",
+              "bytes": 13782081
+            }
+          },
+          "created": "2026-12-07",
+          "source": "EDRDG official HTTPS"
+        },
+        {
+          "schema": 1,
+          "files": {
+            "JMdict_NG.gz": {
+              "created": "2026-12-07",
+              "sha256": "18bcfffb78a3d3d00b2d54280aa9569bceb712dd251e4cf1b0214f03c392df66",
+              "bytes": 22745874
+            },
+            "JMdict_e_NG_examp.gz": {
+              "created": "2026-12-07",
+              "sha256": "0c27a0f4e78d48dc5951664859caf95e7ed8ac51f764497b86305f94e0d89d20",
+              "bytes": 13782081
+            }
+          },
+          "created": "2026-12-07",
+          "source": "EDRDG official HTTPS"
+        }
+      ],
+      "pitchSourceLogLines": [],
+      "oldDeploymentRecoveryUsed": false,
+      "recoveryStepConclusion": "skipped",
+      "freshBuildStepConclusion": "success"
+    },
+    "catalogArtifact": {
+      "id": 16294418456,
+      "name": "public-catalog-48321657025-1",
+      "githubDigest": "sha256:9f468910136ad9bd66ecb5935cae1d01f70ab2a0aac297acbfa614423b84add1",
+      "githubDigestMatched": true,
+      "zip": {
+        "bytes": 116995369,
+        "sha256": "9f468910136ad9bd66ecb5935cae1d01f70ab2a0aac297acbfa614423b84add1"
+      },
+      "transport": {
+        "bytes": 116995225,
+        "sha256": "99e91d2c57aaddbb653850e0e259a35f6efc1de5a60ba6afcbab8b0e77395576"
+      }
+    },
+    "catalogVerification": {
+      "path": "/workspace/scratch/45efe437844c/n2-completion/accent-pages/catalog",
+      "helper": "/workspace/scratch/45efe437844c/n2-completion/restore_release_catalog.py",
+      "helperInvocationEvidence": "restore-invocation.json",
+      "producer": "069896f2f04eb6dedda1b6b2badd86c765ec318db2933c74bc47d35795fa27d6",
+      "summary": {
+        "created": "2026-12-07",
+        "snapshot": "18bcfffb78a3d3d00b2d54280aa9569bceb712dd251e4cf1b0214f03c392df66",
+        "entries": 219427,
+        "version": "e5834d509637995f27ae",
+        "files": 3041,
+        "bytes": 550943134
+      },
+      "manifest": {
+        "bytes": 2415,
+        "sha256": "87c9e6f91271c60c152eabaf5b61ee2106ee096b341a1b5e9e9e51ac8b5b1216"
+      },
+      "inventory": {
+        "bytes": 417552,
+        "sha256": "e95b3a8b0287030405e1394fb230a76dff657ea74bd941398e81c55b8e5661a5"
+      },
+      "allInventoryFilesVerified": 3041,
+      "matchesFormalCiInventoryExactly": true,
+      "formalCiCoverage": "/workspace/scratch/45efe437844c/n2-completion/accent-formal-ci/production-build-comparison/sense-example-coverage.json",
+      "localReviewComparison": {
+        "localVersion": "293008e557fc5994822a",
+        "manifestFieldsEqualExceptVersion": true,
+        "dataFilesCompared": 3040,
+        "rawByteEqualFiles": 2783,
+        "exactJsonEqualFilesWithKnownSerializationDifference": 257,
+        "allDataContentEqual": true
+      },
+      "pitchAccent": {
+        "pitchAccent": 1,
+        "pitchAccentEntryCount": 4442,
+        "pitchAccentPatternCount": 6579,
+        "pitchAccentTargetCount": 4791
+      },
+      "detailReport": "catalog-restoration.json"
+    },
+    "uiArtifact": {
+      "id": 16294087915,
+      "name": "public-ui-48321657025-1",
+      "zipBytes": 153559,
+      "zipSha256": "b2c6e85829c8ea8f8ec82090503527d30cf04c00756d727e36aee5b4ed3c97b7",
+      "githubDigestMatched": true,
+      "structureValid": true,
+      "files": 14,
+      "sdkVersion": "1.3.0",
+      "allIndexReferencesExist": true
+    },
+    "assembledPagesArtifactMetadata": {
+      "id": 16293764239,
+      "name": "github-pages-1",
+      "size_in_bytes": 122624460,
+      "digest": "sha256:55b15d0c70476857020afcca90246ab9dbc1304ca537846961ee15f2fbca617a",
+      "downloadedInThisReview": false,
+      "verificationBoundary": "Catalog transport and UI components were independently downloaded and digest-verified; the deployment job also restored and verified the assembled site. This review then compared every live UI file plus live manifest/inventory. It did not redownload the redundant assembled Pages archive."
+    },
+    "onlineUi": {
+      "base": "https://kai987.github.io/Comprehensive-Japanese-JLPT-Vocabulary-Database/",
+      "checkedAtUtc": "2026-12-09T14:25:37+00:00",
+      "method": "Independent HTTPS GET for every file in the verified public-ui artifact, plus the deployed manifest and complete inventory. Requests use a release-specific query parameter and no-cache header; returned bytes are compared exactly. No Browser session is used.",
+      "uiFiles": 14,
+      "uiAllBytesMatch": true,
+      "deployedManifestAndInventoryMatch": true,
+      "allRequestsHttp200": true,
+      "maxConcurrentRequests": 2,
+      "attempts": 1,
+      "automaticRetries": 0,
+      "report": "live-ui-verification.json"
+    },
+    "pagesFrontendTests": {
+      "tests": 119,
+      "pass": 119,
+      "fail": 0,
+      "skipped": 0,
+      "productionBuild": "success"
+    },
+    "boundaries": {
+      "repositoryChanged": false,
+      "mergeOrDeploymentTriggered": false,
+      "gatesRelaxed": false,
+      "browserSessionUsed": false,
+      "fullRemoteCatalogSdkAcceptance": "Delegated to root after delivery of the fully verified local catalog. This review checks the complete downloaded catalog and live manifest/inventory, plus every UI-artifact file; it does not claim an HTTP read of every remote data shard."
+    }
+  },
+  "liveReadback": {
+    "schema": 1,
+    "phase": "accent",
+    "startedAt": "2026-12-09T14:24:49.686Z",
+    "completedAt": "2026-12-09T14:25:34.741Z",
+    "site": "https://kai987.github.io/Comprehensive-Japanese-JLPT-Vocabulary-Database/",
+    "scope": "Direct HTTPS readback of every SDK-required data file, byte-identical to the sealed release; reviewed production SDK and actual UI sense selectors verified all scoped records. This is not a browser rendering test.",
+    "catalog": {
+      "version": "e5834d509637995f27ae",
+      "snapshot": "18bcfffb78a3d3d00b2d54280aa9569bceb712dd251e4cf1b0214f03c392df66",
+      "producer": "069896f2f04eb6dedda1b6b2badd86c765ec318db2933c74bc47d35795fa27d6",
+      "manifest": {
+        "bytes": 2415,
+        "sha256": "87c9e6f91271c60c152eabaf5b61ee2106ee096b341a1b5e9e9e51ac8b5b1216"
+      },
+      "inventory": {
+        "bytes": 417552,
+        "sha256": "e95b3a8b0287030405e1394fb230a76dff657ea74bd941398e81c55b8e5661a5"
+      }
+    },
+    "sdkVersion": "1.3.0",
+    "publishedSdkFilesVerified": [
+      "client.d.mts",
+      "client.mjs",
+      "context-data.mjs",
+      "extension-data.mjs",
+      "lexical.d.mts",
+      "lexical.mjs"
+    ],
+    "learning": {
+      "entries": 2301,
+      "notesVerified": 3842,
+      "examplesVerified": 3842,
+      "humanReviewed": 0
+    },
+    "pitch": {
+      "targets": 4791,
+      "matched": 4442,
+      "missing": 349,
+      "patterns": 6579
+    },
+    "coreEntriesVerified": 4794,
+    "allCoreFieldsUnchanged": true,
+    "allExactSenseBindings": true,
+    "allSourceOrderingPreserved": true,
+    "uniqueDataFiles": 699,
+    "verifiedDataBytes": 394059777,
+    "transportRetries": [],
+    "completeReadbackReport": {
+      "bytes": 293537,
+      "sha256": "60d305d8bd621971d99bfc0fb06c95aac81ae7cc52f1592f25eed05bb434bc66"
+    },
+    "requestEvidence": {
+      "files": 705,
+      "canonicalSha256": "d007cc6c201a356dadd3c22b01521bdd85900f8f081c4a769e3be7f32e55313c",
+      "allFinalResponsesHttp200": true
+    }
+  },
+  "liveBrowser": {
+    "schema": 1,
+    "recordedAt": "2026-12-09 14:31:27 UTC",
+    "site": "https://kai987.github.io/Comprehensive-Japanese-JLPT-Vocabulary-Database/",
+    "releaseMerge": "ab3adddc14a765a4b08af07b0f9da03e3cb157fd",
+    "method": "Connected live browser, visible DOM and user-facing controls; read-only inspection plus language/reading selection and a temporary mobile viewport.",
+    "routes": [
+      {
+        "entry": 1005970,
+        "level": "N2",
+        "word": "じゃん拳",
+        "sourceOrderedTypes": [
+          3,
+          1,
+          0
+        ],
+        "alternativePair": "ジャン拳 · じゃんけん",
+        "alternativePairMissing": true
+      },
+      {
+        "entry": 1007520,
+        "level": "N1",
+        "word": "怠い",
+        "readings": [
+          {
+            "reading": "たるい",
+            "types": [
+              2
+            ]
+          },
+          {
+            "reading": "だるい",
+            "types": [
+              2,
+              0
+            ]
+          }
+        ]
+      },
+      {
+        "entry": 1001010,
+        "level": "N2",
+        "word": "うっかり",
+        "sourceStatus": "missing"
+      },
+      {
+        "entry": 1385480,
+        "level": "N2",
+        "word": "接続",
+        "sourceOrderedTypes": [
+          0
+        ],
+        "newExampleSenses": [
+          2,
+          3
+        ],
+        "deliverable": true
+      }
+    ],
+    "checks": {
+      "n2SourceOrder": true,
+      "missingActualPairHasNoBorrowedPattern": true,
+      "englishModeRetainsPitch": true,
+      "n1FirstReading": true,
+      "n1ReadingSwitchSelectsOwnPatterns": true,
+      "entirelyMissingEntryStillShowsDefinitionAndOriginalExample": true,
+      "copyrightVisible": true,
+      "fullLicenseRedistributionAndDisclaimerVisible": true,
+      "mobileHasNoHorizontalDocumentOverflow": true,
+      "combinedPageShowsPitchAndNewExamplePairs": true,
+      "originalAiReviewStatusVisible": true,
+      "viewportRestored": true,
+      "usefulLiveTabMarkedDeliverable": true
+    },
+    "mobile": {
+      "documentWidth": 375,
+      "viewportWidth": 390
+    },
+    "observedDom": {
+      "n2": {
+        "id": 1005970,
+        "initial": "音调 アクセント\n辞书形\n表记与读音\nじゃん拳 · じゃんけん\nジャン拳 · じゃんけん · 未收录\n\nじゃん拳〈じゃんけん〉\n名詞・普通名詞・サ変可能\n\n[3] 中高型\nジャ\nン\nケ\nン\n＋\n[1] 头高型\nジャ\nン\nケ\nン\n＋\n[0] 平板型\nジャ\nン\nケ\nン\n＋\n\n数字表示从第几拍之后降低；0 表示无下降。小假名与前一假名合为一拍，促音、拨音和长音各占一拍。“＋”表示后续一拍的示意。\n\nUniDic 2025.12 · 来源与读法说明",
+        "missingPair": "音调 アクセント\n辞书形\n表记与读音\nじゃん拳 · じゃんけん\nジャン拳 · じゃんけん · 未收录\n\n此表记与读音暂无可确认的辞书形音调。\n\nUniDic 2025.12 · 来源与读法说明",
+        "englishMode": "音调 アクセント\n辞书形\n表记与读音\nじゃん拳 · じゃんけん\nジャン拳 · じゃんけん · 未收录\n\nじゃん拳〈じゃんけん〉\n名詞・普通名詞・サ変可能\n\n[3] 中高型\nジャ\nン\nケ\nン\n＋\n[1] 头高型\nジャ\nン\nケ\nン\n＋\n[0] 平板型\nジャ\nン\nケ\nン\n＋\n\n数字表示从第几拍之后降低；0 表示无下降。小假名与前一假名合为一拍，促音、拨音和长音各占一拍。“＋”表示后续一拍的示意。\n\nUniDic 2025.12 · 来源与读法说明"
+      },
+      "n1": {
+        "firstReading": "音调 アクセント\n辞书形\n表记与读音\n怠い · たるい\n怠い · だるい\n懈い · たるい · 未收录\n懈い · だるい\n\n怠い〈たるい〉\n形容詞・一般\n\n[2] 中高型\nタ\nル\nイ\n＋\n\n数字表示从第几拍之后降低；0 表示无下降。小假名与前一假名合为一拍，促音、拨音和长音各占一拍。“＋”表示后续一拍的示意。\n\nUniDic 2025.12 · 来源与读法说明",
+        "secondReading": "音调 アクセント\n辞书形\n表记与读音\n怠い · たるい\n怠い · だるい\n懈い · たるい · 未收录\n懈い · だるい\n\n怠い〈だるい〉\n形容詞・一般\n\n[2] 中高型\nダ\nル\nイ\n＋\n[0] 平板型\nダ\nル\nイ\n＋\n\n数字表示从第几拍之后降低；0 表示无下降。小假名与前一假名合为一拍，促音、拨音和长音各占一拍。“＋”表示后续一拍的示意。\n\nUniDic 2025.12 · 来源与读法说明"
+      },
+      "missing": "WORD DETAIL · JMDICT #1001010\nうっかり\n\nうっかり・ウッカリ\n\nTomoshi/community · N2\n复习卡片表记\nうっかり（うっかり）\nウッカリ（ウッカリ）\n加入复习\n音调 アクセント\n辞书形\n表记与读音\nうっかり · うっかり · 未收录\nウッカリ · ウッカリ · 未收录\n\n此表记与读音暂无可确认的辞书形音调。\n\nUniDic 2025.12 · 来源与读法说明\n释义与例句\n日文优先\n中文\n英文\n义项 1\n副词\n副词（と）\nサ变动词\n中文释义\n\n不小心；疏忽地；无意中\n源译文 · 未独立审校\n\nJMdict 原始释义\n拟声拟态词\n词库例句\nうっかりそれを忘れるところだったわ。\n英文译文\n\nTatoeba #161315\n\n7 个义项在当前语言中暂无可读内容\n使用区别与搭配\n中日词汇辨析 · 一不小心\n中日词汇辨析 · 不慎\n中日词汇辨析 · 不经意\n中日词汇辨析 · 疏忽\n中日词汇辨析 · 粗心\n中日词汇辨析 · 粗心大意",
+      "license": {
+        "copyrightVisible": true,
+        "redistributionVisible": true,
+        "disclaimerVisible": true
+      },
+      "mobile": {
+        "documentWidth": 375,
+        "viewportWidth": 390
+      },
+      "combined": "WORD DETAIL · JMDICT #1385480\n接続\n\nせつぞく\n\nTomoshi/community · N2\n复习卡片表记\nせつぞく（せつぞく）\n接続（せつぞく）\n加入复习\n音调 アクセント\n辞书形\n\n接続〈せつぞく〉\n名詞・普通名詞・サ変可能\n\n[0] 平板型\nセ\nツ\nゾ\nク\n＋\n\n数字表示从第几拍之后降低；0 表示无下降。小假名与前一假名合为一拍，促音、拨音和长音各占一拍。“＋”表示后续一拍的示意。\n\nUniDic 2025.12 · 来源与读法说明\n释义与例句\n日文优先\n中文\n英文\n义项 1\n名词\nサ变动词\n他动词\n自动词\n中文释义\n\n连接；接合；联结；接头；连接点\n源译文 · 未独立审校\n\nJMdict 原始释义\n词库例句\nインターネットの接続が遮断された。\n英文译文\n\nTatoeba #76852\n\n义项 2\n名词\nサ变动词\n他动词\n自动词\n中文释义\n\n换乘；转车\n源译文 · 未独立审校\n\n例句\n项目原创 · 中文译文 AI辅助，未审校\nこの列車は、終点で空港行きのバスに接続する。\n\n这趟列车在终点站可以接续开往机场的公交车。\n\n学习解读与用法AI辅助 · 未审校\nJMdict 原始释义\n义项 3\n名词\nサ变动词\n他动词\n自动词\n中文释义\n\n连接词；连词\n源译文 · 未独立审校\n\n例句\n项目原创 · 中文译文 AI辅助，未审校\n辞書の品詞欄にある「接続」は、前後の文をつなぐ語を示している。\n\n词典词性栏中的“接続”表示连接前后句子的连词。\n\n学习解读与用法AI辅助 · 未审校\nJMdict 原始释义\n缩略语\n8 个义项在当前语言中暂无可读内容\n日文来源与使用许可\n使用区别与搭配\n中日词汇辨析 · 接\n中日词汇辨析 · 接轨\n中日词汇辨析 · 衔接\n中日词汇辨析 · 连接\n近义词与语体 · 1385480"
+    },
+    "consoleScope": "This focused live browser record makes no assertion about historic browser-console messages. Formal Chromium reports and independent live SDK readback are separate evidence.",
+    "findings": []
+  },
+  "verificationScripts": {
+    "liveSdk": {
+      "bytes": 9782,
+      "sha256": "871989f567b883b8d07bd9ff466afc0342fc18261c5868e4aff41cdb43881d3f"
+    },
+    "catalogTransportVerification": {
+      "bytes": 4804,
+      "sha256": "69036bc287f4d59d1807fba9b01b560bf71cf2d2a08031367420ece6723cd0c2"
+    }
+  },
+  "limitations": [
+    "349 target entries have no exact compatible source accent; missing is distinct from the attested flat accent 0.",
+    "Entry coverage means at least one actual spelling/reading matched, not every spelling, sense or inflection.",
+    "Source accent types keep their original order and different compatible lexemes/POS remain separate.",
+    "No generated full-sentence or inflected accent prediction and no human semantic approval is claimed.",
+    "Existing N2 nine source-question example gaps and N1 three gaps remain documented."
+  ]
+}
