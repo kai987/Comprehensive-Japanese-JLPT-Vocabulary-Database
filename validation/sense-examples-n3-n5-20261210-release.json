@@ -1,0 +1,616 @@
+{
+  "schema": 1,
+  "batch": "sense-examples-n3-n5-20261210",
+  "date": "2026-12-10",
+  "timezone": "Asia/Tokyo",
+  "status": "published_and_live_verified",
+  "contentComplete": false,
+  "site": "https://kai987.github.io/Comprehensive-Japanese-JLPT-Vocabulary-Database/",
+  "content": {
+    "repository": "kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database",
+    "pr": {
+      "number": 66,
+      "url": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/pull/66"
+    },
+    "headSha": "f85a52a5ca92c516732ddcd230db54035878fb1b",
+    "treeSha": "d7d2786fb8908a4e0e286aed4786730c9dc0f3a5",
+    "mergeSha": "a6c6afa235f447e1307b8c819c41a8d9faeb46b9",
+    "mergedAt": "2026-12-09T20:27:51Z"
+  },
+  "outcome": {
+    "addedExamplePairs": 3280,
+    "addedByLevel": {
+      "N3": 1614,
+      "N4": 736,
+      "N5": 929
+    },
+    "confirmedN2YuderuAdded": 1,
+    "affectedEntries": 1495,
+    "existingLearningRecordsPreserved": 3842,
+    "learning": {
+      "entry": 3796,
+      "note": 7122,
+      "collocation": 7248,
+      "exampleTranslation": 7122,
+      "reviewed": 0
+    },
+    "pitch": {
+      "targets": 7777,
+      "matched": 7152,
+      "missing": 625,
+      "patterns": 10924
+    },
+    "humanReviewed": 0
+  },
+  "exampleCoverage": {
+    "N1": {
+      "entries": 3054,
+      "readableSenses": 5390,
+      "readableSensesWithExamples": 5387,
+      "readableSensesWithoutExamples": 3,
+      "readableExampleCoveragePercent": 99.9443,
+      "entriesWithAnySenseExamples": 3054,
+      "readableEntriesWithoutAnyExamples": 0
+    },
+    "N2": {
+      "entries": 1737,
+      "readableSenses": 3240,
+      "readableSensesWithExamples": 3232,
+      "readableSensesWithoutExamples": 8,
+      "readableExampleCoveragePercent": 99.7531,
+      "entriesWithAnySenseExamples": 1737,
+      "readableEntriesWithoutAnyExamples": 0
+    },
+    "N3": {
+      "entries": 1648,
+      "readableSenses": 3916,
+      "readableSensesWithExamples": 3900,
+      "readableSensesWithoutExamples": 16,
+      "readableExampleCoveragePercent": 99.5914,
+      "entriesWithAnySenseExamples": 1648,
+      "readableEntriesWithoutAnyExamples": 0
+    },
+    "N4": {
+      "entries": 646,
+      "readableSenses": 1865,
+      "readableSensesWithExamples": 1861,
+      "readableSensesWithoutExamples": 4,
+      "readableExampleCoveragePercent": 99.7855,
+      "entriesWithAnySenseExamples": 646,
+      "readableEntriesWithoutAnyExamples": 0
+    },
+    "N5": {
+      "entries": 692,
+      "readableSenses": 2313,
+      "readableSensesWithExamples": 2304,
+      "readableSensesWithoutExamples": 9,
+      "readableExampleCoveragePercent": 99.6109,
+      "entriesWithAnySenseExamples": 692,
+      "readableEntriesWithoutAnyExamples": 0
+    }
+  },
+  "unresolved": {
+    "totalSenseGaps": 40,
+    "byLevel": {
+      "N1": 3,
+      "N2": 8,
+      "N3": 16,
+      "N4": 4,
+      "N5": 9
+    },
+    "currentN345SourceQuestions": 29,
+    "detailRecord": "validation/sense-examples-n3-n5-20261210.json",
+    "remainInCoverageDenominator": true
+  },
+  "ci": [
+    {
+      "id": 48388260105,
+      "name": "SDK performance and historical equivalence",
+      "url": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/48388260105",
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "f85a52a5ca92c516732ddcd230db54035878fb1b",
+      "updated_at": "2026-12-09T19:39:39Z",
+      "run_attempt": 1
+    },
+    {
+      "id": 48388259539,
+      "name": "Vocabulary infrastructure CI",
+      "url": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/48388259539",
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "f85a52a5ca92c516732ddcd230db54035878fb1b",
+      "updated_at": "2026-12-09T19:39:29Z",
+      "run_attempt": 1
+    },
+    {
+      "id": 48388259941,
+      "name": "Vocabulary web CI",
+      "url": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/48388259941",
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "f85a52a5ca92c516732ddcd230db54035878fb1b",
+      "updated_at": "2026-12-09T19:39:29Z",
+      "run_attempt": 1
+    },
+    {
+      "id": 48388259710,
+      "name": "Catalog memory and browser performance",
+      "url": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/48388259710",
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "f85a52a5ca92c516732ddcd230db54035878fb1b",
+      "updated_at": "2026-12-09T19:40:08Z",
+      "run_attempt": 1
+    },
+    {
+      "id": 48388259768,
+      "name": "Production dictionary build equivalence",
+      "url": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/48388259768",
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "f85a52a5ca92c516732ddcd230db54035878fb1b",
+      "updated_at": "2026-12-09T20:21:48Z",
+      "run_attempt": 1
+    }
+  ],
+  "production": {
+    "runId": 48388259768,
+    "jobId": 148604596576,
+    "url": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/48388259768",
+    "testedCommitSha": "f0eb008b9d58c28b785b35d92b2c401173bd94ec",
+    "completedBuilds": 9,
+    "candidateIndependentAuditExecutions": 8,
+    "persistedCanonicalProofObjectsPerLayer": 1,
+    "proofBoundary": "Nine actual completion log records bind nine builds. The reviewed comparator runs independent audits in each of eight candidates and demands complete equality. The artifact retains one canonical proof per layer, not eight distinct proof files.",
+    "frozenSourcePair": {
+      "created": "2026-12-07",
+      "files": {
+        "JMdict_NG.gz": {
+          "bytes": 22745874,
+          "sha256": "18bcfffb78a3d3d00b2d54280aa9569bceb712dd251e4cf1b0214f03c392df66"
+        },
+        "JMdict_e_NG_examp.gz": {
+          "bytes": 13782081,
+          "sha256": "0c27a0f4e78d48dc5951664859caf95e7ed8ac51f764497b86305f94e0d89d20"
+        }
+      }
+    },
+    "verifiedRawTomoshiSha256InCommittedComparator": "86d95f8f0760ce6cc8505c467c6b5613010a3ba8a0ea4c9e9427eb521f0e29bc",
+    "artifact": {
+      "githubArtifactId": 16330986635,
+      "name": "production-build-comparison",
+      "zip": {
+        "bytes": 12994711,
+        "sha256": "0186d30f389af51d8e5136f338cb2d4c082138f0bb2618fcd24819f0767d270b"
+      },
+      "githubDigest": "sha256:0186d30f389af51d8e5136f338cb2d4c082138f0bb2618fcd24819f0767d270b",
+      "expandedBytes": 17434478,
+      "memberCount": 55,
+      "memberInventoryCanonicalSha256": "4ab03ef81104309d250919d5628be2315a6068913a694ee42f5f3bfbdc3270d3"
+    },
+    "evidenceMembers": {
+      "source-pair.json": {
+        "bytes": 372,
+        "sha256": "45261e29c3400ca3023059840bc5bec8a4844d33986ad982821b27eb4e67ed4d"
+      },
+      "full-build.json": {
+        "bytes": 1354813,
+        "sha256": "8254d5df5d178040a8130ee0fa992d52744e64ee753aefb128de6d27012a3e09"
+      },
+      "full-build-evidence.json": {
+        "bytes": 2971552,
+        "sha256": "3961812a213e6f9bc75b412dd6a37a1b2439624e90de2688281ce5083a5ea5f9"
+      },
+      "sense-example-coverage.json": {
+        "bytes": 8713,
+        "sha256": "09318b29d602ec45b3efd80d6f7a9f9a3aaa6790f94465ed85ddc9175fb47bc8"
+      },
+      "pitch-accent-browser.json": {
+        "bytes": 1475,
+        "sha256": "df08b7be5c9983ef773297004ab7e7ce63e8dff5d6fea77f54e21d7bf47c2f14"
+      },
+      "jlpt-examples-browser.json": {
+        "bytes": 2104,
+        "sha256": "cc9a16503264426227cc25e35472670f8b09f7134cc0756f74e8ae07105d8b04"
+      }
+    },
+    "independentAudit": {
+      "name": "production-audit-receipt.json",
+      "bytes": 1035036,
+      "sha256": "36f319eb89c516e0f615d8f57a84aeb132c3c5e76245fc32ab63a93d2eed0efd",
+      "checksPassed": 13260,
+      "checksCanonicalSha256": "b9500e7cf250e92b4fa511e1e931bda51fe54e78070f341fffcc411a37550738"
+    }
+  },
+  "catalog": {
+    "version": "59cbbe80307dc641b4f6",
+    "producer": "33c059912b2e47be4e36d8d87fed63383c52dbcdab1b49e394c7b6c53d53410d",
+    "snapshot": "18bcfffb78a3d3d00b2d54280aa9569bceb712dd251e4cf1b0214f03c392df66",
+    "manifest": {
+      "bytes": 2416,
+      "sha256": "cbea6e005ea1238e32318ce5460215275fc9d409bfac0a626e7e0e45d9377b3b"
+    },
+    "inventory": {
+      "bytes": 417562,
+      "sha256": "943bc1d4ecd2b2e1f8fd7dc139369785065e941125ae4652a0648ec9f61d57f8"
+    },
+    "files": 3041
+  },
+  "pages": {
+    "run": {
+      "id": 48397950980,
+      "url": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/48397950980",
+      "attempt": 1,
+      "event": "push",
+      "status": "completed",
+      "conclusion": "success",
+      "headSha": "a6c6afa235f447e1307b8c819c41a8d9faeb46b9",
+      "treeSha": "d7d2786fb8908a4e0e286aed4786730c9dc0f3a5"
+    },
+    "catalogArtifact": {
+      "id": 16333221847,
+      "name": "public-catalog-48397950980-1",
+      "githubDigest": "sha256:d77a141700dabd02dea529597326d36b65b84c024c06b9d9acf731edd37a44a9",
+      "githubDigestMatched": true
+    },
+    "uiArtifact": {
+      "artifactId": 16332231612,
+      "name": "public-ui-48397950980-1",
+      "githubDigest": "sha256:d650c07234b0ce6b49b65c3d1211b15a6a60d8a3afbbfa5ad3085655447c0d7f",
+      "zipBytes": 153810,
+      "zipSha256": "d650c07234b0ce6b49b65c3d1211b15a6a60d8a3afbbfa5ad3085655447c0d7f",
+      "githubDigestMatched": true,
+      "sdkVersion": "1.4.0",
+      "sdkFilesMatchReviewedTree": true,
+      "fileCount": 14
+    },
+    "completeInventoryMatchesFormalCi": true,
+    "allInventoryFilesVerified": 3041,
+    "onlineUi": {
+      "base": "https://kai987.github.io/Comprehensive-Japanese-JLPT-Vocabulary-Database/",
+      "checkedAtUtc": "2026-12-09T20:32:42.625119+00:00",
+      "startedAtUtc": "2026-12-09T20:32:05.401709+00:00",
+      "method": "Independent HTTPS GET for every verified UI artifact member and the full deployed manifest/inventory; release query and no-cache header; raw bytes compared exactly.",
+      "uiFiles": 14,
+      "uiAllBytesMatch": true,
+      "deployedManifestAndInventoryMatch": true,
+      "allRequestsHttp200": true,
+      "maxConcurrentRequests": 2,
+      "attempts": 1,
+      "automaticRetries": 0
+    },
+    "independentAudit": {
+      "name": "pages-summary.json",
+      "bytes": 8525,
+      "sha256": "308784e79e769a4770d6e491d9cb79adc8e7171d91ba3570d5bea9cb9a64a908"
+    },
+    "assembledArchiveBoundary": "Catalog and UI components independently downloaded and digest-verified; successful deployment restored the assembled site. Redundant assembled Pages archive was not downloaded."
+  },
+  "consumers": {
+    "n1": {
+      "repository": "kai987/Japanese-N1-Immersive-Sparring-Partner",
+      "pr": {
+        "number": 68,
+        "url": "https://github.com/kai987/Japanese-N1-Immersive-Sparring-Partner/pull/68"
+      },
+      "headSha": "dc41576edea5ea33a5f6a2556b054f05b113dd1a",
+      "mergeSha": "5a5bb0ad69227f571e464ffe7873ebc7c6f85779",
+      "mergedAt": "2026-12-09T19:23:25Z",
+      "deployment": {
+        "id": 48385307761,
+        "name": "Deploy Vite site to GitHub Pages",
+        "url": "https://github.com/kai987/Japanese-N1-Immersive-Sparring-Partner/actions/runs/48385307761",
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "5a5bb0ad69227f571e464ffe7873ebc7c6f85779",
+        "updated_at": "2026-12-09T19:27:59Z",
+        "run_attempt": 1
+      },
+      "deployedBeforeCoreMerge": true,
+      "sdkVersion": "1.4.0",
+      "sdkUpstreamCommit": "3b9709222d58ff5e213c522771a1dc3fee8ee145",
+      "sdkGitBlobs": {
+        "client.mjs": "d4a6910987385ed3954ed361ae2cfe5fac7faba3",
+        "client.d.mts": "e588f09989d225d3cf6dc0b324a769bdf07e4673",
+        "handoff.mjs": "22dad52e4211034c3332d9df38e4231022970d70",
+        "handoff.d.mts": "48bffe5b7d84bc5cca27a1ddca060f832a4a9745",
+        "context-data.mjs": "b84619afa67179e8f1f642b142a4281649db7107",
+        "extension-data.mjs": "bf497fd1393b87e0fbb47ad72614eb5d23b79539",
+        "lexical.d.mts": "d4dced8fbacba971ea2d04b566e6a6c1e7be7cbe",
+        "lexical.mjs": "623506c46e84f97766f6ffa9c9af02413ad01d10"
+      },
+      "liveReaderBundle": {
+        "bytes": 457213,
+        "sha256": "535dadefd2fef108cfa5b145db6d3cadf2b2c48509d33a969bf981346343eb2b",
+        "exactLocalBuiltBytes": true,
+        "max10000Declared": true,
+        "learningCatalogCheckPresent": true,
+        "parentBindingCheckPresent": true
+      },
+      "prChecks": [
+        {
+          "id": 48369220753,
+          "name": "Deploy Vite site to GitHub Pages",
+          "url": "https://github.com/kai987/Japanese-N1-Immersive-Sparring-Partner/actions/runs/48369220753",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    "it": {
+      "repository": "kai987/japan-it-ai-daily",
+      "pr": {
+        "number": 54,
+        "url": "https://github.com/kai987/japan-it-ai-daily/pull/54"
+      },
+      "headSha": "f3d10914683c68ec3d24c7d80c4f53f906bab460",
+      "mergeSha": "daa47a2b2e6101e8c7a8ab35973a7b677d806202",
+      "mergedAt": "2026-12-09T19:23:19Z",
+      "deployment": {
+        "id": 48385290387,
+        "name": "Deploy Astro site to GitHub Pages",
+        "url": "https://github.com/kai987/japan-it-ai-daily/actions/runs/48385290387",
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "daa47a2b2e6101e8c7a8ab35973a7b677d806202",
+        "updated_at": "2026-12-09T19:30:06Z",
+        "run_attempt": 1
+      },
+      "deployedBeforeCoreMerge": true,
+      "sdkVersion": "1.4.0",
+      "sdkUpstreamCommit": "3b9709222d58ff5e213c522771a1dc3fee8ee145",
+      "sdkGitBlobs": {
+        "client.mjs": "d4a6910987385ed3954ed361ae2cfe5fac7faba3",
+        "client.d.mts": "e588f09989d225d3cf6dc0b324a769bdf07e4673",
+        "handoff.mjs": "22dad52e4211034c3332d9df38e4231022970d70",
+        "handoff.d.mts": "48bffe5b7d84bc5cca27a1ddca060f832a4a9745",
+        "context-data.mjs": "b84619afa67179e8f1f642b142a4281649db7107",
+        "extension-data.mjs": "bf497fd1393b87e0fbb47ad72614eb5d23b79539",
+        "lexical.d.mts": "d4dced8fbacba971ea2d04b566e6a6c1e7be7cbe",
+        "lexical.mjs": "623506c46e84f97766f6ffa9c9af02413ad01d10"
+      },
+      "liveReaderBundle": {
+        "bytes": 74419,
+        "sha256": "d9c3d9f19988586c6d1bfc58296e2c1a18c8b49619ac6e81c47d2d44754c4021",
+        "exactLocalBuiltBytes": true,
+        "max10000Declared": true,
+        "learningCatalogCheckPresent": true,
+        "parentBindingCheckPresent": true
+      },
+      "prChecks": [
+        {
+          "id": 48369219673,
+          "name": "Security and build checks",
+          "url": "https://github.com/kai987/japan-it-ai-daily/actions/runs/48369219673",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    }
+  },
+  "liveSdkReadback": {
+    "site": "https://kai987.github.io/Comprehensive-Japanese-JLPT-Vocabulary-Database/",
+    "startedAt": "2026-12-09T20:31:38.436Z",
+    "completedAt": "2026-12-09T20:32:29.944Z",
+    "scope": "Direct HTTPS readback of every SDK-required data file, byte-identical to the sealed release; reviewed production SDK and actual UI sense selectors verified all scoped records. This is not a browser rendering test.",
+    "sdkVersion": "1.4.0",
+    "publishedSdkFilesVerified": [
+      "client.d.mts",
+      "client.mjs",
+      "context-data.mjs",
+      "extension-data.mjs",
+      "lexical.d.mts",
+      "lexical.mjs"
+    ],
+    "learning": {
+      "entries": 3796,
+      "notesVerified": 7122,
+      "examplesVerified": 7122,
+      "humanReviewed": 0
+    },
+    "pitch": {
+      "targets": 7777,
+      "matched": 7152,
+      "missing": 625,
+      "patterns": 10924
+    },
+    "coreEntriesVerified": 7780,
+    "allCoreFieldsUnchanged": true,
+    "allExactSenseBindings": true,
+    "allSourceOrderingPreserved": true,
+    "uniqueDataFiles": 737,
+    "verifiedDataBytes": 403293133,
+    "requestEvidence": {
+      "count": 743,
+      "canonicalSha256": "37da76645d728ebb570961ef16478a6b128863aa415fca97c1b9b3856bd5eff4",
+      "allFinalResponsesHttp200": true
+    },
+    "transportRetries": {
+      "count": 0,
+      "canonicalSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  },
+  "liveBrowser": {
+    "status": "passed",
+    "checkedAtUtc": "2026-12-09T20:34:02.085Z",
+    "site": "https://kai987.github.io/Comprehensive-Japanese-JLPT-Vocabulary-Database/",
+    "browser": {
+      "provider": "cloud-cdp",
+      "tabId": "4",
+      "viewport": {
+        "documentWidth": 1348,
+        "height": 936,
+        "width": 1363
+      }
+    },
+    "checks": [
+      {
+        "id": "n2-1571470-2",
+        "status": "passed",
+        "entry": 1571470,
+        "sense": 2,
+        "level": "N2",
+        "url": "https://kai987.github.io/Comprehensive-Japanese-JLPT-Vocabulary-Database/?entry=1571470",
+        "exampleJa": "その時代小説では、医者が患者の腫れた腕を湯気で茹でていた。",
+        "exampleZh": "那部历史小说中，医生正用蒸汽熏蒸患者肿胀的手臂。",
+        "observation": "The newly published historical example and exact Chinese translation are visibly grouped under sense 2; the project-original and AI-assisted/unreviewed labels remain visible. Selecting 茹でる · ゆでる displays the dictionary-form [2] 中高型 diagram on the same entry.",
+        "observedSense": {
+          "sense": "2",
+          "text": "义项 2\n一段动词\n他动词\n中文释义\n\n用药蒸汽熏治\n源译文 · 未独立审校\n\n例句\n项目原创 · 中文译文 AI辅助，未审校\nその時代小説では、医者が患者の腫れた腕を湯気で茹でていた。\n\n那部历史小说中，医生正用蒸汽熏蒸患者肿胀的手臂。\n\n学习解读与用法AI辅助 · 未审校\nJMdict 原始释义"
+        },
+        "pitchText": "音调 アクセント\n辞书形\n表记与读音\n煠でる · うでる · 未收录\n煠でる · ゆでる\n茹でる · うでる\n茹でる · ゆでる\n\n茹でる〈ゆでる〉\n動詞・一般\n\n[2] 中高型\nユ\nデ\nル\n＋\n\n数字表示从第几拍之后降低；0 表示无下降。小假名与前一假名合为一拍，促音、拨音和长音各占一拍。“＋”表示后续一拍的示意。\n\nUniDic 2025.12 · 来源与读法说明"
+      },
+      {
+        "id": "n3-1000730-1",
+        "status": "passed",
+        "entry": 1000730,
+        "sense": 1,
+        "level": "N3",
+        "url": "https://kai987.github.io/Comprehensive-Japanese-JLPT-Vocabulary-Database/?entry=1000730",
+        "exampleJa": "人の手紙を勝手に読むのは、いけないことだ。",
+        "exampleZh": "擅自读别人的信是不对的。",
+        "observation": "The exact Japanese and Chinese example is visibly bound to sense 1, with project-original and AI-assisted/unreviewed attribution. The pitch panel coexists and explicitly says no confirmed dictionary-form pitch is available for the selected pair; it does not substitute a fabricated 0 accent.",
+        "observedSense": {
+          "sense": "1",
+          "text": "义项 1\n惯用表达\nイ形容词\n中文释义\n\n坏的；错误的；淘气的\n源译文 · 未独立审校\n\n例句\n项目原创 · 中文译文 AI辅助，未审校\n人の手紙を勝手に読むのは、いけないことだ。\n\n擅自读别人的信是不对的。\n\n学习解读与用法AI辅助 · 未审校\nJMdict 原始释义"
+        },
+        "pitchText": "音调 アクセント\n辞书形\n表记与读音\n行けない · いけない · 未收录\n行けない · イケない · 未收录\n\n此表记与读音暂无可确认的辞书形音调。\n\nUniDic 2025.12 · 来源与读法说明"
+      },
+      {
+        "id": "n4-1001090-3",
+        "status": "passed",
+        "entry": 1001090,
+        "sense": 3,
+        "level": "N4",
+        "url": "https://kai987.github.io/Comprehensive-Japanese-JLPT-Vocabulary-Database/?entry=1001090",
+        "exampleJa": "腹を強く打った彼は、「うん」と低くうめいた。",
+        "exampleZh": "他的腹部受到重击，低低地呻吟了一声“唔”。",
+        "observation": "The original Japanese and exact Chinese translation appear together under sense 3, which visibly retains its reading restriction うん and AI-assisted/unreviewed attribution. Selecting the matching うん · うん pitch pair shows [1] 头高型 on the same entry.",
+        "observedSense": {
+          "sense": "3",
+          "text": "义项 3\n感叹词\n限定：读音 うん\n中文释义\n\n哎哟；唔\nTomoshi 参考译文 · 限定用法待审校\n\n例句\n项目原创 · 中文译文 AI辅助，未审校\n腹を強く打った彼は、「うん」と低くうめいた。\n\n他的腹部受到重击，低低地呻吟了一声“唔”。\n\n学习解读与用法AI辅助 · 未审校\nJMdict 原始释义\nmoan or groan (of pain)"
+        },
+        "pitchText": "音调 アクセント\n辞书形\n表记与读音\nううむ · ううむ\nうむ · うむ\nうん · うん\nうんっ · うんっ\nう～ん · う～ん · 未收录\nウ〜ン · ウ〜ン · 未收录\nウン · ウン\n\nうん〈うん〉\n感動詞・一般\n\n[1] 头高型\nウ\nン\n＋\n\n数字表示从第几拍之后降低；0 表示无下降。小假名与前一假名合为一拍，促音、拨音和长音各占一拍。“＋”表示后续一拍的示意。\n\nUniDic 2025.12 · 来源与读法说明"
+      },
+      {
+        "id": "n5-1000320-3",
+        "status": "passed",
+        "entry": 1000320,
+        "sense": 3,
+        "level": "N5",
+        "url": "https://kai987.github.io/Comprehensive-Japanese-JLPT-Vocabulary-Database/?entry=1000320",
+        "exampleJa": "一度失敗したくらいで、あそこまで自分を責める必要はない。",
+        "exampleZh": "不过失败了一次，没必要自责到那种程度。",
+        "observation": "The exact Japanese and Chinese example appears under sense 3 for degree/extent, with project-original and AI-assisted/unreviewed attribution. Selecting 彼処 · あそこ displays source-backed [0] 平板型 alongside the example.",
+        "observedSense": {
+          "sense": "3",
+          "text": "义项 3\n名词\n中文释义\n\n那么远；那么多；那种程度\n源译文 · 未独立审校\n\n例句\n项目原创 · 中文译文 AI辅助，未审校\n一度失敗したくらいで、あそこまで自分を責める必要はない。\n\n不过失败了一次，没必要自责到那种程度。\n\n学习解读与用法AI辅助 · 未审校\nJMdict 原始释义\n通常用假名书写；something psychologically distant from both speaker and listener"
+        },
+        "pitchText": "音调 アクセント\n辞书形\n表记与读音\n彼処 · あしこ · 未收录\n彼処 · あすこ\n彼処 · あそこ\n彼処 · かしこ\n彼所 · あしこ · 未收录\n彼所 · あすこ · 未收录\n彼所 · あそこ · 未收录\n彼所 · かしこ\n\n彼処〈あそこ〉\n代名詞\n\n[0] 平板型\nア\nソ\nコ\n＋\n\n数字表示从第几拍之后降低；0 表示无下降。小假名与前一假名合为一拍，促音、拨音和长音各占一拍。“＋”表示后续一拍的示意。\n\nUniDic 2025.12 · 来源与读法说明"
+      }
+    ],
+    "scope": "Post-deployment live desktop UI verification of four newly added exact sense-bound Japanese-Chinese examples, review labels, pitch coexistence and explicit missing-pitch state.",
+    "boundaries": [
+      "Desktop viewport only. The cloud browser's supported API does not provide viewport resizing; 390×844 mobile layout evidence belongs to the separate formal CI.",
+      "Catalog version and raw manifest/inventory hashes are bound through independent Pages and live SDK verification, not represented as UI observations.",
+      "Console evidence is the browser tool's captured error-level log, limited to 100 returned records. Extension-origin metadata delivery errors occurred; zero application-or-unknown-origin errors were returned.",
+      "No screenshot files were saved during this desktop check; actual DOM/AX content, sense attributes and visible pitch controls were observed."
+    ],
+    "screenshots": [],
+    "pageErrors": [],
+    "consoleObservation": {
+      "method": "tab.dev.logs({levels:['error'],limit:100}) after visiting all four samples and reopening the final deliverable",
+      "returnedErrorCount": 42,
+      "extensionOriginErrorCount": 42,
+      "extensionErrors": [
+        {
+          "message": "Error sending browser metadata to extension: Object",
+          "url": "chrome-extension://kcdongibgcplmaagnmgpjhpjgmmaaaaa/content-script.bundle.js",
+          "count": 42,
+          "firstTimestamp": "2026-12-09T20:31:45.039Z",
+          "lastTimestamp": "2026-12-09T20:33:33.983Z"
+        }
+      ],
+      "classification": "All chrome-extension:// entries are retained as browser-extension metadata errors in this summary, separate from application-or-unknown-origin pageErrors."
+    },
+    "runtimeErrorInspection": "No application-or-unknown-origin errors were returned in the captured error-level log; 42 browser-extension-origin error records were returned and retained in consoleObservation. This does not claim an error-free console.",
+    "catalogBinding": {
+      "source": "Independent Pages and live SDK byte verification; catalog hashes were not observed in browser UI",
+      "version": "59cbbe80307dc641b4f6",
+      "manifestSha256": "cbea6e005ea1238e32318ce5460215275fc9d409bfac0a626e7e0e45d9377b3b",
+      "inventorySha256": "943bc1d4ecd2b2e1f8fd7dc139369785065e941125ae4652a0648ec9f61d57f8"
+    },
+    "viewportBoundary": "Live observation covers the recorded desktop viewport. The 390 by 844 mobile layout is covered by formal CI."
+  },
+  "localPreviewBoundary": {
+    "schema": 3,
+    "status": "passed_with_explicit_serialization_boundary",
+    "localIdentity": {
+      "kind": "local-editorial-overlay-not-full-source-build",
+      "version": "1e687af0dc4d47c9c36b",
+      "producer": "c5e9a3096063a3c26564c368fc334534aa633f65091d9ac54bea9e43ce7c0ca2",
+      "inventorySha256": "046dd26e6ad823361707db2e8ed22645d5bb31dc6b51d7de6c921290b06c718f"
+    },
+    "formalIdentity": {
+      "kind": "formal-full-source-ci-build",
+      "version": "59cbbe80307dc641b4f6",
+      "producer": "33c059912b2e47be4e36d8d87fed63383c52dbcdab1b49e394c7b6c53d53410d",
+      "inventorySha256": "943bc1d4ecd2b2e1f8fd7dc139369785065e941125ae4652a0648ec9f61d57f8"
+    },
+    "dataFilesCompared": 3040,
+    "rawByteIdentical": 2783,
+    "serializationOnlyDifferences": 257,
+    "dataValuesAndArrayOrderEqual": true,
+    "allNonVersionManifestFieldsEqual": true,
+    "unchangedPathsCanonicalSha256": "96cef25d3ff36e407e4b024369687660992365f65b23d7faa108c867e9cf0205",
+    "boundary": "Formal CI versus Pages must match complete raw inventory bytes. This local overlay comparison permits only proven Japanese object serialization/LF changes; it never treats semantic equality as formal byte equality."
+  },
+  "evidenceDigests": {
+    "allCiRuns": {
+      "name": "all-ci-runs.json",
+      "bytes": 91663,
+      "sha256": "e1ec11d98a18f4ab6fe3057ca4eb05ac0e4684d6c5d558c043724c67e2d4854a"
+    },
+    "mergedPr": {
+      "name": "merged-pr.json",
+      "bytes": 25747,
+      "sha256": "6e12181ac65f96e53d059a90fd3f6e293371c181d59e81ad40e50736850039f9"
+    },
+    "mergeCommit": {
+      "name": "merge-commit.json",
+      "bytes": 3650,
+      "sha256": "1d45e1bbbc58315f542cd4c75a62c595c5e6941bf5b111dc61899801b014a26a"
+    },
+    "originalValidation": {
+      "name": "sense-examples-n3-n5-20261210.json",
+      "bytes": 66078,
+      "sha256": "6ad17f4bd536d484e1bc83399d3a7d60843025ef657965c7a043a27d045aaed2"
+    },
+    "liveSdkReadback": {
+      "name": "live-sdk-readback.json",
+      "bytes": 309344,
+      "sha256": "9d39392a46df1c08bb4382a0895d714014b75f4007ce5107d985d89e980edf77"
+    },
+    "liveBrowser": {
+      "name": "live-browser-verification.json",
+      "bytes": 8641,
+      "sha256": "233d15d3c41884c0af82bc9254a12a65472e19166fbe2dcc10de4df17395d3d2"
+    },
+    "learningRegistry": {
+      "name": "japanese-learning.json",
+      "bytes": 8304548,
+      "sha256": "4a9c6a8ae52d3d2e7ff97bfa619a7a01de86d03a1eb78991877b644b3fe9f0f5"
+    }
+  },
+  "limits": [
+    "Unresolved source questions remain in exact-sense missing-example denominators; no similar sense is substituted.",
+    "The 625 pitch-missing entries remain explicitly missing; zero is an attested flat pattern, never a fallback.",
+    "An entry with one compatible pitch pattern does not imply coverage of every spelling, reading, sense or inflection.",
+    "All original examples and learning notes remain AI-assisted and unreviewed by a human.",
+    "All 7,777 labelled entries have at least one example, while the 40 unresolved individual senses remain missing.",
+    "Formal CI versus Pages uses complete raw inventory equality. The local editorial overlay keeps a separate identity and only explicitly proved serialization differences.",
+    "Live SDK checks read every required data file and all scoped records; this does not claim a direct HTTPS read of every unrelated catalog file.",
+    "Focused live browser observations and hosted CI browser checks have distinct scopes; neither is human semantic review of every example."
+  ]
+}

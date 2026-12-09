@@ -2460,7 +2460,7 @@
     }
   ],
   "formalRelease": {
-    "status": "pending",
+    "status": "published_and_live_verified",
     "localPreviewIsFullSourceRebuild": false,
     "requiredBeforeMerge": [
       "Exact-head checks",
@@ -2471,7 +2471,27 @@
       "Successful Pages deployment",
       "Full live catalog/SDK readback",
       "Live browser checks"
-    ]
+    ],
+    "receipt": "validation/sense-examples-n3-n5-20261210-release.json",
+    "site": "https://kai987.github.io/Comprehensive-Japanese-JLPT-Vocabulary-Database/",
+    "contentPr": {
+      "number": 66,
+      "url": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/pull/66"
+    },
+    "contentHeadSha": "f85a52a5ca92c516732ddcd230db54035878fb1b",
+    "mergeSha": "a6c6afa235f447e1307b8c819c41a8d9faeb46b9",
+    "mergedAt": "2026-12-09T20:27:51Z",
+    "catalogVersion": "59cbbe80307dc641b4f6",
+    "pagesRunId": 48397950980,
+    "allRequiredGatesSatisfied": true,
+    "liveSdkCompletedAt": "2026-12-09T20:32:29.944Z",
+    "liveBrowserCheckedAtUtc": "2026-12-09T20:34:02.085Z",
+    "originalValidationEvidence": {
+      "gitCommit": "f85a52a5ca92c516732ddcd230db54035878fb1b",
+      "path": "validation/sense-examples-n3-n5-20261210.json",
+      "sha256": "6ad17f4bd536d484e1bc83399d3a7d60843025ef657965c7a043a27d045aaed2",
+      "boundary": "The release receipt binds the original validation file at the content PR head. This documentation-only follow-up updates formalRelease; all earlier local validation fields remain unchanged."
+    }
   },
   "limitations": [
     "Unresolved source questions remain in exact-sense missing-example denominators; no similar sense is substituted.",
