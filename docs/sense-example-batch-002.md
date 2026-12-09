@@ -94,3 +94,20 @@ AI 交叉复核、结构校验和测试通过不等于人工审校。
 机器可读汇总见[本批验收记录](../validation/sense-examples-batch-002.json)。本批已
 缩小缺口，但整个词库及 N1 范围均尚未补齐；古语、专科义和待确认来源映射仍需
 在明确语境后逐项处理。
+
+## 正式发布验收
+
+2026-12-09（日本时间），[PR #59](https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/pull/59)
+已合并并完成 Pages 发布。正式从原始来源重建的
+[CI 48250624559](https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/48250624559)
+通过新旧构建及缓存场景等价检查，独立覆盖统计与上表全部一致；Chromium
+真实数据检查通过，未出现页面错误。
+
+[Pages 48255705721](https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/48255705721)
+发布版本为 `97cba25ef6aa9107691d`。线上完整性清单与正式 CI 产物逐字节一致；
+另从线上下载并核验 206 个学习层相关文件，确认全部 135 个词条、196 条学习
+记录及例句译文与已提交内容一致，322 条搭配与全部目标绑定有效。
+这项线上检查覆盖完整学习层及其依赖，并未宣称重新下载整个词库。
+
+工作流、产物摘要、正式覆盖计数和线上核验凭据见
+[发布验收记录](../validation/sense-examples-batch-002-release.json)。
