@@ -1,0 +1,466 @@
+{
+  "reviewer": "/root/n2_examples_a",
+  "reviewMethod": "independent_ai_static_review",
+  "humanReviewed": false,
+  "status": "passed_static_review_pending_hosted_browser_gates",
+  "baseline": "6a483459e5ddd8ac5d3cf47eb93c16424adf0b07",
+  "observedMainHead": "7fe25adf6eb8a8e68cadfddfb7830f5a883de883",
+  "sourceSdkCommit": "3b9709222d58ff5e213c522771a1dc3fee8ee145",
+  "scope": "只读审阅 SDK 1.3 到 1.4、主站音调适用等级与旧来源范围兼容、新旧浏览器门禁、两消费者最小固定 SDK 同步；读取相关绑定/缓存/故障隔离上下文和已有测试/构建日志。未重跑测试，未改动任何仓库文件。",
+  "reviewedMainFiles": {
+    "web/public/sdk/v1/client.mjs": {
+      "bytes": 42577,
+      "sha256": "48c5edb7f6e515d7915eca8c7ebcf05668fa3da9eaf041b66ab7d53529000723",
+      "gitBlob": "d4a6910987385ed3954ed361ae2cfe5fac7faba3"
+    },
+    "web/public/sdk/v1/client.d.mts": {
+      "bytes": 6153,
+      "sha256": "ff23f49412e4dd399056fb3b4bf8906865dfab6495618afad9b767dd3b352ad5",
+      "gitBlob": "e588f09989d225d3cf6dc0b324a769bdf07e4673"
+    },
+    "web/src/pitch-accent.ts": {
+      "bytes": 2593,
+      "sha256": "662c8a9d4843fc9d04d928d276e4778a8efdc45ec8739565bf09f1e6e8124997",
+      "gitBlob": "44af8cbd4f6dcc77399b5603066849adf3f9922d"
+    },
+    "web/src/PitchAccent.tsx": {
+      "bytes": 4783,
+      "sha256": "48d3204742dcbc934c652f9576cea8743ea19a095bf219080a5bd858f0fabb28",
+      "gitBlob": "31dcdb6c0011880242b426a63867ffb5d0002e23"
+    },
+    "web/src/japanese-learning.ts": {
+      "bytes": 2656,
+      "sha256": "c3ddcd8b0a534afb57aee518dc8b2d4a00d507ef77d8eb08c93e8201317f658e",
+      "gitBlob": "66366a7eac6509baa6b547a3790442566d9e44b4"
+    },
+    "web/src/catalog.ts": {
+      "bytes": 23794,
+      "sha256": "9d16537bb86cb1d5965f58501022ec8d9fa6739d6013f5d17f44636fd129a266",
+      "gitBlob": "7fea766d1529bf30c23e3a08414afdb9b3af404d"
+    },
+    "web/tests/sdk-japanese-learning.test.ts": {
+      "bytes": 9096,
+      "sha256": "91319cf95ba3f396113683a2a7b2f461cc6f7c35d85d1a7c36e09fd8e7081a30",
+      "gitBlob": "a56f11952c5cd945a22358a1af045ba295e26588"
+    },
+    "web/tests/sdk-pitch-accent.test.ts": {
+      "bytes": 8416,
+      "sha256": "9eef125f1ced7b40c38a6f2634be3d02dfd2f0571d7229fa5d8c7b0c093ec6db",
+      "gitBlob": "3882bfa2ea8c11f3d75b1f7f8381bc279e1b68a6"
+    },
+    "benchmarks/pitch-accent-browser.mjs": {
+      "bytes": 7885,
+      "sha256": "4cf59f4b3daf5dc18bf995e0ae2a9f232f6967a28c8b54d704b7b5f9d169eaab",
+      "gitBlob": "6eeb321327b1ec11ac2c3131b813f4d8625869d2"
+    },
+    "benchmarks/jlpt-examples-browser.mjs": {
+      "bytes": 4605,
+      "sha256": "2dced0ea4222347fdc1d7445d73c2f28e9cc86d02f641c1189024066f3dc44cb",
+      "gitBlob": "e5e87d7a65e161606b676c7aeeaeba376921f4ec"
+    },
+    ".github/workflows/data-build-performance.yml": {
+      "bytes": 10865,
+      "sha256": "d00c52bb3ffc05e0e17bcd4bf0960e9f42ab62c310385eef6945068a517c8c2e",
+      "gitBlob": "beb0247b1c20b03a3f6714f69bc736720bdf75c0"
+    },
+    "scripts/japanese_learning.py": {
+      "bytes": 11067,
+      "sha256": "532cc8ea4bd7393c5bc8e1adf9e6ae1f52ba9c29a3a30a3af5e69aa96c1e7c1f",
+      "gitBlob": "2560e42660fb287dd581ac0a86ae44219f1b1203"
+    },
+    "benchmarks/japanese_learning_audit.py": {
+      "bytes": 18055,
+      "sha256": "1fe625b32b784137f2c0339a17427e9b3df623da9e215293b99ec46bd78fccff",
+      "gitBlob": "92b923d52308477e3ab8eab392ca980ebf847d27"
+    },
+    "scripts/catalog_local.py": {
+      "bytes": 14306,
+      "sha256": "ecbb28dffa35d3a5a4442fadec8c8d75ee251a900ad15fbe907e9427f641d6ae",
+      "gitBlob": "b10105b73f7b5ab73033063d05737c3790c1ded1"
+    },
+    "scripts/pitch_accent.py": {
+      "bytes": 11431,
+      "sha256": "0a09f3943ba33e1c61807d389365fc8f278aabc9dd7c31b66258c60f93bd0fa8",
+      "gitBlob": "828100ae195324f4b0a2bc414cd6ba3c48af35b5"
+    },
+    "benchmarks/pitch_accent_audit.py": {
+      "bytes": 11477,
+      "sha256": "43e5b147074afd4c56dd64833101448f4d87dd11669b3804796dcc247b8aaa66",
+      "gitBlob": "cbe2d9ccfaf8ccc548737dc54dd004198bad750f"
+    },
+    "tests/test_pitch_accent.py": {
+      "bytes": 8731,
+      "sha256": "46e9a2dcf72aed085bec5000020c5eb6bea9876aa2221a800a883d4ad0b3f81d",
+      "gitBlob": "5434ffa5ff29c516a3409bc6b6d5a4a7f8f347a8"
+    },
+    "tests/test_japanese_learning_integration.py": {
+      "bytes": 15057,
+      "sha256": "98a528dda30cbd563b489162d64ef05ae759f12c5f091e84fb760860f80b5921",
+      "gitBlob": "6355516375fdb90011b6f8871502e3850659312a"
+    }
+  },
+  "exactSourceSdkFiles": {
+    "client.mjs": {
+      "bytes": 42577,
+      "sha256": "48c5edb7f6e515d7915eca8c7ebcf05668fa3da9eaf041b66ab7d53529000723",
+      "gitBlob": "d4a6910987385ed3954ed361ae2cfe5fac7faba3"
+    },
+    "client.d.mts": {
+      "bytes": 6153,
+      "sha256": "ff23f49412e4dd399056fb3b4bf8906865dfab6495618afad9b767dd3b352ad5",
+      "gitBlob": "e588f09989d225d3cf6dc0b324a769bdf07e4673"
+    }
+  },
+  "consumers": [
+    {
+      "directory": "/workspace/scratch/45efe437844c/consumer-it-n345",
+      "baseHead": "46e479b5d545371688b2a5be8153f39d941b3f3f",
+      "observedHead": "f29760dec1301e8471d4cccf75b50f59f1bd2eef",
+      "modifiedPaths": [
+        "docs/shared-vocabulary.md",
+        "src/vendor/jlpt-vocab/client.d.mts",
+        "src/vendor/jlpt-vocab/client.mjs",
+        "src/vendor/jlpt-vocab/upstream.json"
+      ],
+      "reviewedFiles": {
+        "docs/shared-vocabulary.md": {
+          "bytes": 8269,
+          "sha256": "9dadcb8f6d05a25cbd9bdec97909562b63a4eee3e84e582891e1b2d34c2d9af5",
+          "gitBlob": "482cc66208de8a372d99019e9ca63d7eb8c41d1f"
+        },
+        "src/vendor/jlpt-vocab/client.d.mts": {
+          "bytes": 6153,
+          "sha256": "ff23f49412e4dd399056fb3b4bf8906865dfab6495618afad9b767dd3b352ad5",
+          "gitBlob": "e588f09989d225d3cf6dc0b324a769bdf07e4673"
+        },
+        "src/vendor/jlpt-vocab/client.mjs": {
+          "bytes": 42577,
+          "sha256": "48c5edb7f6e515d7915eca8c7ebcf05668fa3da9eaf041b66ab7d53529000723",
+          "gitBlob": "d4a6910987385ed3954ed361ae2cfe5fac7faba3"
+        },
+        "src/vendor/jlpt-vocab/upstream.json": {
+          "bytes": 902,
+          "sha256": "bf1399f2b4abba2af71c793cb26f00afd29f48dfe05a729037bce9f9dd838c24",
+          "gitBlob": "520a07b86f3a748c6c3a22542076158daf41e158"
+        },
+        "src/lib/sharedDictionary.ts": {
+          "bytes": 20224,
+          "sha256": "34da8336b351dc1483a1bb008f82be12c711af34bc77db5264e09efa8fce8328",
+          "gitBlob": "b54385f713fef7f7e34a68663a18db156d7b943d"
+        },
+        "src/lib/dictionaryPresentation.ts": {
+          "bytes": 4118,
+          "sha256": "3cf5f2932bdd9da93d536f74dc899a547023e6c89e121df20741f40823c52e35",
+          "gitBlob": "44b9ff2d07a1255d1d6a03ca37d0fcfe5d0b513e"
+        },
+        "tests/dictionary-presentation.test.ts": {
+          "bytes": 6553,
+          "sha256": "38d51716e8613f1800c195bece3ca453d689e2371c5cfd56863de1a289a8ec04",
+          "gitBlob": "69e2f445b7983032ed5b239796ef977e37b82d76"
+        }
+      },
+      "upstreamCommit": "3b9709222d58ff5e213c522771a1dc3fee8ee145",
+      "sdkVersion": "1.4.0",
+      "allEightPinnedVendorBlobsVerified": [
+        {
+          "path": "client.mjs",
+          "bytes": 42577,
+          "sha256": "48c5edb7f6e515d7915eca8c7ebcf05668fa3da9eaf041b66ab7d53529000723",
+          "gitBlob": "d4a6910987385ed3954ed361ae2cfe5fac7faba3"
+        },
+        {
+          "path": "client.d.mts",
+          "bytes": 6153,
+          "sha256": "ff23f49412e4dd399056fb3b4bf8906865dfab6495618afad9b767dd3b352ad5",
+          "gitBlob": "e588f09989d225d3cf6dc0b324a769bdf07e4673"
+        },
+        {
+          "path": "handoff.mjs",
+          "bytes": 3082,
+          "sha256": "834440482554a9a2bc0aacbfe33b0b891af6dd93b6a4d317fb2d6f7c85247b23",
+          "gitBlob": "22dad52e4211034c3332d9df38e4231022970d70"
+        },
+        {
+          "path": "handoff.d.mts",
+          "bytes": 907,
+          "sha256": "7f00f01d9028b9d6638aad66edbcd5c41de6e389d2ff9f7be625d5cbfc97ba8d",
+          "gitBlob": "48bffe5b7d84bc5cca27a1ddca060f832a4a9745"
+        },
+        {
+          "path": "context-data.mjs",
+          "bytes": 13536,
+          "sha256": "bfd08fafedced2974efd7e4ed625d67d7c71695bf79f8e5ba459001197ba8169",
+          "gitBlob": "b84619afa67179e8f1f642b142a4281649db7107"
+        },
+        {
+          "path": "extension-data.mjs",
+          "bytes": 18471,
+          "sha256": "0e5efea0669ceccf648f186d4815448d0c59ae1978a5f50ae32a21828b0ab898",
+          "gitBlob": "bf497fd1393b87e0fbb47ad72614eb5d23b79539"
+        },
+        {
+          "path": "lexical.d.mts",
+          "bytes": 2350,
+          "sha256": "5fc8703879920e54086439690e8dce395ce4a302973989dd09024eba38e7d829",
+          "gitBlob": "d4dced8fbacba971ea2d04b566e6a6c1e7be7cbe"
+        },
+        {
+          "path": "lexical.mjs",
+          "bytes": 9477,
+          "sha256": "3ce5dfe5bdb3b26a07b252da9558d51bfbc52f1a54863855976a0b8a0a8a3347",
+          "gitBlob": "623506c46e84f97766f6ffa9c9af02413ad01d10"
+        }
+      ],
+      "clientAndDeclarationEqualExactUpstreamBlobBytes": true,
+      "nonClientVendorFilesUnchanged": true,
+      "applicationCallSitesUnchanged": true,
+      "defaultClientCalls": "getEntry(id, {japanese:true, learning:true}); no pitchAccent opt-in added to either consumer"
+    },
+    {
+      "directory": "/workspace/scratch/45efe437844c/consumer-n1-n345",
+      "baseHead": "134694ceb113ec980ce886171da6f45b8ca89736",
+      "observedHead": "8153e1b3158d54ec836a7da0e9c00f50d8c88eed",
+      "modifiedPaths": [
+        "docs/shared-vocabulary.md",
+        "src/vendor/jlpt-vocab/client.d.mts",
+        "src/vendor/jlpt-vocab/client.mjs",
+        "src/vendor/jlpt-vocab/upstream.json"
+      ],
+      "reviewedFiles": {
+        "docs/shared-vocabulary.md": {
+          "bytes": 6481,
+          "sha256": "b0d93d0d9acc0976fa63c4a378152d7d456ca317042c8b9bdc9db4ca075a15f7",
+          "gitBlob": "d53d5df80a25421eda473390e29bd81a96567f5d"
+        },
+        "src/vendor/jlpt-vocab/client.d.mts": {
+          "bytes": 6153,
+          "sha256": "ff23f49412e4dd399056fb3b4bf8906865dfab6495618afad9b767dd3b352ad5",
+          "gitBlob": "e588f09989d225d3cf6dc0b324a769bdf07e4673"
+        },
+        "src/vendor/jlpt-vocab/client.mjs": {
+          "bytes": 42577,
+          "sha256": "48c5edb7f6e515d7915eca8c7ebcf05668fa3da9eaf041b66ab7d53529000723",
+          "gitBlob": "d4a6910987385ed3954ed361ae2cfe5fac7faba3"
+        },
+        "src/vendor/jlpt-vocab/upstream.json": {
+          "bytes": 902,
+          "sha256": "bf1399f2b4abba2af71c793cb26f00afd29f48dfe05a729037bce9f9dd838c24",
+          "gitBlob": "520a07b86f3a748c6c3a22542076158daf41e158"
+        },
+        "src/lib/sharedDictionary.ts": {
+          "bytes": 2224,
+          "sha256": "d7bcb861794193a9897bacf16249ba5211f2f14facf593f1833540fa74d64541",
+          "gitBlob": "b38cb64c59b6344b42c805370d55e7f3944326fc"
+        },
+        "src/lib/dictionaryPresentation.ts": {
+          "bytes": 4118,
+          "sha256": "3cf5f2932bdd9da93d536f74dc899a547023e6c89e121df20741f40823c52e35",
+          "gitBlob": "44b9ff2d07a1255d1d6a03ca37d0fcfe5d0b513e"
+        },
+        "tests/dictionary-presentation.test.ts": {
+          "bytes": 6177,
+          "sha256": "8ddd53c1796837d0c99414c3049da591488f7cf371e5d121b107bbd3ba147bde",
+          "gitBlob": "1792514648a6376f3e423df35d96a0b41576a567"
+        }
+      },
+      "upstreamCommit": "3b9709222d58ff5e213c522771a1dc3fee8ee145",
+      "sdkVersion": "1.4.0",
+      "allEightPinnedVendorBlobsVerified": [
+        {
+          "path": "client.mjs",
+          "bytes": 42577,
+          "sha256": "48c5edb7f6e515d7915eca8c7ebcf05668fa3da9eaf041b66ab7d53529000723",
+          "gitBlob": "d4a6910987385ed3954ed361ae2cfe5fac7faba3"
+        },
+        {
+          "path": "client.d.mts",
+          "bytes": 6153,
+          "sha256": "ff23f49412e4dd399056fb3b4bf8906865dfab6495618afad9b767dd3b352ad5",
+          "gitBlob": "e588f09989d225d3cf6dc0b324a769bdf07e4673"
+        },
+        {
+          "path": "handoff.mjs",
+          "bytes": 3082,
+          "sha256": "834440482554a9a2bc0aacbfe33b0b891af6dd93b6a4d317fb2d6f7c85247b23",
+          "gitBlob": "22dad52e4211034c3332d9df38e4231022970d70"
+        },
+        {
+          "path": "handoff.d.mts",
+          "bytes": 907,
+          "sha256": "7f00f01d9028b9d6638aad66edbcd5c41de6e389d2ff9f7be625d5cbfc97ba8d",
+          "gitBlob": "48bffe5b7d84bc5cca27a1ddca060f832a4a9745"
+        },
+        {
+          "path": "context-data.mjs",
+          "bytes": 13536,
+          "sha256": "bfd08fafedced2974efd7e4ed625d67d7c71695bf79f8e5ba459001197ba8169",
+          "gitBlob": "b84619afa67179e8f1f642b142a4281649db7107"
+        },
+        {
+          "path": "extension-data.mjs",
+          "bytes": 18471,
+          "sha256": "0e5efea0669ceccf648f186d4815448d0c59ae1978a5f50ae32a21828b0ab898",
+          "gitBlob": "bf497fd1393b87e0fbb47ad72614eb5d23b79539"
+        },
+        {
+          "path": "lexical.d.mts",
+          "bytes": 2350,
+          "sha256": "5fc8703879920e54086439690e8dce395ce4a302973989dd09024eba38e7d829",
+          "gitBlob": "d4dced8fbacba971ea2d04b566e6a6c1e7be7cbe"
+        },
+        {
+          "path": "lexical.mjs",
+          "bytes": 9477,
+          "sha256": "3ce5dfe5bdb3b26a07b252da9558d51bfbc52f1a54863855976a0b8a0a8a3347",
+          "gitBlob": "623506c46e84f97766f6ffa9c9af02413ad01d10"
+        }
+      ],
+      "clientAndDeclarationEqualExactUpstreamBlobBytes": true,
+      "nonClientVendorFilesUnchanged": true,
+      "applicationCallSitesUnchanged": true,
+      "defaultClientCalls": "getEntry(id, {japanese:true, learning:true}); no pitchAccent opt-in added to either consumer"
+    }
+  ],
+  "findings": [],
+  "verifiedProperties": [
+    {
+      "name": "finite_learning_budget",
+      "result": "pass",
+      "evidence": "scripts/japanese_learning.py MAX_RECORDS、独立 japanese_learning_audit.py 的记录数组上限、SDK metadata/catalog/per-entry 三处校验均为 10000。32 MiB 文件/序列化上限、每条列表 1000 项、唯一有序 id/sense、contentHash 均保留。前端缓存按记录权重上限 10000；不会借扩容取消界限。"
+    },
+    {
+      "name": "legacy_pitch_source_scope",
+      "result": "pass",
+      "evidence": "runtime 与类型仅接受原 N1/N2 tuple 或完整 N1–N5 tuple。SDK pitchEntry 和 UI attachPitchAccent 均在读取已验证 source 后再次按 source.scope 判断，原 N1/N2 快照的 N3–N5 返回 out_of_scope，不误报 missing；PitchAccent 显式隐藏 out_of_scope。"
+    },
+    {
+      "name": "new_five_level_scope",
+      "result": "pass",
+      "evidence": "默认 pitchInScope 扩为全部五级，未列 JLPT 等级仍排除。SDK/前端加载共享固定来源，不根据英文模式或选择项推测音调。"
+    },
+    {
+      "name": "exact_target_and_pair_binding",
+      "result": "pass",
+      "evidence": "pitchTargetHash 的原始 forms/readings/pairs/levels/restricted POS projection 未放宽；validatePitchEntry 继续要求真实表记、精确 form+reading、词性/活用相容及完整 senseIds。Learning 仍验证 targetHash、原父释义 sourceHash、实际/父 pairs、sense restriction、完整同序例句列。"
+    },
+    {
+      "name": "default_io_and_failure_isolation",
+      "result": "pass",
+      "evidence": "SDK 默认 getEntry、lookup、makeReference 没有开启可选层；learning 仍需 japanese+learning 双重显式 opt-in，pitch 独立 opt-in。可选层各自 try/catch，HTTP/摘要/来源错误只清空对应层；成功 core/JA/learning 保留。pending/cache promise 复用与失败重试保留。消费者调用未加入 pitchAccent，未增加音调请求。"
+    },
+    {
+      "name": "ui_missing_pair_and_source_order",
+      "result": "pass",
+      "evidence": "显示仅按 form+reading 过滤匹配，不借其他表记音调填空。源候选/音调顺序不变，未收录及来源/许可说明保留。选择只切本地数据。"
+    },
+    {
+      "name": "consumer_minimal_update",
+      "result": "pass",
+      "evidence": "两个消费者各仅四个 tracked 改动：client.mjs、client.d.mts、upstream.json、docs/shared-vocabulary.md。二进制内容与源固定提交完全相等；全部八个 vendor Git blobs 均对上锁，原 handoff/lexical 源身份保留。显示层的精确 pair、受限 senses 和原学习内容/记录均未改。"
+    },
+    {
+      "name": "browser_gate_integrity",
+      "result": "pass_with_execution_pending",
+      "evidence": "pitch gate 扩为 N1–N5 各一条真实多音调案例，并保留原 503 故障隔离、真实未收录 pair、源码顺序、切换无请求、390px/报错检查。新 jlpt-examples gate 按实际 sense 容器查完整日中例句及 AI 未审校标签，附 verified 茹でる/2。manifest 和实际源文件都经 inventory SHA/bytes 检查。workflow 保留原所有门禁并追加新脚本，非零失败累积到最终退出状态。"
+    }
+  ],
+  "browserExampleSelectionReadOnlyCheck": {
+    "method": "按当前门禁的 first sorted learning row 选择逻辑，以冻结旧 learning + 四份新草稿及正式旧 level rows 重算；与本轮 queue 精确对照。",
+    "targets": [
+      {
+        "level": "N3",
+        "id": 1000730,
+        "sense": 1,
+        "inNewQueue": true,
+        "inOldLearning": false
+      },
+      {
+        "level": "N4",
+        "id": 1001090,
+        "sense": 3,
+        "inNewQueue": true,
+        "inOldLearning": false
+      },
+      {
+        "level": "N5",
+        "id": 1000320,
+        "sense": 3,
+        "inNewQueue": true,
+        "inOldLearning": false
+      }
+    ],
+    "note": "此为选择逻辑只读核验，不冒充浏览器执行结果或最终发布证明。"
+  },
+  "existingValidationLogs": {
+    "fingerprints": {
+      "consumer-it-unit.log": {
+        "bytes": 382,
+        "sha256": "9b8d12c48da7e9c9481f8f8f9d0b248e53ce0bac2fc998c96d42b9e75108584d"
+      },
+      "consumer-n1-unit.log": {
+        "bytes": 829,
+        "sha256": "f105c12401d9b495d37c63b94bc484a402a628061644c4620915838c365bd776"
+      },
+      "consumer-it-check.log": {
+        "bytes": 4334,
+        "sha256": "7880a63703f2532013171e93908cc68214e69d46bfeaf091fb01257f748753aa"
+      },
+      "consumer-it-build.log": {
+        "bytes": 30928,
+        "sha256": "12b1307e0c4bebe8f1bd1f4eac5d4037056b8861933d61d44a1b38acc5478444"
+      },
+      "consumer-n1-build.log": {
+        "bytes": 38067,
+        "sha256": "ad14d97c11f2c357222865c066ae36a7d54d34deb5344841299e726010a32cb1"
+      },
+      "web-tests-final.log": {
+        "bytes": 12245,
+        "sha256": "5d52de3dec37c7a77d434ac82a979cbcf7ebd1c917747b89fab235bfe6ef1b3d"
+      },
+      "python-tests-final.log": {
+        "bytes": 4176,
+        "sha256": "bf1ee8fcdeb43a87d23715dda710dc41da3e5e4782be655391f00076af00628a"
+      },
+      "web-build-final.log": {
+        "bytes": 795,
+        "sha256": "e04f82a0e7790b6458d1b21c02d1c2cb5a9f194441ca07790bd879fe0442d335"
+      },
+      "consumer-it-browser.log": {
+        "bytes": 98967,
+        "sha256": "57416d89bdf79003af266b36fe6bfbf6920cbe97681d2ba52229ef5806c39949"
+      },
+      "consumer-n1-browser.log": {
+        "bytes": 56011,
+        "sha256": "bd7177829d6bddc0eeffceaafcaf22713050868826d0fd75dabfb9f76f71064f"
+      },
+      "chromium-install.log": {
+        "bytes": 4759,
+        "sha256": "8b9a1b733ab6e3151194d0e6e0e19c321f9231b2046c2984321c57c32942302b"
+      }
+    },
+    "observedResults": {
+      "sourceWebTests": "121 passed, 0 failed",
+      "sourcePythonTests": "366 tests, OK, 2 skipped",
+      "sourceWebBuild": "TypeScript/build command completed successfully per log",
+      "consumerItUnit": "9 passed",
+      "consumerN1Unit": "7 passed",
+      "consumerItTypecheck": "0 errors, 0 warnings, 13 hints",
+      "consumerItBuild": "504 pages built, Complete",
+      "consumerN1Build": "typecheck then Vite build completed"
+    },
+    "executedByThisReview": false,
+    "bindingLimit": "以上为实际读取既有日志的结果；日志本身不将所有当下文件 SHA 绑定到一次重新执行。此复核没有重复运行全套测试。"
+  },
+  "limitations": [
+    {
+      "kind": "local_browser_environment",
+      "evidence": "两个本地浏览器日志均在 launch 阶段以 /usr/lib/chromium/chromium: not found 退出 127；另下载日志为 Chromium 安装失败。未运行到产品断言，不能称为浏览器通过。",
+      "nextRequiredEvidence": "保留原 hosted CI 浏览器门禁，正式产物审计需读取其实际结果与对应 SHA。"
+    },
+    {
+      "kind": "release_state",
+      "evidence": "本报告只证明所列文件的静态审阅和 blob 一致性，不证明正式 full-source rebuild、merge、Pages 或线上验收已完成。"
+    }
+  ],
+  "repositoryWritesPerformed": false
+}
