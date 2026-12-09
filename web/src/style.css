@@ -22,44 +22,46 @@
 .original-definition summary,.example summary{cursor:pointer;font-size:.8rem}
 /* Entry reading hierarchy: meaning, paired examples, then optional context. */
 .detail .definition-toolbar{margin:24px 0 4px;gap:12px}
-.detail .definition-toolbar .section-title{margin:0;font-size:18px;letter-spacing:.02em}
+.detail .definition-toolbar .section-title{margin:0;font-size:20px;letter-spacing:.02em}
 .detail .language-buttons{padding:3px;gap:2px;border:1px solid var(--line);border-radius:9px;background:var(--surface-subtle)}
-.detail .language-buttons button{padding:6px 11px;min-height:34px;border:0;border-radius:6px;background:transparent;font-size:12px;font-weight:550}
+.detail .language-buttons button{padding:6px 11px;min-height:34px;border:0;border-radius:6px;background:transparent;font-size:13px;font-weight:550}
 .detail .language-buttons button[aria-pressed="true"]{background:var(--accent);color:var(--on-accent)}
 .detail .sense{padding:24px 0;min-width:0}
 .detail .sense-heading{display:flex;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap}
-.detail .sense-number{font-size:12px;font-weight:700;color:var(--accent);background:var(--accent-soft);padding:3px 9px;border-radius:5px;white-space:nowrap}
-.detail .sense-pos{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+.detail .sense-number{font-size:13px;font-weight:700;color:var(--accent);background:var(--accent-soft);padding:3px 9px;border-radius:5px;white-space:nowrap}
+.detail .sense-pos{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
 .detail .sense-pos span+span{border-left:1px solid var(--line);padding-left:8px}
 .detail .japanese-definition{margin:0}
 .detail .japanese-definition+.japanese-definition{border-top:1px dashed var(--line);margin-top:20px;padding-top:20px}
-.detail .ja-definition,.detail .chinese-meanings:not(.secondary-meaning) .zh,.detail [data-unassigned-references] .zh,.detail .primary-learning,.detail .sense>[data-original-gloss]{font-size:18px;line-height:1.8;font-weight:620;color:var(--text);margin:0 0 6px}
-.detail .definition-status{display:block;margin:0 0 12px;color:var(--muted);font-size:11px;line-height:1.6}
-.detail .content-label{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:0 0 5px;font-size:12px;line-height:1.6;font-weight:650;color:var(--muted)}
-.detail .content-label>span{font-size:11px;font-weight:400}
+.detail .ja-definition,.detail .chinese-meanings:not(.secondary-meaning) .zh,.detail [data-unassigned-references] .zh,.detail .primary-learning,.detail .sense>[data-original-gloss]{font-size:20px;line-height:1.8;font-weight:620;color:var(--text);margin:0 0 6px}
+.detail .definition-status{display:block;margin:0 0 12px;color:var(--muted);font-size:12px;line-height:1.6}
+.detail .content-label{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:0 0 5px;font-size:13px;line-height:1.6;font-weight:650;color:var(--muted)}
+.detail .content-label>span{font-size:12px;font-weight:400}
 .detail .chinese-meanings{margin:12px 0 18px}
-.detail .chinese-meanings .zh{margin:3px 0;font-size:14px;line-height:1.8;font-weight:400;color:var(--text)}
-.detail .chinese-meanings .zh small{display:block;margin-top:2px;font-size:11px;font-weight:400;line-height:1.6;color:var(--muted)}
+.detail .chinese-meanings .zh{margin:3px 0;font-size:16px;line-height:1.8;font-weight:400;color:var(--text)}
+.detail .chinese-meanings .zh small{display:block;margin-top:2px;font-size:12px;font-weight:400;line-height:1.6;color:var(--muted)}
+.detail [data-unassigned-references] .zh small,.detail .japanese-reference>.source{font-size:12px}
 .detail .sense-examples{margin:18px 0}
 .detail .sense-examples .example{margin:8px 0 0;padding:2px 0 2px 14px;background:transparent;border-left:2px solid var(--example-line);border-radius:0}
 .detail .sense-examples .example+.example{margin-top:14px}
-.detail .sense-examples .example>div{font-size:15px;line-height:1.85;font-weight:400}
-.detail [data-learning-example-translation]{margin:4px 0 0;font-size:14px;line-height:1.75;color:var(--muted)}
-.detail .sense-examples .example>.source{margin:4px 0 0}
+.detail .sense-examples .example>div{font-size:18px;line-height:1.85;font-weight:400}
+.detail [data-learning-example-translation]{margin:4px 0 0;font-size:16px;line-height:1.75;color:var(--muted)}
+.detail .sense-examples .example>small,.detail .sense-examples .reading-disclosure>small{display:block;font-size:16px;line-height:1.75}
+.detail .sense-examples .example>.source{margin:4px 0 0;font-size:12px}
 .detail .japanese-learning{margin:0;padding:0;border:0;background:transparent}
 .detail .reading-disclosure{margin:0;padding:0;border:0;border-radius:0;background:transparent;color:var(--muted)}
-.detail .reading-disclosure>summary{padding:9px 0;font-size:12px;font-weight:500;line-height:1.7;min-height:38px}
+.detail .reading-disclosure>summary{padding:9px 0;font-size:14px;font-weight:500;line-height:1.7;min-height:38px}
 .detail .reading-disclosure>summary:hover{color:var(--accent)}
 .detail .reading-disclosure[open]{padding-bottom:10px}
 .detail .reading-disclosure[open]>summary{color:var(--accent);margin-bottom:4px}
-.detail .reading-disclosure>p,.detail .reading-disclosure>ul{font-size:13px;line-height:1.85;margin:8px 0;color:var(--text)}
+.detail .reading-disclosure>p,.detail .reading-disclosure>ul{font-size:16px;line-height:1.85;margin:8px 0;color:var(--text)}
 .detail .learning-disclosure{border-top:1px solid var(--line)}
-.detail .learning-disclosure>summary{font-size:13px;font-weight:600;color:var(--accent)}
-.detail .learning-disclosure>summary>small{display:inline;margin-left:12px;font-size:11px;font-weight:400;white-space:nowrap}
-.detail .learning-disclosure h4{font-size:12px;font-weight:650;color:var(--muted);margin:14px 0 4px}
+.detail .learning-disclosure>summary{font-size:15px;font-weight:600;color:var(--accent)}
+.detail .learning-disclosure>summary>small{display:inline;margin-left:12px;font-size:12px;font-weight:400;white-space:nowrap}
+.detail .learning-disclosure h4{font-size:13px;font-weight:650;color:var(--muted);margin:14px 0 4px}
 .detail .learning-disclosure ul{padding-left:20px}
-.detail .learning-disclosure .learning-source{border-top:1px solid var(--line);padding-top:10px;margin-top:14px;font-size:11px;color:var(--muted)}
-.detail .definition-source>p{font-size:12px;color:var(--muted)}
+.detail .learning-disclosure .learning-source{border-top:1px solid var(--line);padding-top:10px;margin-top:14px;font-size:12px;color:var(--muted)}
+.detail .definition-source>p{font-size:13px;color:var(--muted)}
 .detail .original-definition{margin:0}
 .detail .core-examples:last-child{margin-bottom:0}
 @media(max-width:760px){
@@ -72,6 +74,5 @@
  .detail .definition-toolbar{flex-direction:column;gap:12px}
  .detail .language-buttons{width:100%}
  .detail .language-buttons button{flex:1}
- .detail .ja-definition,.detail .chinese-meanings:not(.secondary-meaning) .zh,.detail [data-unassigned-references] .zh,.detail .primary-learning,.detail .sense>[data-original-gloss]{font-size:17px}
  .detail .learning-disclosure>summary>small{margin-left:8px}
 }

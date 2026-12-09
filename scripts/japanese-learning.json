@@ -723,7 +723,7 @@
     "id": 1279700,
     "sense": 6,
     "definitionKey": "jmdict_ja_supplement:1279700:6",
-    "definitionHash": "b2d80aab26c31ab8c396d94e3e8e37f7cfd211c4d7e11c2d2aca9037f69f7799",
+    "definitionHash": "3e43ea3f49e5bc3892878440cab1457bcbc78d66ec386cbce9083e13e4a4847d",
     "targetHash": "738cb13c928b1149a2d8f0291682f2ffb5603bd0f7282b5a9c1ee6c244d5ae99",
     "pairs": [
       {
@@ -748,16 +748,21 @@
       }
     ],
     "distinctionZh": "「口実を作る」可直接说明制造借口；本义的「構える」着重为了掩饰或欺骗而作出虚构，与筹划实际行动的义项不同。",
-    "exampleTranslations": [],
+    "exampleTranslations": [
+      {
+        "ja": "役人は不正を隠そうと、言を構えて人々を欺いた。",
+        "zh": "为掩盖不正当行为，官员编造说辞欺骗了众人。"
+      }
+    ],
     "method": "ai_assisted",
     "reviewStatus": "unreviewed",
-    "contentHash": "3ba6b2e4fefd079f38f2efe0e15e199806f8af053dc566de72e58f8a45f10eb4"
+    "contentHash": "0cf522e372ee8234cd34d29adeb5cff7722ec929febe35c95a0eea42e5cd16e5"
   },
   {
     "id": 1279700,
     "sense": 7,
     "definitionKey": "jmdict_ja_supplement:1279700:7",
-    "definitionHash": "e12056bd69dbf7c2ba861beb82e98077daa41e7f68d8aa3820f3b94df47fa7b0",
+    "definitionHash": "524bdb5fef0de3af2df8487bd120a0c47f2b5846a96e429c0351c0124a9fc886",
     "targetHash": "9b10776f85b94f9fce16f91f3048b75daba9b15367d28746b52b50fa38ab723f",
     "pairs": [
       {
@@ -770,7 +775,7 @@
       }
     ],
     "explanationZh": "为实现某种目的而筹划手段、预谋行动，语境中可带阴谋意味。",
-    "usageZh": "通用的筹划义有较强的文章色彩，不宜用它替换所有中性的「計画する」。固定表达「事を構える」特指打算挑起争端；「謀計を構える」只作为历史文章用法展示。",
+    "usageZh": "通用的筹划义有较强的文章色彩，不宜用它替换所有中性的「計画する」。固定表达「事を構える」特指打算挑起争端；「謀計を構える」只作为历史文章用法展示。本例为历史叙述语境的原创句，不作现代日常“制定计划”的通用说法。",
     "collocations": [
       {
         "ja": "事を構える",
@@ -782,10 +787,15 @@
       }
     ],
     "distinctionZh": "「計画する」可以中性地说明制定安排；本义的「構える」接近筹划、预谋。其中「事を構える」已有挑起争端的固定含义，不能仅按“制定计划”来翻译。",
-    "exampleTranslations": [],
+    "exampleTranslations": [
+      {
+        "ja": "家臣たちは主君を追い落とそうと、ひそかに謀計を構えた。",
+        "zh": "家臣们暗中策划阴谋，企图扳倒主君。"
+      }
+    ],
     "method": "ai_assisted",
     "reviewStatus": "unreviewed",
-    "contentHash": "2c5a3b20c65c97cba1ea11dd94c59d17e4a10c2b995132b6b426272c8a2cf169"
+    "contentHash": "04f5b75a4ec9e800277c46e11a02ec84f916e7e67c7b9ecb1d3905f2a3381339"
   },
   {
     "id": 1281720,

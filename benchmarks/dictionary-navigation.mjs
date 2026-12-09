@@ -175,6 +175,16 @@ try{
   await learningPage.setViewportSize({width,height:900});
   await themeControl.selectOption(theme);
   await learningPage.waitForFunction(value=>document.documentElement.dataset.theme===value,theme);
+  const firstUsage=learningPage.locator('[data-sense-id="1"] [data-learning-usage]');
+  await firstUsage.locator('summary').first().click();
+  const expandedLearning=await firstUsage.evaluate(node=>({
+   bodySizes:[...node.querySelectorAll('p:not(.learning-source),li')].map(item=>parseFloat(getComputedStyle(item).fontSize)),
+   documentWidth:document.documentElement.scrollWidth,
+  }));
+  assert.ok(expandedLearning.bodySizes.length>0);
+  assert.ok(expandedLearning.bodySizes.every(size=>size>=16),`${name}: expanded explanations, usage and collocations must stay readable`);
+  assert.ok(expandedLearning.documentWidth<=width+1,`${name}: expanded learning content must not overflow horizontally`);
+  await firstUsage.locator('summary').first().click();
   const cropHeight=await learningPage.evaluate(()=>{
    const title=document.querySelector('.detail .definition-toolbar').getBoundingClientRect();
    const sense=document.querySelector('.sense[data-sense-id="1"]').getBoundingClientRect();
@@ -193,17 +203,20 @@ try{
    const left=Math.max(0,Math.floor(box.left)),top=Math.max(0,Math.floor(title.top-12));
    return {viewport:{width:innerWidth,height:innerHeight},documentWidth:document.documentElement.scrollWidth,
     detailWidth:detail.clientWidth,detailScrollWidth:detail.scrollWidth,firstSenseBottom:senseBox.bottom,colorScheme:getComputedStyle(document.documentElement).colorScheme,
-    meaning:typography('.ja-definition'),translation:typography('[data-learning-example-translation]'),
+    meaning:typography('.ja-definition'),example:typography('.sense-examples .example>div'),translation:typography('[data-learning-example-translation]'),
     clip:{x:left,y:top,width:Math.min(innerWidth-left,Math.ceil(box.right)-left),height:Math.min(innerHeight-top,Math.ceil(senseBox.bottom+12)-top)}};
   });
   assert.ok(visual.documentWidth<=width+1,`${name}: document must not overflow horizontally`);
   assert.ok(visual.detailScrollWidth<=visual.detailWidth+1,`${name}: detail content must not overflow horizontally`);
+  assert.ok(visual.meaning.size>=20,`${name}: main meaning must retain its larger reading size on mobile and desktop`);
+  assert.ok(visual.example.size>=18,`${name}: Japanese examples must retain their larger reading size`);
+  assert.ok(visual.translation.size>=16,`${name}: translations must retain their larger reading size`);
   assert.ok(visual.meaning.size>visual.translation.size,`${name}: main meaning must be larger than the example translation`);
   assert.ok(visual.meaning.weight>visual.translation.weight,`${name}: main meaning must be heavier than the example translation`);
   assert.ok(visual.firstSenseBottom<=visual.viewport.height,`${name}: the crop must include the complete first sense`);
   if(theme==='dark')assert.ok(visual.colorScheme.includes('dark'));
   await learningPage.screenshot({path:resolve(dirname(output),name),clip:visual.clip});
-  learningVisuals.push({screenshot:name,theme,...visual});
+  learningVisuals.push({screenshot:name,theme,...visual,expandedLearning});
  }
  try{
   await captureLearningView('learning-desktop-light.png',1200,'light');
