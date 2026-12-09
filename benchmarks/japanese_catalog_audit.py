@@ -8,6 +8,7 @@ without calling production matching, projection or editorial helpers.
 
 import hashlib
 import json
+import math
 import re
 import unicodedata
 from collections import Counter, defaultdict
@@ -25,6 +26,7 @@ CAPABILITIES = (
     'japaneseDefinitionCount', 'japaneseCandidateCount',
     'japaneseSupplementCount', 'japaneseReviewedCount',
 )
+SURROGATE_ESCAPE = re.compile(r'\\u[dD][89a-fA-F][0-9a-fA-F]{2}')
 PROJECT_CREDIT = {
     'id': 'jmdict_ja_supplement', 'name': 'Project-authored Japanese explanations',
     'version': '1', 'url': 'https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database',
@@ -56,7 +58,37 @@ def same(left, right):
 
 def read(path):
     require(path.is_file() and not path.is_symlink(), f'invalid audit input file: {path}')
-    return json.loads(path.read_text(encoding='utf-8'))
+    raw = path.read_text(encoding='utf-8')
+    value = json.loads(raw, parse_constant=_nonfinite, parse_float=_finite_float)
+    # UTF-8 decoding already rejects raw surrogate bytes. Only JSON escapes
+    # can introduce them, including in an otherwise unused target projection.
+    # Avoid walking every valid tree when no such escape can be present.
+    if SURROGATE_ESCAPE.search(raw):
+        _validate_utf8_strings(value)
+    return value
+
+
+def _validate_utf8_strings(value):
+    pending = [value]
+    while pending:
+        item = pending.pop()
+        if isinstance(item, str):
+            item.encode('utf-8')
+        elif isinstance(item, dict):
+            pending.extend(item.keys())
+            pending.extend(item.values())
+        elif isinstance(item, list):
+            pending.extend(item)
+
+
+def _nonfinite(value):
+    raise ValueError(f'non-finite JSON number in Japanese audit input: {value}')
+
+
+def _finite_float(value):
+    parsed = float(value)
+    require(math.isfinite(parsed), 'non-finite JSON number in Japanese audit input')
+    return parsed
 
 
 def _file_proof(path):
@@ -111,14 +143,18 @@ def _classes(tags):
 
 def _contexts(entry):
     actual = _pairs(entry['pairs'])
+    fixed = {'id': entry['id'], 'forms': entry['forms'], 'readings': entry['readings'],
+             'pairs': _pair_json(actual)}
     contexts = {}
-    inherited = []
+    inherited, classes = [], set()
+    scopes = {(frozenset(), frozenset()): actual}
     for sense in entry['senses']:
         number = sense['id']
         require(type(number) is int and number > 0 and number not in contexts,
                 'Japanese audit target sense identity is invalid')
         if sense.get('pos'):
             inherited = sense['pos']
+            classes = _classes(inherited)
         restrictions = sense.get('restrictions', [])
         require(isinstance(restrictions, list) and all(
             isinstance(item, dict) and set(item) == {'type', 'value'}
@@ -126,11 +162,12 @@ def _contexts(entry):
             and item['value'] for item in restrictions), 'Japanese audit target restrictions are invalid')
         forms = {item['value'] for item in restrictions if item['type'] == 'stagk'}
         readings = {item['value'] for item in restrictions if item['type'] == 'stagr'}
-        allowed = {(form, reading) for form, reading in actual
-                   if (not forms or form in forms) and (not readings or reading in readings)}
+        scope = (frozenset(forms), frozenset(readings))
+        if scope not in scopes:
+            scopes[scope] = {(form, reading) for form, reading in actual
+                            if (not forms or form in forms) and (not readings or reading in readings)}
         projection = {
-            'id': entry['id'], 'forms': entry['forms'], 'readings': entry['readings'],
-            'pairs': _pair_json(actual),
+            **fixed,
             'sense': {'id': number,
                       'glosses': [{'lang': gloss['lang'], 'text': gloss['text'],
                                    'kind': gloss.get('kind')} for gloss in sense['glosses']],
@@ -138,11 +175,22 @@ def _contexts(entry):
                       'notes': sense.get('notes', [])},
         }
         contexts[number] = {
-            'pairs': allowed, 'pos': _classes(inherited), 'hash': digest(projection),
+            'pairs': scopes[scope], 'pos': classes, 'projection': projection,
             'english': {whole_gloss(gloss['text']) for gloss in sense['glosses']
                         if gloss['lang'] == 'eng' and gloss['text'].strip()},
         }
     return actual, contexts
+
+
+def _target_hash(context):
+    # Scope and projection fields are still reconstructed for every core sense.
+    # Only candidates/editorial alignments use the fingerprint. Keep their exact
+    # independent digest once per sense within this audit, never across runs.
+    # read() rejects non-finite numbers and invalid UTF-8 strings even in
+    # projections that are never hashed.
+    if 'hash' not in context:
+        context['hash'] = digest(context['projection'])
+    return context['hash']
 
 
 def _source_catalog(records):
@@ -189,7 +237,7 @@ def _expected_references(actual_pairs, contexts, sources, source_index):
             shared = english & context['english']
             if shared and scope <= context['pairs']:
                 candidates.append({'sense': number, 'sharedGlosses': sorted(shared),
-                                   'targetHash': context['hash']})
+                                   'targetHash': _target_hash(context)})
         if candidates:
             row.update(status='candidate', method='english_gloss_overlap', candidates=candidates)
         expected[key] = row
@@ -250,7 +298,7 @@ def _editorial_registry():
 def _authorize_editorial(expected, edits, contexts, sources):
     for edit in edits:
         context = contexts.get(edit['sense'])
-        require(context is not None and edit['targetHash'] == context['hash'],
+        require(context is not None and edit['targetHash'] == _target_hash(context),
                 'Japanese editorial registry target fingerprint changed')
         require(context['pairs'], 'Japanese editorial target has no permitted pair')
         if 'key' in edit:

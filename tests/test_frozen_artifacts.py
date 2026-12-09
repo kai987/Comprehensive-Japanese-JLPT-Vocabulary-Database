@@ -1,4 +1,5 @@
 import hashlib
+import copy
 from pathlib import Path
 import tempfile
 import unittest
@@ -94,6 +95,43 @@ class FrozenArtifactsTests(unittest.TestCase):
         self.assertLess(len(summary.encode()), 4096)
         report['export_cache_scenarios']['corrupt'] = {'phase_seconds': {}}
         self.assertIn('incomplete — inspect evidence', render(report))
+
+    def test_summary_separates_nine_build_phase_totals_from_validation_wall_time(self):
+        baseline = {'phase_seconds': {'cold_build_total': 12, 'seal': 3},
+                    'subprocess_wall_seconds': 20,
+                    'audit_seconds': {'source_verification': 0.5, 'db_master_integrity_fingerprint': 1}}
+        candidate = {'phase_seconds': {'cold_build_total': 10, 'seal': 2},
+                     'subprocess_wall_seconds': 30,
+                     'audit_seconds': {'source_verification': 0.5, 'db_master_integrity_fingerprint': 1,
+                                       'japanese_catalog': 4, 'japanese_learning': 2,
+                                       'pitch_accent': 3, 'catalog_cache_checks': 1.5},
+                     'exact_evidence_matches_uncached': True}
+        report = {'equivalent': True, 'runs': {'baseline': baseline, 'candidate': candidate},
+                  'layer_cache_scenarios': {name: candidate for name in ('seed', 'warm', 'partial')},
+                  'export_cache_scenarios': {name: candidate for name in ('seed', 'warm', 'missing', 'corrupt')}}
+        original = copy.deepcopy(report)
+        summary = render(report)
+        self.assertIn('| cold_build_total (s) | Wall incl. verification (s) | Audits (s) |', summary)
+        self.assertIn('| baseline | 12 | 20 | 1.5 |', summary)
+        self.assertIn('| candidate | 10 | 30 | 12.0 |', summary)
+        self.assertIn('| **All 9 builds** | **92** | **260** | **97.5** |', summary)
+        self.assertIn('| Master DB integrity + fingerprint | 9 | 9 |', summary)
+        self.assertIn('| Japanese catalog | 32 | 8 |', summary)
+        self.assertIn('| Japanese learning examples | 16 | 8 |', summary)
+        self.assertIn('| Pitch accent | 24 | 8 |', summary)
+        self.assertIn('| Repeated catalog checks (3 per candidate run) | 12.0 | 8 |', summary)
+        self.assertEqual(report, original)
+
+    def test_summary_keeps_missing_old_timings_unknown_instead_of_zero_or_partial_totals(self):
+        report = {'equivalent': True, 'runs': {
+            'baseline': {'phase_seconds': {'cold_build_total': 12, 'seal': 3}},
+            'candidate': {'phase_seconds': {'cold_build_total': 10, 'seal': 2},
+                          'subprocess_wall_seconds': 30, 'audit_seconds': {'paged_catalog': 3}}}}
+        summary = render(report)
+        self.assertIn('| baseline | 12 | — | — | — | 3 |', summary)
+        self.assertIn('| **All 2 builds** | **22** | **—** | **—** |', summary)
+        self.assertIn('| Paging | 3 | 1 |', summary)
+        self.assertIn('Older reports without these measurements show —', summary)
 
 
 if __name__ == '__main__':

@@ -1,9 +1,15 @@
 """Additional paging must not hide changes to existing public data."""
 import copy
+import hashlib
 import importlib.util
+import json
 from pathlib import Path
+import sqlite3
+import subprocess
 import sys
+import tempfile
 import unittest
+from unittest.mock import patch
 
 BENCHMARKS = Path(__file__).resolve().parents[1] / 'benchmarks'
 sys.path.insert(0, str(BENCHMARKS))
@@ -55,6 +61,136 @@ class BuildComparisonTests(unittest.TestCase):
                 new['public_files'][path] = {'bytes': 12, 'sha256': 'unregistered'}
                 left, right, _ = comparison.comparison_pair(old, new)
                 self.assertNotEqual(left, right)
+
+
+class BuildFingerprintTests(unittest.TestCase):
+    def setUp(self):
+        self.db = sqlite3.connect(':memory:')
+        self.addCleanup(self.db.close)
+        self.db.execute('CREATE TABLE mixed (id INTEGER PRIMARY KEY, nullable, integer_value INTEGER, real_value REAL, text_value TEXT)')
+        self.db.execute('CREATE TABLE empty_table (value TEXT)')
+        self.db.executemany('INSERT INTO mixed VALUES (?,?,?,?,?)', [
+            (3, None, 2**63 - 1, 1.25, '日本語・中文😀'),
+            (1, 'present', -(2**63), -1e-200, 'quote" slash\\ newline\n tab\t NUL\x00'),
+            (2, None, 0, 1e200, 'e\u0301 / \u2028 \u2029'),
+        ])
+
+    def legacy_fingerprint(self):
+        schema = [list(row) for row in self.db.execute(
+            'SELECT type,name,tbl_name,sql FROM sqlite_master WHERE sql IS NOT NULL ORDER BY type,name')]
+        tables = {}
+        for (name,) in self.db.execute("SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%' ORDER BY name"):
+            rows = list(self.db.execute('SELECT * FROM "' + name + '" ORDER BY rowid'))
+            raw = b''.join(json.dumps(list(row), ensure_ascii=False, separators=(',', ':')).encode('utf-8') + b'\n'
+                           for row in rows)
+            tables[name] = {'rows': len(rows), 'sha256': hashlib.sha256(raw).hexdigest()}
+        return {'schema_sha256': hashlib.sha256(json.dumps(schema, ensure_ascii=False, separators=(',', ':')).encode('utf-8')).hexdigest(),
+                'tables': tables}
+
+    def test_encoder_reuse_preserves_full_mixed_sqlite_fingerprint(self):
+        expected = self.legacy_fingerprint()
+        self.assertEqual(comparison.validate_db(self.db), expected)
+        self.db.row_factory = sqlite3.Row
+        self.assertEqual(comparison.validate_db(self.db), expected)
+        self.db.row_factory = None
+        before = comparison.fingerprint(self.db)
+        self.db.execute('UPDATE mixed SET text_value=? WHERE id=3', ('日本語・中文😃',))
+        changed = comparison.fingerprint(self.db)
+        self.assertEqual(changed['schema_sha256'], before['schema_sha256'])
+        self.assertEqual(changed['tables']['mixed']['rows'], before['tables']['mixed']['rows'])
+        self.assertNotEqual(changed['tables']['mixed']['sha256'], before['tables']['mixed']['sha256'])
+        self.assertEqual(changed, self.legacy_fingerprint())
+        self.db.execute('CREATE INDEX mixed_text ON mixed(text_value)')
+        self.assertNotEqual(comparison.fingerprint(self.db)['schema_sha256'], changed['schema_sha256'])
+
+    def test_unsupported_blob_and_broken_foreign_key_still_fail(self):
+        self.db.execute('UPDATE mixed SET nullable=? WHERE id=1', (b'not-json',))
+        with self.assertRaises(TypeError):
+            self.legacy_fingerprint()
+        with self.assertRaises(TypeError):
+            comparison.validate_db(self.db)
+        self.db.execute('UPDATE mixed SET nullable=NULL WHERE id=1')
+        self.db.execute('CREATE TABLE child (parent_id INTEGER REFERENCES mixed(id))')
+        self.db.execute('INSERT INTO child VALUES (999)')
+        with self.assertRaisesRegex(ValueError, 'database integrity failed'):
+            comparison.validate_db(self.db)
+
+
+class BuildTimingTests(unittest.TestCase):
+    def test_audit_timing_accumulates_without_swallowing_failures(self):
+        seconds = {}
+        with patch.object(comparison.time, 'perf_counter', side_effect=[1.0, 3.25, 8.0, 8.5]):
+            with comparison.audit_timing(seconds, 'stage'):
+                pass
+            with comparison.audit_timing(seconds, 'stage'):
+                pass
+        self.assertEqual(seconds, {'stage': 2.75})
+        failure = ValueError('independent audit failed')
+        with patch.object(comparison.time, 'perf_counter', return_value=10):
+            with self.assertRaises(ValueError) as raised:
+                with comparison.audit_timing(seconds, 'failed_stage'):
+                    raise failure
+        self.assertIs(raised.exception, failure)
+        self.assertEqual(seconds, {'stage': 2.75})
+
+    def test_invoke_records_subprocess_wall_outside_evidence_and_retains_public(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            work = root / 'candidate'
+            retained = root / 'retained' / 'public'
+            original = {'phase_seconds': {'cold_build_total': 2},
+                        'audit_seconds': {'paged_catalog': 1.5},
+                        'evidence': {'proof': {'sha256': 'exact-original-proof'}}}
+
+            def run(args, *, check):
+                self.assertIs(check, True)
+                self.assertEqual(args[2], '--single')
+                self.assertEqual(args[3:8], [str(root), str(root / 'source'), str(root / 'tomoshi'), str(work), 'producer'])
+                self.assertEqual(args[-3:], ['-', '-', '-'])
+                (work / 'public').mkdir(parents=True)
+                (work / 'public' / 'data.json').write_text('{"published":true}')
+                work.with_suffix('.result.json').write_text(json.dumps(original))
+
+            with patch.object(comparison.subprocess, 'run', side_effect=run) as child, \
+                    patch.object(comparison.time, 'perf_counter', side_effect=[10.0, 15.375]):
+                result = comparison.invoke(root, root / 'source', root / 'tomoshi', work, 'producer',
+                                           retain_public=retained, frozen_lock=root / 'lock.json')
+            child.assert_called_once()
+            self.assertEqual(result, {**original, 'subprocess_wall_seconds': 5.375})
+            self.assertEqual(comparison.evidence_digest(result['evidence']), comparison.evidence_digest(original['evidence']))
+            self.assertEqual((retained / 'data.json').read_text(), '{"published":true}')
+            self.assertFalse(work.exists())
+            self.assertFalse(work.with_suffix('.result.json').exists())
+
+    def test_invoke_propagates_failed_child_without_consuming_stale_success(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            work = root / 'failed'
+            work.mkdir()
+            output = work.with_suffix('.result.json')
+            output.write_text('{"evidence":{"stale":true}}')
+            failure = subprocess.CalledProcessError(7, ['child'])
+            with patch.object(comparison.subprocess, 'run', side_effect=failure), \
+                    patch.object(comparison.time, 'perf_counter', return_value=10):
+                with self.assertRaises(subprocess.CalledProcessError) as raised:
+                    comparison.invoke(root, root, root, work, 'producer', frozen_lock=root / 'lock.json')
+            self.assertIs(raised.exception, failure)
+            self.assertTrue(work.is_dir())
+            self.assertEqual(output.read_text(), '{"evidence":{"stale":true}}')
+
+    def test_completed_log_keeps_original_phase_only_format(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            output = root / 'result.json'
+            result = {'phase_seconds': {'cold_build_total': 2.25},
+                      'audit_seconds': {'paged_catalog': 1}, 'evidence': {'original': True}}
+            args = ['benchmark', '--single', 'repo', 'source', 'tomoshi', 'work', 'producer', str(output),
+                    comparison.CURRENT, 'lock.json']
+            with patch.object(sys, 'argv', args), patch.object(comparison, 'single', return_value=result), \
+                    patch('builtins.print') as completed:
+                comparison.main()
+            completed.assert_called_once_with('Completed', 'repo', json.dumps(result['phase_seconds']), flush=True)
+            self.assertEqual(json.loads(output.read_text()), result)
 
 
 if __name__ == '__main__':

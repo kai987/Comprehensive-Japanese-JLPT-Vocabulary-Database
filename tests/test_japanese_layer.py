@@ -255,6 +255,48 @@ class JapaneseLayerIntegrationTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'fingerprint'):
             ja.validate_layer(self.root, self.manifest)
 
+    def test_scope_reuse_is_local_to_one_pass_and_does_not_mutate_entries(self):
+        before = deepcopy(self.entry)
+        targets = {1: self.entry}
+        ja.validate_layer(self.root, self.manifest, targets)
+        self.assertEqual(self.entry, before)
+        # Reuse the exact object and ID after changing its inherited POS.
+        # A process-level cache keyed by identity would wrongly accept this.
+        self.entry['senses'][0]['pos'] = ['v1']
+        with self.assertRaisesRegex(ValueError, 'fingerprint'):
+            ja.validate_layer(self.root, self.manifest, targets)
+
+    def test_shared_scope_still_checks_each_later_definition(self):
+        path = self.root / 'japanese/entries/1.json'
+        rows = json.loads(path.read_text())
+        candidate = next(row for row in rows[0]['definitions'] if row['status'] == 'candidate')
+        second = deepcopy(candidate)
+        second['sourceEntry'] = 'zzz-second-source'
+        second['key'] = f"{second['source']}:{second['sourceEntry']}:{second['sourceSense']}"
+        rows[0]['definitions'].append(second)
+        rows[0]['definitions'].sort(key=lambda row: row['key'])
+        index_path = self.root / ja.INDEX
+        index = json.loads(index_path.read_text())
+        index[1][2] += 1
+        index_path.write_text(json.dumps(index), encoding='utf-8')
+        manifest = {**self.manifest, 'japaneseDefinitionCount': 3, 'japaneseCandidateCount': 2}
+        path.write_text(json.dumps(rows), encoding='utf-8')
+        self.assertEqual(ja.validate_layer(self.root, manifest)['candidate'], 2)
+        for change in (lambda row: row['candidates'][0].update(targetHash='0' * 64),
+                       lambda row: row['candidates'][0].update(sharedGlosses=['invented']),
+                       lambda row: row.update(pairs=[{'form': '甲', 'reading': 'おつ'}])):
+            changed = deepcopy(rows)
+            change(changed[0]['definitions'][-1])
+            path.write_text(json.dumps(changed), encoding='utf-8')
+            with self.assertRaises(ValueError):
+                ja.validate_layer(self.root, manifest)
+
+    def test_unused_sense_restrictions_are_still_validated(self):
+        changed = deepcopy(self.entry)
+        changed['senses'].append(sense(3, 'unmatched', restrictions=[{'type': 'invalid', 'value': '甲'}]))
+        with self.assertRaisesRegex(ValueError, 'restrictions'):
+            ja.validate_layer(self.root, self.manifest, {1: changed})
+
     def test_review_queue_does_not_count_candidates_as_aligned(self):
         report = review.queue(self.catalog, kind='all')
         self.assertEqual(report['counts']['candidateDefinitions'], 1)

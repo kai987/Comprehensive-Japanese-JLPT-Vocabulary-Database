@@ -386,7 +386,42 @@ def write_layer(master_sqlite, root, source_dir, *, editorial_path=DATA):
             'japaneseReviewedCount': counts['reviewed']}
 
 
+class _DefinitionContext:
+    """Reuse one immutable entry's scope only within a validation call.
+
+    Every new layer pass constructs fresh contexts. Nothing is cached by entry
+    ID or filename, so changed source data cannot reuse a previous validation.
+    """
+
+    def __init__(self, entry):
+        self.entry = entry
+        self.known_pairs = {(p['form'], p['reading']) for p in entry['pairs']}
+        self.senses = {sense['id']: sense for sense in entry['senses']}
+        self.allowed_pairs = {}
+        self.any_sense_pairs = set()
+        for sense in entry['senses']:
+            allowed = sense_pairs(entry, sense)
+            self.allowed_pairs[sense['id']] = allowed
+            self.any_sense_pairs.update(allowed)
+        self.hashes = {}
+        self.glosses = {}
+
+    def target_hash(self, number):
+        if number not in self.hashes:
+            self.hashes[number] = source_hash(self.entry, self.senses[number])
+        return self.hashes[number]
+
+    def english(self, number):
+        if number not in self.glosses:
+            self.glosses[number] = english_glosses(self.senses[number])
+        return self.glosses[number]
+
+
 def validate_definition(row, entry, credit_ids=SOURCE_IDS):
+    return _validate_definition(row, entry, credit_ids)
+
+
+def _validate_definition(row, entry, credit_ids, context=None):
     require(isinstance(row, dict) and BASE_FIELDS <= row.keys(), 'missing Japanese definition fields')
     status, review = row['status'], row['reviewStatus']
     require(status in {'reference', 'candidate', 'supplement', 'reviewed'}
@@ -402,10 +437,14 @@ def validate_definition(row, entry, credit_ids=SOURCE_IDS):
             'invalid Japanese definition key')
     require(isinstance(row['examples'], list) and all(nonempty(t) for t in row['examples']), 'invalid Japanese examples')
     actual = set(pairs(row['pairs']))
-    known = {(p['form'], p['reading']) for p in entry['pairs']}
+    if context is not None:
+        require(context.entry is entry, 'Japanese validation context belongs to another entry')
+    known = context.known_pairs if context is not None else {(p['form'], p['reading']) for p in entry['pairs']}
     require(actual <= known, 'Japanese definition pair is not an actual master pair')
-    senses = {s['id']: s for s in entry['senses']}
-    require(actual <= set().union(*(sense_pairs(entry, s) for s in entry['senses'])),
+    if context is None:
+        context = _DefinitionContext(entry)
+    senses = context.senses
+    require(actual <= context.any_sense_pairs,
             'Japanese source pairs excluded by every target sense')
     review_evidence(row)
     if status in {'reference', 'candidate'}:
@@ -415,8 +454,8 @@ def validate_definition(row, entry, credit_ids=SOURCE_IDS):
     else:
         no = row['sense']
         require(positive(no) and no in senses and fingerprint(row['targetHash'])
-                and row['targetHash'] == source_hash(entry, senses[no]), 'Japanese target fingerprint changed or sense missing')
-        require(actual <= sense_pairs(entry, senses[no]), 'Japanese target pair violates restrictions')
+                and row['targetHash'] == context.target_hash(no), 'Japanese target fingerprint changed or sense missing')
+        require(actual <= context.allowed_pairs[no], 'Japanese target pair violates restrictions')
         if status == 'supplement':
             require(row['source'] == 'jmdict_ja_supplement' and row['method'] in {'ai_assisted', 'human'}
                     and row['sourceEntry'] == str(entry['id']) and row['sourceSense'] == str(no), 'invalid Japanese supplement provenance')
@@ -435,11 +474,11 @@ def validate_definition(row, entry, credit_ids=SOURCE_IDS):
             no, shared = candidate['sense'], candidate['sharedGlosses']
             require(positive(no) and no > previous and no in senses, 'invalid or duplicate Japanese candidate target')
             require(isinstance(shared, list) and bool(shared) and all(nonempty(t) and normalize_gloss(t) == t for t in shared)
-                    and shared == sorted(set(shared)) and set(shared) <= english_glosses(senses[no]),
+                    and shared == sorted(set(shared)) and set(shared) <= context.english(no),
                     'invalid Japanese whole-gloss evidence')
-            require(fingerprint(candidate['targetHash']) and candidate['targetHash'] == source_hash(entry, senses[no]),
+            require(fingerprint(candidate['targetHash']) and candidate['targetHash'] == context.target_hash(no),
                     'Japanese candidate target fingerprint changed')
-            require(actual <= sense_pairs(entry, senses[no]), 'Japanese candidate pairs violate restrictions')
+            require(actual <= context.allowed_pairs[no], 'Japanese candidate pairs violate restrictions')
             previous = no
 
 
@@ -485,9 +524,10 @@ def validate_layer(root, manifest, entries=None):
             require(positive(eid) and eid > last and eid % BUCKET_COUNT == bucket and eid in targets,
                     'Japanese entry target missing, unsorted or in wrong bucket')
             require(isinstance(values, list) and bool(values), 'Japanese definitions must be nonempty')
+            context = _DefinitionContext(targets[eid])
             previous = ''
             for value in values:
-                validate_definition(value, targets[eid], credit_ids)
+                _validate_definition(value, targets[eid], credit_ids, context)
                 require(value['key'] > previous, 'duplicate or unsorted Japanese definition key')
                 previous = value['key']
                 counts['candidate'] += value['status'] == 'candidate'
