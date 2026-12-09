@@ -12,11 +12,18 @@ async function open(id,word){
  await page.goto(root+'?entry='+id,{waitUntil:'domcontentloaded'});
  await page.locator('.entryhead h2').waitFor({timeout:60000});
  assert.equal(await page.locator('.entryhead h2').innerText(),word);
+ // Compare equivalent primary Chinese meanings. Japanese mode intentionally
+ // gives the Chinese reference less emphasis when an assigned Japanese exists.
+ await page.getByRole('button',{name:'中文',exact:true}).click();
 }
 try{
  await open(1575660,'愛想');
  const old=page.locator('.sense[data-sense-id="1"] .zh').first();await old.waitFor();
  const font=await old.evaluate(e=>({fontSize:getComputedStyle(e).fontSize,fontWeight:getComputedStyle(e).fontWeight,color:getComputedStyle(e).color}));
+ await page.setViewportSize({width:390,height:844});
+ const mobileFont=await old.evaluate(e=>({fontSize:getComputedStyle(e).fontSize,fontWeight:getComputedStyle(e).fontWeight,color:getComputedStyle(e).color}));
+ const primaryFonts=new Map([[1400,font],[390,mobileFont]]);
+ await page.setViewportSize({width:1400,height:1050});
  await page.screenshot({path:resolve(out,'aligned-desktop.png'),fullPage:true});
  await open(1400800,'相');
  const refs=page.locator('[data-chinese-reference]');await refs.first().waitFor();
@@ -73,7 +80,7 @@ try{
    const row=page.locator(`.sense[data-sense-id="${sense}"] [data-chinese-candidate][data-candidate-method="${method}"]`);
    await row.waitFor();assert.equal(await row.count(),1);
    const text=await row.innerText();assert.ok(text.includes(meaning));assert.ok(text.includes(label));
-   assert.deepEqual(await row.evaluate(e=>({fontSize:getComputedStyle(e).fontSize,fontWeight:getComputedStyle(e).fontWeight,color:getComputedStyle(e).color})),font);
+   assert.deepEqual(await row.evaluate(e=>({fontSize:getComputedStyle(e).fontSize,fontWeight:getComputedStyle(e).fontWeight,color:getComputedStyle(e).color})),primaryFonts.get(page.viewportSize().width));
    assert.ok(await row.evaluate(e=>Boolean(e.compareDocumentPosition(e.closest('.sense').querySelector('[data-original-gloss]'))&Node.DOCUMENT_POSITION_FOLLOWING)));
    return row;
   }

@@ -23,12 +23,12 @@ for(const [status,count] of [['reference',14],['candidate',13]])for(let i=1;i<=c
  ...(status==='candidate'?{candidates:[{sense:2}]}:{})});
 entries.set(3,readability);
 const learning=await learningFixtureEntry(4),learningFailure=await learningFixtureEntry(5);
-entries.set(4,learning.enriched);
+entries.set(4,{...learning.enriched,translations:[{master_sense:2,glosses:[{text:' \t '}],review_status:'source_unreviewed'}]});
 entries.set(5,{...learningFailure.enriched,japaneseLearningNotes:learningFailure.notes.map((note,i)=>i?note:{...note,explanationZh:'Tampered synthetic learning text'})});
 const hit=id=>({id,form:entries.get(id).forms[0],reading:entries.get(id).readings[0]});
 const meta={mode:'local',snapshot,version,created:'2026-12-08',entries:5,sources:['dictionary','levels'],credits:{},license:'fixture',kanaIndex:true,posIndex:true,levelCount:2};
 const fingerprint=entry=>createHash('sha256').update(JSON.stringify({id:entry.id,forms:entry.forms,readings:entry.readings,pairs:entry.pairs,senses:entry.senses})).digest('hex');
-const browser=await chromium.launch({headless:true,...(process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH?{executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH}:{})}),errors=[],checks={};
+const browser=await chromium.launch({headless:true,...(process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH?{executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH}:{})}),errors=[],checks={},learningVisuals=[];
 let context;
 try{
  context=await browser.newContext({viewport:{width:1200,height:900}});
@@ -120,22 +120,99 @@ try{
  assert.equal(await learningPage.locator('[data-japanese-definition]').count(),2);
  assert.equal(await learningPage.locator('[data-learning-example-translation]').count(),3,'all parent examples have exactly one learning translation');
  assert.equal(await learningPage.locator('[data-sense-id="1"] > .example [data-learning-example-translation]').count(),0,'an independent core example must not receive the parent supplement translation');
- assert.ok((await learningPage.locator('[data-japanese-learning]').first().innerText()).includes('项目原创学习补充 · AI辅助 · 未审校'));
+ const independentExample=learningPage.locator('[data-sense-id="1"] .example').filter({hasText:learning.entry.examples[0].en});
+ assert.equal(await independentExample.count(),1,'the separate core example must retain its own source container');
+ assert.equal(await independentExample.locator('[data-learning-example-translation]').count(),0,'equal Japanese text must not attach a supplement translation to a core example');
  const learningRequestCount=learningRequests.length;
- await learningPage.locator('[data-learning-usage] summary').first().click();
- assert.ok((await learningPage.locator('[data-learning-usage]').first().innerText()).includes(learning.notes[0].usageZh));
+ for(const note of learning.notes){
+  const parent=learningPage.locator(`[data-definition-key="${note.definitionKey}"]`),shown=parent.locator('[data-japanese-learning]');
+  assert.equal(await shown.count(),1,'each learning note stays within its exact parent definition');
+  assert.deepEqual(await parent.locator('[data-learning-example-translation]').allTextContents(),note.exampleTranslations.map(example=>example.zh));
+  const usage=shown.locator('[data-learning-usage]'),summary=usage.locator('summary').first(),explanation=shown.locator('[data-learning-explanation]');
+  assert.equal(await usage.getAttribute('open'),null,'learning details start collapsed');
+  assert.equal(await summary.isVisible(),true);
+  assert.ok((await summary.innerText()).includes('学习解读与用法'));
+  assert.ok((await summary.innerText()).includes('AI辅助 · 未审校'),'AI status remains visible before opening learning details');
+  assert.equal(await explanation.isVisible(),false,'Japanese priority keeps the secondary learning explanation folded');
+  await summary.focus();
+  assert.equal(await summary.evaluate(node=>node===document.activeElement),true);
+  await summary.press('Enter');
+  assert.notEqual(await usage.getAttribute('open'),null,'Enter expands the focused learning disclosure');
+  assert.equal(await explanation.isVisible(),true);assert.equal(await explanation.innerText(),note.explanationZh);
+  const expanded=await usage.innerText();
+  assert.ok(expanded.includes('项目原创学习补充 · AI辅助 · 未审校'));
+  assert.ok(expanded.includes(note.usageZh));assert.ok(expanded.includes(note.distinctionZh));
+  for(const pair of note.collocations){assert.ok(expanded.includes(pair.ja));assert.ok(expanded.includes(pair.zh))}
+  assert.equal(await usage.locator('details').count(),0,'learning content should not require another disclosure');
+  const license=usage.locator('a').filter({hasText:'CC BY-SA 4.0'});
+  assert.equal(await license.count(),1);assert.equal(await license.isVisible(),true);
+ }
  await learningPage.getByRole('button',{name:'中文',exact:true}).click();
  assert.equal(await learningPage.locator('[data-japanese-definition]').count(),0);
  assert.equal(await learningPage.locator('[data-japanese-learning]').count(),2);
  assert.equal(await learningPage.locator('[data-learning-example-translation]').count(),3);
  assert.equal(await learningPage.locator('[data-sense-id="1"] > [data-original-gloss]').count(),0,'Chinese learning content must not be preceded by an English fallback');
- assert.equal(await learningPage.locator('[data-learning-usage]').first().getAttribute('open'),null);
+ for(const note of learning.notes){
+  const sense=learningPage.locator(`[data-sense-id="${note.sense}"]`),shown=sense.locator('[data-japanese-learning]'),usage=shown.locator('[data-learning-usage]');
+  assert.equal(await usage.getAttribute('open'),null,'switching language resets learning disclosure state');
+  assert.ok((await usage.locator('summary').first().innerText()).includes('AI辅助 · 未审校'));
+  const explanation=sense.locator('[data-learning-explanation]');
+  assert.equal(await explanation.count(),1);assert.equal(await explanation.isVisible(),true,'learning-only Chinese meaning remains visible while usage is collapsed');
+  assert.equal(await explanation.innerText(),note.explanationZh);
+  const translations=shown.locator('[data-learning-example-translation]');
+  assert.deepEqual(await translations.allTextContents(),note.exampleTranslations.map(example=>example.zh));
+  for(const translation of await translations.all())assert.equal(await translation.isVisible(),true,'Chinese examples remain visible outside the learning disclosure');
+ }
  await learningPage.getByRole('button',{name:'英文',exact:true}).click();
  assert.equal(await learningPage.locator('[data-japanese-learning]').count(),0);
  assert.equal(await learningPage.locator('[data-sense-id="1"] > [data-original-gloss]').count(),1);
  assert.equal(await learningPage.locator('[data-sense-id="2"]').count(),0,'learning-only sense is not an English definition');
  await learningPage.getByRole('button',{name:'日文优先',exact:true}).click();
  assert.equal(await learningPage.locator('[data-japanese-learning]').count(),2);
+ for(const usage of await learningPage.locator('[data-learning-usage]').all())assert.equal(await usage.getAttribute('open'),null);
+ const themeControl=learningPage.getByLabel('显示主题',{exact:true}),originalTheme=await themeControl.inputValue(),originalViewport=learningPage.viewportSize();
+ async function captureLearningView(name,width,theme){
+  await learningPage.setViewportSize({width,height:900});
+  await themeControl.selectOption(theme);
+  await learningPage.waitForFunction(value=>document.documentElement.dataset.theme===value,theme);
+  const cropHeight=await learningPage.evaluate(()=>{
+   const title=document.querySelector('.detail .definition-toolbar').getBoundingClientRect();
+   const sense=document.querySelector('.sense[data-sense-id="1"]').getBoundingClientRect();
+   return Math.ceil(sense.bottom-title.top)+32;
+  });
+  if(cropHeight>900)await learningPage.setViewportSize({width,height:cropHeight});
+  await learningPage.evaluate(()=>{
+   const title=document.querySelector('.detail .definition-toolbar').getBoundingClientRect();
+   window.scrollTo({left:0,top:Math.max(0,title.top+scrollY-12),behavior:'instant'});
+  });
+  const visual=await learningPage.evaluate(()=>{
+   const detail=document.querySelector('.detail'),box=detail.getBoundingClientRect();
+   const title=detail.querySelector('.definition-toolbar').getBoundingClientRect();
+   const sense=detail.querySelector('[data-sense-id="1"]'),senseBox=sense.getBoundingClientRect();
+   const typography=selector=>{const style=getComputedStyle(sense.querySelector(selector));return {size:parseFloat(style.fontSize),weight:Number(style.fontWeight)}};
+   const left=Math.max(0,Math.floor(box.left)),top=Math.max(0,Math.floor(title.top-12));
+   return {viewport:{width:innerWidth,height:innerHeight},documentWidth:document.documentElement.scrollWidth,
+    detailWidth:detail.clientWidth,detailScrollWidth:detail.scrollWidth,firstSenseBottom:senseBox.bottom,colorScheme:getComputedStyle(document.documentElement).colorScheme,
+    meaning:typography('.ja-definition'),translation:typography('[data-learning-example-translation]'),
+    clip:{x:left,y:top,width:Math.min(innerWidth-left,Math.ceil(box.right)-left),height:Math.min(innerHeight-top,Math.ceil(senseBox.bottom+12)-top)}};
+  });
+  assert.ok(visual.documentWidth<=width+1,`${name}: document must not overflow horizontally`);
+  assert.ok(visual.detailScrollWidth<=visual.detailWidth+1,`${name}: detail content must not overflow horizontally`);
+  assert.ok(visual.meaning.size>visual.translation.size,`${name}: main meaning must be larger than the example translation`);
+  assert.ok(visual.meaning.weight>visual.translation.weight,`${name}: main meaning must be heavier than the example translation`);
+  assert.ok(visual.firstSenseBottom<=visual.viewport.height,`${name}: the crop must include the complete first sense`);
+  if(theme==='dark')assert.ok(visual.colorScheme.includes('dark'));
+  await learningPage.screenshot({path:resolve(dirname(output),name),clip:visual.clip});
+  learningVisuals.push({screenshot:name,theme,...visual});
+ }
+ try{
+  await captureLearningView('learning-desktop-light.png',1200,'light');
+  await captureLearningView('learning-mobile-light.png',360,'light');
+  await captureLearningView('learning-mobile-dark.png',360,'dark');
+ }finally{
+  await themeControl.selectOption(originalTheme);
+  if(originalViewport)await learningPage.setViewportSize(originalViewport);
+ }
  assert.equal(learningRequests.length,learningRequestCount,'learning and language controls must not reload entry data');
  const damaged=await context.newPage();damaged.on('pageerror',error=>errors.push(String(error)));
  await damaged.goto(new URL('?entry=5',base).href);await damaged.locator('[data-japanese-learning-error]').waitFor();
@@ -148,9 +225,12 @@ try{
  assert.equal(await damaged.locator('[data-japanese-definition]').count(),2);
  assert.equal(await damaged.locator('[data-japanese-learning-error]').count(),0);
  checks.learning_notes_keep_multiple_senses=true;checks.learning_examples_are_bound_to_the_parent=true;
+ checks.learning_disclosure_keeps_ai_status_visible=true;checks.learning_expansion_reveals_explanation_usage_and_license=true;
+ checks.learning_disclosure_resets_on_language_change=true;checks.learning_only_chinese_meaning_and_examples_remain_visible=true;
+ checks.learning_keyboard_enter_reveals_content=true;checks.learning_desktop_mobile_dark_no_overflow=true;checks.learning_meaning_has_visual_priority=true;
  checks.learning_language_switch_has_no_requests=true;checks.learning_tamper_preserves_core_and_japanese_then_retries=true;
  assert.deepEqual(errors,[]);
- const report={scope:'Actual Chromium against the built UI with a local API fixture; no production learning records.',checks,mobileScrolls,pageErrors:errors};
+ const report={scope:'Actual Chromium against the built UI with a local API fixture; no production learning records.',checks,mobileScrolls,learningVisuals,pageErrors:errors};
  writeFileSync(output,JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify(report,null,2));
 }catch(error){
  const pages=[];
