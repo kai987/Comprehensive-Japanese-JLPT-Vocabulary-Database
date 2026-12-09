@@ -1,0 +1,1027 @@
+{
+  "schema": 1,
+  "batch": "sense-examples-002",
+  "date": "2026-12-09",
+  "timezone": "Asia/Tokyo",
+  "scope": "142 original Japanese-Chinese learning examples for measured missing N1 senses; other source examples and prior learning content unchanged.",
+  "baseline": {
+    "repositoryCommit": "4792b68fc6224c9e8f1b914c39ed555ddddb6bfd",
+    "actionsRun": 48246619717,
+    "artifactId": 16257067420,
+    "artifactZipSha256": "95083734413257849751e451fade770e7a4d239ab3b39772f6db75b95670cd74",
+    "catalogVersion": "14ea655129ce6ea01a1b",
+    "snapshot": "18bcfffb78a3d3d00b2d54280aa9569bceb712dd251e4cf1b0214f03c392df66",
+    "inventorySha256": "143a5a31f69985239ac8082e4374a745eff067c26a301a3840575a7ef01fa733"
+  },
+  "content": {
+    "addedEntries": 104,
+    "addedSenses": 142,
+    "addedBilingualExamplePairs": 142,
+    "totalLearningEntries": 135,
+    "totalLearningNotes": 196,
+    "totalBilingualExamplePairs": 196,
+    "totalCollocations": 322,
+    "previousNotesRetainedUnchanged": 54,
+    "allNewTargetsWereMeasuredMissing": true,
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed",
+    "humanReviewed": 0,
+    "independentAiContentReview": true
+  },
+  "coverage": {
+    "language": "ja",
+    "method": "exact-sense-example-coverage-v1",
+    "before": {
+      "all": {
+        "entries": 219427,
+        "structuralSenses": 680123,
+        "readableSenses": 255065,
+        "hiddenSenses": 425058,
+        "entriesWithCoreExamples": 28944,
+        "entriesWithBoundJapaneseExamples": 31,
+        "entriesWithAnySenseExamples": 28945,
+        "entriesWithBilingualLearningExamples": 31,
+        "entriesWithMissingReadableExamples": 197729,
+        "readableEntriesWithoutAnyExamples": 190482,
+        "coreExampleSenses": 32477,
+        "boundJapaneseExampleSenses": 54,
+        "bilingualLearningExampleSenses": 54,
+        "readableSensesWithExamples": 32498,
+        "readableSensesWithoutExamples": 222567,
+        "readableSensesWithDisplayedExamples": 32498,
+        "readableSensesWithoutDisplayedExamples": 222567,
+        "coreExampleRecords": 35995,
+        "boundJapaneseExampleRecords": 54,
+        "bilingualLearningExamplePairs": 54,
+        "unalignedJapaneseExampleRecordsExcluded": 239629,
+        "readableExampleCoveragePercent": 12.7411
+      },
+      "N1": {
+        "entries": 3054,
+        "structuralSenses": 30409,
+        "readableSenses": 5390,
+        "hiddenSenses": 25019,
+        "entriesWithCoreExamples": 2462,
+        "entriesWithBoundJapaneseExamples": 28,
+        "entriesWithAnySenseExamples": 2463,
+        "entriesWithBilingualLearningExamples": 28,
+        "entriesWithMissingReadableExamples": 1476,
+        "readableEntriesWithoutAnyExamples": 591,
+        "coreExampleSenses": 2890,
+        "boundJapaneseExampleSenses": 51,
+        "bilingualLearningExampleSenses": 51,
+        "readableSensesWithExamples": 2911,
+        "readableSensesWithoutExamples": 2479,
+        "readableSensesWithDisplayedExamples": 2911,
+        "readableSensesWithoutDisplayedExamples": 2479,
+        "coreExampleRecords": 3368,
+        "boundJapaneseExampleRecords": 51,
+        "bilingualLearningExamplePairs": 51,
+        "unalignedJapaneseExampleRecordsExcluded": 20213,
+        "readableExampleCoveragePercent": 54.0074
+      },
+      "N2": {
+        "entries": 1737,
+        "structuralSenses": 18215,
+        "readableSenses": 3240,
+        "hiddenSenses": 14975,
+        "entriesWithCoreExamples": 1543,
+        "entriesWithBoundJapaneseExamples": 0,
+        "entriesWithAnySenseExamples": 1543,
+        "entriesWithBilingualLearningExamples": 0,
+        "entriesWithMissingReadableExamples": 807,
+        "readableEntriesWithoutAnyExamples": 194,
+        "coreExampleSenses": 1919,
+        "boundJapaneseExampleSenses": 0,
+        "bilingualLearningExampleSenses": 0,
+        "readableSensesWithExamples": 1919,
+        "readableSensesWithoutExamples": 1321,
+        "readableSensesWithDisplayedExamples": 1919,
+        "readableSensesWithoutDisplayedExamples": 1321,
+        "coreExampleRecords": 2374,
+        "boundJapaneseExampleRecords": 0,
+        "bilingualLearningExamplePairs": 0,
+        "unalignedJapaneseExampleRecordsExcluded": 12571,
+        "readableExampleCoveragePercent": 59.2284
+      },
+      "N3": {
+        "entries": 1648,
+        "structuralSenses": 20578,
+        "readableSenses": 3916,
+        "hiddenSenses": 16662,
+        "entriesWithCoreExamples": 1596,
+        "entriesWithBoundJapaneseExamples": 0,
+        "entriesWithAnySenseExamples": 1596,
+        "entriesWithBilingualLearningExamples": 0,
+        "entriesWithMissingReadableExamples": 789,
+        "readableEntriesWithoutAnyExamples": 52,
+        "coreExampleSenses": 2286,
+        "boundJapaneseExampleSenses": 0,
+        "bilingualLearningExampleSenses": 0,
+        "readableSensesWithExamples": 2286,
+        "readableSensesWithoutExamples": 1630,
+        "readableSensesWithDisplayedExamples": 2286,
+        "readableSensesWithoutDisplayedExamples": 1630,
+        "coreExampleRecords": 2878,
+        "boundJapaneseExampleRecords": 0,
+        "bilingualLearningExamplePairs": 0,
+        "unalignedJapaneseExampleRecordsExcluded": 18730,
+        "readableExampleCoveragePercent": 58.3759
+      },
+      "N4": {
+        "entries": 646,
+        "structuralSenses": 8986,
+        "readableSenses": 1865,
+        "hiddenSenses": 7121,
+        "entriesWithCoreExamples": 635,
+        "entriesWithBoundJapaneseExamples": 0,
+        "entriesWithAnySenseExamples": 635,
+        "entriesWithBilingualLearningExamples": 0,
+        "entriesWithMissingReadableExamples": 335,
+        "readableEntriesWithoutAnyExamples": 11,
+        "coreExampleSenses": 1125,
+        "boundJapaneseExampleSenses": 0,
+        "bilingualLearningExampleSenses": 0,
+        "readableSensesWithExamples": 1125,
+        "readableSensesWithoutExamples": 740,
+        "readableSensesWithDisplayedExamples": 1125,
+        "readableSensesWithoutDisplayedExamples": 740,
+        "coreExampleRecords": 1603,
+        "boundJapaneseExampleRecords": 0,
+        "bilingualLearningExamplePairs": 0,
+        "unalignedJapaneseExampleRecordsExcluded": 9660,
+        "readableExampleCoveragePercent": 60.3217
+      },
+      "N5": {
+        "entries": 692,
+        "structuralSenses": 10884,
+        "readableSenses": 2313,
+        "hiddenSenses": 8571,
+        "entriesWithCoreExamples": 673,
+        "entriesWithBoundJapaneseExamples": 0,
+        "entriesWithAnySenseExamples": 673,
+        "entriesWithBilingualLearningExamples": 0,
+        "entriesWithMissingReadableExamples": 376,
+        "readableEntriesWithoutAnyExamples": 19,
+        "coreExampleSenses": 1375,
+        "boundJapaneseExampleSenses": 0,
+        "bilingualLearningExampleSenses": 0,
+        "readableSensesWithExamples": 1375,
+        "readableSensesWithoutExamples": 938,
+        "readableSensesWithDisplayedExamples": 1375,
+        "readableSensesWithoutDisplayedExamples": 938,
+        "coreExampleRecords": 1942,
+        "boundJapaneseExampleRecords": 0,
+        "bilingualLearningExamplePairs": 0,
+        "unalignedJapaneseExampleRecordsExcluded": 11765,
+        "readableExampleCoveragePercent": 59.4466
+      },
+      "untagged": {
+        "entries": 211650,
+        "structuralSenses": 591051,
+        "readableSenses": 238341,
+        "hiddenSenses": 352710,
+        "entriesWithCoreExamples": 22035,
+        "entriesWithBoundJapaneseExamples": 3,
+        "entriesWithAnySenseExamples": 22035,
+        "entriesWithBilingualLearningExamples": 3,
+        "entriesWithMissingReadableExamples": 193946,
+        "readableEntriesWithoutAnyExamples": 189615,
+        "coreExampleSenses": 22882,
+        "boundJapaneseExampleSenses": 3,
+        "bilingualLearningExampleSenses": 3,
+        "readableSensesWithExamples": 22882,
+        "readableSensesWithoutExamples": 215459,
+        "readableSensesWithDisplayedExamples": 22882,
+        "readableSensesWithoutDisplayedExamples": 215459,
+        "coreExampleRecords": 23830,
+        "boundJapaneseExampleRecords": 3,
+        "bilingualLearningExamplePairs": 3,
+        "unalignedJapaneseExampleRecordsExcluded": 166690,
+        "readableExampleCoveragePercent": 9.6005
+      }
+    },
+    "afterLocalIntegration": {
+      "all": {
+        "entries": 219427,
+        "structuralSenses": 680123,
+        "readableSenses": 255065,
+        "hiddenSenses": 425058,
+        "entriesWithCoreExamples": 28944,
+        "entriesWithBoundJapaneseExamples": 135,
+        "entriesWithAnySenseExamples": 29003,
+        "entriesWithBilingualLearningExamples": 135,
+        "entriesWithMissingReadableExamples": 197648,
+        "readableEntriesWithoutAnyExamples": 190424,
+        "coreExampleSenses": 32477,
+        "boundJapaneseExampleSenses": 196,
+        "bilingualLearningExampleSenses": 196,
+        "readableSensesWithExamples": 32640,
+        "readableSensesWithoutExamples": 222425,
+        "readableSensesWithDisplayedExamples": 32640,
+        "readableSensesWithoutDisplayedExamples": 222425,
+        "coreExampleRecords": 35995,
+        "boundJapaneseExampleRecords": 196,
+        "bilingualLearningExamplePairs": 196,
+        "unalignedJapaneseExampleRecordsExcluded": 239629,
+        "readableExampleCoveragePercent": 12.7967
+      },
+      "N1": {
+        "entries": 3054,
+        "structuralSenses": 30409,
+        "readableSenses": 5390,
+        "hiddenSenses": 25019,
+        "entriesWithCoreExamples": 2462,
+        "entriesWithBoundJapaneseExamples": 132,
+        "entriesWithAnySenseExamples": 2521,
+        "entriesWithBilingualLearningExamples": 132,
+        "entriesWithMissingReadableExamples": 1395,
+        "readableEntriesWithoutAnyExamples": 533,
+        "coreExampleSenses": 2890,
+        "boundJapaneseExampleSenses": 193,
+        "bilingualLearningExampleSenses": 193,
+        "readableSensesWithExamples": 3053,
+        "readableSensesWithoutExamples": 2337,
+        "readableSensesWithDisplayedExamples": 3053,
+        "readableSensesWithoutDisplayedExamples": 2337,
+        "coreExampleRecords": 3368,
+        "boundJapaneseExampleRecords": 193,
+        "bilingualLearningExamplePairs": 193,
+        "unalignedJapaneseExampleRecordsExcluded": 20213,
+        "readableExampleCoveragePercent": 56.6419
+      },
+      "N2": {
+        "entries": 1737,
+        "structuralSenses": 18215,
+        "readableSenses": 3240,
+        "hiddenSenses": 14975,
+        "entriesWithCoreExamples": 1543,
+        "entriesWithBoundJapaneseExamples": 0,
+        "entriesWithAnySenseExamples": 1543,
+        "entriesWithBilingualLearningExamples": 0,
+        "entriesWithMissingReadableExamples": 807,
+        "readableEntriesWithoutAnyExamples": 194,
+        "coreExampleSenses": 1919,
+        "boundJapaneseExampleSenses": 0,
+        "bilingualLearningExampleSenses": 0,
+        "readableSensesWithExamples": 1919,
+        "readableSensesWithoutExamples": 1321,
+        "readableSensesWithDisplayedExamples": 1919,
+        "readableSensesWithoutDisplayedExamples": 1321,
+        "coreExampleRecords": 2374,
+        "boundJapaneseExampleRecords": 0,
+        "bilingualLearningExamplePairs": 0,
+        "unalignedJapaneseExampleRecordsExcluded": 12571,
+        "readableExampleCoveragePercent": 59.2284
+      },
+      "N3": {
+        "entries": 1648,
+        "structuralSenses": 20578,
+        "readableSenses": 3916,
+        "hiddenSenses": 16662,
+        "entriesWithCoreExamples": 1596,
+        "entriesWithBoundJapaneseExamples": 0,
+        "entriesWithAnySenseExamples": 1596,
+        "entriesWithBilingualLearningExamples": 0,
+        "entriesWithMissingReadableExamples": 789,
+        "readableEntriesWithoutAnyExamples": 52,
+        "coreExampleSenses": 2286,
+        "boundJapaneseExampleSenses": 0,
+        "bilingualLearningExampleSenses": 0,
+        "readableSensesWithExamples": 2286,
+        "readableSensesWithoutExamples": 1630,
+        "readableSensesWithDisplayedExamples": 2286,
+        "readableSensesWithoutDisplayedExamples": 1630,
+        "coreExampleRecords": 2878,
+        "boundJapaneseExampleRecords": 0,
+        "bilingualLearningExamplePairs": 0,
+        "unalignedJapaneseExampleRecordsExcluded": 18730,
+        "readableExampleCoveragePercent": 58.3759
+      },
+      "N4": {
+        "entries": 646,
+        "structuralSenses": 8986,
+        "readableSenses": 1865,
+        "hiddenSenses": 7121,
+        "entriesWithCoreExamples": 635,
+        "entriesWithBoundJapaneseExamples": 0,
+        "entriesWithAnySenseExamples": 635,
+        "entriesWithBilingualLearningExamples": 0,
+        "entriesWithMissingReadableExamples": 335,
+        "readableEntriesWithoutAnyExamples": 11,
+        "coreExampleSenses": 1125,
+        "boundJapaneseExampleSenses": 0,
+        "bilingualLearningExampleSenses": 0,
+        "readableSensesWithExamples": 1125,
+        "readableSensesWithoutExamples": 740,
+        "readableSensesWithDisplayedExamples": 1125,
+        "readableSensesWithoutDisplayedExamples": 740,
+        "coreExampleRecords": 1603,
+        "boundJapaneseExampleRecords": 0,
+        "bilingualLearningExamplePairs": 0,
+        "unalignedJapaneseExampleRecordsExcluded": 9660,
+        "readableExampleCoveragePercent": 60.3217
+      },
+      "N5": {
+        "entries": 692,
+        "structuralSenses": 10884,
+        "readableSenses": 2313,
+        "hiddenSenses": 8571,
+        "entriesWithCoreExamples": 673,
+        "entriesWithBoundJapaneseExamples": 0,
+        "entriesWithAnySenseExamples": 673,
+        "entriesWithBilingualLearningExamples": 0,
+        "entriesWithMissingReadableExamples": 376,
+        "readableEntriesWithoutAnyExamples": 19,
+        "coreExampleSenses": 1375,
+        "boundJapaneseExampleSenses": 0,
+        "bilingualLearningExampleSenses": 0,
+        "readableSensesWithExamples": 1375,
+        "readableSensesWithoutExamples": 938,
+        "readableSensesWithDisplayedExamples": 1375,
+        "readableSensesWithoutDisplayedExamples": 938,
+        "coreExampleRecords": 1942,
+        "boundJapaneseExampleRecords": 0,
+        "bilingualLearningExamplePairs": 0,
+        "unalignedJapaneseExampleRecordsExcluded": 11765,
+        "readableExampleCoveragePercent": 59.4466
+      },
+      "untagged": {
+        "entries": 211650,
+        "structuralSenses": 591051,
+        "readableSenses": 238341,
+        "hiddenSenses": 352710,
+        "entriesWithCoreExamples": 22035,
+        "entriesWithBoundJapaneseExamples": 3,
+        "entriesWithAnySenseExamples": 22035,
+        "entriesWithBilingualLearningExamples": 3,
+        "entriesWithMissingReadableExamples": 193946,
+        "readableEntriesWithoutAnyExamples": 189615,
+        "coreExampleSenses": 22882,
+        "boundJapaneseExampleSenses": 3,
+        "bilingualLearningExampleSenses": 3,
+        "readableSensesWithExamples": 22882,
+        "readableSensesWithoutExamples": 215459,
+        "readableSensesWithDisplayedExamples": 22882,
+        "readableSensesWithoutDisplayedExamples": 215459,
+        "coreExampleRecords": 23830,
+        "boundJapaneseExampleRecords": 3,
+        "bilingualLearningExamplePairs": 3,
+        "unalignedJapaneseExampleRecordsExcluded": 166690,
+        "readableExampleCoveragePercent": 9.6005
+      }
+    },
+    "notes": [
+      "Readable senses follow web/src/readable-senses.ts, including Chinese side layers and Japanese learning notes.",
+      "Available examples require a nonempty Japanese core example or an exact-sense supplement/reviewed Japanese definition. Reference/candidate source examples are excluded.",
+      "Displayed examples reflect the chosen language: ja uses core and bound Japanese examples; zh uses core and bilingual learning examples; en uses core examples only.",
+      "Bilingual counts mean original Japanese-Chinese learning pairs. Core Japanese-English examples do not count as Chinese translations.",
+      "Record counts retain source associations; sense counts deduplicate by entry ID and sense ID. Shared sentences are not globally deduplicated.",
+      "Community N1-N5 labels are entry tags, not official JLPT lists or verified examination-sense assignments. An entry with several tags is counted once in each relevant group.",
+      "manifest.exampleCount counts source-example entries, not covered senses. Hidden structural senses remain separate from readable missing senses.",
+      "Queue ranking and automated validation are not human semantic review; generated drafts remain unreviewed."
+    ]
+  },
+  "localVerification": {
+    "fullPythonSuite": {
+      "tests": 357,
+      "skipped": 2,
+      "failed": 0,
+      "passed": 355
+    },
+    "postContentBindingAndCoverageSuite": {
+      "tests": 78,
+      "failed": 0
+    },
+    "typescriptProductionBuild": "passed",
+    "allCoreEntryShardsUnchanged": 1024,
+    "independentLearningAudit": {
+      "files": [
+        "339104ea6e3b5f65ea72/japanese-learning.json"
+      ],
+      "file_count": 1,
+      "bytes": 208951,
+      "file_sha256": "0c8d9bf50da2fe208cfa7790e96d98a3675c267bfbf68bfce9683d5ca00d42bf",
+      "files_sha256": "885b8fce09007f450eef1668affa2b567f8b64848cfd8e13ba6f69d46b5f5d35",
+      "counts": {
+        "entry": 135,
+        "note": 196,
+        "collocation": 322,
+        "exampleTranslation": 196,
+        "reviewed": 0
+      },
+      "registry": {
+        "bytes": 254046,
+        "sha256": "f910cec44e1a3519d944666fad27ddb1f85b28015516784803bedd1108f905db"
+      },
+      "parent_editorial_registry": {
+        "bytes": 79945,
+        "sha256": "1457a566d3f0199e5ef5594f54ec59cf316706e22e33ed144e9384631a414c78"
+      },
+      "dependency_file_count": 202,
+      "dependency_files_sha256": "a06cf74f47f11d92e3f1e6591a10fde6e5a2b8d9ad4c491600d86e23ac8016a5",
+      "project_credit_sha256": "de202fa400c2e67628dab798037aa2ee25b12cdc57dd7754356cf8a60479e568",
+      "definition_bindings_sha256": "c4cb4f03ed15aff4c78d2fac91f333d51fcae580424f2811666290a824aa5f20",
+      "scope": "Exact project-authored registry text; independent JMdict target and Japanese editorial fingerprints; actual pair restrictions and complete ordered example translations; AI-assisted, human-reviewed count zero."
+    },
+    "productionSdkAndUiSelectors": {
+      "scope": "Production SDK plus exact UI sense/translation selectors against the sealed local integration preview; not a browser rendering test.",
+      "entries": 135,
+      "notesVerified": 196,
+      "examplesVerified": 196,
+      "learningRequests": 1,
+      "allExactSenseBindings": true,
+      "humanReviewed": 0
+    },
+    "webTests": {
+      "tests": 114,
+      "passed": 114,
+      "failed": 0
+    }
+  },
+  "publishedScopeNote": "The local integration preview is not a production source rebuild. GitHub Actions independently rebuilds and audits raw-source output before this branch is merged and deployed. Production CI and live-release receipts are recorded separately.",
+  "inputFiles": {
+    "scripts/japanese-supplements.json": {
+      "sha256": "1457a566d3f0199e5ef5594f54ec59cf316706e22e33ed144e9384631a414c78",
+      "bytes": 79945
+    },
+    "scripts/japanese-learning.json": {
+      "sha256": "f910cec44e1a3519d944666fad27ddb1f85b28015516784803bedd1108f905db",
+      "bytes": 254046
+    },
+    "scripts/example_coverage.py": {
+      "sha256": "8b6bebc91faf09b2564a346eaa9882ed7aa1adc3afac4078bfb3f178ec8f1552",
+      "bytes": 17603
+    }
+  },
+  "addedTargets": [
+    {
+      "id": 1000360,
+      "sense": 2
+    },
+    {
+      "id": 1000660,
+      "sense": 2
+    },
+    {
+      "id": 1000660,
+      "sense": 3
+    },
+    {
+      "id": 1000750,
+      "sense": 2
+    },
+    {
+      "id": 1000910,
+      "sense": 1
+    },
+    {
+      "id": 1003390,
+      "sense": 1
+    },
+    {
+      "id": 1003390,
+      "sense": 2
+    },
+    {
+      "id": 1003410,
+      "sense": 1
+    },
+    {
+      "id": 1003420,
+      "sense": 3
+    },
+    {
+      "id": 1003730,
+      "sense": 1
+    },
+    {
+      "id": 1003730,
+      "sense": 2
+    },
+    {
+      "id": 1004080,
+      "sense": 1
+    },
+    {
+      "id": 1004080,
+      "sense": 5
+    },
+    {
+      "id": 1004250,
+      "sense": 1
+    },
+    {
+      "id": 1004250,
+      "sense": 2
+    },
+    {
+      "id": 1006430,
+      "sense": 1
+    },
+    {
+      "id": 1006440,
+      "sense": 1
+    },
+    {
+      "id": 1006440,
+      "sense": 4
+    },
+    {
+      "id": 1010470,
+      "sense": 1
+    },
+    {
+      "id": 1011100,
+      "sense": 1
+    },
+    {
+      "id": 1011130,
+      "sense": 1
+    },
+    {
+      "id": 1011230,
+      "sense": 2
+    },
+    {
+      "id": 1011230,
+      "sense": 3
+    },
+    {
+      "id": 1011840,
+      "sense": 1
+    },
+    {
+      "id": 1011840,
+      "sense": 2
+    },
+    {
+      "id": 1011840,
+      "sense": 3
+    },
+    {
+      "id": 1157970,
+      "sense": 1
+    },
+    {
+      "id": 1158240,
+      "sense": 2
+    },
+    {
+      "id": 1164170,
+      "sense": 2
+    },
+    {
+      "id": 1167130,
+      "sense": 1
+    },
+    {
+      "id": 1167250,
+      "sense": 1
+    },
+    {
+      "id": 1168120,
+      "sense": 1
+    },
+    {
+      "id": 1173090,
+      "sense": 1
+    },
+    {
+      "id": 1173090,
+      "sense": 2
+    },
+    {
+      "id": 1174530,
+      "sense": 1
+    },
+    {
+      "id": 1175380,
+      "sense": 1
+    },
+    {
+      "id": 1175380,
+      "sense": 2
+    },
+    {
+      "id": 1176930,
+      "sense": 1
+    },
+    {
+      "id": 1176930,
+      "sense": 2
+    },
+    {
+      "id": 1176930,
+      "sense": 3
+    },
+    {
+      "id": 1177200,
+      "sense": 2
+    },
+    {
+      "id": 1195820,
+      "sense": 3
+    },
+    {
+      "id": 1196460,
+      "sense": 1
+    },
+    {
+      "id": 1199030,
+      "sense": 1
+    },
+    {
+      "id": 1200730,
+      "sense": 2
+    },
+    {
+      "id": 1200730,
+      "sense": 3
+    },
+    {
+      "id": 1200760,
+      "sense": 1
+    },
+    {
+      "id": 1200880,
+      "sense": 1
+    },
+    {
+      "id": 1201040,
+      "sense": 1
+    },
+    {
+      "id": 1206470,
+      "sense": 1
+    },
+    {
+      "id": 1208560,
+      "sense": 2
+    },
+    {
+      "id": 1208660,
+      "sense": 2
+    },
+    {
+      "id": 1210570,
+      "sense": 1
+    },
+    {
+      "id": 1212170,
+      "sense": 1
+    },
+    {
+      "id": 1212550,
+      "sense": 1
+    },
+    {
+      "id": 1212550,
+      "sense": 2
+    },
+    {
+      "id": 1214430,
+      "sense": 1
+    },
+    {
+      "id": 1214430,
+      "sense": 2
+    },
+    {
+      "id": 1214430,
+      "sense": 3
+    },
+    {
+      "id": 1214430,
+      "sense": 4
+    },
+    {
+      "id": 1214430,
+      "sense": 5
+    },
+    {
+      "id": 1230080,
+      "sense": 2
+    },
+    {
+      "id": 1230080,
+      "sense": 3
+    },
+    {
+      "id": 1230080,
+      "sense": 4
+    },
+    {
+      "id": 1250600,
+      "sense": 2
+    },
+    {
+      "id": 1250600,
+      "sense": 3
+    },
+    {
+      "id": 1251110,
+      "sense": 1
+    },
+    {
+      "id": 1251110,
+      "sense": 2
+    },
+    {
+      "id": 1251110,
+      "sense": 3
+    },
+    {
+      "id": 1254160,
+      "sense": 1
+    },
+    {
+      "id": 1254610,
+      "sense": 1
+    },
+    {
+      "id": 1254610,
+      "sense": 3
+    },
+    {
+      "id": 1254630,
+      "sense": 1
+    },
+    {
+      "id": 1262070,
+      "sense": 2
+    },
+    {
+      "id": 1295550,
+      "sense": 2
+    },
+    {
+      "id": 1302410,
+      "sense": 2
+    },
+    {
+      "id": 1321170,
+      "sense": 2
+    },
+    {
+      "id": 1321170,
+      "sense": 3
+    },
+    {
+      "id": 1324330,
+      "sense": 2
+    },
+    {
+      "id": 1326540,
+      "sense": 4
+    },
+    {
+      "id": 1329630,
+      "sense": 1
+    },
+    {
+      "id": 1329860,
+      "sense": 2
+    },
+    {
+      "id": 1329860,
+      "sense": 3
+    },
+    {
+      "id": 1330490,
+      "sense": 1
+    },
+    {
+      "id": 1330490,
+      "sense": 2
+    },
+    {
+      "id": 1332820,
+      "sense": 3
+    },
+    {
+      "id": 1335540,
+      "sense": 1
+    },
+    {
+      "id": 1335540,
+      "sense": 3
+    },
+    {
+      "id": 1335540,
+      "sense": 4
+    },
+    {
+      "id": 1351760,
+      "sense": 2
+    },
+    {
+      "id": 1378180,
+      "sense": 1
+    },
+    {
+      "id": 1378180,
+      "sense": 2
+    },
+    {
+      "id": 1378810,
+      "sense": 1
+    },
+    {
+      "id": 1381940,
+      "sense": 1
+    },
+    {
+      "id": 1383770,
+      "sense": 1
+    },
+    {
+      "id": 1386050,
+      "sense": 1
+    },
+    {
+      "id": 1400800,
+      "sense": 1
+    },
+    {
+      "id": 1400800,
+      "sense": 2
+    },
+    {
+      "id": 1410920,
+      "sense": 1
+    },
+    {
+      "id": 1422000,
+      "sense": 1
+    },
+    {
+      "id": 1436400,
+      "sense": 2
+    },
+    {
+      "id": 1475790,
+      "sense": 1
+    },
+    {
+      "id": 1498200,
+      "sense": 1
+    },
+    {
+      "id": 1503390,
+      "sense": 1
+    },
+    {
+      "id": 1503580,
+      "sense": 1
+    },
+    {
+      "id": 1504990,
+      "sense": 1
+    },
+    {
+      "id": 1508530,
+      "sense": 1
+    },
+    {
+      "id": 1512170,
+      "sense": 1
+    },
+    {
+      "id": 1524520,
+      "sense": 1
+    },
+    {
+      "id": 1528320,
+      "sense": 1
+    },
+    {
+      "id": 1533660,
+      "sense": 1
+    },
+    {
+      "id": 1542850,
+      "sense": 1
+    },
+    {
+      "id": 1545630,
+      "sense": 1
+    },
+    {
+      "id": 1545630,
+      "sense": 2
+    },
+    {
+      "id": 1549810,
+      "sense": 2
+    },
+    {
+      "id": 1557100,
+      "sense": 1
+    },
+    {
+      "id": 1559660,
+      "sense": 1
+    },
+    {
+      "id": 1562200,
+      "sense": 1
+    },
+    {
+      "id": 1562510,
+      "sense": 2
+    },
+    {
+      "id": 1566060,
+      "sense": 1
+    },
+    {
+      "id": 1566110,
+      "sense": 1
+    },
+    {
+      "id": 1566110,
+      "sense": 2
+    },
+    {
+      "id": 1568430,
+      "sense": 2
+    },
+    {
+      "id": 1568430,
+      "sense": 3
+    },
+    {
+      "id": 1578800,
+      "sense": 1
+    },
+    {
+      "id": 1578800,
+      "sense": 2
+    },
+    {
+      "id": 1581210,
+      "sense": 2
+    },
+    {
+      "id": 1585050,
+      "sense": 1
+    },
+    {
+      "id": 1588340,
+      "sense": 2
+    },
+    {
+      "id": 1588620,
+      "sense": 1
+    },
+    {
+      "id": 1589620,
+      "sense": 2
+    },
+    {
+      "id": 1589620,
+      "sense": 3
+    },
+    {
+      "id": 1590280,
+      "sense": 1
+    },
+    {
+      "id": 1590440,
+      "sense": 2
+    },
+    {
+      "id": 1599570,
+      "sense": 2
+    },
+    {
+      "id": 1604610,
+      "sense": 1
+    },
+    {
+      "id": 1605320,
+      "sense": 1
+    },
+    {
+      "id": 1605320,
+      "sense": 6
+    },
+    {
+      "id": 1606820,
+      "sense": 2
+    },
+    {
+      "id": 1607110,
+      "sense": 1
+    },
+    {
+      "id": 1609220,
+      "sense": 1
+    },
+    {
+      "id": 2836356,
+      "sense": 1
+    }
+  ]
+}

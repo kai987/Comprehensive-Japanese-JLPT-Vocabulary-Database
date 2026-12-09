@@ -129,6 +129,8 @@ jobs:
         run: python -m scripts.chinese_audit "$RUNNER_TEMP/vocab/tomoshi.db" "$RUNNER_TEMP/build-report/chinese-source-screening.json"
       - name: Audit missing senses and generate next translation batch
         run: python -m scripts.chinese_supplements "$RUNNER_TEMP/verified-candidate" "$RUNNER_TEMP/build-report/chinese-translation-queue.json" --level N1 --limit 200 --frozen-lock ci/frozen-source-pair.json
+      - name: Measure exact sense example coverage on the sealed candidate
+        run: python -m scripts.example_coverage "$RUNNER_TEMP/verified-candidate" --output "$RUNNER_TEMP/build-report/sense-example-coverage.json" --frozen-lock ci/frozen-source-pair.json
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
