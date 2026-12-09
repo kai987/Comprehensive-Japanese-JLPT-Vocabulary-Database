@@ -24,6 +24,9 @@ on:
       - 'benchmarks/paged_catalog_audit.py'
       - 'benchmarks/japanese_catalog_audit.py'
       - 'benchmarks/japanese_learning_audit.py'
+      - 'benchmarks/pitch_accent_audit.py'
+      - 'benchmarks/pitch-accent-browser.mjs'
+      - 'tests/test_pitch_accent.py'
       - 'benchmarks/japanese-definitions.mjs'
       - 'tests/fixtures/japanese-review-evaluation-v1.json'
       - 'tests/test_japanese_review_evaluation.py'
@@ -168,6 +171,7 @@ jobs:
           node benchmarks/study-reliability.mjs http://127.0.0.1:8765/ "$RUNNER_TEMP/build-report" || browser_status=1
           node benchmarks/paged-browser-performance.mjs http://127.0.0.1:8765/ "$RUNNER_TEMP/build-report" || browser_status=1
           node benchmarks/japanese-definitions.mjs http://127.0.0.1:8765/ "$RUNNER_TEMP/build-report" || browser_status=1
+          node benchmarks/pitch-accent-browser.mjs http://127.0.0.1:8765/ "$RUNNER_TEMP/build-report" || browser_status=1
           node --experimental-strip-types benchmarks/study-scheduling.mjs "$RUNNER_TEMP/build-report/study-scheduling.json" || browser_status=1
           exit "$browser_status"
       - uses: actions/upload-artifact@v4

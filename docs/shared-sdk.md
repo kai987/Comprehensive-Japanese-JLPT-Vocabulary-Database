@@ -145,3 +145,27 @@ keys, the semantic identity projection, review history, handoff origin pins,
 audio data or the consumer's learning records. Tests use invented fixtures,
 including multiple senses for one entry, restricted pairs, empty example
 columns, changed content, changed parents, retry and legacy zero-request paths.
+
+## SDK 1.3.0: source-backed N1/N2 pitch accents
+
+```js
+const entry = await snapshot.getEntry(id, { pitchAccent: true })
+// entry.pitchAccents: exact spelling/reading and POS-bound source candidates
+// entry.pitchAccentSources: UniDic version, original attribution and BSD license
+// entry.pitchAccentStatus: available | missing | unsupported | out_of_scope | error
+```
+
+Pitch accents opt in independently of Japanese definitions and learning notes.
+The existing six-file distribution and default lexical behavior are unchanged.
+A legacy catalog or an entry outside N1/N2 makes no accent requests. Optional
+accent failure preserves all successful core and Japanese data. Multiple accent
+types remain in the source's order; separate homograph/POS candidates remain
+separate. Filter by exact `form`/`reading` and, where constrained, `senseIds`.
+These are dictionary forms, not inferred sentence or conjugated accents.
+
+Custom verified loaders can use `hasPitchAccent`, `validatePitchSources`,
+`validatePitchCatalog` and `validatePitchEntry`. All data files must first pass
+the snapshot inventory checks. `pitchMorae` and `pitchLevels` expose the same
+mora segmentation and schematic contour used by the UI. Retain the complete
+source attribution and BSD license. See [pitch accent data](pitch-accent.md) for
+source hashes, matching policy, measured entry/pair coverage and missing data.

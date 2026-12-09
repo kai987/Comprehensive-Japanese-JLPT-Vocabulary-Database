@@ -1,3 +1,4 @@
+import {PitchAccent} from './PitchAccent.tsx';
 import {useState} from 'react';
 import type {DictionaryModel} from './useDictionaryModel.ts';
 import {AddCard} from './AddCard.tsx';
@@ -29,6 +30,7 @@ export function EntryDetail({meta,entry,detailBusy,incoming,detailRef,resultsRef
  return <>
  <section ref={detailRef} className="detail" aria-label="词条详情" aria-busy={detailBusy}>{!entry?<div className="empty"><div className="empty-symbol" aria-hidden="true">語</div><h2>{detailBusy?'正在加载词条…':'选择一个词汇开始'}</h2><p>{detailBusy?'正在获取释义、例句及相关学习资料。':'从列表中选择词条，查看读音、分义项释义、例句，并加入智能复习。'}</p></div>:<><div className="entryhead"><button type="button" className="mobile-back text-button" onClick={()=>resultsRef.current?.scrollIntoView({block:'start',behavior:'smooth'})}>‹ 返回词汇列表</button><span className="eyebrow">WORD DETAIL · JMdict #{entry.id}</span><h2 lang="ja">{entry.forms.join('・')||entry.readings[0]}</h2><p lang="ja">{entry.readings.join('・')}</p><div className="tags">{entry.levels?.map((x,i)=><span key={i} className="tag">{x.source} · {x.level}</span>)}</div>{incoming&&<p className="info" data-shared-review-confirmation>{incoming.notice}</p>}{meta&&<AddCard key={JSON.stringify([entry.id,incoming?.pair])} meta={meta} entry={entry} initialPair={incoming?.pair}/>}</div>
  {entry.priority&&<div className="info">本地学习优先级：{entry.priority.tier} · {entry.priority.score.toFixed(2)}（P = 待核实考点；非出题概率）</div>}
+ <PitchAccent key={entry.id} entry={entry}/>
  <div className="definition-toolbar"><h3 className="section-title">释义与例句</h3><div className="language-buttons" role="group" aria-label="释义显示语言">{([['ja','日文优先'],['zh','中文'],['en','英文']] as const).map(([value,label])=><button type="button" key={value} aria-pressed={language===value} onClick={()=>chooseLanguage(value)}>{label}</button>)}</div></div>
  {language==='ja'&&<>
   {entry.japaneseStatus==='error'?<p className="info" role="status">日文资料加载失败，以下保留中文及原始释义。请刷新页面重试。</p>:entry.japaneseStatus==='missing'?<p className="muted" data-japanese-missing>此词暂无日文来源释义，以下显示中文及原始释义。</p>:null}

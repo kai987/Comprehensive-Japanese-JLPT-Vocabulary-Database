@@ -1,5 +1,6 @@
 """Production export/seal and equivalence proofs for the optional learning file."""
 import json
+import sqlite3
 import unittest
 from copy import deepcopy
 from pathlib import Path
@@ -140,11 +141,20 @@ class JapaneseLearningProductionTests(unittest.TestCase):
         self.build('local-learning')
         root = self.fixture.root / 'local-learning'
         master = self.fixture.root / 'local-learning-work/master.sqlite'
-        legacy = Catalog(master)
+        priority = self.fixture.root / 'local-learning-priority.sqlite'
+        with sqlite3.connect(priority) as db:
+            db.executescript('CREATE TABLE metadata(key,value); '
+                             'CREATE TABLE level_records(resolved_ent_seq,source,level); '
+                             'CREATE TABLE priorities(kind,ent_seq,tier,score,features_json);')
+            db.execute('INSERT INTO metadata VALUES(?,?)',
+                       ('master_source_sha256', self.legacy['manifest']['snapshot']))
+            db.executemany('INSERT INTO level_records VALUES(?,?,?)',
+                           [(i, 'fixture', f'N{i}') for i in range(1, 6)])
+        legacy = Catalog(master, priority=priority)
         original = legacy.detail(1)
         self.assertNotIn('japaneseLearningNotes', original)
         with patch.object(learning, 'validate_layer', wraps=learning.validate_layer) as validate:
-            local = Catalog(master, japanese_catalog=root)
+            local = Catalog(master, japanese_catalog=root, priority=priority)
         validate.assert_called_once()
         self.assertEqual(local.manifest()['japaneseLearning'], 1)
         self.assertEqual(local.manifest()['japaneseLearningEntryCount'], 1)
@@ -152,7 +162,15 @@ class JapaneseLearningProductionTests(unittest.TestCase):
         self.assertEqual(value['japaneseStatus'], 'available')
         self.assertEqual(value['japaneseLearningStatus'], 'available')
         self.assertEqual(value['japaneseLearningNotes'], [self.note])
-        self.assertEqual({key: content for key, content in value.items() if not key.startswith('japanese')}, original)
+        self.assertEqual({key: content for key, content in value.items() if not key.startswith(('japanese', 'pitchAccent'))}, original)
+        self.assertEqual(value.get('pitchAccentStatus'), 'missing')
+        self.assertEqual(value.get('pitchAccents'), [])
+        outside = local.detail(3)
+        self.assertEqual(outside['levels'], [{'source': 'fixture', 'level': 'N3'}])
+        self.assertEqual(outside['pitchAccentStatus'], 'out_of_scope')
+        self.assertEqual(outside['pitchAccents'], [])
+        self.assertEqual(outside['pitchAccentSources'], [])
+        self.assertEqual(Catalog(master, japanese_catalog=root).detail(1)['pitchAccentStatus'], 'out_of_scope')
         value['japaneseLearningNotes'][0]['explanationZh'] = 'Caller mutation must not change the cache'
         read_text = Path.read_text
 

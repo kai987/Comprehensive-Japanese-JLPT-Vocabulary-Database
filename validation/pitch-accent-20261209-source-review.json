@@ -1,0 +1,162 @@
+{
+  "schema": 1,
+  "reviewDate": "2026-12-09",
+  "reviewMethod": "independent_ai_assisted_source_and_implementation_review",
+  "humanReview": false,
+  "scope": {
+    "levels": [
+      "N1",
+      "N2"
+    ],
+    "reviewedFilesSha256": {
+      "scripts/pitch_accent.py": "58df18d7863b634ca1cc2d0385edcde55abc8ea5a4768ed461209ea7eca920f9",
+      "scripts/pitch_accent_import.py": "4f2761ff6f9c2a97a3d806309f8ad2ea6b6676c9b21d73ef43c5e462f5da2ac2",
+      "scripts/pitch-accent-source.json": "b40c59b89633176289ff94bc4c0adacfd5d22c43d64cd2240edc46867407cfce",
+      "scripts/pitch-accent-unidic.json": "140b5c7f2673151decd1e684693f4a8be5cc99fd61976888a475f88b745e0675",
+      "scripts/catalog_export.py": "fb827ed551228f684652e5baad6d8c70ff0d52618e77218bc5a5dcb481aaf124",
+      "scripts/public_catalog.py": "c38502c78f1630b999abde8ad0853c7663799a550cf22ecda4eacfc2010075a9",
+      "scripts/catalog_local.py": "cad7efa2d5ff7ebca91934269448cbba6aa26b52e0649307e48a9789af50b06d",
+      "scripts/recover_public_catalog.py": "674a8f08a71670724a824a0d0195f6dcec3508f7aac8359ba7ce9e4b8408d43f",
+      "benchmarks/pitch_accent_audit.py": "a325f800429e2614fc002e5964f5fe8df53f7918751ff05cf50b8d41aebcff37",
+      "benchmarks/data-build-performance.py": "9a112ad20f8e02f892c5d5a735146572089630f1f9259da0bf7400d5a4384ba8",
+      "benchmarks/paged-browser-performance.mjs": "4a0f5807e6fe38d52fef033faf0c4113fe79a9c138960ac65f01139868c2edcf",
+      "benchmarks/pitch-accent-browser.mjs": "abe33d766a617974d71f8d755bca4b54312d3f4dadc263fad1e756941c662675",
+      "web/public/sdk/v1/client.mjs": "b08a64e8c6d76ad971b6938bd62e5d49d2fcedf9d173c96f16e4c0bea17bfb51",
+      "web/public/sdk/v1/client.d.mts": "74ef1f341086a02c5e5136dfab973e8f47c4bc074b761053b680ef140fdeefad",
+      "web/src/catalog.ts": "9d16537bb86cb1d5965f58501022ec8d9fa6739d6013f5d17f44636fd129a266",
+      "web/src/pitch-accent.ts": "899072a4f6341f4435316bc0ee2ea1ad51a55e4b20f8dbfd52eb1b03ef58921b",
+      "web/src/PitchAccent.tsx": "a1bd85d76e6d59fda22c50483747a2adff037fc9cc053f180aaa26d5b5b3ca42",
+      "web/src/EntryDetail.tsx": "d198a436fce2ca9da41ad1371c30b5bd129d1650827ad8b7a4d68015d7d2b9c2",
+      "web/src/style.css": "aed9407a9dba2ea0dd1e25f11fe3fdc6df71a1243bf76366243d45346a577b1c",
+      "tests/test_pitch_accent.py": "84d8d6e7cf558358ff49afd0bb5c1651a8063218ac5f34dba1e8d313c3ecb384",
+      "tests/test_japanese_learning_integration.py": "5279283e51f1c403f9b6b2eb779d55887f1eafc4103d875f99252d27286ad6ff",
+      "web/tests/sdk-pitch-accent.test.ts": "90d250248b91f19e1ed737f227a4d3ddf41f7e25fc71aa17ecc0d7bb32bbf55a",
+      ".github/workflows/data-build-performance.yml": "fe8a883fba5d475169a4e760da10e394b53e6eb085cd69eb79257db050c86311",
+      ".github/workflows/pages.yml": "331669db68db5784417c52140258f4bddaeafb8fc1036c7aa1a7e0d9185f325b",
+      "docs/pitch-accent.md": "8544bc36d8bf3a0eaae6ac58e2230a41c880950d328f1a168246f4fa5b8ea390"
+    },
+    "previewCatalogVersion": "cc40bdcf01f0100b27d8",
+    "previewMatchedEntries": 4442,
+    "previewPatterns": 6579,
+    "fullRegressionSuiteRerun": false
+  },
+  "sourceVerification": {
+    "source": "現代書き言葉UniDic 2025.12",
+    "officialDownloadUrl": "https://clrd.ninjal.ac.jp/unidic_archive/2512/unidic-cwj-202512_full.zip",
+    "fullLexiconSha256": "bd00a695ba897a3250965257341e1929ae062dfa2e63b223a05bcc02f22e74a2",
+    "fullLexiconBytes": 275464163,
+    "fullLexiconRows": 1027505,
+    "fullLexiconMatchesLock": true,
+    "excerptSha256": "140b5c7f2673151decd1e684693f4a8be5cc99fd61976888a475f88b745e0675",
+    "excerptRowsComparedAtOriginalLineNumbers": 6593,
+    "uniqueExcerptLines": 6593,
+    "mismatches": 0,
+    "excerptMatchesLock": true,
+    "licenseFiles": [
+      {
+        "path": "licenses/unidic-2025.12/BSD",
+        "bytes": 1523,
+        "sha256": "9980b1824f0d1dac41ea93dc96780c222e5cca3c4d1b5677ac8ab923a8533c3f",
+        "matchesOfficialPackageBytes": true
+      },
+      {
+        "path": "licenses/unidic-2025.12/COPYING",
+        "bytes": 230,
+        "sha256": "2694852d16fccf37701a2fb85435a860bd0be9d697e8ff2e35b7d35b50129fe0",
+        "matchesOfficialPackageBytes": true
+      },
+      {
+        "path": "licenses/unidic-2025.12/README.md",
+        "bytes": 903,
+        "sha256": "817105f883a32884de3680d44601ac4eb3ee674843569a13127a1c5ca5ba12df",
+        "matchesOfficialPackageBytes": true
+      }
+    ],
+    "publicSourceMetadataMatchesPackageText": {
+      "licenseText": true,
+      "readme": true,
+      "licenseSelection": true
+    },
+    "rawSourceRowsIncludedInThisReport": false
+  },
+  "matchingReview": {
+    "result": "no_blocking_issue_found",
+    "checks": [
+      "33 CSV columns / 29 features; aType column 28, aConType column 29, aModType column 30, string lid/lemma_id preserved",
+      "Dictionary-form filters, no changed onset/coda, no proper names, no invalid/missing accent nuclei",
+      "Actual spelling and exact normalized reading; synthetic kana search aliases excluded",
+      "Sense POS inheritance and stagk/stagr restrictions; v1/v5 subclasses and irregular verb classes checked",
+      "Ordered multiple aType values and separate lexical/POS candidates retained",
+      "Target fingerprints bind forms/readings/pairs/levels/compatible readable senses; zero not used for unknown accent"
+    ]
+  },
+  "sdkUiReview": {
+    "result": "no_blocking_issue_found_after_local_status_fix",
+    "checks": [
+      "Independent pitch opt-in and no default layer fetch; unsupported/out_of_scope do not fetch pitch files in SDK",
+      "Inventory hashes, schema/count checks, pair/POS/sense binding, retry isolation and defensive return copies",
+      "All preview patterns scanned for duplicate React pattern keys; zero collisions",
+      "UI displays dictionary-form candidates and source-license attribution; missing reading does not fall back to another reading; schematic following mora distinguished from sentence audio"
+    ],
+    "previewReactPatternKeyCollisions": 0
+  },
+  "ciReview": {
+    "result": "no_gate_weakening_found",
+    "proof": "Independent audit reconstructs expected output from the fixed CSV excerpt and all inventory-hashed core entries. Comparison removes exactly two named files only after their inventory digest and exact entry/pattern/target counts match; exactly four capability fields are removed. Existing core/public/Chinese equality and nine-build/eight-audit workflow remain.",
+    "excludedFiles": [
+      "pitch-accent.json",
+      "pitch-accent-sources.json"
+    ],
+    "excludedManifestFields": [
+      "pitchAccent",
+      "pitchAccentEntryCount",
+      "pitchAccentPatternCount",
+      "pitchAccentTargetCount"
+    ]
+  },
+  "pagesRecoveryReview": {
+    "status": "existing_fail_closed_behavior_preserved",
+    "callsCatalogExport": false,
+    "callsPitchLayer": false,
+    "callsLearningLayer": false,
+    "registeredChineseCorrectionCount": 379,
+    "effect": "The fixed legacy recovery artifact is rejected before staging because registered Chinese revisions exist. It cannot silently deploy a catalog missing the new accent or N2 learning layers. Successful publication needs verified original sources or a matching full producer cache.",
+    "productionDeploymentExecutedByThisReview": false
+  },
+  "findings": [
+    {
+      "id": "LOCAL_PITCH_OUT_OF_SCOPE",
+      "severity": "P2",
+      "status": "fixed_and_targeted_test_passed",
+      "file": "scripts/catalog_local.py",
+      "summary": "Local detail previously returned missing plus source metadata for N3/N4/N5, while the shared SDK returns out_of_scope and empty accent/source arrays.",
+      "reproduction": "Existing five-entry production fixture with a same-snapshot priority sidecar returned missing for N1 through N5.",
+      "fix": "After local detail has assembled levels, the pitch result is out_of_scope with empty arrays unless an N1 or N2 level is present. Missing levels follow the same contract.",
+      "regressionAssertions": [
+        "N1 remains missing when the source has no candidate",
+        "N3 is explicitly out_of_scope with empty accents and sources",
+        "Entry without levels is out_of_scope",
+        "Existing JA learning values and cache isolation remain valid"
+      ]
+    }
+  ],
+  "targetedValidation": [
+    {
+      "command": "python -m unittest tests.test_japanese_learning_integration.JapaneseLearningProductionTests.test_local_catalog_returns_advertised_learning_and_caches_verified_notes -v",
+      "result": "passed",
+      "tests": 1,
+      "durationSeconds": 0.769
+    },
+    {
+      "command": "git diff --check",
+      "result": "passed"
+    }
+  ],
+  "limitations": [
+    "This is AI-assisted code/data review, not native-speaker validation of every lexical sense or sentence-level pronunciation.",
+    "Exact excerpt provenance was checked against the full official lex.csv at every retained line number; normal CI relies on the committed pinned excerpt and does not redownload the large full ZIP.",
+    "The full ZIP SHA-256 is not claimed; the extracted lex.csv SHA-256, size, line count and original ZIP member CRC32 identify the acquired lexicon.",
+    "The reviewer did not rerun the full production CI or deployment; parent integration and actual publication checks remain separate."
+  ],
+  "openBlockingFindings": 0
+}

@@ -76,3 +76,32 @@
  .detail .language-buttons button{flex:1}
  .detail .learning-disclosure>summary>small{margin-left:8px}
 }
+
+/* Source-backed pitch accents sit beside the reading, before sense content. */
+.pitch-section{padding:20px 0;border-bottom:1px solid var(--line);min-width:0}
+.pitch-heading{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.pitch-heading h3{margin:0;font-size:17px}
+.pitch-heading h3 span{font-size:12px;color:var(--muted);font-weight:400;margin-left:6px}
+.pitch-pair-label{max-width:100%;margin:0 0 12px}
+.pitch-pair-label select{max-width:100%;width:100%;font-size:14px}
+.pitch-pattern+.pitch-pattern{border-top:1px dashed var(--line);padding-top:12px;margin-top:12px}
+.pitch-context{font-size:15px;font-weight:650;margin:0 0 6px}
+.pitch-context span{display:block;font-size:12px;font-weight:400;color:var(--muted);margin-top:2px}
+.pitch-lemma{margin:0 0 7px}
+.pitch-variants{display:flex;flex-wrap:wrap;gap:8px 20px;min-width:0}
+.pitch-contour{max-width:100%;overflow-x:auto;padding:5px 1px 2px}
+.pitch-number{display:block;color:var(--accent);font-size:15px;font-weight:750}
+.pitch-number span{font-size:12px;font-weight:500;margin-left:5px}
+.pitch-contour svg{display:block;max-width:none;overflow:visible}
+.pitch-contour text{fill:var(--text);font-size:13px;font-weight:550}
+.pitch-line{stroke:var(--accent);stroke-width:2}
+.pitch-dot{fill:var(--accent)}
+.pitch-follow-line{stroke:var(--muted);stroke-width:1.5;stroke-dasharray:3 3}
+.pitch-follow-dot{fill:var(--surface);stroke:var(--muted);stroke-width:1.5}
+.pitch-contour .pitch-follow-text{fill:var(--muted)}
+.pitch-help{font-size:12px;color:var(--muted);line-height:1.7;margin:10px 0 0}
+.pitch-source{border:0;background:transparent;padding:0;margin:12px 0 0;font-size:12px;color:var(--muted)}
+.pitch-source>summary{font-size:12px;min-height:30px;padding:5px 0}
+.pitch-source p{line-height:1.75}
+.pitch-source pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:11px;max-height:16rem;overflow:auto}
+@media(max-width:760px){.pitch-pair-label select{min-height:44px}.pitch-source>summary{min-height:44px;padding:12px 0}}

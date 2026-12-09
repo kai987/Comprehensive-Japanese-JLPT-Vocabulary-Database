@@ -1,9 +1,9 @@
 /**
- * JLPT Vocabulary SDK 1.2; stable lexical contract 1.0.
- * MIT code; dictionary data retains its manifest attribution and CC BY-SA terms.
+ * JLPT Vocabulary SDK 1.3; stable lexical contract 1.0.
+ * MIT code; dictionary data retains its per-source attribution and license terms.
  * Do not load this file as a remote executable dependency: vendor a pinned revision.
  */
-export const SDK_VERSION='1.2.0';
+export const SDK_VERSION='1.3.0';
 export const DEFAULT_BASE='https://kai987.github.io/Comprehensive-Japanese-JLPT-Vocabulary-Database/';
 const HEX64=/^[a-f0-9]{64}$/;
 const VERSION=/^[a-f0-9]{20}$/;
@@ -43,6 +43,94 @@ function checkEntry(row,id){
 }
 const nonempty=v=>text(v)&&v.trim().length>0;
 const count=v=>Number.isSafeInteger(v)&&v>=0;
+const PITCH_CAPABILITY=['pitchAccent','pitchAccentEntryCount','pitchAccentPatternCount','pitchAccentTargetCount'];
+const PITCH_FIELDS=['form','reading','senseIds','pronunciation','morae','accentTypes','pos','conjugationType','lemma','lemmaId','accentConnection','sourceRows'];
+const PITCH_SOURCE_FIELDS=['schema','id','name','version','url','downloadUrl','license','licenseUrl','licenseText','attribution','readme','licenseSelection','modifications','scope','lexiconFile','lexiconSha256','lexiconBytes','lexiconRows','lexiconZipCrc32','excerptSha256','excerptRows'];
+export function hasPitchAccent(metadata){
+ if(!PITCH_CAPABILITY.some(k=>Object.hasOwn(metadata,k)))return false;
+ if(metadata.pitchAccent!==1||!PITCH_CAPABILITY.every(k=>count(metadata[k]))||!count(metadata.entries)||metadata.pitchAccentTargetCount>Math.min(metadata.entries,10000)||metadata.pitchAccentEntryCount>metadata.pitchAccentTargetCount||metadata.pitchAccentPatternCount<metadata.pitchAccentEntryCount||metadata.pitchAccentPatternCount>2000000||(metadata.pitchAccentEntryCount===0)!==(metadata.pitchAccentPatternCount===0))fail('schema','Invalid pitch accent capability');
+ return true;
+}
+const pitchKana=value=>Array.from(value.normalize('NFC'),c=>c>='ぁ'&&c<='ゖ'?String.fromCharCode(c.charCodeAt(0)+96):c).join('');
+export function pitchMorae(value){
+ if(!nonempty(value))fail('schema','Invalid pitch pronunciation');
+ const result=[];
+ for(const char of value){
+  if(!/^[ァ-ヺー]$/u.test(char))fail('schema','Unsupported pitch pronunciation');
+  if('ァィゥェォャュョヮ'.includes(char)){
+   if(!result.length||['ッ','ン','ー'].includes(result.at(-1))||result.at(-1).length!==1)fail('schema','Invalid contracted mora');
+   result[result.length-1]+=char;
+  }else result.push(char);
+ }
+ if(result.length>40)fail('schema','Oversized pitch pronunciation');
+ return result;
+}
+export function pitchLevels(length,accent){
+ if(!idOk(length)||length>40||!count(accent)||accent>length)fail('input','Invalid pitch nucleus');
+ // The final point is a schematic following mora, not conjugated/sentence speech.
+ return Array.from({length:length+1},(_,i)=>accent===1?(i===0?'H':'L'):i===0?'L':accent===0||i<accent?'H':'L');
+}
+function pitchCompatible(tags,source){
+ const has=values=>values.some(tag=>tags.includes(tag)),p=source.pos,c=source.conjugationType;
+ if(p[0]==='名詞')return has(['n','n-adv','n-t','adj-no','num'])||(p[2]==='サ変可能'&&has(['vs','vs-i','vs-s']))||(p[2]==='形状詞可能'&&has(['adj-na']));
+ if(p[0]==='動詞'){
+  if(c.startsWith('上一段')||c.startsWith('下一段'))return has(['v1','v1-s']);
+  if(c.startsWith('五段-'))return has(({'カ行':['v5k','v5k-s'],'ガ行':['v5g'],'サ行':['v5s'],'タ行':['v5t'],'ナ行':['v5n'],'バ行':['v5b'],'マ行':['v5m'],'ラ行':['v5r','v5r-i','v5aru'],'ワア行':['v5u','v5u-s']})[c.slice(3)]??[]);
+  if(c.startsWith('カ行変格'))return has(['vk']);
+  if(c.startsWith('サ行変格'))return has(['vs-i','vs-s','vs-c']);
+  if(c.startsWith('ザ行変格'))return has(['vz']);
+  return false;
+ }
+ return has(({'代名詞':['pn'],'形容詞':['adj-i','adj-ix'],'形状詞':['adj-na','adj-t','adj-nari'],'副詞':['adv','adv-to'],'連体詞':['adj-pn','adj-f'],'接続詞':['conj'],'感動詞':['int'],'接頭辞':['pref','n-pref'],'接尾辞':['suf','n-suf','ctr'],'助詞':['prt'],'助動詞':['aux','aux-v','aux-adj']})[p[0]]??[]);
+}
+export function pitchInScope(entry){return entry.levels?.some(r=>r.level==='N1'||r.level==='N2')??false}
+export async function pitchTargetHash(entry){
+ let pos=[];
+ const senses=[];
+ for(const s of entry.senses){
+  if(s.pos.length)pos=s.pos;
+  if(s.glosses.some(g=>g.text.trim()))senses.push({id:s.id,pos,restrictions:s.restrictions});
+ }
+ const projection={id:entry.id,forms:entry.forms,readings:entry.readings,pairs:[...entry.pairs].sort(pairOrder),levels:[...new Set((entry.levels??[]).map(r=>r.level))].sort(),senses};
+ return sha(new TextEncoder().encode(canonical(projection)));
+}
+export function validatePitchSources(rows){
+ if(!Array.isArray(rows)||rows.length!==1)fail('schema','Invalid pitch accent sources');
+ const source=rows[0];
+ if(!obj(source)||Object.keys(source).length!==PITCH_SOURCE_FIELDS.length||!PITCH_SOURCE_FIELDS.every(k=>Object.hasOwn(source,k))||source.schema!==1||source.id!=='unidic-cwj-202512'||source.version!=='2025.12'||source.license!=='BSD-3-Clause'||source.lexiconFile!=='lex.csv'||JSON.stringify(source.scope)!=='["N1","N2"]'||!['name','licenseText','attribution','readme','licenseSelection','modifications'].every(k=>nonempty(source[k]))||!['url','downloadUrl','licenseUrl'].every(k=>sourceUrl(source[k]))||!['lexiconSha256','excerptSha256'].every(k=>HEX64.test(source[k]))||!['lexiconBytes','lexiconRows','lexiconZipCrc32','excerptRows'].every(k=>idOk(source[k]))||source.excerptRows>source.lexiconRows)fail('schema','Invalid pitch accent source attribution');
+ return rows;
+}
+function checkPitchPattern(p){
+ if(!obj(p)||Object.keys(p).length!==PITCH_FIELDS.length||!PITCH_FIELDS.every(k=>Object.hasOwn(p,k))||!['form','reading','pronunciation','conjugationType','lemma','lemmaId','accentConnection'].every(k=>nonempty(p[k]))||!/^\d+$/.test(p.lemmaId)||!Array.isArray(p.pos)||p.pos.length!==4||!p.pos.every(nonempty)||!Array.isArray(p.senseIds)||!p.senseIds.length||!p.senseIds.every((n,i)=>idOk(n)&&(!i||n>p.senseIds[i-1])))fail('schema','Invalid pitch accent pattern');
+ const morae=pitchMorae(p.pronunciation);
+ if(JSON.stringify(p.morae)!==JSON.stringify(morae)||pitchMorae(pitchKana(p.reading)).length!==morae.length||!Array.isArray(p.accentTypes)||!p.accentTypes.length||p.accentTypes.length>40||!p.accentTypes.every(n=>count(n)&&n<=morae.length)||new Set(p.accentTypes).size!==p.accentTypes.length)fail('schema','Invalid pitch accent nuclei or morae');
+ if(!Array.isArray(p.sourceRows)||!p.sourceRows.length||p.sourceRows.length>200||!p.sourceRows.every((r,i)=>obj(r)&&Object.keys(r).length===3&&idOk(r.line)&&r.line<=1027505&&/^\d+$/.test(r.lexiconId)&&HEX64.test(r.rowSha256)&&(!i||r.line>p.sourceRows[i-1].line)))fail('schema','Invalid pitch accent source references');
+}
+export function validatePitchCatalog(rows,metadata){
+ if(!hasPitchAccent(metadata)||!Array.isArray(rows)||rows.length!==metadata.pitchAccentEntryCount||rows.length>10000)fail('schema','Invalid pitch accent catalog');
+ const index=new Map();let patterns=0,previous=0;
+ for(const row of rows){
+  if(!obj(row)||Object.keys(row).length!==3||!idOk(row.id)||row.id<=previous||!HEX64.test(row.targetHash)||!Array.isArray(row.patterns)||!row.patterns.length||row.patterns.length>200)fail('schema','Invalid pitch accent entry');
+  previous=row.id;const seen=new Set();
+  for(const p of row.patterns){checkPitchPattern(p);const {sourceRows,...key}=p,k=canonical(key);if(seen.has(k))fail('schema','Duplicate pitch accent pattern');seen.add(k)}
+  patterns+=row.patterns.length;index.set(row.id,row);
+ }
+ if(patterns!==metadata.pitchAccentPatternCount)fail('schema','Pitch accent pattern count differs');
+ return index;
+}
+export async function validatePitchEntry(row,entry){
+ if(!row)return [];
+ if(row.id!==entry.id||!pitchInScope(entry)||row.targetHash!==await pitchTargetHash(entry))fail('snapshot','Pitch accent target changed');
+ const actual=new Set(entry.forms.length?entry.forms:entry.readings);
+ for(const p of row.patterns){
+  checkPitchPattern(p);
+  if(!actual.has(p.form)||!entry.pairs.some(q=>q.form===p.form&&q.reading===p.reading))fail('schema','Pitch accent spelling/reading mismatch');
+  let pos=[];const senses=[];
+  for(const s of entry.senses){if(s.pos.length)pos=s.pos;if(s.glosses.some(g=>g.text.trim())&&pairFitsSense(p,s)&&pitchCompatible(pos,p))senses.push(s.id)}
+  if(JSON.stringify(senses)!==JSON.stringify(p.senseIds))fail('schema','Pitch accent sense restrictions/POS mismatch');
+ }
+ return row.patterns;
+}
 function sourceUrl(value){
  if(!nonempty(value))return false;
  try{const u=new URL(value);return u.protocol==='https:'&&!u.username&&!u.password}catch{return false}
@@ -227,11 +315,11 @@ export function createVocabularyClient({baseUrl=DEFAULT_BASE,fetchImpl=globalThi
   if(!Object.keys(files).some(k=>k.startsWith(root+'entries/'))||!Object.keys(files).some(k=>k.startsWith(root+'search/')))fail('schema','Missing index inventory');
   // Completed shards have a bounded LRU; active loads are not evicted.
   // One verified parse and index per retained shard, independent of query count.
-  const cache=new Map(),pending=new Map(),validatedEntries=new WeakSet(),fingerprints=new WeakMap(),validatedJapanese=new WeakMap(),validatedLearning=new WeakMap();
-  let japaneseMetadata,learningCatalog;
+  const cache=new Map(),pending=new Map(),validatedEntries=new WeakSet(),fingerprints=new WeakMap(),validatedJapanese=new WeakMap(),validatedLearning=new WeakMap(),validatedPitch=new WeakMap();
+  let japaneseMetadata,learningCatalog,pitchCatalog;
   const duplicate=Symbol('duplicate entry');
   function prepare(path,rows){
-   if(path.startsWith('japanese/')||path==='japanese-learning.json')return {rows};
+   if(path.startsWith('japanese/')||path==='japanese-learning.json'||path==='pitch-accent.json'||path==='pitch-accent-sources.json')return {rows};
    if(path.startsWith('search/')){
     const words=new Map();
     for(const raw of rows){const r=validateRow(raw);let list=words.get(r[0]);if(!list)words.set(r[0],list=[]);list.push(r)}
@@ -291,22 +379,36 @@ export function createVocabularyClient({baseUrl=DEFAULT_BASE,fetchImpl=globalThi
    if(!validatedLearning.has(notes))validatedLearning.set(notes,validateJapaneseLearning(notes,entry).catch(e=>{validatedLearning.delete(notes);throw e}));
    return {japaneseLearningNotes:await validatedLearning.get(notes),japaneseLearningStatus:'available'}
   }
+  async function pitchEntry(entry){
+   if(!hasPitchAccent(m))return {pitchAccents:[],pitchAccentSources:[],pitchAccentStatus:'unsupported'};
+   if(!pitchInScope(entry))return {pitchAccents:[],pitchAccentSources:[],pitchAccentStatus:'out_of_scope'};
+   if(!pitchCatalog)pitchCatalog=Promise.all([requiredJapanese('pitch-accent.json'),requiredJapanese('pitch-accent-sources.json')]).then(([rows,sources])=>({index:validatePitchCatalog(rows.rows,m),sources:validatePitchSources(sources.rows)})).catch(e=>{pitchCatalog=undefined;throw e});
+   const {index,sources}=await pitchCatalog,row=index.get(entry.id);
+   if(!row)return {pitchAccents:[],pitchAccentSources:sources,pitchAccentStatus:'missing'};
+   if(!validatedPitch.has(row))validatedPitch.set(row,validatePitchEntry(row,entry).catch(e=>{validatedPitch.delete(row);throw e}));
+   return {pitchAccents:await validatedPitch.get(row),pitchAccentSources:sources,pitchAccentStatus:'available'};
+  }
   // Keep cached evidence private; optional Japanese IO is never used by lexical
   // verification or makeReference. A sidecar failure cannot hide the core entry.
   async function getEntry(id,options={}){
-   if(!obj(options)||(options.japanese!==undefined&&typeof options.japanese!=='boolean')||(options.learning!==undefined&&typeof options.learning!=='boolean')||(options.learning===true&&options.japanese!==true))fail('input','Learning notes require explicit Japanese opt-in');
+   if(!obj(options)||(options.japanese!==undefined&&typeof options.japanese!=='boolean')||(options.learning!==undefined&&typeof options.learning!=='boolean')||(options.pitchAccent!==undefined&&typeof options.pitchAccent!=='boolean')||(options.learning===true&&options.japanese!==true))fail('input','Invalid optional layer request; learning requires Japanese opt-in');
    const row=await internalEntry(id);if(!row)return null;
-   if(!options.japanese)return structuredClone(row);
-   let enriched;
-   if(m.japaneseIndex!==1)enriched={...row,japaneseDefinitions:[],japaneseStatus:'unsupported'};
-   else try{enriched={...row,...await japaneseEntry(row)}}
-   catch{enriched={...row,japaneseDefinitions:[],japaneseStatus:'error'}}
-   if(!options.learning)return structuredClone(enriched);
-   try{
-    if(!hasJapaneseLearning(m))return structuredClone({...enriched,japaneseLearningNotes:[],japaneseLearningStatus:'unsupported'});
-    if(enriched.japaneseStatus==='error'||enriched.japaneseStatus==='unsupported')fail('schema','Japanese learning requires valid parent definitions');
-    return structuredClone({...enriched,...await learningEntry(enriched)})
-   }catch{return structuredClone({...enriched,japaneseLearningNotes:[],japaneseLearningStatus:'error'})}
+   let enriched=row;
+   if(options.japanese){
+    if(m.japaneseIndex!==1)enriched={...row,japaneseDefinitions:[],japaneseStatus:'unsupported'};
+    else try{enriched={...row,...await japaneseEntry(row)}}
+    catch{enriched={...row,japaneseDefinitions:[],japaneseStatus:'error'}}
+   }
+   if(options.learning)try{
+    if(!hasJapaneseLearning(m))enriched={...enriched,japaneseLearningNotes:[],japaneseLearningStatus:'unsupported'};
+    else {
+     if(enriched.japaneseStatus==='error'||enriched.japaneseStatus==='unsupported')fail('schema','Japanese learning requires valid parent definitions');
+     enriched={...enriched,...await learningEntry(enriched)};
+    }
+   }catch{enriched={...enriched,japaneseLearningNotes:[],japaneseLearningStatus:'error'}}
+   if(options.pitchAccent)try{enriched={...enriched,...await pitchEntry(row)}}
+   catch{enriched={...enriched,pitchAccents:[],pitchAccentSources:[],pitchAccentStatus:'error'}}
+   return structuredClone(enriched);
   }
   const bucket=q=>q.word.codePointAt(0)%256;
   function findIn(shard,q,prefix=false){

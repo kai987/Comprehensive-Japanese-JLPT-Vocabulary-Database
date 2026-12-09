@@ -1,3 +1,6 @@
+import {attachPitchAccent,hasPitchMetadata,loadPitchAccent} from './pitch-accent.ts';
+import {pitchInScope} from '../public/sdk/v1/client.mjs';
+import type {PitchPattern,PitchSource,PitchStatus} from './pitch-accent.ts';
 import {createAsyncLru} from './cache.ts';
 import {openPublicManifest,readVerifiedShard} from './public-integrity.ts';
 import {isChineseGlossPairs} from './chinese-gloss-variants.ts';
@@ -7,7 +10,7 @@ import type {JapaneseDefinition,JapaneseSource,JapaneseStatus} from './japanese-
 import {attachJapaneseLearning,hasJapaneseLearningMetadata,loadJapaneseLearning} from './japanese-learning.ts';
 import type {JapaneseLearningNote} from './japanese-learning.ts';
 import type {ChineseGlossPair} from './chinese-gloss-variants.ts';
-export type Manifest={mode:'local'|'public';kanaIndex?:boolean;kanaCounts?:Record<string,number>;posIndex?:boolean;posCounts?:Record<string,number>;browseIndex?:1;browseBlockSize?:number;chineseIndex?:1;chineseBucketCount?:number;japaneseIndex?:1;japaneseBucketCount?:number;japaneseEntryCount?:number;japaneseDefinitionCount?:number;japaneseCandidateCount?:number;japaneseSupplementCount?:number;japaneseReviewedCount?:number;japaneseLearning?:1;japaneseLearningEntryCount?:number;japaneseLearningNoteCount?:number;snapshot:string;created:string;version?:string;integrityHash?:string;entries:number;levelCount?:number;chineseCount?:number;chineseReferenceCount?:number;chineseReferenceOnlyCount?:number;chineseCandidateCount?:number;chineseSupplementCount?:number;chineseSupplementEntryCount?:number;exampleCount?:number;sources:string[];credits:Record<string,string>;license:string;modifications?:string};
+export type Manifest={pitchAccent?:1;pitchAccentEntryCount?:number;pitchAccentPatternCount?:number;pitchAccentTargetCount?:number;mode:'local'|'public';kanaIndex?:boolean;kanaCounts?:Record<string,number>;posIndex?:boolean;posCounts?:Record<string,number>;browseIndex?:1;browseBlockSize?:number;chineseIndex?:1;chineseBucketCount?:number;japaneseIndex?:1;japaneseBucketCount?:number;japaneseEntryCount?:number;japaneseDefinitionCount?:number;japaneseCandidateCount?:number;japaneseSupplementCount?:number;japaneseReviewedCount?:number;japaneseLearning?:1;japaneseLearningEntryCount?:number;japaneseLearningNoteCount?:number;snapshot:string;created:string;version?:string;integrityHash?:string;entries:number;levelCount?:number;chineseCount?:number;chineseReferenceCount?:number;chineseReferenceOnlyCount?:number;chineseCandidateCount?:number;chineseSupplementCount?:number;chineseSupplementEntryCount?:number;exampleCount?:number;sources:string[];credits:Record<string,string>;license:string;modifications?:string};
 export type Hit={id:number;form:string;reading:string;tier?:string;score?:number};
 export type IndexRow=[string,number,string,string,string,string];
 export type Sense={id:number;glosses:{lang:string;text:string;kind:string|null}[];pos:string[];restrictions:{type:string;value:string}[];notes:string[]};
@@ -20,7 +23,7 @@ export type ChineseCandidate={sense:number;sharedGlosses:string[]}&(
 );
 export type ChineseReference={sourceSense:number;status:'unmatched'|'ambiguous'|'restricted_review';glosses:string[];reviewStatus?:'ai_revised_unreviewed';candidate?:ChineseCandidate};
 export type ChineseSupplement={id:number;sense:number;sourceHash:string;glosses:string[];source:'JMdict';method:'ai_assisted'|'human';reviewStatus:'unreviewed'|'reviewed'};
-export type Entry={japaneseDefinitions?:JapaneseDefinition[];japaneseSources?:JapaneseSource[];japaneseStatus?:JapaneseStatus;japaneseLearningNotes?:JapaneseLearningNote[];japaneseLearningStatus?:JapaneseStatus;chineseSupplements?:ChineseSupplement[];chineseReferences?:ChineseReference[];id:number;forms:string[];readings:string[];pairs?:{form:string;reading:string}[];senses:Sense[];levels?:{source:string;level:string}[];translations?:{master_sense:number;glosses:{text:string}[];review_status:string}[];examples?:{sense:number;source_type:string;source_id:string;ja:string;en:string;target:string}[];notes?:{id:number;source_table:string;source_key:string;locale:string;data:unknown;review_status:string}[];frequencies?:Record<string,{lemma:string;reading:string;pos:string;rank:number;frequency:number;pmw:number}[]>;priority?:{tier:string;score:number;features:unknown};examEvidence?:{word_id:string;lemma:string;session:string;role:string;evidence_class:string;review_status:string;candidates:number}[]};
+export type Entry={pitchAccents?:PitchPattern[];pitchAccentSources?:PitchSource[];pitchAccentStatus?:PitchStatus;japaneseDefinitions?:JapaneseDefinition[];japaneseSources?:JapaneseSource[];japaneseStatus?:JapaneseStatus;japaneseLearningNotes?:JapaneseLearningNote[];japaneseLearningStatus?:JapaneseStatus;chineseSupplements?:ChineseSupplement[];chineseReferences?:ChineseReference[];id:number;forms:string[];readings:string[];pairs?:{form:string;reading:string}[];senses:Sense[];levels?:{source:string;level:string}[];translations?:{master_sense:number;glosses:{text:string}[];review_status:string}[];examples?:{sense:number;source_type:string;source_id:string;ja:string;en:string;target:string}[];notes?:{id:number;source_table:string;source_key:string;locale:string;data:unknown;review_status:string}[];frequencies?:Record<string,{lemma:string;reading:string;pos:string;rank:number;frequency:number;pmw:number}[]>;priority?:{tier:string;score:number;features:unknown};examEvidence?:{word_id:string;lemma:string;session:string;role:string;evidence_class:string;review_status:string;candidates:number}[]};
 export function norm(s:string){return s.trim().normalize('NFKC').replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-96))}
 /** SQLite sorts UTF-8 text by Unicode code point, not JavaScript UTF-16 units. */
 function compareKeys(a:string,b:string):number{
@@ -213,13 +216,16 @@ export async function detail(m:Manifest,id:number,signal?:AbortSignal):Promise<E
   return entry.japaneseLearningNotes!==undefined?attachJapaneseLearning(entry,entry.japaneseLearningNotes):entry;
  }
  const failure=(error:unknown)=>error instanceof Error?error:new Error(String(error));
- const [rows,[refs,supplements],japanese,learning]=await Promise.all([detailRows(m,'entries/'+(id%1024)+'.json'),chineseDetails(m,id),loadJapaneseDetails(m,id,path=>shardJson(m,path),root(m)).catch(failure),loadJapaneseLearning(m,id,path=>shardJson(m,path),root(m)).catch(failure)]);
+ const core=detailRows(m,'entries/'+(id%1024)+'.json');
+ const pitch=core.then(rows=>{const e=rows.find(r=>r.id===id);return e&&pitchInScope(e)?loadPitchAccent(m,id,path=>shardJson(m,path),root(m)):undefined}).catch(failure);
+ const [rows,[refs,supplements],japanese,learning,accent]=await Promise.all([core,chineseDetails(m,id),loadJapaneseDetails(m,id,path=>shardJson(m,path),root(m)).catch(failure),loadJapaneseLearning(m,id,path=>shardJson(m,path),root(m)).catch(failure),pitch]);
  const x=rows.find(r=>r.id===id);
  if(!x)throw new Error('当前词典快照没有此词条');
  const found=refs?.get(id),supplement=supplements?.get(id);
  const merged=found?.length||supplement?.length?{...x,...(found?.length?{chineseReferences:found}:{}),...(supplement?.length?{chineseSupplements:supplement}:{})}:x;
  const enriched=hasJapaneseMetadata(m)?await attachJapanese(merged,japanese):merged;
- return hasJapaneseLearningMetadata(m)?attachJapaneseLearning(enriched,learning):enriched;
+ const withLearning=hasJapaneseLearningMetadata(m)?await attachJapaneseLearning(enriched,learning):enriched;
+ return hasPitchMetadata(m)?attachPitchAccent(withLearning,accent):withLearning;
 }
 export async function ranked(signal?:AbortSignal):Promise<Hit[]>{return json<Hit[]>('/api/ranked',false,signal)}
 

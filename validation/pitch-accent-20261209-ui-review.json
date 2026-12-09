@@ -1,0 +1,231 @@
+{
+  "schema": 1,
+  "reviewer": "/root/n2_examples_b",
+  "reviewedOn": "2026-12-09",
+  "recordedAtUtc": "2026-12-09T13:18:31+00:00",
+  "repository": "/workspace/scratch/45efe437844c/vocab-accent",
+  "scope": "Independent read-only frontend and SDK pitch-accent review: exact spelling-reading pairs, zero versus missing, source order, failure isolation, and real-catalog browser assertion preconditions.",
+  "findingCount": 0,
+  "findings": [],
+  "reviewedFiles": [
+    {
+      "path": "web/src/PitchAccent.tsx",
+      "sha256": "a1bd85d76e6d59fda22c50483747a2adff037fc9cc053f180aaa26d5b5b3ca42",
+      "bytes": 4741
+    },
+    {
+      "path": "web/src/pitch-accent.ts",
+      "sha256": "899072a4f6341f4435316bc0ee2ea1ad51a55e4b20f8dbfd52eb1b03ef58921b",
+      "bytes": 2455
+    },
+    {
+      "path": "web/src/catalog.ts",
+      "sha256": "9d16537bb86cb1d5965f58501022ec8d9fa6739d6013f5d17f44636fd129a266",
+      "bytes": 23794
+    },
+    {
+      "path": "web/src/EntryDetail.tsx",
+      "sha256": "d198a436fce2ca9da41ad1371c30b5bd129d1650827ad8b7a4d68015d7d2b9c2",
+      "bytes": 11952
+    },
+    {
+      "path": "web/public/sdk/v1/client.mjs",
+      "sha256": "b08a64e8c6d76ad971b6938bd62e5d49d2fcedf9d173c96f16e4c0bea17bfb51",
+      "bytes": 42271
+    },
+    {
+      "path": "web/public/sdk/v1/client.d.mts",
+      "sha256": "74ef1f341086a02c5e5136dfab973e8f47c4bc074b761053b680ef140fdeefad",
+      "bytes": 6101
+    },
+    {
+      "path": "benchmarks/pitch-accent-browser.mjs",
+      "sha256": "abe33d766a617974d71f8d755bca4b54312d3f4dadc263fad1e756941c662675",
+      "bytes": 7768
+    }
+  ],
+  "reviewedFileNotes": {
+    "web/src/EntryDetail.tsx": "Feature integration: PitchAccent is keyed by entry.id, resetting pair-selection state when the entry changes."
+  },
+  "catalog": {
+    "root": "/workspace/scratch/45efe437844c/n2-completion/accent-preview",
+    "version": "cc40bdcf01f0100b27d8",
+    "snapshot": "18bcfffb78a3d3d00b2d54280aa9569bceb712dd251e4cf1b0214f03c392df66",
+    "entries": 219427,
+    "pitchAccentEntryCount": 4442,
+    "pitchAccentPatternCount": 6579,
+    "pitchAccentTargetCount": 4791,
+    "evidenceFiles": [
+      {
+        "path": "manifest.json",
+        "sha256": "fd414cba9c6099c6628b077d02b8dd91076e50a48a7621254b2d3ca0a569d310",
+        "bytes": 2416
+      },
+      {
+        "path": "catalog-integrity.json",
+        "sha256": "63b24fa2cd5535b64a0c1ec2284fd836df061b2a93d7e4da42da7dd092626716",
+        "bytes": 417549
+      },
+      {
+        "path": "cc40bdcf01f0100b27d8/pitch-accent.json",
+        "sha256": "2a4bbf48c72ff56bb15e9a5027e784b1fa665b9e677e9364db337a447b3c12b9",
+        "bytes": 3185946
+      },
+      {
+        "path": "cc40bdcf01f0100b27d8/pitch-accent-sources.json",
+        "sha256": "17243061987296eee4f0fe7cc95f96239ae8775cbfd2ebf1238ff6799b0a76ba",
+        "bytes": 3768
+      }
+    ]
+  },
+  "checks": [
+    {
+      "name": "Exact pair matching",
+      "method": "Code review plus actual SDK read from the sealed full catalog through a filesystem-backed fetch adapter. The SDK verified the catalog inventory and requested shard checksums.",
+      "result": "passed",
+      "sample": {
+        "id": 1007520,
+        "form": "怠い",
+        "patterns": [
+          {
+            "reading": "たるい",
+            "accentTypes": [
+              2
+            ]
+          },
+          {
+            "reading": "だるい",
+            "accentTypes": [
+              2,
+              0
+            ]
+          }
+        ]
+      },
+      "observed": "The two readings retained distinct patterns. Frontend filtering requires exact form and reading and only exposes actual entry forms, or actual readings for kana-only entries."
+    },
+    {
+      "name": "Zero versus missing",
+      "method": "Code review and focused SDK checks.",
+      "result": "passed",
+      "samples": [
+        {
+          "id": 1007520,
+          "reading": "だるい",
+          "accentTypes": [
+            2,
+            0
+          ]
+        },
+        {
+          "id": 1001010,
+          "form": "うっかり",
+          "pitchAccentStatus": "missing",
+          "pitchAccentsLength": 0,
+          "sensesPreserved": true
+        }
+      ],
+      "pitchLevels": {
+        "length": 3,
+        "accent": 0,
+        "result": [
+          "L",
+          "H",
+          "H",
+          "H"
+        ]
+      },
+      "observed": "Zero is a valid accent value; absent data uses a distinct status and an empty array."
+    },
+    {
+      "name": "Independent optional loading",
+      "method": "Focused real-catalog SDK read with request recording.",
+      "result": "passed",
+      "sampleId": 1007520,
+      "observed": "Default getEntry() did not request pitch-accent files and did not add pitchAccentStatus. Explicit pitchAccent:true loaded the accent layer."
+    },
+    {
+      "name": "HTTP failure isolation and retry",
+      "method": "Focused SDK check against the same real sealed catalog; the fetch adapter deliberately returned HTTP 503 only for pitch-accent.json. No successful data was invented.",
+      "result": "passed",
+      "sampleId": 1007520,
+      "failedRead": {
+        "pitchAccentStatus": "error",
+        "pitchAccentsLength": 0,
+        "coreSenseCount": 11,
+        "coreSensesDeepEqualToDefaultRead": true
+      },
+      "retry": {
+        "sameSnapshot": true,
+        "pitchAccentStatus": "available",
+        "patternsDeepEqualToSuccessfulRead": true
+      },
+      "observed": "After removing the HTTP 503 interception, another request on the same snapshot recovered successfully. Core senses were retained during the failure."
+    },
+    {
+      "name": "Source order and React keys",
+      "method": "Code review and read-only inspection of the complete real accent catalog.",
+      "result": "passed",
+      "sourceOrderSamples": [
+        {
+          "id": 1000520,
+          "level": "N1",
+          "form": "あら",
+          "reading": "あら",
+          "accentTypes": [
+            1,
+            0,
+            2
+          ]
+        },
+        {
+          "id": 1005970,
+          "level": "N2",
+          "form": "じゃん拳",
+          "reading": "じゃんけん",
+          "accentTypes": [
+            3,
+            1,
+            0
+          ]
+        }
+      ],
+      "duplicateRenderedPatternKeys": 0,
+      "observed": "Accent arrays are rendered without sorting. Within each selected pair, the frontend pattern keys were unique throughout the real catalog."
+    },
+    {
+      "name": "Static browser benchmark preconditions",
+      "method": "Read benchmark code and reproduce only its dataset-selection logic against the real complete catalog. No browser was launched.",
+      "result": "passed_preconditions_only",
+      "samples": {
+        "N1": 1000520,
+        "N2": 1005970,
+        "pairSwitch": {
+          "id": 1000225,
+          "missing": {
+            "form": "偸閑",
+            "reading": "あからさま"
+          },
+          "available": {
+            "form": "白地",
+            "reading": "あからさま",
+            "accentTypes": [
+              0
+            ]
+          }
+        },
+        "missingEntry": 1001010
+      },
+      "sourceAttribution": "Copyright (c) 2023 National Institute for Japanese Language and Linguistics",
+      "sourceLicense": "BSD-3-Clause",
+      "observed": "The actual catalog provides all selected entries and pair states, the expected multi-accent arrays, and the license and attribution strings asserted by the browser benchmark."
+    }
+  ],
+  "boundaries": {
+    "chromiumExecuted": false,
+    "fullTestSuiteExecuted": false,
+    "filesModifiedDuringReview": false,
+    "newTestsExecutedForThisRecord": false,
+    "statement": "This record captures the completed audit and existing focused checks. It does not claim that the Chromium benchmark, screenshots, layout assertions, or browser interaction assertions were executed or passed. Backend provenance, extraction, matching implementation, and CI were assigned to a separate reviewer."
+  }
+}

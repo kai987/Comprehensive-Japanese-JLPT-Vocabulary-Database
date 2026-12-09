@@ -37,7 +37,7 @@ class Catalog:
         self._kana=None;self._pos=None
         self._pos_members={};self._level_members={}
         self._last_browse=None
-        self._japanese=None;self._japanese_buckets=OrderedDict();self._japanese_learning=None
+        self._japanese=None;self._japanese_buckets=OrderedDict();self._japanese_learning=None;self._pitch=None
         if japanese_catalog is not None:
             try:
                 from . import public_catalog
@@ -61,9 +61,13 @@ class Catalog:
                 notes=defaultdict(list)
                 for row in json.loads((version/FILENAME).read_text(encoding='utf-8')):notes[row['id']].append(row)
                 self._japanese_learning=dict(notes)
+            if manifest.get('pitchAccent')==1:
+                self._pitch=({row['id']:row['patterns'] for row in json.loads((version/'pitch-accent.json').read_text(encoding='utf-8'))},
+                             json.loads((version/'pitch-accent-sources.json').read_text(encoding='utf-8')))
     def manifest(self):
         result=dict(mode='local',snapshot=self.metadata['sha256'],created=self.metadata['created'],entries=self.count,sources=['dictionary',*self.paths],credits=CREDITS,license=LICENSE,kanaIndex=True,posIndex=True)
         if self._japanese:result.update({k:v for k,v in self._japanese[1].items() if k.startswith('japanese')})
+        if self._pitch:result.update({k:v for k,v in self._japanese[1].items() if k.startswith('pitchAccent')})
         return result
     def japanese_detail(self,eid):
         if self._japanese is None:return {}
@@ -79,6 +83,10 @@ class Catalog:
         if self._japanese_learning is not None:
             notes=self._japanese_learning.get(eid,[])
             result.update(japaneseLearningNotes=deepcopy(notes),japaneseLearningStatus='available' if notes else 'missing')
+        if self._pitch is not None:
+            patterns=self._pitch[0].get(eid,[])
+            result.update(pitchAccents=deepcopy(patterns),pitchAccentSources=deepcopy(self._pitch[1]),
+                          pitchAccentStatus='available' if patterns else 'missing')
         return result
     def search(self,q,reading='',limit=60,level='',pos=''):
         key=norm(q or reading); read=norm(reading); limit=max(1,min(100,int(limit)))
@@ -162,6 +170,8 @@ class Catalog:
                 elif key=='exams':
                     result['examEvidence']=qrows(db,"SELECT w.word_id,w.lemma,e.session,e.role,e.evidence_class,coalesce(r.status,'unreviewed') AS review_status,(SELECT count(*) FROM candidates WHERE word_id=w.word_id) AS candidates FROM candidates c JOIN words w USING(word_id) JOIN events e USING(word_id) LEFT JOIN event_reviews r ON r.event_id=e.id WHERE c.ent_seq=? ORDER BY e.session DESC",(eid,))
             result.update(self.japanese_detail(eid))
+            if self._pitch is not None and not any(row['level'] in ('N1','N2') for row in result.get('levels',[])):
+                result.update(pitchAccents=[],pitchAccentSources=[],pitchAccentStatus='out_of_scope')
             return result
     def ranked(self,limit=100):
         if 'priority' not in self.paths: return []

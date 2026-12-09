@@ -55,12 +55,21 @@ async function japanesePaths(id){
  return [prefix+'index.json',prefix+'sources.json',...(index[id%256][1]?[prefix+'entries/'+id%256+'.json']:[]),
   ...(meta.japaneseLearning===1?[meta.version+'/japanese-learning.json']:[])];
 }
+async function pitchPaths(id){
+ if(meta.pitchAccent!==1)return [];
+ const entry=(await source(`${meta.version}/entries/${id%1024}.json`)).find(row=>row.id===id);
+ assert.ok(entry);
+ // Count the same advertised optional detail layer in both byte models. This
+ // benchmark compares browse/Chinese sharding, not removal of pitch content.
+ return entry.levels?.some(row=>row.level==='N1'||row.level==='N2')
+  ?[meta.version+'/pitch-accent.json',meta.version+'/pitch-accent-sources.json']:[];
+}
 async function pathsForDetail(id){
  const bucket=id%64,index=await source(meta.version+'/chinese/index.json');
  assert.equal(index.length,64);assert.equal(index[bucket][0],bucket);
  return [`${meta.version}/entries/${id%1024}.json`,`${meta.version}/chinese/index.json`,
   ...(index[bucket][1]?[`${meta.version}/chinese/references/${bucket}.json`]:[]),
-  ...(index[bucket][2]?[`${meta.version}/chinese/supplements/${bucket}.json`]:[]),...await japanesePaths(id)];
+  ...(index[bucket][2]?[`${meta.version}/chinese/supplements/${bucket}.json`]:[]),...await japanesePaths(id),...await pitchPaths(id)];
 }
 function byteModels(records,legacyPaths){
  const controls=records.filter(row=>row.path==='manifest.json'||row.path==='catalog-integrity.json');
@@ -181,7 +190,7 @@ try{
  for(const [id,kind] of [[1400800,'supplement'],[1325680,'revised'],[1143850,'candidate']]){
   const entryPath=`${meta.version}/entries/${id%1024}.json`,entry=(await source(entryPath)).find(row=>row.id===id);assert.ok(entry);
   await exercise({name:`detail-${kind}`,query:{entry:String(id)},expectedPaths:await pathsForDetail(id),
-   legacyPaths:[entryPath,...(meta.chineseReferenceCount?[meta.version+'/chinese-references.json']:[]),...(meta.chineseSupplementCount?[meta.version+'/chinese-supplements.json']:[]),...await japanesePaths(id)],
+   legacyPaths:[entryPath,...(meta.chineseReferenceCount?[meta.version+'/chinese-references.json']:[]),...(meta.chineseSupplementCount?[meta.version+'/chinese-supplements.json']:[]),...await japanesePaths(id),...await pitchPaths(id)],
    check:(page,ready)=>checkDetail(page,ready,entry,kind,references,supplements)});
  }
  const report={scope:'Actual built Chromium UI and full sealed catalog on the supplied localhost/CI server. Each case has a fresh browser context and worker cache; server/OS caches are not reset. One observation per route, not WAN latency or a statistical speed claim. No data interception or API fixture is used.',
