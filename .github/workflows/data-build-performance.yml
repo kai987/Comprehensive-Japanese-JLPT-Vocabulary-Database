@@ -48,8 +48,9 @@ concurrency:
 jobs:
   full-source:
     runs-on: ubuntu-latest
-    # Nine builds, including eight independent source and learning-layer audits.
-    timeout-minutes: 40
+    # Nine builds and eight independent audits now verify over 2,500 learning
+    # records. Keep every gate and allow room beyond the prior 34-minute run.
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
         with:
