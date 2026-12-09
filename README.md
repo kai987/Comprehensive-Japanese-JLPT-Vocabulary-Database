@@ -118,3 +118,16 @@ python -m scripts.japanese_review evaluate tests/fixtures/japanese-review-evalua
 新文件 `japanese-learning.json` 与父日文补充、目标上下文及原例句逐条绑定，并加入公开完整性清单。SDK 1.2 通过 `getEntry(id, { japanese: true, learning: true })` 显式加载；旧调用没有额外学习文件请求。学习资料失败时保留可用词典释义，允许重试；日文、中文和英文切换不会改变原学习记录。
 
 数据字段、维护及独立审计见[学习说明规范](docs/japanese-learning.md)，首批选词与语义边界见[内容批次说明](docs/japanese-learning-batch-001.md)，正式验收见[发布记录](docs/v1.9.3-release.md)及[机器可读报告](validation/v1.9.3-learning.json)。
+
+### 后续按义项补例：第二批
+
+2026-12-09 继续为 104 个词条的 142 个 N1 缺例句义项补充原创日中例句，包括
+「相」的两种接头辞功能及常用动词、名词、形容词、副词。原创学习层累计为
+135 个词条、196 个义项、196 组日中例句及 322 组搭配；全部仍为 AI 辅助、
+未人工审校。首批内容保持不变。
+
+正式基线的 N1 可读义项共 5,390 个，本批将缺例句义项从 2,479 个减少到 2,337
+个；全库缺口从 222,567 个减少到 222,425 个，尚未全部补齐。新增统计工具按
+实际义项去重，区分词条数、可读义项、隐藏记录、来源参考及不同语言下的显示，
+并接入正式构建报告。详见[第二批内容与覆盖口径](docs/sense-example-batch-002.md)、
+[验收汇总](validation/sense-examples-batch-002.json)及[统计命令](docs/examples.md)。
