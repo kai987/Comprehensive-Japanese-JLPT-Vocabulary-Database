@@ -50,3 +50,10 @@ python -m scripts.example_coverage data/public \
 历史产物可显式传入 `--frozen-lock ci/frozen-source-pair.json`，使用现有冻结快照
 规则核对身份，同时保留完整校验和验证。正式生产构建等价工作流自动保存聚合
 报告 `sense-example-coverage.json`，不会自动上传带词典正文的缺例句队列。
+
+## 2026-12-09 的 N1 全量缺口处理
+
+在第二批之后重新统计的 2,337 个缺口中，本轮补入 2,334 组原创日中例句。
+目前 N1 为 5,387 / 5,390 个可读义项有例句，尚余 3 个来源疑点。
+疑点保留在分母中；其他等级的覆盖计数未改变。
+内容边界与逐项原因见[N1 补充记录](sense-example-n1-20261209.md)。

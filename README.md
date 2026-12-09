@@ -122,7 +122,7 @@ python -m scripts.japanese_review evaluate tests/fixtures/japanese-review-evalua
 ### 后续按义项补例：第二批
 
 2026-12-09 继续为 104 个词条的 142 个 N1 缺例句义项补充原创日中例句，包括
-「相」的两种接头辞功能及常用动词、名词、形容词、副词。原创学习层累计为
+「相」的两种接头辞功能及常用动词、名词、形容词、副词。第二批完成时，原创学习层累计为
 135 个词条、196 个义项、196 组日中例句及 322 组搭配；全部仍为 AI 辅助、
 未人工审校。首批内容保持不变。
 
@@ -131,3 +131,13 @@ python -m scripts.japanese_review evaluate tests/fixtures/japanese-review-evalua
 实际义项去重，区分词条数、可读义项、隐藏记录、来源参考及不同语言下的显示，
 并接入正式构建报告。详见[第二批内容与覆盖口径](docs/sense-example-batch-002.md)、
 [验收汇总](validation/sense-examples-batch-002.json)及[统计命令](docs/examples.md)。
+
+### N1 全量缺口补充（2026-12-09）
+
+本轮逐项处理此前全部 2,337 个 N1 缺例句义项，新增 **2,334 组日中例句**。
+N1 可读义项覆盖达到 **5,387 / 5,390（99.9443%）**，
+剩余 3 个源数据疑点保持缺口并列出依据，未从分母剔除。学习层累计 1,499 个词条、
+2,530 条说明与日中例句；原有 196 条保持不变，全部仍为 AI 辅助、未人工审校。
+
+范围、例句、三个待核实条目及验证方式见[N1 补充记录](docs/sense-example-n1-20261209.md)、
+[验收汇总](validation/sense-examples-n1-20261209.json)和[逐条 AI 复核记录](validation/sense-examples-n1-20261209-review.json)。
