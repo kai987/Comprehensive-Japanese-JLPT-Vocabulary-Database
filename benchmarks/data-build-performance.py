@@ -110,6 +110,10 @@ def _single(repo,source,tomoshi,work,producer,layer_cache,matching_policy,valida
             learning=audit_japanese_learning(output,manifest,inventory['files'],
                 registry_path=repo/'scripts'/'japanese-learning.json',editorial_path=repo/'scripts'/'japanese-supplements.json')
             if learning['file_count']:evidence['japanese_learning_verification']=learning
+        if manifest.get('pitchAccent')==1:
+            from pitch_accent_audit import audit as audit_pitch_accent
+            evidence['pitch_accent_verification']=audit_pitch_accent(output,manifest,inventory['files'],
+                source_path=repo/'scripts'/'pitch-accent-source.json',excerpt_path=repo/'scripts'/'pitch-accent-unidic.json')
         if expected_references is not None:
             actual=json.loads((output/manifest['version']/'chinese-references.json').read_text())
             stripped=[{'id':row['id'],'references':[{k:v for k,v in ref.items() if k!='candidate'} for ref in row['references']]} for row in actual]
@@ -279,6 +283,18 @@ def comparison_pair(reference,candidate):
                 raise ValueError('Japanese learning comparison counts differ from the actual manifest')
             proved_extensions.add(expected)
             for key in ('japaneseLearning','japaneseLearningEntryCount','japaneseLearningNoteCount'):manifest.pop(key,None)
+        pitch_proof=result.pop('pitch_accent_verification',None)
+        if pitch_proof is not None:
+            expected=[version+'/pitch-accent.json',version+'/pitch-accent-sources.json']
+            if pitch_proof.get('files')!=expected or pitch_proof.get('file_count')!=2 or not all(path in result['public_files'] for path in expected):
+                raise ValueError('Pitch accent comparison proof does not identify both exact files')
+            if pitch_proof.get('files_sha256')!=evidence_digest({path:result['public_files'][path] for path in expected}):
+                raise ValueError('Pitch accent comparison proof differs from the actual inventory')
+            counts=pitch_proof.get('counts',{})
+            if type(manifest.get('pitchAccent')) is not int or manifest['pitchAccent']!=1 or any(type(counts.get(k)) is not int or type(manifest.get('pitchAccent'+k.title()+'Count')) is not int or counts[k]!=manifest.get('pitchAccent'+k.title()+'Count') for k in ('entry','pattern','target')):
+                raise ValueError('Pitch accent comparison counts differ from the actual manifest')
+            proved_extensions.update(expected)
+            for key in ('pitchAccent','pitchAccentEntryCount','pitchAccentPatternCount','pitchAccentTargetCount'):manifest.pop(key,None)
         result['public_files']={k.removeprefix(version+'/'):v for k,v in result['public_files'].items() if k not in ('manifest.json',version+'/chinese-references.json',version+'/chinese-supplements.json') and k not in proved_extensions}
         for k in ('version','bytes','chineseReferenceCount','chineseReferenceOnlyCount','chineseCandidateCount','chineseSupplementCount','chineseSupplementEntryCount'):manifest.pop(k,None)
         if paging_proof:
@@ -296,13 +312,14 @@ def comparison_pair(reference,candidate):
     paging_extension='paging_verification' in candidate or 'paging_verification' in reference
     japanese_extension='japanese_verification' in candidate or 'japanese_verification' in reference
     learning_extension='japanese_learning_verification' in candidate or 'japanese_learning_verification' in reference
-    left,right=(core(reference),core(candidate)) if extension or candidate_extension or supplement_extension or correction_extension or matching_extension or paging_extension or japanese_extension or learning_extension else (reference_comparison,candidate_comparison)
+    pitch_extension='pitch_accent_verification' in candidate or 'pitch_accent_verification' in reference
+    left,right=(core(reference),core(candidate)) if extension or candidate_extension or supplement_extension or correction_extension or matching_extension or paging_extension or japanese_extension or learning_extension or pitch_extension else (reference_comparison,candidate_comparison)
     if supplement_extension:
         for k in ('chinese_references','chinese_candidates'):
             if reference_comparison.get(k)!=candidate_comparison.get(k):raise ValueError('existing Chinese data changed: '+k)
     if candidate_extension and reference_comparison.get('chinese_references')!=candidate_comparison.get('chinese_references'):
         raise ValueError('existing reference glosses changed')
-    if correction_extension or matching_extension or paging_extension or japanese_extension or learning_extension:
+    if correction_extension or matching_extension or paging_extension or japanese_extension or learning_extension or pitch_extension:
         for key in ('chinese_references','chinese_candidates','chinese_supplements'):
             if key in reference_comparison and reference_comparison[key]!=candidate_comparison.get(key):
                 raise ValueError('unregistered existing Chinese change: '+key)
@@ -316,6 +333,7 @@ def comparison_pair(reference,candidate):
     if paging_extension:scope+='; additional paging files independently proved against retained legacy rows'
     if japanese_extension:scope+='; Japanese files independently checked against pinned original sources, target pairs and editorial records'
     if learning_extension:scope+='; only the independently proved Japanese learning file and three capability fields excluded, with exact committed text, parent definition/target/pair binding and complete example translations verified'
+    if pitch_extension:scope+='; only the two independently reconstructed UniDic accent files and four capability fields excluded; exact pair/restricted POS, verb class, ordered accent types, attribution and complete N1/N2 coverage checked'
     return left,right,scope
 
 def main():
@@ -361,6 +379,7 @@ def main():
     report['paging_verification']=candidate.get('paging_verification')
     report['japanese_verification']=candidate.get('japanese_verification')
     report['japanese_learning_verification']=candidate.get('japanese_learning_verification')
+    report['pitch_accent_verification']=candidate.get('pitch_accent_verification')
     evidence_file=a.output.with_name(a.output.stem+'-evidence.json')
     evidence_file.write_text(json.dumps({'baseline':reference,'candidate':candidate},ensure_ascii=False,indent=2)+'\n')
     report['actual_and_normalized_evidence']={'file':evidence_file.name,'sha256':hashlib.sha256(evidence_file.read_bytes()).hexdigest()}

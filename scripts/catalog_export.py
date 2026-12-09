@@ -117,6 +117,9 @@ def _export(master,output,examples=None,tomoshi=None,*,prepared_chinese=None,ind
                 try:from .japanese_learning import write_layer as write_learning
                 except ImportError:from japanese_learning import write_layer as write_learning
                 manifest.update(write_learning(root))
+            try:from .pitch_accent import write_layer as write_pitch
+            except ImportError:from pitch_accent import write_layer as write_pitch
+            manifest.update(write_pitch(root))
             (tmp/'manifest.json').write_text(js(manifest),encoding='utf-8')
         (tmp/'chinese.sqlite').unlink(missing_ok=True)
         size=sum(p.stat().st_size for p in tmp.rglob('*') if p.is_file())

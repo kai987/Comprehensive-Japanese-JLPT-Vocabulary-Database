@@ -1,10 +1,14 @@
 # Comprehensive Japanese JLPT Vocabulary Database
 
-独立的日语词汇数据基础设施。以 N1 为首期学习场景，面向 N1–N5、通用日语、其他学习应用。当前版本 V1.9.3：独立词汇库、IT 日报及 N1 沉浸式陪练共享词汇服务，提供可追踪的日文释义审校流程，以及绑定到具体义项的中日学习说明。
+N1/N2 现支持来自 **UniDic 2025.12** 的辞书形音调：音调编号、分拍高低图、
+表记／读音切换及完整来源许可。实际覆盖 N1 **2,864 / 3,054**、N2 **1,578 / 1,737**
+个词条；缺失值明确保留。多音调型与词性候选不强行合并，详见[音调数据与覆盖口径](docs/pitch-accent.md)。
+
+独立的日语词汇数据基础设施。以 N1 为首期学习场景，面向 N1–N5、通用日语、其他学习应用。当前词汇库版本 V1.10.0：新增 N1/N2 辞书形音调，继续提供可追踪的日文释义审校流程，以及绑定到具体义项的中日学习说明。独立词汇库、IT 日报及 N1 沉浸式陪练共用的词汇服务保持兼容。
 
 ## 快速开始
 
-Python 3.10+。将自行取得的原始文件放在 data/raw/，将有权使用的固定测试样本放在 data/private/。不要将原始或衍生词典、语料库、考试数据提交到公开仓库。
+Python 3.10+。将自行取得的原始文件放在 data/raw/，将有权使用的固定测试样本放在 data/private/。不要将未经许可的词典、语料库或考试数据提交到公开仓库；本项目保留的 UniDic 音调摘录遵循下述来源许可。
 
 ```sh
 python -m pip install -r requirements.txt
@@ -29,7 +33,7 @@ python scripts/vocab.py coverage data/processed/dictionary.sqlite data/private/s
 
 ## 数据来源及许可
 
-代码沿用仓库 LICENSE；第三方数据不受代码许可证覆盖。JMdict 由 Electronic Dictionary Research and Development Group (EDRDG) 提供：https://www.edrdg.org/jmdict/j_jmdict.html 。原始文件：https://ftp.edrdg.org/pub/Nihongo/JMdict_NG.gz 。使用及分发前应遵循 EDRDG 当前许可、署名及更新要求：https://www.edrdg.org/edrdg/licence.html 。例句、BCCWJ、等级库和考试材料的许可须分别审查。公开仓库只保存代码、合成测试、文档和汇总验证指标；不公开第三方原始/派生数据或试题。公开 Pages 仅发布经许可白名单与完整性核验的词汇分片；本地研究数据仍不公开。
+代码沿用仓库 LICENSE；第三方数据不受代码许可证覆盖。JMdict 由 Electronic Dictionary Research and Development Group (EDRDG) 提供：https://www.edrdg.org/jmdict/j_jmdict.html 。原始文件：https://ftp.edrdg.org/pub/Nihongo/JMdict_NG.gz 。使用及分发前应遵循 EDRDG 当前许可、署名及更新要求：https://www.edrdg.org/edrdg/licence.html 。例句、BCCWJ、等级库和考试材料的许可须分别审查。公开仓库保存代码、合成测试、项目原创学习补充、文档和验证指标，并保存按 BSD-3-Clause 许可分发的固定 UniDic 音调摘录及完整声明；不公开未经许可的第三方数据或试题。公开 Pages 仅发布经许可白名单与完整性核验的词汇分片；本地研究数据仍不公开。音调来源的具体范围与提取凭据见[音调数据说明](docs/pitch-accent.md)。
 
 ## V1.2 BCCWJ 词频侧库
 
@@ -70,7 +74,7 @@ python scripts/vocab.py coverage data/processed/dictionary.sqlite data/private/s
 
 ## V1.9 日文释义与多语言显示
 
-当前版本的三站部署和核验记录见 [V1.9.1–V1.9.3 发布说明](docs/v1.9.3-release.md)、[正式 CI](validation/v1.9.3-learning-ci.json)及[线上验收](validation/v1.9.3-learning-live.json)。最初的日文释义接入记录保留于 [V1.9.0 发布说明](docs/japanese-definitions-release.md)及[验收报告](validation/v1.9.0-japanese.json)。
+此前三站共享服务的部署和核验记录见 [V1.9.1–V1.9.3 发布说明](docs/v1.9.3-release.md)、[正式 CI](validation/v1.9.3-learning-ci.json)及[线上验收](validation/v1.9.3-learning-live.json)。最初的日文释义接入记录保留于 [V1.9.0 发布说明](docs/japanese-definitions-release.md)及[验收报告](validation/v1.9.0-japanese.json)。
 
 引入 Japanese WordNet 2.1 和国立国语研究所《基本動詞ハンドブック》开放数据。来源许可、下载校验和导入边界见 [日文来源说明](docs/japanese-sources.md)；固定 N1 样本的来源覆盖与实际发布覆盖分开记录于 [覆盖率汇总](docs/japanese-coverage.json)。
 

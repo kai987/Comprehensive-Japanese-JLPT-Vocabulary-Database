@@ -4,7 +4,7 @@ import {SDK_VERSION,hasJapaneseLearning,validateJapaneseLearning,validateJapanes
 import {learningCatalogFixture,learningFixtureEntry,rehashLearning} from './fixtures/japanese-learning.mjs';
 
 test('learning requires double opt-in and legacy/default reads never request it',async()=>{
- assert.equal(SDK_VERSION,'1.2.0');
+ assert.equal(SDK_VERSION,'1.3.0');
  for(const capability of [false,true]){
   const f=await learningCatalogFixture({capability}),s=await f.client.openSnapshot();
   const before=f.calls.length;
