@@ -145,6 +145,74 @@ class JapaneseCatalogAuditTests(unittest.TestCase):
         self.assertTrue(all(path.startswith(self.version + '/japanese/') for path in proof['files']))
         self.assertEqual(len(proof['raw_source_provenance_sha256']), 64)
 
+    def test_target_hash_is_computed_once_only_for_used_senses(self):
+        extra = self.source('wordnet', 'w2', '1', '開ける', ['v'], ['open'])
+        self.sources.append(extra)
+        reference = self.reference(extra)
+        reference.update(status='candidate', method='english_gloss_overlap',
+                         candidates=copy.deepcopy(self.definitions[0]['candidates']))
+        self.publish([*self.definitions, reference])
+        original = ja.digest
+        observed = []
+
+        def record(value):
+            if isinstance(value, dict) and set(value) == {'id', 'forms', 'readings', 'pairs', 'sense'}:
+                observed.append((value['id'], value['sense']['id']))
+            return original(value)
+
+        with patch.object(ja, 'digest', record):
+            proof = self.audit()
+        self.assertEqual(proof['core_entries_checked'], 2)
+        self.assertEqual(proof['counts']['candidate'], 2)
+        self.assertEqual(observed, [(1, 1)])
+
+    def test_deferred_hash_retains_each_senses_pos_and_pair_restrictions(self):
+        entry = copy.deepcopy(self.entry)
+        entry['senses'].append({'id': 3, 'glosses': [{'lang': 'eng', 'text': 'opening'}],
+                                'pos': ['n'], 'restrictions': [], 'notes': []})
+        actual, contexts = ja._contexts(entry)
+        self.assertEqual(contexts[1]['pos'], {'v'})
+        self.assertEqual(contexts[2]['pos'], {'v'})
+        self.assertEqual(contexts[3]['pos'], {'n'})
+        self.assertEqual(contexts[1]['pairs'], {('開ける', 'あける')})
+        self.assertEqual(contexts[2]['pairs'], {('空ける', 'あける')})
+        self.assertEqual(contexts[3]['pairs'], actual)
+        self.assertEqual(ja._target_hash(contexts[1]), self.target_hash(1))
+        self.assertEqual(ja._target_hash(contexts[2]), self.target_hash(2))
+        sense = {**entry['senses'][2], 'glosses': [{'lang': 'eng', 'text': 'opening', 'kind': None}]}
+        self.assertEqual(ja._target_hash(contexts[3]), fingerprint({
+            'id': entry['id'], 'forms': entry['forms'], 'readings': entry['readings'],
+            'pairs': entry['pairs'], 'sense': sense}))
+
+    def test_nonfinite_json_in_an_unused_core_sense_is_rejected(self):
+        other = copy.deepcopy(self.other)
+        other['senses'][0]['notes'] = ['NUMBER_PLACEHOLDER']
+        raw = json.dumps([other], ensure_ascii=False)
+        for token in ('NaN', 'Infinity', '-Infinity', '1e999', '-1e999'):
+            with self.subTest(token=token):
+                (self.base / 'entries/2.json').write_text(
+                    raw.replace('"NUMBER_PLACEHOLDER"', token), encoding='utf-8')
+                with self.assertRaisesRegex(ValueError, 'non-finite JSON number'):
+                    self.audit()
+
+    def test_lone_surrogate_in_unused_core_keys_and_values_is_rejected(self):
+        for notes in (['\ud800'], ['\udfff'], [{'\ud800': 'value'}], [{'\udfff': 'value'}]):
+            with self.subTest(notes=repr(notes)):
+                other = copy.deepcopy(self.other)
+                other['senses'][0]['notes'] = notes
+                (self.base / 'entries/2.json').write_text(
+                    json.dumps([other], ensure_ascii=True), encoding='utf-8')
+                with self.assertRaises(UnicodeEncodeError):
+                    self.audit()
+
+    def test_valid_surrogate_pairs_and_literal_backslash_u_remain_valid(self):
+        other = copy.deepcopy(self.other)
+        other['senses'][0]['notes'] = ['\U0001f600', r'\ud800', {'\U0001f600': r'\udfff'}]
+        path = self.base / 'entries/2.json'
+        path.write_text(json.dumps([other], ensure_ascii=True), encoding='utf-8')
+        self.assertEqual(ja.read(path), [other])
+        self.assertEqual(self.audit()['core_entries_checked'], 2)
+
     def test_resealed_source_text_examples_and_hash_changes_are_rejected(self):
         for field, value in [('text', '伪造的定义。'), ('examples', ['伪造的例句。']),
                              ('sourceHash', 'f' * 64)]:
