@@ -13,6 +13,8 @@
 
 原有 `phase_seconds.cold_build_total` 保留构建阶段口径，不能当作完整 CI 耗时。Actions 摘要同时显示构建、子进程实际耗时、审计小计及各审计环节的总耗时/测量次数；审计小计已包含在子进程时间内，不再次相加。历史报告缺少计时或汇总项不完整时显示 `—`，不会按零计算。
 
+2026-12-10 本轮的实际运行耗时、同环境组件对照、数据等价性及 Pages 发布结果见[完整验收报告](ci-validation-optimization-20261210.md)与[结构化验收凭据](../validation/ci-validation-optimization-20261210.json)。
+
 ## 触发规则
 
 - PR 到 main：按修改范围运行 Python 3.10/3.12 或 Web 测试；新提交取消过时测试。开发分支 push 不再与 PR 重复运行相同的 CI。
