@@ -1,0 +1,127 @@
+{
+  "archive": {
+    "bytes": 16762100,
+    "sha256": "f1ac8d3760bb50d43c18eac688fdb94fdadb81658ba57d4dd13f2f6431debd13"
+  },
+  "artifact_id": 16444249498,
+  "authenticated_report_members": {
+    "cold.json": {
+      "bytes": 3352546,
+      "sha256": "8c6a57aa09e62c2aa9f08282150c7d265504c665441c0a72f5cf31ec7198d414"
+    },
+    "full-build-evidence.json": {
+      "bytes": 2971552,
+      "sha256": "2117c0d12ef2772f77f293f5c5b23f669e3e0d64de8c1523b18e67af63f87b5a"
+    },
+    "full-build-scenarios.json": {
+      "bytes": 20539322,
+      "sha256": "1802e8bcf45d73bafdce8f333b613e462b77bda696098e4e7192907992bd7ddd"
+    },
+    "full-build.json": {
+      "bytes": 1374834,
+      "sha256": "ab7e827ed930bed999de3501a4e9a51334c792e87a9fadc8590a4d6d15ae0664"
+    },
+    "seed-join/cold-artifact.json": {
+      "bytes": 489,
+      "sha256": "2593aa1e8cd18b3589de53fcffd6df7a53e2451aaa1b84b293ca8e893755e035"
+    }
+  },
+  "base_acceptance_receipt": {
+    "bytes": 11705,
+    "sha256": "07c8760ab65290b9740f94f713e9c8f0ddced3c9c9759bce610a8fa210fc3bd5"
+  },
+  "base_verifier": {
+    "bytes": 21078,
+    "sha256": "a371f97a7ea2aeff45099665f767a61cba5fe45a28484e62d53d480218dc6951"
+  },
+  "baseline_producer": "a7aa55ddeeeebaa83caf89e53fc3da42512ed1d1134e2c6c7864c949e679c77c",
+  "baseline_proof_sha256": "e8d16def9ffbbf36a1ddaf67341d6a702330b022199a10825e327125a7232a77",
+  "candidate_producer": "82adc557eea10a184da111e46407309b9cbeb192b800a6f8a5a4987b0a3be24e",
+  "candidate_proof_sha256": "a9df7eea0412eb8eee7a0ae2a9f380dacdf6062b1e42fe867f32d7bb84b1bbf5",
+  "catalog_version": "f48927e913e1f8181703",
+  "cold_helper_receipt": {
+    "artifact_id": 16444269073,
+    "head_sha": "46ea0910312171a2932a42de0f156c2c3e429ddc",
+    "members": {
+      "cold.json": {
+        "bytes": 3352546,
+        "sha256": "8c6a57aa09e62c2aa9f08282150c7d265504c665441c0a72f5cf31ec7198d414"
+      }
+    },
+    "name": "ci-cold-result-48624317474-1",
+    "producer_job": "cold",
+    "repository": "kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database",
+    "run_attempt": 1,
+    "run_id": 48624317474,
+    "zip_bytes": 521905,
+    "zip_sha256": "c1d1bf6dfbdd79df1e94f0b56f2c906739a5f418e9f7f07c6749ab7c38e9ff3b"
+  },
+  "complete_candidate_proof_equal": true,
+  "head_sha": "46ea0910312171a2932a42de0f156c2c3e429ddc",
+  "kind": "batched-seed-hosted-supplement",
+  "manifest": {
+    "bytes": 2416,
+    "sha256": "fd3f497db158713593b5830dbe8f02d5918a8f20332c9e15a47c42481ecdc19c"
+  },
+  "manifest_fields_allowed_to_change": [],
+  "previous_report": {
+    "candidate_proof_sha256": "a9df7eea0412eb8eee7a0ae2a9f380dacdf6062b1e42fe867f32d7bb84b1bbf5",
+    "execution_id": "48549376371-1-0e4ce18ba2905dc1ad0ecacc7ce7e707c1da4fe7",
+    "report_file": {
+      "bytes": 1374798,
+      "sha256": "38944ca8d02e5c8aae7f8397d82bd45f09e0679b518d5a000f78a47107d8034f"
+    },
+    "scenario_file": {
+      "bytes": 20539322,
+      "sha256": "1802e8bcf45d73bafdce8f333b613e462b77bda696098e4e7192907992bd7ddd"
+    }
+  },
+  "repository": "kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database",
+  "run_attempt": 1,
+  "run_id": 48624317474,
+  "runtime": {
+    "current": {
+      "python": "3.12.16 (main, Oct 26 2026, 02:48:44) [GCC 15.2.0]",
+      "sqlite_source_id": "2024-08-13 09:16:08 c9c2ab54ba1f5f46360f1b4f35d849cd3f080e6fc2b6c60e91b16c63f69aalt1"
+    },
+    "previous": {
+      "python": "3.12.16 (main, Oct 26 2026, 02:48:44) [GCC 15.2.0]",
+      "sqlite_source_id": "2024-08-13 09:16:08 c9c2ab54ba1f5f46360f1b4f35d849cd3f080e6fc2b6c60e91b16c63f69aalt1"
+    }
+  },
+  "runtime_equal": true,
+  "schema": 1,
+  "scope": "Supplements a successful exact-run base verification; rehashes its accepted report ZIP and binds each current report file read here to its original ZIP member. Rechecks unchanged production/benchmark/source identities, all nine digest-bound scenario proofs, the complete candidate and historical baseline proofs against the previous accepted run, exact catalog version and root manifest file proof, and the concurrent cold helper receipt against the validated cold.json bytes. Runtime differences are recorded without relaxing content equality. Public file equality is equality of complete independently audited SHA/length inventories; catalog body files, catalog-integrity.json itself, and the original cold artifact ZIP were not downloaded or reread by this tool. Ten physical job successes, seed step ordering, workflow elapsed time, PR merge identity and deployment require separate API/step evidence.",
+  "status": "PASS",
+  "tested_merge_sha": "f3393408eddefd75c69f46baeef51e7f4d5be05d",
+  "unchanged_context_fields": [
+    "audit_workers",
+    "baseline_commit",
+    "baseline_producer",
+    "candidate_producer",
+    "code",
+    "created",
+    "sources",
+    "tomoshi_sha256"
+  ],
+  "unchanged_public_body_bytes": 558234150,
+  "unchanged_public_body_files": 3040,
+  "unchanged_public_bytes_including_manifest": 558236566,
+  "unchanged_public_files_including_manifest": 3041,
+  "validated_candidate_independent_audits": 8,
+  "validated_scenarios": [
+    "baseline",
+    "candidate",
+    "db-seed",
+    "db-warm",
+    "db-partial",
+    "json-seed",
+    "json-warm",
+    "json-missing",
+    "json-corrupt"
+  ],
+  "verifier": {
+    "bytes": 16398,
+    "sha256": "6b9e54b6a35446ae0e5926c707260b74cfbdc33afbf2a6de633dda1201bb86f3"
+  }
+}

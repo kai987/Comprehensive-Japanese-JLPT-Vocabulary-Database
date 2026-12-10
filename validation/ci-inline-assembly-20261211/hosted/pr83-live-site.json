@@ -1,0 +1,229 @@
+{
+  "accepted_report": {
+    "candidate_evidence_sha256": "a9df7eea0412eb8eee7a0ae2a9f380dacdf6062b1e42fe867f32d7bb84b1bbf5",
+    "directory": "/workspace/scratch/d0bca42b954a/ci-round3/hosted/pr83-production-build-comparison",
+    "execution": {
+      "audit_workers": 2,
+      "builds": 9,
+      "cache_speedup_comparison": false,
+      "candidate_independent_audits": 8,
+      "id": "48624317474-1-f3393408eddefd75c69f46baeef51e7f4d5be05d",
+      "same_runner_cold_pair": true,
+      "stage_inputs": {
+        "cold": "8c6a57aa09e62c2aa9f08282150c7d265504c665441c0a72f5cf31ec7198d414",
+        "db-cache": "46ef2644325c4450ad5c4c9aec896afb0efd8dd8343309724f9bc0837ec7b0e8",
+        "db-seed": "3be067da000a05572617a11471947c907e3c498b4a7fd73ccd25732ca8c54ee9",
+        "json-recovery": "c3b546b354bcbb317a24be3b4433e9a383a77514a4e8f54f9349b08c625fc1ec",
+        "json-seed": "7d714cbd2654cf21509ee6928b5f20f8bd0ca47c38b4a5f0a7cf8b4a27918849",
+        "json-snapshot": "b4036666816a6479ee9be538978505ec0e60261a7ac77b67ecc18711b36efebc",
+        "json-warm": "b8afa9097a5792024ca2a8fe4c9ad02ee8cc32151602f7f0ffb4be70622b04a9",
+        "seed": "fab4a0b2ce1e724525a1f0b57d8cd2aab9b896a19e678b7c971c7561bcdbaa3e"
+      },
+      "topology": "early-json-seed"
+    },
+    "public_file_bytes": 558236566,
+    "public_file_count": 3041,
+    "report": {
+      "bytes": 1374834,
+      "sha256": "ab7e827ed930bed999de3501a4e9a51334c792e87a9fadc8590a4d6d15ae0664"
+    },
+    "report_only_aggregate_fields": [
+      "bytes"
+    ],
+    "report_only_aggregate_verified": true,
+    "scenario_file": {
+      "bytes": 20539322,
+      "sha256": "1802e8bcf45d73bafdce8f333b613e462b77bda696098e4e7192907992bd7ddd"
+    }
+  },
+  "accepted_report_manifest_bytes_exact_match": true,
+  "accepted_report_served_manifest_fields_exact_match": true,
+  "checked_at_utc": "2026-12-10T19:31:02.226146+00:00",
+  "deployment_evidence_scope": "Exact merge Pages success is supported by saved run metadata; HTTP independently confirms accepted content. Manifest equality itself does not establish deployment recency.",
+  "exact_merge_pages_run_success_verified": true,
+  "expected_manifest_proof": {
+    "bytes": 2416,
+    "sha256": "fd3f497db158713593b5830dbe8f02d5918a8f20332c9e15a47c42481ecdc19c"
+  },
+  "expected_version": "f48927e913e1f8181703",
+  "homepage": {
+    "bytes": 749,
+    "checked_at_utc": "2026-12-10T19:31:02.118155+00:00",
+    "content_type": "text/html; charset=utf-8",
+    "request_started_at_utc": "2026-12-10T19:30:56.881549+00:00",
+    "requested_url": "https://kai987.github.io/Comprehensive-Japanese-JLPT-Vocabulary-Database/",
+    "response_date": "Thu, 10 Dec 2026 19:31:02 GMT",
+    "sha256": "8091ad6cf06f7819406d1c55ab6f68afc79ed92b33644d65746743ac3efd4208",
+    "status": 200,
+    "url": "https://kai987.github.io/Comprehensive-Japanese-JLPT-Vocabulary-Database/"
+  },
+  "manifest": {
+    "bytes": 2416,
+    "checked_at_utc": "2026-12-10T19:31:02.224911+00:00",
+    "content_type": "application/json; charset=utf-8",
+    "request_started_at_utc": "2026-12-10T19:30:56.882561+00:00",
+    "requested_url": "https://kai987.github.io/Comprehensive-Japanese-JLPT-Vocabulary-Database/data/manifest.json",
+    "response_date": "Thu, 10 Dec 2026 19:31:02 GMT",
+    "sha256": "fd3f497db158713593b5830dbe8f02d5918a8f20332c9e15a47c42481ecdc19c",
+    "status": 200,
+    "url": "https://kai987.github.io/Comprehensive-Japanese-JLPT-Vocabulary-Database/data/manifest.json"
+  },
+  "merge_sha": "8e3570f850ee3986ec4a03d1e4d20a5847e51070",
+  "pages_run_id": 48627931164,
+  "pages_run_metadata": {
+    "conclusion": "success",
+    "file": "/workspace/scratch/d0bca42b954a/ci-round3/hosted/pages-main-final.json",
+    "file_proof": {
+      "bytes": 28218,
+      "sha256": "60f24492738b5f91fb7f3587df163c13dcff8e64e77a7d1be77cddda299acb67"
+    },
+    "head_sha": "8e3570f850ee3986ec4a03d1e4d20a5847e51070",
+    "run_attempt": 1,
+    "run_id": 48627931164,
+    "scope": "Saved GitHub metadata validated locally; no Actions API request by this script.",
+    "status": "completed",
+    "successful_publication_jobs": [
+      {
+        "completed_at": "2026-12-10T19:25:52Z",
+        "id": 149443643916,
+        "name": "catalog"
+      },
+      {
+        "completed_at": "2026-12-10T19:25:50Z",
+        "id": 149443643377,
+        "name": "frontend"
+      },
+      {
+        "completed_at": "2026-12-10T19:29:51Z",
+        "id": 149443966495,
+        "name": "deploy"
+      }
+    ],
+    "updated_at": "2026-12-10T19:29:52Z",
+    "url": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/48627931164"
+  },
+  "public_manifest": {
+    "browseBlockSize": 960,
+    "browseIndex": 1,
+    "chineseBucketCount": 64,
+    "chineseCandidateCount": 1869,
+    "chineseCount": 216344,
+    "chineseIndex": 1,
+    "chineseReferenceCount": 2503,
+    "chineseReferenceOnlyCount": 1120,
+    "chineseSupplementCount": 271,
+    "chineseSupplementEntryCount": 143,
+    "created": "2026-12-07",
+    "credits": {
+      "chinese": "Tomoshi (Y1Z), JMdict-derived Chinese glosses and usage notes; CC BY-SA 4.0",
+      "dictionary": "JMdict © EDRDG — https://www.edrdg.org/ ; CC BY-SA 4.0",
+      "examples": "Tanaka Corpus / Tatoeba — https://tatoeba.org/ ; CC BY (source IDs retained)",
+      "levels": "Community estimates: Jonathan Waller / tanos.co.uk lineage, yomitan-jlpt-vocab via Tomoshi; CC BY-SA 4.0; not official JLPT lists"
+    },
+    "entries": 219427,
+    "exampleCount": 28944,
+    "japaneseBucketCount": 256,
+    "japaneseCandidateCount": 62537,
+    "japaneseDefinitionCount": 261073,
+    "japaneseEntryCount": 68524,
+    "japaneseIndex": 1,
+    "japaneseLearning": 1,
+    "japaneseLearningEntryCount": 3796,
+    "japaneseLearningNoteCount": 7122,
+    "japaneseReviewedCount": 0,
+    "japaneseSupplementCount": 7122,
+    "kanaCounts": {
+      "other": 6,
+      "あ": 8285,
+      "い": 7291,
+      "う": 3637,
+      "え": 3818,
+      "お": 6546,
+      "か": 14229,
+      "き": 9862,
+      "く": 5021,
+      "け": 5452,
+      "こ": 11667,
+      "さ": 6562,
+      "し": 22150,
+      "す": 4635,
+      "せ": 7585,
+      "そ": 3985,
+      "た": 7824,
+      "ち": 5301,
+      "つ": 2333,
+      "て": 5881,
+      "と": 7707,
+      "な": 3176,
+      "に": 3712,
+      "ぬ": 396,
+      "ね": 1464,
+      "の": 1464,
+      "は": 9376,
+      "ひ": 6544,
+      "ふ": 9190,
+      "へ": 3177,
+      "ほ": 5651,
+      "ま": 3650,
+      "み": 3009,
+      "む": 1655,
+      "め": 2118,
+      "も": 2266,
+      "や": 1864,
+      "ゆ": 2141,
+      "よ": 2533,
+      "ら": 1671,
+      "り": 3181,
+      "る": 471,
+      "れ": 1806,
+      "ろ": 1671,
+      "わ": 1656,
+      "を": 21,
+      "ん": 28
+    },
+    "kanaIndex": true,
+    "levelCount": 7777,
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "mode": "public",
+    "modifications": "Restructured into JSON shards; selected languages, aligned example and Chinese senses, filtered unresolved links, indexed form/reading and source POS; no official JLPT data.",
+    "pitchAccent": 1,
+    "pitchAccentEntryCount": 7152,
+    "pitchAccentPatternCount": 10924,
+    "pitchAccentTargetCount": 7777,
+    "posCounts": {
+      "adj-i": 2292,
+      "adj-na": 5572,
+      "adj-no": 7865,
+      "adj-other": 1792,
+      "adj-pn": 192,
+      "adverb": 4782,
+      "all": 219427,
+      "auxiliary": 201,
+      "conjunction": 295,
+      "expression": 13535,
+      "interjection": 825,
+      "noun": 190867,
+      "number-counter": 386,
+      "other": 25,
+      "particle": 160,
+      "prefix-suffix": 1619,
+      "pronoun": 318,
+      "verb": 27393
+    },
+    "posIndex": true,
+    "snapshot": "18bcfffb78a3d3d00b2d54280aa9569bceb712dd251e4cf1b0214f03c392df66",
+    "sources": [
+      "dictionary",
+      "examples",
+      "chinese",
+      "levels"
+    ],
+    "version": "f48927e913e1f8181703"
+  },
+  "report_only_aggregate_fields": [
+    "bytes"
+  ],
+  "schema": 1,
+  "started_at_utc": "2026-12-10T19:30:56.050243+00:00",
+  "status": "PASS"
+}
