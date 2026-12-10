@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "kind": "ci-critical-path-optimization-acceptance",
-  "generated_at": "2026-12-10T07:54:29.733414+00:00",
+  "generated_at": "2026-12-10T07:57:45.471700+00:00",
   "display_timezone": "Asia/Tokyo",
-  "status": "ACCEPTED_DOCUMENTATION_ROUTE_PENDING",
+  "status": "PASS",
   "scopes": {
     "code_and_full_ci": "PASS",
     "independent_dag_artifacts": "PASS",
@@ -11,8 +11,8 @@
     "python_3_10_and_3_12": "PASS_WITH_DOCUMENTED_CONDITIONAL_SKIPS",
     "actual_pr_catalog_bytes": "PASS",
     "actual_pages_artifact_and_selected_live_resources": "PASS",
-    "ui_only_probe_pr74": "PENDING_ROOT_INSERTION",
-    "documentation_and_final_receipt_publication": "PENDING_ROOT_INSERTION"
+    "ui_only_probe_pr74": "PASS",
+    "documentation_only_route": "PASS"
   },
   "code": {
     "repository": "kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database",
@@ -1061,14 +1061,6 @@
     },
     "catalog_source_download_and_rebuild_skipped": true
   },
-  "pending_root_sections": {
-    "documentation_and_receipt": {
-      "status": "PENDING",
-      "required_insertions": [
-        "actual documentation-only CI run, classification, exact jobs, elapsed and success"
-      ]
-    }
-  },
   "boundaries": [
     "Current hosted large JSON/DB state bodies were not redownloaded locally; descriptor inventories are checked against prior full proof and formal consumer complete hash validation is bound through exact checked code/results.",
     "The local 401 MB fixture roundtrip is a separate experiment using the final helper SHA; it is not the current hosted snapshot download.",
@@ -1236,6 +1228,11 @@
       "path": "pages-pr73-observation.json",
       "bytes": 8122,
       "sha256": "1e70857a1bf5905eb1e7c1480991bab77eadd0709fe510edae2ecd852795be0e"
+    },
+    "docs75-head1-acceptance.json": {
+      "path": "docs75-head1-acceptance.json",
+      "bytes": 6757,
+      "sha256": "4f0a7019bce1ccb030ac139e482595b17858ce1878e7f68f73c892ade6f3a2e8"
     }
   },
   "ui_only_probe": {
@@ -1456,11 +1453,244 @@
       "skipped": 0
     },
     "sdk_specific_workflow_triggered": false,
-    "boundary": "Successful verified-catalog reuse was exercised; reuse miss to full fallback was not exercised by this probe. Original Chromium fixture/fault-injection and Node timing scopes remain in the browser reports."
+    "boundary": "Successful verified-catalog reuse was exercised; reuse miss to full fallback was not exercised by this probe. Original Chromium fixture/fault-injection and Node timing scopes remain in the browser reports. The independent probe verifier did not redownload the large catalog-input ZIP."
   },
   "evidence_locations": {
     "persisted_summary": "validation/ci-critical-path-optimization-20261210.json",
     "raw_sources": "Linked GitHub workflow runs, jobs and artifacts. Evidence-file paths are original audit filenames, not additional committed repository files.",
     "retention": "Raw GitHub logs and artifacts follow their configured retention; this summary preserves measured results, identities, checks and primary fingerprints."
+  },
+  "documentation": {
+    "schema": 1,
+    "kind": "independent-docs-route-acceptance",
+    "status": "PASS",
+    "pull_request": 75,
+    "run_id": 48499840051,
+    "run_attempt": 1,
+    "head_sha": "6c3b94f8a54c73a85c0bf8f0890a8aa962384a3f",
+    "tested_tree": "3b80d029acaecd9d81ef7ac0fa94ffec8ad26202",
+    "changed_paths": [
+      "docs/ci-critical-path-optimization-20261210.md",
+      "docs/ci-verification-routing.md",
+      "validation/ci-critical-path-optimization-20261210.json"
+    ],
+    "classification": {
+      "scope": "none",
+      "reason": "Documentation-only change",
+      "changed_files": 3
+    },
+    "gate": {
+      "passed": true,
+      "scope": "none",
+      "full": false,
+      "required_jobs": [
+        "route"
+      ],
+      "skipped_jobs": [
+        "assemble",
+        "browser",
+        "cold",
+        "db-cache",
+        "db-seed",
+        "json-cache",
+        "json-seed",
+        "quality",
+        "seed"
+      ]
+    },
+    "gate_needs": {
+      "route": {
+        "result": "success",
+        "outputs": {
+          "execution_id": "48499840051-1-8677992f4bce189aa44b0e6bf918d12ba508296f",
+          "scope": "none",
+          "full": "false",
+          "producer": "8321a48bf10bdcbd0a621e1b94195e24e57812f1937e96ded2947bde93ca6d24",
+          "tested_commit": "8677992f4bce189aa44b0e6bf918d12ba508296f",
+          "tested_tree": "3b80d029acaecd9d81ef7ac0fa94ffec8ad26202"
+        }
+      },
+      "cold": {
+        "result": "skipped",
+        "outputs": {}
+      },
+      "db-seed": {
+        "result": "skipped",
+        "outputs": {}
+      },
+      "seed": {
+        "result": "skipped",
+        "outputs": {}
+      },
+      "quality": {
+        "result": "skipped",
+        "outputs": {}
+      },
+      "db-cache": {
+        "result": "skipped",
+        "outputs": {}
+      },
+      "json-seed": {
+        "result": "skipped",
+        "outputs": {}
+      },
+      "json-cache": {
+        "result": "skipped",
+        "outputs": {}
+      },
+      "assemble": {
+        "result": "skipped",
+        "outputs": {}
+      },
+      "browser": {
+        "result": "skipped",
+        "outputs": {}
+      }
+    },
+    "job_times": [
+      {
+        "name": "route",
+        "id": 148991112483,
+        "conclusion": "success",
+        "started_at": "2026-12-10T07:55:21Z",
+        "completed_at": "2026-12-10T07:55:29Z",
+        "executed_job_wall_seconds": 8.0
+      },
+      {
+        "name": "db-seed",
+        "id": 148991192004,
+        "conclusion": "skipped",
+        "started_at": "2026-12-10T07:55:29Z",
+        "completed_at": "2026-12-10T07:55:29Z",
+        "executed_job_wall_seconds": null
+      },
+      {
+        "name": "cold",
+        "id": 148991192080,
+        "conclusion": "skipped",
+        "started_at": "2026-12-10T07:55:29Z",
+        "completed_at": "2026-12-10T07:55:29Z",
+        "executed_job_wall_seconds": null
+      },
+      {
+        "name": "browser",
+        "id": 148991192196,
+        "conclusion": "skipped",
+        "started_at": "2026-12-10T07:55:29Z",
+        "completed_at": "2026-12-10T07:55:29Z",
+        "executed_job_wall_seconds": null
+      },
+      {
+        "name": "full-source",
+        "id": 148991192825,
+        "conclusion": "success",
+        "started_at": "2026-12-10T07:55:31Z",
+        "completed_at": "2026-12-10T07:55:37Z",
+        "executed_job_wall_seconds": 6.0
+      },
+      {
+        "name": "quality",
+        "id": 148991193070,
+        "conclusion": "skipped",
+        "started_at": "2026-12-10T07:55:29Z",
+        "completed_at": "2026-12-10T07:55:29Z",
+        "executed_job_wall_seconds": null
+      },
+      {
+        "name": "json-seed",
+        "id": 148991193434,
+        "conclusion": "skipped",
+        "started_at": "2026-12-10T07:55:29Z",
+        "completed_at": "2026-12-10T07:55:29Z",
+        "executed_job_wall_seconds": null
+      },
+      {
+        "name": "seed",
+        "id": 148991193693,
+        "conclusion": "skipped",
+        "started_at": "2026-12-10T07:55:29Z",
+        "completed_at": "2026-12-10T07:55:29Z",
+        "executed_job_wall_seconds": null
+      },
+      {
+        "name": "db-cache",
+        "id": 148991193847,
+        "conclusion": "skipped",
+        "started_at": "2026-12-10T07:55:29Z",
+        "completed_at": "2026-12-10T07:55:29Z",
+        "executed_job_wall_seconds": null
+      },
+      {
+        "name": "json-cache",
+        "id": 148991194651,
+        "conclusion": "skipped",
+        "started_at": "2026-12-10T07:55:29Z",
+        "completed_at": "2026-12-10T07:55:29Z",
+        "executed_job_wall_seconds": null
+      },
+      {
+        "name": "assemble",
+        "id": 148991194956,
+        "conclusion": "skipped",
+        "started_at": "2026-12-10T07:55:29Z",
+        "completed_at": "2026-12-10T07:55:29Z",
+        "executed_job_wall_seconds": null
+      }
+    ],
+    "timing": {
+      "run_started_at": "2026-12-10T07:55:19Z",
+      "last_job_completed_at": "2026-12-10T07:55:37Z",
+      "workflow_elapsed_seconds": 18.0,
+      "cumulative_executed_job_seconds": 14.0,
+      "allocation_and_dependency_wait_seconds": 4.0
+    },
+    "artifact_names": [
+      "ci-impact-48499840051-1"
+    ],
+    "publication_eligible_artifacts": [],
+    "browser_or_full_build_executed": false,
+    "auxiliary_workflows_triggered": [],
+    "matrix_expanded": false,
+    "evidence": {
+      "run-complete.json": {
+        "path": "docs75-head1-run-complete.json",
+        "bytes": 17367,
+        "sha256": "28fd5eb015ec7c84e8a86ad5f533b6d08345cd45d5fa8f59346a01d40a13fe7d"
+      },
+      "runs-complete.json": {
+        "path": "docs75-head1-runs-complete.json",
+        "bytes": 18408,
+        "sha256": "2051281a03528c1b3c59392fbcd3e075575abaf0dfea42f04f8f155737f6e9d4"
+      },
+      "jobs-complete.json": {
+        "path": "docs75-head1-jobs-complete.json",
+        "bytes": 21353,
+        "sha256": "a7d0280f3c58ddbad9af37f36893d735aee6e6106e9f4baae5d0b0f4fa6a758c"
+      },
+      "artifacts-complete.json": {
+        "path": "docs75-head1-artifacts-complete.json",
+        "bytes": 1001,
+        "sha256": "fa38260b96e748d8b2c2cb1d1c5a3a048ba87cdd543c85c28d15821280e14f36"
+      },
+      "files.json": {
+        "path": "docs75-head1-files.json",
+        "bytes": 80775,
+        "sha256": "89c997bfa952e49f59837016f1f7690187fd0403c682059b5e396fdf72dd2597"
+      },
+      "route.log": {
+        "path": "docs75-head1-route.log",
+        "bytes": 33252,
+        "sha256": "ccb768f4c0231c7aa7c80b5126fd16cc4f7eb936744f5d15530965691e1ddf3b"
+      },
+      "gate.log": {
+        "path": "docs75-head1-gate.log",
+        "bytes": 15072,
+        "sha256": "5de6f47d54e6a28aea4ade87846213fbb8d074be07eb177f2f2e1e4a00a35fdc"
+      }
+    },
+    "scope": "Actual completed docs-only CI. No artifact ZIP downloaded. Skipped metadata timestamps retained and excluded from executed job wall.",
+    "url": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/48499840051",
+    "pr_url": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/pull/75",
+    "record_scope": "This is the first documentation-only revision. The subsequent receipt update is also required to pass its own final-head CI before merge; its immutable final status remains on PR #75 checks, avoiding a self-referential receipt rewrite."
   }
 }

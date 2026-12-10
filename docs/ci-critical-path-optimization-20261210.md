@@ -79,12 +79,16 @@ route、browser、full-source 三项成功，其余八个重任务 job ID 按预
 此探针实际复用旧 Pages run 48483280436 / attempt 1 / artifact 16371740582 的合格完整目录；版本和摘要与本轮目录相同。
 这与主分支发布确实复用本轮 full-source 产物是两条不同证据链。
 对应 Web CI 用时 83 秒，121/121 测试及 TypeScript、构建和导航/学习冒烟检查通过；Catalog performance 用时 81 秒，通过且 equivalent=true；SDK 专项在该 UI head 未触发。
-此探针验证成功复用分支；复用失败转完整构建的路径没有在这次探针中实际触发。
+此探针验证成功复用分支；复用失败转完整构建的路径没有在这次探针中实际触发。独立探针验收未重新下载 catalog-input 大压缩包，正式 browser job 自身完成了目录恢复和完整校验。
 
 Pages 前端本次也实际运行 121 项测试，全部通过。主分支 Python 3.10/3.12 再次各执行 452 项（450 通过、2 项既有条件跳过）。
 
 ## 文档路径验收
 
-本验收报告、机器可读记录及路由说明构成文档变更。对应真实文档 CI 结果将在本 PR 合并前补记。
+[文档 PR #75](https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/pull/75) 的首个真实运行 [48499840051](https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/48499840051) 已成功：16:55:19–16:55:37，**18 秒**，包含 4 秒等待。
+改动恰为本报告、机器可读记录和路由说明三个文件；scope=none、full=false。
+route 与 full-source 最终门禁成功，另外九个 job ID 按预期跳过，未下载词库、运行浏览器或执行完整构建；产物只有改动分类记录，无发布资格目录。
+
+本节记录上述首次文档运行，避免把后续回填提交冒称为同一个已测 head。回填后的最终提交也必须通过自己的 CI 才能合并；最终提交的确切结果保留在 PR #75 的检查记录中，不递归改写本报告。
 
 机器可读结果见[完整验收记录](../validation/ci-critical-path-optimization-20261210.json)。该记录保留主要结果、运行链接、来源身份和原始证据文件的字节数/SHA；原始日志及产物仍按 GitHub Actions 保留期限提供。
