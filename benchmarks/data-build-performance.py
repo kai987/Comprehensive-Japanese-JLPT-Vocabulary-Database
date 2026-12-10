@@ -10,6 +10,7 @@ from chinese_matching_audit import MatchingAudit,LEGACY,CURRENT
 from historical_context import verified_sources,catalog_context,validation as frozen_validation
 from paged_catalog_audit import audit as audit_paged_catalog
 from build_audit_workers import optional_layer_audits,validate_japanese_profile
+import build_pipeline
 
 BASELINE='a2e4f96befb3c9918cda204f42cfcbfebc776d61'
 SOURCE_SHA='18bcfffb78a3d3d00b2d54280aa9569bceb712dd251e4cf1b0214f03c392df66'
@@ -65,7 +66,7 @@ def audit_wall_seconds(result):
     wall+=sum(value for name,value in result['audit_seconds'].items() if name not in grouped)
     return round(wall,3)
 
-def single(repo,source,tomoshi,work,producer,layer_cache=None,matching_policy=CURRENT,*,frozen_lock,export_cache=None,japanese_sources=None,audit_workers=2):
+def single(repo,source,tomoshi,work,producer,layer_cache=None,matching_policy=CURRENT,*,frozen_lock,export_cache=None,japanese_sources=None,audit_workers=2,ready=None):
     audit_seconds={}
     with audit_timing(audit_seconds,'source_verification'):
         frozen=verified_sources(source,frozen_lock)
@@ -75,12 +76,12 @@ def single(repo,source,tomoshi,work,producer,layer_cache=None,matching_policy=CU
     sys.path.insert(0,str(repo.resolve()))
     from scripts import public_catalog
     with catalog_context(public_catalog,frozen) as validation_options:
-        result=_single(repo,source,tomoshi,work,producer,layer_cache,matching_policy,validation_options,export_cache,japanese_sources,audit_workers)
+        result=_single(repo,source,tomoshi,work,producer,layer_cache,matching_policy,validation_options,export_cache,japanese_sources,audit_workers,ready=ready)
         result['audit_seconds']={**audit_seconds,**result['audit_seconds']}
         result['audit_wall_seconds']=audit_wall_seconds(result)
         return result
 
-def _single(repo,source,tomoshi,work,producer,layer_cache,matching_policy,validation_options,export_cache=None,japanese_sources=None,audit_workers=2):
+def _single(repo,source,tomoshi,work,producer,layer_cache,matching_policy,validation_options,export_cache=None,japanese_sources=None,audit_workers=2,*,ready=None):
     sys.path.insert(0,str(repo.resolve()))
     from scripts import vocab,examples,catalog,public_catalog
     from contextlib import closing
@@ -130,6 +131,11 @@ def _single(repo,source,tomoshi,work,producer,layer_cache,matching_policy,valida
         if export_cache is not None:kwargs['export_cache']=export_cache
         if japanese_sources is not None:kwargs['japanese_sources']=japanese_sources
         report=production_build.build(source,tomoshi,work,output,producer,workers=2,expected_entries=ENTRIES,inspect_databases=observe,**kwargs)
+        if ready is not None:
+            # The producer has sealed public/cache files, finished all database
+            # inspection and closed its SQLite handles. Remaining audits read
+            # this scenario's private public directory and immutable sources.
+            ready.emit(sealed_build_binding(report, producer))
         inventory=json.loads((output/public_catalog.INVENTORY).read_text())
         manifest=report['manifest']
         with audit_timing(audit_seconds,'paged_catalog'):
@@ -283,6 +289,20 @@ def invoke(root,source,tomoshi,work,producer,layer_cache=None,retain_public=None
     shutil.rmtree(work)
     return result
 
+def sealed_build_binding(report, producer):
+    return {'producer': producer, 'export_cache_key': report['export_cache_key'],
+            'export_cache_reuse': report['export_cache_reuse'], 'layer_reuse': report['layer_reuse'],
+            'public_summary': report['summary'], 'manifest_sha256': evidence_digest(report['manifest'])}
+
+
+def result_build_binding(result, producer):
+    # The owned --single command and all three catalog checks use this exact
+    # context producer; no producer claim from an unverified result is accepted.
+    return {'producer': producer, 'export_cache_key': result['export_cache_key'],
+            'export_cache_reuse': result['export_cache_reuse'], 'layer_reuse': result['layer_reuse'],
+            'public_summary': result['public_summary'],
+            'manifest_sha256': evidence_digest(result['evidence']['public_manifest'])}
+
 def comparison_evidence(evidence):
     """Use proved comparison copies without overwriting the actual evidence."""
     result=dict(evidence)
@@ -394,7 +414,7 @@ BASELINE_AUDIT_KEYS = AUDIT_KEYS - {
     'chinese_public_corrections', 'japanese_catalog', 'japanese_learning', 'pitch_accent',
 }
 BENCHMARK_INPUTS = (
-    'data-build-performance.py', 'build_audit_workers.py', 'chinese_correction_audit.py',
+    'data-build-performance.py', 'build_audit_workers.py', 'build_pipeline.py', 'chinese_correction_audit.py',
     'chinese_matching_audit.py', 'historical_context.py', 'paged_catalog_audit.py',
     'japanese_catalog_audit.py', 'japanese_learning_audit.py', 'pitch_accent_audit.py',
 )
@@ -592,13 +612,49 @@ def no_evidence_timings(value):
     if isinstance(value, dict):
         require(not ({'phase_seconds', 'audit_seconds', 'audit_groups', 'audit_wall_seconds',
                       'audit_profiles', 'phases_seconds', 'total_seconds',
-                      'subprocess_wall_seconds', 'cache_check_runs_seconds'} & value.keys()),
+                      'subprocess_wall_seconds', 'cache_check_runs_seconds', 'scenario_pipeline'} & value.keys()),
                 'timings leaked into deterministic evidence')
         for child in value.values():
             no_evidence_timings(child)
     elif isinstance(value, list):
         for child in value:
             no_evidence_timings(child)
+
+
+PIPELINE_PAIRS = (('db-warm', 'db-partial'), ('json-missing', 'json-corrupt'))
+
+
+def verify_pipeline_diagnostic(name, diagnostic, wall):
+    pair = next((pair for pair in PIPELINE_PAIRS if name in pair), None)
+    require(pair is not None, 'unexpected overlapped scenario: ' + name)
+    require(isinstance(diagnostic, dict)
+            and set(diagnostic) == {'schema', 'mode', 'pair_wall_seconds', 'scenarios'}
+            and type(diagnostic['schema']) is int and diagnostic['schema'] == 1
+            and diagnostic['mode'] == 'post-build-audit-overlap', 'invalid pipeline diagnostic')
+    total = finite_seconds(diagnostic['pair_wall_seconds'], 'pipeline/pair-wall', True)
+    rows = diagnostic['scenarios']
+    require(isinstance(rows, dict) and set(rows) == set(pair), 'pipeline scenario scope differs')
+    for scenario, row in rows.items():
+        require(isinstance(row, dict)
+                and set(row) == {'pid', 'started_seconds', 'ready_seconds', 'completed_seconds'}
+                and type(row['pid']) is int and row['pid'] > 0, 'invalid pipeline process diagnostic')
+        for field in ('started_seconds', 'ready_seconds', 'completed_seconds'):
+            finite_seconds(row[field], 'pipeline/' + scenario + '/' + field)
+        require(row['started_seconds'] <= row['ready_seconds'] <= row['completed_seconds'] <= total,
+                'invalid pipeline event order')
+    require(rows[pair[0]]['ready_seconds'] <= rows[pair[1]]['started_seconds'],
+            'next scenario started before the previous sealed build')
+    require(abs(rows[name]['completed_seconds'] - rows[name]['started_seconds'] - wall) <= 0.001,
+            'pipeline scenario wall differs from subprocess wall')
+
+
+def verify_pipeline_records(records):
+    for pair in PIPELINE_PAIRS:
+        present = [name for name in pair if name in records and 'scenario_pipeline' in records[name]]
+        if present:
+            require(len(present) == 2, 'pipeline diagnostic missing from its paired result')
+            require(exact(records[pair[0]]['scenario_pipeline'], records[pair[1]]['scenario_pipeline']),
+                    'paired pipeline diagnostics differ')
 
 
 def verify_result(name, result, candidate, context, *, compare_candidate=True):
@@ -613,6 +669,8 @@ def verify_result(name, result, candidate, context, *, compare_candidate=True):
         finite_seconds(seconds, name + '/' + stage)
     cold = finite_seconds(result['phase_seconds']['cold_build_total'], name + '/cold', True)
     wall = finite_seconds(result['subprocess_wall_seconds'], name + '/wall', True)
+    if 'scenario_pipeline' in result:
+        verify_pipeline_diagnostic(name, result['scenario_pipeline'], wall)
     expected_stages = BASELINE_AUDIT_KEYS if name == 'baseline' else AUDIT_KEYS
     require(set(result['audit_seconds']) == expected_stages, 'incomplete independent audit stages: ' + name)
     for stage, seconds in result['audit_seconds'].items():
@@ -701,7 +759,65 @@ def paired_builds(args, context):
     return records
 
 
-def db_builds(args, layers, candidate, context, names):
+def overlapped_builds(args, names, layers, candidate, context, prepare, *, cores=None, expected_key=None):
+    require(tuple(names) in PIPELINE_PAIRS, 'only complete cache recovery pairs may overlap')
+    require(type(args.audit_workers) is int and args.audit_workers in (1, 2),
+            'overlapped audit worker budget exceeded')
+    manifest, files = candidate['public_manifest'], candidate['public_files']
+    summary = {**{key: manifest[key] for key in ('created', 'snapshot', 'entries', 'version')},
+               'files': len(files), 'bytes': sum(proof['bytes'] for proof in files.values())}
+    specs = []
+    for name in names:
+        work = (args.work / name).resolve()
+        path = work.with_suffix('.result.json')
+        command = [sys.executable, __file__, '--single', str(args.candidate.resolve()),
+                   str(args.source.resolve()), str(args.tomoshi.resolve()), str(work),
+                   args.candidate_producer, str(path), CURRENT, str(args.frozen_lock),
+                   str(layers), str(cores) if cores is not None else '-',
+                   str(args.japanese_sources), str(args.audit_workers)]
+        specs.append(build_pipeline.BuildProcess(name, command, path, work))
+
+    def verify_ready(name, ready):
+        reuse = dict.fromkeys(('master', 'examples', 'chinese'), True)
+        if name == 'db-partial':
+            reuse['examples'] = False
+        expected = {'producer': context['candidate_producer'],
+                    'export_cache_key': expected_key, 'export_cache_reuse': False,
+                    'layer_reuse': reuse, 'public_summary': summary,
+                    'manifest_sha256': evidence_digest(manifest)}
+        require(exact(ready, expected), 'sealed build readiness differs from its reference: ' + name)
+
+    def accept(name, result, ready):
+        require(exact(result_build_binding(result, context['candidate_producer']), ready),
+                'final result differs from sealed readiness: ' + name)
+        if name.startswith('json-'):
+            result['actual_evidence_sha256'] = evidence_digest(result['evidence'])
+            result['exact_evidence_matches_uncached'] = exact(result['evidence'], candidate)
+        verify_result(name, result, candidate, context)
+        return result
+
+    records, diagnostic = build_pipeline.run_pair(specs, prepare=prepare,
+                                                 verify_ready=verify_ready, accept=accept)
+    for name, result in records.items():
+        result['scenario_pipeline'] = diagnostic
+        verify_result(name, result, candidate, context)
+    verify_pipeline_records(records)
+    # Both processes, including all audit workers, are complete before either
+    # private public directory can be removed.
+    for spec in specs:
+        shutil.rmtree(spec.work)
+    return records
+
+
+def db_builds(args, layers, candidate, context, names, *, overlap=False):
+    names = tuple(names)
+    require(type(overlap) is bool, 'invalid overlap flag')
+    if overlap:
+        require(names == PIPELINE_PAIRS[0], 'only DB warm/partial may overlap')
+        def prepare(name):
+            if name == 'db-partial':
+                shutil.rmtree(layers / 'examples')
+        return overlapped_builds(args, names, layers, candidate, context, prepare)
     records = {}
     for name in names:
         if name == 'db-partial':
@@ -713,7 +829,7 @@ def db_builds(args, layers, candidate, context, names):
 
 
 def json_builds(args, layers, candidate, context, names=JSON_SCENARIOS, *, cores=None, expected_key=None,
-                pending=False):
+                pending=False, overlap=False):
     names = tuple(names)
     require(names in (JSON_SCENARIOS, BRANCH_SCENARIOS['json-seed'],
                       BRANCH_SCENARIOS['json-warm'], BRANCH_SCENARIOS['json-recovery']),
@@ -728,8 +844,10 @@ def json_builds(args, layers, candidate, context, names=JSON_SCENARIOS, *, cores
     else:
         require(isinstance(expected_key, str) and re.fullmatch('[a-f0-9]{64}', expected_key)
                 and cores.is_dir() and not cores.is_symlink(), 'verified JSON seed copy required')
+    require(type(overlap) is bool and (not overlap or names == PIPELINE_PAIRS[1]),
+            'only JSON missing/corrupt may overlap')
     records, key = {}, expected_key
-    for name in names:
+    def prepare(name):
         if name in ('json-missing', 'json-corrupt'):
             choices = sorted((cores / key / 'entries').glob('*.json'))
             require(choices and choices[0].is_file() and not choices[0].is_symlink(), 'missing regular JSON fault-injection target')
@@ -738,6 +856,13 @@ def json_builds(args, layers, candidate, context, names=JSON_SCENARIOS, *, cores
             else:
                 with choices[0].open('ab') as stream:
                     stream.write(b'\n')
+    if overlap:
+        records = overlapped_builds(args, names, layers, candidate, context, prepare,
+                                    cores=cores, expected_key=key)
+        size = sum(path.stat().st_size for path in (cores / key).rglob('*') if path.is_file())
+        return records, size
+    for name in names:
+        prepare(name)
         result = run_build(args, name, args.candidate, args.candidate_producer, layers=layers, cores=cores)
         result['actual_evidence_sha256'] = evidence_digest(result['evidence'])
         result['exact_evidence_matches_uncached'] = None if pending else exact(result['evidence'], candidate)
@@ -835,7 +960,9 @@ def stage_db_cache(args):
     reference = load_reference(args, verify_inputs=True)
     layers = branch_layers(args, reference)
     candidate, context = reference['runs']['candidate']['evidence'], reference['context']
-    records = db_builds(args, layers, candidate, context, BRANCH_SCENARIOS['db-cache'])
+    records = db_builds(args, layers, candidate, context, BRANCH_SCENARIOS['db-cache'],
+                        overlap=getattr(args, 'overlap_cache_audits', False))
+    verify_pipeline_records(records)
     cache_bytes = {kind: sum(path.stat().st_size for path in (layers / kind).rglob('*') if path.is_file())
                    for kind in ('master', 'examples', 'chinese')}
     result = {'schema': STAGE_SCHEMA, 'kind': 'db-cache', 'context': context, 'reference_sha256': args.state_sha256,
@@ -915,7 +1042,9 @@ def stage_json_branch(args):
                            execution_id=args.execution_id, db_seed_sha256=seed['db_seed_sha256'])
     candidate, context = reference['runs']['candidate']['evidence'], reference['context']
     records, cache_bytes = json_builds(args, layers, candidate, context, BRANCH_SCENARIOS[args.stage],
-                                      cores=cores, expected_key=snapshot['key'])
+                                      cores=cores, expected_key=snapshot['key'],
+                                      overlap=getattr(args, 'overlap_cache_audits', False))
+    verify_pipeline_records(records)
     require(cache_bytes == seed['cache_bytes'], 'recovered JSON cache size differs from seed')
     result = {'schema': STAGE_SCHEMA, 'kind': args.stage, 'context': context,
               'reference_sha256': args.state_sha256, 'runs': records, 'cache_bytes': cache_bytes,
@@ -926,6 +1055,7 @@ def stage_json_branch(args):
 
 def complete_report(args, context, records, *, distributed, layer_bytes, export_bytes, stage_inputs=None):
     require(set(records) == set(SCENARIOS), 'exactly nine complete build scenarios are required')
+    verify_pipeline_records(records)
     candidate, comparison_scope = verify_pair(records, context)
     for name in SCENARIOS[2:]:
         verify_result(name, records[name], candidate, context)
@@ -960,13 +1090,13 @@ def complete_report(args, context, records, *, distributed, layer_bytes, export_
                       'builds': 9, 'candidate_independent_audits': 8, 'audit_workers': context['audit_workers'],
                       'same_runner_cold_pair': True, 'cache_speedup_comparison': not distributed,
                       'stage_inputs': stage_inputs or {}},
-        'audit_timing_scope': 'audit_seconds are worker-stage elapsed values; audit_groups wall_seconds replace overlapping members in audit_wall_seconds. audit_profiles are disjoint subphases already included in their worker elapsed values, never additional wall time or deterministic evidence. Build plus audit wall intervals do not overlap. All nine subprocess values are cumulative work, not workflow elapsed time.',
+        'audit_timing_scope': 'audit_seconds are worker-stage elapsed values; audit_groups wall_seconds replace overlapping members in audit_wall_seconds. audit_profiles are disjoint subphases already included in their worker elapsed values, never additional wall time or deterministic evidence. Build plus audit wall intervals do not overlap within one scenario. An opted-in cache recovery pair may overlap the first sealed scenario\'s read-only public audits with the next build. scenario_pipeline measures the pair through result reading and parent verification, before private workspace cleanup. All nine subprocess values are cumulative work, not workflow elapsed time.',
     }
     for key in ('paging_verification', 'japanese_verification', 'japanese_learning_verification', 'pitch_accent_verification'):
         report[key] = candidate.get(key)
     report['layer_cache_scope'] = ('isolated verified DB snapshots in separate jobs; correctness observations only; no cross-runner speedup percentage'
                                    if distributed else 'local content-addressed layers on same runner; includes hashing and SQLite checks; excludes Actions remote cache upload/download; fresh public export every scenario')
-    report['export_cache_scope'] = ('one early independently audited pending JSON seed, accepted against the strict cold reference before independent copies for warm and sequential missing/corrupt recovery; complete dynamic output, seal and audits rerun; no cross-runner speedup percentage'
+    report['export_cache_scope'] = ('one early independently audited pending JSON seed, accepted against the strict cold reference before independent copies for warm and ordered missing/corrupt repairs on one recovered cache; post-build read-only audits may overlap the next repair when explicitly enabled; complete dynamic output, seal and audits rerun; no cross-runner speedup percentage'
                                     if distributed else 'same verified warm database layers; stable JSON restore uses checked copies; dynamic Chinese output and full seal rerun; cold seed includes verified cache saving; missing and corrupt core files rebuild independently; Actions upload/download excluded')
     if not distributed:
         cold = after['cold_build_total']
@@ -1040,8 +1170,10 @@ def main():
         export=Path(cache[1]) if len(cache)>1 and cache[1]!='-' else None
         japanese=Path(cache[2]) if len(cache)>2 and cache[2]!='-' else None
         audit_workers=int(cache[3]) if len(cache)>3 else 2
-        r=single(Path(root),Path(source),Path(tomoshi),Path(work),producer,layer,matching_policy,
-                 frozen_lock=Path(frozen_lock),export_cache=export,japanese_sources=japanese,audit_workers=audit_workers)
+        with build_pipeline.child_channel() as ready:
+            r=single(Path(root),Path(source),Path(tomoshi),Path(work),producer,layer,matching_policy,
+                     frozen_lock=Path(frozen_lock),export_cache=export,japanese_sources=japanese,audit_workers=audit_workers,
+                     ready=ready)
         Path(out).write_text(json.dumps(r,ensure_ascii=False,allow_nan=False))
         print('Completed',root,json.dumps(r['phase_seconds']),flush=True)
         return
@@ -1059,7 +1191,11 @@ def main():
         p.add_argument('--'+name)
     p.add_argument('--audit-workers',type=int,choices=(1,2),default=2,
                    help='read-only optional-layer audit processes, independently rerun for every candidate')
+    p.add_argument('--overlap-cache-audits', action='store_true',
+                   help='only db-cache/json-recovery: overlap a sealed scenario\'s public audits with the next build')
     a=p.parse_args()
+    if a.overlap_cache_audits and a.stage not in ('db-cache', 'json-recovery'):
+        p.error('--overlap-cache-audits is only valid for db-cache or json-recovery')
     required=['candidate']
     if a.stage!='seed':required.append('output')
     builds=a.stage not in ('seed','assemble')

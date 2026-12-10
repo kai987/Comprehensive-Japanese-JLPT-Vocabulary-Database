@@ -368,7 +368,7 @@ jobs:
           STATE_SHA256: ${{ needs.seed.outputs.state_sha256 }}
           EXECUTION_ID: ${{ needs.route.outputs.execution_id }}
         run: |
-          python benchmarks/data-build-performance.py --stage db-cache --candidate . --source "$RUNNER_TEMP/vocab/edrdg-pair" --tomoshi "$RUNNER_TEMP/vocab/tomoshi.db" --work "$RUNNER_TEMP/comparison" --candidate-producer "$PRODUCER" --frozen-lock ci/frozen-source-pair.json --japanese-sources "$RUNNER_TEMP/vocab/japanese" --execution-id "$EXECUTION_ID" --audit-workers 2 --state-dir "$RUNNER_TEMP/reference" --state-sha256 "$STATE_SHA256" --db-state-dir "$RUNNER_TEMP/db-state" --output "$RUNNER_TEMP/build-report/result.json"
+          python benchmarks/data-build-performance.py --stage db-cache --overlap-cache-audits --candidate . --source "$RUNNER_TEMP/vocab/edrdg-pair" --tomoshi "$RUNNER_TEMP/vocab/tomoshi.db" --work "$RUNNER_TEMP/comparison" --candidate-producer "$PRODUCER" --frozen-lock ci/frozen-source-pair.json --japanese-sources "$RUNNER_TEMP/vocab/japanese" --execution-id "$EXECUTION_ID" --audit-workers 2 --state-dir "$RUNNER_TEMP/reference" --state-sha256 "$STATE_SHA256" --db-state-dir "$RUNNER_TEMP/db-state" --output "$RUNNER_TEMP/build-report/result.json"
       - uses: actions/upload-artifact@v4
         with:
           name: ci-result-db-cache-${{ github.run_id }}-${{ github.run_attempt }}
@@ -425,7 +425,12 @@ jobs:
           JSON_SNAPSHOT_SHA256: ${{ needs.seed.outputs.snapshot_sha256 }}
           EXECUTION_ID: ${{ needs.route.outputs.execution_id }}
         run: |
-          python benchmarks/data-build-performance.py --stage "$STAGE" --candidate . --source "$RUNNER_TEMP/vocab/edrdg-pair" --tomoshi "$RUNNER_TEMP/vocab/tomoshi.db" --work "$RUNNER_TEMP/comparison" --candidate-producer "$PRODUCER" --frozen-lock ci/frozen-source-pair.json --japanese-sources "$RUNNER_TEMP/vocab/japanese" --execution-id "$EXECUTION_ID" --audit-workers 2 --state-dir "$RUNNER_TEMP/reference" --state-sha256 "$STATE_SHA256" --db-state-dir "$RUNNER_TEMP/db-state" --json-state-dir "$RUNNER_TEMP/json-state" --json-seed-result "$RUNNER_TEMP/json-seed-result/result.json" --json-seed-result-sha256 "$JSON_SEED_SHA256" --json-snapshot "$RUNNER_TEMP/json-state/snapshot.json" --json-snapshot-sha256 "$JSON_SNAPSHOT_SHA256" --output "$RUNNER_TEMP/build-report/result.json"
+          set -euo pipefail
+          overlap_args=()
+          if [[ "$STAGE" == json-recovery ]]; then
+            overlap_args+=(--overlap-cache-audits)
+          fi
+          python benchmarks/data-build-performance.py --stage "$STAGE" "${overlap_args[@]}" --candidate . --source "$RUNNER_TEMP/vocab/edrdg-pair" --tomoshi "$RUNNER_TEMP/vocab/tomoshi.db" --work "$RUNNER_TEMP/comparison" --candidate-producer "$PRODUCER" --frozen-lock ci/frozen-source-pair.json --japanese-sources "$RUNNER_TEMP/vocab/japanese" --execution-id "$EXECUTION_ID" --audit-workers 2 --state-dir "$RUNNER_TEMP/reference" --state-sha256 "$STATE_SHA256" --db-state-dir "$RUNNER_TEMP/db-state" --json-state-dir "$RUNNER_TEMP/json-state" --json-seed-result "$RUNNER_TEMP/json-seed-result/result.json" --json-seed-result-sha256 "$JSON_SEED_SHA256" --json-snapshot "$RUNNER_TEMP/json-state/snapshot.json" --json-snapshot-sha256 "$JSON_SNAPSHOT_SHA256" --output "$RUNNER_TEMP/build-report/result.json"
       - uses: actions/upload-artifact@v4
         with:
           name: ci-result-${{ matrix.stage }}-${{ github.run_id }}-${{ github.run_attempt }}

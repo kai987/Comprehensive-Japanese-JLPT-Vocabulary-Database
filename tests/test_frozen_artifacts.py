@@ -145,7 +145,7 @@ class FrozenArtifactsTests(unittest.TestCase):
         summary = render(report)
         self.assertIn('| candidate | 10 | 20 | 8.5 |', summary)
         self.assertNotIn('| candidate | 10 | 20 | 13 |', summary)
-        self.assertIn('cumulative work across jobs, not workflow elapsed time', summary)
+        self.assertIn('cumulative work across jobs and any overlapping scenarios, not workflow elapsed time', summary)
         self.assertIn('No cross-runner cache speedup percentages', summary)
         self.assertIn('can overlap within an audit group', summary)
 
@@ -157,11 +157,34 @@ class FrozenArtifactsTests(unittest.TestCase):
         self.assertIn('pending JSON seed', summary)
         self.assertIn('strict cold reference', summary)
         self.assertIn('exact pending-proof acceptance', summary)
-        self.assertIn('sequential missing → corrupt recovery branch', summary)
+        self.assertIn('branch with ordered missing → corrupt repairs', summary)
         self.assertIn('two consecutive repairs on the same writable cache', summary)
         self.assertIn('mandatory final gates', summary)
         self.assertIn('outside these nine build measurements', summary)
-        self.assertIn('cumulative work across jobs, not workflow elapsed time', summary)
+        self.assertIn('cumulative work across jobs and any overlapping scenarios, not workflow elapsed time', summary)
+
+    def test_pipeline_elapsed_is_displayed_once_and_not_added_to_cumulative_work(self):
+        pipeline = {'schema': 1, 'mode': 'post-build-audit-overlap',
+                    'pair_wall_seconds': 30,
+                    'scenarios': {'json-missing': {'started_seconds': 0, 'ready_seconds': 10,
+                                                   'completed_seconds': 20, 'pid': 101},
+                                  'json-corrupt': {'started_seconds': 10, 'ready_seconds': 20,
+                                                   'completed_seconds': 30, 'pid': 102}}}
+        result = {'phase_seconds': {'cold_build_total': 10}, 'subprocess_wall_seconds': 20,
+                  'audit_seconds': {'japanese_catalog': 8}, 'audit_wall_seconds': 8,
+                  'scenario_pipeline': pipeline, 'exact_evidence_matches_uncached': True}
+        report = {'equivalent': True, 'execution': {'topology': 'early-json-seed'},
+                  'export_cache_scenarios': {'missing': copy.deepcopy(result), 'corrupt': copy.deepcopy(result)}}
+        original = copy.deepcopy(report)
+        summary = render(report)
+        self.assertEqual(summary.count('| json-missing → json-corrupt | 30 |'), 1)
+        self.assertIn('| **All 2 builds** | **20** | **40** | **16** |', summary)
+        self.assertIn('Both complete audited results remain required', summary)
+        self.assertIn('not an additional duration', summary)
+        self.assertEqual(report, original)
+        report['export_cache_scenarios']['corrupt']['scenario_pipeline']['pair_wall_seconds'] = 31
+        with self.assertRaisesRegex(ValueError, 'differs between paired scenarios'):
+            render(report)
 
     def test_japanese_subphase_diagnostics_do_not_inflate_audit_or_build_totals(self):
         result = {'phase_seconds': {'cold_build_total': 10}, 'subprocess_wall_seconds': 20,
@@ -200,10 +223,16 @@ class WorkflowArtifactContractsTests(unittest.TestCase):
         result = []
         for command in commands:
             arguments = shlex.split(command)[2:]
+            flags = {}
+            for flag in ('--overlap-cache-audits', '${overlap_args[@]}'):
+                self.assertLessEqual(arguments.count(flag), 1)
+                if flag in arguments:
+                    arguments.remove(flag)
+                    flags[flag] = True
             self.assertEqual(len(arguments) % 2, 0)
             pairs = list(zip(arguments[::2], arguments[1::2]))
             self.assertEqual(len({key for key, _ in pairs}), len(pairs))
-            result.append(dict(pairs))
+            result.append({**dict(pairs), **flags})
         return result
 
     def benchmark_options(self, name, stage=None):
@@ -299,6 +328,19 @@ class WorkflowArtifactContractsTests(unittest.TestCase):
                 self.assertNotRegex(job, r'(?m)^    continue-on-error:')
                 if name != 'route':
                     self.assertNotIn('continue-on-error:', job)
+
+    def test_audit_overlap_is_enabled_only_for_two_continuous_cache_recovery_pairs(self):
+        self.assertTrue(self.benchmark_options('db-cache')['--overlap-cache-audits'])
+        self.assertTrue(self.benchmark_options('json-cache')['${overlap_args[@]}'])
+        job = self.jobs['json-cache']
+        self.assertIn('overlap_args=()', job)
+        self.assertIn('if [[ "$STAGE" == json-recovery ]]; then\n'
+                      '            overlap_args+=(--overlap-cache-audits)\n'
+                      '          fi', job)
+        for name in ('cold', 'seed', 'assemble'):
+            for command in self.benchmark_commands(name):
+                self.assertNotIn('--overlap-cache-audits', command)
+                self.assertNotIn('${overlap_args[@]}', command)
 
 
 if __name__ == '__main__':

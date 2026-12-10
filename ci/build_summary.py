@@ -82,7 +82,7 @@ def render(report):
     topology = report.get('execution', {}).get('topology')
     if topology in ('independent-cache-jobs', 'parallel-seed-json-branches', 'early-json-seed'):
         lines += ['', 'Baseline and candidate cold builds ran sequentially on the same runner. '
-                  'The All builds row is cumulative work across jobs, not workflow elapsed time. '
+                  'The All builds row is cumulative work across jobs and any overlapping scenarios, not workflow elapsed time. '
                   'No cross-runner cache speedup percentages are reported.']
         if topology == 'early-json-seed':
             lines += ['', 'The DB seed ran on a separate runner and enabled an early pending JSON seed '
@@ -90,7 +90,7 @@ def render(report):
                       'Warm and recovery consumers waited for the strict cold reference and exact pending-proof acceptance. '
                       'Pending records were bound to the original DB result SHA and never granted publication eligibility. '
                       'The JSON seed supplied independently verified private snapshots to the warm branch '
-                      'and the sequential missing → corrupt recovery branch. '
+                      'and the branch with ordered missing → corrupt repairs. '
                       'The latter retained two consecutive repairs on the same writable cache. '
                       'Quality and browser jobs ran from the verified cold candidate and remained mandatory '
                       'final gates; their work is outside these nine build measurements.']
@@ -104,6 +104,27 @@ def render(report):
                       'final gates; their work is outside these nine build measurements.']
         else:
             lines += ['', 'The DB and JSON cache correctness chains used separate writable snapshots in separate jobs.']
+    pipelines = {}
+    for _, result in runs:
+        pipeline = result.get('scenario_pipeline')
+        if pipeline:
+            pair = tuple(sorted(pipeline['scenarios'],
+                                key=lambda name: pipeline['scenarios'][name]['started_seconds']))
+            if pair in pipelines and pipelines[pair] != pipeline:
+                raise ValueError('cache pipeline diagnostic differs between paired scenarios')
+            pipelines[pair] = pipeline
+    if pipelines:
+        lines += ['', '### Cache recovery process overlap', '',
+                  'Cache mutations and production builds remain ordered on the same private cache. '
+                  'Only after the preceding build has sealed its output and finished database inspection '
+                  'may its remaining read-only audits overlap the next build. Both complete audited results remain required. '
+                  'The pair measurement below is separate from cumulative subprocess work; it is not an additional '
+                  'duration to add to the table above or a measured speedup against another runner.', '',
+                  '| Cache pair | Pair elapsed (s) |', '| --- | ---: |']
+        for pair, pipeline in pipelines.items():
+            lines.append('| ' + ' → '.join(pair) + ' | ' + str(pipeline['pair_wall_seconds']) + ' |')
+        lines += ['', 'Relative process start, sealed-build readiness and completion times are recorded in '
+                  '`scenario_pipeline`, outside deterministic content evidence.']
     audit_stages = {}
     for _, result in runs:
         for stage, seconds in result.get('audit_seconds', {}).items():
