@@ -1,0 +1,90 @@
+# 完整词库 CI：改动分流、独立审计与发布复用
+
+本轮优化只改变验证与产物传递，不改变词条、释义、例句、音调或前端展示。
+实际性能数字与验收结果另外记录；这里说明工作流契约和故障处理。
+
+## 按改动范围选择检查
+
+`Production dictionary build equivalence` 对每个 main PR 都运行 `route` 和最终的 `full-source`。
+`ci/impact.py` 从两个精确提交的完整 Git diff 分类，并将删除和重命名前后的路径都计入判断。
+
+| 改动范围 | 验证路径 |
+| --- | --- |
+| 仅 README、docs、validation 等明确列出的说明文件 | 记录原因，最终 gate 检查其它作业均按预期跳过 |
+| 明确列出的 UI、SDK、浏览器检查文件 | 尝试恢复成功 main Pages 的完整词库，再运行全部八项真实数据浏览器检查；对应独立 Web/SDK CI 继续按原规则执行 |
+| 数据生产脚本、来源锁、依赖、独立审计、CI 配置，以及未归类文件 | 完整九场景验证 |
+| 无法读取完整 diff、空 diff、手动或其它非 PR 调用 | 完整九场景验证 |
+
+UI 恢复必须通过 producer、完整扩展能力、原字节 ZIP 摘要、完整文件清单、正常新鲜度和线上快照比较。
+它不使用旧 SDK 的小型历史目录。目录过期、缺失、不匹配或恢复步骤失败都会转入完整路径。
+最终 gate 必须看到明确的 `full=true/false`，逐项确认应运行的 job 成功；失败、取消、遗漏及非预期跳过均不能通过。
+
+## 完整验证的依赖关系
+
+`seed` 在同一台 runner 顺序执行历史 baseline、candidate cold 和 DB seed。
+前两次继续使用同机性能对照。DB seed 通过后，将三库缓存的六个文件以及各自 SHA-256 写入参考记录。
+
+随后两个独立 runner 分别复制自己的可写缓存，不使用 hardlink：
+
+| 分支 | 顺序执行的场景 | 必须证明 |
+| --- | --- | --- |
+| `cache (db-cache)` | DB warm、DB partial | 全命中；仅 examples 层缺失时只重建该层 |
+| `cache (json-cache)` | JSON seed、warm、missing、corrupt | 首次生成；完整命中；缺文件和坏文件均重新生成正确结果 |
+
+每次候选构建都重新执行完整独立审计，并与未缓存的候选完整证据比较。
+`assemble` 必须收齐恰好九个场景和八次候选审计，核对 run/attempt 执行标识、代码输入、producer、原始来源、Python/SQLite 运行时、缓存命中情况和全部 proof。
+分支结果 ZIP 的 GitHub digest 不匹配会直接失败，不只显示下载警告。
+
+真实数据浏览器检查在 `seed` 完成后与两条缓存链并行，不再等待全部缓存场景。
+中文布局、导航、学习可靠性、分页、日语释义、音调、精确义项例句和学习调度八项检查全部保留。
+
+## 单次构建内的审计并行
+
+分页和数据库等已有审计按其依赖关系执行。封存后的日语释义、学习例句和音调审计使用最多两个新的 Python 进程。
+每个进程读取当前候选目录，独立计算自己的证据；不跨构建复用通过结论。
+任一进程失败都会使整个审计组失败。
+
+日语独立审计还在一次调用内复用相同配置的 canonical JSON 编码器和相邻相同词性的规范化结果，并让核心分片的哈希校验与解析针对同一份实际字节。
+完整义项投影、限制条件、来源核对、非有限数值和非法 Unicode 拒绝规则继续执行。
+
+## 时间口径与产物
+
+- `cold_build_total`：原有生产构建阶段，包括封存。
+- `audit_seconds`：各审计自身的经过时间；并行阶段可能重叠，不能直接相加当作墙钟时间。
+- `audit_groups.optional_layers.wall_seconds`：整个并行审计组的实际经过时间。
+- `audit_wall_seconds`：用审计组实际时间替代重叠成员后得到的互不重叠审计总时间。
+- `subprocess_wall_seconds`：单次构建子进程的实际经过时间，已经包含构建和审计。
+- 多 job 的九次子进程时间之和表示累计工作量，不能当作整个 workflow 的等待时间。
+
+报告保留同 runner 的 baseline/candidate 冷构建比较。分布到不同 runner 的缓存场景只报告正确性与各自计时，不计算跨机器的缓存提速百分比。
+
+最终 `production-build-comparison` 诊断产物包含：
+
+| 文件 | 内容 |
+| --- | --- |
+| `full-build.json` | 全部场景的计时、身份、命中情况与摘要 |
+| `full-build-evidence.json` | baseline 与 candidate 的完整规范证据 |
+| `full-build-scenarios.json` | 九次实际执行各自的完整证据，文件摘要及逐场景摘要由主报告绑定 |
+| 浏览器报告、截图及来源检查结果 | 与当前实际候选目录相对应的回归证据 |
+
+默认 CLI `--stage all` 保留在同一 runner 顺序执行九场景的方式；`--audit-workers 1` 可用于受控串行对照。
+分布式工作流使用 `--stage seed`、`db-cache`、`json-cache`、`assemble`，输入结果必须提供外部绑定的 SHA-256。
+
+## 历史回归传递与生产发布
+
+`ci/verified_catalog_transfer.py` 只在本次运行内传递已经完整检查过的目录。
+历史数据锁明确绑定日期、snapshot、producer、版本和完整 inventory；锁本身与压缩包的摘要分别通过 job outputs 传递。
+因此，固定历史快照可以长期用于回归，但这一步不会赋予它生产发布资格。
+
+只有完整路径、两个缓存分支、汇总和真实浏览器检查全部成功后，最终 gate 才调用 `ci/catalog_reuse.py prepare`。
+超过正常新鲜度的历史目录返回 `eligible=false`，不生成可发布目录包。
+
+Pages 的 `publish` 恢复路径还必须独立验证：
+
+- 同仓库成功的完整 PR 工作流、准确 run/attempt，以及全部七个必需 job 成功。
+- 已合并到 main 的实际 PR 关联、测试合并提交的两父关系，且本次发布的 tree 与测试 tree 完全一致。
+- 当前来源锁、producer、manifest、完整 inventory 和压缩包身份一致。
+- 正常生产新鲜度，并且来源日期不早于线上；同日但不同 snapshot 不能假定更新。
+
+没有合格产物时继续现有缓存和来源构建流程。定时刷新和显式 `refresh_catalog` 不尝试这条复用路径。
+发布任务内仍完整校验实际恢复目录。临时状态和浏览器输入保留 1 天；可发布完整目录和 Pages catalog 包保留 7 天；最终验收报告保留 30 天。

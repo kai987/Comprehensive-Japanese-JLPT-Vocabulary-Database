@@ -213,6 +213,64 @@ class JapaneseCatalogAuditTests(unittest.TestCase):
         self.assertEqual(ja.read(path), [other])
         self.assertEqual(self.audit()['core_entries_checked'], 2)
 
+    def test_verified_read_preserves_strict_json_and_unicode_behavior(self):
+        path = self.work / 'reader.json'
+        valid = [b'[\r\n1,\rtrue,\n1.0]',
+                 '["木", "😀", "\\\\ud800"]'.encode('utf-8'),
+                 b'["\\ud83d\\ude00", {"\\ud83d\\ude00":"\\\\udfff"}]']
+        invalid = [b'\xef\xbb\xbf[]', b'["\xff"]', b'[\r\n1,\r]',
+                   b'[NaN]', b'[Infinity]', b'[-Infinity]', b'[1e999]', b'[-1e999]',
+                   b'["\\ud800"]', b'[{"\\udfff":"value"}]']
+        for raw in valid + invalid:
+            with self.subTest(raw=raw):
+                path.write_bytes(raw)
+                proof = {'bytes': len(raw), 'sha256': hashlib.sha256(raw).hexdigest()}
+                if raw in valid:
+                    self.assertEqual(ja.read(path, expected=proof), ja.read(path))
+                else:
+                    try:
+                        ja.read(path)
+                    except (ValueError, UnicodeError) as original:
+                        with self.assertRaises(type(original)) as observed:
+                            ja.read(path, expected=proof)
+                        self.assertEqual(observed.exception.args, original.args)
+                    else:
+                        self.fail('malformed input unexpectedly passed the strict reader')
+
+    def test_verified_read_rechecks_changed_bytes_types_and_symlinks(self):
+        path = self.work / 'reader.json'
+        raw = b'[1]'
+        path.write_bytes(raw)
+        proof = {'bytes': len(raw), 'sha256': hashlib.sha256(raw).hexdigest()}
+        self.assertEqual(ja.read(path, expected=proof), [1])
+        path.write_bytes(b'[2]')
+        with self.assertRaisesRegex(ValueError, 'sealed inventory'):
+            ja.read(path, expected=proof)
+        path.write_bytes(raw)
+        with self.assertRaisesRegex(ValueError, 'sealed inventory'):
+            ja.read(path, expected={**proof, 'bytes': float(len(raw))})
+        target = self.work / 'same-bytes.json'
+        target.write_bytes(raw)
+        path.unlink()
+        path.symlink_to(target)
+        with self.assertRaisesRegex(ValueError, 'invalid audit input file'):
+            ja.read(path, expected=proof)
+
+    def test_null_core_inventory_proof_cannot_bypass_reverification(self):
+        self.assertEqual(self.audit()['core_entries_checked'], 2)
+        inventory = self.inventory()
+        inventory[self.version + '/entries/2.json'] = None
+        with self.assertRaisesRegex(ValueError, 'core bytes differ from sealed inventory'):
+            ja.audit(self.root, self.manifest, inventory, self.source_dir)
+
+    def test_canonical_comparison_preserves_json_types_and_rejects_nonfinite_values(self):
+        self.assertFalse(ja.same({'value': True}, {'value': 1}))
+        self.assertFalse(ja.same({'value': 1}, {'value': 1.0}))
+        self.assertTrue(ja.same({'値': '木', 'number': -0.0}, {'number': -0.0, '値': '木'}))
+        for value in (float('nan'), float('inf'), -float('inf')):
+            with self.subTest(value=value), self.assertRaises(ValueError):
+                ja.encode({'value': value})
+
     def test_resealed_source_text_examples_and_hash_changes_are_rejected(self):
         for field, value in [('text', '伪造的定义。'), ('examples', ['伪造的例句。']),
                              ('sourceHash', 'f' * 64)]:

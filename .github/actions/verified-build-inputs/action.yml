@@ -1,0 +1,46 @@
+name: Verified complete dictionary build inputs
+description: Restore and independently verify the exact sources used by every build branch
+inputs:
+  report-directory:
+    description: Directory for source and hardware evidence
+    required: true
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@v5
+      with:
+        python-version: '3.12'
+        cache: pip
+        cache-dependency-path: requirements.txt
+    - shell: bash
+      run: python -m pip install --timeout 30 --retries 2 -r requirements.txt
+    - name: Restore verified original JMdict source pair
+      uses: actions/cache/restore@v4
+      with:
+        path: ${{ runner.temp }}/vocab/edrdg-pair
+        key: edrdg-ng-pair-v1-Linux-47837313105-1
+        restore-keys: |
+          edrdg-ng-pair-v1-Linux-
+    - name: Restore pinned Tomoshi archive
+      uses: actions/cache/restore@v4
+      with:
+        path: ${{ runner.temp }}/vocab/tomoshi.db.zst
+        key: tomoshi-v2026-11-16-793d26a8-Linux
+    - name: Restore pinned Japanese source archives
+      uses: actions/cache@v4
+      with:
+        path: ${{ runner.temp }}/vocab/japanese
+        key: japanese-sources-v1-${{ runner.os }}-${{ hashFiles('scripts/japanese-source-lock.json') }}
+    - name: Validate exact complete source inputs
+      shell: bash
+      env:
+        REPORT_DIRECTORY: ${{ inputs.report-directory }}
+      run: |
+        set -euo pipefail
+        mkdir -p "$REPORT_DIRECTORY"
+        python ci/frozen_artifacts.py sources "$RUNNER_TEMP/vocab"
+        bash scripts/acquire_public_sources.sh --tomoshi-only "$RUNNER_TEMP/vocab"
+        python scripts/public_sources.py check "$RUNNER_TEMP/vocab/edrdg-pair" --frozen-lock ci/frozen-source-pair.json > "$REPORT_DIRECTORY/source-pair.json"
+        zstd -d --force "$RUNNER_TEMP/vocab/tomoshi.db.zst" -o "$RUNNER_TEMP/vocab/tomoshi.db"
+        python -m scripts.japanese_sources download --directory "$RUNNER_TEMP/vocab/japanese"
+        lscpu > "$REPORT_DIRECTORY/hardware.txt"

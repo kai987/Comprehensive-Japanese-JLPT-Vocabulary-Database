@@ -2,10 +2,10 @@ name: Public vocabulary Pages
 on:
   push:
     branches: [main]
-    paths: ['web/**', 'scripts/**', 'ci/catalog_transport.py', 'requirements*.txt','requirements*.lock','pyproject.toml','uv.lock','poetry.lock', '.github/workflows/pages.yml']
+    paths: ['web/**', 'scripts/**', 'ci/catalog_transport.py', 'ci/catalog_reuse.py', 'ci/frozen-source-pair.json', 'requirements*.txt','requirements*.lock','pyproject.toml','uv.lock','poetry.lock', '.github/workflows/pages.yml']
   pull_request:
     branches: [main]
-    paths: ['ci/catalog_transport.py', '.github/workflows/pages.yml']
+    paths: ['ci/catalog_transport.py', 'ci/catalog_reuse.py', '.github/workflows/pages.yml']
   workflow_dispatch:
     inputs:
       refresh_catalog:
@@ -55,11 +55,24 @@ jobs:
           echo "SOURCE_DIR=$RUNNER_TEMP/vocab" >> "$GITHUB_ENV"
           echo "PRODUCER=$PRODUCER_HASH" >> "$GITHUB_ENV"
           echo "producer=$PRODUCER_HASH" >> "$GITHUB_OUTPUT"
+          echo "tree=$(git rev-parse 'HEAD^{tree}')" >> "$GITHUB_OUTPUT"
           echo "prefix=public-catalog-v3-$RUNNER_OS-$PRODUCER_HASH-" >> "$GITHUB_OUTPUT"
           echo "artifact=public-catalog-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" >> "$GITHUB_OUTPUT"
+      - name: Reuse exact successful full-source PR catalog
+        id: verified
+        if: github.event_name != 'schedule' && !(github.event_name == 'workflow_dispatch' && inputs.refresh_catalog)
+        # An unavailable or rejected optimization must preserve the normal
+        # cache/source build. The helper never leaves a partially checked tree.
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 ci/catalog_reuse.py restore "$CATALOG_DIR" "$PRODUCER" \
+            --repository "$GITHUB_REPOSITORY" --mode publish \
+            --tree "${{ steps.identity.outputs.tree }}" --github-output "$GITHUB_OUTPUT"
       - name: Restore public catalog candidate
         id: restore
-        if: github.event_name != 'schedule' && !(github.event_name == 'workflow_dispatch' && inputs.refresh_catalog)
+        if: steps.verified.outputs.reused != 'true' && github.event_name != 'schedule' && !(github.event_name == 'workflow_dispatch' && inputs.refresh_catalog)
         uses: actions/cache/restore@v4
         continue-on-error: true
         with:
@@ -72,7 +85,7 @@ jobs:
         run: |
           if python3 scripts/public_catalog.py check "$CATALOG_DIR" "$PRODUCER" > "$RUNNER_TEMP/catalog-summary.json"; then
             echo "reuse=true" >> "$GITHUB_OUTPUT"
-            echo "Catalog cache HIT: no source download or SQLite rebuild"
+            echo "Verified catalog HIT: no source download or SQLite rebuild"
           else
             echo "reuse=false" >> "$GITHUB_OUTPUT"
             echo "Catalog cache MISS or invalid: rebuild from sources"
@@ -239,11 +252,12 @@ jobs:
           name: ${{ steps.identity.outputs.artifact }}
           path: ${{ runner.temp }}/catalog-transfer/catalog.tar.zst
           if-no-files-found: error
-          retention-days: 1
+          retention-days: 7
           compression-level: 0
       - name: Catalog summary
         run: |
           echo "## Catalog reuse: ${{ steps.inspect.outputs.reuse }}" >> "$GITHUB_STEP_SUMMARY"
+          echo "Exact full-source PR artifact: ${{ steps.verified.outputs.reused || 'false' }}" >> "$GITHUB_STEP_SUMMARY"
           cat "$RUNNER_TEMP/catalog-summary.json" >> "$GITHUB_STEP_SUMMARY"
   frontend:
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
