@@ -1,0 +1,47 @@
+{
+  "receipt": {
+    "artifact_id": 16408365125,
+    "head_sha": "a6867cca7cba35f017037f07f3d24e5d81574997",
+    "members": {
+      "cold.json": {
+        "bytes": 3352552,
+        "sha256": "58e3b920a5a286f59bd871f4e0b414c4d1518e0f43778aabdf6b2d83de68b9b9"
+      }
+    },
+    "name": "ci-cold-result-48549376371-1",
+    "producer_job": "cold",
+    "repository": "kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database",
+    "run_attempt": 1,
+    "run_id": 48549376371,
+    "zip_bytes": 521904,
+    "zip_sha256": "f6efd0e866704dc80f80cc99ef6327b51ccfdb2d73ca76ec9400387dafd39142"
+  },
+  "checks": {
+    "repo": true,
+    "run": true,
+    "attempt": true,
+    "head": true,
+    "producer_job": true,
+    "artifact_id": true,
+    "name": true,
+    "not_expired": true,
+    "zip_size": true,
+    "zip_digest": true,
+    "member_allowlist": true,
+    "cold_bytes_and_sha": true
+  },
+  "actual_cold_file": {
+    "bytes": 3352552,
+    "sha256": "58e3b920a5a286f59bd871f4e0b414c4d1518e0f43778aabdf6b2d83de68b9b9"
+  },
+  "artifact_created_at": "2026-12-10T12:56:24Z",
+  "helper_step_started_at": "2026-12-10T13:00:07Z",
+  "helper_step_completed_at": "2026-12-10T13:00:10Z",
+  "helper_step_seconds": 3,
+  "cold_artifact_available_before_step_seconds": 223,
+  "cold_job_completed_before_step_seconds": 217,
+  "timing_classification": "Entire helper step is inside seed job execution; the cold job and artifact were already complete. The step is shorter than the 5-second absence polling interval.",
+  "metadata_file": "cold-artifact-listing.json",
+  "receipt_file": "pr81-production-build-comparison/seed-join/cold-artifact.json",
+  "cold_file": "pr81-production-build-comparison/cold.json"
+}

@@ -1,0 +1,142 @@
+{
+  "schema": 1,
+  "pr": 81,
+  "merge_sha": "02dfa437ba88564d92468ee6eb75cd9efaf82cbb",
+  "pages": {
+    "run_id": 48553546771,
+    "head_sha": "02dfa437ba88564d92468ee6eb75cd9efaf82cbb",
+    "run_attempt": 1,
+    "url": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/48553546771",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-10T13:11:39Z",
+    "run_started_at": "2026-12-10T13:11:39Z",
+    "last_executed_job_completed_at": "2026-12-10T13:12:38Z",
+    "trigger_to_completion_seconds": 59.0,
+    "jobs": [
+      {
+        "id": 149176595982,
+        "name": "catalog",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-10T13:11:41Z",
+        "completed_at": "2026-12-10T13:11:58Z",
+        "duration_seconds": 17.0
+      },
+      {
+        "id": 149176596389,
+        "name": "frontend",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-10T13:11:41Z",
+        "completed_at": "2026-12-10T13:11:59Z",
+        "duration_seconds": 18.0
+      },
+      {
+        "id": 149176599315,
+        "name": "validate",
+        "status": "completed",
+        "conclusion": "skipped",
+        "started_at": "2026-12-10T13:11:40Z",
+        "completed_at": "2026-12-10T13:11:39Z",
+        "duration_seconds": null
+      },
+      {
+        "id": 149176812609,
+        "name": "deploy",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-10T13:12:03Z",
+        "completed_at": "2026-12-10T13:12:38Z",
+        "duration_seconds": 35.0
+      }
+    ]
+  },
+  "infrastructure": {
+    "run_id": 48553547113,
+    "head_sha": "02dfa437ba88564d92468ee6eb75cd9efaf82cbb",
+    "run_attempt": 1,
+    "url": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/48553547113",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-10T13:11:39Z",
+    "run_started_at": "2026-12-10T13:11:39Z",
+    "last_executed_job_completed_at": "2026-12-10T13:13:32Z",
+    "trigger_to_completion_seconds": 113.0,
+    "jobs": [
+      {
+        "id": 149176597310,
+        "name": "tests (3.10)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-10T13:11:42Z",
+        "completed_at": "2026-12-10T13:13:32Z",
+        "duration_seconds": 110.0
+      },
+      {
+        "id": 149176597710,
+        "name": "tests (3.12)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-10T13:11:41Z",
+        "completed_at": "2026-12-10T13:13:30Z",
+        "duration_seconds": 109.0
+      }
+    ]
+  },
+  "catalog_reuse": {
+    "artifact_id": 16407754733,
+    "catalog_version": "f48927e913e1f8181703",
+    "reused": true,
+    "run_attempt": 1,
+    "run_id": 48549376371,
+    "source_created": "2026-12-07",
+    "source_snapshot": "18bcfffb78a3d3d00b2d54280aa9569bceb712dd251e4cf1b0214f03c392df66"
+  },
+  "pages_reported_success_at": "2026-12-10T13:12:36.8195935Z",
+  "test_matrix": {
+    "3.10": {
+      "discovered": 526,
+      "passed": 524,
+      "skipped": 2,
+      "suite_seconds": 52.85
+    },
+    "3.12": {
+      "discovered": 526,
+      "passed": 524,
+      "skipped": 2,
+      "suite_seconds": 58.465
+    }
+  },
+  "raw_envelopes": [
+    "pages-run.json",
+    "infrastructure-main-run.json"
+  ],
+  "logs": [
+    {
+      "file": "job-149176595982-pages-catalog.log",
+      "bytes": 21209,
+      "sha256": "8eb51024b9385bb8f8cdda1e5e80d37c73a017ca7cb53001d8def751047f33ee"
+    },
+    {
+      "file": "job-149176596389-pages-frontend.log",
+      "bytes": 34722,
+      "sha256": "f81312f5919ad25879a826ca59cdf7da9bb23dec0cb53f6bc73b0544c9c774ec"
+    },
+    {
+      "file": "job-149176812609-pages-deploy.log",
+      "bytes": 268570,
+      "sha256": "e3cd0772a8225ee5d8a95944f39ee4e01f37011ee54be5f8a52a4fda55423d53"
+    },
+    {
+      "file": "job-149176597310-main-infrastructure-310.log",
+      "bytes": 110194,
+      "sha256": "7255437f63d59f3eaab10f761a0c3e1f95be2f9abe81e76155cfb48c9b0f750d"
+    },
+    {
+      "file": "job-149176597710-main-infrastructure-312.log",
+      "bytes": 138641,
+      "sha256": "0a1411f8286900e6d893831c03609867c23c2fc8c2dac98a75c773dce1bd00a2"
+    }
+  ]
+}
