@@ -213,6 +213,12 @@ class WorkflowArtifactContractsTests(unittest.TestCase):
         self.assertEqual(len(commands), 1)
         return commands[0]
 
+    def step(self, job, marker):
+        blocks = re.split(r'(?m)^      - ', self.jobs[job])[1:]
+        matches = [block for block in blocks if marker in block]
+        self.assertEqual(len(matches), 1, marker)
+        return matches[0]
+
     def test_seed_batches_original_builds_before_strict_join_with_private_workspaces(self):
         self.assertEqual(self.needs('seed'), ['route'])
         job = self.jobs['seed']
@@ -286,19 +292,87 @@ class WorkflowArtifactContractsTests(unittest.TestCase):
 
     def test_pending_success_cannot_skip_assembly_or_full_publication_gates(self):
         expected = {'route', 'cold', 'seed', 'quality', 'db-cache',
-                    'json-cache', 'assemble', 'browser', 'full-source'}
+                    'json-cache', 'browser', 'full-source'}
         self.assertEqual(set(self.jobs), expected)
-        self.assertEqual(self.needs('assemble'), ['route', 'seed', 'db-cache', 'json-cache'])
         self.assertEqual(set(self.needs('full-source')), expected - {'full-source'})
         gate = self.jobs['full-source']
+        self.assertIn('    if: always()\n', gate)
         self.assertIn('passed = workflow_gate(needs)', gate)
-        self.assertIn("if: success() && needs.route.outputs.full == 'true'", gate)
-        self.assertIn("if: success() && steps.publish.outputs.eligible == 'true'", gate)
+        self.assertLess(gate.index('passed = workflow_gate(needs)'), gate.index('id: assemble'))
+        self.assertNotIn('ci-assembled-diagnostics-', ''.join(self.jobs.values()))
         for name, job in self.jobs.items():
             with self.subTest(job=name):
                 self.assertNotRegex(job, r'(?m)^    continue-on-error:')
                 if name != 'route':
                     self.assertNotIn('continue-on-error:', job)
+
+    def test_inline_assembly_keeps_python_and_all_external_input_bindings(self):
+        job = self.jobs['full-source']
+        selected = "if: success() && needs.route.outputs.full == 'true'"
+        python = self.step('full-source', 'uses: actions/setup-python@v5')
+        self.assertIn("python-version: '3.12'", python)
+        self.assertIn(selected, python)
+        self.assertIn(selected, self.step('full-source', 'run: python -m pip install'))
+        for artifact in ('ci-seed-reference-', 'ci-json-snapshot-'):
+            self.assertIn(selected, self.step('full-source', 'name: ' + artifact))
+        download = self.step('full-source', 'name: Fetch every exact run-local result and enforce archive digests')
+        self.assertIn(selected, download)
+        self.assertIn('for stage in db-cache json-seed json-warm json-recovery;', download)
+        for argument in ('--repository "$GITHUB_REPOSITORY"', '--run-id "$GITHUB_RUN_ID"',
+                         '--attempt "$GITHUB_RUN_ATTEMPT"', '--members result.json'):
+            self.assertIn(argument, download)
+        assembly = self.step('full-source', 'name: Require all nine complete and equivalent scenarios')
+        self.assertIn('id: assemble\n', assembly)
+        self.assertIn(selected, assembly)
+        for name, value in (('STATE_SHA256', 'needs.seed.outputs.state_sha256'),
+                            ('JSON_SEED_SHA256', 'needs.seed.outputs.result_sha256'),
+                            ('JSON_SNAPSHOT_SHA256', 'needs.seed.outputs.snapshot_sha256'),
+                            ('EXECUTION_ID', 'needs.route.outputs.execution_id')):
+            self.assertIn(name + ': ${{ ' + value + ' }}', assembly)
+        options = self.benchmark_options('full-source', 'assemble')
+        expected = {
+            '--stage': 'assemble', '--candidate': '.', '--state-dir': '$RUNNER_TEMP/reference',
+            '--state-sha256': '$STATE_SHA256', '--execution-id': '$EXECUTION_ID', '--audit-workers': '2',
+            '--db-result': '$RUNNER_TEMP/db-cache-result/result.json', '--db-result-sha256': '$db_sha',
+            '--json-seed-result': '$RUNNER_TEMP/json-seed-result/result.json',
+            '--json-seed-result-sha256': '$JSON_SEED_SHA256',
+            '--json-snapshot': '$RUNNER_TEMP/json-snapshot/snapshot.json',
+            '--json-snapshot-sha256': '$JSON_SNAPSHOT_SHA256',
+            '--json-warm-result': '$RUNNER_TEMP/json-warm-result/result.json',
+            '--json-warm-result-sha256': '$warm_sha',
+            '--json-recovery-result': '$RUNNER_TEMP/json-recovery-result/result.json',
+            '--json-recovery-result-sha256': '$recovery_sha',
+            '--output': '$RUNNER_TEMP/build-report/full-build.json',
+        }
+        self.assertEqual(options, expected)
+        self.assertIn('python ci/build_summary.py "$RUNNER_TEMP/build-report/full-build.json"', assembly)
+        self.assertLess(job.index('name: Fetch every exact run-local result'), job.index('id: assemble'))
+
+    def test_same_job_assembly_success_explicitly_gates_all_catalog_publication(self):
+        job = self.jobs['full-source']
+        for marker in ('name: ci-catalog-input-', 'name: Restore the fully accepted candidate',
+                       'name: Prepare a publication-eligible catalog only after every full gate',
+                       'name: ${{ steps.publish.outputs.artifact }}'):
+            step = self.step('full-source', marker)
+            with self.subTest(step=marker):
+                self.assertIn("if: success() &&", step)
+                self.assertIn("steps.assemble.outcome == 'success'", step)
+                self.assertLess(job.index('id: assemble'), job.index(marker))
+        upload = self.step('full-source', 'name: ${{ steps.publish.outputs.artifact }}')
+        self.assertIn("steps.publish.outputs.eligible == 'true'", upload)
+
+    def test_failure_diagnostics_precede_assembly_and_comparison_upload_remains(self):
+        job = self.jobs['full-source']
+        for upstream in ('cold', 'quality', 'seed', 'browser'):
+            marker = 'name: ci-' + upstream + '-diagnostics-'
+            step = self.step('full-source', marker)
+            with self.subTest(upstream=upstream):
+                self.assertIn("if: always() && needs." + upstream + ".result == 'success'", step)
+                self.assertLess(job.index(marker), job.index('id: assemble'))
+        upload = self.step('full-source', 'name: production-build-comparison')
+        self.assertIn("if: always() && needs.route.outputs.scope != 'none'", upload)
+        self.assertIn('path: ${{ runner.temp }}/build-report\n', upload)
+        self.assertLess(job.index('id: assemble'), job.index('name: production-build-comparison'))
 
 
 if __name__ == '__main__':

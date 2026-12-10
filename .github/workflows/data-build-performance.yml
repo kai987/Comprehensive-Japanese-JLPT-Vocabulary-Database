@@ -439,65 +439,6 @@ jobs:
           path: ${{ runner.temp }}/build-report
           retention-days: 7
 
-  assemble:
-    needs: [route, seed, db-cache, json-cache]
-    if: needs.route.outputs.full == 'true'
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-          cache: pip
-          cache-dependency-path: requirements.txt
-      - run: python -m pip install --timeout 30 --retries 2 -r requirements.txt
-      - uses: actions/download-artifact@v4
-        with:
-          name: ci-seed-reference-${{ github.run_id }}-${{ github.run_attempt }}
-          path: ${{ runner.temp }}/reference
-      - uses: actions/download-artifact@v4
-        with:
-          name: ci-json-snapshot-${{ github.run_id }}-${{ github.run_attempt }}
-          path: ${{ runner.temp }}/json-snapshot
-      - name: Fetch every exact run-local result and enforce archive digests
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          set -euo pipefail
-          mkdir -p "$RUNNER_TEMP/build-report"
-          pids=()
-          for stage in db-cache json-seed json-warm json-recovery; do
-            python ci/run_artifacts.py --repository "$GITHUB_REPOSITORY" --run-id "$GITHUB_RUN_ID" --attempt "$GITHUB_RUN_ATTEMPT" --name "ci-result-$stage-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" --output "$RUNNER_TEMP/$stage-result" --members result.json > "$RUNNER_TEMP/build-report/$stage-artifact.json" &
-            pids+=("$!")
-          done
-          artifact_status=0
-          for pid in "${pids[@]}"; do
-            wait "$pid" || artifact_status=1
-          done
-          exit "$artifact_status"
-      - name: Require all nine complete and equivalent scenarios
-        env:
-          STATE_SHA256: ${{ needs.seed.outputs.state_sha256 }}
-          JSON_SEED_SHA256: ${{ needs.seed.outputs.result_sha256 }}
-          JSON_SNAPSHOT_SHA256: ${{ needs.seed.outputs.snapshot_sha256 }}
-          EXECUTION_ID: ${{ needs.route.outputs.execution_id }}
-        run: |
-          set -euo pipefail
-          db_sha=$(python -c 'import json,sys;print(json.load(open(sys.argv[1]))["members"]["result.json"]["sha256"])' "$RUNNER_TEMP/build-report/db-cache-artifact.json")
-          warm_sha=$(python -c 'import json,sys;print(json.load(open(sys.argv[1]))["members"]["result.json"]["sha256"])' "$RUNNER_TEMP/build-report/json-warm-artifact.json")
-          recovery_sha=$(python -c 'import json,sys;print(json.load(open(sys.argv[1]))["members"]["result.json"]["sha256"])' "$RUNNER_TEMP/build-report/json-recovery-artifact.json")
-          python benchmarks/data-build-performance.py --stage assemble --candidate . --state-dir "$RUNNER_TEMP/reference" --state-sha256 "$STATE_SHA256" --execution-id "$EXECUTION_ID" --audit-workers 2 --db-result "$RUNNER_TEMP/db-cache-result/result.json" --db-result-sha256 "$db_sha" --json-seed-result "$RUNNER_TEMP/json-seed-result/result.json" --json-seed-result-sha256 "$JSON_SEED_SHA256" --json-snapshot "$RUNNER_TEMP/json-snapshot/snapshot.json" --json-snapshot-sha256 "$JSON_SNAPSHOT_SHA256" --json-warm-result "$RUNNER_TEMP/json-warm-result/result.json" --json-warm-result-sha256 "$warm_sha" --json-recovery-result "$RUNNER_TEMP/json-recovery-result/result.json" --json-recovery-result-sha256 "$recovery_sha" --output "$RUNNER_TEMP/build-report/full-build.json"
-          python ci/build_summary.py "$RUNNER_TEMP/build-report/full-build.json" >> "$GITHUB_STEP_SUMMARY"
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: ci-assembled-diagnostics-${{ github.run_id }}-${{ github.run_attempt }}
-          path: ${{ runner.temp }}/build-report
-          retention-days: 30
-
   browser:
     needs: [route, cold]
     if: always() && needs.route.result == 'success' && needs.route.outputs.scope != 'none' && (needs.route.outputs.full != 'true' || needs.cold.result == 'success')
@@ -570,7 +511,8 @@ jobs:
   full-source:
     # Preserve a stable, always-running final check. Skipped dependencies do not
     # count as success unless the impact classifier explicitly selected them.
-    needs: [route, cold, seed, quality, db-cache, json-cache, assemble, browser]
+    # Full builds must also pass the same-job assembly before publication.
+    needs: [route, cold, seed, quality, db-cache, json-cache, browser]
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -608,22 +550,67 @@ jobs:
           name: ci-seed-diagnostics-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/build-report/seed-join
       - uses: actions/download-artifact@v4
-        if: always() && needs.assemble.result == 'success'
-        with:
-          name: ci-assembled-diagnostics-${{ github.run_id }}-${{ github.run_attempt }}
-          path: ${{ runner.temp }}/build-report
-      - uses: actions/download-artifact@v4
         if: always() && needs.browser.result == 'success'
         with:
           name: ci-browser-diagnostics-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/build-report
+      - uses: actions/setup-python@v5
+        if: success() && needs.route.outputs.full == 'true'
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: requirements.txt
+      - run: python -m pip install --timeout 30 --retries 2 -r requirements.txt
+        if: success() && needs.route.outputs.full == 'true'
       - uses: actions/download-artifact@v4
         if: success() && needs.route.outputs.full == 'true'
+        with:
+          name: ci-seed-reference-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/reference
+      - uses: actions/download-artifact@v4
+        if: success() && needs.route.outputs.full == 'true'
+        with:
+          name: ci-json-snapshot-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/json-snapshot
+      - name: Fetch every exact run-local result and enforce archive digests
+        if: success() && needs.route.outputs.full == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/build-report"
+          pids=()
+          for stage in db-cache json-seed json-warm json-recovery; do
+            python ci/run_artifacts.py --repository "$GITHUB_REPOSITORY" --run-id "$GITHUB_RUN_ID" --attempt "$GITHUB_RUN_ATTEMPT" --name "ci-result-$stage-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" --output "$RUNNER_TEMP/$stage-result" --members result.json > "$RUNNER_TEMP/build-report/$stage-artifact.json" &
+            pids+=("$!")
+          done
+          artifact_status=0
+          for pid in "${pids[@]}"; do
+            wait "$pid" || artifact_status=1
+          done
+          exit "$artifact_status"
+      - name: Require all nine complete and equivalent scenarios
+        id: assemble
+        if: success() && needs.route.outputs.full == 'true'
+        env:
+          STATE_SHA256: ${{ needs.seed.outputs.state_sha256 }}
+          JSON_SEED_SHA256: ${{ needs.seed.outputs.result_sha256 }}
+          JSON_SNAPSHOT_SHA256: ${{ needs.seed.outputs.snapshot_sha256 }}
+          EXECUTION_ID: ${{ needs.route.outputs.execution_id }}
+        run: |
+          set -euo pipefail
+          db_sha=$(python -c 'import json,sys;print(json.load(open(sys.argv[1]))["members"]["result.json"]["sha256"])' "$RUNNER_TEMP/build-report/db-cache-artifact.json")
+          warm_sha=$(python -c 'import json,sys;print(json.load(open(sys.argv[1]))["members"]["result.json"]["sha256"])' "$RUNNER_TEMP/build-report/json-warm-artifact.json")
+          recovery_sha=$(python -c 'import json,sys;print(json.load(open(sys.argv[1]))["members"]["result.json"]["sha256"])' "$RUNNER_TEMP/build-report/json-recovery-artifact.json")
+          python benchmarks/data-build-performance.py --stage assemble --candidate . --state-dir "$RUNNER_TEMP/reference" --state-sha256 "$STATE_SHA256" --execution-id "$EXECUTION_ID" --audit-workers 2 --db-result "$RUNNER_TEMP/db-cache-result/result.json" --db-result-sha256 "$db_sha" --json-seed-result "$RUNNER_TEMP/json-seed-result/result.json" --json-seed-result-sha256 "$JSON_SEED_SHA256" --json-snapshot "$RUNNER_TEMP/json-snapshot/snapshot.json" --json-snapshot-sha256 "$JSON_SNAPSHOT_SHA256" --json-warm-result "$RUNNER_TEMP/json-warm-result/result.json" --json-warm-result-sha256 "$warm_sha" --json-recovery-result "$RUNNER_TEMP/json-recovery-result/result.json" --json-recovery-result-sha256 "$recovery_sha" --output "$RUNNER_TEMP/build-report/full-build.json"
+          python ci/build_summary.py "$RUNNER_TEMP/build-report/full-build.json" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/download-artifact@v4
+        if: success() && needs.route.outputs.full == 'true' && steps.assemble.outcome == 'success'
         with:
           name: ci-catalog-input-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/catalog-input
       - name: Restore the fully accepted candidate
-        if: success() && needs.route.outputs.full == 'true'
+        if: success() && needs.route.outputs.full == 'true' && steps.assemble.outcome == 'success'
         env:
           PRODUCER: ${{ needs.route.outputs.producer }}
           BUNDLE_SHA256: ${{ needs.cold.outputs.bundle_sha256 }}
@@ -632,7 +619,7 @@ jobs:
           python ci/verified_catalog_transfer.py restore "$RUNNER_TEMP/catalog-input" "$RUNNER_TEMP/accepted-catalog" "$PRODUCER" --bundle-sha256 "$BUNDLE_SHA256" --lock-sha256 "$LOCK_SHA256"
       - name: Prepare a publication-eligible catalog only after every full gate
         id: publish
-        if: success() && needs.route.outputs.full == 'true'
+        if: success() && needs.route.outputs.full == 'true' && steps.assemble.outcome == 'success'
         env:
           PRODUCER: ${{ needs.route.outputs.producer }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
@@ -641,7 +628,7 @@ jobs:
         run: |
           python ci/catalog_reuse.py prepare "$RUNNER_TEMP/accepted-catalog" "$RUNNER_TEMP/publishable-catalog" "$PRODUCER" --source-lock ci/frozen-source-pair.json --repository "$GITHUB_REPOSITORY" --run-id "$GITHUB_RUN_ID" --run-attempt "$GITHUB_RUN_ATTEMPT" --head-sha "$HEAD_SHA" --tested-commit "$TESTED_COMMIT" --tested-tree "$TESTED_TREE" --github-output "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@v4
-        if: success() && steps.publish.outputs.eligible == 'true'
+        if: success() && steps.assemble.outcome == 'success' && steps.publish.outputs.eligible == 'true'
         with:
           name: ${{ steps.publish.outputs.artifact }}
           path: ${{ runner.temp }}/publishable-catalog

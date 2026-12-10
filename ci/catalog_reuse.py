@@ -38,7 +38,9 @@ REPOSITORY = re.compile(r'[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+')
 CAPABILITIES = ('browseIndex', 'chineseIndex', 'japaneseIndex', 'japaneseLearning', 'pitchAccent')
 FULL_SOURCE_JOBS = {'route', 'cold', 'seed', 'quality', 'db-cache',
                     'json-cache (json-warm)', 'json-cache (json-recovery)',
-                    'assemble', 'browser', 'full-source'}
+                    'browser', 'full-source'}
+LEGACY_FULL_SOURCE_JOBS = FULL_SOURCE_JOBS | {'assemble'}
+ASSEMBLY_STEP = 'Require all nine complete and equivalent scenarios'
 
 
 def require(condition, message):
@@ -193,13 +195,31 @@ def validate_jobs(jobs, run):
     require(all(isinstance(job, dict) and isinstance(job.get('name'), str)
                 for job in jobs['jobs']), 'invalid full-source gate job metadata')
     names = [job['name'] for job in jobs['jobs']]
-    require(len(names) == len(FULL_SOURCE_JOBS) and set(names) == FULL_SOURCE_JOBS,
+    actual = set(names)
+    require(len(names) == len(actual) and actual in (FULL_SOURCE_JOBS, LEGACY_FULL_SOURCE_JOBS),
             'full-source gate job set is incomplete or unexpected')
-    for name in FULL_SOURCE_JOBS:
-        matches = [job for job in jobs['jobs'] if isinstance(job, dict) and job.get('name') == name]
-        require(len(matches) == 1 and positive(matches[0].get('run_id')) and matches[0].get('run_id') == run['id'] and
-                matches[0].get('status') == 'completed' and matches[0].get('conclusion') == 'success',
-                'required full-source gate did not succeed: ' + name)
+    assembly_owner = 'full-source' if actual == FULL_SOURCE_JOBS else 'assemble'
+    assembly = []
+    for job in jobs['jobs']:
+        require(positive(job.get('run_id')) and job['run_id'] == run['id'] and
+                positive(job.get('run_attempt')) and job['run_attempt'] == run['run_attempt'] and
+                sha(job.get('head_sha')) and job['head_sha'] == run['head_sha'] and
+                job.get('status') == 'completed' and job.get('conclusion') == 'success',
+                'required full-source gate did not succeed for this run/head/attempt: ' + job['name'])
+        steps = job.get('steps')
+        require(isinstance(steps, list) and all(isinstance(step, dict) and
+                isinstance(step.get('name'), str) for step in steps),
+                'invalid full-source assembly step metadata: ' + job['name'])
+        assembly.extend((job['name'], step) for step in steps if step['name'] == ASSEMBLY_STEP)
+    # A removed standalone job is not evidence that its work ran inline. The
+    # attempt-scoped Jobs API supplies each step under its authenticated parent
+    # job; it does not expose the YAML step id. Require exactly one successful
+    # assembly in the selected topology, including when reading older runs.
+    require(len(assembly) == 1 and assembly[0][0] == assembly_owner,
+            'missing, duplicate or misplaced full-source assembly step')
+    step = assembly[0][1]
+    require(positive(step.get('number')) and step.get('status') == 'completed'
+            and step.get('conclusion') == 'success', 'full-source assembly step did not succeed')
 
 
 def matching_pulls(pulls, run, repository):
