@@ -366,7 +366,7 @@ jobs:
           retention-days: 7
 
   json-seed:
-    needs: [route, seed]
+    needs: [route, db-seed]
     if: needs.route.outputs.full == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -384,19 +384,19 @@ jobs:
           GH_TOKEN: ${{ github.token }}
       - uses: actions/download-artifact@v4
         with:
-          name: ci-seed-reference-${{ github.run_id }}-${{ github.run_attempt }}
-          path: ${{ runner.temp }}/reference
+          name: ci-db-seed-result-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/db-seed-result
       - uses: actions/download-artifact@v4
         with:
           name: ci-db-seed-state-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/db-state
-      - name: Build and seal the exact JSON cache snapshot
+      - name: Build and seal the pending JSON cache snapshot
         env:
           PRODUCER: ${{ needs.route.outputs.producer }}
-          STATE_SHA256: ${{ needs.seed.outputs.state_sha256 }}
+          DB_SEED_SHA256: ${{ needs.db-seed.outputs.db_seed_sha256 }}
           EXECUTION_ID: ${{ needs.route.outputs.execution_id }}
         run: |
-          python benchmarks/data-build-performance.py --stage json-seed --candidate . --source "$RUNNER_TEMP/vocab/edrdg-pair" --tomoshi "$RUNNER_TEMP/vocab/tomoshi.db" --work "$RUNNER_TEMP/comparison" --candidate-producer "$PRODUCER" --frozen-lock ci/frozen-source-pair.json --japanese-sources "$RUNNER_TEMP/vocab/japanese" --execution-id "$EXECUTION_ID" --audit-workers 2 --state-dir "$RUNNER_TEMP/reference" --state-sha256 "$STATE_SHA256" --db-state-dir "$RUNNER_TEMP/db-state" --json-state-dir "$RUNNER_TEMP/json-state" --output "$RUNNER_TEMP/build-report/result.json"
+          python benchmarks/data-build-performance.py --stage json-seed --candidate . --source "$RUNNER_TEMP/vocab/edrdg-pair" --tomoshi "$RUNNER_TEMP/vocab/tomoshi.db" --work "$RUNNER_TEMP/comparison" --candidate-producer "$PRODUCER" --frozen-lock ci/frozen-source-pair.json --japanese-sources "$RUNNER_TEMP/vocab/japanese" --execution-id "$EXECUTION_ID" --audit-workers 2 --db-seed-result "$RUNNER_TEMP/db-seed-result/db-seed.json" --db-seed-result-sha256 "$DB_SEED_SHA256" --db-state-dir "$RUNNER_TEMP/db-state" --json-state-dir "$RUNNER_TEMP/json-state" --output "$RUNNER_TEMP/build-report/result.json"
       - name: Bind the JSON seed result and complete snapshot
         id: state
         run: |

@@ -3,8 +3,8 @@
 本轮优化只改变验证与产物传递，不改变词条、释义、例句、音调或前端展示。
 实际性能数字与验收结果另外记录；这里说明工作流契约和故障处理。
 
-本轮完整 CI、实际 UI 分流、Pages 发布及线上核对的结果见[关键路径优化正式验收](ci-critical-path-optimization-20261210.md)。
-完整成功运行实测为 20 分 21 秒，较[前一轮验收](ci-parallel-optimization-20261210.md)的 25 分 35 秒减少 5 分 14 秒。
+此前完整 CI、实际 UI 分流、Pages 发布及线上核对的结果见[关键路径优化正式验收](ci-critical-path-optimization-20261210.md)。
+该轮完整成功运行实测为 20 分 21 秒，较[更早一轮验收](ci-parallel-optimization-20261210.md)的 25 分 35 秒减少 5 分 14 秒。
 这是一轮实际运行的观测差异；runner 硬件不完全匹配，且累计 job wall 增加，不能据此推算同机代码增益或费用节约。
 
 ## 按改动范围选择检查
@@ -33,6 +33,16 @@ UI 恢复必须通过 producer、完整扩展能力、原字节 ZIP 摘要、完
 将 DB seed 的完整证据与 cold candidate 比较，并验证六文件缓存清单的结构与绑定。
 只有这些检查全部通过才形成完整参考记录；下游消费者仍需核对实际缓存文件的字节数和 SHA-256。
 
+`json-seed` 在 `db-seed` 成功后即可开始，不等待 `cold` 或 `seed`。
+它读取 `db-seed-pending` 记录及该 job 输出的外部 SHA-256，核对执行、来源、代码和运行时身份，
+验证实际三库缓存并复制到自己的可写目录，再从空 JSON 缓存执行完整构建与独立审计。
+阶段 schema 为 3，结果类型为 `json-seed-pending`；其证据仍待独立 cold candidate 接受，不能自证等价或取得发布资格。
+
+JSON warm 与 recovery 同时依赖正式 `seed` 和这个 pending JSON seed。
+开始恢复前必须将 pending 的完整规范证据与正式 reference 中的 cold candidate 精确比较，
+并确认 pending 绑定的 DB seed SHA-256 等于 reference 的 `stage_inputs['db-seed']`。
+来源、代码、producer、运行时、执行标识或完整 proof 任一不符都会失败。
+
 ```mermaid
 flowchart TD
     route[改动分类] --> cold[同机冷构建对照]
@@ -42,10 +52,13 @@ flowchart TD
     cold --> quality[质量检查]
     cold --> browser[浏览器检查]
     seed --> dbcache[数据库缓存验证]
-    seed --> jsonseed[首次 JSON 缓存构建]
-    jsonseed --> warm[JSON 正常命中]
-    jsonseed --> recovery[缺文件后连续损坏恢复]
-    dbcache --> assemble[九场景汇总]
+    dbseed --> jsonseed[待核验 JSON 缓存构建]
+    seed --> warm[JSON 正常命中]
+    seed --> recovery[缺文件后连续损坏恢复]
+    jsonseed --> warm
+    jsonseed --> recovery
+    jsonseed --> assemble[九场景汇总]
+    dbcache --> assemble
     warm --> assemble
     recovery --> assemble
     assemble --> gate[最终检查与产物资格]
@@ -60,17 +73,19 @@ flowchart TD
 | 分支 | 顺序执行的场景 | 必须证明 |
 | --- | --- | --- |
 | `db-cache` | DB warm、DB partial | 全命中；仅 examples 层缺失时只重建该层 |
-| `json-seed` | JSON seed | 从空 JSON 缓存首次生成完整、已封存的缓存 |
+| `json-seed` | JSON seed | 从空 JSON 缓存首次生成完整、已封存的缓存；保留 pending 证据等待独立 cold candidate 接受 |
 | `json-cache (json-warm)` | JSON warm | 独立副本完整命中 |
 | `json-cache (json-recovery)` | JSON missing、JSON corrupt | 缺文件修复后，继续在同一份缓存上注入损坏并再次恢复 |
 
 JSON warm 成功时只读取缓存，不调用缓存保存操作，因此可以独立执行。
 两个故障恢复场景保持顺序，继续覆盖同一路径连续恢复，不能将它们改成独立副本后仍声称保留该覆盖。
-JSON seed 的完整目录通过单独快照绑定：包括文件集合、各文件字节数与 SHA-256，
+JSON seed 的完整目录通过 schema 2 的单独快照绑定：包括文件集合、各文件字节数与 SHA-256，
 以及 `core-cache.json` 的 key、identity、summary 和文件清单。
-外部快照摘要与执行、参考记录共同绑定；消费者拒绝符号链接、额外文件和不匹配的数据，复制后再次核验。
+快照明确绑定本次执行和父 `db-seed-pending` 的 SHA-256，pending JSON 结果再绑定快照摘要。
+消费者通过正式 reference 的 DB seed 输入摘要核对这条关系，并继续绑定外部 JSON seed 与快照 SHA-256；
+拒绝符号链接、额外文件和不匹配的数据，复制后再次核验。缺文件后连续损坏恢复仍使用同一份私有可写缓存。
 
-每次候选构建都重新执行完整独立审计，并与未缓存的候选完整证据比较。
+每次候选构建都重新执行完整独立审计；提前生成的 pending 结果在消费者和最终汇总处与未缓存的候选完整证据比较。
 `assemble` 必须收齐恰好九个场景和八次候选审计，核对 run/attempt 执行标识、代码输入、producer、原始来源、Python/SQLite 运行时、缓存命中情况和全部 proof。
 分支结果 ZIP 的 GitHub digest 不匹配会直接失败，不只显示下载警告。
 
@@ -112,6 +127,9 @@ JSON seed 的完整目录通过单独快照绑定：包括文件集合、各文�
 默认 CLI `--stage all` 保留在同一 runner 顺序执行九场景的方式；`--audit-workers 1` 可用于受控串行对照。
 分布式工作流使用 `--stage cold`、`db-seed`、`seed`（汇合）、`db-cache`、`json-seed`、
 `json-warm`、`json-recovery`、`assemble`，输入结果必须提供外部绑定的 SHA-256。
+`early-json-seed` 拓扑下，`json-seed` 使用 `--db-seed-result`、`--db-seed-result-sha256`、
+`--db-state-dir` 和 `--json-state-dir`，不读取正式 reference；warm/recovery 继续使用 `--state-dir` 和
+`--state-sha256`，正式参考核验通过后才消费 pending JSON 快照。
 新增 runner 的排队、环境准备、产物上传下载、解包与完整校验也计入工作流实际时间。
 阶段耗时的可重叠部分只是规划依据，不能直接相加当成已实现的总提速。
 

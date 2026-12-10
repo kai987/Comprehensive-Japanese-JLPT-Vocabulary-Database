@@ -80,11 +80,21 @@ def render(report):
               'Parent-process comparison/cleanup and remote cache transfer are excluded. '
               'Older reports without these measurements show —; incomplete totals also show —.']
     topology = report.get('execution', {}).get('topology')
-    if topology in ('independent-cache-jobs', 'parallel-seed-json-branches'):
+    if topology in ('independent-cache-jobs', 'parallel-seed-json-branches', 'early-json-seed'):
         lines += ['', 'Baseline and candidate cold builds ran sequentially on the same runner. '
                   'The All builds row is cumulative work across jobs, not workflow elapsed time. '
                   'No cross-runner cache speedup percentages are reported.']
-        if topology == 'parallel-seed-json-branches':
+        if topology == 'early-json-seed':
+            lines += ['', 'The DB seed ran on a separate runner and enabled an early pending JSON seed '
+                      'without waiting for the cold comparison. '
+                      'Warm and recovery consumers waited for the strict cold reference and exact pending-proof acceptance. '
+                      'Pending records were bound to the original DB result SHA and never granted publication eligibility. '
+                      'The JSON seed supplied independently verified private snapshots to the warm branch '
+                      'and the sequential missing → corrupt recovery branch. '
+                      'The latter retained two consecutive repairs on the same writable cache. '
+                      'Quality and browser jobs ran from the verified cold candidate and remained mandatory '
+                      'final gates; their work is outside these nine build measurements.']
+        elif topology == 'parallel-seed-json-branches':
             lines += ['', 'The DB seed ran on a separate runner, then its complete evidence and snapshot identity '
                       'were joined with the cold candidate before cache consumers could run. '
                       'The JSON seed supplied independently verified private snapshots to the warm branch '

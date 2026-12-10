@@ -1,6 +1,8 @@
 import hashlib
 import copy
 from pathlib import Path
+import re
+import shlex
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -147,17 +149,92 @@ class FrozenArtifactsTests(unittest.TestCase):
         self.assertIn('No cross-runner cache speedup percentages', summary)
         self.assertIn('can overlap within an audit group', summary)
 
-    def test_dag_summary_keeps_recovery_order_and_quality_cost_distinct(self):
-        report = {'equivalent': True, 'execution': {'topology': 'parallel-seed-json-branches'}}
+    def test_early_json_summary_keeps_pending_acceptance_recovery_order_and_quality_cost_distinct(self):
+        report = {'equivalent': True, 'execution': {'topology': 'early-json-seed'}}
         summary = render(report)
         self.assertIn('cold builds ran sequentially on the same runner', summary)
         self.assertIn('DB seed ran on a separate runner', summary)
-        self.assertIn('joined with the cold candidate before cache consumers', summary)
+        self.assertIn('pending JSON seed', summary)
+        self.assertIn('strict cold reference', summary)
+        self.assertIn('exact pending-proof acceptance', summary)
         self.assertIn('sequential missing → corrupt recovery branch', summary)
         self.assertIn('two consecutive repairs on the same writable cache', summary)
         self.assertIn('mandatory final gates', summary)
         self.assertIn('outside these nine build measurements', summary)
         self.assertIn('cumulative work across jobs, not workflow elapsed time', summary)
+
+
+class WorkflowArtifactContractsTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        source = (Path(__file__).resolve().parents[1]
+                  / '.github/workflows/data-build-performance.yml').read_text()
+        boundaries = list(re.finditer(r'^  ([a-z][a-z0-9-]*):\n', source, re.MULTILINE))
+        cls.jobs = {match[1]: source[match.end():boundaries[index + 1].start()
+                                    if index + 1 < len(boundaries) else len(source)]
+                    for index, match in enumerate(boundaries)}
+
+    def needs(self, name):
+        value = re.search(r'^    needs: (.+)$', self.jobs[name], re.MULTILINE).group(1)
+        return [part.strip() for part in value.removeprefix('[').removesuffix(']').split(',')]
+
+    def benchmark_options(self, name):
+        commands = [line.strip() for line in self.jobs[name].splitlines()
+                    if line.strip().startswith('python benchmarks/data-build-performance.py ')]
+        self.assertEqual(len(commands), 1)
+        arguments = shlex.split(commands[0])[2:]
+        self.assertEqual(len(arguments) % 2, 0)
+        pairs = list(zip(arguments[::2], arguments[1::2]))
+        self.assertEqual(len({key for key, _ in pairs}), len(pairs))
+        return dict(pairs)
+
+    def test_json_seed_reads_exact_pending_db_result_without_waiting_for_cold_reference(self):
+        self.assertEqual(self.needs('json-seed'), ['route', 'db-seed'])
+        job = self.jobs['json-seed']
+        self.assertIn('name: ci-db-seed-result-${{ github.run_id }}-${{ github.run_attempt }}', job)
+        self.assertIn('path: ${{ runner.temp }}/db-seed-result', job)
+        self.assertIn('DB_SEED_SHA256: ${{ needs.db-seed.outputs.db_seed_sha256 }}', job)
+        self.assertNotIn('needs.seed.', job)
+        self.assertNotIn('ci-seed-reference-', job)
+        options = self.benchmark_options('json-seed')
+        self.assertEqual(options['--stage'], 'json-seed')
+        self.assertEqual(options['--db-seed-result'], '$RUNNER_TEMP/db-seed-result/db-seed.json')
+        self.assertEqual(options['--db-seed-result-sha256'], '$DB_SEED_SHA256')
+        self.assertEqual(options['--db-state-dir'], '$RUNNER_TEMP/db-state')
+        self.assertEqual(options['--json-state-dir'], '$RUNNER_TEMP/json-state')
+        self.assertNotIn('--state-dir', options)
+        self.assertNotIn('--state-sha256', options)
+
+    def test_json_consumers_still_wait_for_strict_reference_and_exact_pending_snapshot(self):
+        self.assertEqual(self.needs('seed'), ['route', 'cold', 'db-seed'])
+        self.assertEqual(self.needs('json-cache'), ['route', 'seed', 'json-seed'])
+        job = self.jobs['json-cache']
+        self.assertIn('stage: [json-warm, json-recovery]', job)
+        self.assertIn('STATE_SHA256: ${{ needs.seed.outputs.state_sha256 }}', job)
+        self.assertIn('JSON_SEED_SHA256: ${{ needs.json-seed.outputs.result_sha256 }}', job)
+        self.assertIn('JSON_SNAPSHOT_SHA256: ${{ needs.json-seed.outputs.snapshot_sha256 }}', job)
+        options = self.benchmark_options('json-cache')
+        self.assertEqual(options['--state-dir'], '$RUNNER_TEMP/reference')
+        self.assertEqual(options['--state-sha256'], '$STATE_SHA256')
+        self.assertEqual(options['--json-seed-result-sha256'], '$JSON_SEED_SHA256')
+        self.assertEqual(options['--json-snapshot-sha256'], '$JSON_SNAPSHOT_SHA256')
+        self.assertEqual(options['--json-snapshot'], '$RUNNER_TEMP/json-state/snapshot.json')
+
+    def test_pending_success_cannot_skip_assembly_or_full_publication_gates(self):
+        expected = {'route', 'cold', 'db-seed', 'seed', 'quality', 'db-cache',
+                    'json-seed', 'json-cache', 'assemble', 'browser', 'full-source'}
+        self.assertEqual(set(self.jobs), expected)
+        self.assertEqual(self.needs('assemble'), ['route', 'seed', 'db-cache', 'json-seed', 'json-cache'])
+        self.assertEqual(set(self.needs('full-source')), expected - {'full-source'})
+        gate = self.jobs['full-source']
+        self.assertIn('passed = workflow_gate(needs)', gate)
+        self.assertIn("if: success() && needs.route.outputs.full == 'true'", gate)
+        self.assertIn("if: success() && steps.publish.outputs.eligible == 'true'", gate)
+        for name, job in self.jobs.items():
+            with self.subTest(job=name):
+                self.assertNotRegex(job, r'(?m)^    continue-on-error:')
+                if name != 'route':
+                    self.assertNotIn('continue-on-error:', job)
 
 
 if __name__ == '__main__':
