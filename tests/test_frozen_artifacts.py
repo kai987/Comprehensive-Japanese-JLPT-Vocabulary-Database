@@ -194,41 +194,89 @@ class WorkflowArtifactContractsTests(unittest.TestCase):
         value = re.search(r'^    needs: (.+)$', self.jobs[name], re.MULTILINE).group(1)
         return [part.strip() for part in value.removeprefix('[').removesuffix(']').split(',')]
 
-    def benchmark_options(self, name):
+    def benchmark_commands(self, name):
         commands = [line.strip() for line in self.jobs[name].splitlines()
                     if line.strip().startswith('python benchmarks/data-build-performance.py ')]
+        result = []
+        for command in commands:
+            arguments = shlex.split(command)[2:]
+            self.assertEqual(len(arguments) % 2, 0)
+            pairs = list(zip(arguments[::2], arguments[1::2]))
+            self.assertEqual(len({key for key, _ in pairs}), len(pairs))
+            result.append(dict(pairs))
+        return result
+
+    def benchmark_options(self, name, stage=None):
+        commands = self.benchmark_commands(name)
+        if stage is not None:
+            commands = [command for command in commands if command['--stage'] == stage]
         self.assertEqual(len(commands), 1)
-        arguments = shlex.split(commands[0])[2:]
-        self.assertEqual(len(arguments) % 2, 0)
-        pairs = list(zip(arguments[::2], arguments[1::2]))
-        self.assertEqual(len({key for key, _ in pairs}), len(pairs))
-        return dict(pairs)
+        return commands[0]
+
+    def test_seed_batches_original_builds_before_strict_join_with_private_workspaces(self):
+        self.assertEqual(self.needs('seed'), ['route'])
+        job = self.jobs['seed']
+        commands = self.benchmark_commands('seed')
+        self.assertEqual([command['--stage'] for command in commands], ['db-seed', 'json-seed', 'seed'])
+        self.assertTrue(all(command['--audit-workers'] == '2' for command in commands))
+        self.assertEqual(job.count('uses: ./.github/actions/verified-build-inputs'), 1)
+        self.assertNotIn('uses: actions/download-artifact', job)
+        database, json_seed, joined = commands
+        self.assertNotEqual(database['--work'], json_seed['--work'])
+        self.assertEqual(database['--state-dir'], json_seed['--db-state-dir'])
+        self.assertEqual(database['--output'], json_seed['--db-seed-result'])
+        self.assertEqual(database['--output'], joined['--db-seed-result'])
+        self.assertNotEqual(database['--state-dir'], joined['--state-dir'])
+        self.assertNotEqual(json_seed['--output'], database['--output'])
+        self.assertIn('db_seed_sha256: ${{ steps.db_state.outputs.sha256 }}', job)
+        self.assertIn('result_sha256: ${{ steps.json_state.outputs.result_sha256 }}', job)
+        self.assertIn('snapshot_sha256: ${{ steps.json_state.outputs.snapshot_sha256 }}', job)
+        self.assertIn('state_sha256: ${{ steps.state.outputs.sha256 }}', job)
 
     def test_json_seed_reads_exact_pending_db_result_without_waiting_for_cold_reference(self):
-        self.assertEqual(self.needs('json-seed'), ['route', 'db-seed'])
-        job = self.jobs['json-seed']
+        job = self.jobs['seed']
         self.assertIn('name: ci-db-seed-result-${{ github.run_id }}-${{ github.run_attempt }}', job)
-        self.assertIn('path: ${{ runner.temp }}/db-seed-result', job)
-        self.assertIn('DB_SEED_SHA256: ${{ needs.db-seed.outputs.db_seed_sha256 }}', job)
+        self.assertIn('DB_SEED_SHA256: ${{ steps.db_state.outputs.sha256 }}', job)
         self.assertNotIn('needs.seed.', job)
-        self.assertNotIn('ci-seed-reference-', job)
-        options = self.benchmark_options('json-seed')
+        options = self.benchmark_options('seed', 'json-seed')
         self.assertEqual(options['--stage'], 'json-seed')
-        self.assertEqual(options['--db-seed-result'], '$RUNNER_TEMP/db-seed-result/db-seed.json')
+        self.assertEqual(options['--db-seed-result'], '$RUNNER_TEMP/db-seed-report/db-seed.json')
         self.assertEqual(options['--db-seed-result-sha256'], '$DB_SEED_SHA256')
         self.assertEqual(options['--db-state-dir'], '$RUNNER_TEMP/db-state')
         self.assertEqual(options['--json-state-dir'], '$RUNNER_TEMP/json-state')
         self.assertNotIn('--state-dir', options)
         self.assertNotIn('--state-sha256', options)
 
+    def test_combined_seed_requires_current_run_cold_proof_before_publication(self):
+        job = self.jobs['seed']
+        waiter = next(line.strip() for line in job.splitlines()
+                      if line.strip().startswith('python ci/wait_run_artifact.py '))
+        arguments = shlex.split(waiter)
+        for key, value in (('--repository', '$GITHUB_REPOSITORY'), ('--run-id', '$GITHUB_RUN_ID'),
+                           ('--attempt', '$GITHUB_RUN_ATTEMPT'), ('--producer-job', 'cold'),
+                           ('--name', 'ci-cold-result-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT'),
+                           ('--output', '$RUNNER_TEMP/cold-result'), ('--members', 'cold.json'),
+                           ('--timeout-seconds', '600'), ('--github-output', '$GITHUB_OUTPUT')):
+            self.assertEqual(arguments[arguments.index(key) + 1], value)
+        self.assertIn('COLD_SHA256: ${{ steps.cold_result.outputs.cold_sha256 }}', job)
+        options = self.benchmark_options('seed', 'seed')
+        self.assertEqual(options['--cold-result'], '$RUNNER_TEMP/cold-result/cold.json')
+        self.assertEqual(options['--cold-result-sha256'], '$COLD_SHA256')
+        self.assertEqual(options['--db-seed-result-sha256'], '$DB_SEED_SHA256')
+        self.assertLess(job.index('--stage json-seed'), job.index('python ci/wait_run_artifact.py '))
+        self.assertLess(job.index('python ci/wait_run_artifact.py '), job.index('--stage seed '))
+        self.assertLess(job.index('--stage seed '), job.index('uses: actions/upload-artifact'))
+        for name in ('ci-db-seed-state', 'ci-db-seed-result', 'ci-json-seed-state',
+                     'ci-result-json-seed', 'ci-json-snapshot', 'ci-seed-reference'):
+            self.assertEqual(job.count('name: ' + name + '-${{ github.run_id }}-${{ github.run_attempt }}'), 1)
+
     def test_json_consumers_still_wait_for_strict_reference_and_exact_pending_snapshot(self):
-        self.assertEqual(self.needs('seed'), ['route', 'cold', 'db-seed'])
-        self.assertEqual(self.needs('json-cache'), ['route', 'seed', 'json-seed'])
+        self.assertEqual(self.needs('json-cache'), ['route', 'seed'])
         job = self.jobs['json-cache']
         self.assertIn('stage: [json-warm, json-recovery]', job)
         self.assertIn('STATE_SHA256: ${{ needs.seed.outputs.state_sha256 }}', job)
-        self.assertIn('JSON_SEED_SHA256: ${{ needs.json-seed.outputs.result_sha256 }}', job)
-        self.assertIn('JSON_SNAPSHOT_SHA256: ${{ needs.json-seed.outputs.snapshot_sha256 }}', job)
+        self.assertIn('JSON_SEED_SHA256: ${{ needs.seed.outputs.result_sha256 }}', job)
+        self.assertIn('JSON_SNAPSHOT_SHA256: ${{ needs.seed.outputs.snapshot_sha256 }}', job)
         options = self.benchmark_options('json-cache')
         self.assertEqual(options['--state-dir'], '$RUNNER_TEMP/reference')
         self.assertEqual(options['--state-sha256'], '$STATE_SHA256')
@@ -237,10 +285,10 @@ class WorkflowArtifactContractsTests(unittest.TestCase):
         self.assertEqual(options['--json-snapshot'], '$RUNNER_TEMP/json-state/snapshot.json')
 
     def test_pending_success_cannot_skip_assembly_or_full_publication_gates(self):
-        expected = {'route', 'cold', 'db-seed', 'seed', 'quality', 'db-cache',
-                    'json-seed', 'json-cache', 'assemble', 'browser', 'full-source'}
+        expected = {'route', 'cold', 'seed', 'quality', 'db-cache',
+                    'json-cache', 'assemble', 'browser', 'full-source'}
         self.assertEqual(set(self.jobs), expected)
-        self.assertEqual(self.needs('assemble'), ['route', 'seed', 'db-cache', 'json-seed', 'json-cache'])
+        self.assertEqual(self.needs('assemble'), ['route', 'seed', 'db-cache', 'json-cache'])
         self.assertEqual(set(self.needs('full-source')), expected - {'full-source'})
         gate = self.jobs['full-source']
         self.assertIn('passed = workflow_gate(needs)', gate)

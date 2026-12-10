@@ -17,9 +17,9 @@ import zipfile
 MAX_BYTES = 64 * 1024 * 1024
 
 
-def api_json(path):
+def api_json(path, *, timeout=45):
     result = subprocess.run(['gh', 'api', path], capture_output=True, text=True,
-                            check=True, timeout=45)
+                            check=True, timeout=timeout)
     return json.loads(result.stdout)
 
 
@@ -28,23 +28,34 @@ def require(ok, message):
         raise ValueError(message)
 
 
-def checked_metadata(run, listing, *, repository, run_id, attempt, name):
+def checked_run(run, *, repository, run_id, attempt):
     require(type(run_id) is int and type(attempt) is int and run_id > 0 and attempt > 0,
             'invalid run identity')
-    require(run.get('id') == run_id and run.get('run_attempt') == attempt,
+    require(isinstance(run, dict) and type(run.get('id')) is int
+            and type(run.get('run_attempt')) is int
+            and run['id'] == run_id and run['run_attempt'] == attempt,
             'workflow run or attempt changed')
-    require(run.get('repository', {}).get('full_name') == repository,
+    require(isinstance(run.get('repository'), dict)
+            and run['repository'].get('full_name') == repository,
             'unexpected workflow repository')
-    require(type(listing.get('total_count')) is int and listing['total_count'] == 1,
+    require(isinstance(run.get('head_sha'), str)
+            and re.fullmatch(r'[0-9a-f]{40}', run['head_sha']), 'invalid workflow head SHA')
+
+
+def checked_metadata(run, listing, *, repository, run_id, attempt, name):
+    checked_run(run, repository=repository, run_id=run_id, attempt=attempt)
+    require(isinstance(listing, dict) and type(listing.get('total_count')) is int
+            and listing['total_count'] == 1,
             'result artifact must be unique')
     rows = listing.get('artifacts')
     require(isinstance(rows, list) and len(rows) == 1, 'incomplete artifact metadata')
     row = rows[0]
-    require(row.get('name') == name and row.get('expired') is False,
+    require(isinstance(row, dict) and row.get('name') == name and row.get('expired') is False,
             'missing or expired result artifact')
-    require(row.get('workflow_run', {}).get('id') == run_id,
+    owner = row.get('workflow_run')
+    require(isinstance(owner, dict) and type(owner.get('id')) is int and owner['id'] == run_id,
             'artifact belongs to another workflow run')
-    require(row.get('workflow_run', {}).get('head_sha') == run.get('head_sha'),
+    require(owner.get('head_sha') == run['head_sha'],
             'artifact belongs to another commit')
     require(type(row.get('id')) is int and row['id'] > 0, 'invalid artifact ID')
     require(type(row.get('size_in_bytes')) is int and 0 < row['size_in_bytes'] <= MAX_BYTES,
@@ -96,6 +107,15 @@ def extract(archive, output, metadata, members):
                         for name in members}}
 
 
+def download(repository, metadata, output, members, *, timeout=120):
+    with tempfile.TemporaryDirectory(prefix='download-result-') as tmp:
+        archive = Path(tmp) / 'artifact.zip'
+        with archive.open('wb') as stream:
+            subprocess.run(['gh', 'api', f'/repos/{repository}/actions/artifacts/{metadata["id"]}/zip'],
+                           stdout=stream, check=True, timeout=timeout)
+        return extract(archive, output, metadata, members)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--repository', required=True)
@@ -114,12 +134,7 @@ def main():
         listing = api_json(endpoint + '/artifacts?per_page=100&name=' + quote(args.name))
         metadata = checked_metadata(run, listing, repository=args.repository, run_id=args.run_id,
                                     attempt=args.attempt, name=args.name)
-        with tempfile.TemporaryDirectory(prefix='download-result-') as tmp:
-            archive = Path(tmp) / 'artifact.zip'
-            with archive.open('wb') as stream:
-                subprocess.run(['gh', 'api', f'/repos/{args.repository}/actions/artifacts/{metadata["id"]}/zip'],
-                               stdout=stream, check=True, timeout=120)
-            result = extract(archive, args.output, metadata, args.members)
+        result = download(args.repository, metadata, args.output, args.members)
         print(json.dumps(result))
     except (OSError, ValueError, KeyError, TypeError, zipfile.BadZipFile, subprocess.SubprocessError) as error:
         parser.exit(1, f'Run artifact rejected: {error}\n')
