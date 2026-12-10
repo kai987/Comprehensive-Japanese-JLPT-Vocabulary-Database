@@ -17,6 +17,12 @@ from tests import test_public_catalog as catalog_fixture
 
 
 class CatalogReuseTests(unittest.TestCase):
+    # Keep the public Actions job contract independent of the implementation's
+    # allowlist so accidentally dropping a mandatory gate cannot repair fixtures.
+    full_source_jobs = {'route', 'cold', 'seed', 'quality', 'db-cache',
+                        'json-cache (json-warm)', 'json-cache (json-recovery)',
+                        'assemble', 'browser', 'full-source'}
+
     def setUp(self):
         self.fixture = catalog_fixture.PublicCatalogTests(methodName='runTest')
         self.fixture.setUp()
@@ -58,9 +64,9 @@ class CatalogReuseTests(unittest.TestCase):
                        'base': {'ref': 'main', 'sha': self.base, 'repo': {'full_name': self.repository}}}]
         self.commit_info = {'sha': self.commit, 'tree': {'sha': self.tree},
                             'parents': [{'sha': self.base}, {'sha': self.head}]}
-        self.jobs = {'total_count': len(reuse.FULL_SOURCE_JOBS), 'jobs': [
+        self.jobs = {'total_count': len(self.full_source_jobs), 'jobs': [
             {'name': name, 'run_id': self.run['id'], 'status': 'completed', 'conclusion': 'success'}
-            for name in sorted(reuse.FULL_SOURCE_JOBS)]}
+            for name in sorted(self.full_source_jobs)]}
         self.prepared = self.work / 'prepared'
         self.preparation = self.prepare()
         self.archive = self.work / 'artifact.zip'
@@ -156,7 +162,8 @@ class CatalogReuseTests(unittest.TestCase):
                 self.restore(mode='test', run={**run, field: value}, artifact=artifact)
 
     def test_every_full_source_gate_must_succeed_in_this_attempt(self):
-        for name in reuse.FULL_SOURCE_JOBS:
+        self.assertEqual(reuse.FULL_SOURCE_JOBS, self.full_source_jobs)
+        for name in self.full_source_jobs:
             for change in ('skipped', 'failure', 'cancelled', 'missing', 'duplicate', 'wrong-run'):
                 jobs = copy.deepcopy(self.jobs)
                 job = next(row for row in jobs['jobs'] if row['name'] == name)
@@ -180,6 +187,25 @@ class CatalogReuseTests(unittest.TestCase):
             {'name': name, 'run_id': self.run['id'], 'status': 'completed', 'conclusion': 'success'}
             for name in previous]}
         with self.assertRaisesRegex(ValueError, 'full-source gate'):
+            self.restore(jobs=jobs)
+
+    def test_removed_or_unexpected_jobs_cannot_extend_the_promotion_contract(self):
+        for name in ('db-seed', 'json-seed', 'unrelated'):
+            jobs = copy.deepcopy(self.jobs)
+            jobs['jobs'].append({'name': name, 'run_id': self.run['id'],
+                                 'status': 'completed', 'conclusion': 'success'})
+            jobs['total_count'] += 1
+            with self.subTest(name=name), self.assertRaisesRegex(ValueError, 'job set'):
+                self.restore(jobs=jobs)
+
+    def test_seed_stage_jobs_do_not_substitute_for_the_successful_combined_seed(self):
+        jobs = copy.deepcopy(self.jobs)
+        jobs['jobs'] = [job for job in jobs['jobs'] if job['name'] != 'seed']
+        jobs['jobs'].extend({'name': name, 'run_id': self.run['id'],
+                             'status': 'completed', 'conclusion': 'success'}
+                            for name in ('db-seed', 'json-seed'))
+        jobs['total_count'] = len(jobs['jobs'])
+        with self.assertRaisesRegex(ValueError, 'job set'):
             self.restore(jobs=jobs)
 
     def test_api_tested_commit_tree_and_merge_parents_are_required(self):

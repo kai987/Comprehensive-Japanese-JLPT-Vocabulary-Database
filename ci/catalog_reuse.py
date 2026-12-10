@@ -36,8 +36,8 @@ SHA = re.compile(r'[0-9a-f]{40}')
 DIGEST = re.compile(r'[0-9a-f]{64}')
 REPOSITORY = re.compile(r'[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+')
 CAPABILITIES = ('browseIndex', 'chineseIndex', 'japaneseIndex', 'japaneseLearning', 'pitchAccent')
-FULL_SOURCE_JOBS = {'route', 'cold', 'db-seed', 'seed', 'quality', 'db-cache',
-                    'json-seed', 'json-cache (json-warm)', 'json-cache (json-recovery)',
+FULL_SOURCE_JOBS = {'route', 'cold', 'seed', 'quality', 'db-cache',
+                    'json-cache (json-warm)', 'json-cache (json-recovery)',
                     'assemble', 'browser', 'full-source'}
 
 
@@ -190,6 +190,11 @@ def validate_jobs(jobs, run):
     require(isinstance(jobs, dict) and isinstance(jobs.get('jobs'), list) and
             type(jobs.get('total_count')) is int and jobs['total_count'] == len(jobs['jobs']) <= 100,
             'incomplete run-attempt jobs metadata')
+    require(all(isinstance(job, dict) and isinstance(job.get('name'), str)
+                for job in jobs['jobs']), 'invalid full-source gate job metadata')
+    names = [job['name'] for job in jobs['jobs']]
+    require(len(names) == len(FULL_SOURCE_JOBS) and set(names) == FULL_SOURCE_JOBS,
+            'full-source gate job set is incomplete or unexpected')
     for name in FULL_SOURCE_JOBS:
         matches = [job for job in jobs['jobs'] if isinstance(job, dict) and job.get('name') == name]
         require(len(matches) == 1 and positive(matches[0].get('run_id')) and matches[0].get('run_id') == run['id'] and

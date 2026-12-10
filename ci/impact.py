@@ -25,8 +25,9 @@ UI_FILES = {
 UI_PREFIXES = ('web/src/', 'web/tests/', 'web/public/sdk/')
 DOCUMENT_FILES = {'README.md', 'LICENSE', 'CITATION.cff'}
 DOCUMENT_PREFIXES = ('docs/', 'validation/')
-FULL_BUILD_JOBS = {'cold', 'db-seed', 'seed', 'quality', 'db-cache',
-                   'json-seed', 'json-cache', 'assemble'}
+# The seed job executes both original seed stages and the strict cold join.
+# Consolidating their runner does not make either the seed or cold optional.
+FULL_BUILD_JOBS = {'cold', 'seed', 'quality', 'db-cache', 'json-cache', 'assemble'}
 
 
 def valid_path(value):

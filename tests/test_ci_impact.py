@@ -61,8 +61,8 @@ class ImpactTests(unittest.TestCase):
 
 class GateTests(unittest.TestCase):
     # These are the actual aggregate job IDs passed by Actions' toJSON(needs).
-    full_jobs = {'route', 'cold', 'db-seed', 'seed', 'quality', 'db-cache',
-                 'json-seed', 'json-cache', 'assemble', 'browser'}
+    full_jobs = {'route', 'cold', 'seed', 'quality', 'db-cache',
+                 'json-cache', 'assemble', 'browser'}
 
     def test_missing_or_malformed_workflow_decision_never_becomes_false(self):
         needs = {key: {'result': 'success' if key in ('route', 'browser') else 'skipped'}
@@ -103,7 +103,7 @@ class GateTests(unittest.TestCase):
     def test_parallel_quality_and_json_recovery_are_still_mandatory(self):
         needs = {key: {'result': 'success'} for key in self.full_jobs}
         needs['route']['outputs'] = {'scope': 'full', 'full': 'true'}
-        for name in ('quality', 'db-seed', 'seed', 'json-seed', 'json-cache'):
+        for name in ('cold', 'quality', 'seed', 'json-cache'):
             with self.subTest(name=name):
                 needs[name]['result'] = 'failure'
                 with self.assertRaisesRegex(ValueError, name):
@@ -115,6 +115,17 @@ class GateTests(unittest.TestCase):
         old_jobs = dict.fromkeys(('route', 'seed', 'cache', 'assemble', 'browser'), 'success')
         with self.assertRaisesRegex(ValueError, 'job set'):
             gate('full', True, old_jobs)
+
+    def test_standalone_seed_jobs_cannot_replace_or_extend_the_combined_seed(self):
+        current = dict.fromkeys(self.full_jobs, 'success')
+        for names in ({'db-seed'}, {'json-seed'}, {'db-seed', 'json-seed'}):
+            for keep_seed in (False, True):
+                jobs = {name: result for name, result in current.items()
+                        if keep_seed or name != 'seed'}
+                jobs.update(dict.fromkeys(names, 'success'))
+                with self.subTest(names=names, keep_seed=keep_seed):
+                    with self.assertRaisesRegex(ValueError, 'job set'):
+                        gate('full', True, jobs)
 
 
 if __name__ == '__main__':

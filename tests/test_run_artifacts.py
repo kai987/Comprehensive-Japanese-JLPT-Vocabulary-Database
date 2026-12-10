@@ -3,17 +3,18 @@ import hashlib
 from pathlib import Path
 import tempfile
 import unittest
+from unittest.mock import patch
 import zipfile
 
-from ci.run_artifacts import checked_metadata, extract
+from ci.run_artifacts import checked_metadata, download, extract
 
 
 class RunArtifactTests(unittest.TestCase):
     def test_metadata_binds_run_attempt_repo_commit_and_digest(self):
-        run = {'id': 12, 'run_attempt': 2, 'head_sha': 'abc',
+        run = {'id': 12, 'run_attempt': 2, 'head_sha': 'a' * 40,
                'repository': {'full_name': 'owner/repo'}}
         row = {'id': 8, 'name': 'db-cache-12-2', 'expired': False,
-               'workflow_run': {'id': 12, 'head_sha': 'abc'},
+               'workflow_run': {'id': 12, 'head_sha': 'a' * 40},
                'size_in_bytes': 500, 'digest': 'sha256:' + 'a' * 64}
         listing = {'total_count': 1, 'artifacts': [row]}
         def check(r=run, data=listing):
@@ -27,7 +28,7 @@ class RunArtifactTests(unittest.TestCase):
                     check({**run, key: value})
         for key, value in [('name', 'db-cache-12-1'), ('expired', True),
                            ('digest', None), ('size_in_bytes', 100 * 1024 * 1024),
-                           ('workflow_run', {'id': 14, 'head_sha': 'abc'})]:
+                           ('workflow_run', {'id': 14, 'head_sha': 'a' * 40})]:
             with self.subTest(key=key):
                 altered = copy.deepcopy(listing)
                 altered['artifacts'][0][key] = value
@@ -61,6 +62,28 @@ class RunArtifactTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, reason):
                     extract(archive, root / 'rejected', metadata, ['result.json'])
                 self.assertFalse((root / 'rejected').exists())
+
+    def test_download_preserves_checked_gh_command_and_supplied_deadline(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            archive = root / 'source.zip'
+            with zipfile.ZipFile(archive, 'w') as source:
+                source.writestr('cold.json', '{"stage":"cold"}')
+            raw = archive.read_bytes()
+            metadata = {'id': 8, 'name': 'ci-cold-result-12-2', 'size_in_bytes': len(raw),
+                        'digest': 'sha256:' + hashlib.sha256(raw).hexdigest()}
+
+            def gh(command, *, stdout, check, timeout):
+                self.assertEqual(command, ['gh', 'api', '/repos/owner/repo/actions/artifacts/8/zip'])
+                self.assertIs(check, True)
+                self.assertEqual(timeout, 2.5)
+                stdout.write(raw)
+
+            with patch('ci.run_artifacts.subprocess.run', side_effect=gh) as process:
+                receipt = download('owner/repo', metadata, root / 'checked', ['cold.json'], timeout=2.5)
+            self.assertEqual(process.call_count, 1)
+            self.assertEqual(receipt['artifact_id'], 8)
+            self.assertEqual((root / 'checked/cold.json').read_text(), '{"stage":"cold"}')
 
 
 if __name__ == '__main__':
