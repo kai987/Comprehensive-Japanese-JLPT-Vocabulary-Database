@@ -21,7 +21,9 @@ class CatalogReuseTests(unittest.TestCase):
     # allowlist so accidentally dropping a mandatory gate cannot repair fixtures.
     full_source_jobs = {'route', 'cold', 'seed', 'quality', 'db-cache',
                         'json-cache (json-warm)', 'json-cache (json-recovery)',
-                        'assemble', 'browser', 'full-source'}
+                        'browser', 'full-source'}
+    legacy_full_source_jobs = full_source_jobs | {'assemble'}
+    assembly_step = 'Require all nine complete and equivalent scenarios'
 
     def setUp(self):
         self.fixture = catalog_fixture.PublicCatalogTests(methodName='runTest')
@@ -64,13 +66,21 @@ class CatalogReuseTests(unittest.TestCase):
                        'base': {'ref': 'main', 'sha': self.base, 'repo': {'full_name': self.repository}}}]
         self.commit_info = {'sha': self.commit, 'tree': {'sha': self.tree},
                             'parents': [{'sha': self.base}, {'sha': self.head}]}
-        self.jobs = {'total_count': len(self.full_source_jobs), 'jobs': [
-            {'name': name, 'run_id': self.run['id'], 'status': 'completed', 'conclusion': 'success'}
-            for name in sorted(self.full_source_jobs)]}
+        self.jobs = self.complete_jobs()
         self.prepared = self.work / 'prepared'
         self.preparation = self.prepare()
         self.archive = self.work / 'artifact.zip'
         self.zip_prepared()
+
+    def complete_jobs(self, *, legacy=False):
+        names = self.legacy_full_source_jobs if legacy else self.full_source_jobs
+        owner = 'assemble' if legacy else 'full-source'
+        return {'total_count': len(names), 'jobs': [
+            {'name': name, 'run_id': self.run['id'], 'run_attempt': self.run['run_attempt'],
+             'head_sha': self.head, 'status': 'completed', 'conclusion': 'success',
+             'steps': ([{'name': self.assembly_step, 'number': 5,
+                         'status': 'completed', 'conclusion': 'success'}] if name == owner else [])}
+            for name in sorted(names)]}
 
     def inventory(self):
         files = pc.file_inventory(self.root, self.manifest)
@@ -163,22 +173,84 @@ class CatalogReuseTests(unittest.TestCase):
 
     def test_every_full_source_gate_must_succeed_in_this_attempt(self):
         self.assertEqual(reuse.FULL_SOURCE_JOBS, self.full_source_jobs)
-        for name in self.full_source_jobs:
-            for change in ('skipped', 'failure', 'cancelled', 'missing', 'duplicate', 'wrong-run'):
-                jobs = copy.deepcopy(self.jobs)
-                job = next(row for row in jobs['jobs'] if row['name'] == name)
-                if change == 'duplicate':
-                    jobs['jobs'].append(copy.deepcopy(job)); jobs['total_count'] += 1
-                elif change == 'missing':
-                    jobs['jobs'].remove(job); jobs['total_count'] -= 1
-                elif change == 'wrong-run':
-                    job['run_id'] = 999
-                else:
-                    job['conclusion'] = change
-                with self.subTest(name=name, change=change), self.assertRaises(ValueError):
-                    self.restore(jobs=jobs)
+        self.assertEqual(reuse.LEGACY_FULL_SOURCE_JOBS, self.legacy_full_source_jobs)
+        for legacy in (False, True):
+            expected = self.complete_jobs(legacy=legacy)
+            for name in (self.legacy_full_source_jobs if legacy else self.full_source_jobs):
+                for change in ('skipped', 'failure', 'cancelled', 'missing', 'duplicate',
+                               'wrong-run', 'wrong-attempt', 'wrong-head'):
+                    jobs = copy.deepcopy(expected)
+                    job = next(row for row in jobs['jobs'] if row['name'] == name)
+                    if change == 'duplicate':
+                        jobs['jobs'].append(copy.deepcopy(job)); jobs['total_count'] += 1
+                    elif change == 'missing':
+                        jobs['jobs'].remove(job); jobs['total_count'] -= 1
+                    elif change == 'wrong-run':
+                        job['run_id'] = 999
+                    elif change == 'wrong-attempt':
+                        job['run_attempt'] += 1
+                    elif change == 'wrong-head':
+                        job['head_sha'] = '8' * 40
+                    else:
+                        job['conclusion'] = change
+                    with self.subTest(legacy=legacy, name=name, change=change), self.assertRaises(ValueError):
+                        self.restore(jobs=jobs)
         with self.assertRaisesRegex(ValueError, 'incomplete'):
             self.restore(jobs={**self.jobs, 'total_count': 100})
+
+    def test_legacy_standalone_assembly_can_still_promote_exact_public_bytes(self):
+        self.assertTrue(self.restore(jobs=self.complete_jobs(legacy=True))['reused'])
+        restored = self.work / 'restored'
+        self.assertEqual({p.relative_to(self.root): p.read_bytes() for p in self.root.rglob('*.json')},
+                         {p.relative_to(restored): p.read_bytes() for p in restored.rglob('*.json')})
+
+    def test_assembly_step_must_really_complete_in_its_topology_owner(self):
+        for legacy in (False, True):
+            for change in ('missing', 'duplicate', 'wrong-owner', 'wrong-name', 'failure',
+                           'cancelled', 'skipped', 'in-progress', 'missing-number', 'boolean-number',
+                           'missing-steps'):
+                jobs = self.complete_jobs(legacy=legacy)
+                owner = next(row for row in jobs['jobs'] if row['name'] == ('assemble' if legacy else 'full-source'))
+                step = owner['steps'][0]
+                if change == 'missing':
+                    owner['steps'].clear()
+                elif change == 'duplicate':
+                    owner['steps'].append(copy.deepcopy(step))
+                elif change == 'wrong-owner':
+                    other = next(row for row in jobs['jobs'] if row['name'] == 'quality')
+                    other['steps'] = owner['steps']; owner['steps'] = []
+                elif change == 'wrong-name':
+                    step['name'] = 'Upload an already prepared report'
+                elif change == 'in-progress':
+                    step['status'] = 'in_progress'
+                elif change == 'missing-number':
+                    del step['number']
+                elif change == 'boolean-number':
+                    step['number'] = True
+                elif change == 'missing-steps':
+                    del owner['steps']
+                else:
+                    step['conclusion'] = change
+                with self.subTest(legacy=legacy, change=change), self.assertRaisesRegex(ValueError, 'assembly step'):
+                    self.restore(jobs=jobs)
+                self.assertFalse((self.work / 'restored').exists())
+
+    def test_removing_legacy_job_without_running_inline_assembly_cannot_promote(self):
+        jobs = self.complete_jobs(legacy=True)
+        jobs['jobs'] = [job for job in jobs['jobs'] if job['name'] != 'assemble']
+        jobs['total_count'] -= 1
+        with self.assertRaisesRegex(ValueError, 'assembly step'):
+            self.restore(jobs=jobs)
+
+    def test_new_and_legacy_assembly_cannot_be_mixed(self):
+        jobs = self.complete_jobs(legacy=True)
+        inline = next(job for job in self.jobs['jobs'] if job['name'] == 'full-source')
+        next(job for job in jobs['jobs'] if job['name'] == 'full-source')['steps'] = copy.deepcopy(inline['steps'])
+        with self.assertRaisesRegex(ValueError, 'assembly step'):
+            self.restore(jobs=jobs)
+        next(job for job in jobs['jobs'] if job['name'] == 'assemble')['steps'] = []
+        with self.assertRaisesRegex(ValueError, 'assembly step'):
+            self.restore(jobs=jobs)
 
     def test_previous_full_graph_cannot_promote_without_new_quality_and_cache_gates(self):
         previous = ('route', 'seed', 'cache (db-cache)', 'cache (json-cache)',

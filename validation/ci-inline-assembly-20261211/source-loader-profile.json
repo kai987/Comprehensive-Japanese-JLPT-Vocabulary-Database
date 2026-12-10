@@ -1,0 +1,1328 @@
+{
+  "schema": 1,
+  "status": "profile_saved; wrapper_postprocessing_failed",
+  "scope": "Exactly one normal baseline load_sources call with cProfile and observational GC callbacks. This report is recovered only from its saved raw pstats; no source load was repeated.",
+  "commit": "943b16d5baf342704b1cd9aa3627f82f2d770bde",
+  "repo": "/workspace/scratch/d0bca42b954a/vocab-ci-round3-baseline",
+  "source_directory": "/workspace/scratch/83b9237bce6f/ci-opt-work/sources/japanese",
+  "affinity": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "driver": {
+    "bytes": 10869,
+    "sha256": "2efb9283fc8fc07a23b05eaf5142e7d3d6eab1832ddace19ad7c2672ae280942"
+  },
+  "source_code": {
+    "bytes": 25566,
+    "sha256": "03af078748ab46c44e69fbc21f07ea2ffb163df3e014d1e6ccd7a0a85926dec6"
+  },
+  "raw_profile": {
+    "bytes": 53503,
+    "sha256": "735f2bdf9bdb42db0e286cccde71eca3b1e5b9009b15a6bf5b47f5e10979eb69"
+  },
+  "profile_total_self_seconds": 19.789116212999982,
+  "profile_total_calls": 19801827,
+  "profile_primitive_calls": 19799845,
+  "selected_functions": {
+    "_english_index": {
+      "file": "/workspace/scratch/d0bca42b954a/vocab-ci-round3-baseline/scripts/japanese_sources.py",
+      "line": 276,
+      "function": "_english_index",
+      "primitive_calls": 1,
+      "total_calls": 1,
+      "self_seconds": 0.6786076750000001,
+      "cumulative_seconds": 0.783959799
+    },
+    "_handbook_records": {
+      "file": "/workspace/scratch/d0bca42b954a/vocab-ci-round3-baseline/scripts/japanese_sources.py",
+      "line": 331,
+      "function": "_handbook_records",
+      "primitive_calls": 1,
+      "total_calls": 1,
+      "self_seconds": 0.158782155,
+      "cumulative_seconds": 0.42588491700000003
+    },
+    "_wordnet_pairs": {
+      "file": "/workspace/scratch/d0bca42b954a/vocab-ci-round3-baseline/scripts/japanese_sources.py",
+      "line": 195,
+      "function": "_wordnet_pairs",
+      "primitive_calls": 90706,
+      "total_calls": 90706,
+      "self_seconds": 0.706315388,
+      "cumulative_seconds": 2.823867956
+    },
+    "_wordnet_records": {
+      "file": "/workspace/scratch/d0bca42b954a/vocab-ci-round3-baseline/scripts/japanese_sources.py",
+      "line": 292,
+      "function": "_wordnet_records",
+      "primitive_calls": 1,
+      "total_calls": 1,
+      "self_seconds": 0.37331143,
+      "cumulative_seconds": 2.7155561510000004
+    },
+    "_read_lmf": {
+      "file": "/workspace/scratch/d0bca42b954a/vocab-ci-round3-baseline/scripts/japanese_sources.py",
+      "line": 210,
+      "function": "_read_lmf",
+      "primitive_calls": 2,
+      "total_calls": 2,
+      "self_seconds": 7.069274779000001,
+      "cumulative_seconds": 13.691748284
+    },
+    "_load": {
+      "file": "/workspace/scratch/d0bca42b954a/vocab-ci-round3-baseline/scripts/japanese_sources.py",
+      "line": 457,
+      "function": "_load",
+      "primitive_calls": 1,
+      "total_calls": 1,
+      "self_seconds": 0.128686503,
+      "cumulative_seconds": 19.71379344
+    },
+    "_verify_file": {
+      "file": "/workspace/scratch/d0bca42b954a/vocab-ci-round3-baseline/scripts/japanese_sources.py",
+      "line": 66,
+      "function": "_verify_file",
+      "primitive_calls": 3,
+      "total_calls": 3,
+      "self_seconds": 0.00022859400000000001,
+      "cumulative_seconds": 0.17653141800000002
+    },
+    "_read_tar": {
+      "file": "/workspace/scratch/d0bca42b954a/vocab-ci-round3-baseline/scripts/japanese_sources.py",
+      "line": 133,
+      "function": "_read_tar",
+      "primitive_calls": 2,
+      "total_calls": 2,
+      "self_seconds": 0.000126623,
+      "cumulative_seconds": 1.5555663960000001
+    },
+    "_credits": {
+      "file": "/workspace/scratch/d0bca42b954a/vocab-ci-round3-baseline/scripts/japanese_sources.py",
+      "line": 399,
+      "function": "_credits",
+      "primitive_calls": 1,
+      "total_calls": 1,
+      "self_seconds": 3.923e-06,
+      "cumulative_seconds": 3.923e-06
+    },
+    "load_sources": {
+      "file": "/workspace/scratch/d0bca42b954a/vocab-ci-round3-baseline/scripts/japanese_sources.py",
+      "line": 507,
+      "function": "load_sources",
+      "primitive_calls": 1,
+      "total_calls": 1,
+      "self_seconds": 0.07528523000000001,
+      "cumulative_seconds": 19.789078670000002
+    },
+    "_normal_text": {
+      "file": "/workspace/scratch/d0bca42b954a/vocab-ci-round3-baseline/scripts/japanese_sources.py",
+      "line": 166,
+      "function": "_normal_text",
+      "primitive_calls": 1220329,
+      "total_calls": 1220329,
+      "self_seconds": 0.740217411,
+      "cumulative_seconds": 1.4292591140000002
+    },
+    "_text": {
+      "file": "/workspace/scratch/d0bca42b954a/vocab-ci-round3-baseline/scripts/japanese_sources.py",
+      "line": 170,
+      "function": "_text",
+      "primitive_calls": 286094,
+      "total_calls": 286094,
+      "self_seconds": 0.8632800690000001,
+      "cumulative_seconds": 1.9109261080000002
+    },
+    "canonical_hash": {
+      "file": "/workspace/scratch/d0bca42b954a/vocab-ci-round3-baseline/scripts/japanese_sources.py",
+      "line": 36,
+      "function": "canonical_hash",
+      "primitive_calls": 150123,
+      "total_calls": 150123,
+      "self_seconds": 0.25050635600000004,
+      "cumulative_seconds": 2.130922617
+    },
+    "_reading": {
+      "file": "/workspace/scratch/d0bca42b954a/vocab-ci-round3-baseline/scripts/japanese_sources.py",
+      "line": 186,
+      "function": "_reading",
+      "primitive_calls": 262042,
+      "total_calls": 262042,
+      "self_seconds": 0.25861157500000004,
+      "cumulative_seconds": 1.36020253
+    }
+  },
+  "sequential_loader_cumulative_seconds": {
+    "_verify_file": 0.17653141800000002,
+    "_read_tar": 1.5555663960000001,
+    "_read_lmf": 13.691748284,
+    "_english_index": 0.783959799,
+    "_wordnet_records": 2.7155561510000004,
+    "_handbook_records": 0.42588491700000003,
+    "other_loader_time": 0.4398317049999996
+  },
+  "compression_functions": [
+    {
+      "file": "~",
+      "line": 0,
+      "function": "<method 'decompress' of '_lzma.LZMADecompressor' objects>",
+      "primitive_calls": 1945,
+      "total_calls": 1945,
+      "self_seconds": 0.670139469,
+      "cumulative_seconds": 0.670139469
+    },
+    {
+      "file": "~",
+      "line": 0,
+      "function": "<built-in method zlib.decompressobj>",
+      "primitive_calls": 190,
+      "total_calls": 190,
+      "self_seconds": 0.00029173000000000003,
+      "cumulative_seconds": 0.00029173000000000003
+    },
+    {
+      "file": "~",
+      "line": 0,
+      "function": "<method 'decompress' of 'zlib.Decompress' objects>",
+      "primitive_calls": 190,
+      "total_calls": 190,
+      "self_seconds": 0.031686501,
+      "cumulative_seconds": 0.031686501
+    },
+    {
+      "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/lzma.py",
+      "line": 49,
+      "function": "__init__",
+      "primitive_calls": 2,
+      "total_calls": 2,
+      "self_seconds": 3.6062e-05,
+      "cumulative_seconds": 0.00046262800000000003
+    },
+    {
+      "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/_compression.py",
+      "line": 72,
+      "function": "read",
+      "primitive_calls": 1945,
+      "total_calls": 1945,
+      "self_seconds": 0.0037035260000000004,
+      "cumulative_seconds": 0.680822769
+    },
+    {
+      "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/_compression.py",
+      "line": 130,
+      "function": "seek",
+      "primitive_calls": 2,
+      "total_calls": 2,
+      "self_seconds": 5.191e-06,
+      "cumulative_seconds": 0.00011653000000000001
+    },
+    {
+      "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/lzma.py",
+      "line": 134,
+      "function": "close",
+      "primitive_calls": 2,
+      "total_calls": 2,
+      "self_seconds": 2.2143e-05,
+      "cumulative_seconds": 0.000585567
+    },
+    {
+      "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/zipfile/__init__.py",
+      "line": 786,
+      "function": "_get_decompressor",
+      "primitive_calls": 190,
+      "total_calls": 190,
+      "self_seconds": 0.00020009200000000002,
+      "cumulative_seconds": 0.000572708
+    },
+    {
+      "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/_compression.py",
+      "line": 66,
+      "function": "readinto",
+      "primitive_calls": 1943,
+      "total_calls": 1943,
+      "self_seconds": 0.37932695,
+      "cumulative_seconds": 1.0619817980000001
+    },
+    {
+      "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/_compression.py",
+      "line": 12,
+      "function": "_check_not_closed",
+      "primitive_calls": 113,
+      "total_calls": 113,
+      "self_seconds": 2.9877000000000002e-05,
+      "cumulative_seconds": 4.9109e-05
+    },
+    {
+      "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/_compression.py",
+      "line": 63,
+      "function": "seekable",
+      "primitive_calls": 30,
+      "total_calls": 30,
+      "self_seconds": 1.2254000000000002e-05,
+      "cumulative_seconds": 2.0855000000000003e-05
+    },
+    {
+      "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/lzma.py",
+      "line": 168,
+      "function": "seekable",
+      "primitive_calls": 15,
+      "total_calls": 15,
+      "self_seconds": 1.3577e-05,
+      "cumulative_seconds": 4.2702000000000006e-05
+    },
+    {
+      "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/lzma.py",
+      "line": 193,
+      "function": "read",
+      "primitive_calls": 40,
+      "total_calls": 40,
+      "self_seconds": 4.2877e-05,
+      "cumulative_seconds": 1.063626127
+    },
+    {
+      "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/lzma.py",
+      "line": 245,
+      "function": "seek",
+      "primitive_calls": 15,
+      "total_calls": 15,
+      "self_seconds": 1.6210000000000002e-05,
+      "cumulative_seconds": 0.000235989
+    },
+    {
+      "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/_compression.py",
+      "line": 160,
+      "function": "tell",
+      "primitive_calls": 45,
+      "total_calls": 45,
+      "self_seconds": 7.997e-06,
+      "cumulative_seconds": 7.997e-06
+    },
+    {
+      "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/_compression.py",
+      "line": 39,
+      "function": "__init__",
+      "primitive_calls": 2,
+      "total_calls": 2,
+      "self_seconds": 3.2629e-05,
+      "cumulative_seconds": 3.2629e-05
+    },
+    {
+      "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/_compression.py",
+      "line": 16,
+      "function": "_check_can_read",
+      "primitive_calls": 40,
+      "total_calls": 40,
+      "self_seconds": 1.1858e-05,
+      "cumulative_seconds": 3.6752e-05
+    },
+    {
+      "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/lzma.py",
+      "line": 172,
+      "function": "readable",
+      "primitive_calls": 70,
+      "total_calls": 70,
+      "self_seconds": 2.1741e-05,
+      "cumulative_seconds": 5.1989000000000007e-05
+    },
+    {
+      "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/_compression.py",
+      "line": 36,
+      "function": "readable",
+      "primitive_calls": 2,
+      "total_calls": 2,
+      "self_seconds": 4.0300000000000005e-07,
+      "cumulative_seconds": 4.0300000000000005e-07
+    },
+    {
+      "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/_compression.py",
+      "line": 59,
+      "function": "close",
+      "primitive_calls": 2,
+      "total_calls": 2,
+      "self_seconds": 0.00053065,
+      "cumulative_seconds": 0.0005323820000000001
+    },
+    {
+      "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/lzma.py",
+      "line": 158,
+      "function": "closed",
+      "primitive_calls": 115,
+      "total_calls": 115,
+      "self_seconds": 1.9758e-05,
+      "cumulative_seconds": 1.9758e-05
+    },
+    {
+      "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/lzma.py",
+      "line": 263,
+      "function": "tell",
+      "primitive_calls": 43,
+      "total_calls": 43,
+      "self_seconds": 2.9755000000000002e-05,
+      "cumulative_seconds": 7.691800000000001e-05
+    },
+    {
+      "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/_compression.py",
+      "line": 24,
+      "function": "_check_can_seek",
+      "primitive_calls": 15,
+      "total_calls": 15,
+      "self_seconds": 1.3310000000000001e-05,
+      "cumulative_seconds": 7.495700000000001e-05
+    }
+  ],
+  "canonical_hash_callers": {
+    "_handbook_records": {
+      "primitive_calls": 2154,
+      "total_calls": 2154,
+      "self_seconds": 0.0067287580000000005,
+      "cumulative_seconds": 0.049807800000000006
+    },
+    "_wordnet_records": {
+      "primitive_calls": 147969,
+      "total_calls": 147969,
+      "self_seconds": 0.243777598,
+      "cumulative_seconds": 2.081114817
+    }
+  },
+  "output_counts": {
+    "records": 150123,
+    "credits": 3,
+    "record_count_basis": "Frozen loader creates exactly one canonical_hash for every returned record; count is inferred from raw profile call counts rather than a persisted len(records).",
+    "credit_count_basis": "The once-called frozen _credits implementation returns exactly three literal rows: wordnet, wordnet_english, verb_handbook.",
+    "normal_return": true
+  },
+  "gc": {
+    "callback_calls": 8976,
+    "total_collections_inferred": 4488,
+    "callback_self_seconds": 0.019679541000000002,
+    "per_generation_wall_seconds": null,
+    "get_stats_before_after": null,
+    "limitation": "Per-generation counters and collection wall were only in process memory when a later unrelated report assertion failed; they are unavailable. Callback self time is instrumentation overhead, not GC sweep time. GC enabled/threshold policy was not changed by the wrapper."
+  },
+  "postprocessing_error": {
+    "type": "ValueError",
+    "message": "source records differ from normal full independent local audit",
+    "cause": "Wrapper compared canonical JSON ARRAY hash with audit _source_catalog hash of sequential canonical row JSON plus newline. Those encodings differ by definition; no content mismatch is established.",
+    "point": "After load_sources returned and raw pstats was durably saved.",
+    "lost_fields": [
+      "len(records) direct receipt",
+      "raw records digest",
+      "process_cpu_seconds",
+      "outer profiled-call wall",
+      "per-generation GC wall/counts and gc.get_stats snapshots"
+    ],
+    "retry": false
+  },
+  "top_cumulative": [
+    {
+      "file": "/workspace/scratch/d0bca42b954a/vocab-ci-round3-baseline/scripts/japanese_sources.py",
+      "line": 507,
+      "function": "load_sources",
+      "primitive_calls": 1,
+      "total_calls": 1,
+      "self_seconds": 0.07528523000000001,
+      "cumulative_seconds": 19.789078670000002
+    },
+    {
+      "file": "/workspace/scratch/d0bca42b954a/vocab-ci-round3-baseline/scripts/japanese_sources.py",
+      "line": 457,
+      "function": "_load",
+      "primitive_calls": 1,
+      "total_calls": 1,
+      "self_seconds": 0.128686503,
+      "cumulative_seconds": 19.71379344
+    },
+    {
+      "file": "/workspace/scratch/d0bca42b954a/vocab-ci-round3-baseline/scripts/japanese_sources.py",
+      "line": 210,
+      "function": "_read_lmf",
+      "primitive_calls": 2,
+      "total_calls": 2,
+      "self_seconds": 7.069274779000001,
+      "cumulative_seconds": 13.691748284
+    },
+    {
+      "file": "/workspace/scratch/d0bca42b954a/vocab-ci-round3-baseline/scripts/japanese_sources.py",
+      "line": 195,
+      "function": "_wordnet_pairs",
+      "primitive_calls": 90706,
+      "total_calls": 90706,
+      "self_seconds": 0.706315388,
+      "cumulative_seconds": 2.823867956
+    },
+    {
+      "file": "/workspace/scratch/d0bca42b954a/vocab-ci-round3-baseline/scripts/japanese_sources.py",
+      "line": 292,
+      "function": "_wordnet_records",
+      "primitive_calls": 1,
+      "total_calls": 1,
+      "self_seconds": 0.37331143,
+      "cumulative_seconds": 2.7155561510000004
+    },
+    {
+      "file": "/workspace/scratch/d0bca42b954a/vocab-ci-round3-baseline/scripts/japanese_sources.py",
+      "line": 36,
+      "function": "canonical_hash",
+      "primitive_calls": 150123,
+      "total_calls": 150123,
+      "self_seconds": 0.25050635600000004,
+      "cumulative_seconds": 2.130922617
+    },
+    {
+      "file": "/workspace/scratch/d0bca42b954a/vocab-ci-round3-baseline/scripts/japanese_sources.py",
+      "line": 182,
+      "function": "_unique",
+      "primitive_calls": 974130,
+      "total_calls": 974130,
+      "self_seconds": 0.594840545,
+      "cumulative_seconds": 1.9830127220000002
+    },
+    {
+      "file": "/workspace/scratch/d0bca42b954a/vocab-ci-round3-baseline/scripts/japanese_sources.py",
+      "line": 170,
+      "function": "_text",
+      "primitive_calls": 286094,
+      "total_calls": 286094,
+      "self_seconds": 0.8632800690000001,
+      "cumulative_seconds": 1.9109261080000002
+    },
+    {
+      "file": "~",
+      "line": 0,
+      "function": "<method 'read' of '_io.BufferedReader' objects>",
+      "primitive_calls": 634,
+      "total_calls": 2576,
+      "self_seconds": 0.181265631,
+      "cumulative_seconds": 1.7190628760000002
+    },
+    {
+      "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/__init__.py",
+      "line": 183,
+      "function": "dumps",
+      "primitive_calls": 150123,
+      "total_calls": 150123,
+      "self_seconds": 0.175411313,
+      "cumulative_seconds": 1.6024220150000001
+    },
+    {
+      "file": "/workspace/scratch/d0bca42b954a/vocab-ci-round3-baseline/scripts/japanese_sources.py",
+      "line": 133,
+      "function": "_read_tar",
+      "primitive_calls": 2,
+      "total_calls": 2,
+      "self_seconds": 0.000126623,
+      "cumulative_seconds": 1.5555663960000001
+    },
+    {
+      "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/tarfile.py",
+      "line": 703,
+      "function": "readinto",
+      "primitive_calls": 10,
+      "total_calls": 10,
+      "self_seconds": 0.48226165600000004,
+      "cumulative_seconds": 1.545360035
+    },
+    {
+      "file": "/workspace/scratch/d0bca42b954a/vocab-ci-round3-baseline/scripts/japanese_sources.py",
+      "line": 166,
+      "function": "_normal_text",
+      "primitive_calls": 1220329,
+      "total_calls": 1220329,
+      "self_seconds": 0.740217411,
+      "cumulative_seconds": 1.4292591140000002
+    },
+    {
+      "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/encoder.py",
+      "line": 183,
+      "function": "encode",
+      "primitive_calls": 150123,
+      "total_calls": 150123,
+      "self_seconds": 0.134779916,
+      "cumulative_seconds": 1.395384028
+    },
+    {
+      "file": "/workspace/scratch/d0bca42b954a/vocab-ci-round3-baseline/scripts/japanese_sources.py",
+      "line": 186,
+      "function": "_reading",
+      "primitive_calls": 262042,
+      "total_calls": 262042,
+      "self_seconds": 0.25861157500000004,
+      "cumulative_seconds": 1.36020253
+    },
+    {
+      "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/encoder.py",
+      "line": 205,
+      "function": "iterencode",
+      "primitive_calls": 150123,
+      "total_calls": 150123,
+      "self_seconds": 1.2020941360000001,
+      "cumulative_seconds": 1.205933122
+    },
+    {
+      "file": "~",
+      "line": 0,
+      "function": "<method 'join' of 'str' objects>",
+      "primitive_calls": 1984252,
+      "total_calls": 1984252,
+      "self_seconds": 0.7778318940000001,
+      "cumulative_seconds": 1.1757228670000002
+    },
+    {
+      "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/lzma.py",
+      "line": 193,
+      "function": "read",
+      "primitive_calls": 40,
+      "total_calls": 40,
+      "self_seconds": 4.2877e-05,
+      "cumulative_seconds": 1.063626127
+    },
+    {
+      "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/tarfile.py",
+      "line": 672,
+      "function": "read",
+      "primitive_calls": 10,
+      "total_calls": 10,
+      "self_seconds": 4.9501000000000006e-05,
+      "cumulative_seconds": 1.063085552
+    },
+    {
+      "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/_compression.py",
+      "line": 66,
+      "function": "readinto",
+      "primitive_calls": 1943,
+      "total_calls": 1943,
+      "self_seconds": 0.37932695,
+      "cumulative_seconds": 1.0619817980000001
+    },
+    {
+      "file": "/workspace/scratch/d0bca42b954a/vocab-ci-round3-baseline/scripts/japanese_sources.py",
+      "line": 276,
+      "function": "_english_index",
+      "primitive_calls": 1,
+      "total_calls": 1,
+      "self_seconds": 0.6786076750000001,
+      "cumulative_seconds": 0.783959799
+    },
+    {
+      "file": "/workspace/scratch/d0bca42b954a/vocab-ci-round3-baseline/scripts/japanese_sources.py",
+      "line": 238,
+      "function": "<genexpr>",
+      "primitive_calls": 669706,
+      "total_calls": 669706,
+      "self_seconds": 0.27791396900000004,
+      "cumulative_seconds": 0.7033839660000001
+    },
+    {
+      "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/_compression.py",
+      "line": 72,
+      "function": "read",
+      "primitive_calls": 1945,
+      "total_calls": 1945,
+      "self_seconds": 0.0037035260000000004,
+      "cumulative_seconds": 0.680822769
+    },
+    {
+      "file": "~",
+      "line": 0,
+      "function": "<method 'decompress' of '_lzma.LZMADecompressor' objects>",
+      "primitive_calls": 1945,
+      "total_calls": 1945,
+      "self_seconds": 0.670139469,
+      "cumulative_seconds": 0.670139469
+    },
+    {
+      "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/re/__init__.py",
+      "line": 169,
+      "function": "fullmatch",
+      "primitive_calls": 262235,
+      "total_calls": 262235,
+      "self_seconds": 0.11581506600000001,
+      "cumulative_seconds": 0.436465623
+    },
+    {
+      "file": "/workspace/scratch/d0bca42b954a/vocab-ci-round3-baseline/scripts/japanese_sources.py",
+      "line": 331,
+      "function": "_handbook_records",
+      "primitive_calls": 1,
+      "total_calls": 1,
+      "self_seconds": 0.158782155,
+      "cumulative_seconds": 0.42588491700000003
+    },
+    {
+      "file": "/workspace/scratch/d0bca42b954a/vocab-ci-round3-baseline/scripts/japanese_sources.py",
+      "line": 200,
+      "function": "<genexpr>",
+      "primitive_calls": 352006,
+      "total_calls": 352006,
+      "self_seconds": 0.149421954,
+      "cumulative_seconds": 0.40768470700000004
+    },
+    {
+      "file": "/workspace/scratch/d0bca42b954a/vocab-ci-round3-baseline/scripts/japanese_sources.py",
+      "line": 191,
+      "function": "<genexpr>",
+      "primitive_calls": 1126874,
+      "total_calls": 1126874,
+      "self_seconds": 0.29587601,
+      "cumulative_seconds": 0.39789097300000004
+    },
+    {
+      "file": "~",
+      "line": 0,
+      "function": "<built-in method builtins.sorted>",
+      "primitive_calls": 1091791,
+      "total_calls": 1091791,
+      "self_seconds": 0.329346578,
+      "cumulative_seconds": 0.329366898
+    },
+    {
+      "file": "~",
+      "line": 0,
+      "function": "<method 'split' of 'str' objects>",
+      "primitive_calls": 1220935,
+      "total_calls": 1220935,
+      "self_seconds": 0.31670855800000003,
+      "cumulative_seconds": 0.31670855800000003
+    },
+    {
+      "file": "~",
+      "line": 0,
+      "function": "<built-in method builtins.any>",
+      "primitive_calls": 286094,
+      "total_calls": 286094,
+      "self_seconds": 0.119048046,
+      "cumulative_seconds": 0.26838035800000004
+    },
+    {
+      "file": "/workspace/scratch/d0bca42b954a/vocab-ci-round3-baseline/scripts/japanese_sources.py",
+      "line": 178,
+      "function": "_language",
+      "primitive_calls": 299365,
+      "total_calls": 299365,
+      "self_seconds": 0.20187194500000002,
+      "cumulative_seconds": 0.24299833
+    },
+    {
+      "file": "~",
+      "line": 0,
+      "function": "<method 'get' of 'dict' objects>",
+      "primitive_calls": 839802,
+      "total_calls": 839802,
+      "self_seconds": 0.22412572,
+      "cumulative_seconds": 0.22412572
+    },
+    {
+      "file": "~",
+      "line": 0,
+      "function": "<built-in method builtins.sum>",
+      "primitive_calls": 41,
+      "total_calls": 41,
+      "self_seconds": 0.039207831000000005,
+      "cumulative_seconds": 0.22377339000000002
+    },
+    {
+      "file": "~",
+      "line": 0,
+      "function": "<built-in method unicodedata.normalize>",
+      "primitive_calls": 1482371,
+      "total_calls": 1482371,
+      "self_seconds": 0.197521035,
+      "cumulative_seconds": 0.197521035
+    },
+    {
+      "file": "/workspace/scratch/d0bca42b954a/vocab-ci-round3-baseline/scripts/japanese_sources.py",
+      "line": 66,
+      "function": "_verify_file",
+      "primitive_calls": 3,
+      "total_calls": 3,
+      "self_seconds": 0.00022859400000000001,
+      "cumulative_seconds": 0.17653141800000002
+    },
+    {
+      "file": "~",
+      "line": 0,
+      "function": "<method 'fullmatch' of 're.Pattern' objects>",
+      "primitive_calls": 262235,
+      "total_calls": 262235,
+      "self_seconds": 0.16921312900000002,
+      "cumulative_seconds": 0.16921312900000002
+    },
+    {
+      "file": "/workspace/scratch/d0bca42b954a/vocab-ci-round3-baseline/scripts/japanese_sources.py",
+      "line": 74,
+      "function": "<lambda>",
+      "primitive_calls": 22,
+      "total_calls": 22,
+      "self_seconds": 3.8425000000000006e-05,
+      "cumulative_seconds": 0.16479774600000002
+    },
+    {
+      "file": "~",
+      "line": 0,
+      "function": "<method 'append' of 'list' objects>",
+      "primitive_calls": 976230,
+      "total_calls": 976230,
+      "self_seconds": 0.161958285,
+      "cumulative_seconds": 0.161958285
+    },
+    {
+      "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/re/__init__.py",
+      "line": 280,
+      "function": "_compile",
+      "primitive_calls": 264579,
+      "total_calls": 264579,
+      "self_seconds": 0.10522705700000001,
+      "cumulative_seconds": 0.153791862
+    },
+    {
+      "file": "/workspace/scratch/d0bca42b954a/vocab-ci-round3-baseline/scripts/japanese_sources.py",
+      "line": 173,
+      "function": "<genexpr>",
+      "primitive_calls": 572189,
+      "total_calls": 572189,
+      "self_seconds": 0.11163889900000001,
+      "cumulative_seconds": 0.14933231200000002
+    },
+    {
+      "file": "~",
+      "line": 0,
+      "function": "<built-in method builtins.isinstance>",
+      "primitive_calls": 852430,
+      "total_calls": 852430,
+      "self_seconds": 0.12014453600000001,
+      "cumulative_seconds": 0.12020056700000001
+    },
+    {
+      "file": "~",
+      "line": 0,
+      "function": "<method 'encode' of 'str' objects>",
+      "primitive_calls": 150123,
+      "total_calls": 150123,
+      "self_seconds": 0.109834581,
+      "cumulative_seconds": 0.109834581
+    },
+    {
+      "file": "~",
+      "line": 0,
+      "function": "<method 'sort' of 'list' objects>",
+      "primitive_calls": 1,
+      "total_calls": 1,
+      "self_seconds": 0.05713311,
+      "cumulative_seconds": 0.09819039800000001
+    },
+    {
+      "file": "~",
+      "line": 0,
+      "function": "<built-in method _hashlib.openssl_sha256>",
+      "primitive_calls": 150126,
+      "total_calls": 150126,
+      "self_seconds": 0.081976612,
+      "cumulative_seconds": 0.081976612
+    },
+    {
+      "file": "/workspace/scratch/d0bca42b954a/vocab-ci-round3-baseline/scripts/japanese_sources.py",
+      "line": 272,
+      "function": "<genexpr>",
+      "primitive_calls": 247292,
+      "total_calls": 247292,
+      "self_seconds": 0.057362396,
+      "cumulative_seconds": 0.070973006
+    },
+    {
+      "file": "~",
+      "line": 0,
+      "function": "<method 'hexdigest' of '_hashlib.HASH' objects>",
+      "primitive_calls": 150126,
+      "total_calls": 150126,
+      "self_seconds": 0.06527147800000001,
+      "cumulative_seconds": 0.06527147800000001
+    },
+    {
+      "file": "/workspace/scratch/d0bca42b954a/vocab-ci-round3-baseline/scripts/japanese_sources.py",
+      "line": 479,
+      "function": "<genexpr>",
+      "primitive_calls": 57886,
+      "total_calls": 57886,
+      "self_seconds": 0.061988962,
+      "cumulative_seconds": 0.061988962
+    },
+    {
+      "file": "~",
+      "line": 0,
+      "function": "<built-in method builtins.chr>",
+      "primitive_calls": 462399,
+      "total_calls": 462399,
+      "self_seconds": 0.05118612,
+      "cumulative_seconds": 0.05118612
+    },
+    {
+      "file": "~",
+      "line": 0,
+      "function": "<built-in method builtins.ord>",
+      "primitive_calls": 462244,
+      "total_calls": 462244,
+      "self_seconds": 0.050856629,
+      "cumulative_seconds": 0.050856629
+    }
+  ],
+  "top_self": [
+    {
+      "file": "/workspace/scratch/d0bca42b954a/vocab-ci-round3-baseline/scripts/japanese_sources.py",
+      "line": 210,
+      "function": "_read_lmf",
+      "primitive_calls": 2,
+      "total_calls": 2,
+      "self_seconds": 7.069274779000001,
+      "cumulative_seconds": 13.691748284
+    },
+    {
+      "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/encoder.py",
+      "line": 205,
+      "function": "iterencode",
+      "primitive_calls": 150123,
+      "total_calls": 150123,
+      "self_seconds": 1.2020941360000001,
+      "cumulative_seconds": 1.205933122
+    },
+    {
+      "file": "/workspace/scratch/d0bca42b954a/vocab-ci-round3-baseline/scripts/japanese_sources.py",
+      "line": 170,
+      "function": "_text",
+      "primitive_calls": 286094,
+      "total_calls": 286094,
+      "self_seconds": 0.8632800690000001,
+      "cumulative_seconds": 1.9109261080000002
+    },
+    {
+      "file": "~",
+      "line": 0,
+      "function": "<method 'join' of 'str' objects>",
+      "primitive_calls": 1984252,
+      "total_calls": 1984252,
+      "self_seconds": 0.7778318940000001,
+      "cumulative_seconds": 1.1757228670000002
+    },
+    {
+      "file": "/workspace/scratch/d0bca42b954a/vocab-ci-round3-baseline/scripts/japanese_sources.py",
+      "line": 166,
+      "function": "_normal_text",
+      "primitive_calls": 1220329,
+      "total_calls": 1220329,
+      "self_seconds": 0.740217411,
+      "cumulative_seconds": 1.4292591140000002
+    },
+    {
+      "file": "/workspace/scratch/d0bca42b954a/vocab-ci-round3-baseline/scripts/japanese_sources.py",
+      "line": 195,
+      "function": "_wordnet_pairs",
+      "primitive_calls": 90706,
+      "total_calls": 90706,
+      "self_seconds": 0.706315388,
+      "cumulative_seconds": 2.823867956
+    },
+    {
+      "file": "/workspace/scratch/d0bca42b954a/vocab-ci-round3-baseline/scripts/japanese_sources.py",
+      "line": 276,
+      "function": "_english_index",
+      "primitive_calls": 1,
+      "total_calls": 1,
+      "self_seconds": 0.6786076750000001,
+      "cumulative_seconds": 0.783959799
+    },
+    {
+      "file": "~",
+      "line": 0,
+      "function": "<method 'decompress' of '_lzma.LZMADecompressor' objects>",
+      "primitive_calls": 1945,
+      "total_calls": 1945,
+      "self_seconds": 0.670139469,
+      "cumulative_seconds": 0.670139469
+    },
+    {
+      "file": "/workspace/scratch/d0bca42b954a/vocab-ci-round3-baseline/scripts/japanese_sources.py",
+      "line": 182,
+      "function": "_unique",
+      "primitive_calls": 974130,
+      "total_calls": 974130,
+      "self_seconds": 0.594840545,
+      "cumulative_seconds": 1.9830127220000002
+    },
+    {
+      "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/tarfile.py",
+      "line": 703,
+      "function": "readinto",
+      "primitive_calls": 10,
+      "total_calls": 10,
+      "self_seconds": 0.48226165600000004,
+      "cumulative_seconds": 1.545360035
+    },
+    {
+      "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/_compression.py",
+      "line": 66,
+      "function": "readinto",
+      "primitive_calls": 1943,
+      "total_calls": 1943,
+      "self_seconds": 0.37932695,
+      "cumulative_seconds": 1.0619817980000001
+    },
+    {
+      "file": "/workspace/scratch/d0bca42b954a/vocab-ci-round3-baseline/scripts/japanese_sources.py",
+      "line": 292,
+      "function": "_wordnet_records",
+      "primitive_calls": 1,
+      "total_calls": 1,
+      "self_seconds": 0.37331143,
+      "cumulative_seconds": 2.7155561510000004
+    },
+    {
+      "file": "~",
+      "line": 0,
+      "function": "<built-in method builtins.sorted>",
+      "primitive_calls": 1091791,
+      "total_calls": 1091791,
+      "self_seconds": 0.329346578,
+      "cumulative_seconds": 0.329366898
+    },
+    {
+      "file": "~",
+      "line": 0,
+      "function": "<method 'split' of 'str' objects>",
+      "primitive_calls": 1220935,
+      "total_calls": 1220935,
+      "self_seconds": 0.31670855800000003,
+      "cumulative_seconds": 0.31670855800000003
+    },
+    {
+      "file": "/workspace/scratch/d0bca42b954a/vocab-ci-round3-baseline/scripts/japanese_sources.py",
+      "line": 191,
+      "function": "<genexpr>",
+      "primitive_calls": 1126874,
+      "total_calls": 1126874,
+      "self_seconds": 0.29587601,
+      "cumulative_seconds": 0.39789097300000004
+    },
+    {
+      "file": "/workspace/scratch/d0bca42b954a/vocab-ci-round3-baseline/scripts/japanese_sources.py",
+      "line": 238,
+      "function": "<genexpr>",
+      "primitive_calls": 669706,
+      "total_calls": 669706,
+      "self_seconds": 0.27791396900000004,
+      "cumulative_seconds": 0.7033839660000001
+    },
+    {
+      "file": "/workspace/scratch/d0bca42b954a/vocab-ci-round3-baseline/scripts/japanese_sources.py",
+      "line": 186,
+      "function": "_reading",
+      "primitive_calls": 262042,
+      "total_calls": 262042,
+      "self_seconds": 0.25861157500000004,
+      "cumulative_seconds": 1.36020253
+    },
+    {
+      "file": "/workspace/scratch/d0bca42b954a/vocab-ci-round3-baseline/scripts/japanese_sources.py",
+      "line": 36,
+      "function": "canonical_hash",
+      "primitive_calls": 150123,
+      "total_calls": 150123,
+      "self_seconds": 0.25050635600000004,
+      "cumulative_seconds": 2.130922617
+    },
+    {
+      "file": "~",
+      "line": 0,
+      "function": "<method 'get' of 'dict' objects>",
+      "primitive_calls": 839802,
+      "total_calls": 839802,
+      "self_seconds": 0.22412572,
+      "cumulative_seconds": 0.22412572
+    },
+    {
+      "file": "/workspace/scratch/d0bca42b954a/vocab-ci-round3-baseline/scripts/japanese_sources.py",
+      "line": 178,
+      "function": "_language",
+      "primitive_calls": 299365,
+      "total_calls": 299365,
+      "self_seconds": 0.20187194500000002,
+      "cumulative_seconds": 0.24299833
+    },
+    {
+      "file": "~",
+      "line": 0,
+      "function": "<built-in method unicodedata.normalize>",
+      "primitive_calls": 1482371,
+      "total_calls": 1482371,
+      "self_seconds": 0.197521035,
+      "cumulative_seconds": 0.197521035
+    },
+    {
+      "file": "~",
+      "line": 0,
+      "function": "<method 'read' of '_io.BufferedReader' objects>",
+      "primitive_calls": 634,
+      "total_calls": 2576,
+      "self_seconds": 0.181265631,
+      "cumulative_seconds": 1.7190628760000002
+    },
+    {
+      "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/__init__.py",
+      "line": 183,
+      "function": "dumps",
+      "primitive_calls": 150123,
+      "total_calls": 150123,
+      "self_seconds": 0.175411313,
+      "cumulative_seconds": 1.6024220150000001
+    },
+    {
+      "file": "~",
+      "line": 0,
+      "function": "<method 'fullmatch' of 're.Pattern' objects>",
+      "primitive_calls": 262235,
+      "total_calls": 262235,
+      "self_seconds": 0.16921312900000002,
+      "cumulative_seconds": 0.16921312900000002
+    },
+    {
+      "file": "~",
+      "line": 0,
+      "function": "<method 'append' of 'list' objects>",
+      "primitive_calls": 976230,
+      "total_calls": 976230,
+      "self_seconds": 0.161958285,
+      "cumulative_seconds": 0.161958285
+    },
+    {
+      "file": "/workspace/scratch/d0bca42b954a/vocab-ci-round3-baseline/scripts/japanese_sources.py",
+      "line": 331,
+      "function": "_handbook_records",
+      "primitive_calls": 1,
+      "total_calls": 1,
+      "self_seconds": 0.158782155,
+      "cumulative_seconds": 0.42588491700000003
+    },
+    {
+      "file": "/workspace/scratch/d0bca42b954a/vocab-ci-round3-baseline/scripts/japanese_sources.py",
+      "line": 200,
+      "function": "<genexpr>",
+      "primitive_calls": 352006,
+      "total_calls": 352006,
+      "self_seconds": 0.149421954,
+      "cumulative_seconds": 0.40768470700000004
+    },
+    {
+      "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/encoder.py",
+      "line": 183,
+      "function": "encode",
+      "primitive_calls": 150123,
+      "total_calls": 150123,
+      "self_seconds": 0.134779916,
+      "cumulative_seconds": 1.395384028
+    },
+    {
+      "file": "/workspace/scratch/d0bca42b954a/vocab-ci-round3-baseline/scripts/japanese_sources.py",
+      "line": 457,
+      "function": "_load",
+      "primitive_calls": 1,
+      "total_calls": 1,
+      "self_seconds": 0.128686503,
+      "cumulative_seconds": 19.71379344
+    },
+    {
+      "file": "~",
+      "line": 0,
+      "function": "<built-in method builtins.isinstance>",
+      "primitive_calls": 852430,
+      "total_calls": 852430,
+      "self_seconds": 0.12014453600000001,
+      "cumulative_seconds": 0.12020056700000001
+    },
+    {
+      "file": "~",
+      "line": 0,
+      "function": "<built-in method builtins.any>",
+      "primitive_calls": 286094,
+      "total_calls": 286094,
+      "self_seconds": 0.119048046,
+      "cumulative_seconds": 0.26838035800000004
+    },
+    {
+      "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/re/__init__.py",
+      "line": 169,
+      "function": "fullmatch",
+      "primitive_calls": 262235,
+      "total_calls": 262235,
+      "self_seconds": 0.11581506600000001,
+      "cumulative_seconds": 0.436465623
+    },
+    {
+      "file": "/workspace/scratch/d0bca42b954a/vocab-ci-round3-baseline/scripts/japanese_sources.py",
+      "line": 173,
+      "function": "<genexpr>",
+      "primitive_calls": 572189,
+      "total_calls": 572189,
+      "self_seconds": 0.11163889900000001,
+      "cumulative_seconds": 0.14933231200000002
+    },
+    {
+      "file": "~",
+      "line": 0,
+      "function": "<method 'encode' of 'str' objects>",
+      "primitive_calls": 150123,
+      "total_calls": 150123,
+      "self_seconds": 0.109834581,
+      "cumulative_seconds": 0.109834581
+    },
+    {
+      "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/re/__init__.py",
+      "line": 280,
+      "function": "_compile",
+      "primitive_calls": 264579,
+      "total_calls": 264579,
+      "self_seconds": 0.10522705700000001,
+      "cumulative_seconds": 0.153791862
+    },
+    {
+      "file": "~",
+      "line": 0,
+      "function": "<built-in method _hashlib.openssl_sha256>",
+      "primitive_calls": 150126,
+      "total_calls": 150126,
+      "self_seconds": 0.081976612,
+      "cumulative_seconds": 0.081976612
+    },
+    {
+      "file": "/workspace/scratch/d0bca42b954a/vocab-ci-round3-baseline/scripts/japanese_sources.py",
+      "line": 507,
+      "function": "load_sources",
+      "primitive_calls": 1,
+      "total_calls": 1,
+      "self_seconds": 0.07528523000000001,
+      "cumulative_seconds": 19.789078670000002
+    },
+    {
+      "file": "~",
+      "line": 0,
+      "function": "<method 'hexdigest' of '_hashlib.HASH' objects>",
+      "primitive_calls": 150126,
+      "total_calls": 150126,
+      "self_seconds": 0.06527147800000001,
+      "cumulative_seconds": 0.06527147800000001
+    },
+    {
+      "file": "/workspace/scratch/d0bca42b954a/vocab-ci-round3-baseline/scripts/japanese_sources.py",
+      "line": 479,
+      "function": "<genexpr>",
+      "primitive_calls": 57886,
+      "total_calls": 57886,
+      "self_seconds": 0.061988962,
+      "cumulative_seconds": 0.061988962
+    },
+    {
+      "file": "/workspace/scratch/d0bca42b954a/vocab-ci-round3-baseline/scripts/japanese_sources.py",
+      "line": 272,
+      "function": "<genexpr>",
+      "primitive_calls": 247292,
+      "total_calls": 247292,
+      "self_seconds": 0.057362396,
+      "cumulative_seconds": 0.070973006
+    },
+    {
+      "file": "~",
+      "line": 0,
+      "function": "<method 'sort' of 'list' objects>",
+      "primitive_calls": 1,
+      "total_calls": 1,
+      "self_seconds": 0.05713311,
+      "cumulative_seconds": 0.09819039800000001
+    },
+    {
+      "file": "~",
+      "line": 0,
+      "function": "<built-in method builtins.chr>",
+      "primitive_calls": 462399,
+      "total_calls": 462399,
+      "self_seconds": 0.05118612,
+      "cumulative_seconds": 0.05118612
+    },
+    {
+      "file": "~",
+      "line": 0,
+      "function": "<built-in method builtins.ord>",
+      "primitive_calls": 462244,
+      "total_calls": 462244,
+      "self_seconds": 0.050856629,
+      "cumulative_seconds": 0.050856629
+    },
+    {
+      "file": "~",
+      "line": 0,
+      "function": "<method 'add' of 'set' objects>",
+      "primitive_calls": 357903,
+      "total_calls": 357903,
+      "self_seconds": 0.046731728,
+      "cumulative_seconds": 0.046731728
+    },
+    {
+      "file": "~",
+      "line": 0,
+      "function": "<method 'lower' of 'str' objects>",
+      "primitive_calls": 299365,
+      "total_calls": 299365,
+      "self_seconds": 0.041126385,
+      "cumulative_seconds": 0.041126385
+    },
+    {
+      "file": "/workspace/scratch/d0bca42b954a/vocab-ci-round3-baseline/scripts/japanese_sources.py",
+      "line": 485,
+      "function": "<lambda>",
+      "primitive_calls": 150123,
+      "total_calls": 150123,
+      "self_seconds": 0.04057624,
+      "cumulative_seconds": 0.041057288000000004
+    },
+    {
+      "file": "~",
+      "line": 0,
+      "function": "<method 'strip' of 'str' objects>",
+      "primitive_calls": 262178,
+      "total_calls": 262178,
+      "self_seconds": 0.0404575,
+      "cumulative_seconds": 0.0404575
+    },
+    {
+      "file": "~",
+      "line": 0,
+      "function": "<built-in method builtins.sum>",
+      "primitive_calls": 41,
+      "total_calls": 41,
+      "self_seconds": 0.039207831000000005,
+      "cumulative_seconds": 0.22377339000000002
+    },
+    {
+      "file": "~",
+      "line": 0,
+      "function": "<method 'decompress' of 'zlib.Decompress' objects>",
+      "primitive_calls": 190,
+      "total_calls": 190,
+      "self_seconds": 0.031686501,
+      "cumulative_seconds": 0.031686501
+    },
+    {
+      "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/encoder.py",
+      "line": 105,
+      "function": "__init__",
+      "primitive_calls": 150123,
+      "total_calls": 150123,
+      "self_seconds": 0.031626674,
+      "cumulative_seconds": 0.031626674
+    }
+  ],
+  "limitations": [
+    "Instrumented cProfile absolute seconds are not a CI speedup or a directly comparable measurement of unprofiled source_loading.",
+    "Cumulative times include callees; _text/_wordnet_pairs/canonical_hash are nested in loader stage totals.",
+    "lxml C iteration and GC pauses may be attributed to caller self time; _read_lmf self is not pure Python work.",
+    "No output digest mismatch is asserted and no missing GC values are fabricated."
+  ]
+}

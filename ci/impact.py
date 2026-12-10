@@ -27,7 +27,9 @@ DOCUMENT_FILES = {'README.md', 'LICENSE', 'CITATION.cff'}
 DOCUMENT_PREFIXES = ('docs/', 'validation/')
 # The seed job executes both original seed stages and the strict cold join.
 # Consolidating their runner does not make either the seed or cold optional.
-FULL_BUILD_JOBS = {'cold', 'seed', 'quality', 'db-cache', 'json-cache', 'assemble'}
+# These are upstream jobs only; full-source separately requires its assembly
+# step to succeed before restoring or publishing the accepted catalog.
+FULL_BUILD_JOBS = {'cold', 'seed', 'quality', 'db-cache', 'json-cache'}
 
 
 def valid_path(value):

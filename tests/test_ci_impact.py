@@ -62,7 +62,7 @@ class ImpactTests(unittest.TestCase):
 class GateTests(unittest.TestCase):
     # These are the actual aggregate job IDs passed by Actions' toJSON(needs).
     full_jobs = {'route', 'cold', 'seed', 'quality', 'db-cache',
-                 'json-cache', 'assemble', 'browser'}
+                 'json-cache', 'browser'}
 
     def test_missing_or_malformed_workflow_decision_never_becomes_false(self):
         needs = {key: {'result': 'success' if key in ('route', 'browser') else 'skipped'}
@@ -126,6 +126,17 @@ class GateTests(unittest.TestCase):
                 with self.subTest(names=names, keep_seed=keep_seed):
                     with self.assertRaisesRegex(ValueError, 'job set'):
                         gate('full', True, jobs)
+
+    def test_inline_assembly_is_not_an_upstream_job_on_any_route(self):
+        for scope, full in (('full', True), ('ui', True), ('ui', False), ('none', False)):
+            jobs = {name: ('success' if full or name == 'route'
+                           or (scope == 'ui' and name == 'browser') else 'skipped')
+                    for name in self.full_jobs}
+            with self.subTest(scope=scope, full=full):
+                self.assertTrue(gate(scope, full, jobs)['passed'])
+                for result in ('success', 'skipped', 'failure', 'cancelled'):
+                    with self.assertRaisesRegex(ValueError, 'job set'):
+                        gate(scope, full, {**jobs, 'assemble': result})
 
 
 if __name__ == '__main__':

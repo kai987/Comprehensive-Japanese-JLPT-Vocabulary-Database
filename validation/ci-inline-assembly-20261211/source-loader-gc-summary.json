@@ -1,0 +1,46 @@
+{
+  "status": "PASS",
+  "wall_seconds": 14.08260813900415,
+  "cpu_seconds": 14.058084997,
+  "records": 150123,
+  "record_sources": {
+    "verb_handbook": 2154,
+    "wordnet": 147969
+  },
+  "credits": 3,
+  "credit_ids": [
+    "wordnet",
+    "wordnet_english",
+    "verb_handbook"
+  ],
+  "gc": {
+    "0": {
+      "collections": 4101,
+      "wall_seconds": 0.16771242834511213,
+      "max_wall_seconds": 0.00347777900606161,
+      "collected": 0,
+      "uncollectable": 0
+    },
+    "1": {
+      "collections": 373,
+      "wall_seconds": 0.2110988419590285,
+      "max_wall_seconds": 0.002998989999468904,
+      "collected": 0,
+      "uncollectable": 0
+    },
+    "2": {
+      "collections": 14,
+      "wall_seconds": 1.4224403359912685,
+      "max_wall_seconds": 0.2093459779935074,
+      "collected": 32,
+      "uncollectable": 0
+    }
+  },
+  "gc_wall_seconds": 1.8012516062954091,
+  "gc_fraction_of_call_wall": 0.12790610862106858,
+  "collection_counts_match_get_stats": true,
+  "receipt": {
+    "bytes": 3795,
+    "sha256": "12f8f88b9cb1cb6697d398051582afc8665eb85bc1d1a4098cd152ff1e207838"
+  }
+}
