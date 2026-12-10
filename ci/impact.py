@@ -25,6 +25,8 @@ UI_FILES = {
 UI_PREFIXES = ('web/src/', 'web/tests/', 'web/public/sdk/')
 DOCUMENT_FILES = {'README.md', 'LICENSE', 'CITATION.cff'}
 DOCUMENT_PREFIXES = ('docs/', 'validation/')
+FULL_BUILD_JOBS = {'cold', 'db-seed', 'seed', 'quality', 'db-cache',
+                   'json-seed', 'json-cache', 'assemble'}
 
 
 def valid_path(value):
@@ -77,14 +79,14 @@ def gate(scope, full, results):
     if scope == 'none':
         if full:
             raise ValueError('documentation route cannot request a data comparison')
-        skipped = {'seed', 'cache', 'assemble', 'browser'}
+        skipped = FULL_BUILD_JOBS | {'browser'}
     elif full:
-        required.update({'seed', 'cache', 'assemble', 'browser'})
+        required.update(FULL_BUILD_JOBS | {'browser'})
     else:
         if scope != 'ui':
             raise ValueError('full data scope cannot use the UI route')
         required.add('browser')
-        skipped = {'seed', 'cache', 'assemble'}
+        skipped = FULL_BUILD_JOBS.copy()
     if set(results) != required | skipped:
         raise ValueError('verification job set is incomplete or unexpected')
     for name in sorted(required):

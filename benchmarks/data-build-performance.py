@@ -374,8 +374,12 @@ def comparison_pair(reference,candidate):
 
 SCENARIOS = ('baseline', 'candidate', 'db-seed', 'db-warm', 'db-partial',
              'json-seed', 'json-warm', 'json-missing', 'json-corrupt')
+COLD_SCENARIOS = SCENARIOS[:2]
 SEED_SCENARIOS = SCENARIOS[:3]
-BRANCH_SCENARIOS = {'db-cache': SCENARIOS[3:5], 'json-cache': SCENARIOS[5:]}
+JSON_SCENARIOS = SCENARIOS[5:]
+BRANCH_SCENARIOS = {'db-cache': SCENARIOS[3:5], 'json-seed': ('json-seed',),
+                    'json-warm': ('json-warm',), 'json-recovery': SCENARIOS[7:]}
+STAGE_SCHEMA = 2
 AUDIT_KEYS = {
     'source_verification', 'db_master_integrity_fingerprint',
     'db_examples_integrity_fingerprint', 'db_chinese_sidecar_integrity_fingerprint',
@@ -453,6 +457,7 @@ def code_identity(repo):
     benchmark_root = Path(__file__).resolve().parent
     return {'producer_inputs_sha256': evidence_digest(producer_inputs),
             'benchmarks': {name: file_info(benchmark_root / name) for name in BENCHMARK_INPUTS},
+            'ci_helpers': {'cache_snapshot.py': file_info(benchmark_root.parent / 'ci/cache_snapshot.py')},
             'frozen_lock': file_info(repo / 'ci/frozen-source-pair.json')}
 
 
@@ -462,7 +467,7 @@ def runtime_identity():
     return {'python': sys.version, 'sqlite_source_id': engine}
 
 
-def input_context(args, baseline_producer=None):
+def input_context(args, baseline_producer=None, *, include_baseline=True):
     frozen = verified_sources(args.source, args.frozen_lock)
     require(frozen['files']['JMdict_NG.gz']['sha256'] == SOURCE_SHA
             and frozen['files']['JMdict_e_NG_examp.gz']['sha256'] == EXAMPLES_SHA,
@@ -470,11 +475,63 @@ def input_context(args, baseline_producer=None):
     require(file_info(args.tomoshi)['sha256'] == TOMOSHI_SHA, 'unexpected frozen Tomoshi source')
     require(file_info(args.frozen_lock) == file_info(args.candidate / 'ci/frozen-source-pair.json'),
             'source lock differs from candidate checkout')
-    return {'execution_id': args.execution_id, 'candidate_producer': args.candidate_producer,
-            'baseline_producer': baseline_producer or args.baseline_producer,
-            'baseline_commit': BASELINE, 'created': frozen['created'], 'sources': frozen['files'],
-            'tomoshi_sha256': TOMOSHI_SHA, 'code': code_identity(args.candidate),
-            'runtime': runtime_identity(), 'audit_workers': args.audit_workers}
+    context = {'execution_id': args.execution_id, 'candidate_producer': args.candidate_producer,
+               'baseline_commit': BASELINE, 'created': frozen['created'], 'sources': frozen['files'],
+               'tomoshi_sha256': TOMOSHI_SHA, 'code': code_identity(args.candidate),
+               'runtime': runtime_identity(), 'audit_workers': args.audit_workers}
+    if include_baseline:
+        context['baseline_producer'] = baseline_producer or args.baseline_producer
+    return context
+
+
+def validate_context(args, context, *, verify_inputs, include_baseline=True):
+    fields = {'execution_id', 'candidate_producer', 'baseline_commit', 'created', 'sources',
+              'tomoshi_sha256', 'code', 'runtime', 'audit_workers'}
+    if include_baseline:
+        fields.add('baseline_producer')
+    require(isinstance(context, dict) and set(context) == fields, 'unknown execution context fields')
+    require(context['baseline_commit'] == BASELINE and context['tomoshi_sha256'] == TOMOSHI_SHA,
+            'fixed historical baseline or Chinese source changed')
+    lock = frozen_validation.load_lock(args.candidate / 'ci/frozen-source-pair.json', 'source-pair')
+    require(context['created'] == lock['created'] and exact(context['sources'], lock['files'])
+            and context['sources']['JMdict_NG.gz']['sha256'] == SOURCE_SHA
+            and context['sources']['JMdict_e_NG_examp.gz']['sha256'] == EXAMPLES_SHA,
+            'reference frozen source binding changed')
+    require(isinstance(context['runtime'], dict)
+            and set(context['runtime']) == {'python', 'sqlite_source_id'}
+            and all(isinstance(value, str) and value for value in context['runtime'].values()),
+            'invalid reference runtime identity')
+    for key in ('candidate_producer', 'baseline_producer') if include_baseline else ('candidate_producer',):
+        require(isinstance(context[key], str) and re.fullmatch('[a-f0-9]{64}', context[key]),
+                'invalid reference producer identity')
+        requested = getattr(args, key, None)
+        require(requested is None or requested == context[key], 'requested producer differs from reference')
+    require(context['execution_id'] == args.execution_id, 'reference belongs to another execution')
+    require(exact(context['code'], code_identity(args.candidate)), 'reference code/producer inputs differ from checkout')
+    require(type(context['audit_workers']) is int and context['audit_workers'] == args.audit_workers,
+            'audit worker configuration changed')
+    if verify_inputs:
+        expected = input_context(args, context.get('baseline_producer'), include_baseline=include_baseline)
+        require(exact(context, expected), 'branch source/runtime/producer identity differs')
+
+
+def snapshot_tools():
+    # Import only in the coordinator. --single must not preload the candidate's
+    # scripts package before selecting the historical baseline producer.
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    from ci import cache_snapshot
+    return cache_snapshot
+
+
+def read_stage(path, expected_sha, kind, names, extra_fields=()):
+    result = read_record(path, expected_sha)
+    require(isinstance(result, dict)
+            and set(result) == {'schema', 'kind', 'context', 'runs', *extra_fields}
+            and type(result['schema']) is int and result['schema'] == STAGE_SCHEMA
+            and result['kind'] == kind, 'invalid stage schema: ' + kind)
+    require(isinstance(result['runs'], dict) and set(result['runs']) == set(names),
+            'incomplete or duplicate stage scenarios: ' + kind)
+    return result
 
 
 def cache_inventory(root):
@@ -542,8 +599,10 @@ def no_evidence_timings(value):
             no_evidence_timings(child)
 
 
-def verify_result(name, result, candidate, context):
+def verify_result(name, result, candidate, context, *, compare_candidate=True):
     require(isinstance(result, dict), 'missing build result: ' + name)
+    require(compare_candidate or (name == 'db-seed' and candidate is None),
+            'only the pending DB seed may await a cold comparison')
     evidence = result['evidence']
     no_evidence_timings(evidence)
     require(result['sqlite_source_id'] == context['runtime']['sqlite_source_id'], 'SQLite runtime changed: ' + name)
@@ -578,7 +637,8 @@ def verify_result(name, result, candidate, context):
                'files': len(files), 'bytes': sum(proof['bytes'] for proof in files.values())}
     require(exact(result['public_summary'], summary), 'build summary differs from complete evidence: ' + name)
     if name != 'baseline':
-        require(exact(evidence, candidate), 'complete candidate evidence differs: ' + name)
+        if compare_candidate:
+            require(candidate is not None and exact(evidence, candidate), 'complete candidate evidence differs: ' + name)
         require(all(key in evidence for key in ('paging_verification', 'japanese_verification',
                                                 'japanese_learning_verification', 'pitch_accent_verification')),
                 'complete optional-layer proofs required: ' + name)
@@ -636,11 +696,20 @@ def db_builds(args, layers, candidate, context, names):
     return records
 
 
-def json_builds(args, layers, candidate, context):
-    cores = (args.work / 'export-core').resolve()
-    require(not cores.exists() and not cores.is_symlink(), 'JSON seed must start with an empty export cache')
-    records, key = {}, None
-    for name in BRANCH_SCENARIOS['json-cache']:
+def json_builds(args, layers, candidate, context, names=JSON_SCENARIOS, *, cores=None, expected_key=None):
+    names = tuple(names)
+    require(names in (JSON_SCENARIOS, BRANCH_SCENARIOS['json-seed'],
+                      BRANCH_SCENARIOS['json-warm'], BRANCH_SCENARIOS['json-recovery']),
+            'invalid JSON cache scenario order')
+    cores = Path(cores) if cores is not None else (args.work / 'export-core').resolve()
+    if names[0] == 'json-seed':
+        require(expected_key is None and not cores.exists() and not cores.is_symlink(),
+                'JSON seed must start with an empty export cache')
+    else:
+        require(isinstance(expected_key, str) and re.fullmatch('[a-f0-9]{64}', expected_key)
+                and cores.is_dir() and not cores.is_symlink(), 'verified JSON seed copy required')
+    records, key = {}, expected_key
+    for name in names:
         if name in ('json-missing', 'json-corrupt'):
             choices = sorted((cores / key / 'entries').glob('*.json'))
             require(choices and choices[0].is_file() and not choices[0].is_symlink(), 'missing regular JSON fault-injection target')
@@ -663,67 +732,146 @@ def json_builds(args, layers, candidate, context):
 
 def load_reference(args, *, verify_inputs):
     reference = read_record(args.state_dir / 'reference.json', args.state_sha256)
-    require(set(reference) == {'schema', 'kind', 'context', 'runs', 'cache_files'}
-            and type(reference['schema']) is int and reference['schema'] == 1
+    require(isinstance(reference, dict)
+            and set(reference) == {'schema', 'kind', 'context', 'runs', 'cache_files', 'stage_inputs'}
+            and type(reference['schema']) is int and reference['schema'] == STAGE_SCHEMA
             and reference['kind'] == 'full-source-seed', 'invalid seed reference schema')
     context = reference['context']
-    require(set(context) == {'execution_id', 'candidate_producer', 'baseline_producer', 'baseline_commit',
-                            'created', 'sources', 'tomoshi_sha256', 'code', 'runtime', 'audit_workers'},
-            'unknown execution context fields')
-    require(context['baseline_commit'] == BASELINE and context['tomoshi_sha256'] == TOMOSHI_SHA,
-            'fixed historical baseline or Chinese source changed')
-    lock = frozen_validation.load_lock(args.candidate / 'ci/frozen-source-pair.json', 'source-pair')
-    require(context['created'] == lock['created'] and exact(context['sources'], lock['files'])
-            and context['sources']['JMdict_NG.gz']['sha256'] == SOURCE_SHA
-            and context['sources']['JMdict_e_NG_examp.gz']['sha256'] == EXAMPLES_SHA,
-            'reference frozen source binding changed')
-    require(set(context['runtime']) == {'python', 'sqlite_source_id'}
-            and all(isinstance(value, str) and value for value in context['runtime'].values()),
-            'invalid reference runtime identity')
-    for key in ('candidate_producer', 'baseline_producer'):
-        require(isinstance(context[key], str) and re.fullmatch('[a-f0-9]{64}', context[key]),
-                'invalid reference producer identity')
-        requested = getattr(args, key, None)
-        require(requested is None or requested == context[key], 'requested producer differs from reference')
-    require(context['execution_id'] == args.execution_id, 'reference belongs to another execution')
-    require(exact(context['code'], code_identity(args.candidate)), 'reference code/producer inputs differ from checkout')
-    require(context['audit_workers'] == args.audit_workers, 'audit worker configuration changed')
-    if verify_inputs:
-        require(exact(context, input_context(args, context['baseline_producer'])), 'branch source/runtime/producer identity differs')
-    require(set(reference['runs']) == set(SEED_SCENARIOS), 'seed must contain exactly baseline, cold and DB seed')
+    validate_context(args, context, verify_inputs=verify_inputs)
+    require(isinstance(reference['stage_inputs'], dict)
+            and set(reference['stage_inputs']) == {'cold', 'db-seed'}
+            and all(isinstance(value, str) and re.fullmatch('[a-f0-9]{64}', value)
+                    for value in reference['stage_inputs'].values()), 'invalid seed input digest binding')
+    require(isinstance(reference['runs'], dict) and set(reference['runs']) == set(SEED_SCENARIOS),
+            'seed must contain exactly baseline, cold and DB seed')
     verify_cache_description(reference['cache_files'])
     candidate, _ = verify_pair(reference['runs'], context)
     verify_result('db-seed', reference['runs']['db-seed'], candidate, context)
     return reference
 
 
-def stage_seed(args):
-    require(not args.state_dir.exists() and not args.state_dir.is_symlink(), 'seed state directory must be new')
-    args.state_dir.mkdir(parents=True)
+def stage_cold(args):
     context = input_context(args)
     records = paired_builds(args, context)
+    result = {'schema': STAGE_SCHEMA, 'kind': 'cold-pair', 'context': context, 'runs': records}
+    write_record(args.output, result)
+    print(json.dumps({'stage': 'cold', 'scenarios': list(records), 'result': file_info(args.output)}), flush=True)
+
+
+def stage_db_seed(args):
+    require(not args.state_dir.exists() and not args.state_dir.is_symlink(), 'seed state directory must be new')
+    args.state_dir.mkdir(parents=True)
+    context = input_context(args, include_baseline=False)
     layers = (args.state_dir / 'layers').resolve()
-    records.update(db_builds(args, layers, records['candidate']['evidence'], context, ('db-seed',)))
-    reference = {'schema': 1, 'kind': 'full-source-seed', 'context': context,
-                 'runs': records, 'cache_files': cache_inventory(layers)}
+    result = run_build(args, 'db-seed', args.candidate, args.candidate_producer, layers=layers)
+    # A fresh DB seed has no authoritative cold proof yet. Validate its actual
+    # audit/result structure here; only stage_seed may declare equivalence.
+    verify_result('db-seed', result, None, context, compare_candidate=False)
+    pending = {'schema': STAGE_SCHEMA, 'kind': 'db-seed-pending', 'context': context,
+               'runs': {'db-seed': result}, 'cache_files': cache_inventory(layers)}
+    verify_cache_description(pending['cache_files'])
+    write_record(args.output, pending)
+    print(json.dumps({'stage': 'db-seed', 'comparison': 'pending-cold-reference',
+                      'result': file_info(args.output)}), flush=True)
+
+
+def stage_seed(args):
+    require(not args.state_dir.exists() and not args.state_dir.is_symlink(), 'seed reference directory must be new')
+    cold = read_stage(args.cold_result, args.cold_result_sha256, 'cold-pair', COLD_SCENARIOS)
+    pending = read_stage(args.db_seed_result, args.db_seed_result_sha256, 'db-seed-pending',
+                         ('db-seed',), ('cache_files',))
+    validate_context(args, cold['context'], verify_inputs=False)
+    validate_context(args, pending['context'], verify_inputs=False, include_baseline=False)
+    candidate_context = {key: value for key, value in cold['context'].items() if key != 'baseline_producer'}
+    require(exact(pending['context'], candidate_context),
+            'DB seed belongs to another execution, producer, source, code or runtime')
+    candidate, _ = verify_pair(cold['runs'], cold['context'])
+    verify_result('db-seed', pending['runs']['db-seed'], candidate, cold['context'])
+    verify_cache_description(pending['cache_files'])
+    records = {**cold['runs'], **pending['runs']}
+    reference = {'schema': STAGE_SCHEMA, 'kind': 'full-source-seed', 'context': cold['context'],
+                 'runs': records, 'cache_files': pending['cache_files'],
+                 'stage_inputs': {'cold': args.cold_result_sha256, 'db-seed': args.db_seed_result_sha256}}
     write_record(args.state_dir / 'reference.json', reference)
     print(json.dumps({'stage': 'seed', 'scenarios': list(records),
                       'reference': file_info(args.state_dir / 'reference.json')}), flush=True)
 
 
-def stage_branch(args):
-    reference = load_reference(args, verify_inputs=True)
+def branch_layers(args, reference):
     layers = (args.work / 'layers').resolve()
-    clone_cache(args.state_dir / 'layers', layers, reference['cache_files'])
+    clone_cache(args.db_state_dir / 'layers', layers, reference['cache_files'])
+    return layers
+
+
+def stage_db_cache(args):
+    reference = load_reference(args, verify_inputs=True)
+    layers = branch_layers(args, reference)
     candidate, context = reference['runs']['candidate']['evidence'], reference['context']
-    if args.stage == 'db-cache':
-        records = db_builds(args, layers, candidate, context, BRANCH_SCENARIOS[args.stage])
-        cache_bytes = {kind: sum(path.stat().st_size for path in (layers / kind).rglob('*') if path.is_file())
-                       for kind in ('master', 'examples', 'chinese')}
-    else:
-        records, cache_bytes = json_builds(args, layers, candidate, context)
-    result = {'schema': 1, 'kind': args.stage, 'context': context, 'reference_sha256': args.state_sha256,
+    records = db_builds(args, layers, candidate, context, BRANCH_SCENARIOS['db-cache'])
+    cache_bytes = {kind: sum(path.stat().st_size for path in (layers / kind).rglob('*') if path.is_file())
+                   for kind in ('master', 'examples', 'chinese')}
+    result = {'schema': STAGE_SCHEMA, 'kind': 'db-cache', 'context': context, 'reference_sha256': args.state_sha256,
               'runs': records, 'cache_bytes': cache_bytes}
+    write_record(args.output, result)
+    print(json.dumps({'stage': 'db-cache', 'scenarios': list(records), 'result': file_info(args.output)}), flush=True)
+
+
+def stage_json_seed(args):
+    require(not args.json_state_dir.exists() and not args.json_state_dir.is_symlink(),
+            'JSON seed snapshot directory must be new')
+    reference = load_reference(args, verify_inputs=True)
+    layers = branch_layers(args, reference)
+    candidate, context = reference['runs']['candidate']['evidence'], reference['context']
+    args.json_state_dir.mkdir(parents=True)
+    cores = args.json_state_dir / 'export-core'
+    records, cache_bytes = json_builds(args, layers, candidate, context, BRANCH_SCENARIOS['json-seed'], cores=cores)
+    key = records['json-seed']['export_cache_key']
+    snapshot = snapshot_tools().describe(cores, key, execution_id=args.execution_id,
+                                         seed_reference_sha256=args.state_sha256)
+    require(cache_bytes == sum(proof['bytes'] for proof in snapshot['files'].values()), 'JSON snapshot size differs')
+    snapshot_path = args.json_state_dir / 'snapshot.json'
+    write_record(snapshot_path, snapshot)
+    result = {'schema': STAGE_SCHEMA, 'kind': 'json-seed', 'context': context,
+              'reference_sha256': args.state_sha256, 'runs': records, 'cache_bytes': cache_bytes,
+              'snapshot_sha256': file_info(snapshot_path)['sha256']}
+    write_record(args.output, result)
+    print(json.dumps({'stage': 'json-seed', 'scenarios': list(records), 'result': file_info(args.output),
+                      'snapshot': file_info(snapshot_path)}), flush=True)
+
+
+def load_json_seed(args, reference):
+    seed = read_stage(args.json_seed_result, args.json_seed_result_sha256, 'json-seed', ('json-seed',),
+                      ('reference_sha256', 'cache_bytes', 'snapshot_sha256'))
+    require(seed['reference_sha256'] == args.state_sha256 and exact(seed['context'], reference['context']),
+            'JSON seed belongs to another execution, source, code or runtime')
+    require(seed['snapshot_sha256'] == args.json_snapshot_sha256, 'JSON snapshot digest differs from seed binding')
+    snapshot = read_record(args.json_snapshot, args.json_snapshot_sha256)
+    snapshot_tools().validate_description(snapshot, execution_id=args.execution_id,
+                                          seed_reference_sha256=args.state_sha256)
+    require(type(seed['cache_bytes']) is int and seed['cache_bytes'] > 0
+            and seed['cache_bytes'] == sum(proof['bytes'] for proof in snapshot['files'].values()),
+            'JSON snapshot measured size differs')
+    require(snapshot['core']['summary']['entries'] == ENTRIES
+            and snapshot['key'] == seed['runs']['json-seed']['export_cache_key'],
+            'JSON snapshot identity or full-source scope differs')
+    verify_result('json-seed', seed['runs']['json-seed'], reference['runs']['candidate']['evidence'], reference['context'])
+    return seed, snapshot
+
+
+def stage_json_branch(args):
+    reference = load_reference(args, verify_inputs=True)
+    seed, snapshot = load_json_seed(args, reference)
+    layers = branch_layers(args, reference)
+    cores = args.work / 'export-core'
+    snapshot_tools().clone(args.json_state_dir / 'export-core', cores, snapshot,
+                           execution_id=args.execution_id, seed_reference_sha256=args.state_sha256)
+    candidate, context = reference['runs']['candidate']['evidence'], reference['context']
+    records, cache_bytes = json_builds(args, layers, candidate, context, BRANCH_SCENARIOS[args.stage],
+                                      cores=cores, expected_key=snapshot['key'])
+    require(cache_bytes == seed['cache_bytes'], 'recovered JSON cache size differs from seed')
+    result = {'schema': STAGE_SCHEMA, 'kind': args.stage, 'context': context,
+              'reference_sha256': args.state_sha256, 'runs': records, 'cache_bytes': cache_bytes,
+              'json_seed_sha256': args.json_seed_result_sha256, 'snapshot_sha256': args.json_snapshot_sha256}
     write_record(args.output, result)
     print(json.dumps({'stage': args.stage, 'scenarios': list(records), 'result': file_info(args.output)}), flush=True)
 
@@ -733,7 +881,7 @@ def complete_report(args, context, records, *, distributed, layer_bytes, export_
     candidate, comparison_scope = verify_pair(records, context)
     for name in SCENARIOS[2:]:
         verify_result(name, records[name], candidate, context)
-    require(len({records[name]['export_cache_key'] for name in BRANCH_SCENARIOS['json-cache']}) == 1,
+    require(len({records[name]['export_cache_key'] for name in JSON_SCENARIOS}) == 1,
             'JSON cache identity differs across scenarios')
     require(isinstance(layer_bytes, dict) and set(layer_bytes) == {'master', 'examples', 'chinese'}
             and all(type(value) is int and value > 0 for value in layer_bytes.values())
@@ -760,7 +908,7 @@ def complete_report(args, context, records, *, distributed, layer_bytes, export_
         'layer_cache_bytes': layer_bytes,
         'export_cache_scenarios': {name.removeprefix('json-'): summaries[name] for name in SCENARIOS[5:]},
         'export_cache_expected_evidence_sha256': evidence_digest(candidate), 'export_cache_bytes': export_bytes,
-        'execution': {'id': context['execution_id'], 'topology': 'independent-cache-jobs' if distributed else 'same-runner-sequential',
+        'execution': {'id': context['execution_id'], 'topology': 'parallel-seed-json-branches' if distributed else 'same-runner-sequential',
                       'builds': 9, 'candidate_independent_audits': 8, 'audit_workers': context['audit_workers'],
                       'same_runner_cold_pair': True, 'cache_speedup_comparison': not distributed,
                       'stage_inputs': stage_inputs or {}},
@@ -770,7 +918,7 @@ def complete_report(args, context, records, *, distributed, layer_bytes, export_
         report[key] = candidate.get(key)
     report['layer_cache_scope'] = ('isolated verified DB snapshots in separate jobs; correctness observations only; no cross-runner speedup percentage'
                                    if distributed else 'local content-addressed layers on same runner; includes hashing and SQLite checks; excludes Actions remote cache upload/download; fresh public export every scenario')
-    report['export_cache_scope'] = ('one isolated JSON cache chain using an independently copied verified DB seed; complete dynamic output, seal, audits and missing/corrupt recovery rerun; no cross-runner speedup percentage'
+    report['export_cache_scope'] = ('one fully audited JSON seed, then independent verified copies for warm and sequential missing/corrupt recovery; complete dynamic output, seal and audits rerun; no cross-runner speedup percentage'
                                     if distributed else 'same verified warm database layers; stable JSON restore uses checked copies; dynamic Chinese output and full seal rerun; cold seed includes verified cache saving; missing and corrupt core files rebuild independently; Actions upload/download excluded')
     if not distributed:
         cold = after['cold_build_total']
@@ -794,20 +942,33 @@ def complete_report(args, context, records, *, distributed, layer_bytes, export_
 def stage_assemble(args):
     reference = load_reference(args, verify_inputs=False)
     records = dict(reference['runs'])
-    inputs = {'seed': args.state_sha256}
-    sizes = {}
+    inputs = {**reference['stage_inputs'], 'seed': args.state_sha256,
+              'json-seed': args.json_seed_result_sha256, 'json-snapshot': args.json_snapshot_sha256}
+    seed, _ = load_json_seed(args, reference)
+    require(not records.keys() & seed['runs'].keys(), 'duplicate assembled JSON seed scenario')
+    records.update(seed['runs'])
+    layer_bytes = None
     for stage, path, wanted in (('db-cache', args.db_result, args.db_result_sha256),
-                                ('json-cache', args.json_result, args.json_result_sha256)):
-        branch = read_record(path, wanted)
-        require(set(branch) == {'schema', 'kind', 'context', 'reference_sha256', 'runs', 'cache_bytes'}
-                and type(branch['schema']) is int and branch['schema'] == 1 and branch['kind'] == stage,
-                'invalid cache branch schema: ' + stage)
+                                ('json-warm', args.json_warm_result, args.json_warm_result_sha256),
+                                ('json-recovery', args.json_recovery_result, args.json_recovery_result_sha256)):
+        extras = {'reference_sha256', 'cache_bytes'}
+        if stage != 'db-cache':
+            extras.update(('json_seed_sha256', 'snapshot_sha256'))
+        branch = read_stage(path, wanted, stage, BRANCH_SCENARIOS[stage], extras)
         require(branch['reference_sha256'] == args.state_sha256 and exact(branch['context'], reference['context']),
                 'cache branch belongs to another execution, source, code or runtime')
-        require(set(branch['runs']) == set(BRANCH_SCENARIOS[stage]), 'incomplete or duplicate cache branch scenarios: ' + stage)
-        records.update(branch['runs']); inputs[stage] = wanted; sizes[stage] = branch['cache_bytes']
+        if stage == 'db-cache':
+            layer_bytes = branch['cache_bytes']
+        else:
+            require(branch['json_seed_sha256'] == args.json_seed_result_sha256
+                    and branch['snapshot_sha256'] == args.json_snapshot_sha256,
+                    'JSON branch is not bound to the same sealed JSON seed')
+            require(type(branch['cache_bytes']) is int and branch['cache_bytes'] == seed['cache_bytes'],
+                    'JSON branch cache size differs from seed')
+        require(not records.keys() & branch['runs'].keys(), 'duplicate assembled build scenario')
+        records.update(branch['runs']); inputs[stage] = wanted
     return complete_report(args, reference['context'], records, distributed=True,
-                           layer_bytes=sizes['db-cache'], export_bytes=sizes['json-cache'], stage_inputs=inputs)
+                           layer_bytes=layer_bytes, export_bytes=seed['cache_bytes'], stage_inputs=inputs)
 
 
 def run_all(args):
@@ -837,25 +998,36 @@ def main():
         print('Completed',root,json.dumps(r['phase_seconds']),flush=True)
         return
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument('--stage', choices=('all','seed','db-cache','json-cache','assemble'), default='all',
-                   help='all retains the original nine-build CLI; seed + two cache jobs + assemble supports isolated runners')
+    p.add_argument('--stage', choices=('all','cold','db-seed','seed','db-cache','json-seed',
+                                      'json-warm','json-recovery','assemble'), default='all',
+                   help='all retains nine sequential builds; isolated cold/DB seed join before cache branches')
     for name in ('baseline','candidate','source','tomoshi','work','output','retain-candidate','frozen-lock',
-                 'japanese-sources','state-dir','db-result','json-result'):
+                 'japanese-sources','state-dir','db-state-dir','json-state-dir','cold-result','db-seed-result',
+                 'db-result','json-seed-result','json-snapshot','json-warm-result','json-recovery-result'):
         p.add_argument('--'+name,type=Path)
     for name in ('candidate-producer','baseline-producer','execution-id','state-sha256',
-                 'db-result-sha256','json-result-sha256'):
+                 'cold-result-sha256','db-seed-result-sha256','db-result-sha256','json-seed-result-sha256',
+                 'json-snapshot-sha256','json-warm-result-sha256','json-recovery-result-sha256'):
         p.add_argument('--'+name)
     p.add_argument('--audit-workers',type=int,choices=(1,2),default=2,
                    help='read-only optional-layer audit processes, independently rerun for every candidate')
     a=p.parse_args()
     required=['candidate']
     if a.stage!='seed':required.append('output')
-    if a.stage!='assemble':
+    builds=a.stage not in ('seed','assemble')
+    if builds:
         required+=['source','tomoshi','work','candidate_producer','frozen_lock','japanese_sources']
-    if a.stage in ('all','seed'):required+=['baseline','baseline_producer']
-    if a.stage!='all':required+=['execution_id','state_dir']
-    if a.stage in ('db-cache','json-cache','assemble'):required+=['state_sha256']
-    if a.stage=='assemble':required+=['db_result','db_result_sha256','json_result','json_result_sha256']
+    if a.stage in ('all','cold'):required+=['baseline','baseline_producer']
+    if a.stage!='all':required+=['execution_id']
+    if a.stage not in ('all','cold'):required+=['state_dir']
+    if a.stage=='seed':required+=['cold_result','cold_result_sha256','db_seed_result','db_seed_result_sha256']
+    if a.stage in BRANCH_SCENARIOS:required+=['state_sha256','db_state_dir']
+    if a.stage in ('json-seed','json-warm','json-recovery'):required+=['json_state_dir']
+    if a.stage in ('json-warm','json-recovery','assemble'):
+        required+=['json_seed_result','json_seed_result_sha256','json_snapshot','json_snapshot_sha256']
+    if a.stage=='assemble':
+        required+=['state_sha256','db_result','db_result_sha256','json_warm_result','json_warm_result_sha256',
+                   'json_recovery_result','json_recovery_result_sha256']
     missing=[name.replace('_','-') for name in required if getattr(a,name) is None]
     if missing:p.error('required for '+a.stage+': '+', '.join('--'+name for name in missing))
     if a.execution_id is None:a.execution_id='local-'+uuid.uuid4().hex
@@ -863,22 +1035,35 @@ def main():
     for name in ('candidate_producer','baseline_producer'):
         value=getattr(a,name)
         if value is not None:require(re.fullmatch('[a-f0-9]{64}',value), 'invalid '+name)
-    for name in ('baseline','candidate','source','tomoshi','work','output','retain_candidate','frozen_lock',
-                 'japanese_sources','state_dir','db_result','json_result'):
+    for name in ('state_sha256','cold_result_sha256','db_seed_result_sha256','db_result_sha256',
+                 'json_seed_result_sha256','json_snapshot_sha256','json_warm_result_sha256','json_recovery_result_sha256'):
         value=getattr(a,name)
-        if value is not None:setattr(a,name,value.resolve())
+        if value is not None:require(re.fullmatch('[a-f0-9]{64}',value), 'invalid '+name)
+    for name in ('baseline','candidate','source','tomoshi','work','output','retain_candidate','frozen_lock',
+                 'japanese_sources','state_dir','db_state_dir','json_state_dir','cold_result','db_seed_result',
+                 'db_result','json_seed_result','json_snapshot','json_warm_result','json_recovery_result'):
+        value=getattr(a,name)
+        if value is not None:
+            require(not value.is_symlink(), 'stage path must not be a symlink: '+name)
+            setattr(a,name,value.resolve())
     if a.output is not None:
         require(not a.output.exists() and not a.output.is_symlink(), 'output already exists')
         if a.stage=='seed':require(a.output==a.state_dir/'reference.json', 'seed output is state-dir/reference.json')
-    if a.stage!='assemble':
+    if builds:
         require(not a.work.is_symlink(), 'work directory must not be a symlink')
         a.work.mkdir(parents=True,exist_ok=True)
-        if a.state_dir is not None:
-            require(not a.work.is_relative_to(a.state_dir) and not a.state_dir.is_relative_to(a.work),
-                    'work and shared reference directories must not overlap')
+        for name in ('state_dir','db_state_dir','json_state_dir'):
+            folder=getattr(a,name)
+            if folder is not None:
+                require(not a.work.is_relative_to(folder) and not folder.is_relative_to(a.work),
+                        'work and shared state directories must not overlap')
     if a.stage=='all':return run_all(a)
+    if a.stage=='cold':return stage_cold(a)
+    if a.stage=='db-seed':return stage_db_seed(a)
     if a.stage=='seed':return stage_seed(a)
+    if a.stage=='db-cache':return stage_db_cache(a)
+    if a.stage=='json-seed':return stage_json_seed(a)
     if a.stage=='assemble':return stage_assemble(a)
-    return stage_branch(a)
+    return stage_json_branch(a)
 
 if __name__=='__main__':main()

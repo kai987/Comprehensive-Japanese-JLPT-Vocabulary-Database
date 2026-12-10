@@ -147,6 +147,18 @@ class FrozenArtifactsTests(unittest.TestCase):
         self.assertIn('No cross-runner cache speedup percentages', summary)
         self.assertIn('can overlap within an audit group', summary)
 
+    def test_dag_summary_keeps_recovery_order_and_quality_cost_distinct(self):
+        report = {'equivalent': True, 'execution': {'topology': 'parallel-seed-json-branches'}}
+        summary = render(report)
+        self.assertIn('cold builds ran sequentially on the same runner', summary)
+        self.assertIn('DB seed ran on a separate runner', summary)
+        self.assertIn('joined with the cold candidate before cache consumers', summary)
+        self.assertIn('sequential missing → corrupt recovery branch', summary)
+        self.assertIn('two consecutive repairs on the same writable cache', summary)
+        self.assertIn('mandatory final gates', summary)
+        self.assertIn('outside these nine build measurements', summary)
+        self.assertIn('cumulative work across jobs, not workflow elapsed time', summary)
+
 
 if __name__ == '__main__':
     unittest.main()

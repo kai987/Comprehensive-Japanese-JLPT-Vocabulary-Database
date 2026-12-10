@@ -157,11 +157,13 @@ class CatalogReuseTests(unittest.TestCase):
 
     def test_every_full_source_gate_must_succeed_in_this_attempt(self):
         for name in reuse.FULL_SOURCE_JOBS:
-            for change in ('skipped', 'failure', 'duplicate', 'wrong-run'):
+            for change in ('skipped', 'failure', 'cancelled', 'missing', 'duplicate', 'wrong-run'):
                 jobs = copy.deepcopy(self.jobs)
                 job = next(row for row in jobs['jobs'] if row['name'] == name)
                 if change == 'duplicate':
                     jobs['jobs'].append(copy.deepcopy(job)); jobs['total_count'] += 1
+                elif change == 'missing':
+                    jobs['jobs'].remove(job); jobs['total_count'] -= 1
                 elif change == 'wrong-run':
                     job['run_id'] = 999
                 else:
@@ -170,6 +172,15 @@ class CatalogReuseTests(unittest.TestCase):
                     self.restore(jobs=jobs)
         with self.assertRaisesRegex(ValueError, 'incomplete'):
             self.restore(jobs={**self.jobs, 'total_count': 100})
+
+    def test_previous_full_graph_cannot_promote_without_new_quality_and_cache_gates(self):
+        previous = ('route', 'seed', 'cache (db-cache)', 'cache (json-cache)',
+                    'assemble', 'browser', 'full-source')
+        jobs = {'total_count': len(previous), 'jobs': [
+            {'name': name, 'run_id': self.run['id'], 'status': 'completed', 'conclusion': 'success'}
+            for name in previous]}
+        with self.assertRaisesRegex(ValueError, 'full-source gate'):
+            self.restore(jobs=jobs)
 
     def test_api_tested_commit_tree_and_merge_parents_are_required(self):
         for change in ({'sha': '5' * 40}, {'tree': {'sha': '5' * 40}},

@@ -60,10 +60,13 @@ class ImpactTests(unittest.TestCase):
 
 
 class GateTests(unittest.TestCase):
+    # These are the actual aggregate job IDs passed by Actions' toJSON(needs).
+    full_jobs = {'route', 'cold', 'db-seed', 'seed', 'quality', 'db-cache',
+                 'json-seed', 'json-cache', 'assemble', 'browser'}
+
     def test_missing_or_malformed_workflow_decision_never_becomes_false(self):
-        needs = {key: {'result': value} for key, value in {
-            'route': 'success', 'seed': 'skipped', 'cache': 'skipped',
-            'assemble': 'skipped', 'browser': 'success'}.items()}
+        needs = {key: {'result': 'success' if key in ('route', 'browser') else 'skipped'}
+                 for key in self.full_jobs}
         for value in (None, '', False, 'False', 'unexpected'):
             needs['route']['outputs'] = {'scope': 'ui', 'full': value}
             with self.subTest(value=value):
@@ -73,11 +76,11 @@ class GateTests(unittest.TestCase):
         self.assertTrue(workflow_gate(needs)['passed'])
 
     def test_only_expected_successful_jobs_pass(self):
-        all_jobs = dict.fromkeys(('route', 'seed', 'cache', 'assemble', 'browser'), 'success')
+        all_jobs = dict.fromkeys(self.full_jobs, 'success')
         self.assertTrue(gate('full', True, all_jobs)['passed'])
         self.assertTrue(gate('ui', True, all_jobs)['passed'])  # verified catalog miss
-        ui = {**dict.fromkeys(('seed', 'cache', 'assemble'), 'skipped'),
-              'route': 'success', 'browser': 'success'}
+        ui = {name: 'success' if name in ('route', 'browser') else 'skipped'
+              for name in self.full_jobs}
         self.assertTrue(gate('ui', False, ui)['passed'])
         docs = {**ui, 'browser': 'skipped'}
         self.assertTrue(gate('none', False, docs)['passed'])
@@ -88,14 +91,30 @@ class GateTests(unittest.TestCase):
                         gate('full', True, {**all_jobs, name: result})
 
     def test_missing_route_wrong_scope_and_missing_jobs_fail(self):
-        jobs = dict.fromkeys(('route', 'seed', 'cache', 'assemble', 'browser'), 'success')
+        jobs = dict.fromkeys(self.full_jobs, 'success')
         for scope, full, results in (
                 ('', True, jobs), ('full', False, jobs), ('none', True, jobs),
-                ('full', True, {k: v for k, v in jobs.items() if k != 'cache'}),
+                ('full', True, {k: v for k, v in jobs.items() if k != 'quality'}),
                 ('full', True, {**jobs, 'extra': 'success'})):
             with self.subTest(scope=scope, full=full, results=results):
                 with self.assertRaises(ValueError):
                     gate(scope, full, results)
+
+    def test_parallel_quality_and_json_recovery_are_still_mandatory(self):
+        needs = {key: {'result': 'success'} for key in self.full_jobs}
+        needs['route']['outputs'] = {'scope': 'full', 'full': 'true'}
+        for name in ('quality', 'db-seed', 'seed', 'json-seed', 'json-cache'):
+            with self.subTest(name=name):
+                needs[name]['result'] = 'failure'
+                with self.assertRaisesRegex(ValueError, name):
+                    workflow_gate(needs)
+                needs[name]['result'] = 'success'
+        self.assertTrue(workflow_gate(needs)['passed'])
+
+    def test_old_job_set_cannot_accidentally_omit_the_new_gates(self):
+        old_jobs = dict.fromkeys(('route', 'seed', 'cache', 'assemble', 'browser'), 'success')
+        with self.assertRaisesRegex(ValueError, 'job set'):
+            gate('full', True, old_jobs)
 
 
 if __name__ == '__main__':
