@@ -1,0 +1,140 @@
+{
+  "schema": 1,
+  "status": "PASS",
+  "merge_sha": "e0d8fa475561352f4d40adbc4244c3a1407e99ae",
+  "expected_catalog_version": "f48927e913e1f8181703",
+  "pages": {
+    "run_id": 48542684299,
+    "head_sha": "e0d8fa475561352f4d40adbc4244c3a1407e99ae",
+    "url": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/48542684299",
+    "status": "completed",
+    "conclusion": "success",
+    "started_at": "2026-12-10T12:09:41Z",
+    "last_job_completed_at": "2026-12-10T12:14:29Z",
+    "elapsed_seconds": 288,
+    "jobs": [
+      {
+        "id": 149138607564,
+        "name": "frontend",
+        "conclusion": "success",
+        "started_at": "2026-12-10T12:09:44Z",
+        "completed_at": "2026-12-10T12:10:04Z",
+        "seconds": 20
+      },
+      {
+        "id": 149138608142,
+        "name": "catalog",
+        "conclusion": "success",
+        "started_at": "2026-12-10T12:09:44Z",
+        "completed_at": "2026-12-10T12:10:00Z",
+        "seconds": 16
+      },
+      {
+        "id": 149138610410,
+        "name": "validate",
+        "conclusion": "skipped",
+        "started_at": "2026-12-10T12:09:42Z",
+        "completed_at": "2026-12-10T12:09:42Z",
+        "seconds": 0
+      },
+      {
+        "id": 149138830944,
+        "name": "deploy",
+        "conclusion": "success",
+        "started_at": "2026-12-10T12:10:08Z",
+        "completed_at": "2026-12-10T12:14:29Z",
+        "seconds": 261
+      }
+    ]
+  },
+  "catalog_reuse": {
+    "artifact_id": 16405340246,
+    "catalog_version": "f48927e913e1f8181703",
+    "reused": true,
+    "run_attempt": 1,
+    "run_id": 48538855217,
+    "source_created": "2026-12-07",
+    "source_snapshot": "18bcfffb78a3d3d00b2d54280aa9569bceb712dd251e4cf1b0214f03c392df66"
+  },
+  "catalog_job_seconds": 16,
+  "frontend_job_seconds": 20,
+  "validate_skip_reason": "PR-only job: if github.event_name == pull_request; merge push follows catalog/frontend/deploy route.",
+  "pages_deployment_log": {
+    "success_line": "2026-12-10T12:14:27.0454397Z Reported success!",
+    "site_url": "https://kai987.github.io/Comprehensive-Japanese-JLPT-Vocabulary-Database/",
+    "syncing_files_observations": 41,
+    "observation": "GitHub Pages remained in syncing_files during the deployment wait, then reported success."
+  },
+  "infrastructure": {
+    "run_id": 48542684303,
+    "head_sha": "e0d8fa475561352f4d40adbc4244c3a1407e99ae",
+    "url": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/48542684303",
+    "status": "completed",
+    "conclusion": "success",
+    "started_at": "2026-12-10T12:09:41Z",
+    "last_job_completed_at": "2026-12-10T12:10:59Z",
+    "elapsed_seconds": 78,
+    "jobs": [
+      {
+        "id": 149138606504,
+        "name": "tests (3.12)",
+        "conclusion": "success",
+        "started_at": "2026-12-10T12:09:44Z",
+        "completed_at": "2026-12-10T12:10:51Z",
+        "seconds": 67
+      },
+      {
+        "id": 149138606793,
+        "name": "tests (3.10)",
+        "conclusion": "success",
+        "started_at": "2026-12-10T12:09:44Z",
+        "completed_at": "2026-12-10T12:10:59Z",
+        "seconds": 75
+      }
+    ]
+  },
+  "python_tests": {
+    "3.12": {
+      "job_id": 149138606504,
+      "discovered": 505,
+      "passed": 503,
+      "skipped": 2,
+      "test_seconds": 56.972
+    },
+    "3.10": {
+      "job_id": 149138606793,
+      "discovered": 505,
+      "passed": 503,
+      "skipped": 2,
+      "test_seconds": 58.287
+    }
+  },
+  "conditional_skip_reason": "Two existing RealJapaneseSourceAcceptance tests require VOCAB_JA_SOURCE_DIR; full production run validates the real sources.",
+  "evidence_files": {
+    "run-48542684299-final.json": {
+      "bytes": 36622,
+      "sha256": "b3088c59e11e2dbe939818eaf397b0b05a7df0e155caf39c4cc1cb39e5160146"
+    },
+    "run-48542684303-final.json": {
+      "bytes": 24674,
+      "sha256": "95b6f060b7739bec338e52abaeb6d3718d16c02edcd33027afa0cd6115490464"
+    },
+    "job-149138608142.log": {
+      "bytes": 21208,
+      "sha256": "edb45fe08bbdf4b61a8ca7d4717e41b95bd38dee614c55a0b4b13d07698b8768"
+    },
+    "job-149138830944.log": {
+      "bytes": 273612,
+      "sha256": "2ba2d8fc250f5093f2927bb02ebfc858afb973a12e66f3045e8ab5f9a5ee4fec"
+    },
+    "job-149138606504.log": {
+      "bytes": 134174,
+      "sha256": "629bad3aa55c503f2535b5d9b1179ef707ecdd56c882aaf7345b8d1a08d6cc34"
+    },
+    "job-149138606793.log": {
+      "bytes": 107031,
+      "sha256": "3d0fda092b82d1689dcd7c33819c0d8afd565cb00d7b238cc4bb34397ec99578"
+    }
+  },
+  "scope": "Read-only GitHub run/job/log verification for the exact merge SHA. Live HTTP manifest confirmation is handled separately by root."
+}

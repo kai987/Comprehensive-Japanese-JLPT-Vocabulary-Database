@@ -53,3 +53,37 @@ VOCAB_JA_SOURCE_DIR=/path/to/verified-japanese-sources python -m unittest discov
 ```
 
 这两处 production 代码进入现有 producer 指纹，完整公开 catalog 的版本目录及构建身份会相应变化。局部 258 文件字节一致不等于旧、新 manifest 或 inventory 字节一致；最终版本与发布状态由完整 CI 和 Pages 验证。
+
+## Hosted CI 完整验收
+
+[PR #79](https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/pull/79) 的 head 为 `565c0598b79722aae8cf724d969d50f0b93d979f`，实际测试 merge 为 `230f1245a503e3686b1162c2ed5862fe8fca8d6b`。通过全部门禁后合并到 `e0d8fa475561352f4d40adbc4244c3a1407e99ae`，合并树与测试树均为 `ab6a3e9c79dd3b98a4dd173d1d662f47fc77378c`。
+
+- [完整构建运行 48538855217](https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/48538855217)：**12/12 jobs 成功**，完整执行九个构建场景和八次候选独立审计；质量、真实数据浏览器、证据汇合、发布资格门禁均成功。
+- [基础设施运行 48538855232](https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/48538855232)：Python 3.10 与 3.12 各发现 505 项，**503 项通过、2 项条件跳过**。两项是需要 `VOCAB_JA_SOURCE_DIR` 的既有真实来源测试；本机启用来源包时已全部运行通过，完整 CI 另执行真实来源独立审计。
+- 下载的 `production-build-comparison` ZIP 为 **16,760,391 bytes**，GitHub artifact ID 为 `16405345270`。重新计算 SHA-256 与 GitHub metadata 中的 `26fe4334905a424309119901e3f483fbc5738100ca73f9d6034879587bac8e06` 一致。
+- 复核脚本重新绑定 run、attempt、实际测试 merge、cold stage、checkout 输入与九份完整结果记录，并调用仓库现有的 `verify_pair()` 和 `verify_result()` 核对审计声明及缓存状态。八份候选完整证明相同；八份 Chromium／Node 报告和十三个明确的 `pageErrors` 数组核对通过。
+- 与 PR #78 的完整审计清单比较，**3,040 个公开正文文件、558,234,150 bytes 的文件集、大小和 SHA-256 全部相同**。此口径排除根 manifest 和 integrity inventory 自身；包含 manifest 为 3,041 个文件，包含 inventory 为 3,042 个。根 manifest 仅 `version` 从 `f7f875e940c47e04ed7e` 变为 `f48927e913e1f8181703`，数据库内容与日语来源证明相同。
+
+保存的证据：[验收 receipt](../validation/ci-source-parser-matching-20261210/hosted-acceptance.json)、[GitHub artifact metadata](../validation/ci-source-parser-matching-20261210/hosted-artifact.json)、[复核脚本](../validation/ci-source-parser-matching-20261210/verify_hosted_report.py)、[逐 job/step 的耗时与等待分解](../validation/ci-source-parser-matching-20261210/hosted-timing.json)。复核脚本检查下载报告和独立审计清单；没有再次下载全部 catalog 正文或大型缓存状态包，也没有重跑来源审计或浏览器。四项质量检查的成功由对应 GitHub job 记录确认，receipt 的范围说明保留了这些边界。
+
+### 实际总耗时与局部收益分别记录
+
+| 口径 | PR #78 | PR #79 | 差值 |
+| --- | ---: | ---: | ---: |
+| 触发至最后 job 结束 | 19 分 30 秒 | **21 分 34 秒** | +124 秒 |
+| 关键依赖路径上的 job 执行 | 951 秒 | 1,047 秒 | +96 秒 |
+| 依赖就绪至调度开始的等待 | 219 秒 | 247 秒 | +28 秒 |
+
+关键路径均为 `route → db-seed → json-seed → json-recovery → assemble → full-source`。本次 JSON seed 在依赖就绪后等待 234 秒；恢复 job 执行 460 秒。等待由公开时间戳计算，包含调度开销，不能直接等同于 GitHub 内部 runner 队列测量；job 执行包括安装和产物传输。
+
+**这次 hosted 运行没有体现整条 CI 提速。** 增加的 124 秒中，96 秒来自关键路径 job 执行，28 秒来自等待，不能把差额全部归因于排队。每版只观测一次、runner 条件不同，这些总时长不足以建立代码改动的因果结论。5.13% 的收益仅由前述同机、交替顺序、输出完全一致的日语层测量支持。
+
+当前关键路径上耗时最大的 job 仍是连续 JSON 恢复，执行 460 秒。其中 missing/corrupt 的独立日语审计各约 59.7 秒；两次审计中的来源加载各约 17.3 秒、core reconstruction 各约 16.7 秒、结构验证各约 11.5 秒。这些是已经包含在审计和 job 总耗时中的分阶段观察值，不可再累加到总时长。后续应优先测量这些步骤内部的重复工作，继续保持九个构建场景与独立审计的覆盖范围。
+
+## 合并后发布与线上核对
+
+[Pages 运行 48542684299](https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/48542684299) 对精确合并 SHA `e0d8fa475561352f4d40adbc4244c3a1407e99ae` 成功，2026-12-10 **21:14:29 日本时间**完成，总耗时 4 分 48 秒。目录准备 16 秒、前端准备 20 秒；目录日志确认复用完整验收运行 `48538855217`、attempt 1、artifact `16405340246`，版本为 `f48927e913e1f8181703`。后续主要等待 GitHub Pages 文件同步。[main 基础设施运行 48542684303](https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/48542684303) 也成功，耗时 78 秒，两个 Python 版本各 503 项通过、2 项既有条件跳过。
+
+[线上首页](https://kai987.github.io/Comprehensive-Japanese-JLPT-Vocabulary-Database/)与[线上 manifest](https://kai987.github.io/Comprehensive-Japanese-JLPT-Vocabulary-Database/data/manifest.json)均返回 HTTP 200。manifest 为 **2,416 bytes**，SHA-256 为 `fd3f497db158713593b5830dbe8f02d5918a8f20332c9e15a47c42481ecdc19c`，与完整验收清单的文件证明精确一致。全部实际发布字段与验收结果一致；报告对象额外的 `bytes` 是 `catalog_export.export()` 写出 manifest 后返回的总文件字节数统计，并非线上 manifest 字段，已按源码区分且核对总和。
+
+线上仍有 219,427 个主词条、68,524 个日语说明词条、261,073 条日语说明、7,122 条学习补充说明和 7,152 个音调词条。证据保存在[发布记录](../validation/ci-source-parser-matching-20261210/hosted-deployment.json)与[线上 HTTP/manifest 复核记录](../validation/ci-source-parser-matching-20261210/live-site.json)。本段与 hosted 验收证据通过单独的文档提交归档，不改变生产代码或触发重复的完整数据构建。

@@ -1,0 +1,3233 @@
+{
+  "schema": 1,
+  "method": "Raw GitHub job timestamps. Final elapsed uses run_started_at to full-source.completed_at; updated_at is not treated as completion. At every join the critical predecessor is the latest-completing dependency. Ready/dispatch waits include workflow dispatch and runner scheduling overhead, not a direct internal queue measurement. Job execution includes setup/artifact steps.",
+  "caveat": "One hosted run per version on differing runner conditions; observed change is not causal optimization evidence.",
+  "baseline": {
+    "run_id": 48525334018,
+    "head_sha": "92a6a100d497e88beb091fc882a23a2a2a56fad7",
+    "url": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/48525334018",
+    "attempt": 1,
+    "status": "completed",
+    "conclusion": "success",
+    "run_started_at": "2026-12-10T10:28:24Z",
+    "last_job_completed_at": "2026-12-10T10:47:54Z",
+    "updated_at": "2026-12-10T10:47:55Z",
+    "elapsed_seconds": 1170,
+    "critical_path": [
+      "route",
+      "db-seed",
+      "json-seed",
+      "json-cache (json-recovery)",
+      "assemble",
+      "full-source"
+    ],
+    "critical_execution_seconds": 951,
+    "critical_ready_dispatch_wait_seconds": 219,
+    "critical_path_rows": [
+      {
+        "id": 149078464205,
+        "name": "route",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-10T10:28:27Z",
+        "completed_at": "2026-12-10T10:28:42Z",
+        "duration_seconds": 15,
+        "dependencies": [],
+        "latest_finishing_dependency": null,
+        "ready_at": "2026-12-10T10:28:24Z",
+        "ready_dispatch_wait_seconds": 3
+      },
+      {
+        "id": 149078640475,
+        "name": "db-seed",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-10T10:28:44Z",
+        "completed_at": "2026-12-10T10:32:38Z",
+        "duration_seconds": 234,
+        "dependencies": [
+          "route"
+        ],
+        "latest_finishing_dependency": "route",
+        "ready_at": "2026-12-10T10:28:42Z",
+        "ready_dispatch_wait_seconds": 2
+      },
+      {
+        "id": 149081068258,
+        "name": "json-seed",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-10T10:35:27Z",
+        "completed_at": "2026-12-10T10:39:08Z",
+        "duration_seconds": 221,
+        "dependencies": [
+          "route",
+          "db-seed"
+        ],
+        "latest_finishing_dependency": "db-seed",
+        "ready_at": "2026-12-10T10:32:38Z",
+        "ready_dispatch_wait_seconds": 169
+      },
+      {
+        "id": 149084999438,
+        "name": "json-cache (json-recovery)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-10T10:39:48Z",
+        "completed_at": "2026-12-10T10:47:09Z",
+        "duration_seconds": 441,
+        "dependencies": [
+          "route",
+          "seed",
+          "json-seed"
+        ],
+        "latest_finishing_dependency": "json-seed",
+        "ready_at": "2026-12-10T10:39:08Z",
+        "ready_dispatch_wait_seconds": 40
+      },
+      {
+        "id": 149089858745,
+        "name": "assemble",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-10T10:47:12Z",
+        "completed_at": "2026-12-10T10:47:33Z",
+        "duration_seconds": 21,
+        "dependencies": [
+          "route",
+          "seed",
+          "db-cache",
+          "json-seed",
+          "json-cache (json-warm)",
+          "json-cache (json-recovery)"
+        ],
+        "latest_finishing_dependency": "json-cache (json-recovery)",
+        "ready_at": "2026-12-10T10:47:09Z",
+        "ready_dispatch_wait_seconds": 3
+      },
+      {
+        "id": 149090105314,
+        "name": "full-source",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-10T10:47:35Z",
+        "completed_at": "2026-12-10T10:47:54Z",
+        "duration_seconds": 19,
+        "dependencies": [
+          "route",
+          "cold",
+          "db-seed",
+          "seed",
+          "quality",
+          "db-cache",
+          "json-seed",
+          "json-cache (json-warm)",
+          "json-cache (json-recovery)",
+          "assemble",
+          "browser"
+        ],
+        "latest_finishing_dependency": "assemble",
+        "ready_at": "2026-12-10T10:47:33Z",
+        "ready_dispatch_wait_seconds": 2
+      }
+    ],
+    "jobs": [
+      {
+        "id": 149078464205,
+        "name": "route",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-10T10:28:27Z",
+        "completed_at": "2026-12-10T10:28:42Z",
+        "duration_seconds": 15,
+        "dependencies": [],
+        "latest_finishing_dependency": null,
+        "ready_at": "2026-12-10T10:28:24Z",
+        "ready_dispatch_wait_seconds": 3,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T10:28:28Z",
+            "completed_at": "2026-12-10T10:28:31Z",
+            "duration_seconds": 3
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T10:28:31Z",
+            "completed_at": "2026-12-10T10:28:36Z",
+            "duration_seconds": 5
+          },
+          {
+            "name": "Run actions/setup-python@v5",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T10:28:36Z",
+            "completed_at": "2026-12-10T10:28:36Z",
+            "duration_seconds": 0
+          },
+          {
+            "name": "Classify the complete change set",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T10:28:36Z",
+            "completed_at": "2026-12-10T10:28:37Z",
+            "duration_seconds": 1
+          },
+          {
+            "name": "Bind the actual tested tree and producer",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T10:28:37Z",
+            "completed_at": "2026-12-10T10:28:37Z",
+            "duration_seconds": 0
+          },
+          {
+            "name": "Restore a complete verified catalog for UI-only changes",
+            "status": "completed",
+            "conclusion": "skipped",
+            "started_at": "2026-12-10T10:28:37Z",
+            "completed_at": "2026-12-10T10:28:37Z",
+            "duration_seconds": 0
+          },
+          {
+            "name": "Choose the complete or UI verification route",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T10:28:37Z",
+            "completed_at": "2026-12-10T10:28:37Z",
+            "duration_seconds": 0
+          },
+          {
+            "name": "Pack the verified UI test input",
+            "status": "completed",
+            "conclusion": "skipped",
+            "started_at": "2026-12-10T10:28:37Z",
+            "completed_at": "2026-12-10T10:28:37Z",
+            "duration_seconds": 0
+          },
+          {
+            "name": "Run actions/upload-artifact@v4",
+            "status": "completed",
+            "conclusion": "skipped",
+            "started_at": "2026-12-10T10:28:37Z",
+            "completed_at": "2026-12-10T10:28:37Z",
+            "duration_seconds": 0
+          },
+          {
+            "name": "Run actions/upload-artifact@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T10:28:37Z",
+            "completed_at": "2026-12-10T10:28:39Z",
+            "duration_seconds": 2
+          },
+          {
+            "name": "Post Run actions/setup-python@v5",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T10:28:39Z",
+            "completed_at": "2026-12-10T10:28:39Z",
+            "duration_seconds": 0
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T10:28:39Z",
+            "completed_at": "2026-12-10T10:28:39Z",
+            "duration_seconds": 0
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T10:28:39Z",
+            "completed_at": "2026-12-10T10:28:39Z",
+            "duration_seconds": 0
+          }
+        ]
+      },
+      {
+        "id": 149078640468,
+        "name": "cold",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-10T10:28:44Z",
+        "completed_at": "2026-12-10T10:33:29Z",
+        "duration_seconds": 285,
+        "dependencies": [
+          "route"
+        ],
+        "latest_finishing_dependency": "route",
+        "ready_at": "2026-12-10T10:28:42Z",
+        "ready_dispatch_wait_seconds": 2,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T10:28:45Z",
+            "completed_at": "2026-12-10T10:28:45Z",
+            "duration_seconds": 0
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T10:28:45Z",
+            "completed_at": "2026-12-10T10:28:46Z",
+            "duration_seconds": 1
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T10:28:46Z",
+            "completed_at": "2026-12-10T10:28:47Z",
+            "duration_seconds": 1
+          },
+          {
+            "name": "Run ./.github/actions/verified-build-inputs",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T10:28:47Z",
+            "completed_at": "2026-12-10T10:28:58Z",
+            "duration_seconds": 11
+          },
+          {
+            "name": "Compare the cold builds sequentially on the same runner",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T10:28:58Z",
+            "completed_at": "2026-12-10T10:33:21Z",
+            "duration_seconds": 263
+          },
+          {
+            "name": "Bind the independently audited cold pair",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T10:33:21Z",
+            "completed_at": "2026-12-10T10:33:21Z",
+            "duration_seconds": 0
+          },
+          {
+            "name": "Pack the verified candidate for quality and browser checks",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T10:33:21Z",
+            "completed_at": "2026-12-10T10:33:23Z",
+            "duration_seconds": 2
+          },
+          {
+            "name": "Run actions/upload-artifact@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T10:33:23Z",
+            "completed_at": "2026-12-10T10:33:24Z",
+            "duration_seconds": 1
+          },
+          {
+            "name": "Run actions/upload-artifact@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T10:33:24Z",
+            "completed_at": "2026-12-10T10:33:25Z",
+            "duration_seconds": 1
+          },
+          {
+            "name": "Run actions/upload-artifact@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T10:33:25Z",
+            "completed_at": "2026-12-10T10:33:26Z",
+            "duration_seconds": 1
+          },
+          {
+            "name": "Post Run ./.github/actions/verified-build-inputs",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T10:33:26Z",
+            "completed_at": "2026-12-10T10:33:26Z",
+            "duration_seconds": 0
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T10:33:26Z",
+            "completed_at": "2026-12-10T10:33:27Z",
+            "duration_seconds": 1
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T10:33:27Z",
+            "completed_at": "2026-12-10T10:33:27Z",
+            "duration_seconds": 0
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T10:33:27Z",
+            "completed_at": "2026-12-10T10:33:27Z",
+            "duration_seconds": 0
+          }
+        ]
+      },
+      {
+        "id": 149078640475,
+        "name": "db-seed",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-10T10:28:44Z",
+        "completed_at": "2026-12-10T10:32:38Z",
+        "duration_seconds": 234,
+        "dependencies": [
+          "route"
+        ],
+        "latest_finishing_dependency": "route",
+        "ready_at": "2026-12-10T10:28:42Z",
+        "ready_dispatch_wait_seconds": 2,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T10:28:45Z",
+            "completed_at": "2026-12-10T10:28:46Z",
+            "duration_seconds": 1
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T10:28:46Z",
+            "completed_at": "2026-12-10T10:28:47Z",
+            "duration_seconds": 1
+          },
+          {
+            "name": "Run ./.github/actions/verified-build-inputs",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T10:28:47Z",
+            "completed_at": "2026-12-10T10:29:00Z",
+            "duration_seconds": 13
+          },
+          {
+            "name": "Build the isolated database seed pending cold-candidate comparison",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T10:29:00Z",
+            "completed_at": "2026-12-10T10:32:26Z",
+            "duration_seconds": 206
+          },
+          {
+            "name": "Bind the pending database seed and snapshot inventory",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T10:32:26Z",
+            "completed_at": "2026-12-10T10:32:26Z",
+            "duration_seconds": 0
+          },
+          {
+            "name": "Run actions/upload-artifact@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T10:32:26Z",
+            "completed_at": "2026-12-10T10:32:33Z",
+            "duration_seconds": 7
+          },
+          {
+            "name": "Run actions/upload-artifact@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T10:32:33Z",
+            "completed_at": "2026-12-10T10:32:34Z",
+            "duration_seconds": 1
+          },
+          {
+            "name": "Run actions/upload-artifact@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T10:32:34Z",
+            "completed_at": "2026-12-10T10:32:36Z",
+            "duration_seconds": 2
+          },
+          {
+            "name": "Post Run ./.github/actions/verified-build-inputs",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T10:32:36Z",
+            "completed_at": "2026-12-10T10:32:37Z",
+            "duration_seconds": 1
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T10:32:37Z",
+            "completed_at": "2026-12-10T10:32:37Z",
+            "duration_seconds": 0
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T10:32:37Z",
+            "completed_at": "2026-12-10T10:32:37Z",
+            "duration_seconds": 0
+          }
+        ]
+      },
+      {
+        "id": 149081068258,
+        "name": "json-seed",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-10T10:35:27Z",
+        "completed_at": "2026-12-10T10:39:08Z",
+        "duration_seconds": 221,
+        "dependencies": [
+          "route",
+          "db-seed"
+        ],
+        "latest_finishing_dependency": "db-seed",
+        "ready_at": "2026-12-10T10:32:38Z",
+        "ready_dispatch_wait_seconds": 169,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T10:35:28Z",
+            "completed_at": "2026-12-10T10:35:29Z",
+            "duration_seconds": 1
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T10:35:29Z",
+            "completed_at": "2026-12-10T10:35:32Z",
+            "duration_seconds": 3
+          },
+          {
+            "name": "Run ./.github/actions/verified-build-inputs",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T10:35:32Z",
+            "completed_at": "2026-12-10T10:35:45Z",
+            "duration_seconds": 13
+          },
+          {
+            "name": "Run actions/download-artifact@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T10:35:45Z",
+            "completed_at": "2026-12-10T10:35:46Z",
+            "duration_seconds": 1
+          },
+          {
+            "name": "Run actions/download-artifact@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T10:35:46Z",
+            "completed_at": "2026-12-10T10:35:56Z",
+            "duration_seconds": 10
+          },
+          {
+            "name": "Build and seal the pending JSON cache snapshot",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T10:35:56Z",
+            "completed_at": "2026-12-10T10:38:54Z",
+            "duration_seconds": 178
+          },
+          {
+            "name": "Bind the JSON seed result and complete snapshot",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T10:38:54Z",
+            "completed_at": "2026-12-10T10:38:54Z",
+            "duration_seconds": 0
+          },
+          {
+            "name": "Run actions/upload-artifact@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T10:38:54Z",
+            "completed_at": "2026-12-10T10:39:00Z",
+            "duration_seconds": 6
+          },
+          {
+            "name": "Run actions/upload-artifact@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T10:39:00Z",
+            "completed_at": "2026-12-10T10:39:02Z",
+            "duration_seconds": 2
+          },
+          {
+            "name": "Run actions/upload-artifact@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T10:39:02Z",
+            "completed_at": "2026-12-10T10:39:03Z",
+            "duration_seconds": 1
+          },
+          {
+            "name": "Run actions/upload-artifact@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T10:39:03Z",
+            "completed_at": "2026-12-10T10:39:05Z",
+            "duration_seconds": 2
+          },
+          {
+            "name": "Post Run ./.github/actions/verified-build-inputs",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T10:39:05Z",
+            "completed_at": "2026-12-10T10:39:05Z",
+            "duration_seconds": 0
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T10:39:05Z",
+            "completed_at": "2026-12-10T10:39:05Z",
+            "duration_seconds": 0
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T10:39:05Z",
+            "completed_at": "2026-12-10T10:39:05Z",
+            "duration_seconds": 0
+          }
+        ]
+      },
+      {
+        "id": 149081588784,
+        "name": "browser",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-10T10:37:11Z",
+        "completed_at": "2026-12-10T10:39:13Z",
+        "duration_seconds": 122,
+        "dependencies": [
+          "route",
+          "cold"
+        ],
+        "latest_finishing_dependency": "cold",
+        "ready_at": "2026-12-10T10:33:29Z",
+        "ready_dispatch_wait_seconds": 222,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T10:37:12Z",
+            "completed_at": "2026-12-10T10:37:14Z",
+            "duration_seconds": 2
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T10:37:14Z",
+            "completed_at": "2026-12-10T10:37:15Z",
+            "duration_seconds": 1
+          },
+          {
+            "name": "Run actions/setup-node@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T10:37:15Z",
+            "completed_at": "2026-12-10T10:37:20Z",
+            "duration_seconds": 5
+          },
+          {
+            "name": "Install and build the actual frontend",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T10:37:20Z",
+            "completed_at": "2026-12-10T10:37:24Z",
+            "duration_seconds": 4
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T10:37:24Z",
+            "completed_at": "2026-12-10T10:37:26Z",
+            "duration_seconds": 2
+          },
+          {
+            "name": "Install Chromium for real-data regression",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T10:37:26Z",
+            "completed_at": "2026-12-10T10:37:57Z",
+            "duration_seconds": 31
+          },
+          {
+            "name": "Run actions/download-artifact@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T10:37:57Z",
+            "completed_at": "2026-12-10T10:38:00Z",
+            "duration_seconds": 3
+          },
+          {
+            "name": "Verify the exact candidate before serving real data",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T10:38:00Z",
+            "completed_at": "2026-12-10T10:38:02Z",
+            "duration_seconds": 2
+          },
+          {
+            "name": "Verify Chinese reference and original translation positions on real data",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T10:38:02Z",
+            "completed_at": "2026-12-10T10:39:07Z",
+            "duration_seconds": 65
+          },
+          {
+            "name": "Run actions/upload-artifact@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T10:39:07Z",
+            "completed_at": "2026-12-10T10:39:09Z",
+            "duration_seconds": 2
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T10:39:09Z",
+            "completed_at": "2026-12-10T10:39:10Z",
+            "duration_seconds": 1
+          },
+          {
+            "name": "Post Run actions/setup-node@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T10:39:10Z",
+            "completed_at": "2026-12-10T10:39:10Z",
+            "duration_seconds": 0
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T10:39:10Z",
+            "completed_at": "2026-12-10T10:39:10Z",
+            "duration_seconds": 0
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T10:39:10Z",
+            "completed_at": "2026-12-10T10:39:10Z",
+            "duration_seconds": 0
+          }
+        ]
+      },
+      {
+        "id": 149081588835,
+        "name": "seed",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-10T10:36:56Z",
+        "completed_at": "2026-12-10T10:37:09Z",
+        "duration_seconds": 13,
+        "dependencies": [
+          "route",
+          "cold",
+          "db-seed"
+        ],
+        "latest_finishing_dependency": "cold",
+        "ready_at": "2026-12-10T10:33:29Z",
+        "ready_dispatch_wait_seconds": 207,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T10:36:57Z",
+            "completed_at": "2026-12-10T10:36:58Z",
+            "duration_seconds": 1
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T10:36:58Z",
+            "completed_at": "2026-12-10T10:36:59Z",
+            "duration_seconds": 1
+          },
+          {
+            "name": "Run actions/setup-python@v5",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T10:36:59Z",
+            "completed_at": "2026-12-10T10:37:01Z",
+            "duration_seconds": 2
+          },
+          {
+            "name": "Run python -m pip install --timeout 30 --retries 2 -r requirements.txt",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T10:37:01Z",
+            "completed_at": "2026-12-10T10:37:03Z",
+            "duration_seconds": 2
+          },
+          {
+            "name": "Fetch both exact seed records and enforce their archive digests",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T10:37:03Z",
+            "completed_at": "2026-12-10T10:37:05Z",
+            "duration_seconds": 2
+          },
+          {
+            "name": "Require exact candidate equivalence before releasing either cache branch",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T10:37:05Z",
+            "completed_at": "2026-12-10T10:37:05Z",
+            "duration_seconds": 0
+          },
+          {
+            "name": "Bind the complete joined reference",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T10:37:05Z",
+            "completed_at": "2026-12-10T10:37:05Z",
+            "duration_seconds": 0
+          },
+          {
+            "name": "Run actions/upload-artifact@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T10:37:05Z",
+            "completed_at": "2026-12-10T10:37:06Z",
+            "duration_seconds": 1
+          },
+          {
+            "name": "Run actions/upload-artifact@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T10:37:06Z",
+            "completed_at": "2026-12-10T10:37:07Z",
+            "duration_seconds": 1
+          },
+          {
+            "name": "Post Run actions/setup-python@v5",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T10:37:07Z",
+            "completed_at": "2026-12-10T10:37:07Z",
+            "duration_seconds": 0
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T10:37:07Z",
+            "completed_at": "2026-12-10T10:37:08Z",
+            "duration_seconds": 1
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T10:37:08Z",
+            "completed_at": "2026-12-10T10:37:08Z",
+            "duration_seconds": 0
+          }
+        ]
+      },
+      {
+        "id": 149081588836,
+        "name": "quality",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-10T10:36:32Z",
+        "completed_at": "2026-12-10T10:38:01Z",
+        "duration_seconds": 89,
+        "dependencies": [
+          "route",
+          "cold"
+        ],
+        "latest_finishing_dependency": "cold",
+        "ready_at": "2026-12-10T10:33:29Z",
+        "ready_dispatch_wait_seconds": 183,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T10:36:33Z",
+            "completed_at": "2026-12-10T10:36:36Z",
+            "duration_seconds": 3
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T10:36:36Z",
+            "completed_at": "2026-12-10T10:36:43Z",
+            "duration_seconds": 7
+          },
+          {
+            "name": "Run ./.github/actions/verified-build-inputs",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T10:36:43Z",
+            "completed_at": "2026-12-10T10:37:03Z",
+            "duration_seconds": 20
+          },
+          {
+            "name": "Run actions/download-artifact@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T10:37:03Z",
+            "completed_at": "2026-12-10T10:37:10Z",
+            "duration_seconds": 7
+          },
+          {
+            "name": "Restore and reverify the exact candidate for mandatory quality checks",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T10:37:10Z",
+            "completed_at": "2026-12-10T10:37:12Z",
+            "duration_seconds": 2
+          },
+          {
+            "name": "Evaluate fixed Japanese matching cases on the sealed candidate",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T10:37:12Z",
+            "completed_at": "2026-12-10T10:37:26Z",
+            "duration_seconds": 14
+          },
+          {
+            "name": "Screen original and revised Chinese glosses",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T10:37:26Z",
+            "completed_at": "2026-12-10T10:37:31Z",
+            "duration_seconds": 5
+          },
+          {
+            "name": "Audit missing senses and generate next translation batch",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T10:37:31Z",
+            "completed_at": "2026-12-10T10:37:35Z",
+            "duration_seconds": 4
+          },
+          {
+            "name": "Measure exact sense example coverage on the sealed candidate",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T10:37:35Z",
+            "completed_at": "2026-12-10T10:37:56Z",
+            "duration_seconds": 21
+          },
+          {
+            "name": "Run actions/upload-artifact@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T10:37:56Z",
+            "completed_at": "2026-12-10T10:37:58Z",
+            "duration_seconds": 2
+          },
+          {
+            "name": "Post Run ./.github/actions/verified-build-inputs",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T10:37:58Z",
+            "completed_at": "2026-12-10T10:37:58Z",
+            "duration_seconds": 0
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T10:37:58Z",
+            "completed_at": "2026-12-10T10:37:58Z",
+            "duration_seconds": 0
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T10:37:58Z",
+            "completed_at": "2026-12-10T10:37:58Z",
+            "duration_seconds": 0
+          }
+        ]
+      },
+      {
+        "id": 149083804238,
+        "name": "db-cache",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-10T10:39:14Z",
+        "completed_at": "2026-12-10T10:45:03Z",
+        "duration_seconds": 349,
+        "dependencies": [
+          "route",
+          "seed"
+        ],
+        "latest_finishing_dependency": "seed",
+        "ready_at": "2026-12-10T10:37:09Z",
+        "ready_dispatch_wait_seconds": 125,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T10:39:15Z",
+            "completed_at": "2026-12-10T10:39:16Z",
+            "duration_seconds": 1
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T10:39:16Z",
+            "completed_at": "2026-12-10T10:39:18Z",
+            "duration_seconds": 2
+          },
+          {
+            "name": "Run ./.github/actions/verified-build-inputs",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T10:39:18Z",
+            "completed_at": "2026-12-10T10:39:26Z",
+            "duration_seconds": 8
+          },
+          {
+            "name": "Run actions/download-artifact@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T10:39:26Z",
+            "completed_at": "2026-12-10T10:39:27Z",
+            "duration_seconds": 1
+          },
+          {
+            "name": "Run actions/download-artifact@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T10:39:27Z",
+            "completed_at": "2026-12-10T10:39:46Z",
+            "duration_seconds": 19
+          },
+          {
+            "name": "Verify the isolated warm and partial database recovery chain",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T10:39:46Z",
+            "completed_at": "2026-12-10T10:44:58Z",
+            "duration_seconds": 312
+          },
+          {
+            "name": "Run actions/upload-artifact@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T10:44:58Z",
+            "completed_at": "2026-12-10T10:44:59Z",
+            "duration_seconds": 1
+          },
+          {
+            "name": "Run actions/upload-artifact@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T10:44:59Z",
+            "completed_at": "2026-12-10T10:45:01Z",
+            "duration_seconds": 2
+          },
+          {
+            "name": "Post Run ./.github/actions/verified-build-inputs",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T10:45:01Z",
+            "completed_at": "2026-12-10T10:45:01Z",
+            "duration_seconds": 0
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T10:45:01Z",
+            "completed_at": "2026-12-10T10:45:01Z",
+            "duration_seconds": 0
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T10:45:01Z",
+            "completed_at": "2026-12-10T10:45:01Z",
+            "duration_seconds": 0
+          }
+        ]
+      },
+      {
+        "id": 149084999400,
+        "name": "json-cache (json-warm)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-10T10:40:56Z",
+        "completed_at": "2026-12-10T10:44:18Z",
+        "duration_seconds": 202,
+        "dependencies": [
+          "route",
+          "seed",
+          "json-seed"
+        ],
+        "latest_finishing_dependency": "json-seed",
+        "ready_at": "2026-12-10T10:39:08Z",
+        "ready_dispatch_wait_seconds": 108,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T10:40:56Z",
+            "completed_at": "2026-12-10T10:40:57Z",
+            "duration_seconds": 1
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T10:40:57Z",
+            "completed_at": "2026-12-10T10:40:59Z",
+            "duration_seconds": 2
+          },
+          {
+            "name": "Run ./.github/actions/verified-build-inputs",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T10:40:59Z",
+            "completed_at": "2026-12-10T10:41:07Z",
+            "duration_seconds": 8
+          },
+          {
+            "name": "Run actions/download-artifact@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T10:41:07Z",
+            "completed_at": "2026-12-10T10:41:07Z",
+            "duration_seconds": 0
+          },
+          {
+            "name": "Run actions/download-artifact@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T10:41:07Z",
+            "completed_at": "2026-12-10T10:41:11Z",
+            "duration_seconds": 4
+          },
+          {
+            "name": "Run actions/download-artifact@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T10:41:11Z",
+            "completed_at": "2026-12-10T10:41:13Z",
+            "duration_seconds": 2
+          },
+          {
+            "name": "Run actions/download-artifact@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T10:41:13Z",
+            "completed_at": "2026-12-10T10:41:14Z",
+            "duration_seconds": 1
+          },
+          {
+            "name": "Verify the private JSON cache branch",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T10:41:14Z",
+            "completed_at": "2026-12-10T10:44:14Z",
+            "duration_seconds": 180
+          },
+          {
+            "name": "Run actions/upload-artifact@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T10:44:14Z",
+            "completed_at": "2026-12-10T10:44:15Z",
+            "duration_seconds": 1
+          },
+          {
+            "name": "Run actions/upload-artifact@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T10:44:15Z",
+            "completed_at": "2026-12-10T10:44:15Z",
+            "duration_seconds": 0
+          },
+          {
+            "name": "Post Run ./.github/actions/verified-build-inputs",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T10:44:15Z",
+            "completed_at": "2026-12-10T10:44:16Z",
+            "duration_seconds": 1
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T10:44:16Z",
+            "completed_at": "2026-12-10T10:44:16Z",
+            "duration_seconds": 0
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T10:44:16Z",
+            "completed_at": "2026-12-10T10:44:16Z",
+            "duration_seconds": 0
+          }
+        ]
+      },
+      {
+        "id": 149084999438,
+        "name": "json-cache (json-recovery)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-10T10:39:48Z",
+        "completed_at": "2026-12-10T10:47:09Z",
+        "duration_seconds": 441,
+        "dependencies": [
+          "route",
+          "seed",
+          "json-seed"
+        ],
+        "latest_finishing_dependency": "json-seed",
+        "ready_at": "2026-12-10T10:39:08Z",
+        "ready_dispatch_wait_seconds": 40,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T10:39:49Z",
+            "completed_at": "2026-12-10T10:39:50Z",
+            "duration_seconds": 1
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T10:39:50Z",
+            "completed_at": "2026-12-10T10:39:52Z",
+            "duration_seconds": 2
+          },
+          {
+            "name": "Run ./.github/actions/verified-build-inputs",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T10:39:52Z",
+            "completed_at": "2026-12-10T10:40:01Z",
+            "duration_seconds": 9
+          },
+          {
+            "name": "Run actions/download-artifact@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T10:40:01Z",
+            "completed_at": "2026-12-10T10:40:02Z",
+            "duration_seconds": 1
+          },
+          {
+            "name": "Run actions/download-artifact@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T10:40:02Z",
+            "completed_at": "2026-12-10T10:40:07Z",
+            "duration_seconds": 5
+          },
+          {
+            "name": "Run actions/download-artifact@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T10:40:07Z",
+            "completed_at": "2026-12-10T10:40:10Z",
+            "duration_seconds": 3
+          },
+          {
+            "name": "Run actions/download-artifact@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T10:40:10Z",
+            "completed_at": "2026-12-10T10:40:11Z",
+            "duration_seconds": 1
+          },
+          {
+            "name": "Verify the private JSON cache branch",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T10:40:11Z",
+            "completed_at": "2026-12-10T10:47:03Z",
+            "duration_seconds": 412
+          },
+          {
+            "name": "Run actions/upload-artifact@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T10:47:03Z",
+            "completed_at": "2026-12-10T10:47:05Z",
+            "duration_seconds": 2
+          },
+          {
+            "name": "Run actions/upload-artifact@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T10:47:05Z",
+            "completed_at": "2026-12-10T10:47:06Z",
+            "duration_seconds": 1
+          },
+          {
+            "name": "Post Run ./.github/actions/verified-build-inputs",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T10:47:06Z",
+            "completed_at": "2026-12-10T10:47:06Z",
+            "duration_seconds": 0
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T10:47:06Z",
+            "completed_at": "2026-12-10T10:47:06Z",
+            "duration_seconds": 0
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T10:47:06Z",
+            "completed_at": "2026-12-10T10:47:07Z",
+            "duration_seconds": 1
+          }
+        ]
+      },
+      {
+        "id": 149089858745,
+        "name": "assemble",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-10T10:47:12Z",
+        "completed_at": "2026-12-10T10:47:33Z",
+        "duration_seconds": 21,
+        "dependencies": [
+          "route",
+          "seed",
+          "db-cache",
+          "json-seed",
+          "json-cache (json-warm)",
+          "json-cache (json-recovery)"
+        ],
+        "latest_finishing_dependency": "json-cache (json-recovery)",
+        "ready_at": "2026-12-10T10:47:09Z",
+        "ready_dispatch_wait_seconds": 3,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T10:47:13Z",
+            "completed_at": "2026-12-10T10:47:14Z",
+            "duration_seconds": 1
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T10:47:14Z",
+            "completed_at": "2026-12-10T10:47:16Z",
+            "duration_seconds": 2
+          },
+          {
+            "name": "Run actions/setup-python@v5",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T10:47:16Z",
+            "completed_at": "2026-12-10T10:47:19Z",
+            "duration_seconds": 3
+          },
+          {
+            "name": "Run python -m pip install --timeout 30 --retries 2 -r requirements.txt",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T10:47:19Z",
+            "completed_at": "2026-12-10T10:47:21Z",
+            "duration_seconds": 2
+          },
+          {
+            "name": "Run actions/download-artifact@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T10:47:21Z",
+            "completed_at": "2026-12-10T10:47:22Z",
+            "duration_seconds": 1
+          },
+          {
+            "name": "Run actions/download-artifact@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T10:47:22Z",
+            "completed_at": "2026-12-10T10:47:23Z",
+            "duration_seconds": 1
+          },
+          {
+            "name": "Fetch every exact run-local result and enforce archive digests",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T10:47:23Z",
+            "completed_at": "2026-12-10T10:47:26Z",
+            "duration_seconds": 3
+          },
+          {
+            "name": "Require all nine complete and equivalent scenarios",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T10:47:26Z",
+            "completed_at": "2026-12-10T10:47:29Z",
+            "duration_seconds": 3
+          },
+          {
+            "name": "Run actions/upload-artifact@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T10:47:29Z",
+            "completed_at": "2026-12-10T10:47:31Z",
+            "duration_seconds": 2
+          },
+          {
+            "name": "Post Run actions/setup-python@v5",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T10:47:31Z",
+            "completed_at": "2026-12-10T10:47:31Z",
+            "duration_seconds": 0
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T10:47:31Z",
+            "completed_at": "2026-12-10T10:47:31Z",
+            "duration_seconds": 0
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T10:47:31Z",
+            "completed_at": "2026-12-10T10:47:31Z",
+            "duration_seconds": 0
+          }
+        ]
+      },
+      {
+        "id": 149090105314,
+        "name": "full-source",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-10T10:47:35Z",
+        "completed_at": "2026-12-10T10:47:54Z",
+        "duration_seconds": 19,
+        "dependencies": [
+          "route",
+          "cold",
+          "db-seed",
+          "seed",
+          "quality",
+          "db-cache",
+          "json-seed",
+          "json-cache (json-warm)",
+          "json-cache (json-recovery)",
+          "assemble",
+          "browser"
+        ],
+        "latest_finishing_dependency": "assemble",
+        "ready_at": "2026-12-10T10:47:33Z",
+        "ready_dispatch_wait_seconds": 2,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T10:47:36Z",
+            "completed_at": "2026-12-10T10:47:37Z",
+            "duration_seconds": 1
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T10:47:37Z",
+            "completed_at": "2026-12-10T10:47:39Z",
+            "duration_seconds": 2
+          },
+          {
+            "name": "Enforce every selected verification result",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T10:47:39Z",
+            "completed_at": "2026-12-10T10:47:39Z",
+            "duration_seconds": 0
+          },
+          {
+            "name": "Run actions/download-artifact@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T10:47:39Z",
+            "completed_at": "2026-12-10T10:47:40Z",
+            "duration_seconds": 1
+          },
+          {
+            "name": "Run actions/download-artifact@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T10:47:40Z",
+            "completed_at": "2026-12-10T10:47:41Z",
+            "duration_seconds": 1
+          },
+          {
+            "name": "Run actions/download-artifact@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T10:47:41Z",
+            "completed_at": "2026-12-10T10:47:41Z",
+            "duration_seconds": 0
+          },
+          {
+            "name": "Run actions/download-artifact@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T10:47:41Z",
+            "completed_at": "2026-12-10T10:47:42Z",
+            "duration_seconds": 1
+          },
+          {
+            "name": "Run actions/download-artifact@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T10:47:42Z",
+            "completed_at": "2026-12-10T10:47:44Z",
+            "duration_seconds": 2
+          },
+          {
+            "name": "Run actions/download-artifact@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T10:47:44Z",
+            "completed_at": "2026-12-10T10:47:46Z",
+            "duration_seconds": 2
+          },
+          {
+            "name": "Restore the fully accepted candidate",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T10:47:46Z",
+            "completed_at": "2026-12-10T10:47:47Z",
+            "duration_seconds": 1
+          },
+          {
+            "name": "Prepare a publication-eligible catalog only after every full gate",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T10:47:47Z",
+            "completed_at": "2026-12-10T10:47:49Z",
+            "duration_seconds": 2
+          },
+          {
+            "name": "Run actions/upload-artifact@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T10:47:49Z",
+            "completed_at": "2026-12-10T10:47:51Z",
+            "duration_seconds": 2
+          },
+          {
+            "name": "Run actions/upload-artifact@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T10:47:51Z",
+            "completed_at": "2026-12-10T10:47:53Z",
+            "duration_seconds": 2
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T10:47:53Z",
+            "completed_at": "2026-12-10T10:47:53Z",
+            "duration_seconds": 0
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T10:47:53Z",
+            "completed_at": "2026-12-10T10:47:53Z",
+            "duration_seconds": 0
+          }
+        ]
+      }
+    ]
+  },
+  "candidate": {
+    "run_id": 48538855217,
+    "head_sha": "565c0598b79722aae8cf724d969d50f0b93d979f",
+    "url": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/48538855217",
+    "attempt": 1,
+    "status": "completed",
+    "conclusion": "success",
+    "run_started_at": "2026-12-10T11:47:00Z",
+    "last_job_completed_at": "2026-12-10T12:08:34Z",
+    "updated_at": "2026-12-10T12:08:34Z",
+    "elapsed_seconds": 1294,
+    "critical_path": [
+      "route",
+      "db-seed",
+      "json-seed",
+      "json-cache (json-recovery)",
+      "assemble",
+      "full-source"
+    ],
+    "critical_execution_seconds": 1047,
+    "critical_ready_dispatch_wait_seconds": 247,
+    "critical_path_rows": [
+      {
+        "id": 149125340865,
+        "name": "route",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-10T11:47:03Z",
+        "completed_at": "2026-12-10T11:47:11Z",
+        "duration_seconds": 8,
+        "dependencies": [],
+        "latest_finishing_dependency": null,
+        "ready_at": "2026-12-10T11:47:00Z",
+        "ready_dispatch_wait_seconds": 3
+      },
+      {
+        "id": 149125445625,
+        "name": "db-seed",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-10T11:47:14Z",
+        "completed_at": "2026-12-10T11:52:14Z",
+        "duration_seconds": 300,
+        "dependencies": [
+          "route"
+        ],
+        "latest_finishing_dependency": "route",
+        "ready_at": "2026-12-10T11:47:11Z",
+        "ready_dispatch_wait_seconds": 3
+      },
+      {
+        "id": 149128380453,
+        "name": "json-seed",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-10T11:56:08Z",
+        "completed_at": "2026-12-10T12:00:07Z",
+        "duration_seconds": 239,
+        "dependencies": [
+          "route",
+          "db-seed"
+        ],
+        "latest_finishing_dependency": "db-seed",
+        "ready_at": "2026-12-10T11:52:14Z",
+        "ready_dispatch_wait_seconds": 234
+      },
+      {
+        "id": 149132912535,
+        "name": "json-cache (json-recovery)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-10T12:00:10Z",
+        "completed_at": "2026-12-10T12:07:50Z",
+        "duration_seconds": 460,
+        "dependencies": [
+          "route",
+          "seed",
+          "json-seed"
+        ],
+        "latest_finishing_dependency": "json-seed",
+        "ready_at": "2026-12-10T12:00:07Z",
+        "ready_dispatch_wait_seconds": 3
+      },
+      {
+        "id": 149137505428,
+        "name": "assemble",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-10T12:07:52Z",
+        "completed_at": "2026-12-10T12:08:08Z",
+        "duration_seconds": 16,
+        "dependencies": [
+          "route",
+          "seed",
+          "db-cache",
+          "json-seed",
+          "json-cache (json-warm)",
+          "json-cache (json-recovery)"
+        ],
+        "latest_finishing_dependency": "json-cache (json-recovery)",
+        "ready_at": "2026-12-10T12:07:50Z",
+        "ready_dispatch_wait_seconds": 2
+      },
+      {
+        "id": 149137689131,
+        "name": "full-source",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-10T12:08:10Z",
+        "completed_at": "2026-12-10T12:08:34Z",
+        "duration_seconds": 24,
+        "dependencies": [
+          "route",
+          "cold",
+          "db-seed",
+          "seed",
+          "quality",
+          "db-cache",
+          "json-seed",
+          "json-cache (json-warm)",
+          "json-cache (json-recovery)",
+          "assemble",
+          "browser"
+        ],
+        "latest_finishing_dependency": "assemble",
+        "ready_at": "2026-12-10T12:08:08Z",
+        "ready_dispatch_wait_seconds": 2
+      }
+    ],
+    "jobs": [
+      {
+        "id": 149125340865,
+        "name": "route",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-10T11:47:03Z",
+        "completed_at": "2026-12-10T11:47:11Z",
+        "duration_seconds": 8,
+        "dependencies": [],
+        "latest_finishing_dependency": null,
+        "ready_at": "2026-12-10T11:47:00Z",
+        "ready_dispatch_wait_seconds": 3,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T11:47:03Z",
+            "completed_at": "2026-12-10T11:47:04Z",
+            "duration_seconds": 1
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T11:47:04Z",
+            "completed_at": "2026-12-10T11:47:07Z",
+            "duration_seconds": 3
+          },
+          {
+            "name": "Run actions/setup-python@v5",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T11:47:07Z",
+            "completed_at": "2026-12-10T11:47:07Z",
+            "duration_seconds": 0
+          },
+          {
+            "name": "Classify the complete change set",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T11:47:07Z",
+            "completed_at": "2026-12-10T11:47:07Z",
+            "duration_seconds": 0
+          },
+          {
+            "name": "Bind the actual tested tree and producer",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T11:47:07Z",
+            "completed_at": "2026-12-10T11:47:07Z",
+            "duration_seconds": 0
+          },
+          {
+            "name": "Restore a complete verified catalog for UI-only changes",
+            "status": "completed",
+            "conclusion": "skipped",
+            "started_at": "2026-12-10T11:47:07Z",
+            "completed_at": "2026-12-10T11:47:07Z",
+            "duration_seconds": 0
+          },
+          {
+            "name": "Choose the complete or UI verification route",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T11:47:07Z",
+            "completed_at": "2026-12-10T11:47:07Z",
+            "duration_seconds": 0
+          },
+          {
+            "name": "Pack the verified UI test input",
+            "status": "completed",
+            "conclusion": "skipped",
+            "started_at": "2026-12-10T11:47:07Z",
+            "completed_at": "2026-12-10T11:47:07Z",
+            "duration_seconds": 0
+          },
+          {
+            "name": "Run actions/upload-artifact@v4",
+            "status": "completed",
+            "conclusion": "skipped",
+            "started_at": "2026-12-10T11:47:07Z",
+            "completed_at": "2026-12-10T11:47:07Z",
+            "duration_seconds": 0
+          },
+          {
+            "name": "Run actions/upload-artifact@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T11:47:07Z",
+            "completed_at": "2026-12-10T11:47:08Z",
+            "duration_seconds": 1
+          },
+          {
+            "name": "Post Run actions/setup-python@v5",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T11:47:08Z",
+            "completed_at": "2026-12-10T11:47:08Z",
+            "duration_seconds": 0
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T11:47:08Z",
+            "completed_at": "2026-12-10T11:47:08Z",
+            "duration_seconds": 0
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T11:47:08Z",
+            "completed_at": "2026-12-10T11:47:08Z",
+            "duration_seconds": 0
+          }
+        ]
+      },
+      {
+        "id": 149125445574,
+        "name": "cold",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-10T11:47:14Z",
+        "completed_at": "2026-12-10T11:51:10Z",
+        "duration_seconds": 236,
+        "dependencies": [
+          "route"
+        ],
+        "latest_finishing_dependency": "route",
+        "ready_at": "2026-12-10T11:47:11Z",
+        "ready_dispatch_wait_seconds": 3,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T11:47:15Z",
+            "completed_at": "2026-12-10T11:47:15Z",
+            "duration_seconds": 0
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T11:47:15Z",
+            "completed_at": "2026-12-10T11:47:17Z",
+            "duration_seconds": 2
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T11:47:17Z",
+            "completed_at": "2026-12-10T11:47:18Z",
+            "duration_seconds": 1
+          },
+          {
+            "name": "Run ./.github/actions/verified-build-inputs",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T11:47:18Z",
+            "completed_at": "2026-12-10T11:47:35Z",
+            "duration_seconds": 17
+          },
+          {
+            "name": "Compare the cold builds sequentially on the same runner",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T11:47:35Z",
+            "completed_at": "2026-12-10T11:50:57Z",
+            "duration_seconds": 202
+          },
+          {
+            "name": "Bind the independently audited cold pair",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T11:50:57Z",
+            "completed_at": "2026-12-10T11:50:57Z",
+            "duration_seconds": 0
+          },
+          {
+            "name": "Pack the verified candidate for quality and browser checks",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T11:50:57Z",
+            "completed_at": "2026-12-10T11:50:59Z",
+            "duration_seconds": 2
+          },
+          {
+            "name": "Run actions/upload-artifact@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T11:50:59Z",
+            "completed_at": "2026-12-10T11:51:01Z",
+            "duration_seconds": 2
+          },
+          {
+            "name": "Run actions/upload-artifact@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T11:51:01Z",
+            "completed_at": "2026-12-10T11:51:04Z",
+            "duration_seconds": 3
+          },
+          {
+            "name": "Run actions/upload-artifact@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T11:51:04Z",
+            "completed_at": "2026-12-10T11:51:06Z",
+            "duration_seconds": 2
+          },
+          {
+            "name": "Post Run ./.github/actions/verified-build-inputs",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T11:51:06Z",
+            "completed_at": "2026-12-10T11:51:07Z",
+            "duration_seconds": 1
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T11:51:07Z",
+            "completed_at": "2026-12-10T11:51:07Z",
+            "duration_seconds": 0
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T11:51:07Z",
+            "completed_at": "2026-12-10T11:51:07Z",
+            "duration_seconds": 0
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T11:51:07Z",
+            "completed_at": "2026-12-10T11:51:08Z",
+            "duration_seconds": 1
+          }
+        ]
+      },
+      {
+        "id": 149125445625,
+        "name": "db-seed",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-10T11:47:14Z",
+        "completed_at": "2026-12-10T11:52:14Z",
+        "duration_seconds": 300,
+        "dependencies": [
+          "route"
+        ],
+        "latest_finishing_dependency": "route",
+        "ready_at": "2026-12-10T11:47:11Z",
+        "ready_dispatch_wait_seconds": 3,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T11:47:15Z",
+            "completed_at": "2026-12-10T11:47:16Z",
+            "duration_seconds": 1
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T11:47:16Z",
+            "completed_at": "2026-12-10T11:47:18Z",
+            "duration_seconds": 2
+          },
+          {
+            "name": "Run ./.github/actions/verified-build-inputs",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T11:47:18Z",
+            "completed_at": "2026-12-10T11:47:33Z",
+            "duration_seconds": 15
+          },
+          {
+            "name": "Build the isolated database seed pending cold-candidate comparison",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T11:47:33Z",
+            "completed_at": "2026-12-10T11:51:58Z",
+            "duration_seconds": 265
+          },
+          {
+            "name": "Bind the pending database seed and snapshot inventory",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T11:51:58Z",
+            "completed_at": "2026-12-10T11:51:58Z",
+            "duration_seconds": 0
+          },
+          {
+            "name": "Run actions/upload-artifact@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T11:51:58Z",
+            "completed_at": "2026-12-10T11:52:07Z",
+            "duration_seconds": 9
+          },
+          {
+            "name": "Run actions/upload-artifact@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T11:52:07Z",
+            "completed_at": "2026-12-10T11:52:09Z",
+            "duration_seconds": 2
+          },
+          {
+            "name": "Run actions/upload-artifact@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T11:52:09Z",
+            "completed_at": "2026-12-10T11:52:11Z",
+            "duration_seconds": 2
+          },
+          {
+            "name": "Post Run ./.github/actions/verified-build-inputs",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T11:52:11Z",
+            "completed_at": "2026-12-10T11:52:11Z",
+            "duration_seconds": 0
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T11:52:11Z",
+            "completed_at": "2026-12-10T11:52:11Z",
+            "duration_seconds": 0
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T11:52:11Z",
+            "completed_at": "2026-12-10T11:52:11Z",
+            "duration_seconds": 0
+          }
+        ]
+      },
+      {
+        "id": 149127754671,
+        "name": "quality",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-10T11:55:01Z",
+        "completed_at": "2026-12-10T11:56:27Z",
+        "duration_seconds": 86,
+        "dependencies": [
+          "route",
+          "cold"
+        ],
+        "latest_finishing_dependency": "cold",
+        "ready_at": "2026-12-10T11:51:10Z",
+        "ready_dispatch_wait_seconds": 231,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T11:55:01Z",
+            "completed_at": "2026-12-10T11:55:02Z",
+            "duration_seconds": 1
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T11:55:02Z",
+            "completed_at": "2026-12-10T11:55:04Z",
+            "duration_seconds": 2
+          },
+          {
+            "name": "Run ./.github/actions/verified-build-inputs",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T11:55:04Z",
+            "completed_at": "2026-12-10T11:55:12Z",
+            "duration_seconds": 8
+          },
+          {
+            "name": "Run actions/download-artifact@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T11:55:12Z",
+            "completed_at": "2026-12-10T11:55:14Z",
+            "duration_seconds": 2
+          },
+          {
+            "name": "Restore and reverify the exact candidate for mandatory quality checks",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T11:55:14Z",
+            "completed_at": "2026-12-10T11:55:16Z",
+            "duration_seconds": 2
+          },
+          {
+            "name": "Evaluate fixed Japanese matching cases on the sealed candidate",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T11:55:16Z",
+            "completed_at": "2026-12-10T11:55:37Z",
+            "duration_seconds": 21
+          },
+          {
+            "name": "Screen original and revised Chinese glosses",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T11:55:37Z",
+            "completed_at": "2026-12-10T11:55:46Z",
+            "duration_seconds": 9
+          },
+          {
+            "name": "Audit missing senses and generate next translation batch",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T11:55:46Z",
+            "completed_at": "2026-12-10T11:55:52Z",
+            "duration_seconds": 6
+          },
+          {
+            "name": "Measure exact sense example coverage on the sealed candidate",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T11:55:52Z",
+            "completed_at": "2026-12-10T11:56:24Z",
+            "duration_seconds": 32
+          },
+          {
+            "name": "Run actions/upload-artifact@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T11:56:24Z",
+            "completed_at": "2026-12-10T11:56:25Z",
+            "duration_seconds": 1
+          },
+          {
+            "name": "Post Run ./.github/actions/verified-build-inputs",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T11:56:25Z",
+            "completed_at": "2026-12-10T11:56:25Z",
+            "duration_seconds": 0
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T11:56:25Z",
+            "completed_at": "2026-12-10T11:56:26Z",
+            "duration_seconds": 1
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T11:56:26Z",
+            "completed_at": "2026-12-10T11:56:26Z",
+            "duration_seconds": 0
+          }
+        ]
+      },
+      {
+        "id": 149127754718,
+        "name": "browser",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-10T11:55:42Z",
+        "completed_at": "2026-12-10T11:57:32Z",
+        "duration_seconds": 110,
+        "dependencies": [
+          "route",
+          "cold"
+        ],
+        "latest_finishing_dependency": "cold",
+        "ready_at": "2026-12-10T11:51:10Z",
+        "ready_dispatch_wait_seconds": 272,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T11:55:43Z",
+            "completed_at": "2026-12-10T11:55:45Z",
+            "duration_seconds": 2
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T11:55:45Z",
+            "completed_at": "2026-12-10T11:55:47Z",
+            "duration_seconds": 2
+          },
+          {
+            "name": "Run actions/setup-node@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T11:55:47Z",
+            "completed_at": "2026-12-10T11:55:48Z",
+            "duration_seconds": 1
+          },
+          {
+            "name": "Install and build the actual frontend",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T11:55:48Z",
+            "completed_at": "2026-12-10T11:55:52Z",
+            "duration_seconds": 4
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T11:55:52Z",
+            "completed_at": "2026-12-10T11:55:54Z",
+            "duration_seconds": 2
+          },
+          {
+            "name": "Install Chromium for real-data regression",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T11:55:54Z",
+            "completed_at": "2026-12-10T11:56:16Z",
+            "duration_seconds": 22
+          },
+          {
+            "name": "Run actions/download-artifact@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T11:56:16Z",
+            "completed_at": "2026-12-10T11:56:22Z",
+            "duration_seconds": 6
+          },
+          {
+            "name": "Verify the exact candidate before serving real data",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T11:56:22Z",
+            "completed_at": "2026-12-10T11:56:24Z",
+            "duration_seconds": 2
+          },
+          {
+            "name": "Verify Chinese reference and original translation positions on real data",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T11:56:24Z",
+            "completed_at": "2026-12-10T11:57:27Z",
+            "duration_seconds": 63
+          },
+          {
+            "name": "Run actions/upload-artifact@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T11:57:27Z",
+            "completed_at": "2026-12-10T11:57:29Z",
+            "duration_seconds": 2
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T11:57:29Z",
+            "completed_at": "2026-12-10T11:57:29Z",
+            "duration_seconds": 0
+          },
+          {
+            "name": "Post Run actions/setup-node@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T11:57:29Z",
+            "completed_at": "2026-12-10T11:57:30Z",
+            "duration_seconds": 1
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T11:57:30Z",
+            "completed_at": "2026-12-10T11:57:30Z",
+            "duration_seconds": 0
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T11:57:30Z",
+            "completed_at": "2026-12-10T11:57:30Z",
+            "duration_seconds": 0
+          }
+        ]
+      },
+      {
+        "id": 149128380349,
+        "name": "seed",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-10T11:55:49Z",
+        "completed_at": "2026-12-10T11:56:07Z",
+        "duration_seconds": 18,
+        "dependencies": [
+          "route",
+          "cold",
+          "db-seed"
+        ],
+        "latest_finishing_dependency": "db-seed",
+        "ready_at": "2026-12-10T11:52:14Z",
+        "ready_dispatch_wait_seconds": 215,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T11:55:50Z",
+            "completed_at": "2026-12-10T11:55:51Z",
+            "duration_seconds": 1
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T11:55:51Z",
+            "completed_at": "2026-12-10T11:55:53Z",
+            "duration_seconds": 2
+          },
+          {
+            "name": "Run actions/setup-python@v5",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T11:55:53Z",
+            "completed_at": "2026-12-10T11:55:56Z",
+            "duration_seconds": 3
+          },
+          {
+            "name": "Run python -m pip install --timeout 30 --retries 2 -r requirements.txt",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T11:55:56Z",
+            "completed_at": "2026-12-10T11:55:58Z",
+            "duration_seconds": 2
+          },
+          {
+            "name": "Fetch both exact seed records and enforce their archive digests",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T11:55:58Z",
+            "completed_at": "2026-12-10T11:56:00Z",
+            "duration_seconds": 2
+          },
+          {
+            "name": "Require exact candidate equivalence before releasing either cache branch",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T11:56:00Z",
+            "completed_at": "2026-12-10T11:56:00Z",
+            "duration_seconds": 0
+          },
+          {
+            "name": "Bind the complete joined reference",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T11:56:00Z",
+            "completed_at": "2026-12-10T11:56:00Z",
+            "duration_seconds": 0
+          },
+          {
+            "name": "Run actions/upload-artifact@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T11:56:00Z",
+            "completed_at": "2026-12-10T11:56:02Z",
+            "duration_seconds": 2
+          },
+          {
+            "name": "Run actions/upload-artifact@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T11:56:02Z",
+            "completed_at": "2026-12-10T11:56:04Z",
+            "duration_seconds": 2
+          },
+          {
+            "name": "Post Run actions/setup-python@v5",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T11:56:04Z",
+            "completed_at": "2026-12-10T11:56:04Z",
+            "duration_seconds": 0
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T11:56:04Z",
+            "completed_at": "2026-12-10T11:56:04Z",
+            "duration_seconds": 0
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T11:56:04Z",
+            "completed_at": "2026-12-10T11:56:04Z",
+            "duration_seconds": 0
+          }
+        ]
+      },
+      {
+        "id": 149128380453,
+        "name": "json-seed",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-10T11:56:08Z",
+        "completed_at": "2026-12-10T12:00:07Z",
+        "duration_seconds": 239,
+        "dependencies": [
+          "route",
+          "db-seed"
+        ],
+        "latest_finishing_dependency": "db-seed",
+        "ready_at": "2026-12-10T11:52:14Z",
+        "ready_dispatch_wait_seconds": 234,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T11:56:09Z",
+            "completed_at": "2026-12-10T11:56:10Z",
+            "duration_seconds": 1
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T11:56:10Z",
+            "completed_at": "2026-12-10T11:56:12Z",
+            "duration_seconds": 2
+          },
+          {
+            "name": "Run ./.github/actions/verified-build-inputs",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T11:56:12Z",
+            "completed_at": "2026-12-10T11:56:19Z",
+            "duration_seconds": 7
+          },
+          {
+            "name": "Run actions/download-artifact@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T11:56:19Z",
+            "completed_at": "2026-12-10T11:56:19Z",
+            "duration_seconds": 0
+          },
+          {
+            "name": "Run actions/download-artifact@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T11:56:19Z",
+            "completed_at": "2026-12-10T11:56:24Z",
+            "duration_seconds": 5
+          },
+          {
+            "name": "Build and seal the pending JSON cache snapshot",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T11:56:24Z",
+            "completed_at": "2026-12-10T11:59:55Z",
+            "duration_seconds": 211
+          },
+          {
+            "name": "Bind the JSON seed result and complete snapshot",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T11:59:55Z",
+            "completed_at": "2026-12-10T11:59:55Z",
+            "duration_seconds": 0
+          },
+          {
+            "name": "Run actions/upload-artifact@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T11:59:55Z",
+            "completed_at": "2026-12-10T12:00:02Z",
+            "duration_seconds": 7
+          },
+          {
+            "name": "Run actions/upload-artifact@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T12:00:02Z",
+            "completed_at": "2026-12-10T12:00:03Z",
+            "duration_seconds": 1
+          },
+          {
+            "name": "Run actions/upload-artifact@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T12:00:03Z",
+            "completed_at": "2026-12-10T12:00:04Z",
+            "duration_seconds": 1
+          },
+          {
+            "name": "Run actions/upload-artifact@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T12:00:04Z",
+            "completed_at": "2026-12-10T12:00:05Z",
+            "duration_seconds": 1
+          },
+          {
+            "name": "Post Run ./.github/actions/verified-build-inputs",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T12:00:05Z",
+            "completed_at": "2026-12-10T12:00:05Z",
+            "duration_seconds": 0
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T12:00:05Z",
+            "completed_at": "2026-12-10T12:00:06Z",
+            "duration_seconds": 1
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T12:00:06Z",
+            "completed_at": "2026-12-10T12:00:06Z",
+            "duration_seconds": 0
+          }
+        ]
+      },
+      {
+        "id": 149130651341,
+        "name": "db-cache",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-10T11:56:47Z",
+        "completed_at": "2026-12-10T12:03:33Z",
+        "duration_seconds": 406,
+        "dependencies": [
+          "route",
+          "seed"
+        ],
+        "latest_finishing_dependency": "seed",
+        "ready_at": "2026-12-10T11:56:07Z",
+        "ready_dispatch_wait_seconds": 40,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T11:56:48Z",
+            "completed_at": "2026-12-10T11:56:49Z",
+            "duration_seconds": 1
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T11:56:49Z",
+            "completed_at": "2026-12-10T11:56:51Z",
+            "duration_seconds": 2
+          },
+          {
+            "name": "Run ./.github/actions/verified-build-inputs",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T11:56:51Z",
+            "completed_at": "2026-12-10T11:57:05Z",
+            "duration_seconds": 14
+          },
+          {
+            "name": "Run actions/download-artifact@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T11:57:05Z",
+            "completed_at": "2026-12-10T11:57:07Z",
+            "duration_seconds": 2
+          },
+          {
+            "name": "Run actions/download-artifact@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T11:57:07Z",
+            "completed_at": "2026-12-10T11:57:15Z",
+            "duration_seconds": 8
+          },
+          {
+            "name": "Verify the isolated warm and partial database recovery chain",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T11:57:15Z",
+            "completed_at": "2026-12-10T12:03:27Z",
+            "duration_seconds": 372
+          },
+          {
+            "name": "Run actions/upload-artifact@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T12:03:27Z",
+            "completed_at": "2026-12-10T12:03:28Z",
+            "duration_seconds": 1
+          },
+          {
+            "name": "Run actions/upload-artifact@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T12:03:28Z",
+            "completed_at": "2026-12-10T12:03:30Z",
+            "duration_seconds": 2
+          },
+          {
+            "name": "Post Run ./.github/actions/verified-build-inputs",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T12:03:30Z",
+            "completed_at": "2026-12-10T12:03:30Z",
+            "duration_seconds": 0
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T12:03:30Z",
+            "completed_at": "2026-12-10T12:03:31Z",
+            "duration_seconds": 1
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T12:03:31Z",
+            "completed_at": "2026-12-10T12:03:31Z",
+            "duration_seconds": 0
+          }
+        ]
+      },
+      {
+        "id": 149132912535,
+        "name": "json-cache (json-recovery)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-10T12:00:10Z",
+        "completed_at": "2026-12-10T12:07:50Z",
+        "duration_seconds": 460,
+        "dependencies": [
+          "route",
+          "seed",
+          "json-seed"
+        ],
+        "latest_finishing_dependency": "json-seed",
+        "ready_at": "2026-12-10T12:00:07Z",
+        "ready_dispatch_wait_seconds": 3,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T12:00:10Z",
+            "completed_at": "2026-12-10T12:00:12Z",
+            "duration_seconds": 2
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T12:00:12Z",
+            "completed_at": "2026-12-10T12:00:14Z",
+            "duration_seconds": 2
+          },
+          {
+            "name": "Run ./.github/actions/verified-build-inputs",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T12:00:14Z",
+            "completed_at": "2026-12-10T12:00:23Z",
+            "duration_seconds": 9
+          },
+          {
+            "name": "Run actions/download-artifact@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T12:00:23Z",
+            "completed_at": "2026-12-10T12:00:24Z",
+            "duration_seconds": 1
+          },
+          {
+            "name": "Run actions/download-artifact@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T12:00:24Z",
+            "completed_at": "2026-12-10T12:00:29Z",
+            "duration_seconds": 5
+          },
+          {
+            "name": "Run actions/download-artifact@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T12:00:29Z",
+            "completed_at": "2026-12-10T12:00:33Z",
+            "duration_seconds": 4
+          },
+          {
+            "name": "Run actions/download-artifact@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T12:00:33Z",
+            "completed_at": "2026-12-10T12:00:34Z",
+            "duration_seconds": 1
+          },
+          {
+            "name": "Verify the private JSON cache branch",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T12:00:34Z",
+            "completed_at": "2026-12-10T12:07:44Z",
+            "duration_seconds": 430
+          },
+          {
+            "name": "Run actions/upload-artifact@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T12:07:44Z",
+            "completed_at": "2026-12-10T12:07:46Z",
+            "duration_seconds": 2
+          },
+          {
+            "name": "Run actions/upload-artifact@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T12:07:46Z",
+            "completed_at": "2026-12-10T12:07:47Z",
+            "duration_seconds": 1
+          },
+          {
+            "name": "Post Run ./.github/actions/verified-build-inputs",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T12:07:47Z",
+            "completed_at": "2026-12-10T12:07:47Z",
+            "duration_seconds": 0
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T12:07:47Z",
+            "completed_at": "2026-12-10T12:07:48Z",
+            "duration_seconds": 1
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T12:07:48Z",
+            "completed_at": "2026-12-10T12:07:48Z",
+            "duration_seconds": 0
+          }
+        ]
+      },
+      {
+        "id": 149132912561,
+        "name": "json-cache (json-warm)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-10T12:00:09Z",
+        "completed_at": "2026-12-10T12:03:32Z",
+        "duration_seconds": 203,
+        "dependencies": [
+          "route",
+          "seed",
+          "json-seed"
+        ],
+        "latest_finishing_dependency": "json-seed",
+        "ready_at": "2026-12-10T12:00:07Z",
+        "ready_dispatch_wait_seconds": 2,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T12:00:10Z",
+            "completed_at": "2026-12-10T12:00:11Z",
+            "duration_seconds": 1
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T12:00:11Z",
+            "completed_at": "2026-12-10T12:00:13Z",
+            "duration_seconds": 2
+          },
+          {
+            "name": "Run ./.github/actions/verified-build-inputs",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T12:00:13Z",
+            "completed_at": "2026-12-10T12:00:20Z",
+            "duration_seconds": 7
+          },
+          {
+            "name": "Run actions/download-artifact@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T12:00:20Z",
+            "completed_at": "2026-12-10T12:00:21Z",
+            "duration_seconds": 1
+          },
+          {
+            "name": "Run actions/download-artifact@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T12:00:21Z",
+            "completed_at": "2026-12-10T12:00:25Z",
+            "duration_seconds": 4
+          },
+          {
+            "name": "Run actions/download-artifact@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T12:00:25Z",
+            "completed_at": "2026-12-10T12:00:27Z",
+            "duration_seconds": 2
+          },
+          {
+            "name": "Run actions/download-artifact@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T12:00:27Z",
+            "completed_at": "2026-12-10T12:00:28Z",
+            "duration_seconds": 1
+          },
+          {
+            "name": "Verify the private JSON cache branch",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T12:00:28Z",
+            "completed_at": "2026-12-10T12:03:28Z",
+            "duration_seconds": 180
+          },
+          {
+            "name": "Run actions/upload-artifact@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T12:03:28Z",
+            "completed_at": "2026-12-10T12:03:29Z",
+            "duration_seconds": 1
+          },
+          {
+            "name": "Run actions/upload-artifact@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T12:03:29Z",
+            "completed_at": "2026-12-10T12:03:30Z",
+            "duration_seconds": 1
+          },
+          {
+            "name": "Post Run ./.github/actions/verified-build-inputs",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T12:03:30Z",
+            "completed_at": "2026-12-10T12:03:30Z",
+            "duration_seconds": 0
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T12:03:30Z",
+            "completed_at": "2026-12-10T12:03:31Z",
+            "duration_seconds": 1
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T12:03:31Z",
+            "completed_at": "2026-12-10T12:03:31Z",
+            "duration_seconds": 0
+          }
+        ]
+      },
+      {
+        "id": 149137505428,
+        "name": "assemble",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-10T12:07:52Z",
+        "completed_at": "2026-12-10T12:08:08Z",
+        "duration_seconds": 16,
+        "dependencies": [
+          "route",
+          "seed",
+          "db-cache",
+          "json-seed",
+          "json-cache (json-warm)",
+          "json-cache (json-recovery)"
+        ],
+        "latest_finishing_dependency": "json-cache (json-recovery)",
+        "ready_at": "2026-12-10T12:07:50Z",
+        "ready_dispatch_wait_seconds": 2,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T12:07:53Z",
+            "completed_at": "2026-12-10T12:07:54Z",
+            "duration_seconds": 1
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T12:07:54Z",
+            "completed_at": "2026-12-10T12:07:56Z",
+            "duration_seconds": 2
+          },
+          {
+            "name": "Run actions/setup-python@v5",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T12:07:56Z",
+            "completed_at": "2026-12-10T12:07:57Z",
+            "duration_seconds": 1
+          },
+          {
+            "name": "Run python -m pip install --timeout 30 --retries 2 -r requirements.txt",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T12:07:57Z",
+            "completed_at": "2026-12-10T12:07:58Z",
+            "duration_seconds": 1
+          },
+          {
+            "name": "Run actions/download-artifact@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T12:07:58Z",
+            "completed_at": "2026-12-10T12:07:59Z",
+            "duration_seconds": 1
+          },
+          {
+            "name": "Run actions/download-artifact@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T12:07:59Z",
+            "completed_at": "2026-12-10T12:08:00Z",
+            "duration_seconds": 1
+          },
+          {
+            "name": "Fetch every exact run-local result and enforce archive digests",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T12:08:00Z",
+            "completed_at": "2026-12-10T12:08:02Z",
+            "duration_seconds": 2
+          },
+          {
+            "name": "Require all nine complete and equivalent scenarios",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T12:08:02Z",
+            "completed_at": "2026-12-10T12:08:04Z",
+            "duration_seconds": 2
+          },
+          {
+            "name": "Run actions/upload-artifact@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T12:08:04Z",
+            "completed_at": "2026-12-10T12:08:06Z",
+            "duration_seconds": 2
+          },
+          {
+            "name": "Post Run actions/setup-python@v5",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T12:08:06Z",
+            "completed_at": "2026-12-10T12:08:06Z",
+            "duration_seconds": 0
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T12:08:06Z",
+            "completed_at": "2026-12-10T12:08:06Z",
+            "duration_seconds": 0
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T12:08:06Z",
+            "completed_at": "2026-12-10T12:08:06Z",
+            "duration_seconds": 0
+          }
+        ]
+      },
+      {
+        "id": 149137689131,
+        "name": "full-source",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-10T12:08:10Z",
+        "completed_at": "2026-12-10T12:08:34Z",
+        "duration_seconds": 24,
+        "dependencies": [
+          "route",
+          "cold",
+          "db-seed",
+          "seed",
+          "quality",
+          "db-cache",
+          "json-seed",
+          "json-cache (json-warm)",
+          "json-cache (json-recovery)",
+          "assemble",
+          "browser"
+        ],
+        "latest_finishing_dependency": "assemble",
+        "ready_at": "2026-12-10T12:08:08Z",
+        "ready_dispatch_wait_seconds": 2,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T12:08:11Z",
+            "completed_at": "2026-12-10T12:08:12Z",
+            "duration_seconds": 1
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T12:08:12Z",
+            "completed_at": "2026-12-10T12:08:14Z",
+            "duration_seconds": 2
+          },
+          {
+            "name": "Enforce every selected verification result",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T12:08:14Z",
+            "completed_at": "2026-12-10T12:08:14Z",
+            "duration_seconds": 0
+          },
+          {
+            "name": "Run actions/download-artifact@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T12:08:14Z",
+            "completed_at": "2026-12-10T12:08:15Z",
+            "duration_seconds": 1
+          },
+          {
+            "name": "Run actions/download-artifact@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T12:08:15Z",
+            "completed_at": "2026-12-10T12:08:16Z",
+            "duration_seconds": 1
+          },
+          {
+            "name": "Run actions/download-artifact@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T12:08:16Z",
+            "completed_at": "2026-12-10T12:08:17Z",
+            "duration_seconds": 1
+          },
+          {
+            "name": "Run actions/download-artifact@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T12:08:17Z",
+            "completed_at": "2026-12-10T12:08:18Z",
+            "duration_seconds": 1
+          },
+          {
+            "name": "Run actions/download-artifact@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T12:08:19Z",
+            "completed_at": "2026-12-10T12:08:20Z",
+            "duration_seconds": 1
+          },
+          {
+            "name": "Run actions/download-artifact@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T12:08:20Z",
+            "completed_at": "2026-12-10T12:08:23Z",
+            "duration_seconds": 3
+          },
+          {
+            "name": "Restore the fully accepted candidate",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T12:08:23Z",
+            "completed_at": "2026-12-10T12:08:25Z",
+            "duration_seconds": 2
+          },
+          {
+            "name": "Prepare a publication-eligible catalog only after every full gate",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T12:08:25Z",
+            "completed_at": "2026-12-10T12:08:26Z",
+            "duration_seconds": 1
+          },
+          {
+            "name": "Run actions/upload-artifact@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T12:08:26Z",
+            "completed_at": "2026-12-10T12:08:29Z",
+            "duration_seconds": 3
+          },
+          {
+            "name": "Run actions/upload-artifact@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T12:08:29Z",
+            "completed_at": "2026-12-10T12:08:32Z",
+            "duration_seconds": 3
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T12:08:32Z",
+            "completed_at": "2026-12-10T12:08:32Z",
+            "duration_seconds": 0
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-10T12:08:32Z",
+            "completed_at": "2026-12-10T12:08:32Z",
+            "duration_seconds": 0
+          }
+        ]
+      }
+    ]
+  },
+  "delta_seconds": {
+    "elapsed": 124,
+    "critical_execution": 96,
+    "critical_ready_dispatch_wait": 28
+  },
+  "infrastructure": {
+    "run_id": 48538855232,
+    "head_sha": "565c0598b79722aae8cf724d969d50f0b93d979f",
+    "conclusion": "success",
+    "started_at": "2026-12-10T11:47:00Z",
+    "last_job_completed_at": "2026-12-10T11:48:10Z",
+    "elapsed_seconds": 70,
+    "python_312": {
+      "job_id": 149125341229,
+      "discovered": 505,
+      "passed": 503,
+      "skipped": 2,
+      "test_seconds": 57.113,
+      "job_seconds": 67
+    },
+    "python_310": {
+      "job_id": 149125341532,
+      "discovered": 505,
+      "passed": 503,
+      "skipped": 2,
+      "test_seconds": 53.054,
+      "job_seconds": 67
+    },
+    "skip_reason": "Two RealJapaneseSourceAcceptance tests require VOCAB_JA_SOURCE_DIR, absent in infrastructure jobs; complete source validation runs in production equivalence."
+  }
+}
