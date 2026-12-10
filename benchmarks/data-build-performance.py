@@ -9,7 +9,7 @@ from chinese_correction_audit import CorrectionAudit,file_info
 from chinese_matching_audit import MatchingAudit,LEGACY,CURRENT
 from historical_context import verified_sources,catalog_context,validation as frozen_validation
 from paged_catalog_audit import audit as audit_paged_catalog
-from build_audit_workers import optional_layer_audits
+from build_audit_workers import optional_layer_audits,validate_japanese_profile
 
 BASELINE='a2e4f96befb3c9918cda204f42cfcbfebc776d61'
 SOURCE_SHA='18bcfffb78a3d3d00b2d54280aa9569bceb712dd251e4cf1b0214f03c392df66'
@@ -135,8 +135,9 @@ def _single(repo,source,tomoshi,work,producer,layer_cache,matching_policy,valida
         with audit_timing(audit_seconds,'paged_catalog'):
             paging=audit_paged_catalog(output,manifest,inventory['files'])
         if paging['file_count']:evidence['paging_verification']=paging
+        audit_profiles={}
         optional_proofs,optional_seconds,audit_groups=optional_layer_audits(
-            output,repo,manifest,inventory['files'],japanese_sources,audit_workers)
+            output,repo,manifest,inventory['files'],japanese_sources,audit_workers,profiles=audit_profiles)
         evidence.update(optional_proofs);audit_seconds.update(optional_seconds)
         if expected_references is not None:
             with audit_timing(audit_seconds,'chinese_references_and_candidates'):
@@ -212,7 +213,7 @@ def _single(repo,source,tomoshi,work,producer,layer_cache,matching_policy,valida
         evidence.update({'translation_statuses':report['translation_statuses'],'note_statuses':report['note_statuses'],
                          'public_files':inventory['files'],'public_manifest':report['manifest'],
                          'master_counts':report['master_counts'],'example_counts':report['example_counts']})
-        return {'phase_seconds':report['phase_seconds'],'audit_seconds':audit_seconds,'audit_groups':audit_groups,'workers':report['workers'],'cache_check_runs_seconds':checks,'layer_reuse':report.get('layer_reuse'),
+        return {'phase_seconds':report['phase_seconds'],'audit_seconds':audit_seconds,'audit_groups':audit_groups,'audit_profiles':audit_profiles,'workers':report['workers'],'cache_check_runs_seconds':checks,'layer_reuse':report.get('layer_reuse'),
                 'export_cache_reuse':report.get('export_cache_reuse'),'export_cache_key':report.get('export_cache_key'),
                 'peak_process_rss_including_validation_mib':round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss/1024,2),
                 'peak_child_rss_mib':round(resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss/1024,2),
@@ -590,6 +591,7 @@ def clone_cache(source, destination, expected):
 def no_evidence_timings(value):
     if isinstance(value, dict):
         require(not ({'phase_seconds', 'audit_seconds', 'audit_groups', 'audit_wall_seconds',
+                      'audit_profiles', 'phases_seconds', 'total_seconds',
                       'subprocess_wall_seconds', 'cache_check_runs_seconds'} & value.keys()),
                 'timings leaked into deterministic evidence')
         for child in value.values():
@@ -615,6 +617,14 @@ def verify_result(name, result, candidate, context, *, compare_candidate=True):
     require(set(result['audit_seconds']) == expected_stages, 'incomplete independent audit stages: ' + name)
     for stage, seconds in result['audit_seconds'].items():
         finite_seconds(seconds, name + '/' + stage)
+    profiles = result.get('audit_profiles', {})
+    require(isinstance(profiles, dict)
+            and set(profiles) == (set() if name == 'baseline' else {'japanese_catalog'}),
+            'independent audit profile scope changed: ' + name)
+    if profiles:
+        validate_japanese_profile(profiles['japanese_catalog'], result['audit_seconds']['japanese_catalog'],
+                                  evidence['japanese_verification'], evidence['public_files'],
+                                  evidence['public_manifest']['version'])
     groups = result.get('audit_groups', {})
     require(set(groups) == (set() if name == 'baseline' else {'optional_layers'}), 'audit group scope changed: ' + name)
     if groups:
@@ -950,7 +960,7 @@ def complete_report(args, context, records, *, distributed, layer_bytes, export_
                       'builds': 9, 'candidate_independent_audits': 8, 'audit_workers': context['audit_workers'],
                       'same_runner_cold_pair': True, 'cache_speedup_comparison': not distributed,
                       'stage_inputs': stage_inputs or {}},
-        'audit_timing_scope': 'audit_seconds are worker-stage elapsed values; audit_groups wall_seconds replace overlapping members in audit_wall_seconds. Build plus audit wall intervals do not overlap. All nine subprocess values are cumulative work, not workflow elapsed time.',
+        'audit_timing_scope': 'audit_seconds are worker-stage elapsed values; audit_groups wall_seconds replace overlapping members in audit_wall_seconds. audit_profiles are disjoint subphases already included in their worker elapsed values, never additional wall time or deterministic evidence. Build plus audit wall intervals do not overlap. All nine subprocess values are cumulative work, not workflow elapsed time.',
     }
     for key in ('paging_verification', 'japanese_verification', 'japanese_learning_verification', 'pitch_accent_verification'):
         report[key] = candidate.get(key)

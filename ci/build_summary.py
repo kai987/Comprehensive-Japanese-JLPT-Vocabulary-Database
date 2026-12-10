@@ -113,6 +113,17 @@ def render(report):
                   '| Audit stage | Total (s) | Timed builds |', '| --- | ---: | ---: |']
         for stage, values in audit_stages.items():
             lines.append(f'| {AUDIT_LABELS.get(stage, stage)} | {total(values)} | {len(values)} |')
+    japanese_phases = {}
+    for _, result in runs:
+        profile = result.get('audit_profiles', {}).get('japanese_catalog', {})
+        for phase, seconds in profile.get('phases_seconds', {}).items():
+            japanese_phases.setdefault(phase, []).append(seconds)
+    if japanese_phases:
+        lines += ['', 'Japanese audit subphases are already included in Japanese catalog elapsed time above. '
+                  'They are diagnostic intervals, not additional wall time or content proof.', '',
+                  '| Japanese audit subphase | Total (s) | Timed builds |', '| --- | ---: | ---: |']
+        for phase, values in japanese_phases.items():
+            lines.append(f'| {phase} | {total(values)} | {len(values)} |')
     if report.get('export_cache_scenarios'):
         checked = all(value.get('exact_evidence_matches_uncached') is True
                       for value in report['export_cache_scenarios'].values())

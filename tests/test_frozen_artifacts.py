@@ -163,6 +163,22 @@ class FrozenArtifactsTests(unittest.TestCase):
         self.assertIn('outside these nine build measurements', summary)
         self.assertIn('cumulative work across jobs, not workflow elapsed time', summary)
 
+    def test_japanese_subphase_diagnostics_do_not_inflate_audit_or_build_totals(self):
+        result = {'phase_seconds': {'cold_build_total': 10}, 'subprocess_wall_seconds': 20,
+                  'audit_seconds': {'japanese_catalog': 7}, 'audit_wall_seconds': 7.5,
+                  'audit_profiles': {'japanese_catalog': {
+                      'total_seconds': 6.8,
+                      'phases_seconds': {'structural_validation': 2.3, 'core_reconstruction': 4.5}}}}
+        report = {'equivalent': True, 'runs': {'candidate': result}}
+        original = copy.deepcopy(report)
+        summary = render(report)
+        self.assertIn('| candidate | 10 | 20 | 7.5 |', summary)
+        self.assertIn('| **All 1 builds** | **10** | **20** | **7.5** |', summary)
+        self.assertIn('| structural_validation | 2.3 | 1 |', summary)
+        self.assertIn('already included in Japanese catalog elapsed time', summary)
+        self.assertIn('not additional wall time or content proof', summary)
+        self.assertEqual(report, original)
+
 
 class WorkflowArtifactContractsTests(unittest.TestCase):
     @classmethod
