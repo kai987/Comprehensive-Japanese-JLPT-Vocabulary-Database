@@ -17,6 +17,9 @@ from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
+from scripts import export_cache
+from tests import test_public_catalog
+
 ROOT = Path(__file__).resolve().parents[1]
 BENCHMARKS = ROOT / 'benchmarks'
 sys.path.insert(0, str(BENCHMARKS))
@@ -89,6 +92,19 @@ class StageHandoffTests(unittest.TestCase):
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
         self.root = Path(self.temp.name)
+        # A real, tiny production export cache exercises the handoff format.
+        # Only source volume and build subprocesses are synthetic here.
+        self.fixture = test_public_catalog.PublicCatalogTests()
+        self.fixture.setUp()
+        self.addCleanup(self.fixture.doCleanups)
+        self.core = self.fixture.root / self.fixture.version
+        self.core_summary = {name: copy.deepcopy(self.fixture.m[name]) for name in export_cache.SUMMARY_FIELDS}
+        self.core_identity = {'schema': 1, 'kind': 'stable-public-core',
+                              'layers': dict.fromkeys(export_cache.LAYERS, 'a' * 64),
+                              'code': {'scripts/catalog_core.py': 'b' * 64}}
+        self.cache_key = export_cache.fingerprint(self.core_identity)
+        count = patch.object(comparison, 'ENTRIES', self.core_summary['entries'])
+        count.start(); self.addCleanup(count.stop)
         self.repo = self.root / 'repo'
         (self.repo / 'scripts').mkdir(parents=True)
         (self.repo / 'scripts/vocab.py').write_text('fixture = True\n')
@@ -106,14 +122,26 @@ class StageHandoffTests(unittest.TestCase):
         self.state = self.root / 'state'
         self.state.mkdir()
         self.make_cache(self.state / 'layers')
-        self.reference = {'schema': 1, 'kind': 'full-source-seed', 'context': self.context,
+        self.reference = {'schema': comparison.STAGE_SCHEMA, 'kind': 'full-source-seed', 'context': self.context,
                           'runs': {name: self.records[name] for name in comparison.SEED_SCENARIOS},
-                          'cache_files': comparison.cache_inventory(self.state / 'layers')}
+                          'cache_files': comparison.cache_inventory(self.state / 'layers'),
+                          'stage_inputs': {'cold': '5' * 64, 'db-seed': '6' * 64}}
         self.reference_sha = self.write(self.state / 'reference.json', self.reference)
+        self.json_state = self.root / 'json-state'
+        self.populate_core(self.json_state / 'export-core')
+        self.snapshot = comparison.snapshot_tools().describe(
+            self.json_state / 'export-core', self.cache_key,
+            execution_id=self.context['execution_id'], seed_reference_sha256=self.reference_sha)
+        self.snapshot_sha = self.write(self.json_state / 'snapshot.json', self.snapshot)
+        self.cache_bytes = sum(proof['bytes'] for proof in self.snapshot['files'].values())
 
     def write(self, path, value):
+        path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(json.dumps(value, ensure_ascii=False, allow_nan=False))
         return hashlib.sha256(path.read_bytes()).hexdigest()
+
+    def populate_core(self, path):
+        export_cache.ExportCache(path, self.core_identity).store_from(self.core, self.core_summary)
 
     def make_cache(self, root):
         for index, kind in enumerate(('master', 'examples', 'chinese')):
@@ -178,7 +206,7 @@ class StageHandoffTests(unittest.TestCase):
             reuse['examples'] = False
         result['layer_reuse'] = reuse
         if name.startswith('json-'):
-            result.update(export_cache_key='f' * 64, export_cache_reuse=name == 'json-warm',
+            result.update(export_cache_key=self.cache_key, export_cache_reuse=name == 'json-warm',
                           actual_evidence_sha256=comparison.evidence_digest(evidence), exact_evidence_matches_uncached=True)
         return result
 
@@ -186,19 +214,88 @@ class StageHandoffTests(unittest.TestCase):
         return SimpleNamespace(candidate=self.repo, state_dir=self.state, state_sha256=self.reference_sha,
                                execution_id=self.context['execution_id'], audit_workers=2,
                                candidate_producer=None, baseline_producer=None,
+                               db_state_dir=self.state, json_state_dir=self.json_state,
                                output=self.root / 'full-build.json')
 
-    def branch(self, stage, context=None):
-        return {'schema': 1, 'kind': stage, 'context': copy.deepcopy(context or self.context),
-                'reference_sha256': self.reference_sha,
-                'runs': {name: copy.deepcopy(self.records[name]) for name in comparison.BRANCH_SCENARIOS[stage]},
-                'cache_bytes': {'master': 1, 'examples': 1, 'chinese': 1} if stage == 'db-cache' else 1}
+    def branch(self, stage, *, seed_sha=None):
+        result = {'schema': comparison.STAGE_SCHEMA, 'kind': stage, 'context': copy.deepcopy(self.context),
+                  'reference_sha256': self.reference_sha,
+                  'runs': {name: copy.deepcopy(self.records[name]) for name in comparison.BRANCH_SCENARIOS[stage]},
+                  'cache_bytes': {'master': 1, 'examples': 1, 'chinese': 1} if stage == 'db-cache' else self.cache_bytes}
+        if stage != 'db-cache':
+            result['snapshot_sha256'] = self.snapshot_sha
+        if stage in ('json-warm', 'json-recovery'):
+            result['json_seed_sha256'] = seed_sha
+        return result
 
-    def prepare_branches(self, db=None, core=None):
+    def prepare_branches(self, *, db=None, seed=None, warm=None, recovery=None):
         args = self.args()
-        args.db_result, args.json_result = self.root / 'db.json', self.root / 'json.json'
-        args.db_result_sha256 = self.write(args.db_result, db or self.branch('db-cache'))
-        args.json_result_sha256 = self.write(args.json_result, core or self.branch('json-cache'))
+        args.db_result, args.json_seed_result = self.root / 'db.json', self.root / 'json-seed.json'
+        args.json_warm_result, args.json_recovery_result = self.root / 'warm.json', self.root / 'recovery.json'
+        args.json_snapshot, args.json_snapshot_sha256 = self.json_state / 'snapshot.json', self.snapshot_sha
+        args.db_result_sha256 = self.write(args.db_result, self.branch('db-cache') if db is None else db)
+        args.json_seed_result_sha256 = self.write(args.json_seed_result, self.branch('json-seed') if seed is None else seed)
+        args.json_warm_result_sha256 = self.write(args.json_warm_result,
+            self.branch('json-warm', seed_sha=args.json_seed_result_sha256) if warm is None else warm)
+        args.json_recovery_result_sha256 = self.write(args.json_recovery_result,
+            self.branch('json-recovery', seed_sha=args.json_seed_result_sha256) if recovery is None else recovery)
+        return args
+
+    def build_args(self, stage):
+        args = self.args()
+        args.stage, args.work = stage, self.root / ('work-' + stage)
+        args.work.mkdir()
+        args.output = self.root / stage / 'result.json'
+        args.baseline = self.root / 'baseline'
+        args.candidate_producer = self.context['candidate_producer']
+        args.baseline_producer = self.context['baseline_producer']
+        args.source, args.tomoshi = self.root / 'source', self.root / 'tomoshi.db'
+        args.japanese_sources, args.frozen_lock = self.root / 'japanese', self.repo / 'ci/frozen-source-pair.json'
+        args.retain_candidate = None
+        return args
+
+    def context_for(self, _args, _baseline_producer=None, *, include_baseline=True):
+        context = copy.deepcopy(self.context)
+        if not include_baseline:
+            context.pop('baseline_producer')
+        return context
+
+    def simulated_build(self, calls):
+        def run(_args, name, *_pos, **options):
+            calls.append(name)
+            layers, cores = options.get('layers'), options.get('cores')
+            if name == 'db-seed':
+                self.assertFalse(layers.exists())
+                self.make_cache(layers)
+            elif name == 'db-partial':
+                self.assertFalse((layers / 'examples').exists())
+                shutil.copytree(self.state / 'layers/examples', layers / 'examples')
+            elif name.startswith('json-'):
+                target = cores / self.cache_key / 'entries/1.json'
+                original = (self.core / 'entries/1.json').read_bytes()
+                if name in ('json-seed', 'json-missing'):
+                    self.assertFalse(target.exists())
+                else:
+                    self.assertEqual(target.read_bytes(), original + (b'\n' if name == 'json-corrupt' else b''))
+                if name != 'json-warm':
+                    self.populate_core(cores)
+            return copy.deepcopy(self.records[name])
+        return run
+
+    def join_args(self, *, cold=None, pending=None, suffix='join'):
+        args = self.args()
+        args.state_dir = self.root / suffix
+        args.cold_result, args.db_seed_result = self.root / 'cold.json', self.root / 'db-seed.json'
+        if cold is None:
+            cold = {'schema': comparison.STAGE_SCHEMA, 'kind': 'cold-pair', 'context': copy.deepcopy(self.context),
+                    'runs': {name: copy.deepcopy(self.records[name]) for name in comparison.COLD_SCENARIOS}}
+        if pending is None:
+            pending = {'schema': comparison.STAGE_SCHEMA, 'kind': 'db-seed-pending',
+                       'context': self.context_for(args, include_baseline=False),
+                       'runs': {'db-seed': copy.deepcopy(self.records['db-seed'])},
+                       'cache_files': copy.deepcopy(self.reference['cache_files'])}
+        args.cold_result_sha256 = self.write(args.cold_result, cold)
+        args.db_seed_result_sha256 = self.write(args.db_seed_result, pending)
         return args
 
     def test_complete_assembly_retains_all_nine_proofs_and_only_same_runner_percentages(self):
@@ -208,6 +305,10 @@ class StageHandoffTests(unittest.TestCase):
         self.assertTrue(report['equivalent'])
         self.assertEqual(report['execution']['builds'], 9)
         self.assertEqual(report['execution']['candidate_independent_audits'], 8)
+        self.assertEqual(report['execution']['topology'], 'parallel-seed-json-branches')
+        self.assertEqual(set(report['execution']['stage_inputs']),
+                         {'cold', 'db-seed', 'seed', 'db-cache', 'json-seed', 'json-snapshot',
+                          'json-warm', 'json-recovery'})
         self.assertTrue(report['execution']['same_runner_cold_pair'])
         self.assertFalse(report['execution']['cache_speedup_comparison'])
         self.assertIn('reduction_percent', report)
@@ -231,22 +332,197 @@ class StageHandoffTests(unittest.TestCase):
             'other reference': lambda value: value.__setitem__('reference_sha256', '0' * 64),
             'missing scenario': lambda value: value['runs'].pop('json-corrupt'),
             'empty branch': lambda value: value['runs'].clear(),
-            'unexpected scenario': lambda value: value['runs'].__setitem__('extra', value['runs']['json-warm']),
+            'unexpected scenario': lambda value: value['runs'].__setitem__('json-warm', value['runs']['json-missing']),
             'changed proof': lambda value: value['runs']['json-corrupt']['evidence']['master'].__setitem__('proof', 'changed'),
             'miss reported hit': lambda value: value['runs']['json-missing'].__setitem__('export_cache_reuse', True),
             'changed cache key': lambda value: value['runs']['json-corrupt'].__setitem__('export_cache_key', '0' * 64),
-            'missing audit': lambda value: value['runs']['json-warm']['audit_seconds'].pop('pitch_accent'),
-            'overlapping total': lambda value: value['runs']['json-warm'].__setitem__('audit_wall_seconds', 100),
+            'missing audit': lambda value: value['runs']['json-missing']['audit_seconds'].pop('pitch_accent'),
+            'overlapping total': lambda value: value['runs']['json-missing'].__setitem__('audit_wall_seconds', 100),
+            'different JSON seed': lambda value: value.__setitem__('json_seed_sha256', '0' * 64),
+            'different JSON snapshot': lambda value: value.__setitem__('snapshot_sha256', '0' * 64),
+            'wrong cache size': lambda value: value.__setitem__('cache_bytes', 1),
+            'boolean schema': lambda value: value.__setitem__('schema', True),
         }
         for name, change in mutations.items():
             with self.subTest(case=name):
-                branch = self.branch('json-cache')
+                args = self.prepare_branches()
+                branch = self.branch('json-recovery', seed_sha=args.json_seed_result_sha256)
                 change(branch)
-                args = self.prepare_branches(core=branch)
+                args.json_recovery_result_sha256 = self.write(args.json_recovery_result, branch)
                 with self.assertRaises((ValueError, KeyError)):
                     comparison.stage_assemble(args)
                 self.assertFalse(args.output.exists())
                 self.assertFalse((self.root / 'full-build-evidence.json').exists())
+
+    def test_cold_and_pending_db_join_uses_external_digests_without_building(self):
+        args = self.join_args()
+        with patch.object(comparison, 'run_build', side_effect=AssertionError('join cannot build')), patch('builtins.print'):
+            comparison.stage_seed(args)
+        reference = json.loads((args.state_dir / 'reference.json').read_text())
+        self.assertEqual(reference['context'], self.context)
+        self.assertEqual(set(reference['runs']), set(comparison.SEED_SCENARIOS))
+        self.assertEqual(reference['stage_inputs'], {'cold': args.cold_result_sha256,
+                                                    'db-seed': args.db_seed_result_sha256})
+        self.assertFalse((args.state_dir / 'layers').exists())
+
+    def test_pending_db_cannot_supply_its_own_comparison_authority(self):
+        args = self.build_args('db-seed')
+        args.state_dir = self.root / 'pending-state'
+        changed = copy.deepcopy(self.records['db-seed'])
+        changed['evidence']['master']['proof'] = 'different independent DB result'
+        def build(_args, _name, *_pos, **options):
+            self.make_cache(options['layers'])
+            return changed
+        with patch.object(comparison, 'input_context', side_effect=self.context_for), \
+             patch.object(comparison, 'run_build', side_effect=build), patch('builtins.print'):
+            comparison.stage_db_seed(args)
+        pending = json.loads(args.output.read_text())
+        self.assertNotIn('baseline_producer', pending['context'])
+        self.assertNotIn('equivalent', pending)
+        self.assertNotIn('exact_evidence_matches_uncached', pending['runs']['db-seed'])
+        joined = self.join_args(pending=pending)
+        with self.assertRaisesRegex(ValueError, 'complete candidate evidence differs'):
+            comparison.stage_seed(joined)
+        self.assertFalse((joined.state_dir / 'reference.json').exists())
+
+    def test_join_rejects_mixed_context_incomplete_inventory_and_nonexact_proofs(self):
+        mutations = {
+            'execution': lambda value: value['context'].__setitem__('execution_id', 'another-run'),
+            'producer': lambda value: value['context'].__setitem__('candidate_producer', '0' * 64),
+            'runtime': lambda value: value['context']['runtime'].__setitem__('python', 'another-runtime'),
+            'source': lambda value: value['context']['sources']['JMdict_NG.gz'].__setitem__('sha256', '0' * 64),
+            'code': lambda value: value['context']['code']['ci_helpers']['cache_snapshot.py'].__setitem__('sha256', '0' * 64),
+            'unexpected baseline field': lambda value: value['context'].__setitem__('baseline_producer', 'b' * 64),
+            'missing producer': lambda value: value['context'].pop('candidate_producer'),
+            'partial inventory': lambda value: value['cache_files'].pop(next(iter(value['cache_files']))),
+            'extra run': lambda value: value['runs'].__setitem__('candidate', self.records['candidate']),
+            'changed proof': lambda value: value['runs']['db-seed']['evidence']['master'].__setitem__('proof', 'other'),
+            # Python considers True == 1. Canonical comparison must reject it.
+            'bool-int proof': lambda value: value['runs']['db-seed']['evidence']['public_manifest'].__setitem__('japaneseIndex', True),
+        }
+        for index, (name, mutation) in enumerate(mutations.items()):
+            with self.subTest(case=name):
+                args = self.join_args(suffix='join-' + str(index))
+                pending = json.loads(args.db_seed_result.read_text())
+                mutation(pending)
+                args.db_seed_result_sha256 = self.write(args.db_seed_result, pending)
+                with self.assertRaises((ValueError, KeyError)):
+                    comparison.stage_seed(args)
+                self.assertFalse((args.state_dir / 'reference.json').exists())
+        for field in ('cold_result_sha256', 'db_seed_result_sha256'):
+            args = self.join_args(suffix='digest-' + field)
+            setattr(args, field, '0' * 64)
+            with self.subTest(digest=field), self.assertRaisesRegex(ValueError, 'SHA-256 mismatch'):
+                comparison.stage_seed(args)
+
+    def test_assembly_requires_every_external_result_and_snapshot_digest(self):
+        for field in ('state_sha256', 'db_result_sha256', 'json_seed_result_sha256', 'json_snapshot_sha256',
+                      'json_warm_result_sha256', 'json_recovery_result_sha256'):
+            args = self.prepare_branches()
+            setattr(args, field, '0' * 64)
+            with self.subTest(digest=field), self.assertRaisesRegex(ValueError, 'SHA-256 mismatch|digest differs'):
+                comparison.stage_assemble(args)
+            self.assertFalse(args.output.exists())
+        for field in ('db_result', 'json_seed_result', 'json_snapshot', 'json_warm_result', 'json_recovery_result'):
+            args = self.prepare_branches()
+            setattr(args, field, self.root / 'absent.json')
+            with self.subTest(missing=field), self.assertRaisesRegex(ValueError, 'missing'):
+                comparison.stage_assemble(args)
+            self.assertFalse(args.output.exists())
+
+    def test_json_seed_requires_complete_proof_and_snapshot_binding(self):
+        mutations = {
+            'execution': lambda value: value['context'].__setitem__('execution_id', 'other'),
+            'reference': lambda value: value.__setitem__('reference_sha256', '0' * 64),
+            'snapshot': lambda value: value.__setitem__('snapshot_sha256', '0' * 64),
+            'key': lambda value: value['runs']['json-seed'].__setitem__('export_cache_key', '0' * 64),
+            'proof': lambda value: value['runs']['json-seed']['evidence']['master'].__setitem__('proof', 'different'),
+            'missing audit': lambda value: value['runs']['json-seed']['audit_seconds'].pop('japanese_catalog'),
+            'extra scenario': lambda value: value['runs'].__setitem__('json-warm', self.records['json-warm']),
+            'empty runs': lambda value: value['runs'].clear(),
+            'bad size': lambda value: value.__setitem__('cache_bytes', True),
+        }
+        for name, mutation in mutations.items():
+            with self.subTest(case=name):
+                seed = self.branch('json-seed')
+                mutation(seed)
+                args = self.prepare_branches(seed=seed)
+                with self.assertRaises((ValueError, KeyError)):
+                    comparison.stage_assemble(args)
+                self.assertFalse(args.output.exists())
+        snapshot = copy.deepcopy(self.snapshot)
+        snapshot['execution_id'] = 'other'
+        self.snapshot_sha = self.write(self.json_state / 'snapshot.json', snapshot)
+        args = self.prepare_branches()
+        with self.assertRaisesRegex(ValueError, 'another execution or seed'):
+            comparison.stage_assemble(args)
+        self.assertFalse(args.output.exists())
+
+    def test_distributed_stages_preserve_nine_builds_and_isolated_json_recovery(self):
+        calls = []
+        cold, db = self.build_args('cold'), self.build_args('db-seed')
+        db.state_dir = self.root / 'dag-db-state'
+        with patch.object(comparison, 'input_context', side_effect=self.context_for), \
+             patch.object(comparison, 'run_build', side_effect=self.simulated_build(calls)), patch('builtins.print'):
+            comparison.stage_cold(cold)
+            self.assertEqual(calls, ['baseline', 'candidate'])
+            comparison.stage_db_seed(db)
+            join = self.args()
+            join.state_dir = self.root / 'dag-reference'
+            join.cold_result, join.db_seed_result = cold.output, db.output
+            join.cold_result_sha256 = hashlib.sha256(cold.output.read_bytes()).hexdigest()
+            join.db_seed_result_sha256 = hashlib.sha256(db.output.read_bytes()).hexdigest()
+            comparison.stage_seed(join)
+            self.assertEqual(calls, ['baseline', 'candidate', 'db-seed'])
+            reference_sha = hashlib.sha256((join.state_dir / 'reference.json').read_bytes()).hexdigest()
+            branch_args = {}
+            for stage in ('db-cache', 'json-seed', 'json-warm', 'json-recovery'):
+                args = self.build_args(stage)
+                args.state_dir, args.state_sha256, args.db_state_dir = join.state_dir, reference_sha, db.state_dir
+                args.json_state_dir = self.root / 'dag-json-state'
+                if stage == 'db-cache':
+                    comparison.stage_db_cache(args)
+                elif stage == 'json-seed':
+                    comparison.stage_json_seed(args)
+                else:
+                    args.json_seed_result = branch_args['json-seed'].output
+                    args.json_seed_result_sha256 = hashlib.sha256(args.json_seed_result.read_bytes()).hexdigest()
+                    args.json_snapshot = args.json_state_dir / 'snapshot.json'
+                    args.json_snapshot_sha256 = hashlib.sha256(args.json_snapshot.read_bytes()).hexdigest()
+                    comparison.stage_json_branch(args)
+                branch_args[stage] = args
+            assembled = self.args()
+            assembled.state_dir, assembled.state_sha256 = join.state_dir, reference_sha
+            for field, stage in (('db_result', 'db-cache'), ('json_seed_result', 'json-seed'),
+                                 ('json_warm_result', 'json-warm'), ('json_recovery_result', 'json-recovery')):
+                path = branch_args[stage].output
+                setattr(assembled, field, path)
+                setattr(assembled, field + '_sha256', hashlib.sha256(path.read_bytes()).hexdigest())
+            assembled.json_snapshot = self.root / 'dag-json-state/snapshot.json'
+            assembled.json_snapshot_sha256 = hashlib.sha256(assembled.json_snapshot.read_bytes()).hexdigest()
+            report = comparison.stage_assemble(assembled)
+        self.assertEqual(calls, list(comparison.SCENARIOS))
+        self.assertEqual(report['execution']['candidate_independent_audits'], 8)
+        snapshot = json.loads(assembled.json_snapshot.read_text())
+        shared = self.root / 'dag-json-state/export-core'
+        for directory in (shared, branch_args['json-warm'].work / 'export-core',
+                          branch_args['json-recovery'].work / 'export-core'):
+            self.assertEqual(comparison.snapshot_tools().inventory(directory, self.cache_key), snapshot['files'])
+        leaf = self.cache_key + '/entries/1.json'
+        self.assertNotEqual((shared / leaf).stat().st_ino,
+                            (branch_args['json-recovery'].work / 'export-core' / leaf).stat().st_ino)
+
+    def test_all_entrypoint_retains_sequential_scenarios_and_same_runner_percentages(self):
+        args, calls = self.build_args('all'), []
+        with patch.object(comparison, 'input_context', side_effect=self.context_for), \
+             patch.object(comparison, 'run_build', side_effect=self.simulated_build(calls)), patch('builtins.print'):
+            report = comparison.run_all(args)
+        self.assertEqual(calls, list(comparison.SCENARIOS))
+        self.assertEqual(report['execution']['topology'], 'same-runner-sequential')
+        self.assertTrue(report['execution']['cache_speedup_comparison'])
+        self.assertEqual(report['execution']['stage_inputs'], {})
+        self.assertIn('layer_cache_reduction_percent', report)
+        self.assertIn('export_cache_reduction_percent', report)
 
     def test_reference_rejects_changed_code_and_unexpected_source_identity(self):
         args = self.args()
@@ -307,7 +583,7 @@ class StageHandoffTests(unittest.TestCase):
         self.assertEqual(db_calls, ['db-warm', 'db-partial'])
         self.assertEqual(set(result), {'db-warm', 'db-partial'})
         core_calls = []
-        key = 'f' * 64
+        key = self.cache_key
         target = args.work / 'export-core' / key / 'entries/0.json'
         def json_run(_args, name, *_pos, **_kwargs):
             core_calls.append(name)
@@ -322,7 +598,7 @@ class StageHandoffTests(unittest.TestCase):
             return copy.deepcopy(self.records[name])
         with patch.object(comparison, 'run_build', side_effect=json_run):
             result, size = comparison.json_builds(args, layers, self.candidate, self.context)
-        self.assertEqual(core_calls, list(comparison.BRANCH_SCENARIOS['json-cache']))
+        self.assertEqual(core_calls, list(comparison.JSON_SCENARIOS))
         self.assertEqual(set(result), set(core_calls))
         self.assertEqual(size, 2)
 

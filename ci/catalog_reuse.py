@@ -36,7 +36,8 @@ SHA = re.compile(r'[0-9a-f]{40}')
 DIGEST = re.compile(r'[0-9a-f]{64}')
 REPOSITORY = re.compile(r'[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+')
 CAPABILITIES = ('browseIndex', 'chineseIndex', 'japaneseIndex', 'japaneseLearning', 'pitchAccent')
-FULL_SOURCE_JOBS = {'route', 'seed', 'cache (db-cache)', 'cache (json-cache)',
+FULL_SOURCE_JOBS = {'route', 'cold', 'db-seed', 'seed', 'quality', 'db-cache',
+                    'json-seed', 'json-cache (json-warm)', 'json-cache (json-recovery)',
                     'assemble', 'browser', 'full-source'}
 
 

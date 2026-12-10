@@ -3,7 +3,8 @@
 本轮优化只改变验证与产物传递，不改变词条、释义、例句、音调或前端展示。
 实际性能数字与验收结果另外记录；这里说明工作流契约和故障处理。
 
-本轮完整 CI、实际 UI 分流、Pages 发布及线上核对均已完成，详见[正式验收与实测计时](ci-parallel-optimization-20261210.md)。
+前一轮完整 CI、实际 UI 分流、Pages 发布及线上核对的结果见[正式验收与实测计时](ci-parallel-optimization-20261210.md)。
+本文说明进一步拆分后的验证契约；历史实测数字不代表新编排已经达到相同或更短的时间。
 
 ## 按改动范围选择检查
 
@@ -23,21 +24,59 @@ UI 恢复必须通过 producer、完整扩展能力、原字节 ZIP 摘要、完
 
 ## 完整验证的依赖关系
 
-`seed` 在同一台 runner 顺序执行历史 baseline、candidate cold 和 DB seed。
-前两次继续使用同机性能对照。DB seed 通过后，将三库缓存的六个文件以及各自 SHA-256 写入参考记录。
+`cold` 在同一台 runner 顺序执行历史 baseline 与 candidate cold，保留同机对照条件。
+`db-seed` 在另一台 runner 同时执行首次数据库缓存构建，生成待比较的完整证据和三库缓存的六文件清单。
+它不能使用自己的结果作为未缓存候选的比较基准。
 
-随后两个独立 runner 分别复制自己的可写缓存，不使用 hardlink：
+`seed` 是两者的严格汇合点。它核对执行标识、来源、代码、producer、Python/SQLite 运行时，
+将 DB seed 的完整证据与 cold candidate 比较，并验证六文件缓存清单的结构与绑定。
+只有这些检查全部通过才形成完整参考记录；下游消费者仍需核对实际缓存文件的字节数和 SHA-256。
+
+```mermaid
+flowchart TD
+    route[改动分类] --> cold[同机冷构建对照]
+    route --> dbseed[首次数据库缓存构建]
+    cold --> seed[完整证据汇合]
+    dbseed --> seed
+    cold --> quality[质量检查]
+    cold --> browser[浏览器检查]
+    seed --> dbcache[数据库缓存验证]
+    seed --> jsonseed[首次 JSON 缓存构建]
+    jsonseed --> warm[JSON 正常命中]
+    jsonseed --> recovery[缺文件后连续损坏恢复]
+    dbcache --> assemble[九场景汇总]
+    warm --> assemble
+    recovery --> assemble
+    assemble --> gate[最终检查与产物资格]
+    quality --> gate
+    browser --> gate
+```
+
+图中展示主要数据依赖。最终 gate 还显式检查所有选中 job 的结论，不依靠间接依赖推断通过。
+
+后续分支各自复制可写缓存，不使用 hardlink 或共享可写目录：
 
 | 分支 | 顺序执行的场景 | 必须证明 |
 | --- | --- | --- |
-| `cache (db-cache)` | DB warm、DB partial | 全命中；仅 examples 层缺失时只重建该层 |
-| `cache (json-cache)` | JSON seed、warm、missing、corrupt | 首次生成；完整命中；缺文件和坏文件均重新生成正确结果 |
+| `db-cache` | DB warm、DB partial | 全命中；仅 examples 层缺失时只重建该层 |
+| `json-seed` | JSON seed | 从空 JSON 缓存首次生成完整、已封存的缓存 |
+| `json-cache (json-warm)` | JSON warm | 独立副本完整命中 |
+| `json-cache (json-recovery)` | JSON missing、JSON corrupt | 缺文件修复后，继续在同一份缓存上注入损坏并再次恢复 |
+
+JSON warm 成功时只读取缓存，不调用缓存保存操作，因此可以独立执行。
+两个故障恢复场景保持顺序，继续覆盖同一路径连续恢复，不能将它们改成独立副本后仍声称保留该覆盖。
+JSON seed 的完整目录通过单独快照绑定：包括文件集合、各文件字节数与 SHA-256，
+以及 `core-cache.json` 的 key、identity、summary 和文件清单。
+外部快照摘要与执行、参考记录共同绑定；消费者拒绝符号链接、额外文件和不匹配的数据，复制后再次核验。
 
 每次候选构建都重新执行完整独立审计，并与未缓存的候选完整证据比较。
 `assemble` 必须收齐恰好九个场景和八次候选审计，核对 run/attempt 执行标识、代码输入、producer、原始来源、Python/SQLite 运行时、缓存命中情况和全部 proof。
 分支结果 ZIP 的 GitHub digest 不匹配会直接失败，不只显示下载警告。
 
-真实数据浏览器检查在 `seed` 完成后与两条缓存链并行，不再等待全部缓存场景。
+`quality` 在 `cold` 完成后恢复并核对实际候选目录，独立执行固定日语匹配评估、中文释义筛查、
+缺失义项翻译队列检查和义项例句覆盖检查。检查命令与原有阈值保留；任一失败均阻止最终通过和发布资格。
+
+真实数据浏览器检查在 `cold` 完成后与质量检查、缓存准备和缓存链并行。
 中文布局、导航、学习可靠性、分页、日语释义、音调、精确义项例句和学习调度八项检查全部保留。
 
 ## 单次构建内的审计并行
@@ -67,10 +106,13 @@ UI 恢复必须通过 producer、完整扩展能力、原字节 ZIP 摘要、完
 | `full-build.json` | 全部场景的计时、身份、命中情况与摘要 |
 | `full-build-evidence.json` | baseline 与 candidate 的完整规范证据 |
 | `full-build-scenarios.json` | 九次实际执行各自的完整证据，文件摘要及逐场景摘要由主报告绑定 |
-| 浏览器报告、截图及来源检查结果 | 与当前实际候选目录相对应的回归证据 |
+| 浏览器报告、截图、质量诊断及来源检查结果 | 与当前实际候选目录相对应的回归证据 |
 
 默认 CLI `--stage all` 保留在同一 runner 顺序执行九场景的方式；`--audit-workers 1` 可用于受控串行对照。
-分布式工作流使用 `--stage seed`、`db-cache`、`json-cache`、`assemble`，输入结果必须提供外部绑定的 SHA-256。
+分布式工作流使用 `--stage cold`、`db-seed`、`seed`（汇合）、`db-cache`、`json-seed`、
+`json-warm`、`json-recovery`、`assemble`，输入结果必须提供外部绑定的 SHA-256。
+新增 runner 的排队、环境准备、产物上传下载、解包与完整校验也计入工作流实际时间。
+阶段耗时的可重叠部分只是规划依据，不能直接相加当成已实现的总提速。
 
 ## 历史回归传递与生产发布
 
@@ -78,12 +120,13 @@ UI 恢复必须通过 producer、完整扩展能力、原字节 ZIP 摘要、完
 历史数据锁明确绑定日期、snapshot、producer、版本和完整 inventory；锁本身与压缩包的摘要分别通过 job outputs 传递。
 因此，固定历史快照可以长期用于回归，但这一步不会赋予它生产发布资格。
 
-只有完整路径、两个缓存分支、汇总和真实浏览器检查全部成功后，最终 gate 才调用 `ci/catalog_reuse.py prepare`。
+只有完整路径的冷构建、数据库种子、证据汇合、质量检查、全部缓存分支、汇总和真实浏览器检查全部成功后，
+最终 gate 才调用 `ci/catalog_reuse.py prepare`。
 超过正常新鲜度的历史目录返回 `eligible=false`，不生成可发布目录包。
 
 Pages 的 `publish` 恢复路径还必须独立验证：
 
-- 同仓库成功的完整 PR 工作流、准确 run/attempt，以及全部七个必需 job 成功。
+- 同仓库成功的完整 PR 工作流、准确 run/attempt，以及当前完整编排中的全部必需 job 成功（包含两个 JSON 消费者）。
 - 已合并到 main 的实际 PR 关联、测试合并提交的两父关系，且本次发布的 tree 与测试 tree 完全一致。
 - 当前来源锁、producer、manifest、完整 inventory 和压缩包身份一致。
 - 正常生产新鲜度，并且来源日期不早于线上；同日但不同 snapshot 不能假定更新。

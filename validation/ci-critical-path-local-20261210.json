@@ -1,0 +1,118 @@
+{
+  "schema": 1,
+  "status": "PASS",
+  "dateJst": "2026-12-10",
+  "generatedAtUtc": "2026-12-10T07:09:18.414051+00:00",
+  "repository": "kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database",
+  "baseCommit": "bee5829b3a5be792cbed8a762cda08418be7f8cf",
+  "scope": "local validation of the parallel seed, quality and JSON cache topology; hosted nine-scenario execution is recorded separately",
+  "python312": {
+    "testsRun": 452,
+    "passed": 450,
+    "skipped": 2,
+    "seconds": 42.078,
+    "log": {
+      "bytes": 78218,
+      "sha256": "10096a2a7f2c7a2d3b15f4fdfe06686a3e898497d562d62bd5a4c0f77d0f178a"
+    },
+    "skips": [
+      "test_real_counts_and_explicit_language_filter (test_japanese_sources.RealJapaneseSourceAcceptance.test_real_counts_and_explicit_language_filter) ... skipped 'set VOCAB_JA_SOURCE_DIR to run pinned real-package acceptance'",
+      "test_source_identities_hashes_licenses_and_known_gap (test_japanese_sources.RealJapaneseSourceAcceptance.test_source_identities_hashes_licenses_and_known_gap) ... skipped 'set VOCAB_JA_SOURCE_DIR to run pinned real-package acceptance'"
+    ]
+  },
+  "staticChecks": {
+    "actionlint": "passed",
+    "ruffRules": [
+      "F821",
+      "F822",
+      "F823"
+    ],
+    "ruff": "passed",
+    "gitDiffCheck": "passed"
+  },
+  "realSizedCacheHandoff": {
+    "schema": 1,
+    "status": "PASS",
+    "scope": "real-sized snapshot describe, isolated copy, unmodified production restore and independent hash verification; no new production build",
+    "newProductionBuilds": 0,
+    "execution": "local-real-json-snapshot-20261210",
+    "fixtureSha256": "8e24eb033b56677426a12ece5a8ac20be2d0e5a1b57cb9d103a8465174d63448",
+    "snapshotSha256": "c5839e414d8145a90f35e300d349e9aa83cf65456036472dfcb04e702a044ebd",
+    "snapshotHelperSha256": "c12f64435e17b3cb621fca0f3f629ece3349ae220d352d2dc99c9223bbd75e0e",
+    "cacheFiles": 2649,
+    "cacheBytes": 400957089,
+    "restoredPayloadFiles": 2648,
+    "restoredPayloadBytes": 400644709,
+    "entries": 219427,
+    "sourceUnchanged": true,
+    "independentCopies": true,
+    "componentWallSeconds": {
+      "describe": 2.106379165999897,
+      "clone": 2.6553353349991085,
+      "productionRestoreAndRehash": 2.2961407549992146
+    }
+  },
+  "contracts": {
+    "completeBuildScenarios": 9,
+    "candidateIndependentAudits": 8,
+    "sameRunnerColdPair": true,
+    "independentDbSeedRunner": true,
+    "jsonRecoveryOrder": [
+      "json-missing",
+      "json-corrupt"
+    ],
+    "mandatoryQualityChecks": 4,
+    "expandedWorkflowJobs": 12,
+    "sourceProductionAndWebFilesChanged": false
+  },
+  "testedFiles": {
+    ".github/workflows/data-build-performance.yml": {
+      "bytes": 36987,
+      "sha256": "676853215d7f251d9c372aa380f7d8d0f990d01fe0e53aac929689bc55b6c613"
+    },
+    "benchmarks/data-build-performance.py": {
+      "bytes": 74081,
+      "sha256": "0238fec6e6b60d88440a09def8a869004be9e29cf24643fc143ab3768935a0af"
+    },
+    "ci/build_summary.py": {
+      "bytes": 7732,
+      "sha256": "0b392fdf3490624f1495e4970578d97f9c829c04abb04548aefaaa7571ad1feb"
+    },
+    "ci/cache_snapshot.py": {
+      "bytes": 15834,
+      "sha256": "c12f64435e17b3cb621fca0f3f629ece3349ae220d352d2dc99c9223bbd75e0e"
+    },
+    "ci/catalog_reuse.py": {
+      "bytes": 23880,
+      "sha256": "33a227dfedcdd6d7f911b15eae77ae3a98905dcdce3ab6925908c5266093a4d2"
+    },
+    "ci/impact.py": {
+      "bytes": 6899,
+      "sha256": "814cb180a2c7d74729480380bb95c58a5729d6a140de54c04577c3b6554709f6"
+    },
+    "docs/ci-verification-routing.md": {
+      "bytes": 9377,
+      "sha256": "61bc4b75c1499415eaf5e2c79da347e9417d4a201dbf3c7b40120c445d93881b"
+    },
+    "tests/test_build_parallelism.py": {
+      "bytes": 37255,
+      "sha256": "829b56fa0767b2c177533287f1ffe447d10944b8491a65e478370fd6159e3744"
+    },
+    "tests/test_cache_snapshot.py": {
+      "bytes": 15899,
+      "sha256": "4f77c44e5b19c2fee876fc95b816113f0be8dc58cdf4098d59d117dda36a3f43"
+    },
+    "tests/test_catalog_reuse.py": {
+      "bytes": 20161,
+      "sha256": "69e0c659cd3f66e4b9ae52e0472ccd5b0cde5fd02d704fc4140e1b099ff91122"
+    },
+    "tests/test_ci_impact.py": {
+      "bytes": 6174,
+      "sha256": "2752ec386c628858aa0af6a08dae9ccee3b41f5946cfd7e6582311692d0f1c1b"
+    },
+    "tests/test_frozen_artifacts.py": {
+      "bytes": 9366,
+      "sha256": "8225fcebba52c7a47e0b70ace8f8e887189835c45578cc72423b6e6589f9f4c6"
+    }
+  }
+}

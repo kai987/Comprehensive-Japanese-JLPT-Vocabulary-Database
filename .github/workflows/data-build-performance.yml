@@ -98,13 +98,13 @@ jobs:
           path: ${{ runner.temp }}/impact.json
           retention-days: 30
 
-  seed:
+  cold:
     needs: route
     if: needs.route.outputs.full == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     outputs:
-      state_sha256: ${{ steps.state.outputs.sha256 }}
+      cold_sha256: ${{ steps.state.outputs.sha256 }}
       bundle_sha256: ${{ steps.pack.outputs.bundle_sha256 }}
       lock_sha256: ${{ steps.pack.outputs.lock_sha256 }}
     steps:
@@ -124,13 +124,169 @@ jobs:
           report-directory: ${{ runner.temp }}/build-report
         env:
           GH_TOKEN: ${{ github.token }}
-      - name: Compare same-runner cold builds and seed the exact DB cache
+      - name: Compare the cold builds sequentially on the same runner
         env:
           PRODUCER: ${{ needs.route.outputs.producer }}
           BASELINE_PRODUCER: ${{ hashFiles('baseline/requirements.txt','baseline/requirements*.txt','baseline/requirements*.lock','baseline/pyproject.toml','baseline/uv.lock','baseline/poetry.lock','baseline/scripts/**','!baseline/scripts/**/__pycache__/**','!baseline/scripts/**/*.pyc','!baseline/scripts/**/*.pyo') }}
           EXECUTION_ID: ${{ needs.route.outputs.execution_id }}
         run: |
-          python benchmarks/data-build-performance.py --stage seed --baseline baseline --candidate . --source "$RUNNER_TEMP/vocab/edrdg-pair" --tomoshi "$RUNNER_TEMP/vocab/tomoshi.db" --work "$RUNNER_TEMP/comparison" --candidate-producer "$PRODUCER" --baseline-producer "$BASELINE_PRODUCER" --retain-candidate "$RUNNER_TEMP/verified-candidate" --frozen-lock ci/frozen-source-pair.json --japanese-sources "$RUNNER_TEMP/vocab/japanese" --state-dir "$RUNNER_TEMP/build-state" --execution-id "$EXECUTION_ID" --audit-workers 2
+          python benchmarks/data-build-performance.py --stage cold --baseline baseline --baseline-producer "$BASELINE_PRODUCER" --candidate . --source "$RUNNER_TEMP/vocab/edrdg-pair" --tomoshi "$RUNNER_TEMP/vocab/tomoshi.db" --work "$RUNNER_TEMP/comparison" --candidate-producer "$PRODUCER" --frozen-lock ci/frozen-source-pair.json --japanese-sources "$RUNNER_TEMP/vocab/japanese" --execution-id "$EXECUTION_ID" --audit-workers 2 --retain-candidate "$RUNNER_TEMP/verified-candidate" --output "$RUNNER_TEMP/build-report/cold.json"
+      - name: Bind the independently audited cold pair
+        id: state
+        run: |
+          echo "sha256=$(sha256sum "$RUNNER_TEMP/build-report/cold.json" | cut -d ' ' -f 1)" >> "$GITHUB_OUTPUT"
+      - name: Pack the verified candidate for quality and browser checks
+        id: pack
+        env:
+          PRODUCER: ${{ needs.route.outputs.producer }}
+        run: |
+          python ci/verified_catalog_transfer.py pack "$RUNNER_TEMP/verified-candidate" "$RUNNER_TEMP/catalog-input" "$PRODUCER" --source-lock ci/frozen-source-pair.json --github-output "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ci-cold-result-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/build-report/cold.json
+          if-no-files-found: error
+          retention-days: 1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ci-catalog-input-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/catalog-input
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ci-cold-diagnostics-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/build-report
+          retention-days: 30
+
+  db-seed:
+    needs: route
+    if: needs.route.outputs.full == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      db_seed_sha256: ${{ steps.state.outputs.sha256 }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/verified-build-inputs
+        with:
+          report-directory: ${{ runner.temp }}/build-report
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - name: Build the isolated database seed pending cold-candidate comparison
+        env:
+          PRODUCER: ${{ needs.route.outputs.producer }}
+          EXECUTION_ID: ${{ needs.route.outputs.execution_id }}
+        run: |
+          python benchmarks/data-build-performance.py --stage db-seed --candidate . --source "$RUNNER_TEMP/vocab/edrdg-pair" --tomoshi "$RUNNER_TEMP/vocab/tomoshi.db" --work "$RUNNER_TEMP/comparison" --candidate-producer "$PRODUCER" --frozen-lock ci/frozen-source-pair.json --japanese-sources "$RUNNER_TEMP/vocab/japanese" --execution-id "$EXECUTION_ID" --audit-workers 2 --state-dir "$RUNNER_TEMP/db-state" --output "$RUNNER_TEMP/build-report/db-seed.json"
+      - name: Bind the pending database seed and snapshot inventory
+        id: state
+        run: |
+          echo "sha256=$(sha256sum "$RUNNER_TEMP/build-report/db-seed.json" | cut -d ' ' -f 1)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ci-db-seed-state-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/db-state
+          if-no-files-found: error
+          compression-level: 1
+          retention-days: 1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ci-db-seed-result-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/build-report/db-seed.json
+          if-no-files-found: error
+          retention-days: 1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ci-db-seed-diagnostics-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/build-report
+          retention-days: 7
+
+  seed:
+    needs: [route, cold, db-seed]
+    if: needs.route.outputs.full == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      state_sha256: ${{ steps.state.outputs.sha256 }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: requirements.txt
+      - run: python -m pip install --timeout 30 --retries 2 -r requirements.txt
+      - name: Fetch both exact seed records and enforce their archive digests
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/build-report"
+          python ci/run_artifacts.py --repository "$GITHUB_REPOSITORY" --run-id "$GITHUB_RUN_ID" --attempt "$GITHUB_RUN_ATTEMPT" --name "ci-cold-result-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" --output "$RUNNER_TEMP/cold-result" --members cold.json > "$RUNNER_TEMP/build-report/cold-artifact.json" &
+          cold_pid=$!
+          python ci/run_artifacts.py --repository "$GITHUB_REPOSITORY" --run-id "$GITHUB_RUN_ID" --attempt "$GITHUB_RUN_ATTEMPT" --name "ci-db-seed-result-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" --output "$RUNNER_TEMP/db-seed-result" --members db-seed.json > "$RUNNER_TEMP/build-report/db-seed-artifact.json" &
+          db_seed_pid=$!
+          artifact_status=0
+          wait "$cold_pid" || artifact_status=1
+          wait "$db_seed_pid" || artifact_status=1
+          exit "$artifact_status"
+      - name: Require exact candidate equivalence before releasing either cache branch
+        env:
+          COLD_SHA256: ${{ needs.cold.outputs.cold_sha256 }}
+          DB_SEED_SHA256: ${{ needs.db-seed.outputs.db_seed_sha256 }}
+          EXECUTION_ID: ${{ needs.route.outputs.execution_id }}
+        run: |
+          python benchmarks/data-build-performance.py --stage seed --candidate . --execution-id "$EXECUTION_ID" --audit-workers 2 --cold-result "$RUNNER_TEMP/cold-result/cold.json" --cold-result-sha256 "$COLD_SHA256" --db-seed-result "$RUNNER_TEMP/db-seed-result/db-seed.json" --db-seed-result-sha256 "$DB_SEED_SHA256" --state-dir "$RUNNER_TEMP/reference"
+      - name: Bind the complete joined reference
+        id: state
+        run: |
+          echo "sha256=$(sha256sum "$RUNNER_TEMP/reference/reference.json" | cut -d ' ' -f 1)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ci-seed-reference-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/reference/reference.json
+          if-no-files-found: error
+          retention-days: 1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ci-seed-diagnostics-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/build-report
+          retention-days: 30
+
+  quality:
+    needs: [route, cold]
+    if: needs.route.outputs.full == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/verified-build-inputs
+        with:
+          report-directory: ${{ runner.temp }}/build-report/quality-inputs
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: ci-catalog-input-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/catalog-input
+      - name: Restore and reverify the exact candidate for mandatory quality checks
+        env:
+          PRODUCER: ${{ needs.route.outputs.producer }}
+          BUNDLE_SHA256: ${{ needs.cold.outputs.bundle_sha256 }}
+          LOCK_SHA256: ${{ needs.cold.outputs.lock_sha256 }}
+        run: |
+          python ci/verified_catalog_transfer.py restore "$RUNNER_TEMP/catalog-input" "$RUNNER_TEMP/verified-candidate" "$PRODUCER" --bundle-sha256 "$BUNDLE_SHA256" --lock-sha256 "$LOCK_SHA256" > "$RUNNER_TEMP/build-report/quality-catalog.json"
       - name: Evaluate fixed Japanese matching cases on the sealed candidate
         run: |
           set -euo pipefail
@@ -160,52 +316,18 @@ jobs:
         run: python -m scripts.chinese_supplements "$RUNNER_TEMP/verified-candidate" "$RUNNER_TEMP/build-report/chinese-translation-queue.json" --level N1 --limit 200 --frozen-lock ci/frozen-source-pair.json
       - name: Measure exact sense example coverage on the sealed candidate
         run: python -m scripts.example_coverage "$RUNNER_TEMP/verified-candidate" --output "$RUNNER_TEMP/build-report/sense-example-coverage.json" --frozen-lock ci/frozen-source-pair.json
-      - name: Bind the complete seed state
-        id: state
-        run: |
-          echo "sha256=$(sha256sum "$RUNNER_TEMP/build-state/reference.json" | cut -d ' ' -f 1)" >> "$GITHUB_OUTPUT"
-      - name: Pack the verified historical candidate for browser checks
-        id: pack
-        env:
-          PRODUCER: ${{ needs.route.outputs.producer }}
-        run: |
-          python ci/verified_catalog_transfer.py pack "$RUNNER_TEMP/verified-candidate" "$RUNNER_TEMP/catalog-input" "$PRODUCER" --source-lock ci/frozen-source-pair.json --github-output "$GITHUB_OUTPUT"
-      - uses: actions/upload-artifact@v4
-        with:
-          name: ci-build-state-${{ github.run_id }}-${{ github.run_attempt }}
-          path: ${{ runner.temp }}/build-state
-          if-no-files-found: error
-          compression-level: 1
-          retention-days: 1
-      - uses: actions/upload-artifact@v4
-        with:
-          name: ci-seed-reference-${{ github.run_id }}-${{ github.run_attempt }}
-          path: ${{ runner.temp }}/build-state/reference.json
-          if-no-files-found: error
-          retention-days: 1
-      - uses: actions/upload-artifact@v4
-        with:
-          name: ci-catalog-input-${{ github.run_id }}-${{ github.run_attempt }}
-          path: ${{ runner.temp }}/catalog-input
-          if-no-files-found: error
-          compression-level: 0
-          retention-days: 1
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: ci-seed-diagnostics-${{ github.run_id }}-${{ github.run_attempt }}
+          name: ci-quality-diagnostics-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/build-report
           retention-days: 30
 
-  cache:
+  db-cache:
     needs: [route, seed]
     if: needs.route.outputs.full == 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: 30
-    strategy:
-      fail-fast: false
-      matrix:
-        stage: [db-cache, json-cache]
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
         with:
@@ -217,16 +339,140 @@ jobs:
           GH_TOKEN: ${{ github.token }}
       - uses: actions/download-artifact@v4
         with:
-          name: ci-build-state-${{ github.run_id }}-${{ github.run_attempt }}
-          path: ${{ runner.temp }}/build-state
-      - name: Verify the isolated cache recovery chain
+          name: ci-seed-reference-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/reference
+      - uses: actions/download-artifact@v4
+        with:
+          name: ci-db-seed-state-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/db-state
+      - name: Verify the isolated warm and partial database recovery chain
         env:
-          STAGE: ${{ matrix.stage }}
           PRODUCER: ${{ needs.route.outputs.producer }}
           STATE_SHA256: ${{ needs.seed.outputs.state_sha256 }}
           EXECUTION_ID: ${{ needs.route.outputs.execution_id }}
         run: |
-          python benchmarks/data-build-performance.py --stage "$STAGE" --candidate . --source "$RUNNER_TEMP/vocab/edrdg-pair" --tomoshi "$RUNNER_TEMP/vocab/tomoshi.db" --work "$RUNNER_TEMP/comparison" --candidate-producer "$PRODUCER" --frozen-lock ci/frozen-source-pair.json --japanese-sources "$RUNNER_TEMP/vocab/japanese" --state-dir "$RUNNER_TEMP/build-state" --state-sha256 "$STATE_SHA256" --execution-id "$EXECUTION_ID" --audit-workers 2 --output "$RUNNER_TEMP/build-report/result.json"
+          python benchmarks/data-build-performance.py --stage db-cache --candidate . --source "$RUNNER_TEMP/vocab/edrdg-pair" --tomoshi "$RUNNER_TEMP/vocab/tomoshi.db" --work "$RUNNER_TEMP/comparison" --candidate-producer "$PRODUCER" --frozen-lock ci/frozen-source-pair.json --japanese-sources "$RUNNER_TEMP/vocab/japanese" --execution-id "$EXECUTION_ID" --audit-workers 2 --state-dir "$RUNNER_TEMP/reference" --state-sha256 "$STATE_SHA256" --db-state-dir "$RUNNER_TEMP/db-state" --output "$RUNNER_TEMP/build-report/result.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ci-result-db-cache-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/build-report/result.json
+          if-no-files-found: error
+          retention-days: 1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ci-db-cache-diagnostics-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/build-report
+          retention-days: 7
+
+  json-seed:
+    needs: [route, seed]
+    if: needs.route.outputs.full == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    outputs:
+      result_sha256: ${{ steps.state.outputs.result_sha256 }}
+      snapshot_sha256: ${{ steps.state.outputs.snapshot_sha256 }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/verified-build-inputs
+        with:
+          report-directory: ${{ runner.temp }}/build-report
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: ci-seed-reference-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/reference
+      - uses: actions/download-artifact@v4
+        with:
+          name: ci-db-seed-state-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/db-state
+      - name: Build and seal the exact JSON cache snapshot
+        env:
+          PRODUCER: ${{ needs.route.outputs.producer }}
+          STATE_SHA256: ${{ needs.seed.outputs.state_sha256 }}
+          EXECUTION_ID: ${{ needs.route.outputs.execution_id }}
+        run: |
+          python benchmarks/data-build-performance.py --stage json-seed --candidate . --source "$RUNNER_TEMP/vocab/edrdg-pair" --tomoshi "$RUNNER_TEMP/vocab/tomoshi.db" --work "$RUNNER_TEMP/comparison" --candidate-producer "$PRODUCER" --frozen-lock ci/frozen-source-pair.json --japanese-sources "$RUNNER_TEMP/vocab/japanese" --execution-id "$EXECUTION_ID" --audit-workers 2 --state-dir "$RUNNER_TEMP/reference" --state-sha256 "$STATE_SHA256" --db-state-dir "$RUNNER_TEMP/db-state" --json-state-dir "$RUNNER_TEMP/json-state" --output "$RUNNER_TEMP/build-report/result.json"
+      - name: Bind the JSON seed result and complete snapshot
+        id: state
+        run: |
+          set -euo pipefail
+          echo "result_sha256=$(sha256sum "$RUNNER_TEMP/build-report/result.json" | cut -d ' ' -f 1)" >> "$GITHUB_OUTPUT"
+          echo "snapshot_sha256=$(sha256sum "$RUNNER_TEMP/json-state/snapshot.json" | cut -d ' ' -f 1)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ci-json-seed-state-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/json-state
+          if-no-files-found: error
+          compression-level: 1
+          retention-days: 1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ci-result-json-seed-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/build-report/result.json
+          if-no-files-found: error
+          retention-days: 1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ci-json-snapshot-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/json-state/snapshot.json
+          if-no-files-found: error
+          retention-days: 1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ci-json-seed-diagnostics-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/build-report
+          retention-days: 7
+
+  json-cache:
+    needs: [route, seed, json-seed]
+    if: needs.route.outputs.full == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        stage: [json-warm, json-recovery]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/verified-build-inputs
+        with:
+          report-directory: ${{ runner.temp }}/build-report
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: ci-seed-reference-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/reference
+      - uses: actions/download-artifact@v4
+        with:
+          name: ci-db-seed-state-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/db-state
+      - uses: actions/download-artifact@v4
+        with:
+          name: ci-json-seed-state-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/json-state
+      - uses: actions/download-artifact@v4
+        with:
+          name: ci-result-json-seed-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/json-seed-result
+      - name: Verify the private JSON cache branch
+        env:
+          STAGE: ${{ matrix.stage }}
+          PRODUCER: ${{ needs.route.outputs.producer }}
+          STATE_SHA256: ${{ needs.seed.outputs.state_sha256 }}
+          JSON_SEED_SHA256: ${{ needs.json-seed.outputs.result_sha256 }}
+          JSON_SNAPSHOT_SHA256: ${{ needs.json-seed.outputs.snapshot_sha256 }}
+          EXECUTION_ID: ${{ needs.route.outputs.execution_id }}
+        run: |
+          python benchmarks/data-build-performance.py --stage "$STAGE" --candidate . --source "$RUNNER_TEMP/vocab/edrdg-pair" --tomoshi "$RUNNER_TEMP/vocab/tomoshi.db" --work "$RUNNER_TEMP/comparison" --candidate-producer "$PRODUCER" --frozen-lock ci/frozen-source-pair.json --japanese-sources "$RUNNER_TEMP/vocab/japanese" --execution-id "$EXECUTION_ID" --audit-workers 2 --state-dir "$RUNNER_TEMP/reference" --state-sha256 "$STATE_SHA256" --db-state-dir "$RUNNER_TEMP/db-state" --json-state-dir "$RUNNER_TEMP/json-state" --json-seed-result "$RUNNER_TEMP/json-seed-result/result.json" --json-seed-result-sha256 "$JSON_SEED_SHA256" --json-snapshot "$RUNNER_TEMP/json-state/snapshot.json" --json-snapshot-sha256 "$JSON_SNAPSHOT_SHA256" --output "$RUNNER_TEMP/build-report/result.json"
       - uses: actions/upload-artifact@v4
         with:
           name: ci-result-${{ matrix.stage }}-${{ github.run_id }}-${{ github.run_attempt }}
@@ -241,7 +487,7 @@ jobs:
           retention-days: 7
 
   assemble:
-    needs: [route, seed, cache]
+    needs: [route, seed, db-cache, json-seed, json-cache]
     if: needs.route.outputs.full == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -258,24 +504,39 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: ci-seed-reference-${{ github.run_id }}-${{ github.run_attempt }}
-          path: ${{ runner.temp }}/build-state
-      - name: Fetch both exact run-local results and enforce archive digests
+          path: ${{ runner.temp }}/reference
+      - uses: actions/download-artifact@v4
+        with:
+          name: ci-json-snapshot-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/json-snapshot
+      - name: Fetch every exact run-local result and enforce archive digests
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           mkdir -p "$RUNNER_TEMP/build-report"
-          python ci/run_artifacts.py --repository "$GITHUB_REPOSITORY" --run-id "$GITHUB_RUN_ID" --attempt "$GITHUB_RUN_ATTEMPT" --name "ci-result-db-cache-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" --output "$RUNNER_TEMP/db-result" --members result.json > "$RUNNER_TEMP/build-report/db-artifact.json"
-          python ci/run_artifacts.py --repository "$GITHUB_REPOSITORY" --run-id "$GITHUB_RUN_ID" --attempt "$GITHUB_RUN_ATTEMPT" --name "ci-result-json-cache-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" --output "$RUNNER_TEMP/json-result" --members result.json > "$RUNNER_TEMP/build-report/json-artifact.json"
+          pids=()
+          for stage in db-cache json-seed json-warm json-recovery; do
+            python ci/run_artifacts.py --repository "$GITHUB_REPOSITORY" --run-id "$GITHUB_RUN_ID" --attempt "$GITHUB_RUN_ATTEMPT" --name "ci-result-$stage-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" --output "$RUNNER_TEMP/$stage-result" --members result.json > "$RUNNER_TEMP/build-report/$stage-artifact.json" &
+            pids+=("$!")
+          done
+          artifact_status=0
+          for pid in "${pids[@]}"; do
+            wait "$pid" || artifact_status=1
+          done
+          exit "$artifact_status"
       - name: Require all nine complete and equivalent scenarios
         env:
           STATE_SHA256: ${{ needs.seed.outputs.state_sha256 }}
+          JSON_SEED_SHA256: ${{ needs.json-seed.outputs.result_sha256 }}
+          JSON_SNAPSHOT_SHA256: ${{ needs.json-seed.outputs.snapshot_sha256 }}
           EXECUTION_ID: ${{ needs.route.outputs.execution_id }}
         run: |
           set -euo pipefail
-          db_sha=$(python -c 'import json,sys;print(json.load(open(sys.argv[1]))["members"]["result.json"]["sha256"])' "$RUNNER_TEMP/build-report/db-artifact.json")
-          json_sha=$(python -c 'import json,sys;print(json.load(open(sys.argv[1]))["members"]["result.json"]["sha256"])' "$RUNNER_TEMP/build-report/json-artifact.json")
-          python benchmarks/data-build-performance.py --stage assemble --candidate . --state-dir "$RUNNER_TEMP/build-state" --state-sha256 "$STATE_SHA256" --execution-id "$EXECUTION_ID" --db-result "$RUNNER_TEMP/db-result/result.json" --db-result-sha256 "$db_sha" --json-result "$RUNNER_TEMP/json-result/result.json" --json-result-sha256 "$json_sha" --output "$RUNNER_TEMP/build-report/full-build.json"
+          db_sha=$(python -c 'import json,sys;print(json.load(open(sys.argv[1]))["members"]["result.json"]["sha256"])' "$RUNNER_TEMP/build-report/db-cache-artifact.json")
+          warm_sha=$(python -c 'import json,sys;print(json.load(open(sys.argv[1]))["members"]["result.json"]["sha256"])' "$RUNNER_TEMP/build-report/json-warm-artifact.json")
+          recovery_sha=$(python -c 'import json,sys;print(json.load(open(sys.argv[1]))["members"]["result.json"]["sha256"])' "$RUNNER_TEMP/build-report/json-recovery-artifact.json")
+          python benchmarks/data-build-performance.py --stage assemble --candidate . --state-dir "$RUNNER_TEMP/reference" --state-sha256 "$STATE_SHA256" --execution-id "$EXECUTION_ID" --audit-workers 2 --db-result "$RUNNER_TEMP/db-cache-result/result.json" --db-result-sha256 "$db_sha" --json-seed-result "$RUNNER_TEMP/json-seed-result/result.json" --json-seed-result-sha256 "$JSON_SEED_SHA256" --json-snapshot "$RUNNER_TEMP/json-snapshot/snapshot.json" --json-snapshot-sha256 "$JSON_SNAPSHOT_SHA256" --json-warm-result "$RUNNER_TEMP/json-warm-result/result.json" --json-warm-result-sha256 "$warm_sha" --json-recovery-result "$RUNNER_TEMP/json-recovery-result/result.json" --json-recovery-result-sha256 "$recovery_sha" --output "$RUNNER_TEMP/build-report/full-build.json"
           python ci/build_summary.py "$RUNNER_TEMP/build-report/full-build.json" >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         if: always()
@@ -285,8 +546,8 @@ jobs:
           retention-days: 30
 
   browser:
-    needs: [route, seed]
-    if: always() && needs.route.result == 'success' && needs.route.outputs.scope != 'none' && (needs.route.outputs.full != 'true' || needs.seed.result == 'success')
+    needs: [route, cold]
+    if: always() && needs.route.result == 'success' && needs.route.outputs.scope != 'none' && (needs.route.outputs.full != 'true' || needs.cold.result == 'success')
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
@@ -323,8 +584,8 @@ jobs:
       - name: Verify the exact candidate before serving real data
         env:
           PRODUCER: ${{ needs.route.outputs.producer }}
-          BUNDLE_SHA256: ${{ needs.route.outputs.bundle_sha256 || needs.seed.outputs.bundle_sha256 }}
-          LOCK_SHA256: ${{ needs.route.outputs.lock_sha256 || needs.seed.outputs.lock_sha256 }}
+          BUNDLE_SHA256: ${{ needs.route.outputs.bundle_sha256 || needs.cold.outputs.bundle_sha256 }}
+          LOCK_SHA256: ${{ needs.route.outputs.lock_sha256 || needs.cold.outputs.lock_sha256 }}
         run: |
           set -euo pipefail
           mkdir -p "$RUNNER_TEMP/build-report"
@@ -356,7 +617,7 @@ jobs:
   full-source:
     # Preserve a stable, always-running final check. Skipped dependencies do not
     # count as success unless the impact classifier explicitly selected them.
-    needs: [route, seed, cache, assemble, browser]
+    needs: [route, cold, db-seed, seed, quality, db-cache, json-seed, json-cache, assemble, browser]
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -379,10 +640,20 @@ jobs:
               summary.write(json.dumps(passed) + '\n')
           PY
       - uses: actions/download-artifact@v4
+        if: always() && needs.cold.result == 'success'
+        with:
+          name: ci-cold-diagnostics-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/build-report
+      - uses: actions/download-artifact@v4
+        if: always() && needs.quality.result == 'success'
+        with:
+          name: ci-quality-diagnostics-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/build-report
+      - uses: actions/download-artifact@v4
         if: always() && needs.seed.result == 'success'
         with:
           name: ci-seed-diagnostics-${{ github.run_id }}-${{ github.run_attempt }}
-          path: ${{ runner.temp }}/build-report
+          path: ${{ runner.temp }}/build-report/seed-join
       - uses: actions/download-artifact@v4
         if: always() && needs.assemble.result == 'success'
         with:
@@ -402,8 +673,8 @@ jobs:
         if: success() && needs.route.outputs.full == 'true'
         env:
           PRODUCER: ${{ needs.route.outputs.producer }}
-          BUNDLE_SHA256: ${{ needs.seed.outputs.bundle_sha256 }}
-          LOCK_SHA256: ${{ needs.seed.outputs.lock_sha256 }}
+          BUNDLE_SHA256: ${{ needs.cold.outputs.bundle_sha256 }}
+          LOCK_SHA256: ${{ needs.cold.outputs.lock_sha256 }}
         run: |
           python ci/verified_catalog_transfer.py restore "$RUNNER_TEMP/catalog-input" "$RUNNER_TEMP/accepted-catalog" "$PRODUCER" --bundle-sha256 "$BUNDLE_SHA256" --lock-sha256 "$LOCK_SHA256"
       - name: Prepare a publication-eligible catalog only after every full gate
