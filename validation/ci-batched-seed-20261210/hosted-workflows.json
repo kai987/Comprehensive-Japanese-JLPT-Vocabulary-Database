@@ -1,0 +1,267 @@
+{
+  "schema": 1,
+  "pr": 81,
+  "head_sha": "a6867cca7cba35f017037f07f3d24e5d81574997",
+  "runs": [
+    {
+      "kind": "full",
+      "run_id": 48549376371,
+      "run_attempt": 1,
+      "head_sha": "a6867cca7cba35f017037f07f3d24e5d81574997",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/48549376371",
+      "created_at": "2026-12-10T12:48:09Z",
+      "run_started_at": "2026-12-10T12:48:09Z",
+      "last_executed_job_completed_at": "2026-12-10T13:09:07Z",
+      "trigger_to_completion_seconds": 1258.0,
+      "jobs": [
+        {
+          "id": 149161960009,
+          "name": "route",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-10T12:50:39Z",
+          "completed_at": "2026-12-10T12:50:48Z"
+        },
+        {
+          "id": 149163581201,
+          "name": "cold",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-10T12:51:17Z",
+          "completed_at": "2026-12-10T12:56:30Z"
+        },
+        {
+          "id": 149163581233,
+          "name": "seed",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-10T12:52:06Z",
+          "completed_at": "2026-12-10T13:00:37Z"
+        },
+        {
+          "id": 149167115776,
+          "name": "quality",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-10T12:56:33Z",
+          "completed_at": "2026-12-10T12:58:00Z"
+        },
+        {
+          "id": 149167116065,
+          "name": "browser",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-10T12:56:33Z",
+          "completed_at": "2026-12-10T12:58:21Z"
+        },
+        {
+          "id": 149169653664,
+          "name": "json-cache (json-warm)",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-10T13:00:39Z",
+          "completed_at": "2026-12-10T13:03:28Z"
+        },
+        {
+          "id": 149169653737,
+          "name": "db-cache",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-10T13:00:39Z",
+          "completed_at": "2026-12-10T13:07:17Z"
+        },
+        {
+          "id": 149169653759,
+          "name": "json-cache (json-recovery)",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-10T13:00:40Z",
+          "completed_at": "2026-12-10T13:08:24Z"
+        },
+        {
+          "id": 149174573207,
+          "name": "assemble",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-10T13:08:27Z",
+          "completed_at": "2026-12-10T13:08:45Z"
+        },
+        {
+          "id": 149174795909,
+          "name": "full-source",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-10T13:08:47Z",
+          "completed_at": "2026-12-10T13:09:07Z"
+        }
+      ]
+    },
+    {
+      "kind": "infrastructure",
+      "run_id": 48549376353,
+      "run_attempt": 1,
+      "head_sha": "a6867cca7cba35f017037f07f3d24e5d81574997",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/48549376353",
+      "created_at": "2026-12-10T12:48:09Z",
+      "run_started_at": "2026-12-10T12:48:09Z",
+      "last_executed_job_completed_at": "2026-12-10T12:52:04Z",
+      "trigger_to_completion_seconds": 235.0,
+      "jobs": [
+        {
+          "id": 149161959470,
+          "name": "tests (3.10)",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-10T12:49:44Z",
+          "completed_at": "2026-12-10T12:51:01Z"
+        },
+        {
+          "id": 149161960054,
+          "name": "tests (3.12)",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-10T12:51:13Z",
+          "completed_at": "2026-12-10T12:52:04Z"
+        }
+      ],
+      "test_matrix": {
+        "3.10": {
+          "discovered": 526,
+          "passed": 524,
+          "skipped": 2,
+          "suite_seconds": 61.961
+        },
+        "3.12": {
+          "discovered": 526,
+          "passed": 524,
+          "skipped": 2,
+          "suite_seconds": 39.527
+        }
+      }
+    },
+    {
+      "kind": "pages_configuration",
+      "run_id": 48549376332,
+      "run_attempt": 1,
+      "head_sha": "a6867cca7cba35f017037f07f3d24e5d81574997",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/48549376332",
+      "created_at": "2026-12-10T12:48:09Z",
+      "run_started_at": "2026-12-10T12:48:09Z",
+      "last_executed_job_completed_at": "2026-12-10T12:49:43Z",
+      "trigger_to_completion_seconds": 94.0,
+      "jobs": [
+        {
+          "id": 149161959105,
+          "name": "validate",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-10T12:49:40Z",
+          "completed_at": "2026-12-10T12:49:43Z"
+        },
+        {
+          "id": 149161961520,
+          "name": "frontend",
+          "status": "completed",
+          "conclusion": "skipped",
+          "started_at": "2026-12-10T12:48:10Z",
+          "completed_at": "2026-12-10T12:48:09Z"
+        },
+        {
+          "id": 149161963713,
+          "name": "deploy",
+          "status": "completed",
+          "conclusion": "skipped",
+          "started_at": "2026-12-10T12:48:10Z",
+          "completed_at": "2026-12-10T12:48:09Z"
+        },
+        {
+          "id": 149162044131,
+          "name": "catalog",
+          "status": "completed",
+          "conclusion": "skipped",
+          "started_at": "2026-12-10T12:48:18Z",
+          "completed_at": "2026-12-10T12:48:09Z"
+        }
+      ]
+    }
+  ],
+  "log_files": [
+    {
+      "file": "job-149161959105-pages-validate.log",
+      "bytes": 2208,
+      "sha256": "fe29d2978954b92067b7e86edb9292fb6cfaf11a2d3d9542e82ccf5b4cfce45e"
+    },
+    {
+      "file": "job-149161959470-infrastructure.log",
+      "bytes": 111188,
+      "sha256": "274d89aa548d6f54373103aec3bf9152030dd5e84b0328a524ce684eaa484893"
+    },
+    {
+      "file": "job-149161960009-route.log",
+      "bytes": 34240,
+      "sha256": "1c1b9ad4ba5e039b60e5cb9c93b2660b7ad58ca05e77248a3548ba7e502a25e4"
+    },
+    {
+      "file": "job-149161960054-infrastructure.log",
+      "bytes": 139702,
+      "sha256": "f9f97cce716a1d54036f90e9f44d67447efea0c3840d832d88620fabf60c603b"
+    },
+    {
+      "file": "job-149163581201-cold.log",
+      "bytes": 57533,
+      "sha256": "33fcf6e56b6b90b25df16148ff1ffe3c677bcaae5c3b25220964f103555112a0"
+    },
+    {
+      "file": "job-149163581233-seed.log",
+      "bytes": 71415,
+      "sha256": "b8fa7805e05b7dea7788c4a1f9e23b1e49c7c2fd7d31f8ae2beb3287187250e3"
+    },
+    {
+      "file": "job-149167115776-quality.log",
+      "bytes": 60265,
+      "sha256": "8153da13edfc1ef52931c3d77530fa09e71cfcd6d640a2b6e890429151351b4e"
+    },
+    {
+      "file": "job-149167116065-browser.log",
+      "bytes": 159423,
+      "sha256": "bcb0714cf8c16121d672f4a44415f5def3471a2cd77383f08ec5a982ebe42ca5"
+    },
+    {
+      "file": "job-149169653664-json-warm.log",
+      "bytes": 52468,
+      "sha256": "6af3437f55cb452e87f54d04b012a86c373e90a50be2adb3d8fc42f6f874ccfa"
+    },
+    {
+      "file": "job-149169653737-db-cache.log",
+      "bytes": 46578,
+      "sha256": "b7e369eabd361692afac623114a69990580d91d6ab1fa02fe707e182fc507cdb"
+    },
+    {
+      "file": "job-149169653759-json-recovery.log",
+      "bytes": 53115,
+      "sha256": "8473285ca464d8ca13855fd97d27ea233bbd27727f7e4f8f6034cb0deb6d9eaf"
+    },
+    {
+      "file": "job-149174573207-assemble.log",
+      "bytes": 31498,
+      "sha256": "4176a8585c6fb514095ac1326e09fb620a33a73e6d3d0103eac80a405ece7deb"
+    },
+    {
+      "file": "job-149174795909-full-source.log",
+      "bytes": 36543,
+      "sha256": "50e2f556a4855e2dd1f80d03e37c8bbf3cb778f5fa330a567ebaa5947229b9c8"
+    }
+  ],
+  "timing_comparison_file": "hosted-timing.json",
+  "helper_receipt": {
+    "verified": true,
+    "verification_file": "cold-artifact-verification.json",
+    "cold_sha256": "58e3b920a5a286f59bd871f4e0b414c4d1518e0f43778aabdf6b2d83de68b9b9"
+  }
+}

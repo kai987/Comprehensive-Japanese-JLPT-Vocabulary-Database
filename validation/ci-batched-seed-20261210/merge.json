@@ -1,0 +1,133 @@
+{
+  "schema": 1,
+  "status": "PASS",
+  "pr": 81,
+  "merge_result": {
+    "sha": "02dfa437ba88564d92468ee6eb75cd9efaf82cbb",
+    "merged": true,
+    "message": "Pull Request successfully merged"
+  },
+  "merged_commit": {
+    "sha": "02dfa437ba88564d92468ee6eb75cd9efaf82cbb",
+    "node_id": "C_kwDOWJnQcNoAKDAyZGZhNDM3YmE4ODU2NGQ5MjQ2OGVlNmViNzVjZDllZmFmODJjYmI",
+    "url": "https://api.github.com/repos/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/git/commits/02dfa437ba88564d92468ee6eb75cd9efaf82cbb",
+    "html_url": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/commit/02dfa437ba88564d92468ee6eb75cd9efaf82cbb",
+    "author": {
+      "name": "Kai",
+      "email": "65030330+kai987@users.noreply.github.com",
+      "date": "2026-12-10T13:11:34Z"
+    },
+    "committer": {
+      "name": "GitHub",
+      "email": "noreply@github.com",
+      "date": "2026-12-10T13:11:34Z"
+    },
+    "tree": {
+      "sha": "47e4904e6bbaeebbb65d82f8d33fefb83dec13c9",
+      "url": "https://api.github.com/repos/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/git/trees/47e4904e6bbaeebbb65d82f8d33fefb83dec13c9"
+    },
+    "message": "Merge pull request #81 from kai987/ci/batch-cache-stages-20261210\n\nperf(ci): batch seed jobs to shorten the full verification path",
+    "parents": [
+      {
+        "sha": "850de820cb4fa73f9b9bf9b11c8499d79a39b884",
+        "url": "https://api.github.com/repos/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/git/commits/850de820cb4fa73f9b9bf9b11c8499d79a39b884",
+        "html_url": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/commit/850de820cb4fa73f9b9bf9b11c8499d79a39b884"
+      },
+      {
+        "sha": "a6867cca7cba35f017037f07f3d24e5d81574997",
+        "url": "https://api.github.com/repos/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/git/commits/a6867cca7cba35f017037f07f3d24e5d81574997",
+        "html_url": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/commit/a6867cca7cba35f017037f07f3d24e5d81574997"
+      }
+    ],
+    "verification": {
+      "verified": true,
+      "reason": "valid",
+      "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsFcBAABCAAQBQJrGqUGCRC1aQ7uu5UhlAAAxx8QAD0HoyhBCkw8P5xHY81/C29u\nbLuKG/Hf8dz0byHDJyrGFGe+rQLroO+rvnD3By1QAJtOqF2oZmwXefpcKx/BE2nd\ndfWs9vg2oxme4vYtLqt53dvPFSggZcuUypnMgsuAPnLooj7DeMChmunQkKFmj/sV\nU/+f4tsRVv5scb6jb2yioykl0IOpmKNAg6p0XlfO+t53YLg01cTz+Ji2S9zDrNQx\nuLkT4iIotfCjZ6mJDx0w7tfFL3qZe4j7386wQiFBttjTUy9SQpqwxFYbztOIqzln\nQaQZngAUtLc9t7MqdU1UmnmcupoMLg+fGjmdwn23tvrxyVhph1dpnF14cEnlEDEg\nPtgTRwx9IbYc17/6z8z10DmbZIW1QFaZp2YYYbwlqSi0umkHUqWgIWPNYNGMeRlY\nQi/0/GYV3mYoUo8PkZ4ZDwLQO4wupwhiiuH8fiLtAmu9Mda5JYYbmbvdawlUCkJO\ngPIs1y/pE4KG2fYg4bmBT6oQdC9xZmGAKSA0HnzPWVkWMNqCQlu9HSfajpwABvPM\njGo1yUiT5XqBzlhYWxz9yk3C7/hrYG/DvSLXXo6RJeSk3ZvYe+HbvToR9Gv+lLlm\nF5m1FWT0QI0on/mZ0rKVEZrF6Qvwi0fxy3pYr/TTy6zKBaQidyjTb/uzqtPCDiM9\nhfmcDxVzoh7Nz2F/dlzr\n=VY8v\n-----END PGP SIGNATURE-----\n",
+      "payload": "tree 47e4904e6bbaeebbb65d82f8d33fefb83dec13c9\nparent 850de820cb4fa73f9b9bf9b11c8499d79a39b884\nparent a6867cca7cba35f017037f07f3d24e5d81574997\nauthor Kai <65030330+kai987@users.noreply.github.com> 1796908294 +0900\ncommitter GitHub <noreply@github.com> 1796908294 +0900\n\nMerge pull request #81 from kai987/ci/batch-cache-stages-20261210\n\nperf(ci): batch seed jobs to shorten the full verification path",
+      "verified_at": "2026-12-10T13:11:35Z"
+    }
+  },
+  "tested_merge_sha": "0e4ce18ba2905dc1ad0ecacc7ce7e707c1da4fe7",
+  "tested_tree_sha": "47e4904e6bbaeebbb65d82f8d33fefb83dec13c9",
+  "merged_tree_equals_tested_tree": true,
+  "premerge_pr": {
+    "url": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/pull/81",
+    "number": 81,
+    "state": "open",
+    "merged": false,
+    "mergeable": true,
+    "draft": false,
+    "body": "## 问题\n\n上一轮完整 CI 耗时21m34s，其中DB seed完成后，JSON seed又等待234秒才拿到runner。局部组件的5.13%改进没有缩短完整CI。本PR直接减少关键依赖链上的job切换、重复准备和内部传输。\n\n## 修改\n\n将原db-seed、pending json-seed、strict seed join合并为一个seed job，与cold job并行启动。使用原有阶段命令、独立工作目录、完整输入SHA与原有私有快照复制路径；随后等待并验证本次run/attempt的cold产物，再执行原严格比较，成功后发布原有六份传输产物。\n\n- 实际Actions jobs由12个减少到10个。\n- 实际构建仍为9个，候选独立审计仍为8次。\n- 历史baseline/candidate仍在同一cold runner顺序执行。\n- DB warm→partial、JSON missing→corrupt的连续恢复顺序与所有完整证明保持不变。\n- 最终门禁仍单独要求cold、quality、browser及全部缓存分支成功；发布检查要求新的精确job集合。\n\n新增有界cold artifact等待工具：只对明确的空listing重试，绑定repo/run/attempt/head、producer状态、ZIP摘要/长度和成员白名单。错误身份、producer失败、权限/API错误和无效归档直接失败；下载后重新核验，只有完整接受后才输出cold_sha256。最大等待600秒，不新增轮询runner。\n\n## 提交前验证\n\n- 启用真实日语来源包的本机完整回归：**526项全部通过，61.005s，无跳过**。\n- Ruff F821/F822/F823、Python语法、actionlint1.7.12、git diff --check均通过。\n- 独立复核了等待工具的信任、超时和失败清理边界，并以PR78/79真实GitHub metadata核对字段。\n- scripts/及benchmarks/内容均未改动；本轮不改变词库数据或生产算法。\n\n## 性能验收\n\n消除一次旧的234秒等待不等于下一次必然节省234秒。完整GitHub checks结束后记录实际触发→最终完成时间、关键路径执行和等待，并验证九个场景完整数据证明。不会用局部百分比或理想时间线替代整条CI结果。\n\n说明：docs/ci-batched-seed-20261210.md\n",
+    "title": "perf(ci): batch seed jobs to shorten the full verification path",
+    "base": "main",
+    "base_sha": "850de820cb4fa73f9b9bf9b11c8499d79a39b884",
+    "head": "ci/batch-cache-stages-20261210",
+    "head_sha": "a6867cca7cba35f017037f07f3d24e5d81574997",
+    "head_repo_id": 1486475376,
+    "head_repo_full_name": "kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database",
+    "merge_commit_sha": "0e4ce18ba2905dc1ad0ecacc7ce7e707c1da4fe7",
+    "user": {
+      "login": "kai987",
+      "name": "kai987",
+      "email": null,
+      "avatar_url": "https://avatars.githubusercontent.com/u/65030330?v=4",
+      "id": 65030330
+    },
+    "requested_reviewers": null,
+    "requested_team_reviewers": null,
+    "diff": null,
+    "comments": null,
+    "created_at": "2026-12-10T12:48:06Z",
+    "updated_at": "2026-12-10T12:48:06Z",
+    "closed_at": null,
+    "merged_at": null,
+    "commits": 1,
+    "changed_files": 11,
+    "additions": 723,
+    "deletions": 171,
+    "display_url": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/pull/81",
+    "display_title": "perf(ci): batch seed jobs to shorten the full verification path"
+  },
+  "successful_workflow_runs": [
+    {
+      "id": 48549376332,
+      "path": ".github/workflows/pages.yml",
+      "head_sha": "a6867cca7cba35f017037f07f3d24e5d81574997",
+      "run_attempt": 1,
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/48549376332"
+    },
+    {
+      "id": 48549376353,
+      "path": ".github/workflows/ci.yml",
+      "head_sha": "a6867cca7cba35f017037f07f3d24e5d81574997",
+      "run_attempt": 1,
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/48549376353"
+    },
+    {
+      "id": 48549376371,
+      "path": ".github/workflows/data-build-performance.yml",
+      "head_sha": "a6867cca7cba35f017037f07f3d24e5d81574997",
+      "run_attempt": 1,
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/48549376371"
+    }
+  ],
+  "required_full_job_count": 10,
+  "required_full_job_names": [
+    "assemble",
+    "browser",
+    "cold",
+    "db-cache",
+    "full-source",
+    "json-cache (json-recovery)",
+    "json-cache (json-warm)",
+    "quality",
+    "route",
+    "seed"
+  ]
+}
