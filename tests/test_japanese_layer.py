@@ -182,6 +182,90 @@ class JapaneseMatchingTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'source changed'):
             ja.apply_editorial(target, definitions, [{**edit, 'sourceHash': '0' * 64}])
 
+    def test_matching_reuses_target_work_across_sources_and_editorial(self):
+        target = entry()
+        target['senses'].append(sense(2, pos=[], restrictions=[{'type': 'stagk', 'value': '甲'}]))
+        sources = [source(sourceEntry='first'), source(sourceEntry='second')]
+        index = ja._source_records(sources)
+        expected_hashes = [ja.source_hash(target, value) for value in target['senses']]
+        expected_candidates = [
+            {'sense': number, 'sharedGlosses': ['shared meaning'], 'targetHash': value}
+            for number, value in enumerate(expected_hashes, 1)]
+        edit = ja.validate_editorial([{'id': target['id'], 'sense': 2,
+                                      'targetHash': expected_hashes[1], 'text': '追加の説明。'}])
+        original_target, original_sources = deepcopy(target), deepcopy(sources)
+        context = ja._MatchingContext(target)
+        with patch.object(ja, 'source_hash', wraps=ja.source_hash) as hashes, \
+                patch.object(ja, 'english_glosses', wraps=ja.english_glosses) as glosses, \
+                patch.object(ja, 'sense_pairs', wraps=ja.sense_pairs) as restrictions:
+            definitions = ja.match_entry(target, sources, index, _context=context)
+            published = ja.apply_editorial(target, definitions, edit, _context=context)
+        self.assertEqual([row['candidates'] for row in definitions], [expected_candidates] * 2)
+        self.assertEqual((hashes.call_count, glosses.call_count, restrictions.call_count), (2, 2, 2))
+        self.assertEqual([row['key'] for row in published], sorted(row['key'] for row in published))
+        self.assertEqual(next(row['targetHash'] for row in published if row['status'] == 'supplement'),
+                         expected_hashes[1])
+        self.assertEqual(target, original_target)
+        self.assertEqual(sources, original_sources)
+        for row in published:
+            ja.validate_definition(row, target)
+
+    def test_matching_context_does_not_escape_a_call_or_reuse_changed_ids(self):
+        target = entry()
+        source_rows = [source(sourceEntry='first'), source(sourceEntry='second')]
+        first = match(target, source_rows)
+        target['senses'][0]['notes'].append('changed context')
+        changed = match(target, source_rows)
+        self.assertNotEqual(first[0]['candidates'][0]['targetHash'], changed[0]['candidates'][0]['targetHash'])
+        target['id'] = 2
+        changed_id = match(target, source_rows)
+        self.assertNotEqual(changed[0]['candidates'][0]['targetHash'], changed_id[0]['candidates'][0]['targetHash'])
+        target['senses'][0]['glosses'][0]['text'] = 'different meaning'
+        self.assertEqual([row['status'] for row in match(target, source_rows)], ['reference', 'reference'])
+        target['senses'][0]['pos'] = ['v1']
+        self.assertEqual(match(target, source_rows), [])
+
+    def test_unmatched_sense_restrictions_and_field_failures_remain_eager(self):
+        for missing in ('unmatched', 'wrong-pos'):
+            with self.subTest(case=missing):
+                target = entry()
+                target['senses'].append(sense(2, restrictions=[{'type': 'bad', 'value': '甲'}]))
+                record = source(pairs=[] if missing == 'unmatched' else [{'form': '甲', 'reading': 'こう'}],
+                                pos=['v'] if missing == 'wrong-pos' else ['n'])
+                with self.assertRaisesRegex(ValueError, 'target restrictions'):
+                    match(target, [record])
+        target = entry()
+        del target['senses'][0]['id']
+        with self.assertRaises(KeyError):
+            match(target, [source(pairs=[])])
+        target = entry()
+        del target['forms']
+        with self.assertRaises(KeyError):
+            match(target, [source(sourceEntry='first'), source(sourceEntry='second')])
+
+    def test_distinct_sense_objects_are_not_conflated_by_numeric_id(self):
+        target = entry()
+        target['senses'] = [sense(1, 'alpha'), sense(1, 'beta')]
+        record = source(englishGlosses=['alpha', 'beta'])
+        candidates = match(target, [record])[0]['candidates']
+        self.assertEqual(candidates, [
+            {'sense': 1, 'sharedGlosses': [text], 'targetHash': ja.source_hash(target, value)}
+            for text, value in zip(('alpha', 'beta'), target['senses'])])
+        self.assertNotEqual(candidates[0]['targetHash'], candidates[1]['targetHash'])
+
+    def test_empty_sense_list_keeps_source_fields_unread(self):
+        target = entry()
+        target['senses'] = []
+        self.assertEqual(ja.match_entry(target, [{}], {('甲', 'こう'): [0]}), [])
+
+    def test_context_cannot_be_used_for_another_entry(self):
+        target = entry()
+        context = ja._MatchingContext(target)
+        with self.assertRaisesRegex(ValueError, 'another entry'):
+            ja.match_entry(deepcopy(target), [], {}, _context=context)
+        with self.assertRaisesRegex(ValueError, 'another entry'):
+            ja.apply_editorial(deepcopy(target), [], [], _context=context)
+
     def test_private_coverage_separates_sources_and_no_reading_upper_bound(self):
         records = [source(), source(source='verb_handbook', sourceEntry='handbook-test', sourceSense='1'),
                    source(sourceEntry='unreadable', sourceSense='2', pairs=[])]

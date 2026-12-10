@@ -1,0 +1,485 @@
+{
+  "schema": 1,
+  "status": "passed",
+  "scope": "Full pinned source load only; fresh subprocess, default GC, warm filesystem cache. Not full CI.",
+  "timing_scope": "_load call only; excludes imports, source snapshot checks and output serialization",
+  "memory_scope": "Per-process ru_maxrss sampled immediately after _load, before output serialization, KiB on Linux",
+  "baseline_repo": "/workspace/scratch/d0bca42b954a/vocab-baseline",
+  "candidate_repo": "/workspace/scratch/d0bca42b954a/vocab-db",
+  "source_dir": "/workspace/scratch/83b9237bce6f/ci-opt-work/sources/japanese",
+  "snapshot_before": {
+    "baseline": {
+      "japanese_sources.py": {
+        "bytes": 25264,
+        "sha256": "9ee1e64c446b8631e432137c2801e52f78fd88ddf7e8ab8ca53e47ef01631068"
+      },
+      "japanese-source-lock.json": {
+        "bytes": 1362,
+        "sha256": "cd693f10d6acca230b6a76009342f9156c9934701b5999dbaaf8b0c9431ef338"
+      }
+    },
+    "candidate": {
+      "japanese_sources.py": {
+        "bytes": 25566,
+        "sha256": "03af078748ab46c44e69fbc21f07ea2ffb163df3e014d1e6ccd7a0a85926dec6"
+      },
+      "japanese-source-lock.json": {
+        "bytes": 1362,
+        "sha256": "cd693f10d6acca230b6a76009342f9156c9934701b5999dbaaf8b0c9431ef338"
+      }
+    },
+    "archives": {
+      "wordnet-2.1.tar.xz": {
+        "bytes": 4563920,
+        "sha256": "e6f141db243a78c729f5ef29a0dd2bdf434087dae170ad49b01034f19d9ff584"
+      },
+      "omw-en-2.0.tar.xz": {
+        "bytes": 11288332,
+        "sha256": "0e09dfb7f096bc3f10b9de68ffecf13839fa22ae46fd9b227cec890d204ca1dc"
+      },
+      "handbook-xml.zip": {
+        "bytes": 2469130,
+        "sha256": "0de03462b7ec86d3e934c70931172cd69b107cb8e42394afefff28a50130d4d9"
+      }
+    }
+  },
+  "driver": {
+    "bytes": 7259,
+    "sha256": "7fa5d6fac346ac85974fb1095fc424d5569a63b43c89800ee38e782989379f8d"
+  },
+  "environment": {
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "machine": "x86_64",
+    "affinity": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "python_executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "cpu_models": [
+      "INTEL(R) XEON(R) PLATINUM 8573C"
+    ],
+    "python_hash_seed": "0",
+    "load_average_before": [
+      0.05908203125,
+      0.16650390625,
+      0.21728515625
+    ],
+    "load_average_after": [
+      0.8525390625,
+      0.427734375,
+      0.3095703125
+    ]
+  },
+  "samples": [
+    {
+      "index": 1,
+      "pair": 1,
+      "variant": "baseline",
+      "elapsed_seconds": 18.47554071000195,
+      "cpu_seconds": 18.446418,
+      "load_peak_rss_kib": 421068,
+      "output_bytes": 90958350,
+      "output_sha256": "1d1a9d85d8c0a6f41c2324739d13be3378cf232501b6a44201560be4a6727dbe",
+      "records": 150123,
+      "credits": 3,
+      "stats": {
+        "wordnet": {
+          "definitionsTotal": 67509,
+          "definitions:ja": 67064,
+          "definitions:en": 445,
+          "entries": 90706,
+          "synsets": 67509,
+          "senses": 148703,
+          "referencedSynsets": 57885,
+          "referencedSynsetsWithUniqueEnglishILI": 56849,
+          "records": 147969,
+          "recordsWithoutExplicitReading": 1021,
+          "recordsWithEnglishEvidence": 146787
+        },
+        "wordnet_english": {
+          "definitionsTotal": 117659,
+          "definitions:en": 117659,
+          "entries": 156584,
+          "synsets": 117659,
+          "senses": 206978
+        },
+        "verb_handbook": {
+          "entries": 190,
+          "definitionsTotal": 2154,
+          "directExamples": 13013,
+          "records": 2154,
+          "recordsWithoutExplicitReading": 0,
+          "recordsWithEnglishEvidence": 0
+        }
+      },
+      "implementation": {
+        "bytes": 25264,
+        "sha256": "9ee1e64c446b8631e432137c2801e52f78fd88ddf7e8ab8ca53e47ef01631068"
+      },
+      "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+      "lxml": [
+        6,
+        1,
+        1,
+        0
+      ],
+      "libxml": [
+        2,
+        14,
+        6
+      ]
+    },
+    {
+      "index": 2,
+      "pair": 1,
+      "variant": "candidate",
+      "elapsed_seconds": 15.860151992001192,
+      "cpu_seconds": 15.816878,
+      "load_peak_rss_kib": 419000,
+      "output_bytes": 90958350,
+      "output_sha256": "1d1a9d85d8c0a6f41c2324739d13be3378cf232501b6a44201560be4a6727dbe",
+      "records": 150123,
+      "credits": 3,
+      "stats": {
+        "wordnet": {
+          "definitionsTotal": 67509,
+          "definitions:ja": 67064,
+          "definitions:en": 445,
+          "entries": 90706,
+          "synsets": 67509,
+          "senses": 148703,
+          "referencedSynsets": 57885,
+          "referencedSynsetsWithUniqueEnglishILI": 56849,
+          "records": 147969,
+          "recordsWithoutExplicitReading": 1021,
+          "recordsWithEnglishEvidence": 146787
+        },
+        "wordnet_english": {
+          "definitionsTotal": 117659,
+          "definitions:en": 117659,
+          "entries": 156584,
+          "synsets": 117659,
+          "senses": 206978
+        },
+        "verb_handbook": {
+          "entries": 190,
+          "definitionsTotal": 2154,
+          "directExamples": 13013,
+          "records": 2154,
+          "recordsWithoutExplicitReading": 0,
+          "recordsWithEnglishEvidence": 0
+        }
+      },
+      "implementation": {
+        "bytes": 25566,
+        "sha256": "03af078748ab46c44e69fbc21f07ea2ffb163df3e014d1e6ccd7a0a85926dec6"
+      },
+      "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+      "lxml": [
+        6,
+        1,
+        1,
+        0
+      ],
+      "libxml": [
+        2,
+        14,
+        6
+      ]
+    },
+    {
+      "index": 3,
+      "pair": 2,
+      "variant": "candidate",
+      "elapsed_seconds": 13.720272120997834,
+      "cpu_seconds": 13.684266,
+      "load_peak_rss_kib": 418912,
+      "output_bytes": 90958350,
+      "output_sha256": "1d1a9d85d8c0a6f41c2324739d13be3378cf232501b6a44201560be4a6727dbe",
+      "records": 150123,
+      "credits": 3,
+      "stats": {
+        "wordnet": {
+          "definitionsTotal": 67509,
+          "definitions:ja": 67064,
+          "definitions:en": 445,
+          "entries": 90706,
+          "synsets": 67509,
+          "senses": 148703,
+          "referencedSynsets": 57885,
+          "referencedSynsetsWithUniqueEnglishILI": 56849,
+          "records": 147969,
+          "recordsWithoutExplicitReading": 1021,
+          "recordsWithEnglishEvidence": 146787
+        },
+        "wordnet_english": {
+          "definitionsTotal": 117659,
+          "definitions:en": 117659,
+          "entries": 156584,
+          "synsets": 117659,
+          "senses": 206978
+        },
+        "verb_handbook": {
+          "entries": 190,
+          "definitionsTotal": 2154,
+          "directExamples": 13013,
+          "records": 2154,
+          "recordsWithoutExplicitReading": 0,
+          "recordsWithEnglishEvidence": 0
+        }
+      },
+      "implementation": {
+        "bytes": 25566,
+        "sha256": "03af078748ab46c44e69fbc21f07ea2ffb163df3e014d1e6ccd7a0a85926dec6"
+      },
+      "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+      "lxml": [
+        6,
+        1,
+        1,
+        0
+      ],
+      "libxml": [
+        2,
+        14,
+        6
+      ]
+    },
+    {
+      "index": 4,
+      "pair": 2,
+      "variant": "baseline",
+      "elapsed_seconds": 15.405513634999807,
+      "cpu_seconds": 15.379163,
+      "load_peak_rss_kib": 420924,
+      "output_bytes": 90958350,
+      "output_sha256": "1d1a9d85d8c0a6f41c2324739d13be3378cf232501b6a44201560be4a6727dbe",
+      "records": 150123,
+      "credits": 3,
+      "stats": {
+        "wordnet": {
+          "definitionsTotal": 67509,
+          "definitions:ja": 67064,
+          "definitions:en": 445,
+          "entries": 90706,
+          "synsets": 67509,
+          "senses": 148703,
+          "referencedSynsets": 57885,
+          "referencedSynsetsWithUniqueEnglishILI": 56849,
+          "records": 147969,
+          "recordsWithoutExplicitReading": 1021,
+          "recordsWithEnglishEvidence": 146787
+        },
+        "wordnet_english": {
+          "definitionsTotal": 117659,
+          "definitions:en": 117659,
+          "entries": 156584,
+          "synsets": 117659,
+          "senses": 206978
+        },
+        "verb_handbook": {
+          "entries": 190,
+          "definitionsTotal": 2154,
+          "directExamples": 13013,
+          "records": 2154,
+          "recordsWithoutExplicitReading": 0,
+          "recordsWithEnglishEvidence": 0
+        }
+      },
+      "implementation": {
+        "bytes": 25264,
+        "sha256": "9ee1e64c446b8631e432137c2801e52f78fd88ddf7e8ab8ca53e47ef01631068"
+      },
+      "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+      "lxml": [
+        6,
+        1,
+        1,
+        0
+      ],
+      "libxml": [
+        2,
+        14,
+        6
+      ]
+    },
+    {
+      "index": 5,
+      "pair": 3,
+      "variant": "baseline",
+      "elapsed_seconds": 15.836382738998509,
+      "cpu_seconds": 15.79659,
+      "load_peak_rss_kib": 420788,
+      "output_bytes": 90958350,
+      "output_sha256": "1d1a9d85d8c0a6f41c2324739d13be3378cf232501b6a44201560be4a6727dbe",
+      "records": 150123,
+      "credits": 3,
+      "stats": {
+        "wordnet": {
+          "definitionsTotal": 67509,
+          "definitions:ja": 67064,
+          "definitions:en": 445,
+          "entries": 90706,
+          "synsets": 67509,
+          "senses": 148703,
+          "referencedSynsets": 57885,
+          "referencedSynsetsWithUniqueEnglishILI": 56849,
+          "records": 147969,
+          "recordsWithoutExplicitReading": 1021,
+          "recordsWithEnglishEvidence": 146787
+        },
+        "wordnet_english": {
+          "definitionsTotal": 117659,
+          "definitions:en": 117659,
+          "entries": 156584,
+          "synsets": 117659,
+          "senses": 206978
+        },
+        "verb_handbook": {
+          "entries": 190,
+          "definitionsTotal": 2154,
+          "directExamples": 13013,
+          "records": 2154,
+          "recordsWithoutExplicitReading": 0,
+          "recordsWithEnglishEvidence": 0
+        }
+      },
+      "implementation": {
+        "bytes": 25264,
+        "sha256": "9ee1e64c446b8631e432137c2801e52f78fd88ddf7e8ab8ca53e47ef01631068"
+      },
+      "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+      "lxml": [
+        6,
+        1,
+        1,
+        0
+      ],
+      "libxml": [
+        2,
+        14,
+        6
+      ]
+    },
+    {
+      "index": 6,
+      "pair": 3,
+      "variant": "candidate",
+      "elapsed_seconds": 15.721331171000202,
+      "cpu_seconds": 15.675728000000001,
+      "load_peak_rss_kib": 418740,
+      "output_bytes": 90958350,
+      "output_sha256": "1d1a9d85d8c0a6f41c2324739d13be3378cf232501b6a44201560be4a6727dbe",
+      "records": 150123,
+      "credits": 3,
+      "stats": {
+        "wordnet": {
+          "definitionsTotal": 67509,
+          "definitions:ja": 67064,
+          "definitions:en": 445,
+          "entries": 90706,
+          "synsets": 67509,
+          "senses": 148703,
+          "referencedSynsets": 57885,
+          "referencedSynsetsWithUniqueEnglishILI": 56849,
+          "records": 147969,
+          "recordsWithoutExplicitReading": 1021,
+          "recordsWithEnglishEvidence": 146787
+        },
+        "wordnet_english": {
+          "definitionsTotal": 117659,
+          "definitions:en": 117659,
+          "entries": 156584,
+          "synsets": 117659,
+          "senses": 206978
+        },
+        "verb_handbook": {
+          "entries": 190,
+          "definitionsTotal": 2154,
+          "directExamples": 13013,
+          "records": 2154,
+          "recordsWithoutExplicitReading": 0,
+          "recordsWithEnglishEvidence": 0
+        }
+      },
+      "implementation": {
+        "bytes": 25566,
+        "sha256": "03af078748ab46c44e69fbc21f07ea2ffb163df3e014d1e6ccd7a0a85926dec6"
+      },
+      "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+      "lxml": [
+        6,
+        1,
+        1,
+        0
+      ],
+      "libxml": [
+        2,
+        14,
+        6
+      ]
+    }
+  ],
+  "snapshot_after": {
+    "baseline": {
+      "japanese_sources.py": {
+        "bytes": 25264,
+        "sha256": "9ee1e64c446b8631e432137c2801e52f78fd88ddf7e8ab8ca53e47ef01631068"
+      },
+      "japanese-source-lock.json": {
+        "bytes": 1362,
+        "sha256": "cd693f10d6acca230b6a76009342f9156c9934701b5999dbaaf8b0c9431ef338"
+      }
+    },
+    "candidate": {
+      "japanese_sources.py": {
+        "bytes": 25566,
+        "sha256": "03af078748ab46c44e69fbc21f07ea2ffb163df3e014d1e6ccd7a0a85926dec6"
+      },
+      "japanese-source-lock.json": {
+        "bytes": 1362,
+        "sha256": "cd693f10d6acca230b6a76009342f9156c9934701b5999dbaaf8b0c9431ef338"
+      }
+    },
+    "archives": {
+      "wordnet-2.1.tar.xz": {
+        "bytes": 4563920,
+        "sha256": "e6f141db243a78c729f5ef29a0dd2bdf434087dae170ad49b01034f19d9ff584"
+      },
+      "omw-en-2.0.tar.xz": {
+        "bytes": 11288332,
+        "sha256": "0e09dfb7f096bc3f10b9de68ffecf13839fa22ae46fd9b227cec890d204ca1dc"
+      },
+      "handbook-xml.zip": {
+        "bytes": 2469130,
+        "sha256": "0de03462b7ec86d3e934c70931172cd69b107cb8e42394afefff28a50130d4d9"
+      }
+    }
+  },
+  "full_output_equal": true,
+  "summary": {
+    "baseline": {
+      "elapsed_seconds_median": 15.836382738998509,
+      "cpu_seconds_median": 15.79659,
+      "load_peak_rss_kib_median": 420924
+    },
+    "candidate": {
+      "elapsed_seconds_median": 15.721331171000202,
+      "cpu_seconds_median": 15.675728000000001,
+      "load_peak_rss_kib_median": 418912
+    },
+    "median_wall_reduction_percent": 0.7265015622221765,
+    "paired_wall_savings_seconds": [
+      2.6153887180007587,
+      1.685241514001973,
+      0.11505156799830729
+    ]
+  }
+}

@@ -212,7 +212,11 @@ def _read_lmf(data, *, language, lexicon_id, version):
     entries, synsets = [], {}
     counts = Counter()
     lexicons = 0
+    # The XML parser still reads complete subtrees and rejects malformed input.
+    # Only these elements have event handlers; their children remain available
+    # until the existing end-event processing and subtree cleanup below.
     context = ET.iterparse(io.BytesIO(data), events=('start', 'end'),
+                           tag=('Lexicon', 'LexicalEntry', 'Synset'),
                            load_dtd=False, no_network=True, resolve_entities=False,
                            remove_comments=True)
     for event, element in context:

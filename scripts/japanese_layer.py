@@ -241,18 +241,68 @@ def _source_records(records):
     return index
 
 
-def match_entry(entry, records, index):
+class _MatchingContext:
+    """Reuse derived target values for one unchanged entry during production.
+
+    Scope construction remains eager inside matching, including entries with no
+    source hits. English and fingerprint dictionaries exist only if requested.
+    Sense object identities keep distinct records distinct even when callers
+    supply duplicate numeric IDs. No context survives a ``write_layer`` entry.
+    """
+
+    __slots__ = ('entry', '_scopes', '_english', '_hashes')
+
+    def __init__(self, entry):
+        self.entry = entry
+        self._scopes = None
+        self._english = None
+        self._hashes = None
+
+    def scopes(self):
+        if self._scopes is None:
+            self._scopes = [(s, sense_pairs(self.entry, s), pos_classes(self.entry, s))
+                            for s in self.entry['senses']]
+        return self._scopes
+
+    def allowed(self, sense):
+        return next(allowed for value, allowed, _ in self.scopes() if value is sense)
+
+    def positions(self, sense):
+        return next(pos for value, _, pos in self.scopes() if value is sense)
+
+    def english(self, sense):
+        if self._english is None:
+            self._english = {}
+        key = id(sense)
+        if key not in self._english:
+            self._english[key] = english_glosses(sense)
+        return self._english[key]
+
+    def target_hash(self, sense):
+        if self._hashes is None:
+            self._hashes = {}
+        key = id(sense)
+        if key not in self._hashes:
+            self._hashes[key] = source_hash(self.entry, sense)
+        return self._hashes[key]
+
+
+def match_entry(entry, records, index, *, _context=None):
     """Return source references; candidate placement never changes review status."""
+    if _context is not None:
+        require(_context.entry is entry, 'Japanese matching context belongs to another entry')
     matched = defaultdict(set)
     for p in entry['pairs']:
         for i in index.get((norm(p['form']), norm(p['reading'])), ()):
             matched[i].add((p['form'], p['reading']))
     definitions = []
-    contexts = [(s, sense_pairs(entry, s), pos_classes(entry, s)) for s in entry['senses']]
+    context = _context if _context is not None else _MatchingContext(entry)
+    contexts = context.scopes()
     for i, actual in matched.items():
         source = records[i]
+        source_pos = set(source['pos']) if contexts else set()
         eligible = [(s, allowed) for s, allowed, pos in contexts
-                    if pos & set(source['pos']) and actual & allowed]
+                    if pos & source_pos and actual & allowed]
         scoped = set().union(*(actual & allowed for _, allowed in eligible)) if eligible else set()
         if not scoped:
             continue
@@ -264,10 +314,10 @@ def match_entry(entry, records, index):
         source_english = {normalize_gloss(t) for t in source['englishGlosses'] if nonempty(t)}
         candidates = []
         for sense, allowed in eligible:
-            shared = sorted(source_english & english_glosses(sense))
+            shared = sorted(source_english & context.english(sense))
             if shared and scoped <= allowed:
                 candidates.append({'sense': sense['id'], 'sharedGlosses': shared,
-                                   'targetHash': source_hash(entry, sense)})
+                                   'targetHash': context.target_hash(sense)})
         if candidates:
             row.update(status='candidate', method='english_gloss_overlap',
                        candidates=sorted(candidates, key=lambda c: c['sense']))
@@ -275,14 +325,19 @@ def match_entry(entry, records, index):
     return sorted(definitions, key=lambda r: r['key'])
 
 
-def apply_editorial(entry, definitions, editorial, source_pos=None):
+def apply_editorial(entry, definitions, editorial, source_pos=None, *, _context=None):
+    if _context is not None:
+        require(_context.entry is entry, 'Japanese matching context belongs to another entry')
     result = {row['key']: row for row in definitions}
     senses = {s['id']: s for s in entry['senses']}
     for edit in editorial:
         sense = senses.get(edit['sense'])
-        require(sense is not None and source_hash(entry, sense) == edit['targetHash'],
+        target_hash = None
+        if sense is not None:
+            target_hash = _context.target_hash(sense) if _context is not None else source_hash(entry, sense)
+        require(sense is not None and target_hash == edit['targetHash'],
                 f'Japanese editorial target changed: {entry["id"]}/{edit["sense"]}')
-        allowed = sense_pairs(entry, sense)
+        allowed = _context.allowed(sense) if _context is not None else sense_pairs(entry, sense)
         require(bool(allowed), 'Japanese editorial target has no permitted pair')
         if 'key' in edit:
             original = result.get(edit['key'])
@@ -291,7 +346,8 @@ def apply_editorial(entry, definitions, editorial, source_pos=None):
             require(set(pairs(original['pairs'])) <= allowed,
                     'Japanese reviewed source pairs violate target restrictions')
             if source_pos is not None:
-                require(pos_classes(entry, sense) & source_pos[edit['key']],
+                positions = _context.positions(sense) if _context is not None else pos_classes(entry, sense)
+                require(positions & source_pos[edit['key']],
                         'Japanese reviewed source POS is incompatible with target')
             row = {k: v for k, v in original.items() if k != 'candidates'}
             row.update(status='reviewed', method='human', sense=edit['sense'], targetHash=edit['targetHash'])
@@ -357,9 +413,11 @@ def write_layer(master_sqlite, root, source_dir, *, editorial_path=DATA):
         cursor = db.execute('SELECT ent_seq FROM entries ORDER BY ent_seq')
         while batch := cursor.fetchmany(EXPORT_BATCH_ENTRIES):
             for entry in base_entries(db, [r[0] for r in batch]):
-                definitions = match_entry(entry, records, index)
+                context = _MatchingContext(entry)
+                definitions = match_entry(entry, records, index, _context=context)
                 if entry['id'] in editorial:
-                    definitions = apply_editorial(entry, definitions, editorial[entry['id']], source_pos)
+                    definitions = apply_editorial(entry, definitions, editorial[entry['id']], source_pos,
+                                                  _context=context)
                     pending.remove(entry['id'])
                 if not definitions:
                     continue

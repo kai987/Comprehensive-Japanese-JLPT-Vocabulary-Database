@@ -205,6 +205,80 @@ class JapaneseSourceTests(unittest.TestCase):
             self.wordnet(japanese=JAPANESE_XML.replace(
                 b'synset="english-only"', b'synset="does-not-exist"'))
 
+    def test_lmf_keeps_child_fields_and_nested_definition_text(self):
+        xml = lmf('''
+<Metadata><Ignored>not a lexical record</Ignored></Metadata>
+<LexicalEntry id="nested-entry">
+ <Lemma writtenForm="食べる" partOfSpeech="v"/>
+ <Form writtenForm="タベル" script="kana"/>
+ <Sense id="nested-sense" synset="nested-synset"/>
+ <Unknown><Definition>Not a synset definition.</Definition></Unknown>
+</LexicalEntry>
+<Synset id="nested-synset" ili="i1">
+ <Definition>食物を<Emphasis>口に</Emphasis>入れる。</Definition>
+ <Definition language="en">eat <Emphasis>food</Emphasis></Definition>
+ <Example>ご飯を<Emphasis>食べる</Emphasis>。</Example>
+ <Unknown><Example>Not a direct example.</Example></Unknown>
+</Synset>''')
+        entries, synsets, counts = js._read_lmf(
+            xml, language='ja', lexicon_id='wnja', version='2.1')
+        self.assertEqual(entries, [{
+            'id': 'nested-entry', 'lemma': '食べる', 'forms': ['タベル', '食べる'],
+            'pairs': [{'form': 'タベル', 'reading': 'たべる'},
+                      {'form': '食べる', 'reading': 'たべる'}],
+            'pos': 'v', 'senses': [('nested-sense', 'nested-synset')],
+        }])
+        self.assertEqual(synsets, {'nested-synset': {
+            'ili': 'i1', 'definitions': ['食物を口に入れる。'],
+            'examples': ['ご飯を食べる。'],
+        }})
+        self.assertEqual(counts, {'definitionsTotal': 2, 'definitions:ja': 1,
+                                 'definitions:en': 1, 'entries': 1,
+                                 'synsets': 1, 'senses': 1})
+
+    def test_lmf_rejects_missing_duplicate_and_nested_lexicons(self):
+        lexicon = b'<Lexicon id="wnja" language="ja" version="2.1"/>'
+        for xml in (
+            b'<LexicalResource><Ignored/></LexicalResource>',
+            b'<LexicalResource>' + lexicon + lexicon + b'</LexicalResource>',
+            lmf(lexicon.decode()),
+        ):
+            with self.subTest(xml=xml):
+                with self.assertRaisesRegex(ValueError, 'exactly one'):
+                    js._read_lmf(xml, language='ja', lexicon_id='wnja', version='2.1')
+
+    def test_lmf_rejects_identity_changes_in_later_lexicon(self):
+        for attribute, old, new in (
+            ('id', 'wnja', 'different'),
+            ('version', '2.1', 'different'),
+            ('language', 'ja', 'en'),
+        ):
+            extra = '<Lexicon id="wnja" language="ja" version="2.1"/>'
+            extra = extra.replace(f'{attribute}="{old}"', f'{attribute}="{new}"')
+            with self.subTest(attribute=attribute):
+                with self.assertRaisesRegex(ValueError, 'identity or language'):
+                    js._read_lmf(lmf(extra), language='ja', lexicon_id='wnja', version='2.1')
+
+    def test_lmf_rejects_malformed_xml_after_last_relevant_element(self):
+        # A large ignored tail must still be fully parsed, including XML after
+        # the final selected element and beyond the initial parser read buffer.
+        xml = lmf('').removesuffix(b'</LexicalResource>')
+        xml += b'<Ignored>' + b'x' * 65536 + b'<Nested></Ignored></LexicalResource>'
+        with self.assertRaises(js.ET.XMLSyntaxError):
+            js._read_lmf(xml, language='ja', lexicon_id='wnja', version='2.1')
+
+    def test_lmf_rejects_entities_inside_nested_text_children(self):
+        secret = self.directory / 'nested-secret.txt'
+        secret.write_text('must not be read', encoding='utf-8')
+        doctype = ('<!DOCTYPE LexicalResource [<!ENTITY external SYSTEM '
+                   f'"{secret.as_uri()}">]>')
+        for field in ('Definition', 'Example'):
+            body = f'<Synset id="x"><{field}><Inline>&external;</Inline></{field}></Synset>'
+            with self.subTest(field=field):
+                with self.assertRaisesRegex(ValueError, 'entities'):
+                    js._read_lmf(lmf(body, doctype=doctype), language='ja',
+                                 lexicon_id='wnja', version='2.1')
+
     def test_zip_traversal_and_symlink_members_are_rejected_without_extraction(self):
         with self.assertRaisesRegex(ValueError, 'unsafe archive member'):
             self.handbook(extra={'../escaped.xml': b'payload'})
