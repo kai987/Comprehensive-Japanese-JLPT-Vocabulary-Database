@@ -379,7 +379,7 @@ SEED_SCENARIOS = SCENARIOS[:3]
 JSON_SCENARIOS = SCENARIOS[5:]
 BRANCH_SCENARIOS = {'db-cache': SCENARIOS[3:5], 'json-seed': ('json-seed',),
                     'json-warm': ('json-warm',), 'json-recovery': SCENARIOS[7:]}
-STAGE_SCHEMA = 2
+STAGE_SCHEMA = 3
 AUDIT_KEYS = {
     'source_verification', 'db_master_integrity_fingerprint',
     'db_examples_integrity_fingerprint', 'db_chinese_sidecar_integrity_fingerprint',
@@ -601,8 +601,8 @@ def no_evidence_timings(value):
 
 def verify_result(name, result, candidate, context, *, compare_candidate=True):
     require(isinstance(result, dict), 'missing build result: ' + name)
-    require(compare_candidate or (name == 'db-seed' and candidate is None),
-            'only the pending DB seed may await a cold comparison')
+    require(compare_candidate or (name in ('db-seed', 'json-seed') and candidate is None),
+            'only pending DB/JSON seeds may await a cold comparison')
     evidence = result['evidence']
     no_evidence_timings(evidence)
     require(result['sqlite_source_id'] == context['runtime']['sqlite_source_id'], 'SQLite runtime changed: ' + name)
@@ -655,8 +655,14 @@ def verify_result(name, result, candidate, context, *, compare_candidate=True):
         require(result['export_cache_reuse'] is (name == 'json-warm'), 'unexpected JSON cache reuse: ' + name)
         require(isinstance(result['export_cache_key'], str) and re.fullmatch('[a-f0-9]{64}', result['export_cache_key']),
                 'invalid JSON cache identity: ' + name)
-        require(result['actual_evidence_sha256'] == evidence_digest(evidence)
-                and result['exact_evidence_matches_uncached'] is True, 'JSON cache proof binding differs: ' + name)
+        require(result['actual_evidence_sha256'] == evidence_digest(evidence),
+                'JSON cache proof digest differs: ' + name)
+        if compare_candidate:
+            require(result['exact_evidence_matches_uncached'] is True,
+                    'JSON cache proof binding differs: ' + name)
+        else:
+            require(result['exact_evidence_matches_uncached'] is None,
+                    'pending JSON seed cannot claim an uncached comparison')
 
 
 def verify_pair(records, context):
@@ -696,11 +702,15 @@ def db_builds(args, layers, candidate, context, names):
     return records
 
 
-def json_builds(args, layers, candidate, context, names=JSON_SCENARIOS, *, cores=None, expected_key=None):
+def json_builds(args, layers, candidate, context, names=JSON_SCENARIOS, *, cores=None, expected_key=None,
+                pending=False):
     names = tuple(names)
     require(names in (JSON_SCENARIOS, BRANCH_SCENARIOS['json-seed'],
                       BRANCH_SCENARIOS['json-warm'], BRANCH_SCENARIOS['json-recovery']),
             'invalid JSON cache scenario order')
+    require(type(pending) is bool and (not pending or
+            (names == BRANCH_SCENARIOS['json-seed'] and candidate is None)),
+            'only an isolated JSON seed may have a pending comparison')
     cores = Path(cores) if cores is not None else (args.work / 'export-core').resolve()
     if names[0] == 'json-seed':
         require(expected_key is None and not cores.exists() and not cores.is_symlink(),
@@ -720,8 +730,8 @@ def json_builds(args, layers, candidate, context, names=JSON_SCENARIOS, *, cores
                     stream.write(b'\n')
         result = run_build(args, name, args.candidate, args.candidate_producer, layers=layers, cores=cores)
         result['actual_evidence_sha256'] = evidence_digest(result['evidence'])
-        result['exact_evidence_matches_uncached'] = exact(result['evidence'], candidate)
-        verify_result(name, result, candidate, context)
+        result['exact_evidence_matches_uncached'] = None if pending else exact(result['evidence'], candidate)
+        verify_result(name, result, candidate, context, compare_candidate=not pending)
         current = result['export_cache_key']
         require(key is None or key == current, 'unstable JSON export cache identity')
         key = current
@@ -775,13 +785,21 @@ def stage_db_seed(args):
                       'result': file_info(args.output)}), flush=True)
 
 
+def load_db_seed(args, *, verify_inputs):
+    """Authenticate a pending DB seed without granting comparison authority."""
+    pending = read_stage(args.db_seed_result, args.db_seed_result_sha256, 'db-seed-pending',
+                         ('db-seed',), ('cache_files',))
+    validate_context(args, pending['context'], verify_inputs=verify_inputs, include_baseline=False)
+    verify_result('db-seed', pending['runs']['db-seed'], None, pending['context'], compare_candidate=False)
+    verify_cache_description(pending['cache_files'])
+    return pending
+
+
 def stage_seed(args):
     require(not args.state_dir.exists() and not args.state_dir.is_symlink(), 'seed reference directory must be new')
     cold = read_stage(args.cold_result, args.cold_result_sha256, 'cold-pair', COLD_SCENARIOS)
-    pending = read_stage(args.db_seed_result, args.db_seed_result_sha256, 'db-seed-pending',
-                         ('db-seed',), ('cache_files',))
+    pending = load_db_seed(args, verify_inputs=False)
     validate_context(args, cold['context'], verify_inputs=False)
-    validate_context(args, pending['context'], verify_inputs=False, include_baseline=False)
     candidate_context = {key: value for key, value in cold['context'].items() if key != 'baseline_producer'}
     require(exact(pending['context'], candidate_context),
             'DB seed belongs to another execution, producer, source, code or runtime')
@@ -819,43 +837,63 @@ def stage_db_cache(args):
 def stage_json_seed(args):
     require(not args.json_state_dir.exists() and not args.json_state_dir.is_symlink(),
             'JSON seed snapshot directory must be new')
-    reference = load_reference(args, verify_inputs=True)
-    layers = branch_layers(args, reference)
-    candidate, context = reference['runs']['candidate']['evidence'], reference['context']
+    # This work can overlap the cold pair. Its parent is a verified DB-cache
+    # description, not an authoritative cold candidate or successful comparison.
+    pending = load_db_seed(args, verify_inputs=True)
+    layers = branch_layers(args, pending)
+    context = pending['context']
     args.json_state_dir.mkdir(parents=True)
     cores = args.json_state_dir / 'export-core'
-    records, cache_bytes = json_builds(args, layers, candidate, context, BRANCH_SCENARIOS['json-seed'], cores=cores)
+    records, cache_bytes = json_builds(args, layers, None, context, BRANCH_SCENARIOS['json-seed'],
+                                     cores=cores, pending=True)
     key = records['json-seed']['export_cache_key']
     snapshot = snapshot_tools().describe(cores, key, execution_id=args.execution_id,
-                                         seed_reference_sha256=args.state_sha256)
+                                         db_seed_sha256=args.db_seed_result_sha256)
     require(cache_bytes == sum(proof['bytes'] for proof in snapshot['files'].values()), 'JSON snapshot size differs')
     snapshot_path = args.json_state_dir / 'snapshot.json'
     write_record(snapshot_path, snapshot)
-    result = {'schema': STAGE_SCHEMA, 'kind': 'json-seed', 'context': context,
-              'reference_sha256': args.state_sha256, 'runs': records, 'cache_bytes': cache_bytes,
+    result = {'schema': STAGE_SCHEMA, 'kind': 'json-seed-pending', 'context': context,
+              'db_seed_sha256': args.db_seed_result_sha256, 'runs': records, 'cache_bytes': cache_bytes,
               'snapshot_sha256': file_info(snapshot_path)['sha256']}
     write_record(args.output, result)
-    print(json.dumps({'stage': 'json-seed', 'scenarios': list(records), 'result': file_info(args.output),
+    print(json.dumps({'stage': 'json-seed', 'comparison': 'pending-cold-reference',
+                      'scenarios': list(records), 'result': file_info(args.output),
                       'snapshot': file_info(snapshot_path)}), flush=True)
 
 
 def load_json_seed(args, reference):
-    seed = read_stage(args.json_seed_result, args.json_seed_result_sha256, 'json-seed', ('json-seed',),
-                      ('reference_sha256', 'cache_bytes', 'snapshot_sha256'))
-    require(seed['reference_sha256'] == args.state_sha256 and exact(seed['context'], reference['context']),
-            'JSON seed belongs to another execution, source, code or runtime')
+    seed = read_stage(args.json_seed_result, args.json_seed_result_sha256, 'json-seed-pending', ('json-seed',),
+                      ('db_seed_sha256', 'cache_bytes', 'snapshot_sha256'))
+    validate_context(args, seed['context'], verify_inputs=False, include_baseline=False)
+    candidate_context = {key: value for key, value in reference['context'].items() if key != 'baseline_producer'}
+    require(seed['db_seed_sha256'] == reference['stage_inputs']['db-seed']
+            and exact(seed['context'], candidate_context),
+            'JSON seed belongs to another DB parent, execution, source, code or runtime')
     require(seed['snapshot_sha256'] == args.json_snapshot_sha256, 'JSON snapshot digest differs from seed binding')
     snapshot = read_record(args.json_snapshot, args.json_snapshot_sha256)
     snapshot_tools().validate_description(snapshot, execution_id=args.execution_id,
-                                          seed_reference_sha256=args.state_sha256)
+                                          db_seed_sha256=seed['db_seed_sha256'])
     require(type(seed['cache_bytes']) is int and seed['cache_bytes'] > 0
             and seed['cache_bytes'] == sum(proof['bytes'] for proof in snapshot['files'].values()),
             'JSON snapshot measured size differs')
     require(snapshot['core']['summary']['entries'] == ENTRIES
             and snapshot['key'] == seed['runs']['json-seed']['export_cache_key'],
             'JSON snapshot identity or full-source scope differs')
-    verify_result('json-seed', seed['runs']['json-seed'], reference['runs']['candidate']['evidence'], reference['context'])
-    return seed, snapshot
+    pending = seed['runs']['json-seed']
+    verify_result('json-seed', pending, None, seed['context'], compare_candidate=False)
+    # Only this independent cold reference may establish equivalence. Preserve
+    # the SHA-bound pending file unchanged; expose a successful summary in memory
+    # after the complete comparison, and recheck it again during final assembly.
+    candidate = reference['runs']['candidate']['evidence']
+    require(exact(pending['evidence'], candidate), 'complete candidate evidence differs: json-seed')
+    accepted = {**pending, 'exact_evidence_matches_uncached': True}
+    verify_result('json-seed', accepted, candidate, reference['context'])
+    print(json.dumps({'stage': 'json-seed-acceptance', 'comparison': 'exact-cold-reference',
+                      'db_seed_sha256': seed['db_seed_sha256'],
+                      'json_seed_sha256': args.json_seed_result_sha256,
+                      'reference_sha256': args.state_sha256,
+                      'evidence_sha256': accepted['actual_evidence_sha256']}), flush=True)
+    return {**seed, 'runs': {'json-seed': accepted}}, snapshot
 
 
 def stage_json_branch(args):
@@ -864,7 +902,7 @@ def stage_json_branch(args):
     layers = branch_layers(args, reference)
     cores = args.work / 'export-core'
     snapshot_tools().clone(args.json_state_dir / 'export-core', cores, snapshot,
-                           execution_id=args.execution_id, seed_reference_sha256=args.state_sha256)
+                           execution_id=args.execution_id, db_seed_sha256=seed['db_seed_sha256'])
     candidate, context = reference['runs']['candidate']['evidence'], reference['context']
     records, cache_bytes = json_builds(args, layers, candidate, context, BRANCH_SCENARIOS[args.stage],
                                       cores=cores, expected_key=snapshot['key'])
@@ -908,7 +946,7 @@ def complete_report(args, context, records, *, distributed, layer_bytes, export_
         'layer_cache_bytes': layer_bytes,
         'export_cache_scenarios': {name.removeprefix('json-'): summaries[name] for name in SCENARIOS[5:]},
         'export_cache_expected_evidence_sha256': evidence_digest(candidate), 'export_cache_bytes': export_bytes,
-        'execution': {'id': context['execution_id'], 'topology': 'parallel-seed-json-branches' if distributed else 'same-runner-sequential',
+        'execution': {'id': context['execution_id'], 'topology': 'early-json-seed' if distributed else 'same-runner-sequential',
                       'builds': 9, 'candidate_independent_audits': 8, 'audit_workers': context['audit_workers'],
                       'same_runner_cold_pair': True, 'cache_speedup_comparison': not distributed,
                       'stage_inputs': stage_inputs or {}},
@@ -918,7 +956,7 @@ def complete_report(args, context, records, *, distributed, layer_bytes, export_
         report[key] = candidate.get(key)
     report['layer_cache_scope'] = ('isolated verified DB snapshots in separate jobs; correctness observations only; no cross-runner speedup percentage'
                                    if distributed else 'local content-addressed layers on same runner; includes hashing and SQLite checks; excludes Actions remote cache upload/download; fresh public export every scenario')
-    report['export_cache_scope'] = ('one fully audited JSON seed, then independent verified copies for warm and sequential missing/corrupt recovery; complete dynamic output, seal and audits rerun; no cross-runner speedup percentage'
+    report['export_cache_scope'] = ('one early independently audited pending JSON seed, accepted against the strict cold reference before independent copies for warm and sequential missing/corrupt recovery; complete dynamic output, seal and audits rerun; no cross-runner speedup percentage'
                                     if distributed else 'same verified warm database layers; stable JSON restore uses checked copies; dynamic Chinese output and full seal rerun; cold seed includes verified cache saving; missing and corrupt core files rebuild independently; Actions upload/download excluded')
     if not distributed:
         cold = after['cold_build_total']
@@ -1000,7 +1038,7 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--stage', choices=('all','cold','db-seed','seed','db-cache','json-seed',
                                       'json-warm','json-recovery','assemble'), default='all',
-                   help='all retains nine sequential builds; isolated cold/DB seed join before cache branches')
+                   help='all retains nine sequential builds; early JSON seed awaits strict cold comparison before consumers')
     for name in ('baseline','candidate','source','tomoshi','work','output','retain-candidate','frozen-lock',
                  'japanese-sources','state-dir','db-state-dir','json-state-dir','cold-result','db-seed-result',
                  'db-result','json-seed-result','json-snapshot','json-warm-result','json-recovery-result'):
@@ -1019,9 +1057,11 @@ def main():
         required+=['source','tomoshi','work','candidate_producer','frozen_lock','japanese_sources']
     if a.stage in ('all','cold'):required+=['baseline','baseline_producer']
     if a.stage!='all':required+=['execution_id']
-    if a.stage not in ('all','cold'):required+=['state_dir']
+    if a.stage not in ('all','cold','json-seed'):required+=['state_dir']
     if a.stage=='seed':required+=['cold_result','cold_result_sha256','db_seed_result','db_seed_result_sha256']
-    if a.stage in BRANCH_SCENARIOS:required+=['state_sha256','db_state_dir']
+    if a.stage in BRANCH_SCENARIOS:required+=['db_state_dir']
+    if a.stage in ('db-cache','json-warm','json-recovery'):required+=['state_sha256']
+    if a.stage=='json-seed':required+=['db_seed_result','db_seed_result_sha256']
     if a.stage in ('json-seed','json-warm','json-recovery'):required+=['json_state_dir']
     if a.stage in ('json-warm','json-recovery','assemble'):
         required+=['json_seed_result','json_seed_result_sha256','json_snapshot','json_snapshot_sha256']
@@ -1030,6 +1070,9 @@ def main():
                    'json_recovery_result','json_recovery_result_sha256']
     missing=[name.replace('_','-') for name in required if getattr(a,name) is None]
     if missing:p.error('required for '+a.stage+': '+', '.join('--'+name for name in missing))
+    if a.stage=='json-seed':
+        require(a.state_dir is None and a.state_sha256 is None,
+                'pending JSON seed must not consume a strict reference')
     if a.execution_id is None:a.execution_id='local-'+uuid.uuid4().hex
     require(re.fullmatch('[A-Za-z0-9_.:-]{1,200}',a.execution_id), 'invalid execution identity')
     for name in ('candidate_producer','baseline_producer'):

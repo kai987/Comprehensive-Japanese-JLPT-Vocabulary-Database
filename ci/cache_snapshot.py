@@ -2,9 +2,10 @@
 
 ``root`` is an export-cache parent containing exactly one content-addressed
 key directory. A description binds all regular files, including the actual
-``core-cache.json`` bytes, to an execution and an already verified seed record.
-The caller must verify the description file's externally supplied SHA before
-using it; ``validate_description`` deliberately needs no large cache download.
+``core-cache.json`` bytes, to an execution and its pending DB seed result. This
+binding does not approve that result or grant publication eligibility. Consumers
+must separately verify their accepted reference and the description file's
+externally supplied SHA; ``validate_description`` needs no large cache download.
 
 Copies are staged privately, rehashed, checked for independent inodes, and only
 then published at a new destination. This module never edits the source cache
@@ -242,17 +243,21 @@ def inventory(root, key):
     return _scan(root, key)[1]
 
 
-def validate_description(description, *, execution_id, seed_reference_sha256):
+def validate_description(description, *, execution_id, db_seed_sha256):
     """Validate small metadata after the caller checks its external raw SHA."""
     require(isinstance(execution_id, str) and EXECUTION.fullmatch(execution_id)
-            and _hash(seed_reference_sha256), 'invalid requested snapshot execution/seed identity')
+            and _hash(db_seed_sha256), 'invalid requested snapshot execution/DB seed identity')
     require(isinstance(description, dict)
-            and set(description) == {'schema', 'kind', 'execution_id', 'seed_reference_sha256', 'key', 'core', 'files'}
-            and type(description['schema']) is int and description['schema'] == 1
+            and set(description) == {'schema', 'kind', 'execution_id', 'parent', 'key', 'core', 'files'}
+            and type(description['schema']) is int and description['schema'] == 2
             and description['kind'] == 'json-core-snapshot', 'invalid JSON snapshot description schema')
+    parent = description['parent']
+    require(isinstance(parent, dict) and set(parent) == {'kind', 'sha256'}
+            and type(parent['kind']) is str and parent['kind'] == 'db-seed-pending'
+            and _hash(parent['sha256']), 'invalid JSON snapshot pending DB parent')
     require(description['execution_id'] == execution_id
-            and description['seed_reference_sha256'] == seed_reference_sha256,
-            'JSON snapshot belongs to another execution or seed reference')
+            and parent['sha256'] == db_seed_sha256,
+            'JSON snapshot belongs to another execution or pending DB seed')
     key, core = description['key'], description['core']
     encoded = _core(core, key)
     expected = {key + '/' + name: proof for name, proof in core['files'].items()}
@@ -262,18 +267,19 @@ def validate_description(description, *, execution_id, seed_reference_sha256):
             'snapshot inventory does not bind the complete core manifest and payload')
 
 
-def describe(root, key, *, execution_id, seed_reference_sha256):
+def describe(root, key, *, execution_id, db_seed_sha256):
     """Describe actual sealed bytes; the caller writes and SHA-binds this JSON."""
     core, files = _scan(root, key)
-    description = {'schema': 1, 'kind': 'json-core-snapshot', 'execution_id': execution_id,
-                   'seed_reference_sha256': seed_reference_sha256, 'key': key, 'core': core, 'files': files}
-    validate_description(description, execution_id=execution_id, seed_reference_sha256=seed_reference_sha256)
+    description = {'schema': 2, 'kind': 'json-core-snapshot', 'execution_id': execution_id,
+                   'parent': {'kind': 'db-seed-pending', 'sha256': db_seed_sha256},
+                   'key': key, 'core': core, 'files': files}
+    validate_description(description, execution_id=execution_id, db_seed_sha256=db_seed_sha256)
     return description
 
 
-def clone(source, destination, description, *, execution_id, seed_reference_sha256):
+def clone(source, destination, description, *, execution_id, db_seed_sha256):
     """Copy to a fresh independent tree; an invalid copy is never published."""
-    validate_description(description, execution_id=execution_id, seed_reference_sha256=seed_reference_sha256)
+    validate_description(description, execution_id=execution_id, db_seed_sha256=db_seed_sha256)
     source, destination = Path(source), Path(destination)
     require(not destination.exists() and not destination.is_symlink(), 'snapshot destination already exists')
     require(not destination.resolve().is_relative_to(source.resolve())

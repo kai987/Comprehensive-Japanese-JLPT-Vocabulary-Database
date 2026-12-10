@@ -35,7 +35,7 @@ class CacheSnapshotTests(unittest.TestCase):
         self.root = Path(temporary.name)
         self.source = self.root / 'source'
         shutil.copytree(self.generated, self.source)
-        self.binding = {'execution_id': '123-1-reviewed-commit', 'seed_reference_sha256': 'a' * 64}
+        self.binding = {'execution_id': '123-1-tested-commit', 'db_seed_sha256': 'a' * 64}
         self.description = snapshot.describe(self.source, self.key, **self.binding)
         self.core_path = self.source / self.key / snapshot.MANIFEST
         self.entry_name = next(name for name in self.description['core']['files'] if name.startswith('entries/'))
@@ -60,6 +60,10 @@ class CacheSnapshotTests(unittest.TestCase):
 
     def test_actual_sealed_cache_describes_clones_and_restores_through_production(self):
         snapshot.validate_description(self.description, **self.binding)
+        self.assertEqual(self.description['schema'], 2)
+        self.assertEqual(self.description['kind'], 'json-core-snapshot')
+        self.assertEqual(self.description['parent'], {'kind': 'db-seed-pending', 'sha256': self.binding['db_seed_sha256']})
+        self.assertNotIn('seed_reference_sha256', self.description)
         self.assertEqual(self.description['core'], json.loads(self.core_path.read_bytes()))
         self.assertEqual(self.core_path.read_bytes(), self.encoded(self.description['core']))
         self.assertIn(self.key + '/' + snapshot.MANIFEST, self.description['files'])
@@ -109,11 +113,12 @@ class CacheSnapshotTests(unittest.TestCase):
         entry.unlink()
         self.assertEqual(snapshot.inventory(self.source, self.key), self.description['files'])
 
-    def test_metadata_only_validation_binds_execution_seed_and_exact_schema(self):
+    def test_metadata_only_validation_binds_execution_db_seed_and_exact_schema(self):
         for label, change in (
             ('execution', lambda d: d.__setitem__('execution_id', 'another-run')),
-            ('seed', lambda d: d.__setitem__('seed_reference_sha256', 'b' * 64)),
+            ('db-seed', lambda d: d['parent'].__setitem__('sha256', 'b' * 64)),
             ('schema-bool', lambda d: d.__setitem__('schema', True)),
+            ('schema-float', lambda d: d.__setitem__('schema', 2.0)),
             ('kind', lambda d: d.__setitem__('kind', 'another-cache')),
             ('extra', lambda d: d.__setitem__('unbound', True)),
             ('key', lambda d: d.__setitem__('key', '../outside')),
@@ -126,9 +131,60 @@ class CacheSnapshotTests(unittest.TestCase):
                 snapshot.validate_description(description, **self.binding)
         for binding in ({**self.binding, 'execution_id': ''},
                         {**self.binding, 'execution_id': True},
-                        {**self.binding, 'seed_reference_sha256': 'A' * 64}):
+                        {**self.binding, 'db_seed_sha256': 'A' * 64},
+                        {**self.binding, 'db_seed_sha256': True},
+                        {**self.binding, 'db_seed_sha256': 'b' * 64}):
             with self.subTest(binding=binding), self.assertRaises(ValueError):
                 snapshot.validate_description(self.description, **binding)
+
+    def test_pending_db_parent_requires_exact_fields_kind_and_sha256(self):
+        for parent in (
+            None, [], True, 'db-seed-pending', {},
+            {'kind': 'db-seed-pending'},
+            {'sha256': self.binding['db_seed_sha256']},
+            {'kind': 'db-seed-pending', 'sha256': self.binding['db_seed_sha256'], 'accepted': True},
+            {'kind': 'seed-reference', 'sha256': self.binding['db_seed_sha256']},
+            {'kind': 'db-seed', 'sha256': self.binding['db_seed_sha256']},
+            {'kind': True, 'sha256': self.binding['db_seed_sha256']},
+            {'kind': 'db-seed-pending', 'sha256': 'A' * 64},
+            {'kind': 'db-seed-pending', 'sha256': 'a' * 63},
+            {'kind': 'db-seed-pending', 'sha256': 'a' * 64 + '\n'},
+            {'kind': 'db-seed-pending', 'sha256': True},
+            {'kind': 'db-seed-pending', 'sha256': None},
+        ):
+            description = copy.deepcopy(self.description)
+            description['parent'] = parent
+            with self.subTest(parent=parent), self.assertRaisesRegex(ValueError, 'pending DB parent'):
+                snapshot.validate_description(description, **self.binding)
+
+    def test_legacy_and_mixed_description_protocols_are_rejected(self):
+        legacy = copy.deepcopy(self.description)
+        legacy['schema'] = 1
+        legacy['seed_reference_sha256'] = legacy.pop('parent')['sha256']
+        old_schema = {**self.description, 'schema': 1}
+        mixed = {**self.description, 'seed_reference_sha256': self.binding['db_seed_sha256']}
+        for description in (legacy, old_schema, mixed):
+            with self.subTest(schema=description['schema'], keys=sorted(description)), self.assertRaisesRegex(ValueError, 'schema'):
+                snapshot.validate_description(description, **self.binding)
+            destination = self.root / 'legacy-destination'
+            with self.assertRaises(ValueError):
+                self.clone(destination, description=description)
+            self.assertFalse(destination.exists())
+
+    def test_legacy_and_mixed_keywords_are_rejected_by_all_snapshot_helpers(self):
+        old_binding = {'execution_id': self.binding['execution_id'],
+                       'seed_reference_sha256': self.binding['db_seed_sha256']}
+        destination = self.root / 'legacy-keyword-destination'
+        operations = (
+            ('describe', lambda **binding: snapshot.describe(self.source, self.key, **binding)),
+            ('validate', lambda **binding: snapshot.validate_description(self.description, **binding)),
+            ('clone', lambda **binding: snapshot.clone(self.source, destination, self.description, **binding)),
+        )
+        for name, operation in operations:
+            for binding in (old_binding, {**self.binding, **old_binding}):
+                with self.subTest(operation=name, keys=sorted(binding)), self.assertRaises(TypeError):
+                    operation(**binding)
+        self.assertFalse(destination.exists())
 
     def test_core_key_identity_summary_and_metadata_bytes_are_all_bound(self):
         mutations = (

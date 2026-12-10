@@ -42,5 +42,5 @@ runs:
         bash scripts/acquire_public_sources.sh --tomoshi-only "$RUNNER_TEMP/vocab"
         python scripts/public_sources.py check "$RUNNER_TEMP/vocab/edrdg-pair" --frozen-lock ci/frozen-source-pair.json > "$REPORT_DIRECTORY/source-pair.json"
         zstd -d --force "$RUNNER_TEMP/vocab/tomoshi.db.zst" -o "$RUNNER_TEMP/vocab/tomoshi.db"
-        python -m scripts.japanese_sources download --directory "$RUNNER_TEMP/vocab/japanese"
+        python ci/source_retry.py --directory "$RUNNER_TEMP/vocab/japanese" --report "$REPORT_DIRECTORY/japanese-source-download.json"
         lscpu > "$REPORT_DIRECTORY/hardware.txt"
