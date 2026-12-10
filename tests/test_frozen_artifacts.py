@@ -133,6 +133,20 @@ class FrozenArtifactsTests(unittest.TestCase):
         self.assertIn('| Paging | 3 | 1 |', summary)
         self.assertIn('Older reports without these measurements show —', summary)
 
+    def test_parallel_summary_uses_disjoint_wall_and_labels_cross_job_totals(self):
+        result = {'phase_seconds': {'cold_build_total': 10}, 'subprocess_wall_seconds': 20,
+                  'audit_seconds': {'source_verification': 1, 'japanese_catalog': 7,
+                                    'japanese_learning': 3, 'pitch_accent': 2},
+                  'audit_wall_seconds': 8.5}
+        report = {'equivalent': True, 'runs': {'candidate': result},
+                  'execution': {'topology': 'independent-cache-jobs'}}
+        summary = render(report)
+        self.assertIn('| candidate | 10 | 20 | 8.5 |', summary)
+        self.assertNotIn('| candidate | 10 | 20 | 13 |', summary)
+        self.assertIn('cumulative work across jobs, not workflow elapsed time', summary)
+        self.assertIn('No cross-runner cache speedup percentages', summary)
+        self.assertIn('can overlap within an audit group', summary)
+
 
 if __name__ == '__main__':
     unittest.main()

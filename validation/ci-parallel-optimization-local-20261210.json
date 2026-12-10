@@ -1,0 +1,386 @@
+{
+  "schema": 1,
+  "status": "local-validation-passed-hosted-ci-pending",
+  "dateJst": "2026-12-10",
+  "baseCommit": "87a91dd53ea14ce2c708febd17eebb026a7e9c16",
+  "scope": "CI orchestration and independent-audit optimization; production inputs and frontend unchanged",
+  "productionProducer": "8321a48bf10bdcbd0a621e1b94195e24e57812f1937e96ded2947bde93ca6d24",
+  "localChecks": {
+    "unittest": {
+      "tests": 428,
+      "passed": 426,
+      "conditionalSkipped": 2,
+      "seconds": 35.599,
+      "logSha256": "7e6404d216f9555fe07845592481d939233ef35dd27ccb333a5f5b70e1755100"
+    },
+    "ruff": {
+      "version": "0.9.10",
+      "selectors": [
+        "F821",
+        "F822",
+        "F823"
+      ],
+      "paths": [
+        "scripts",
+        "ci",
+        "tests",
+        "benchmarks"
+      ],
+      "status": "passed"
+    },
+    "actionlint": {
+      "version": "1.7.12",
+      "workflows": [
+        "data-build-performance.yml",
+        "pages.yml"
+      ],
+      "status": "passed"
+    }
+  },
+  "controlledJapaneseAudit": {
+    "schema": 1,
+    "status": "passed",
+    "scope": "Three interleaved complete-audit pairs in fresh unprofiled Python processes; one unchanged formal catalog and pinned production/source helpers; not an end-to-end CI benchmark",
+    "sequence": [
+      "baseline",
+      "candidate",
+      "candidate",
+      "baseline",
+      "baseline",
+      "candidate"
+    ],
+    "startedAtUtc": "2026-12-10T05:12:08.898077+00:00",
+    "harnessSha256": "8b282c9512ea203f3ef6e6db19b55db974992cab368110bd38aaffc6358b19d8",
+    "runs": [
+      {
+        "ordinal": 1,
+        "variant": "baseline",
+        "startedAtUtc": "2026-12-10T05:12:08.898345+00:00",
+        "completedAtUtc": "2026-12-10T05:12:56.636172+00:00",
+        "report": "1-baseline.json",
+        "reportSha256": "ae4d8fbb4c92c022b6e3af5a1c82caa30695e45cab23103366ac3cb12e1fdda0",
+        "seconds": 47.41600263600003,
+        "peakRssMiB": 468.19140625,
+        "fullProofEqual": true,
+        "actualProofCanonicalSha256": "ac3de7e03a151c346645fe631bbae3201c689191fa6915b20267c7052bb67214",
+        "auditorSource": {
+          "bytes": 21676,
+          "sha256": "b14dabc73c651acd7d34c58477cae29a6e985a44a6135b7a8a00a836ed32bace"
+        },
+        "pinnedHelpers": {
+          "scripts/japanese_layer.py": {
+            "bytes": 28985,
+            "sha256": "1a7503585a88d9941e36408791698985e4803528621d79e8fa7bfdc7c4275093"
+          },
+          "scripts/japanese_sources.py": {
+            "bytes": 25264,
+            "sha256": "9ee1e64c446b8631e432137c2801e52f78fd88ddf7e8ab8ca53e47ef01631068"
+          },
+          "scripts/japanese-source-lock.json": {
+            "bytes": 1362,
+            "sha256": "cd693f10d6acca230b6a76009342f9156c9934701b5999dbaaf8b0c9431ef338"
+          },
+          "scripts/japanese-supplements.json": {
+            "bytes": 2642706,
+            "sha256": "3d167c7bc86865d428f3f4acd22d4904896215561612da88dbb4547c31ade88c"
+          }
+        },
+        "catalogIdentity": {
+          "manifest.json": {
+            "bytes": 2416,
+            "sha256": "4cdbb69030a6ba68eab9f33f15dbfca40f618c386eb59b8707a76c71cb5e4f63"
+          },
+          "catalog-integrity.json": {
+            "bytes": 417562,
+            "sha256": "644efce359973dd005b671470d98c476eba0a3ff35fbcfea97916cfa0970a22d"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "variant": "candidate",
+        "startedAtUtc": "2026-12-10T05:12:56.636700+00:00",
+        "completedAtUtc": "2026-12-10T05:13:41.520993+00:00",
+        "report": "2-candidate.json",
+        "reportSha256": "92f347678a11d24c18b712c3ff8607076d54a49a1c52829e35a90cf75aa0eaa7",
+        "seconds": 44.61680010800001,
+        "peakRssMiB": 468.53125,
+        "fullProofEqual": true,
+        "actualProofCanonicalSha256": "ac3de7e03a151c346645fe631bbae3201c689191fa6915b20267c7052bb67214",
+        "auditorSource": {
+          "bytes": 22435,
+          "sha256": "1b8670b81bb59998435812aeb2205ec5db2ced9dbff030980fc5280fedb3cc8f"
+        },
+        "pinnedHelpers": {
+          "scripts/japanese_layer.py": {
+            "bytes": 28985,
+            "sha256": "1a7503585a88d9941e36408791698985e4803528621d79e8fa7bfdc7c4275093"
+          },
+          "scripts/japanese_sources.py": {
+            "bytes": 25264,
+            "sha256": "9ee1e64c446b8631e432137c2801e52f78fd88ddf7e8ab8ca53e47ef01631068"
+          },
+          "scripts/japanese-source-lock.json": {
+            "bytes": 1362,
+            "sha256": "cd693f10d6acca230b6a76009342f9156c9934701b5999dbaaf8b0c9431ef338"
+          },
+          "scripts/japanese-supplements.json": {
+            "bytes": 2642706,
+            "sha256": "3d167c7bc86865d428f3f4acd22d4904896215561612da88dbb4547c31ade88c"
+          }
+        },
+        "catalogIdentity": {
+          "manifest.json": {
+            "bytes": 2416,
+            "sha256": "4cdbb69030a6ba68eab9f33f15dbfca40f618c386eb59b8707a76c71cb5e4f63"
+          },
+          "catalog-integrity.json": {
+            "bytes": 417562,
+            "sha256": "644efce359973dd005b671470d98c476eba0a3ff35fbcfea97916cfa0970a22d"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "variant": "candidate",
+        "startedAtUtc": "2026-12-10T05:13:41.521560+00:00",
+        "completedAtUtc": "2026-12-10T05:14:25.870226+00:00",
+        "report": "3-candidate.json",
+        "reportSha256": "e342bbae84459d2e56d26d9d6e36c84d6650a527bd1866ebefda29020f5c1489",
+        "seconds": 44.0891547199999,
+        "peakRssMiB": 464.625,
+        "fullProofEqual": true,
+        "actualProofCanonicalSha256": "ac3de7e03a151c346645fe631bbae3201c689191fa6915b20267c7052bb67214",
+        "auditorSource": {
+          "bytes": 22435,
+          "sha256": "1b8670b81bb59998435812aeb2205ec5db2ced9dbff030980fc5280fedb3cc8f"
+        },
+        "pinnedHelpers": {
+          "scripts/japanese_layer.py": {
+            "bytes": 28985,
+            "sha256": "1a7503585a88d9941e36408791698985e4803528621d79e8fa7bfdc7c4275093"
+          },
+          "scripts/japanese_sources.py": {
+            "bytes": 25264,
+            "sha256": "9ee1e64c446b8631e432137c2801e52f78fd88ddf7e8ab8ca53e47ef01631068"
+          },
+          "scripts/japanese-source-lock.json": {
+            "bytes": 1362,
+            "sha256": "cd693f10d6acca230b6a76009342f9156c9934701b5999dbaaf8b0c9431ef338"
+          },
+          "scripts/japanese-supplements.json": {
+            "bytes": 2642706,
+            "sha256": "3d167c7bc86865d428f3f4acd22d4904896215561612da88dbb4547c31ade88c"
+          }
+        },
+        "catalogIdentity": {
+          "manifest.json": {
+            "bytes": 2416,
+            "sha256": "4cdbb69030a6ba68eab9f33f15dbfca40f618c386eb59b8707a76c71cb5e4f63"
+          },
+          "catalog-integrity.json": {
+            "bytes": 417562,
+            "sha256": "644efce359973dd005b671470d98c476eba0a3ff35fbcfea97916cfa0970a22d"
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "variant": "baseline",
+        "startedAtUtc": "2026-12-10T05:14:25.871454+00:00",
+        "completedAtUtc": "2026-12-10T05:15:15.003769+00:00",
+        "report": "4-baseline.json",
+        "reportSha256": "b9d99ff033e1c127a15086bd2e2004ee884b3c97b4c06778eb03c66434be8f2f",
+        "seconds": 48.86969456499992,
+        "peakRssMiB": 464.55859375,
+        "fullProofEqual": true,
+        "actualProofCanonicalSha256": "ac3de7e03a151c346645fe631bbae3201c689191fa6915b20267c7052bb67214",
+        "auditorSource": {
+          "bytes": 21676,
+          "sha256": "b14dabc73c651acd7d34c58477cae29a6e985a44a6135b7a8a00a836ed32bace"
+        },
+        "pinnedHelpers": {
+          "scripts/japanese_layer.py": {
+            "bytes": 28985,
+            "sha256": "1a7503585a88d9941e36408791698985e4803528621d79e8fa7bfdc7c4275093"
+          },
+          "scripts/japanese_sources.py": {
+            "bytes": 25264,
+            "sha256": "9ee1e64c446b8631e432137c2801e52f78fd88ddf7e8ab8ca53e47ef01631068"
+          },
+          "scripts/japanese-source-lock.json": {
+            "bytes": 1362,
+            "sha256": "cd693f10d6acca230b6a76009342f9156c9934701b5999dbaaf8b0c9431ef338"
+          },
+          "scripts/japanese-supplements.json": {
+            "bytes": 2642706,
+            "sha256": "3d167c7bc86865d428f3f4acd22d4904896215561612da88dbb4547c31ade88c"
+          }
+        },
+        "catalogIdentity": {
+          "manifest.json": {
+            "bytes": 2416,
+            "sha256": "4cdbb69030a6ba68eab9f33f15dbfca40f618c386eb59b8707a76c71cb5e4f63"
+          },
+          "catalog-integrity.json": {
+            "bytes": 417562,
+            "sha256": "644efce359973dd005b671470d98c476eba0a3ff35fbcfea97916cfa0970a22d"
+          }
+        }
+      },
+      {
+        "ordinal": 5,
+        "variant": "baseline",
+        "startedAtUtc": "2026-12-10T05:15:15.005884+00:00",
+        "completedAtUtc": "2026-12-10T05:16:02.865747+00:00",
+        "report": "5-baseline.json",
+        "reportSha256": "dff0c7eadde0ed8b01ba0d7a1400b84eeb8d4538505f4b2fa86caf09196d584e",
+        "seconds": 47.580935730999954,
+        "peakRssMiB": 462.0703125,
+        "fullProofEqual": true,
+        "actualProofCanonicalSha256": "ac3de7e03a151c346645fe631bbae3201c689191fa6915b20267c7052bb67214",
+        "auditorSource": {
+          "bytes": 21676,
+          "sha256": "b14dabc73c651acd7d34c58477cae29a6e985a44a6135b7a8a00a836ed32bace"
+        },
+        "pinnedHelpers": {
+          "scripts/japanese_layer.py": {
+            "bytes": 28985,
+            "sha256": "1a7503585a88d9941e36408791698985e4803528621d79e8fa7bfdc7c4275093"
+          },
+          "scripts/japanese_sources.py": {
+            "bytes": 25264,
+            "sha256": "9ee1e64c446b8631e432137c2801e52f78fd88ddf7e8ab8ca53e47ef01631068"
+          },
+          "scripts/japanese-source-lock.json": {
+            "bytes": 1362,
+            "sha256": "cd693f10d6acca230b6a76009342f9156c9934701b5999dbaaf8b0c9431ef338"
+          },
+          "scripts/japanese-supplements.json": {
+            "bytes": 2642706,
+            "sha256": "3d167c7bc86865d428f3f4acd22d4904896215561612da88dbb4547c31ade88c"
+          }
+        },
+        "catalogIdentity": {
+          "manifest.json": {
+            "bytes": 2416,
+            "sha256": "4cdbb69030a6ba68eab9f33f15dbfca40f618c386eb59b8707a76c71cb5e4f63"
+          },
+          "catalog-integrity.json": {
+            "bytes": 417562,
+            "sha256": "644efce359973dd005b671470d98c476eba0a3ff35fbcfea97916cfa0970a22d"
+          }
+        }
+      },
+      {
+        "ordinal": 6,
+        "variant": "candidate",
+        "startedAtUtc": "2026-12-10T05:16:02.867400+00:00",
+        "completedAtUtc": "2026-12-10T05:16:48.429073+00:00",
+        "report": "6-candidate.json",
+        "reportSha256": "5f83ff833af6b6757de2d3a08119a788e6f91c6b14e1b6d228d033ef823eb571",
+        "seconds": 45.308845147000284,
+        "peakRssMiB": 469.7578125,
+        "fullProofEqual": true,
+        "actualProofCanonicalSha256": "ac3de7e03a151c346645fe631bbae3201c689191fa6915b20267c7052bb67214",
+        "auditorSource": {
+          "bytes": 22435,
+          "sha256": "1b8670b81bb59998435812aeb2205ec5db2ced9dbff030980fc5280fedb3cc8f"
+        },
+        "pinnedHelpers": {
+          "scripts/japanese_layer.py": {
+            "bytes": 28985,
+            "sha256": "1a7503585a88d9941e36408791698985e4803528621d79e8fa7bfdc7c4275093"
+          },
+          "scripts/japanese_sources.py": {
+            "bytes": 25264,
+            "sha256": "9ee1e64c446b8631e432137c2801e52f78fd88ddf7e8ab8ca53e47ef01631068"
+          },
+          "scripts/japanese-source-lock.json": {
+            "bytes": 1362,
+            "sha256": "cd693f10d6acca230b6a76009342f9156c9934701b5999dbaaf8b0c9431ef338"
+          },
+          "scripts/japanese-supplements.json": {
+            "bytes": 2642706,
+            "sha256": "3d167c7bc86865d428f3f4acd22d4904896215561612da88dbb4547c31ade88c"
+          }
+        },
+        "catalogIdentity": {
+          "manifest.json": {
+            "bytes": 2416,
+            "sha256": "4cdbb69030a6ba68eab9f33f15dbfca40f618c386eb59b8707a76c71cb5e4f63"
+          },
+          "catalog-integrity.json": {
+            "bytes": 417562,
+            "sha256": "644efce359973dd005b671470d98c476eba0a3ff35fbcfea97916cfa0970a22d"
+          }
+        }
+      }
+    ],
+    "baseline": {
+      "seconds": [
+        47.41600263600003,
+        48.86969456499992,
+        47.580935730999954
+      ],
+      "medianSeconds": 47.580935730999954,
+      "peakRssMiB": [
+        468.19140625,
+        464.55859375,
+        462.0703125
+      ],
+      "medianPeakRssMiB": 464.55859375
+    },
+    "candidate": {
+      "seconds": [
+        44.61680010800001,
+        44.0891547199999,
+        45.308845147000284
+      ],
+      "medianSeconds": 44.61680010800001,
+      "peakRssMiB": [
+        468.53125,
+        464.625,
+        469.7578125
+      ],
+      "medianPeakRssMiB": 468.53125
+    },
+    "medianReductionPercent": 6.229670723076495,
+    "completedAtUtc": "2026-12-10T05:16:48.430037+00:00",
+    "limits": [
+      "Local measurements do not establish hosted CI speedup.",
+      "All variants inspect the same actual source archives and catalog in fresh interpreters; ordinary OS file caches remain enabled.",
+      "Only auditor source changes between variants. Production structural/source helpers, registry, source archives and all complete proof objects remain fixed.",
+      "CPU-heavy work by collaborating agents was paused for this measurement window; unrelated system activity is not controlled."
+    ]
+  },
+  "actualPublishedCatalogRecovery": {
+    "reused": true,
+    "run_id": 48415008876,
+    "run_attempt": 1,
+    "artifact_id": 16340740022,
+    "catalog_version": "f7f875e940c47e04ed7e",
+    "source_created": "2026-12-07",
+    "source_snapshot": "18bcfffb78a3d3d00b2d54280aa9569bceb712dd251e4cf1b0214f03c392df66",
+    "scope": "Local strict restore_archive with actual successful main Pages API metadata, GitHub ZIP digest and current live manifest; not a newly published deployment",
+    "catalogFilesRehashed": 3041,
+    "catalogInventoryBytes": 558236566
+  },
+  "fixedDuringDevelopment": {
+    "issue": "Explicit null inventory proof was initially confused with the omitted optional proof argument.",
+    "resolution": "Use a private sentinel and retain the original strict canonical proof comparison.",
+    "regressionTest": "test_null_core_inventory_proof_cannot_bypass_reverification",
+    "measurementPolicy": "The unfinished first measurement attempt was excluded; all six reported runs used the repaired, frozen auditor."
+  },
+  "hostedCi": {
+    "status": "pending",
+    "fullSourceScenariosRequired": 9,
+    "independentCandidateAuditsRequired": 8,
+    "realBrowserChecksRequired": 8
+  },
+  "limits": [
+    "The controlled 6.23% reduction applies to the Japanese independent audit only, not total CI.",
+    "Distributed workflow elapsed time, actual artifact handoffs and Pages promotion still require successful hosted runs.",
+    "No dictionary, example, pitch data or UI source was changed."
+  ]
+}

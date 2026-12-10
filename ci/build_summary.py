@@ -30,6 +30,8 @@ def total(values):
 
 
 def audit_total(result):
+    if 'audit_wall_seconds' in result:
+        return result['audit_wall_seconds']
     return total(result['audit_seconds'].values()) if result.get('audit_seconds') else '—'
 
 
@@ -73,14 +75,22 @@ def render(report):
         lines.append(f'| **All {len(runs)} builds** | **{cold}** | **{wall}** | **{audits}** | — | — |')
     lines += ['', '`cold_build_total` is the existing build-phase measurement. Subprocess wall time includes '
               'source verification, independent audits and repeated catalog checks. Audit times are included in wall time. '
+              'For grouped parallel audits, the Audits column uses non-overlapping `audit_wall_seconds`, '
+              'not the sum of concurrent worker elapsed values. '
               'Parent-process comparison/cleanup and remote cache transfer are excluded. '
               'Older reports without these measurements show —; incomplete totals also show —.']
+    if report.get('execution', {}).get('topology') == 'independent-cache-jobs':
+        lines += ['', 'Baseline and candidate cold builds ran sequentially on the same runner. '
+                  'The DB and JSON cache correctness chains used separate writable snapshots in separate jobs. '
+                  'The All builds row is cumulative work across jobs, not workflow elapsed time. '
+                  'No cross-runner cache speedup percentages are reported.']
     audit_stages = {}
     for _, result in runs:
         for stage, seconds in result.get('audit_seconds', {}).items():
             audit_stages.setdefault(stage, []).append(seconds)
     if audit_stages:
-        lines += ['', '| Audit stage | Total (s) | Timed builds |', '| --- | ---: | ---: |']
+        lines += ['', 'Individual worker-stage elapsed values below can overlap within an audit group.', '',
+                  '| Audit stage | Total (s) | Timed builds |', '| --- | ---: | ---: |']
         for stage, values in audit_stages.items():
             lines.append(f'| {AUDIT_LABELS.get(stage, stage)} | {total(values)} | {len(values)} |')
     if report.get('export_cache_scenarios'):

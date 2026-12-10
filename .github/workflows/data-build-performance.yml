@@ -2,45 +2,6 @@ name: Production dictionary build equivalence
 on:
   pull_request:
     branches: [main]
-    paths:
-      - 'scripts/**'
-      - 'requirements*.txt'
-      - 'requirements*.lock'
-      - 'pyproject.toml'
-      - 'uv.lock'
-      - 'poetry.lock'
-      - 'ci/frozen*'
-      - 'ci/catalog_transport.py'
-      - 'ci/build_summary.py'
-      - 'web/src/**'
-      - 'web/public/sdk/**'
-      - 'web/package*.json'
-      - 'web/index.html'
-      - 'web/tsconfig*.json'
-      - 'web/vite.config.*'
-      - 'benchmarks/data-build-performance.py'
-      - 'benchmarks/chinese_correction_audit.py'
-      - 'benchmarks/chinese_matching_audit.py'
-      - 'benchmarks/paged_catalog_audit.py'
-      - 'benchmarks/japanese_catalog_audit.py'
-      - 'benchmarks/japanese_learning_audit.py'
-      - 'benchmarks/pitch_accent_audit.py'
-      - 'benchmarks/pitch-accent-browser.mjs'
-      - 'benchmarks/jlpt-examples-browser.mjs'
-      - 'tests/test_pitch_accent.py'
-      - 'benchmarks/japanese-definitions.mjs'
-      - 'tests/fixtures/japanese-review-evaluation-v1.json'
-      - 'tests/test_japanese_review_evaluation.py'
-      - 'tests/test_japanese_learning.py'
-      - 'tests/test_japanese_learning_audit.py'
-      - 'tests/test_japanese_learning_integration.py'
-      - 'benchmarks/historical_context.py'
-      - 'benchmarks/chinese-reference-layout.mjs'
-      - 'benchmarks/dictionary-navigation.mjs'
-      - 'benchmarks/study-reliability.mjs'
-      - 'benchmarks/study-scheduling.mjs'
-      - 'benchmarks/paged-browser-performance.mjs'
-      - '.github/workflows/data-build-performance.yml'
   workflow_dispatch:
   workflow_call:
 permissions:
@@ -49,12 +10,103 @@ permissions:
 concurrency:
   group: data-build-performance-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
+env:
+  PYTHONDONTWRITEBYTECODE: '1'
 jobs:
-  full-source:
+  route:
     runs-on: ubuntu-latest
-    # Nine builds and eight independent audits verify the complete learning
-    # and pitch layers. Keep every gate and allow room for all five JLPT levels.
-    timeout-minutes: 60
+    timeout-minutes: 10
+    outputs:
+      scope: ${{ steps.impact.outputs.scope }}
+      full: ${{ steps.route.outputs.full }}
+      producer: ${{ steps.identity.outputs.producer }}
+      tested_commit: ${{ steps.identity.outputs.tested_commit }}
+      tested_tree: ${{ steps.identity.outputs.tested_tree }}
+      execution_id: ${{ steps.identity.outputs.execution_id }}
+      bundle_sha256: ${{ steps.pack.outputs.bundle_sha256 }}
+      lock_sha256: ${{ steps.pack.outputs.lock_sha256 }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Classify the complete change set
+        id: impact
+        env:
+          EVENT: ${{ github.event_name }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          python ci/impact.py classify --event "$EVENT" --base "$BASE_SHA" --head "$HEAD_SHA" --output "$RUNNER_TEMP/impact.json" --github-output "$GITHUB_OUTPUT"
+      - name: Bind the actual tested tree and producer
+        id: identity
+        env:
+          PRODUCER: ${{ hashFiles('requirements.txt','requirements*.txt','requirements*.lock','pyproject.toml','uv.lock','poetry.lock','scripts/**','!scripts/**/__pycache__/**','!scripts/**/*.pyc','!scripts/**/*.pyo') }}
+        run: |
+          set -euo pipefail
+          test -n "$PRODUCER"
+          echo "producer=$PRODUCER" >> "$GITHUB_OUTPUT"
+          echo "tested_commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          echo "tested_tree=$(git rev-parse HEAD^{tree})" >> "$GITHUB_OUTPUT"
+          echo "execution_id=$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-$GITHUB_SHA" >> "$GITHUB_OUTPUT"
+      - name: Restore a complete verified catalog for UI-only changes
+        id: reuse
+        if: steps.impact.outputs.scope == 'ui'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PRODUCER: ${{ steps.identity.outputs.producer }}
+          TESTED_TREE: ${{ steps.identity.outputs.tested_tree }}
+        run: |
+          python ci/catalog_reuse.py restore "$RUNNER_TEMP/reused-catalog" "$PRODUCER" --repository "$GITHUB_REPOSITORY" --mode test --tree "$TESTED_TREE" --github-output "$GITHUB_OUTPUT"
+      - name: Choose the complete or UI verification route
+        id: route
+        env:
+          SCOPE: ${{ steps.impact.outputs.scope }}
+          REUSED: ${{ steps.reuse.outcome == 'success' && steps.reuse.outputs.reused || 'false' }}
+        run: |
+          set -euo pipefail
+          if [[ "$SCOPE" == full || ( "$SCOPE" == ui && "$REUSED" != true ) ]]; then
+            echo "full=true" >> "$GITHUB_OUTPUT"
+            echo "Complete nine-build verification required."
+          else
+            echo "full=false" >> "$GITHUB_OUTPUT"
+            echo "Impact scope: $SCOPE; verified catalog reuse: $REUSED"
+          fi
+      - name: Pack the verified UI test input
+        id: pack
+        if: steps.impact.outputs.scope == 'ui' && steps.reuse.outcome == 'success' && steps.reuse.outputs.reused == 'true'
+        env:
+          PRODUCER: ${{ steps.identity.outputs.producer }}
+        run: |
+          python ci/verified_catalog_transfer.py pack "$RUNNER_TEMP/reused-catalog" "$RUNNER_TEMP/catalog-input" "$PRODUCER" --github-output "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        if: steps.pack.outcome == 'success'
+        with:
+          name: ci-catalog-input-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/catalog-input
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ci-impact-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/impact.json
+          retention-days: 30
+
+  seed:
+    needs: route
+    if: needs.route.outputs.full == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      state_sha256: ${{ steps.state.outputs.sha256 }}
+      bundle_sha256: ${{ steps.pack.outputs.bundle_sha256 }}
+      lock_sha256: ${{ steps.pack.outputs.lock_sha256 }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -67,46 +119,18 @@ jobs:
             scripts
             requirements.txt
           persist-credentials: false
-      - uses: actions/setup-python@v5
+      - uses: ./.github/actions/verified-build-inputs
         with:
-          python-version: '3.12'
-          cache: pip
-          cache-dependency-path: requirements.txt
-      - run: python -m pip install --timeout 30 --retries 2 -r requirements.txt
-      - name: Restore verified original JMdict source pair
-        uses: actions/cache/restore@v4
-        with:
-          path: ${{ runner.temp }}/vocab/edrdg-pair
-          key: edrdg-ng-pair-v1-Linux-47837313105-1
-          restore-keys: |
-            edrdg-ng-pair-v1-Linux-
-      - name: Restore pinned Tomoshi archive
-        uses: actions/cache/restore@v4
-        with:
-          path: ${{ runner.temp }}/vocab/tomoshi.db.zst
-          key: tomoshi-v2026-11-16-793d26a8-Linux
-      - name: Validate exact full source inputs
+          report-directory: ${{ runner.temp }}/build-report
         env:
           GH_TOKEN: ${{ github.token }}
-        run: |
-          set -euo pipefail
-          mkdir -p "$RUNNER_TEMP/build-report"
-          python ci/frozen_artifacts.py sources "$RUNNER_TEMP/vocab"
-          bash scripts/acquire_public_sources.sh --tomoshi-only "$RUNNER_TEMP/vocab"
-          python scripts/public_sources.py check "$RUNNER_TEMP/vocab/edrdg-pair" --frozen-lock ci/frozen-source-pair.json > "$RUNNER_TEMP/build-report/source-pair.json"
-          echo '18bcfffb78a3d3d00b2d54280aa9569bceb712dd251e4cf1b0214f03c392df66  '"$RUNNER_TEMP/vocab/edrdg-pair/JMdict_NG.gz" | sha256sum -c -
-          echo '0c27a0f4e78d48dc5951664859caf95e7ed8ac51f764497b86305f94e0d89d20  '"$RUNNER_TEMP/vocab/edrdg-pair/JMdict_e_NG_examp.gz" | sha256sum -c -
-          echo '793d26a8963bff8b4dc39e83190d6f1608449f25aa5a8b5f9163c44e8c39b684  '"$RUNNER_TEMP/vocab/tomoshi.db.zst" | sha256sum -c -
-          zstd -d --force "$RUNNER_TEMP/vocab/tomoshi.db.zst" -o "$RUNNER_TEMP/vocab/tomoshi.db"
-          python -m scripts.japanese_sources download --directory "$RUNNER_TEMP/vocab/japanese"
-          lscpu > "$RUNNER_TEMP/build-report/hardware.txt"
-      - name: Compare complete old and optimized production builds
+      - name: Compare same-runner cold builds and seed the exact DB cache
         env:
-          PRODUCER: ${{ hashFiles('requirements.txt','requirements*.txt','requirements*.lock','pyproject.toml','uv.lock','poetry.lock','scripts/**','!scripts/**/__pycache__/**','!scripts/**/*.pyc','!scripts/**/*.pyo') }}
+          PRODUCER: ${{ needs.route.outputs.producer }}
           BASELINE_PRODUCER: ${{ hashFiles('baseline/requirements.txt','baseline/requirements*.txt','baseline/requirements*.lock','baseline/pyproject.toml','baseline/uv.lock','baseline/poetry.lock','baseline/scripts/**','!baseline/scripts/**/__pycache__/**','!baseline/scripts/**/*.pyc','!baseline/scripts/**/*.pyo') }}
+          EXECUTION_ID: ${{ needs.route.outputs.execution_id }}
         run: |
-          python benchmarks/data-build-performance.py --baseline baseline --candidate . --source "$RUNNER_TEMP/vocab/edrdg-pair" --tomoshi "$RUNNER_TEMP/vocab/tomoshi.db" --work "$RUNNER_TEMP/comparison" --output "$RUNNER_TEMP/build-report/full-build.json" --candidate-producer "$PRODUCER" --baseline-producer "$BASELINE_PRODUCER" --retain-candidate "$RUNNER_TEMP/verified-candidate" --frozen-lock ci/frozen-source-pair.json --japanese-sources "$RUNNER_TEMP/vocab/japanese"
-          python ci/build_summary.py "$RUNNER_TEMP/build-report/full-build.json" >> "$GITHUB_STEP_SUMMARY"
+          python benchmarks/data-build-performance.py --stage seed --baseline baseline --candidate . --source "$RUNNER_TEMP/vocab/edrdg-pair" --tomoshi "$RUNNER_TEMP/vocab/tomoshi.db" --work "$RUNNER_TEMP/comparison" --candidate-producer "$PRODUCER" --baseline-producer "$BASELINE_PRODUCER" --retain-candidate "$RUNNER_TEMP/verified-candidate" --frozen-lock ci/frozen-source-pair.json --japanese-sources "$RUNNER_TEMP/vocab/japanese" --state-dir "$RUNNER_TEMP/build-state" --execution-id "$EXECUTION_ID" --audit-workers 2
       - name: Evaluate fixed Japanese matching cases on the sealed candidate
         run: |
           set -euo pipefail
@@ -136,16 +160,148 @@ jobs:
         run: python -m scripts.chinese_supplements "$RUNNER_TEMP/verified-candidate" "$RUNNER_TEMP/build-report/chinese-translation-queue.json" --level N1 --limit 200 --frozen-lock ci/frozen-source-pair.json
       - name: Measure exact sense example coverage on the sealed candidate
         run: python -m scripts.example_coverage "$RUNNER_TEMP/verified-candidate" --output "$RUNNER_TEMP/build-report/sense-example-coverage.json" --frozen-lock ci/frozen-source-pair.json
+      - name: Bind the complete seed state
+        id: state
+        run: |
+          echo "sha256=$(sha256sum "$RUNNER_TEMP/build-state/reference.json" | cut -d ' ' -f 1)" >> "$GITHUB_OUTPUT"
+      - name: Pack the verified historical candidate for browser checks
+        id: pack
+        env:
+          PRODUCER: ${{ needs.route.outputs.producer }}
+        run: |
+          python ci/verified_catalog_transfer.py pack "$RUNNER_TEMP/verified-candidate" "$RUNNER_TEMP/catalog-input" "$PRODUCER" --source-lock ci/frozen-source-pair.json --github-output "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ci-build-state-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/build-state
+          if-no-files-found: error
+          compression-level: 1
+          retention-days: 1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ci-seed-reference-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/build-state/reference.json
+          if-no-files-found: error
+          retention-days: 1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ci-catalog-input-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/catalog-input
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ci-seed-diagnostics-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/build-report
+          retention-days: 30
+
+  cache:
+    needs: [route, seed]
+    if: needs.route.outputs.full == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        stage: [db-cache, json-cache]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/verified-build-inputs
+        with:
+          report-directory: ${{ runner.temp }}/build-report
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: ci-build-state-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/build-state
+      - name: Verify the isolated cache recovery chain
+        env:
+          STAGE: ${{ matrix.stage }}
+          PRODUCER: ${{ needs.route.outputs.producer }}
+          STATE_SHA256: ${{ needs.seed.outputs.state_sha256 }}
+          EXECUTION_ID: ${{ needs.route.outputs.execution_id }}
+        run: |
+          python benchmarks/data-build-performance.py --stage "$STAGE" --candidate . --source "$RUNNER_TEMP/vocab/edrdg-pair" --tomoshi "$RUNNER_TEMP/vocab/tomoshi.db" --work "$RUNNER_TEMP/comparison" --candidate-producer "$PRODUCER" --frozen-lock ci/frozen-source-pair.json --japanese-sources "$RUNNER_TEMP/vocab/japanese" --state-dir "$RUNNER_TEMP/build-state" --state-sha256 "$STATE_SHA256" --execution-id "$EXECUTION_ID" --audit-workers 2 --output "$RUNNER_TEMP/build-report/result.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ci-result-${{ matrix.stage }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/build-report/result.json
+          if-no-files-found: error
+          retention-days: 1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ci-${{ matrix.stage }}-diagnostics-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/build-report
+          retention-days: 7
+
+  assemble:
+    needs: [route, seed, cache]
+    if: needs.route.outputs.full == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: requirements.txt
+      - run: python -m pip install --timeout 30 --retries 2 -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          name: ci-seed-reference-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/build-state
+      - name: Fetch both exact run-local results and enforce archive digests
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/build-report"
+          python ci/run_artifacts.py --repository "$GITHUB_REPOSITORY" --run-id "$GITHUB_RUN_ID" --attempt "$GITHUB_RUN_ATTEMPT" --name "ci-result-db-cache-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" --output "$RUNNER_TEMP/db-result" --members result.json > "$RUNNER_TEMP/build-report/db-artifact.json"
+          python ci/run_artifacts.py --repository "$GITHUB_REPOSITORY" --run-id "$GITHUB_RUN_ID" --attempt "$GITHUB_RUN_ATTEMPT" --name "ci-result-json-cache-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" --output "$RUNNER_TEMP/json-result" --members result.json > "$RUNNER_TEMP/build-report/json-artifact.json"
+      - name: Require all nine complete and equivalent scenarios
+        env:
+          STATE_SHA256: ${{ needs.seed.outputs.state_sha256 }}
+          EXECUTION_ID: ${{ needs.route.outputs.execution_id }}
+        run: |
+          set -euo pipefail
+          db_sha=$(python -c 'import json,sys;print(json.load(open(sys.argv[1]))["members"]["result.json"]["sha256"])' "$RUNNER_TEMP/build-report/db-artifact.json")
+          json_sha=$(python -c 'import json,sys;print(json.load(open(sys.argv[1]))["members"]["result.json"]["sha256"])' "$RUNNER_TEMP/build-report/json-artifact.json")
+          python benchmarks/data-build-performance.py --stage assemble --candidate . --state-dir "$RUNNER_TEMP/build-state" --state-sha256 "$STATE_SHA256" --execution-id "$EXECUTION_ID" --db-result "$RUNNER_TEMP/db-result/result.json" --db-result-sha256 "$db_sha" --json-result "$RUNNER_TEMP/json-result/result.json" --json-result-sha256 "$json_sha" --output "$RUNNER_TEMP/build-report/full-build.json"
+          python ci/build_summary.py "$RUNNER_TEMP/build-report/full-build.json" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ci-assembled-diagnostics-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/build-report
+          retention-days: 30
+
+  browser:
+    needs: [route, seed]
+    if: always() && needs.route.result == 'success' && needs.route.outputs.scope != 'none' && (needs.route.outputs.full != 'true' || needs.seed.result == 'success')
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
           cache: npm
           cache-dependency-path: web/package-lock.json
-      - name: Build site for actual reference placement check
+      - name: Install and build the actual frontend
         run: |
           npm ci --prefix web --prefer-offline --no-audit --no-fund
           npm run build --prefix web
-          ln -s "$RUNNER_TEMP/verified-candidate" web/dist/data
       - uses: actions/checkout@v4
         with:
           repository: kai987/japan-it-ai-daily
@@ -155,11 +311,25 @@ jobs:
             package.json
             package-lock.json
           persist-credentials: false
-      - name: Install Chromium for layout regression
+      - name: Install Chromium for real-data regression
         working-directory: consumer-it
         run: |
           npm ci --ignore-scripts --no-audit --no-fund
           npx playwright install --with-deps chromium
+      - uses: actions/download-artifact@v4
+        with:
+          name: ci-catalog-input-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/catalog-input
+      - name: Verify the exact candidate before serving real data
+        env:
+          PRODUCER: ${{ needs.route.outputs.producer }}
+          BUNDLE_SHA256: ${{ needs.route.outputs.bundle_sha256 || needs.seed.outputs.bundle_sha256 }}
+          LOCK_SHA256: ${{ needs.route.outputs.lock_sha256 || needs.seed.outputs.lock_sha256 }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/build-report"
+          python ci/verified_catalog_transfer.py restore "$RUNNER_TEMP/catalog-input" "$RUNNER_TEMP/verified-candidate" "$PRODUCER" --bundle-sha256 "$BUNDLE_SHA256" --lock-sha256 "$LOCK_SHA256" > "$RUNNER_TEMP/build-report/browser-catalog.json"
+          ln -s "$RUNNER_TEMP/verified-candidate" web/dist/data
       - name: Verify Chinese reference and original translation positions on real data
         run: |
           set -euo pipefail
@@ -179,7 +349,84 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
+          name: ci-browser-diagnostics-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/build-report
+          retention-days: 30
+
+  full-source:
+    # Preserve a stable, always-running final check. Skipped dependencies do not
+    # count as success unless the impact classifier explicitly selected them.
+    needs: [route, seed, cache, assemble, browser]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Enforce every selected verification result
+        env:
+          NEEDS_JSON: ${{ toJSON(needs) }}
+        run: |
+          python - <<'PY'
+          import json, os
+          from ci.impact import workflow_gate
+          needs = json.loads(os.environ['NEEDS_JSON'])
+          passed = workflow_gate(needs)
+          print(json.dumps(passed))
+          with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as summary:
+              summary.write('## Verification route\n\n')
+              summary.write(json.dumps(passed) + '\n')
+          PY
+      - uses: actions/download-artifact@v4
+        if: always() && needs.seed.result == 'success'
+        with:
+          name: ci-seed-diagnostics-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/build-report
+      - uses: actions/download-artifact@v4
+        if: always() && needs.assemble.result == 'success'
+        with:
+          name: ci-assembled-diagnostics-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/build-report
+      - uses: actions/download-artifact@v4
+        if: always() && needs.browser.result == 'success'
+        with:
+          name: ci-browser-diagnostics-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/build-report
+      - uses: actions/download-artifact@v4
+        if: success() && needs.route.outputs.full == 'true'
+        with:
+          name: ci-catalog-input-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/catalog-input
+      - name: Restore the fully accepted candidate
+        if: success() && needs.route.outputs.full == 'true'
+        env:
+          PRODUCER: ${{ needs.route.outputs.producer }}
+          BUNDLE_SHA256: ${{ needs.seed.outputs.bundle_sha256 }}
+          LOCK_SHA256: ${{ needs.seed.outputs.lock_sha256 }}
+        run: |
+          python ci/verified_catalog_transfer.py restore "$RUNNER_TEMP/catalog-input" "$RUNNER_TEMP/accepted-catalog" "$PRODUCER" --bundle-sha256 "$BUNDLE_SHA256" --lock-sha256 "$LOCK_SHA256"
+      - name: Prepare a publication-eligible catalog only after every full gate
+        id: publish
+        if: success() && needs.route.outputs.full == 'true'
+        env:
+          PRODUCER: ${{ needs.route.outputs.producer }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          TESTED_COMMIT: ${{ needs.route.outputs.tested_commit }}
+          TESTED_TREE: ${{ needs.route.outputs.tested_tree }}
+        run: |
+          python ci/catalog_reuse.py prepare "$RUNNER_TEMP/accepted-catalog" "$RUNNER_TEMP/publishable-catalog" "$PRODUCER" --source-lock ci/frozen-source-pair.json --repository "$GITHUB_REPOSITORY" --run-id "$GITHUB_RUN_ID" --run-attempt "$GITHUB_RUN_ATTEMPT" --head-sha "$HEAD_SHA" --tested-commit "$TESTED_COMMIT" --tested-tree "$TESTED_TREE" --github-output "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        if: success() && steps.publish.outputs.eligible == 'true'
+        with:
+          name: ${{ steps.publish.outputs.artifact }}
+          path: ${{ runner.temp }}/publishable-catalog
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        if: always() && needs.route.outputs.scope != 'none'
+        with:
           name: production-build-comparison
           path: ${{ runner.temp }}/build-report
           retention-days: 30
-          if-no-files-found: error

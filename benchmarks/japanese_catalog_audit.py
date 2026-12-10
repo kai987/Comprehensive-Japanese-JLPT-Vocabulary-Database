@@ -27,6 +27,9 @@ CAPABILITIES = (
     'japaneseSupplementCount', 'japaneseReviewedCount',
 )
 SURROGATE_ESCAPE = re.compile(r'\\u[dD][89a-fA-F][0-9a-fA-F]{2}')
+_encode_json = json.JSONEncoder(ensure_ascii=False, sort_keys=True,
+                               separators=(',', ':'), allow_nan=False).encode
+_NO_EXPECTED_PROOF = object()
 PROJECT_CREDIT = {
     'id': 'jmdict_ja_supplement', 'name': 'Project-authored Japanese explanations',
     'version': '1', 'url': 'https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database',
@@ -43,8 +46,7 @@ def require(condition, message):
 
 
 def encode(value):
-    return json.dumps(value, ensure_ascii=False, sort_keys=True,
-                      separators=(',', ':'), allow_nan=False).encode('utf-8')
+    return _encode_json(value).encode('utf-8')
 
 
 def digest(value):
@@ -56,9 +58,21 @@ def same(left, right):
     return encode(left) == encode(right)
 
 
-def read(path):
+def read(path, *, expected=_NO_EXPECTED_PROOF):
     require(path.is_file() and not path.is_symlink(), f'invalid audit input file: {path}')
-    raw = path.read_text(encoding='utf-8')
+    if expected is _NO_EXPECTED_PROOF:
+        raw = path.read_text(encoding='utf-8')
+    else:
+        # Parse exactly the bytes authenticated in this audit. Retain no file
+        # contents or verification results for another shard or audit call.
+        data = path.read_bytes()
+        proof = {'bytes': len(data), 'sha256': hashlib.sha256(data).hexdigest()}
+        require(same(proof, expected), 'Japanese audit core bytes differ from sealed inventory')
+        raw = data.decode('utf-8')
+        # Match read_text's universal-newline handling, including diagnostics
+        # for malformed JSON. A UTF-8 BOM remains visible to the strict parser.
+        if '\r' in raw:
+            raw = raw.replace('\r\n', '\n').replace('\r', '\n')
     value = json.loads(raw, parse_constant=_nonfinite, parse_float=_finite_float)
     # UTF-8 decoding already rejects raw surrogate bytes. Only JSON escapes
     # can introduce them, including in an otherwise unused target projection.
@@ -153,8 +167,9 @@ def _contexts(entry):
         require(type(number) is int and number > 0 and number not in contexts,
                 'Japanese audit target sense identity is invalid')
         if sense.get('pos'):
+            if sense['pos'] != inherited:
+                classes = _classes(sense['pos'])
             inherited = sense['pos']
-            classes = _classes(inherited)
         restrictions = sense.get('restrictions', [])
         require(isinstance(restrictions, list) and all(
             isinstance(item, dict) and set(item) == {'type', 'value'}
@@ -201,7 +216,8 @@ def _source_catalog(records):
         require(key not in sources, 'Japanese audit duplicate original source identity')
         require(row['sourceHash'] == digest({k: v for k, v in row.items() if k != 'sourceHash'}),
                 'Japanese audit original source fingerprint mismatch')
-        require(set(row['pos']) and set(row['pos']) <= {'n', 'v', 'a', 'r'},
+        pos = set(row['pos'])
+        require(pos and pos <= {'n', 'v', 'a', 'r'},
                 'Japanese audit original source POS is invalid')
         sources[key] = row
         for form, reading in _pairs(row['pairs']):
@@ -219,8 +235,9 @@ def _expected_references(actual_pairs, contexts, sources, source_index):
     expected = {}
     for key, original_pairs in matched.items():
         source = sources[key]
+        pos = set(source['pos'])
         eligible = {number: context for number, context in contexts.items()
-                    if set(source['pos']) & context['pos']
+                    if pos & context['pos']
                     and original_pairs & context['pairs']}
         scope = set()
         for context in eligible.values():
@@ -379,9 +396,7 @@ def audit(root, manifest, files, source_dir):
             base / 'japanese/entries' / f'{bucket}.json')}
         inspected = set()
         for core_bucket, relative in sorted(core_paths[bucket]):
-            require(same(_file_proof(root / relative), files[relative]),
-                    'Japanese audit core bytes differ from sealed inventory')
-            payload = read(root / relative)
+            payload = read(root / relative, expected=files[relative])
             require(isinstance(payload, list), 'Japanese audit core bucket is not an array')
             previous = 0
             for entry in payload:

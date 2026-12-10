@@ -2,13 +2,14 @@
 All rows, schemas and public bytes match after independently verified Chinese
 revisions and candidate-policy changes are reversed in a comparison copy.
 """
-import argparse, hashlib, json, resource, shutil, statistics, subprocess, sys, time
-from contextlib import contextmanager
+import argparse, hashlib, json, math, re, resource, shutil, sqlite3, statistics, subprocess, sys, time, uuid
+from contextlib import closing, contextmanager
 from pathlib import Path
 from chinese_correction_audit import CorrectionAudit,file_info
 from chinese_matching_audit import MatchingAudit,LEGACY,CURRENT
 from historical_context import verified_sources,catalog_context,validation as frozen_validation
 from paged_catalog_audit import audit as audit_paged_catalog
+from build_audit_workers import optional_layer_audits
 
 BASELINE='a2e4f96befb3c9918cda204f42cfcbfebc776d61'
 SOURCE_SHA='18bcfffb78a3d3d00b2d54280aa9569bceb712dd251e4cf1b0214f03c392df66'
@@ -53,7 +54,18 @@ def candidate_summary(rows):
             'sha256':hashlib.sha256(encode(candidates)).hexdigest(),
             'sample':next((p for eid,i,p in candidates if eid==1400800 and i==0),None)}
 
-def single(repo,source,tomoshi,work,producer,layer_cache=None,matching_policy=CURRENT,*,frozen_lock,export_cache=None,japanese_sources=None):
+def audit_wall_seconds(result):
+    """Sum only disjoint audit wall intervals, never overlapping workers."""
+    grouped=set();wall=0.0
+    for group in result.get('audit_groups',{}).values():
+        names=group['stages']
+        if len(set(names))!=len(names) or grouped.intersection(names) or not set(names)<=result['audit_seconds'].keys():
+            raise ValueError('overlapping or unknown audit timing group')
+        grouped.update(names);wall+=group['wall_seconds']
+    wall+=sum(value for name,value in result['audit_seconds'].items() if name not in grouped)
+    return round(wall,3)
+
+def single(repo,source,tomoshi,work,producer,layer_cache=None,matching_policy=CURRENT,*,frozen_lock,export_cache=None,japanese_sources=None,audit_workers=2):
     audit_seconds={}
     with audit_timing(audit_seconds,'source_verification'):
         frozen=verified_sources(source,frozen_lock)
@@ -63,11 +75,12 @@ def single(repo,source,tomoshi,work,producer,layer_cache=None,matching_policy=CU
     sys.path.insert(0,str(repo.resolve()))
     from scripts import public_catalog
     with catalog_context(public_catalog,frozen) as validation_options:
-        result=_single(repo,source,tomoshi,work,producer,layer_cache,matching_policy,validation_options,export_cache,japanese_sources)
+        result=_single(repo,source,tomoshi,work,producer,layer_cache,matching_policy,validation_options,export_cache,japanese_sources,audit_workers)
         result['audit_seconds']={**audit_seconds,**result['audit_seconds']}
+        result['audit_wall_seconds']=audit_wall_seconds(result)
         return result
 
-def _single(repo,source,tomoshi,work,producer,layer_cache,matching_policy,validation_options,export_cache=None,japanese_sources=None):
+def _single(repo,source,tomoshi,work,producer,layer_cache,matching_policy,validation_options,export_cache=None,japanese_sources=None,audit_workers=2):
     sys.path.insert(0,str(repo.resolve()))
     from scripts import vocab,examples,catalog,public_catalog
     from contextlib import closing
@@ -122,21 +135,9 @@ def _single(repo,source,tomoshi,work,producer,layer_cache,matching_policy,valida
         with audit_timing(audit_seconds,'paged_catalog'):
             paging=audit_paged_catalog(output,manifest,inventory['files'])
         if paging['file_count']:evidence['paging_verification']=paging
-        if manifest.get('japaneseIndex')==1:
-            from japanese_catalog_audit import audit as audit_japanese_catalog
-            if japanese_sources is None:raise ValueError('Japanese source proof required')
-            with audit_timing(audit_seconds,'japanese_catalog'):
-                evidence['japanese_verification']=audit_japanese_catalog(output,manifest,inventory['files'],japanese_sources)
-            from japanese_learning_audit import audit as audit_japanese_learning
-            with audit_timing(audit_seconds,'japanese_learning'):
-                learning=audit_japanese_learning(output,manifest,inventory['files'],
-                    registry_path=repo/'scripts'/'japanese-learning.json',editorial_path=repo/'scripts'/'japanese-supplements.json')
-            if learning['file_count']:evidence['japanese_learning_verification']=learning
-        if manifest.get('pitchAccent')==1:
-            from pitch_accent_audit import audit as audit_pitch_accent
-            with audit_timing(audit_seconds,'pitch_accent'):
-                evidence['pitch_accent_verification']=audit_pitch_accent(output,manifest,inventory['files'],
-                    source_path=repo/'scripts'/'pitch-accent-source.json',excerpt_path=repo/'scripts'/'pitch-accent-unidic.json')
+        optional_proofs,optional_seconds,audit_groups=optional_layer_audits(
+            output,repo,manifest,inventory['files'],japanese_sources,audit_workers)
+        evidence.update(optional_proofs);audit_seconds.update(optional_seconds)
         if expected_references is not None:
             with audit_timing(audit_seconds,'chinese_references_and_candidates'):
                 actual=json.loads((output/manifest['version']/'chinese-references.json').read_text())
@@ -211,7 +212,7 @@ def _single(repo,source,tomoshi,work,producer,layer_cache,matching_policy,valida
         evidence.update({'translation_statuses':report['translation_statuses'],'note_statuses':report['note_statuses'],
                          'public_files':inventory['files'],'public_manifest':report['manifest'],
                          'master_counts':report['master_counts'],'example_counts':report['example_counts']})
-        return {'phase_seconds':report['phase_seconds'],'audit_seconds':audit_seconds,'workers':report['workers'],'cache_check_runs_seconds':checks,'layer_reuse':report.get('layer_reuse'),
+        return {'phase_seconds':report['phase_seconds'],'audit_seconds':audit_seconds,'audit_groups':audit_groups,'workers':report['workers'],'cache_check_runs_seconds':checks,'layer_reuse':report.get('layer_reuse'),
                 'export_cache_reuse':report.get('export_cache_reuse'),'export_cache_key':report.get('export_cache_key'),
                 'peak_process_rss_including_validation_mib':round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss/1024,2),
                 'peak_child_rss_mib':round(resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss/1024,2),
@@ -265,10 +266,11 @@ def _single(repo,source,tomoshi,work,producer,layer_cache,matching_policy,valida
             'sqlite_source_id':sqlite3.connect(':memory:').execute('select sqlite_source_id()').fetchone()[0],
             'public_summary':seal,'evidence':evidence}
 
-def invoke(root,source,tomoshi,work,producer,layer_cache=None,retain_public=None,matching_policy=CURRENT,*,frozen_lock,export_cache=None,japanese_sources=None):
+def invoke(root,source,tomoshi,work,producer,layer_cache=None,retain_public=None,matching_policy=CURRENT,*,frozen_lock,export_cache=None,japanese_sources=None,audit_workers=2):
     path=work.with_suffix('.result.json')
     args=[sys.executable,__file__,'--single',str(root),str(source),str(tomoshi),str(work),producer,str(path),matching_policy,str(frozen_lock)]
     args.extend([str(layer_cache) if layer_cache is not None else '-',str(export_cache) if export_cache is not None else '-',str(japanese_sources) if japanese_sources is not None else '-'])
+    args.append(str(audit_workers))
     started=time.perf_counter()
     subprocess.run(args,check=True)
     subprocess_wall_seconds=round(time.perf_counter()-started,3)
@@ -369,103 +371,514 @@ def comparison_pair(reference,candidate):
     if pitch_extension:scope+='; only the two independently reconstructed UniDic accent files and four capability fields excluded; exact pair/restricted POS, verb class, ordered accent types, attribution and complete declared JLPT coverage checked'
     return left,right,scope
 
+
+SCENARIOS = ('baseline', 'candidate', 'db-seed', 'db-warm', 'db-partial',
+             'json-seed', 'json-warm', 'json-missing', 'json-corrupt')
+SEED_SCENARIOS = SCENARIOS[:3]
+BRANCH_SCENARIOS = {'db-cache': SCENARIOS[3:5], 'json-cache': SCENARIOS[5:]}
+AUDIT_KEYS = {
+    'source_verification', 'db_master_integrity_fingerprint',
+    'db_examples_integrity_fingerprint', 'db_chinese_sidecar_integrity_fingerprint',
+    'chinese_correction_inputs', 'chinese_sidecar_corrections', 'chinese_reconstruction',
+    'chinese_references_and_candidates', 'chinese_supplements', 'chinese_public_corrections',
+    'chinese_candidate_normalization', 'paged_catalog', 'japanese_catalog',
+    'japanese_learning', 'pitch_accent', 'catalog_cache_checks',
+}
+BASELINE_AUDIT_KEYS = AUDIT_KEYS - {
+    'chinese_correction_inputs', 'chinese_sidecar_corrections', 'chinese_supplements',
+    'chinese_public_corrections', 'japanese_catalog', 'japanese_learning', 'pitch_accent',
+}
+BENCHMARK_INPUTS = (
+    'data-build-performance.py', 'build_audit_workers.py', 'chinese_correction_audit.py',
+    'chinese_matching_audit.py', 'historical_context.py', 'paged_catalog_audit.py',
+    'japanese_catalog_audit.py', 'japanese_learning_audit.py', 'pitch_accent_audit.py',
+)
+
+
+def require(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
+def exact(left, right):
+    return json.dumps(left, ensure_ascii=False, sort_keys=True, separators=(',', ':'), allow_nan=False) == \
+           json.dumps(right, ensure_ascii=False, sort_keys=True, separators=(',', ':'), allow_nan=False)
+
+
+def finite_seconds(value, label, positive=False):
+    require(type(value) in (int, float) and math.isfinite(value)
+            and (value > 0 if positive else value >= 0), 'invalid timing: ' + label)
+    return value
+
+
+def write_record(path, value):
+    path = Path(path)
+    require(not path.exists() and not path.is_symlink(), 'result already exists: ' + str(path))
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(value, ensure_ascii=False, indent=2, allow_nan=False) + '\n', encoding='utf-8')
+
+
+def read_record(path, expected_sha):
+    path = Path(path)
+    require(isinstance(expected_sha, str) and re.fullmatch('[a-f0-9]{64}', expected_sha),
+            'an exact expected result SHA-256 is required')
+    require(path.is_file() and not path.is_symlink() and path.stat().st_size <= 256 * 1024 * 1024,
+            'missing, symlinked or oversized stage result')
+    raw = path.read_bytes()
+    require(hashlib.sha256(raw).hexdigest() == expected_sha, 'stage result SHA-256 mismatch')
+    def unique(pairs):
+        result = {}
+        for key, value in pairs:
+            require(key not in result, 'duplicate result JSON key')
+            result[key] = value
+        return result
+    def number(text):
+        value = float(text)
+        require(math.isfinite(value), 'non-finite result JSON number')
+        return value
+    return json.loads(raw, object_pairs_hook=unique, parse_float=number,
+                      parse_constant=lambda value: (_ for _ in ()).throw(ValueError('non-finite result JSON number')))
+
+
+def code_identity(repo):
+    repo = Path(repo)
+    files = set()
+    for pattern in ('requirements*.txt', 'requirements*.lock', 'pyproject.toml', 'uv.lock', 'poetry.lock'):
+        files.update(repo.glob(pattern))
+    files.update(path for path in (repo / 'scripts').rglob('*')
+                 if path.is_file() and '__pycache__' not in path.parts and path.suffix not in ('.pyc', '.pyo'))
+    require(files and all(path.is_file() and not path.is_symlink() for path in files),
+            'invalid producer input files')
+    producer_inputs = {path.relative_to(repo).as_posix(): file_info(path) for path in sorted(files)}
+    benchmark_root = Path(__file__).resolve().parent
+    return {'producer_inputs_sha256': evidence_digest(producer_inputs),
+            'benchmarks': {name: file_info(benchmark_root / name) for name in BENCHMARK_INPUTS},
+            'frozen_lock': file_info(repo / 'ci/frozen-source-pair.json')}
+
+
+def runtime_identity():
+    with closing(sqlite3.connect(':memory:')) as db:
+        engine = db.execute('SELECT sqlite_source_id()').fetchone()[0]
+    return {'python': sys.version, 'sqlite_source_id': engine}
+
+
+def input_context(args, baseline_producer=None):
+    frozen = verified_sources(args.source, args.frozen_lock)
+    require(frozen['files']['JMdict_NG.gz']['sha256'] == SOURCE_SHA
+            and frozen['files']['JMdict_e_NG_examp.gz']['sha256'] == EXAMPLES_SHA,
+            'benchmark requires its declared frozen source pair')
+    require(file_info(args.tomoshi)['sha256'] == TOMOSHI_SHA, 'unexpected frozen Tomoshi source')
+    require(file_info(args.frozen_lock) == file_info(args.candidate / 'ci/frozen-source-pair.json'),
+            'source lock differs from candidate checkout')
+    return {'execution_id': args.execution_id, 'candidate_producer': args.candidate_producer,
+            'baseline_producer': baseline_producer or args.baseline_producer,
+            'baseline_commit': BASELINE, 'created': frozen['created'], 'sources': frozen['files'],
+            'tomoshi_sha256': TOMOSHI_SHA, 'code': code_identity(args.candidate),
+            'runtime': runtime_identity(), 'audit_workers': args.audit_workers}
+
+
+def cache_inventory(root):
+    root = Path(root)
+    require(root.is_dir() and not root.is_symlink(), 'missing regular DB cache snapshot')
+    require({path.name for path in root.iterdir()} == {'master', 'examples', 'chinese'},
+            'complete three-layer cache snapshot required')
+    files = {}
+    for kind in ('master', 'examples', 'chinese'):
+        folder = root / kind
+        require(folder.is_dir() and not folder.is_symlink(), 'invalid DB cache layer directory')
+        versions = list(folder.iterdir())
+        require(len(versions) == 1 and re.fullmatch('[a-f0-9]{64}', versions[0].name),
+                'one exact identity per DB layer required')
+        version = versions[0]
+        require(version.is_dir() and not version.is_symlink(), 'invalid DB cache identity directory')
+        require({path.name for path in version.iterdir()} == {'database.sqlite', 'layer.json'},
+                'unexpected DB cache snapshot members')
+        for name, limit in (('database.sqlite', 1536 * 1024 * 1024), ('layer.json', 1024 * 1024)):
+            path = version / name
+            require(path.is_file() and not path.is_symlink() and path.stat().st_size <= limit,
+                    'invalid DB cache snapshot file')
+            files[path.relative_to(root).as_posix()] = file_info(path)
+    return files
+
+
+def verify_cache_description(files):
+    require(isinstance(files, dict) and len(files) == 6, 'exact six-file DB snapshot inventory required')
+    identities = {}
+    for name, proof in files.items():
+        match = re.fullmatch(r'(master|examples|chinese)/([a-f0-9]{64})/(database\.sqlite|layer\.json)', name)
+        require(match is not None, 'invalid DB snapshot inventory path')
+        kind, key, filename = match.groups()
+        identities.setdefault(kind, set()).add(key)
+        limit = 1536 * 1024 * 1024 if filename == 'database.sqlite' else 1024 * 1024
+        require(isinstance(proof, dict) and set(proof) == {'bytes', 'sha256'}
+                and type(proof['bytes']) is int and 0 < proof['bytes'] <= limit
+                and isinstance(proof['sha256'], str) and re.fullmatch('[a-f0-9]{64}', proof['sha256']),
+                'invalid DB snapshot file proof')
+    require(set(identities) == {'master', 'examples', 'chinese'}
+            and all(len(keys) == 1 for keys in identities.values()), 'invalid complete DB snapshot identities')
+
+
+def clone_cache(source, destination, expected):
+    source, destination = Path(source), Path(destination)
+    require(not destination.exists() and not destination.is_symlink(), 'branch cache must start in a new directory')
+    require(not destination.resolve().is_relative_to(source.resolve())
+            and not source.resolve().is_relative_to(destination.resolve()), 'cache copy directories overlap')
+    require(exact(cache_inventory(source), expected), 'reference DB cache snapshot checksum mismatch')
+    # copytree creates independent writable inodes. Never hardlink corruption
+    # tests or let one branch delete another branch's examples cache.
+    shutil.copytree(source, destination, copy_function=shutil.copy2)
+    require(exact(cache_inventory(destination), expected), 'copied DB cache snapshot checksum mismatch')
+
+
+def no_evidence_timings(value):
+    if isinstance(value, dict):
+        require(not ({'phase_seconds', 'audit_seconds', 'audit_groups', 'audit_wall_seconds',
+                      'subprocess_wall_seconds', 'cache_check_runs_seconds'} & value.keys()),
+                'timings leaked into deterministic evidence')
+        for child in value.values():
+            no_evidence_timings(child)
+    elif isinstance(value, list):
+        for child in value:
+            no_evidence_timings(child)
+
+
+def verify_result(name, result, candidate, context):
+    require(isinstance(result, dict), 'missing build result: ' + name)
+    evidence = result['evidence']
+    no_evidence_timings(evidence)
+    require(result['sqlite_source_id'] == context['runtime']['sqlite_source_id'], 'SQLite runtime changed: ' + name)
+    require(result['workers'] == 2, 'production worker count changed: ' + name)
+    for stage, seconds in result['phase_seconds'].items():
+        finite_seconds(seconds, name + '/' + stage)
+    cold = finite_seconds(result['phase_seconds']['cold_build_total'], name + '/cold', True)
+    wall = finite_seconds(result['subprocess_wall_seconds'], name + '/wall', True)
+    expected_stages = BASELINE_AUDIT_KEYS if name == 'baseline' else AUDIT_KEYS
+    require(set(result['audit_seconds']) == expected_stages, 'incomplete independent audit stages: ' + name)
+    for stage, seconds in result['audit_seconds'].items():
+        finite_seconds(seconds, name + '/' + stage)
+    groups = result.get('audit_groups', {})
+    require(set(groups) == (set() if name == 'baseline' else {'optional_layers'}), 'audit group scope changed: ' + name)
+    if groups:
+        group = groups['optional_layers']
+        require(set(group) == {'stages', 'workers', 'wall_seconds'}
+                and group['stages'] == ['japanese_catalog', 'japanese_learning', 'pitch_accent']
+                and type(group['workers']) is int and group['workers'] == context['audit_workers'],
+                'invalid optional-layer audit group: ' + name)
+        finite_seconds(group['wall_seconds'], name + '/optional-layers')
+    audit_wall = finite_seconds(result['audit_wall_seconds'], name + '/audit-wall')
+    require(audit_wall == audit_wall_seconds(result), 'audit wall subtotal differs: ' + name)
+    require(cold + audit_wall <= wall + 0.25, 'overlapping build/audit wall intervals: ' + name)
+    checks = result['cache_check_runs_seconds']
+    require(isinstance(checks, list) and len(checks) == 3, 'three complete catalog checks required: ' + name)
+    for value in checks:
+        finite_seconds(value, name + '/cache-check')
+    manifest, files = evidence['public_manifest'], evidence['public_files']
+    require(manifest['entries'] == ENTRIES, 'full-source entry count differs: ' + name)
+    summary = {**{key: manifest[key] for key in ('created', 'snapshot', 'entries', 'version')},
+               'files': len(files), 'bytes': sum(proof['bytes'] for proof in files.values())}
+    require(exact(result['public_summary'], summary), 'build summary differs from complete evidence: ' + name)
+    if name != 'baseline':
+        require(exact(evidence, candidate), 'complete candidate evidence differs: ' + name)
+        require(all(key in evidence for key in ('paging_verification', 'japanese_verification',
+                                                'japanese_learning_verification', 'pitch_accent_verification')),
+                'complete optional-layer proofs required: ' + name)
+    if name in ('candidate', 'db-seed'):
+        expected_reuse = dict.fromkeys(('master', 'examples', 'chinese'), False)
+    elif name == 'db-partial':
+        expected_reuse = {'master': True, 'examples': False, 'chinese': True}
+    elif name != 'baseline':
+        expected_reuse = dict.fromkeys(('master', 'examples', 'chinese'), True)
+    else:
+        expected_reuse = result['layer_reuse']
+    require(exact(result['layer_reuse'], expected_reuse), 'unexpected DB cache reuse: ' + name)
+    if name.startswith('json-'):
+        require(result['export_cache_reuse'] is (name == 'json-warm'), 'unexpected JSON cache reuse: ' + name)
+        require(isinstance(result['export_cache_key'], str) and re.fullmatch('[a-f0-9]{64}', result['export_cache_key']),
+                'invalid JSON cache identity: ' + name)
+        require(result['actual_evidence_sha256'] == evidence_digest(evidence)
+                and result['exact_evidence_matches_uncached'] is True, 'JSON cache proof binding differs: ' + name)
+
+
+def verify_pair(records, context):
+    candidate = records['candidate']['evidence']
+    for name in ('baseline', 'candidate'):
+        verify_result(name, records[name], candidate, context)
+    left, right, scope = comparison_pair(records['baseline']['evidence'], candidate)
+    require(exact(left, right), 'complete baseline/candidate equivalence failed')
+    return candidate, scope
+
+
+def run_build(args, name, root, producer, *, layers=None, cores=None, retained=None, matching=CURRENT, japanese=True):
+    return invoke(root.resolve(), args.source.resolve(), args.tomoshi.resolve(), (args.work / name).resolve(),
+                  producer, layer_cache=layers, retain_public=retained, matching_policy=matching,
+                  frozen_lock=args.frozen_lock, export_cache=cores,
+                  japanese_sources=args.japanese_sources if japanese else None, audit_workers=args.audit_workers)
+
+
+def paired_builds(args, context):
+    records = {}
+    records['baseline'] = run_build(args, 'baseline', args.baseline, args.baseline_producer,
+                                    matching=LEGACY, japanese=False)
+    records['candidate'] = run_build(args, 'candidate', args.candidate, args.candidate_producer,
+                                     retained=args.retain_candidate)
+    verify_pair(records, context)
+    return records
+
+
+def db_builds(args, layers, candidate, context, names):
+    records = {}
+    for name in names:
+        if name == 'db-partial':
+            shutil.rmtree(layers / 'examples')
+        result = run_build(args, name, args.candidate, args.candidate_producer, layers=layers)
+        verify_result(name, result, candidate, context)
+        records[name] = result
+    return records
+
+
+def json_builds(args, layers, candidate, context):
+    cores = (args.work / 'export-core').resolve()
+    require(not cores.exists() and not cores.is_symlink(), 'JSON seed must start with an empty export cache')
+    records, key = {}, None
+    for name in BRANCH_SCENARIOS['json-cache']:
+        if name in ('json-missing', 'json-corrupt'):
+            choices = sorted((cores / key / 'entries').glob('*.json'))
+            require(choices and choices[0].is_file() and not choices[0].is_symlink(), 'missing regular JSON fault-injection target')
+            if name == 'json-missing':
+                choices[0].unlink()
+            else:
+                with choices[0].open('ab') as stream:
+                    stream.write(b'\n')
+        result = run_build(args, name, args.candidate, args.candidate_producer, layers=layers, cores=cores)
+        result['actual_evidence_sha256'] = evidence_digest(result['evidence'])
+        result['exact_evidence_matches_uncached'] = exact(result['evidence'], candidate)
+        verify_result(name, result, candidate, context)
+        current = result['export_cache_key']
+        require(key is None or key == current, 'unstable JSON export cache identity')
+        key = current
+        records[name] = result
+    size = sum(path.stat().st_size for path in (cores / key).rglob('*') if path.is_file())
+    return records, size
+
+
+def load_reference(args, *, verify_inputs):
+    reference = read_record(args.state_dir / 'reference.json', args.state_sha256)
+    require(set(reference) == {'schema', 'kind', 'context', 'runs', 'cache_files'}
+            and type(reference['schema']) is int and reference['schema'] == 1
+            and reference['kind'] == 'full-source-seed', 'invalid seed reference schema')
+    context = reference['context']
+    require(set(context) == {'execution_id', 'candidate_producer', 'baseline_producer', 'baseline_commit',
+                            'created', 'sources', 'tomoshi_sha256', 'code', 'runtime', 'audit_workers'},
+            'unknown execution context fields')
+    require(context['baseline_commit'] == BASELINE and context['tomoshi_sha256'] == TOMOSHI_SHA,
+            'fixed historical baseline or Chinese source changed')
+    lock = frozen_validation.load_lock(args.candidate / 'ci/frozen-source-pair.json', 'source-pair')
+    require(context['created'] == lock['created'] and exact(context['sources'], lock['files'])
+            and context['sources']['JMdict_NG.gz']['sha256'] == SOURCE_SHA
+            and context['sources']['JMdict_e_NG_examp.gz']['sha256'] == EXAMPLES_SHA,
+            'reference frozen source binding changed')
+    require(set(context['runtime']) == {'python', 'sqlite_source_id'}
+            and all(isinstance(value, str) and value for value in context['runtime'].values()),
+            'invalid reference runtime identity')
+    for key in ('candidate_producer', 'baseline_producer'):
+        require(isinstance(context[key], str) and re.fullmatch('[a-f0-9]{64}', context[key]),
+                'invalid reference producer identity')
+        requested = getattr(args, key, None)
+        require(requested is None or requested == context[key], 'requested producer differs from reference')
+    require(context['execution_id'] == args.execution_id, 'reference belongs to another execution')
+    require(exact(context['code'], code_identity(args.candidate)), 'reference code/producer inputs differ from checkout')
+    require(context['audit_workers'] == args.audit_workers, 'audit worker configuration changed')
+    if verify_inputs:
+        require(exact(context, input_context(args, context['baseline_producer'])), 'branch source/runtime/producer identity differs')
+    require(set(reference['runs']) == set(SEED_SCENARIOS), 'seed must contain exactly baseline, cold and DB seed')
+    verify_cache_description(reference['cache_files'])
+    candidate, _ = verify_pair(reference['runs'], context)
+    verify_result('db-seed', reference['runs']['db-seed'], candidate, context)
+    return reference
+
+
+def stage_seed(args):
+    require(not args.state_dir.exists() and not args.state_dir.is_symlink(), 'seed state directory must be new')
+    args.state_dir.mkdir(parents=True)
+    context = input_context(args)
+    records = paired_builds(args, context)
+    layers = (args.state_dir / 'layers').resolve()
+    records.update(db_builds(args, layers, records['candidate']['evidence'], context, ('db-seed',)))
+    reference = {'schema': 1, 'kind': 'full-source-seed', 'context': context,
+                 'runs': records, 'cache_files': cache_inventory(layers)}
+    write_record(args.state_dir / 'reference.json', reference)
+    print(json.dumps({'stage': 'seed', 'scenarios': list(records),
+                      'reference': file_info(args.state_dir / 'reference.json')}), flush=True)
+
+
+def stage_branch(args):
+    reference = load_reference(args, verify_inputs=True)
+    layers = (args.work / 'layers').resolve()
+    clone_cache(args.state_dir / 'layers', layers, reference['cache_files'])
+    candidate, context = reference['runs']['candidate']['evidence'], reference['context']
+    if args.stage == 'db-cache':
+        records = db_builds(args, layers, candidate, context, BRANCH_SCENARIOS[args.stage])
+        cache_bytes = {kind: sum(path.stat().st_size for path in (layers / kind).rglob('*') if path.is_file())
+                       for kind in ('master', 'examples', 'chinese')}
+    else:
+        records, cache_bytes = json_builds(args, layers, candidate, context)
+    result = {'schema': 1, 'kind': args.stage, 'context': context, 'reference_sha256': args.state_sha256,
+              'runs': records, 'cache_bytes': cache_bytes}
+    write_record(args.output, result)
+    print(json.dumps({'stage': args.stage, 'scenarios': list(records), 'result': file_info(args.output)}), flush=True)
+
+
+def complete_report(args, context, records, *, distributed, layer_bytes, export_bytes, stage_inputs=None):
+    require(set(records) == set(SCENARIOS), 'exactly nine complete build scenarios are required')
+    candidate, comparison_scope = verify_pair(records, context)
+    for name in SCENARIOS[2:]:
+        verify_result(name, records[name], candidate, context)
+    require(len({records[name]['export_cache_key'] for name in BRANCH_SCENARIOS['json-cache']}) == 1,
+            'JSON cache identity differs across scenarios')
+    require(isinstance(layer_bytes, dict) and set(layer_bytes) == {'master', 'examples', 'chinese'}
+            and all(type(value) is int and value > 0 for value in layer_bytes.values())
+            and type(export_bytes) is int and export_bytes > 0, 'invalid measured cache sizes')
+    reference = records['baseline']['evidence']
+    summaries = {name: {key: value for key, value in records[name].items() if key != 'evidence'} for name in SCENARIOS}
+    before, after = summaries['baseline']['phase_seconds'], summaries['candidate']['phase_seconds']
+    changes = {key: round(100 * (before[key] - after[key]) / before[key], 2)
+               for key in before if key in after and before[key] > 0}
+    report = {
+        'scope': 'one paired full production cold build on the same runner, identical source archives; network and CI deployment excluded; candidate uses actual parallel production entry point',
+        'validation_context': {'kind': 'historical-regression', 'created': context['created'],
+                               'source_lock_sha256': context['code']['frozen_lock']['sha256'], 'sources': context['sources']},
+        'baseline_commit': BASELINE, 'source_sha256': SOURCE_SHA, 'examples_sha256': EXAMPLES_SHA,
+        'python': context['runtime']['python'], 'equivalent': True, 'different': [],
+        'runs': {name: summaries[name] for name in ('baseline', 'candidate')}, 'reduction_percent': changes,
+        'public_file_count': len(reference['public_files']), 'candidate_public_file_count': len(candidate['public_files']),
+        'reference_extension': candidate.get('chinese_references'), 'candidate_extension': candidate.get('chinese_candidates'),
+        'supplement_extension': candidate.get('chinese_supplements'), 'correction_verification': candidate.get('chinese_corrections'),
+        'matching_verification': candidate.get('chinese_matching'), 'comparison_scope': comparison_scope,
+        'master': reference['master'], 'examples': reference['examples'], 'chinese_sidecar': reference['chinese_sidecar'],
+        'translation_statuses': reference['translation_statuses'], 'note_statuses': reference['note_statuses'],
+        'layer_cache_scenarios': {name.removeprefix('db-'): summaries[name] for name in SCENARIOS[2:5]},
+        'layer_cache_bytes': layer_bytes,
+        'export_cache_scenarios': {name.removeprefix('json-'): summaries[name] for name in SCENARIOS[5:]},
+        'export_cache_expected_evidence_sha256': evidence_digest(candidate), 'export_cache_bytes': export_bytes,
+        'execution': {'id': context['execution_id'], 'topology': 'independent-cache-jobs' if distributed else 'same-runner-sequential',
+                      'builds': 9, 'candidate_independent_audits': 8, 'audit_workers': context['audit_workers'],
+                      'same_runner_cold_pair': True, 'cache_speedup_comparison': not distributed,
+                      'stage_inputs': stage_inputs or {}},
+        'audit_timing_scope': 'audit_seconds are worker-stage elapsed values; audit_groups wall_seconds replace overlapping members in audit_wall_seconds. Build plus audit wall intervals do not overlap. All nine subprocess values are cumulative work, not workflow elapsed time.',
+    }
+    for key in ('paging_verification', 'japanese_verification', 'japanese_learning_verification', 'pitch_accent_verification'):
+        report[key] = candidate.get(key)
+    report['layer_cache_scope'] = ('isolated verified DB snapshots in separate jobs; correctness observations only; no cross-runner speedup percentage'
+                                   if distributed else 'local content-addressed layers on same runner; includes hashing and SQLite checks; excludes Actions remote cache upload/download; fresh public export every scenario')
+    report['export_cache_scope'] = ('one isolated JSON cache chain using an independently copied verified DB seed; complete dynamic output, seal, audits and missing/corrupt recovery rerun; no cross-runner speedup percentage'
+                                    if distributed else 'same verified warm database layers; stable JSON restore uses checked copies; dynamic Chinese output and full seal rerun; cold seed includes verified cache saving; missing and corrupt core files rebuild independently; Actions upload/download excluded')
+    if not distributed:
+        cold = after['cold_build_total']
+        report['layer_cache_reduction_percent'] = {key: round(100 * (cold - value['phase_seconds']['cold_build_total']) / cold, 2)
+                                                   for key, value in report['layer_cache_scenarios'].items()}
+        warm = report['layer_cache_scenarios']['warm']['phase_seconds']['cold_build_total']
+        report['export_cache_reduction_percent'] = {key: round(100 * (warm - value['phase_seconds']['cold_build_total']) / warm, 2)
+                                                    for key, value in report['export_cache_scenarios'].items()}
+    evidence_file = args.output.with_name(args.output.stem + '-evidence.json')
+    scenarios_file = args.output.with_name(args.output.stem + '-scenarios.json')
+    write_record(evidence_file, {'baseline': reference, 'candidate': candidate})
+    write_record(scenarios_file, {name: records[name]['evidence'] for name in SCENARIOS})
+    report['actual_and_normalized_evidence'] = {'file': evidence_file.name, 'sha256': file_info(evidence_file)['sha256']}
+    report['scenario_evidence'] = {'file': scenarios_file.name, 'sha256': file_info(scenarios_file)['sha256'],
+                                    'digests': {name: evidence_digest(records[name]['evidence']) for name in SCENARIOS}}
+    write_record(args.output, report)
+    print(json.dumps({'equivalent': True, 'scenarios': list(SCENARIOS), 'report': file_info(args.output)}), flush=True)
+    return report
+
+
+def stage_assemble(args):
+    reference = load_reference(args, verify_inputs=False)
+    records = dict(reference['runs'])
+    inputs = {'seed': args.state_sha256}
+    sizes = {}
+    for stage, path, wanted in (('db-cache', args.db_result, args.db_result_sha256),
+                                ('json-cache', args.json_result, args.json_result_sha256)):
+        branch = read_record(path, wanted)
+        require(set(branch) == {'schema', 'kind', 'context', 'reference_sha256', 'runs', 'cache_bytes'}
+                and type(branch['schema']) is int and branch['schema'] == 1 and branch['kind'] == stage,
+                'invalid cache branch schema: ' + stage)
+        require(branch['reference_sha256'] == args.state_sha256 and exact(branch['context'], reference['context']),
+                'cache branch belongs to another execution, source, code or runtime')
+        require(set(branch['runs']) == set(BRANCH_SCENARIOS[stage]), 'incomplete or duplicate cache branch scenarios: ' + stage)
+        records.update(branch['runs']); inputs[stage] = wanted; sizes[stage] = branch['cache_bytes']
+    return complete_report(args, reference['context'], records, distributed=True,
+                           layer_bytes=sizes['db-cache'], export_bytes=sizes['json-cache'], stage_inputs=inputs)
+
+
+def run_all(args):
+    context = input_context(args)
+    records = paired_builds(args, context)
+    layers = (args.work / 'layers').resolve()
+    require(not layers.exists() and not layers.is_symlink(), 'DB seed must start with an empty layer cache')
+    records.update(db_builds(args, layers, records['candidate']['evidence'], context, SCENARIOS[2:5]))
+    layer_bytes = {kind: sum(path.stat().st_size for path in (layers / kind).rglob('*') if path.is_file())
+                   for kind in ('master', 'examples', 'chinese')}
+    cores, export_bytes = json_builds(args, layers, records['candidate']['evidence'], context)
+    records.update(cores)
+    return complete_report(args, context, records, distributed=False,
+                           layer_bytes=layer_bytes, export_bytes=export_bytes)
+
 def main():
     if len(sys.argv)>1 and sys.argv[1]=='--single':
         _,_,root,source,tomoshi,work,producer,out,matching_policy,frozen_lock,*cache=sys.argv
-        if len(cache)>3:raise ValueError('unexpected cache arguments')
+        if len(cache)>4:raise ValueError('unexpected cache arguments')
         layer=Path(cache[0]) if cache and cache[0]!='-' else None
         export=Path(cache[1]) if len(cache)>1 and cache[1]!='-' else None
         japanese=Path(cache[2]) if len(cache)>2 and cache[2]!='-' else None
+        audit_workers=int(cache[3]) if len(cache)>3 else 2
         r=single(Path(root),Path(source),Path(tomoshi),Path(work),producer,layer,matching_policy,
-                 frozen_lock=Path(frozen_lock),export_cache=export,japanese_sources=japanese)
-        Path(out).write_text(json.dumps(r,ensure_ascii=False))
+                 frozen_lock=Path(frozen_lock),export_cache=export,japanese_sources=japanese,audit_workers=audit_workers)
+        Path(out).write_text(json.dumps(r,ensure_ascii=False,allow_nan=False))
         print('Completed',root,json.dumps(r['phase_seconds']),flush=True)
         return
-    p=argparse.ArgumentParser()
-    p.add_argument('--baseline',type=Path,required=True);p.add_argument('--candidate',type=Path,required=True)
-    p.add_argument('--source',type=Path,required=True);p.add_argument('--tomoshi',type=Path,required=True)
-    p.add_argument('--work',type=Path,required=True);p.add_argument('--output',type=Path,required=True)
-    p.add_argument('--candidate-producer',required=True);p.add_argument('--baseline-producer',required=True);p.add_argument('--retain-candidate',type=Path)
-    p.add_argument('--frozen-lock',type=Path,required=True,help='explicit exact-input/date lock for this historical comparison')
-    p.add_argument('--japanese-sources',type=Path);a=p.parse_args()
-    if a.japanese_sources is not None:a.japanese_sources=a.japanese_sources.resolve()
-    a.frozen_lock=a.frozen_lock.resolve();frozen=verified_sources(a.source,a.frozen_lock)
-    a.work.mkdir(parents=True,exist_ok=True)
-    for name,expected in [('JMdict_NG.gz',SOURCE_SHA),('JMdict_e_NG_examp.gz',EXAMPLES_SHA)]:
-        with (a.source/name).open('rb') as f:
-            if hashlib.file_digest(f,'sha256').hexdigest()!=expected:raise ValueError('unexpected frozen source: '+name)
-    results={}
-    for mode,root,producer in [('baseline',a.baseline,a.baseline_producer),('candidate',a.candidate,a.candidate_producer)]:
-        results[mode]=invoke(root.resolve(),a.source.resolve(),a.tomoshi.resolve(),(a.work/mode).resolve(),producer,retain_public=a.retain_candidate if mode=='candidate' else None,matching_policy=LEGACY if mode=='baseline' else CURRENT,frozen_lock=a.frozen_lock,japanese_sources=a.japanese_sources if mode=='candidate' else None)
-    reference=results['baseline'].pop('evidence');candidate=results['candidate'].pop('evidence')
-    left,right,comparison_scope=comparison_pair(reference,candidate)
-    different=[k for k in left.keys()|right.keys() if left.get(k)!=right.get(k)]
-    equivalent=not different and results['baseline']['sqlite_source_id']==results['candidate']['sqlite_source_id']
-    changes={k:round(100*(results['baseline']['phase_seconds'][k]-results['candidate']['phase_seconds'][k])/results['baseline']['phase_seconds'][k],2)
-             for k in results['baseline']['phase_seconds'] if k in results['candidate']['phase_seconds'] and results['baseline']['phase_seconds'][k]>0}
-    report={'scope':'one paired full production cold build on the same runner, identical source archives; network and CI deployment excluded; candidate uses actual parallel production entry point',
-            'validation_context':{'kind':'historical-regression','created':frozen['created'],'source_lock_sha256':frozen_validation.digest(a.frozen_lock),'sources':frozen['files']},
-            'baseline_commit':BASELINE,'source_sha256':SOURCE_SHA,'examples_sha256':EXAMPLES_SHA,
-            'python':sys.version,'equivalent':equivalent,'different':different,'runs':results,'reduction_percent':changes,
-            'public_file_count':len(reference['public_files']),'candidate_public_file_count':len(candidate['public_files']),'reference_extension':candidate.get('chinese_references'),'candidate_extension':candidate.get('chinese_candidates'),'supplement_extension':candidate.get('chinese_supplements'),'correction_verification':candidate.get('chinese_corrections'),'matching_verification':candidate.get('chinese_matching'),'comparison_scope':comparison_scope,'master':reference['master'],'examples':reference['examples'],
-            'chinese_sidecar':reference['chinese_sidecar'],'translation_statuses':reference['translation_statuses'],'note_statuses':reference['note_statuses']}
-    report['paging_verification']=candidate.get('paging_verification')
-    report['japanese_verification']=candidate.get('japanese_verification')
-    report['japanese_learning_verification']=candidate.get('japanese_learning_verification')
-    report['pitch_accent_verification']=candidate.get('pitch_accent_verification')
-    evidence_file=a.output.with_name(a.output.stem+'-evidence.json')
-    evidence_file.write_text(json.dumps({'baseline':reference,'candidate':candidate},ensure_ascii=False,indent=2)+'\n')
-    report['actual_and_normalized_evidence']={'file':evidence_file.name,'sha256':hashlib.sha256(evidence_file.read_bytes()).hexdigest()}
-    if (a.candidate/'scripts'/'layer_cache.py').is_file() and equivalent:
-        layers=(a.work/'layers').resolve()
-        scenarios={}
-        expected={'seed':{'master':False,'examples':False,'chinese':False},
-                  'warm':{'master':True,'examples':True,'chinese':True},
-                  'partial':{'master':True,'examples':False,'chinese':True}}
-        for scenario in expected:
-            if scenario=='partial':shutil.rmtree(layers/'examples')
-            r=invoke(a.candidate.resolve(),a.source.resolve(),a.tomoshi.resolve(),(a.work/scenario).resolve(),a.candidate_producer,layers,frozen_lock=a.frozen_lock,japanese_sources=a.japanese_sources)
-            observed=r.pop('evidence')
-            if observed!=candidate:
-                raise RuntimeError('layer '+scenario+' output differs: '+str([k for k in candidate.keys()|observed.keys() if candidate.get(k)!=observed.get(k)]))
-            if r['layer_reuse']!=expected[scenario]:raise RuntimeError('unexpected cache reuse: '+scenario)
-            scenarios[scenario]=r
-        report['layer_cache_scenarios']=scenarios
-        report['layer_cache_bytes']={kind:sum(p.stat().st_size for p in (layers/kind).rglob('*') if p.is_file()) for kind in ('master','examples','chinese')}
-        base=results['candidate']['phase_seconds']['cold_build_total']
-        report['layer_cache_reduction_percent']={k:round(100*(base-v['phase_seconds']['cold_build_total'])/base,2) for k,v in scenarios.items()}
-        report['layer_cache_scope']='local content-addressed layers on same runner; includes hashing and SQLite checks; excludes Actions remote cache upload/download; fresh public export every scenario'
-        if (a.candidate/'scripts'/'export_cache.py').is_file():
-            cores=(a.work/'export-core').resolve();core_scenarios={};key=None
-            expected_digest=evidence_digest(candidate)
-            for scenario,hit in (('seed',False),('warm',True),('missing',False),('corrupt',False)):
-                if scenario in ('missing','corrupt'):
-                    target=next(iter(sorted((cores/key/'entries').glob('*.json'))))
-                    if scenario=='missing':target.unlink()
-                    else:
-                        with target.open('ab') as stream:stream.write(b'\n')
-                result=invoke(a.candidate.resolve(),a.source.resolve(),a.tomoshi.resolve(),
-                    (a.work/('core-'+scenario)).resolve(),a.candidate_producer,layers,
-                    frozen_lock=a.frozen_lock,export_cache=cores,japanese_sources=a.japanese_sources)
-                observed=result.pop('evidence')
-                if observed!=candidate:
-                    raise RuntimeError('export core '+scenario+' output differs: '+str([k for k in candidate.keys()|observed.keys() if candidate.get(k)!=observed.get(k)]))
-                if result['export_cache_reuse'] is not hit or result['layer_reuse']!=dict.fromkeys(('master','examples','chinese'),True):
-                    raise RuntimeError('unexpected export cache reuse: '+scenario)
-                current=result['export_cache_key']
-                if not isinstance(current,str) or len(current)!=64 or (key is not None and current!=key):
-                    raise RuntimeError('unstable export core identity')
-                key=current
-                result['actual_evidence_sha256']=evidence_digest(observed)
-                result['exact_evidence_matches_uncached']=True
-                core_scenarios[scenario]=result
-            report['export_cache_scenarios']=core_scenarios
-            report['export_cache_expected_evidence_sha256']=expected_digest
-            report['export_cache_bytes']=sum(path.stat().st_size for path in (cores/key).rglob('*') if path.is_file())
-            report['export_cache_scope']='same verified warm database layers; stable JSON restore uses checked copies; dynamic Chinese output and full seal rerun; cold seed includes verified cache saving; missing and corrupt core files rebuild independently; Actions upload/download excluded'
-            report['export_cache_reduction_percent']={name:round(100*(scenarios['warm']['phase_seconds']['cold_build_total']-result['phase_seconds']['cold_build_total'])/scenarios['warm']['phase_seconds']['cold_build_total'],2) for name,result in core_scenarios.items()}
-    a.output.write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
-    print(json.dumps(report,ensure_ascii=False,indent=2))
-    if not equivalent:raise RuntimeError('output equivalence failed: '+str(different))
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument('--stage', choices=('all','seed','db-cache','json-cache','assemble'), default='all',
+                   help='all retains the original nine-build CLI; seed + two cache jobs + assemble supports isolated runners')
+    for name in ('baseline','candidate','source','tomoshi','work','output','retain-candidate','frozen-lock',
+                 'japanese-sources','state-dir','db-result','json-result'):
+        p.add_argument('--'+name,type=Path)
+    for name in ('candidate-producer','baseline-producer','execution-id','state-sha256',
+                 'db-result-sha256','json-result-sha256'):
+        p.add_argument('--'+name)
+    p.add_argument('--audit-workers',type=int,choices=(1,2),default=2,
+                   help='read-only optional-layer audit processes, independently rerun for every candidate')
+    a=p.parse_args()
+    required=['candidate']
+    if a.stage!='seed':required.append('output')
+    if a.stage!='assemble':
+        required+=['source','tomoshi','work','candidate_producer','frozen_lock','japanese_sources']
+    if a.stage in ('all','seed'):required+=['baseline','baseline_producer']
+    if a.stage!='all':required+=['execution_id','state_dir']
+    if a.stage in ('db-cache','json-cache','assemble'):required+=['state_sha256']
+    if a.stage=='assemble':required+=['db_result','db_result_sha256','json_result','json_result_sha256']
+    missing=[name.replace('_','-') for name in required if getattr(a,name) is None]
+    if missing:p.error('required for '+a.stage+': '+', '.join('--'+name for name in missing))
+    if a.execution_id is None:a.execution_id='local-'+uuid.uuid4().hex
+    require(re.fullmatch('[A-Za-z0-9_.:-]{1,200}',a.execution_id), 'invalid execution identity')
+    for name in ('candidate_producer','baseline_producer'):
+        value=getattr(a,name)
+        if value is not None:require(re.fullmatch('[a-f0-9]{64}',value), 'invalid '+name)
+    for name in ('baseline','candidate','source','tomoshi','work','output','retain_candidate','frozen_lock',
+                 'japanese_sources','state_dir','db_result','json_result'):
+        value=getattr(a,name)
+        if value is not None:setattr(a,name,value.resolve())
+    if a.output is not None:
+        require(not a.output.exists() and not a.output.is_symlink(), 'output already exists')
+        if a.stage=='seed':require(a.output==a.state_dir/'reference.json', 'seed output is state-dir/reference.json')
+    if a.stage!='assemble':
+        require(not a.work.is_symlink(), 'work directory must not be a symlink')
+        a.work.mkdir(parents=True,exist_ok=True)
+        if a.state_dir is not None:
+            require(not a.work.is_relative_to(a.state_dir) and not a.state_dir.is_relative_to(a.work),
+                    'work and shared reference directories must not overlap')
+    if a.stage=='all':return run_all(a)
+    if a.stage=='seed':return stage_seed(a)
+    if a.stage=='assemble':return stage_assemble(a)
+    return stage_branch(a)
 
 if __name__=='__main__':main()
