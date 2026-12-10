@@ -1,0 +1,55 @@
+{
+  "status": "PASS",
+  "kind": "independent_japanese_profile_verifier_selfcheck",
+  "phase_count": 10,
+  "counter_count": 9,
+  "positive_cases": 3,
+  "negative_profile_cases": 27,
+  "negative_baseline_cases": 3,
+  "negative_proof_leak_cases": 3,
+  "negative_labels": [
+    "profile_missing",
+    "profile_null",
+    "extra_profile",
+    "bool_schema",
+    "extra_profile_key",
+    "missing_phase",
+    "old_initial_phase",
+    "bool_phase",
+    "nan_phase",
+    "inf_phase",
+    "negative_phase",
+    "wrong_partition",
+    "beyond_worker",
+    "missing_counter",
+    "extra_counter",
+    "bool_counter",
+    "float_counter",
+    "negative_counter",
+    "wrong_core_count",
+    "wrong_source_count",
+    "missing_core_read",
+    "missing_core_path",
+    "missing_bucket",
+    "unbounded_source_pos",
+    "unbounded_source_english",
+    "unbounded_projection",
+    "unbounded_target_english"
+  ],
+  "paired_driver_positive_cases": 1,
+  "paired_driver_negative_cases": [
+    "old_initial_phase",
+    "duration_exceeds_outer",
+    "boolean_schema"
+  ],
+  "verifier": {
+    "bytes": 91681,
+    "sha256": "e3cde969e4d0fcd354b3aa1f97f9db7b6c110bd1232ab6b3aa0dd6a91f6d989a"
+  },
+  "paired_driver": {
+    "bytes": 25367,
+    "sha256": "5161913e1d44d2a29a66d996d851073e69ff2bffc396d9506fd6d24fedb8715e"
+  },
+  "production_imports": false,
+  "scope": "Synthetic updated ten-phase contract and rejection only; no real audits, builds or current CI artifacts executed."
+}

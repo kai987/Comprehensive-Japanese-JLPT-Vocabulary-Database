@@ -1,0 +1,35 @@
+{
+  "sha": "92a6a100d497e88beb091fc882a23a2a2a56fad7",
+  "node_id": "C_kwDOWJnQcNoAKDkyYTZhMTAwZDQ5N2U4OGJlYjA5MWZjODgyYTIzYTJhMmE1NmZhZDc",
+  "url": "https://api.github.com/repos/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/git/commits/92a6a100d497e88beb091fc882a23a2a2a56fad7",
+  "html_url": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/commit/92a6a100d497e88beb091fc882a23a2a2a56fad7",
+  "author": {
+    "name": "Kai",
+    "email": "65030330+kai987@users.noreply.github.com",
+    "date": "2026-12-10T10:28:13Z"
+  },
+  "committer": {
+    "name": "Kai",
+    "email": "65030330+kai987@users.noreply.github.com",
+    "date": "2026-12-10T10:28:13Z"
+  },
+  "tree": {
+    "sha": "02123a73f0dfe4151201430fadef893ad82c6302",
+    "url": "https://api.github.com/repos/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/git/trees/02123a73f0dfe4151201430fadef893ad82c6302"
+  },
+  "message": "fix(ci): validate audit profiles without repository imports\n\nKeep the diagnostic wire contract independent of source audit imports in the CLI coordinator. Cover the stage handoff with an isolated Python subprocess and temporary working directory.",
+  "parents": [
+    {
+      "sha": "c5743acbe8859b3bbb9ca5029f6b19880aa1c52b",
+      "url": "https://api.github.com/repos/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/git/commits/c5743acbe8859b3bbb9ca5029f6b19880aa1c52b",
+      "html_url": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/commit/c5743acbe8859b3bbb9ca5029f6b19880aa1c52b"
+    }
+  ],
+  "verification": {
+    "verified": false,
+    "reason": "unsigned",
+    "signature": null,
+    "payload": null,
+    "verified_at": null
+  }
+}

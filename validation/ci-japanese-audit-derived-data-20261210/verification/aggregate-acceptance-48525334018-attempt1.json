@@ -1,0 +1,110 @@
+{
+  "all_files_equal_workflow_sources": true,
+  "artifact": {
+    "files": 69,
+    "id": 16397962044,
+    "name": "production-build-comparison",
+    "zip": {
+      "bytes": 16760676,
+      "path": "verification/artifacts-48525334018-attempt1/production-build-comparison.zip",
+      "sha256": "7121ef5bff1c160a8db34ebb5de8bd10b66ca1b01718b270b9bbd0e5bdaafb4b"
+    }
+  },
+  "copy_order_collisions": [],
+  "files": 69,
+  "head_sha": "92a6a100d497e88beb091fc882a23a2a2a56fad7",
+  "inventory_sha256": "515b6f75a12f61faa7e4921a8871f909701ca61973b6b2db3b4fcc8cefc828f7",
+  "run_attempt": 1,
+  "run_id": 48525334018,
+  "run_metadata": {
+    "bytes": 17549,
+    "path": "verification/run-48525334018-attempt1.json",
+    "sha256": "dafaa175a06ee66502cad096b9ad9e0b108c5527a02aaf378bfab3187350e7f1"
+  },
+  "schema": 1,
+  "scope": "Every final aggregate ZIP member, raw GitHub digest, and exact source diagnostic file checked.",
+  "source_artifacts": [
+    {
+      "artifact": "ci-cold-diagnostics-48525334018-1",
+      "destination_prefix": "",
+      "files": 4,
+      "transport": {
+        "files": 4,
+        "id": 16394264020,
+        "name": "ci-cold-diagnostics-48525334018-1",
+        "zip": {
+          "bytes": 524116,
+          "path": "verification/artifacts-48525334018-attempt1/ci-cold-diagnostics-48525334018-1.zip",
+          "sha256": "ce0d91c6da33d4d1c0fdec69adcc2d9d28955e8b8ebbe210f1be711018306a3e"
+        }
+      }
+    },
+    {
+      "artifact": "ci-quality-diagnostics-48525334018-1",
+      "destination_prefix": "",
+      "files": 8,
+      "transport": {
+        "files": 8,
+        "id": 16396466260,
+        "name": "ci-quality-diagnostics-48525334018-1",
+        "zip": {
+          "bytes": 27857,
+          "path": "verification/artifacts-48525334018-attempt1/ci-quality-diagnostics-48525334018-1.zip",
+          "sha256": "fb59728b848c3fe13b314912b20031addf754ff1845d126e4b1c5b7e015b822d"
+        }
+      }
+    },
+    {
+      "artifact": "ci-seed-diagnostics-48525334018-1",
+      "destination_prefix": "seed-join/",
+      "files": 2,
+      "transport": {
+        "files": 2,
+        "id": 16398455026,
+        "name": "ci-seed-diagnostics-48525334018-1",
+        "zip": {
+          "bytes": 704,
+          "path": "verification/artifacts-48525334018-attempt1/ci-seed-diagnostics-48525334018-1.zip",
+          "sha256": "be68500a640645661a7ce2c89798d451842ce16ba434169b49d98c8bcbb7c66b"
+        }
+      }
+    },
+    {
+      "artifact": "ci-assembled-diagnostics-48525334018-1",
+      "destination_prefix": "",
+      "files": 7,
+      "transport": {
+        "files": 7,
+        "id": 16397537996,
+        "name": "ci-assembled-diagnostics-48525334018-1",
+        "zip": {
+          "bytes": 3868569,
+          "path": "verification/artifacts-48525334018-attempt1/ci-assembled-diagnostics-48525334018-1.zip",
+          "sha256": "d474eebc274556434eb7b4f29af0c69e36243b5cfccb02e2ef4daf7268af7996"
+        }
+      }
+    },
+    {
+      "artifact": "ci-browser-diagnostics-48525334018-1",
+      "destination_prefix": "",
+      "files": 48,
+      "transport": {
+        "files": 48,
+        "id": 16397740780,
+        "name": "ci-browser-diagnostics-48525334018-1",
+        "zip": {
+          "bytes": 12339478,
+          "path": "verification/artifacts-48525334018-attempt1/ci-browser-diagnostics-48525334018-1.zip",
+          "sha256": "66865c34cb32ac419f806b6fcea3678cbde46943366f4b842ca8028a9db7aa82"
+        }
+      }
+    }
+  ],
+  "status": "PASS",
+  "total_uncompressed_bytes": 41355576,
+  "verifier": {
+    "bytes": 3388,
+    "path": "/workspace/scratch/83b9237bce6f/ci-audit-work/verification/verify_aggregate.py",
+    "sha256": "8d7cf57c780a5b1ec87b46dd5af9e34754ed6d419e4cc1f111432a9860e9d6cd"
+  }
+}

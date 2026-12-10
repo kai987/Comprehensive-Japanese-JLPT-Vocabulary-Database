@@ -1,0 +1,209 @@
+{
+  "artifact": {
+    "bytes": 119046274,
+    "github_digest_verified": true,
+    "id": 16398072853,
+    "name": "verified-public-catalog-02123a73f0dfe4151201430fadef893ad82c6302-48525334018-1",
+    "sha256": "da957d14812b4ace8c9bdba1d3f7510e82178702a4cdec57e533a4862722f8b9"
+  },
+  "comparison": {
+    "all_files_equal_previous": true,
+    "bytes": 558654128,
+    "comparison": "exact path sets and independently computed bytes/SHA-256 for every file",
+    "files": 3042,
+    "inventory": {
+      "bytes": 417581,
+      "sha256": "ca88adaed7eb9279a213bf9e8eda6753a1268e6346f933594a48316a587200a7"
+    },
+    "inventory_file": "pr78-promoted-catalog-files.json",
+    "previous_receipt": {
+      "bytes": 6254,
+      "sha256": "c1eacb1c84bf7b6325e4fcb0a522edba9fd7749153f3624e76bb88c5c3d061f0"
+    }
+  },
+  "deployment_performed": false,
+  "evidence": {
+    "full_source_log": {
+      "bytes": 36701,
+      "file": "/workspace/scratch/83b9237bce6f/ci-audit-work/verification/full-source.log",
+      "sha256": "965e8892a1b9cf5bd7da528c2833c9f1509102c6525c312492c3304a28ab9948"
+    },
+    "jobs": {
+      "bytes": 56631,
+      "file": "/workspace/scratch/83b9237bce6f/ci-audit-work/verification/jobs-48525334018-attempt1.json",
+      "sha256": "422fff6145a2a9a874c95e8e55063e30a770b906f737fb908348dea739df8b53"
+    },
+    "metadata": {
+      "bytes": 935,
+      "file": "/workspace/scratch/83b9237bce6f/ci-audit-work/verification/artifacts-48525334018-attempt1/verified-public-catalog-02123a73f0dfe4151201430fadef893ad82c6302-48525334018-1.metadata.json",
+      "sha256": "874b652c51d1f551b72e5be4755869b938846aa009d5932bfce63c11b96685dc"
+    },
+    "previous_inventory": {
+      "bytes": 417581,
+      "file": "/workspace/scratch/83b9237bce6f/ci-pending-work/verification/pr76-promoted-catalog-files.json",
+      "sha256": "ca88adaed7eb9279a213bf9e8eda6753a1268e6346f933594a48316a587200a7"
+    },
+    "previous_receipt": {
+      "bytes": 6254,
+      "file": "/workspace/scratch/83b9237bce6f/ci-pending-work/verification/pr76-promoted-catalog-byte-verification.json",
+      "sha256": "c1eacb1c84bf7b6325e4fcb0a522edba9fd7749153f3624e76bb88c5c3d061f0"
+    },
+    "route_log": {
+      "bytes": 33680,
+      "file": "/workspace/scratch/83b9237bce6f/ci-audit-work/verification/route.log",
+      "sha256": "c191343587f713d2ec463aeeccb1c5cf2bc9f3e6acd638f964724bc8b352f090"
+    },
+    "run": {
+      "bytes": 17549,
+      "file": "/workspace/scratch/83b9237bce6f/ci-audit-work/verification/run-48525334018-attempt1.json",
+      "sha256": "dafaa175a06ee66502cad096b9ad9e0b108c5527a02aaf378bfab3187350e7f1"
+    },
+    "tested_commit": {
+      "bytes": 3090,
+      "file": "/workspace/scratch/83b9237bce6f/ci-audit-work/verification/fixed-tested-commit.json",
+      "sha256": "a1ba798c8c16ebeae710313d42e4025646aeb49b2f2fd66997340b0bde739187"
+    },
+    "zip": {
+      "bytes": 119046274,
+      "file": "/workspace/scratch/83b9237bce6f/ci-audit-work/verification/artifacts-48525334018-attempt1/verified-public-catalog-02123a73f0dfe4151201430fadef893ad82c6302-48525334018-1.zip",
+      "sha256": "da957d14812b4ace8c9bdba1d3f7510e82178702a4cdec57e533a4862722f8b9"
+    }
+  },
+  "full_gate": {
+    "all_12_jobs_succeeded": true,
+    "job_id": 149090105314,
+    "log_result": {
+      "full": true,
+      "passed": true,
+      "required_jobs": [
+        "assemble",
+        "browser",
+        "cold",
+        "db-cache",
+        "db-seed",
+        "json-cache",
+        "json-seed",
+        "quality",
+        "route",
+        "seed"
+      ],
+      "scope": "full",
+      "skipped_jobs": []
+    },
+    "no_full_source_steps_skipped": true
+  },
+  "head_sha": "92a6a100d497e88beb091fc882a23a2a2a56fad7",
+  "live_http_checked": false,
+  "normal_freshness_validation_date": "2026-12-10",
+  "pull_request": 78,
+  "record": {
+    "bundle": {
+      "bytes": 119044655,
+      "sha256": "2959046bb0678182f3e3f4ec9d01d7781b535a9f8eb058f2319b9bb8d3375f7d"
+    },
+    "catalog": {
+      "created": "2026-12-07",
+      "inventory": {
+        "bytes": 417562,
+        "sha256": "644efce359973dd005b671470d98c476eba0a3ff35fbcfea97916cfa0970a22d"
+      },
+      "manifest": {
+        "bytes": 2416,
+        "sha256": "4cdbb69030a6ba68eab9f33f15dbfca40f618c386eb59b8707a76c71cb5e4f63"
+      },
+      "snapshot": "18bcfffb78a3d3d00b2d54280aa9569bceb712dd251e4cf1b0214f03c392df66",
+      "version": "f7f875e940c47e04ed7e"
+    },
+    "headSha": "92a6a100d497e88beb091fc882a23a2a2a56fad7",
+    "producer": "8321a48bf10bdcbd0a621e1b94195e24e57812f1937e96ded2947bde93ca6d24",
+    "repository": "kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database",
+    "runAttempt": 1,
+    "runId": 48525334018,
+    "schema": 1,
+    "sourceLock": {
+      "bytes": 369,
+      "sha256": "e9d7a9dac4beb9cc205f965ef41238b0d4bc42e027c3ecd32839f81e607b10b3",
+      "value": {
+        "created": "2026-12-07",
+        "files": {
+          "JMdict_NG.gz": {
+            "bytes": 22745874,
+            "sha256": "18bcfffb78a3d3d00b2d54280aa9569bceb712dd251e4cf1b0214f03c392df66"
+          },
+          "JMdict_e_NG_examp.gz": {
+            "bytes": 13782081,
+            "sha256": "0c27a0f4e78d48dc5951664859caf95e7ed8ac51f764497b86305f94e0d89d20"
+          }
+        },
+        "kind": "source-pair",
+        "schema": 1
+      }
+    },
+    "testedCommit": "d4b5feaa93e53f566f00ca94f5f40570670ab9b2",
+    "testedTree": "02123a73f0dfe4151201430fadef893ad82c6302",
+    "workflow": ".github/workflows/data-build-performance.yml"
+  },
+  "repository": "kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database",
+  "restore": {
+    "bytes": 558236566,
+    "created": "2026-12-07",
+    "entries": 219427,
+    "files": 3041,
+    "snapshot": "18bcfffb78a3d3d00b2d54280aa9569bceb712dd251e4cf1b0214f03c392df66",
+    "version": "f7f875e940c47e04ed7e"
+  },
+  "run_attempt": 1,
+  "run_id": 48525334018,
+  "schema": 1,
+  "scope": "PR reusable catalog artifact; not a deployment",
+  "status": "PASS",
+  "tested_merge_commit": "d4b5feaa93e53f566f00ca94f5f40570670ab9b2",
+  "tested_tree": "02123a73f0dfe4151201430fadef893ad82c6302",
+  "trusted_previous_acceptance": {
+    "artifact_id": 16384014749,
+    "inventory": {
+      "bytes": 417581,
+      "sha256": "ca88adaed7eb9279a213bf9e8eda6753a1268e6346f933594a48316a587200a7"
+    },
+    "receipt": {
+      "bytes": 6254,
+      "sha256": "c1eacb1c84bf7b6325e4fcb0a522edba9fd7749153f3624e76bb88c5c3d061f0"
+    }
+  },
+  "unchanged_validator_files": {
+    "ci/catalog_transport.py": {
+      "bytes": 6508,
+      "sha256": "6aa552a0bbbc91c5ac422f9c66d2a1506d19243ef63701015f99cf7602550e35"
+    },
+    "ci/frozen-source-pair.json": {
+      "bytes": 369,
+      "sha256": "e9d7a9dac4beb9cc205f965ef41238b0d4bc42e027c3ecd32839f81e607b10b3"
+    },
+    "scripts/frozen_validation.py": {
+      "bytes": 3666,
+      "sha256": "46fe542f20d29f9c6b086a9dfc2cf6987de34bc7f7a557312cf5ee4a4b0b304b"
+    },
+    "scripts/public_catalog.py": {
+      "bytes": 19708,
+      "sha256": "c38502c78f1630b999abde8ad0853c7663799a550cf22ecda4eacfc2010075a9"
+    }
+  },
+  "verifier": {
+    "bytes": 22846,
+    "sha256": "d64c35688283b13cc671843cd7182de6c37076ffe9f4fcccf296754e3face813"
+  },
+  "zip_members": [
+    {
+      "bytes": 1347,
+      "crc_verified": true,
+      "name": "catalog-reuse.json",
+      "sha256": "2348a0cf0e42a6ab80ce70f8940101847ec2e7bf1c41daa0f87dc0e9533d0ff9"
+    },
+    {
+      "bytes": 119044655,
+      "crc_verified": true,
+      "name": "catalog.tar.zst",
+      "sha256": "2959046bb0678182f3e3f4ec9d01d7781b535a9f8eb058f2319b9bb8d3375f7d"
+    }
+  ]
+}

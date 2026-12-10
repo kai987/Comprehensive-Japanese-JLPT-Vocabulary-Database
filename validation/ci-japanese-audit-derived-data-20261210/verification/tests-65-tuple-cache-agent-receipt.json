@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "kind": "agent-observed-targeted-test-execution",
+  "status": "PASS",
+  "recorded_at_utc": "2026-12-10 10:13:00 UTC",
+  "execution_started_at_utc": null,
+  "execution_finished_at_utc": null,
+  "timing_note": "Exact execution timestamps were not separately captured. recorded_at_utc is this receipt's creation time, not the test run time.",
+  "working_directory": "/workspace/scratch/83b9237bce6f/vocab-ci-audit",
+  "command": "python -m unittest tests.test_japanese_catalog_audit tests.test_build_parallelism tests.test_frozen_artifacts -q",
+  "exit_code": 0,
+  "test_result": {
+    "tests_run": 65,
+    "result": "OK",
+    "unittest_reported_seconds": 5.655,
+    "exec_command_reported_wall_time_seconds": 5.8006639
+  },
+  "test_modules": [
+    {
+      "name": "tests.test_japanese_catalog_audit",
+      "tests": 31
+    },
+    {
+      "name": "tests.test_build_parallelism",
+      "tests": 21
+    },
+    {
+      "name": "tests.test_frozen_artifacts",
+      "tests": 13
+    }
+  ],
+  "source_identity": {
+    "path": "benchmarks/japanese_catalog_audit.py",
+    "bytes": 30354,
+    "sha256": "112c26bb0ef548e8c105e3937bb9d74b929fcf8bd247299b2a39d58b6f478720",
+    "revision_description": "Streaming per-entry audit, source English tuple cache with original normalized string reuse, 10 diagnostic phases and 9 counters."
+  },
+  "evidence": {
+    "provenance": "Observed assistant tools.exec_command return inside functions.exec.",
+    "exec_command_chunk_id": "5213e6",
+    "raw_output_log_saved": false,
+    "raw_output_log_path": null,
+    "raw_output_log_sha256": null,
+    "terminal_summary": "Ran 65 tests in 5.655s\n\nOK",
+    "note": "This JSON is an agent execution receipt, not a raw stdout/stderr log or its cryptographic digest. The original tool response reported exit_code 0 and the terminal summary above.",
+    "observed_warning": "zipfile UserWarning: Duplicate name: 'file.json' was printed during the test suite; final unittest result was OK."
+  },
+  "subsequent_lightweight_checks": {
+    "tuple_semantics": "PASS: full normalization/dedup set equality, immutable tuple, already-normalized original string identity reuse, unchanged input, and empty tuple.",
+    "git_diff_check": "PASS: git diff --check -- benchmarks/japanese_catalog_audit.py",
+    "note": "These checks were executed separately from the 65 tests; they are not counted as additional unit tests."
+  },
+  "no_rerun_for_receipt": true
+}

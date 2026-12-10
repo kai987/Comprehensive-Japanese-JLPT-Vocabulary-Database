@@ -1,0 +1,162 @@
+{
+  "schema": 1,
+  "kind": "independent-ci-pending-artifact-acceptance",
+  "status": "FAIL",
+  "requested_run": {
+    "id": 48525334018,
+    "attempt": 1,
+    "pr_head": "92a6a100d497e88beb091fc882a23a2a2a56fad7",
+    "tested_merge": "d4b5feaa93e53f566f00ca94f5f40570670ab9b2"
+  },
+  "verification_method": "Independent standard-library proof, ZIP, metadata, snapshot and original log inspection; no candidate validation imports or new builds.",
+  "unverified": [],
+  "identity": {
+    "run_id": 48525334018,
+    "attempt": 1,
+    "tested_commit": "d4b5feaa93e53f566f00ca94f5f40570670ab9b2",
+    "candidate_producer": "8321a48bf10bdcbd0a621e1b94195e24e57812f1937e96ded2947bde93ca6d24",
+    "runtime": {
+      "python": "3.12.16 (main, Oct 26 2026, 02:48:44) [GCC 15.2.0]",
+      "sqlite_source_id": "2024-08-13 09:16:08 c9c2ab54ba1f5f46360f1b4f35d849cd3f080e6fc2b6c60e91b16c63f69aalt1"
+    }
+  },
+  "db_seed_keys": {
+    "master": "ea5ad288c2aa3cfe81ddce1a2f7b2eafb6bd83b5ee73fb5d4cac8d6378ac1d05",
+    "examples": "4b5f28e899dd75e5d7b0a1651681efbed1782cbb147a3aa502c73cfc14852eff",
+    "chinese": "1624e2fa5999115b9db669f03fa6086031d2923a8dd4d4cde854385c8fdf223d"
+  },
+  "db_seed_inventory_matches_prior": true,
+  "json_snapshot": {
+    "schema": 2,
+    "parent": {
+      "kind": "db-seed-pending",
+      "sha256": "64f6cfd95810f409be0cd07b224dae6f8dcade99a351aa7153c8cf2af89f8b0c"
+    },
+    "key": "f867f4b4c8e5571b778c1b761a10d907d09b55d221134d6cf93d10d3ae647b40",
+    "file_count": 2649,
+    "payload_file_count": 2648,
+    "payload_bytes": 400644709,
+    "total_bytes": 400957089,
+    "core_manifest": {
+      "bytes": 312380,
+      "sha256": "7ba2df4e070735f7a91e09896099bf6a6a7aa09da13c4487036432c7f6fc4500"
+    },
+    "inventory_canonical_sha256": "4350e29c77780cb1c84cf1271c5bb8332111fc6975905b14d07c32853c31b992",
+    "core_payload_canonical_sha256": "e734c1300b3cf290e2a235033ae1a03b69b28036e7482cebd4873056cb64f1f9",
+    "payloads_match_trusted_full_proof": true,
+    "actual_downloaded_snapshot_bytes_rehashed": false,
+    "scope": "Descriptor, complete byte/SHA inventory and code/layer identity verified independently; large current-run snapshot body not downloaded by this verifier."
+  },
+  "pending_json_acceptance": {
+    "stage_schema": 3,
+    "snapshot_schema": 2,
+    "raw_kind": "json-seed-pending",
+    "raw_comparison_authority": null,
+    "assembled_comparison_authority": true,
+    "db_pending_raw_sha256": "64f6cfd95810f409be0cd07b224dae6f8dcade99a351aa7153c8cf2af89f8b0c",
+    "json_pending_raw_sha256": "5b217912f1bba3d32eb707c47c442871e3800d2256212af44a7fd2b01e6751a6",
+    "snapshot_raw_sha256": "3af54e5a625e6e3efef9f77fb10d60564ae2c9f2a170f21c3a7028d6adb3237f",
+    "formal_reference_raw_sha256": "ffa2d001f9c12384f32302d94330d3c97e4563ddb4c7f9403af02f628b86f38c",
+    "complete_evidence_sha256": "dfca6e8ae40fb0e2c98f6d50a9981c08d0db94e54e89a7c6042242df91f35882",
+    "pending_context_excludes_baseline_producer": true,
+    "pending_record_excludes_formal_reference": true,
+    "complete_raw_pending_proof_equals_cold_candidate_and_prior": true,
+    "scope": "Original raw pending bytes remain null; only the assembled in-memory summary marks true. Complete proof, all other metrics, actual consumer log events and exact parent SHA links are independently checked."
+  },
+  "cache_recovery": {
+    "matrix": {
+      "baseline": {
+        "database": {
+          "master": false,
+          "examples": false,
+          "chinese": false
+        },
+        "json": null
+      },
+      "candidate": {
+        "database": {
+          "master": false,
+          "examples": false,
+          "chinese": false
+        },
+        "json": false
+      },
+      "db-seed": {
+        "database": {
+          "master": false,
+          "examples": false,
+          "chinese": false
+        },
+        "json": false
+      },
+      "db-warm": {
+        "database": {
+          "master": true,
+          "examples": true,
+          "chinese": true
+        },
+        "json": false
+      },
+      "db-partial": {
+        "database": {
+          "master": true,
+          "examples": false,
+          "chinese": true
+        },
+        "json": false
+      },
+      "json-seed": {
+        "database": {
+          "master": true,
+          "examples": true,
+          "chinese": true
+        },
+        "json": false
+      },
+      "json-warm": {
+        "database": {
+          "master": true,
+          "examples": true,
+          "chinese": true
+        },
+        "json": true
+      },
+      "json-missing": {
+        "database": {
+          "master": true,
+          "examples": true,
+          "chinese": true
+        },
+        "json": false
+      },
+      "json-corrupt": {
+        "database": {
+          "master": true,
+          "examples": true,
+          "chinese": true
+        },
+        "json": false
+      }
+    },
+    "db_partial_recoveries": 1,
+    "json_missing_recoveries": 1,
+    "json_corrupt_recoveries": 1,
+    "total_recoveries": 3,
+    "json_warm_hits": 1,
+    "json_initial_seeds": 1,
+    "candidate_proofs_exact_after_all_recoveries": true
+  },
+  "error": "KeyError: 'evidence'",
+  "checks": 240540,
+  "sections_passed": [
+    "Eight original stage SHA bindings, pending DB/JSON parents, strict reference join and all execution contexts",
+    "Nine unchanged complete deterministic proofs: one original baseline and eight exact candidate audits",
+    "Actual JSON descriptor: complete payload inventory, canonical metadata and source/code/layer identity",
+    "Exact DB/JSON reuse matrix, sole warm hit and three complete recovery proofs"
+  ],
+  "verifier": {
+    "path": "/workspace/scratch/83b9237bce6f/ci-audit-work/verification/verify_pending_artifacts.py",
+    "bytes": 91681,
+    "sha256": "e3cde969e4d0fcd354b3aa1f97f9db7b6c110bd1232ab6b3aa0dd6a91f6d989a"
+  }
+}

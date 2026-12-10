@@ -1,0 +1,50 @@
+{
+  "status": "PASS",
+  "scope": "local validation of final implementation and strengthened isolated test",
+  "tree": "02123a73f0dfe4151201430fadef893ad82c6302",
+  "head": "92a6a100d497e88beb091fc882a23a2a2a56fad7",
+  "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+  "full_suite": {
+    "command": "VOCAB_JA_SOURCE_DIR=/workspace/scratch/83b9237bce6f/ci-opt-work/sources/japanese python -m unittest discover -s tests -v",
+    "tests": 494,
+    "skips": 0,
+    "seconds": 61.41,
+    "exit_code": 0,
+    "log": {
+      "path": "/workspace/scratch/83b9237bce6f/ci-audit-work/verification/fixed-full-tests.log",
+      "bytes": 95889,
+      "sha256": "889103a6d71bd153f49afedc005273e84ca741e46ebb552744ab3b5294341da8"
+    },
+    "boundary": "Production implementation identical to final tree; while this suite was running the isolated subprocess test fixture was strengthened to reproduce the old import error directly. The complete changed-file suites below were rerun afterward; hosted CI will run both final-tree suites."
+  },
+  "final_targeted": {
+    "command": "python -m unittest tests.test_japanese_catalog_audit tests.test_build_parallelism tests.test_frozen_artifacts -v",
+    "tests": 66,
+    "skips": 0,
+    "seconds": 4.541,
+    "exit_code": 0,
+    "log": {
+      "path": "/workspace/scratch/83b9237bce6f/ci-audit-work/verification/fixed-targeted-tests.log",
+      "bytes": 23372,
+      "sha256": "b6c60760ba76ac3d8487d46a711ef405da924b142629829c08575060414d4f7e"
+    }
+  },
+  "independent_import_review": {
+    "path": "/workspace/scratch/83b9237bce6f/ci-audit-work/verification/profile-import-fix-review.json",
+    "bytes": 3579,
+    "sha256": "78c58fc38b0a546d6dc6f35e23d848a16b6d3e1b9492ac8f9330b58f2ceb9ac9"
+  },
+  "tree_manifest": {
+    "path": "/workspace/scratch/83b9237bce6f/ci-audit-work/fixed-tree-manifest.json",
+    "bytes": 696,
+    "sha256": "ed8bd7ea5adda6b485cde649bc185658df9bd84fa82c9d0638bf9cc683f2ac93"
+  },
+  "static_checks": {
+    "git_diff_check": "PASS",
+    "ruff_F821_F822_F823_changed_import_files": "PASS"
+  },
+  "not_claimed": [
+    "Final-tree hosted CI success before completion",
+    "Rerun of original 12 performance samples after the import-only fix"
+  ]
+}

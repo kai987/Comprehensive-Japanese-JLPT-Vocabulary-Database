@@ -1,0 +1,730 @@
+{
+  "total_count": 11,
+  "jobs": [
+    {
+      "id": 149069480226,
+      "run_id": 48522753335,
+      "workflow_name": "Production dictionary build equivalence",
+      "head_branch": "ci/japanese-audit-derived-data-20261210",
+      "run_url": "https://api.github.com/repos/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/48522753335",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOWJnQcM8AAAAitTvBIg",
+      "head_sha": "c5743acbe8859b3bbb9ca5029f6b19880aa1c52b",
+      "url": "https://api.github.com/repos/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/jobs/149069480226",
+      "html_url": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/48522753335/job/149069480226",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-10T10:13:35Z",
+      "started_at": "2026-12-10T10:13:37Z",
+      "completed_at": "2026-12-10T10:13:45Z",
+      "name": "route",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-10T10:13:38Z",
+          "completed_at": "2026-12-10T10:13:38Z"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-10T10:13:38Z",
+          "completed_at": "2026-12-10T10:13:41Z"
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-10T10:13:41Z",
+          "completed_at": "2026-12-10T10:13:41Z"
+        },
+        {
+          "name": "Classify the complete change set",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-10T10:13:41Z",
+          "completed_at": "2026-12-10T10:13:41Z"
+        },
+        {
+          "name": "Bind the actual tested tree and producer",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-10T10:13:41Z",
+          "completed_at": "2026-12-10T10:13:42Z"
+        },
+        {
+          "name": "Restore a complete verified catalog for UI-only changes",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 6,
+          "started_at": "2026-12-10T10:13:42Z",
+          "completed_at": "2026-12-10T10:13:42Z"
+        },
+        {
+          "name": "Choose the complete or UI verification route",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-10T10:13:42Z",
+          "completed_at": "2026-12-10T10:13:42Z"
+        },
+        {
+          "name": "Pack the verified UI test input",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 8,
+          "started_at": "2026-12-10T10:13:42Z",
+          "completed_at": "2026-12-10T10:13:42Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 9,
+          "started_at": "2026-12-10T10:13:42Z",
+          "completed_at": "2026-12-10T10:13:42Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-12-10T10:13:42Z",
+          "completed_at": "2026-12-10T10:13:43Z"
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19,
+          "started_at": "2026-12-10T10:13:43Z",
+          "completed_at": "2026-12-10T10:13:43Z"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 20,
+          "started_at": "2026-12-10T10:13:43Z",
+          "completed_at": "2026-12-10T10:13:43Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 21,
+          "started_at": "2026-12-10T10:13:43Z",
+          "completed_at": "2026-12-10T10:13:43Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/check-runs/149069480226",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000025329,
+      "runner_name": "GitHub Actions 1000025329",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 149069592480,
+      "run_id": 48522753335,
+      "workflow_name": "Production dictionary build equivalence",
+      "head_branch": "ci/japanese-audit-derived-data-20261210",
+      "run_url": "https://api.github.com/repos/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/48522753335",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOWJnQcM8AAAAitT13oA",
+      "head_sha": "c5743acbe8859b3bbb9ca5029f6b19880aa1c52b",
+      "url": "https://api.github.com/repos/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/jobs/149069592480",
+      "html_url": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/48522753335/job/149069592480",
+      "status": "completed",
+      "conclusion": "failure",
+      "created_at": "2026-12-10T10:13:46Z",
+      "started_at": "2026-12-10T10:13:47Z",
+      "completed_at": "2026-12-10T10:18:08Z",
+      "name": "cold",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-10T10:13:48Z",
+          "completed_at": "2026-12-10T10:13:51Z"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-10T10:13:51Z",
+          "completed_at": "2026-12-10T10:13:55Z"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-10T10:13:55Z",
+          "completed_at": "2026-12-10T10:13:56Z"
+        },
+        {
+          "name": "Run ./.github/actions/verified-build-inputs",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-10T10:13:56Z",
+          "completed_at": "2026-12-10T10:14:10Z"
+        },
+        {
+          "name": "Compare the cold builds sequentially on the same runner",
+          "status": "completed",
+          "conclusion": "failure",
+          "number": 5,
+          "started_at": "2026-12-10T10:14:10Z",
+          "completed_at": "2026-12-10T10:18:06Z"
+        },
+        {
+          "name": "Bind the independently audited cold pair",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 6,
+          "started_at": "2026-12-10T10:18:06Z",
+          "completed_at": "2026-12-10T10:18:06Z"
+        },
+        {
+          "name": "Pack the verified candidate for quality and browser checks",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 7,
+          "started_at": "2026-12-10T10:18:06Z",
+          "completed_at": "2026-12-10T10:18:06Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 8,
+          "started_at": "2026-12-10T10:18:06Z",
+          "completed_at": "2026-12-10T10:18:06Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 9,
+          "started_at": "2026-12-10T10:18:06Z",
+          "completed_at": "2026-12-10T10:18:06Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-12-10T10:18:06Z",
+          "completed_at": "2026-12-10T10:18:06Z"
+        },
+        {
+          "name": "Post Run ./.github/actions/verified-build-inputs",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18,
+          "started_at": "2026-12-10T10:18:06Z",
+          "completed_at": "2026-12-10T10:18:06Z"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19,
+          "started_at": "2026-12-10T10:18:06Z",
+          "completed_at": "2026-12-10T10:18:07Z"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 20,
+          "started_at": "2026-12-10T10:18:07Z",
+          "completed_at": "2026-12-10T10:18:07Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 21,
+          "started_at": "2026-12-10T10:18:07Z",
+          "completed_at": "2026-12-10T10:18:07Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/check-runs/149069592480",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000025331,
+      "runner_name": "GitHub Actions 1000025331",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 149069592518,
+      "run_id": 48522753335,
+      "workflow_name": "Production dictionary build equivalence",
+      "head_branch": "ci/japanese-audit-derived-data-20261210",
+      "run_url": "https://api.github.com/repos/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/48522753335",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOWJnQcM8AAAAitT13xg",
+      "head_sha": "c5743acbe8859b3bbb9ca5029f6b19880aa1c52b",
+      "url": "https://api.github.com/repos/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/jobs/149069592518",
+      "html_url": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/48522753335/job/149069592518",
+      "status": "completed",
+      "conclusion": "failure",
+      "created_at": "2026-12-10T10:13:46Z",
+      "started_at": "2026-12-10T10:13:48Z",
+      "completed_at": "2026-12-10T10:18:33Z",
+      "name": "db-seed",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-10T10:13:49Z",
+          "completed_at": "2026-12-10T10:13:50Z"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-10T10:13:50Z",
+          "completed_at": "2026-12-10T10:13:52Z"
+        },
+        {
+          "name": "Run ./.github/actions/verified-build-inputs",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-10T10:13:52Z",
+          "completed_at": "2026-12-10T10:14:06Z"
+        },
+        {
+          "name": "Build the isolated database seed pending cold-candidate comparison",
+          "status": "completed",
+          "conclusion": "failure",
+          "number": 4,
+          "started_at": "2026-12-10T10:14:06Z",
+          "completed_at": "2026-12-10T10:18:28Z"
+        },
+        {
+          "name": "Bind the pending database seed and snapshot inventory",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 5,
+          "started_at": "2026-12-10T10:18:28Z",
+          "completed_at": "2026-12-10T10:18:28Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 6,
+          "started_at": "2026-12-10T10:18:28Z",
+          "completed_at": "2026-12-10T10:18:28Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 7,
+          "started_at": "2026-12-10T10:18:28Z",
+          "completed_at": "2026-12-10T10:18:28Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-10T10:18:28Z",
+          "completed_at": "2026-12-10T10:18:30Z"
+        },
+        {
+          "name": "Post Run ./.github/actions/verified-build-inputs",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-12-10T10:18:30Z",
+          "completed_at": "2026-12-10T10:18:30Z"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16,
+          "started_at": "2026-12-10T10:18:30Z",
+          "completed_at": "2026-12-10T10:18:30Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17,
+          "started_at": "2026-12-10T10:18:30Z",
+          "completed_at": "2026-12-10T10:18:30Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/check-runs/149069592518",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000025332,
+      "runner_name": "GitHub Actions 1000025332",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 149072275585,
+      "run_id": 48522753335,
+      "workflow_name": "Production dictionary build equivalence",
+      "head_branch": "ci/japanese-audit-derived-data-20261210",
+      "run_url": "https://api.github.com/repos/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/48522753335",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOWJnQcM8AAAAitWZogQ",
+      "head_sha": "c5743acbe8859b3bbb9ca5029f6b19880aa1c52b",
+      "url": "https://api.github.com/repos/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/jobs/149072275585",
+      "html_url": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/48522753335/job/149072275585",
+      "status": "completed",
+      "conclusion": "skipped",
+      "created_at": "2026-12-10T10:18:09Z",
+      "started_at": "2026-12-10T10:18:09Z",
+      "completed_at": "2026-12-10T10:18:08Z",
+      "name": "browser",
+      "steps": [],
+      "check_run_url": "https://api.github.com/repos/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/check-runs/149072275585",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": null,
+      "runner_name": null,
+      "runner_group_id": null,
+      "runner_group_name": null
+    },
+    {
+      "id": 149072276432,
+      "run_id": 48522753335,
+      "workflow_name": "Production dictionary build equivalence",
+      "head_branch": "ci/japanese-audit-derived-data-20261210",
+      "run_url": "https://api.github.com/repos/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/48522753335",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOWJnQcM8AAAAitWZr0A",
+      "head_sha": "c5743acbe8859b3bbb9ca5029f6b19880aa1c52b",
+      "url": "https://api.github.com/repos/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/jobs/149072276432",
+      "html_url": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/48522753335/job/149072276432",
+      "status": "completed",
+      "conclusion": "skipped",
+      "created_at": "2026-12-10T10:18:09Z",
+      "started_at": "2026-12-10T10:18:09Z",
+      "completed_at": "2026-12-10T10:18:08Z",
+      "name": "quality",
+      "steps": [],
+      "check_run_url": "https://api.github.com/repos/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/check-runs/149072276432",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": null,
+      "runner_name": null,
+      "runner_group_id": null,
+      "runner_group_name": null
+    },
+    {
+      "id": 149072531608,
+      "run_id": 48522753335,
+      "workflow_name": "Production dictionary build equivalence",
+      "head_branch": "ci/japanese-audit-derived-data-20261210",
+      "run_url": "https://api.github.com/repos/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/48522753335",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOWJnQcM8AAAAitWpQmA",
+      "head_sha": "c5743acbe8859b3bbb9ca5029f6b19880aa1c52b",
+      "url": "https://api.github.com/repos/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/jobs/149072531608",
+      "html_url": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/48522753335/job/149072531608",
+      "status": "completed",
+      "conclusion": "failure",
+      "created_at": "2026-12-10T10:18:34Z",
+      "started_at": "2026-12-10T10:18:35Z",
+      "completed_at": "2026-12-10T10:18:41Z",
+      "name": "full-source",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-10T10:18:36Z",
+          "completed_at": "2026-12-10T10:18:37Z"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-10T10:18:37Z",
+          "completed_at": "2026-12-10T10:18:39Z"
+        },
+        {
+          "name": "Enforce every selected verification result",
+          "status": "completed",
+          "conclusion": "failure",
+          "number": 3,
+          "started_at": "2026-12-10T10:18:39Z",
+          "completed_at": "2026-12-10T10:18:39Z"
+        },
+        {
+          "name": "Run actions/download-artifact@v4",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 4,
+          "started_at": "2026-12-10T10:18:39Z",
+          "completed_at": "2026-12-10T10:18:39Z"
+        },
+        {
+          "name": "Run actions/download-artifact@v4",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 5,
+          "started_at": "2026-12-10T10:18:39Z",
+          "completed_at": "2026-12-10T10:18:39Z"
+        },
+        {
+          "name": "Run actions/download-artifact@v4",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 6,
+          "started_at": "2026-12-10T10:18:39Z",
+          "completed_at": "2026-12-10T10:18:39Z"
+        },
+        {
+          "name": "Run actions/download-artifact@v4",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 7,
+          "started_at": "2026-12-10T10:18:39Z",
+          "completed_at": "2026-12-10T10:18:39Z"
+        },
+        {
+          "name": "Run actions/download-artifact@v4",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 8,
+          "started_at": "2026-12-10T10:18:39Z",
+          "completed_at": "2026-12-10T10:18:39Z"
+        },
+        {
+          "name": "Run actions/download-artifact@v4",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 9,
+          "started_at": "2026-12-10T10:18:39Z",
+          "completed_at": "2026-12-10T10:18:39Z"
+        },
+        {
+          "name": "Restore the fully accepted candidate",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 10,
+          "started_at": "2026-12-10T10:18:39Z",
+          "completed_at": "2026-12-10T10:18:39Z"
+        },
+        {
+          "name": "Prepare a publication-eligible catalog only after every full gate",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 11,
+          "started_at": "2026-12-10T10:18:39Z",
+          "completed_at": "2026-12-10T10:18:39Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 12,
+          "started_at": "2026-12-10T10:18:39Z",
+          "completed_at": "2026-12-10T10:18:39Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-12-10T10:18:39Z",
+          "completed_at": "2026-12-10T10:18:39Z"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 26,
+          "started_at": "2026-12-10T10:18:39Z",
+          "completed_at": "2026-12-10T10:18:39Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 27,
+          "started_at": "2026-12-10T10:18:39Z",
+          "completed_at": "2026-12-10T10:18:39Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/check-runs/149072531608",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000025334,
+      "runner_name": "GitHub Actions 1000025334",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 149072532036,
+      "run_id": 48522753335,
+      "workflow_name": "Production dictionary build equivalence",
+      "head_branch": "ci/japanese-audit-derived-data-20261210",
+      "run_url": "https://api.github.com/repos/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/48522753335",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOWJnQcM8AAAAitWpSRA",
+      "head_sha": "c5743acbe8859b3bbb9ca5029f6b19880aa1c52b",
+      "url": "https://api.github.com/repos/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/jobs/149072532036",
+      "html_url": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/48522753335/job/149072532036",
+      "status": "completed",
+      "conclusion": "skipped",
+      "created_at": "2026-12-10T10:18:34Z",
+      "started_at": "2026-12-10T10:18:34Z",
+      "completed_at": "2026-12-10T10:18:33Z",
+      "name": "json-cache",
+      "steps": [],
+      "check_run_url": "https://api.github.com/repos/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/check-runs/149072532036",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": null,
+      "runner_name": null,
+      "runner_group_id": null,
+      "runner_group_name": null
+    },
+    {
+      "id": 149072532400,
+      "run_id": 48522753335,
+      "workflow_name": "Production dictionary build equivalence",
+      "head_branch": "ci/japanese-audit-derived-data-20261210",
+      "run_url": "https://api.github.com/repos/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/48522753335",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOWJnQcM8AAAAitWpTsA",
+      "head_sha": "c5743acbe8859b3bbb9ca5029f6b19880aa1c52b",
+      "url": "https://api.github.com/repos/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/jobs/149072532400",
+      "html_url": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/48522753335/job/149072532400",
+      "status": "completed",
+      "conclusion": "skipped",
+      "created_at": "2026-12-10T10:18:34Z",
+      "started_at": "2026-12-10T10:18:34Z",
+      "completed_at": "2026-12-10T10:18:33Z",
+      "name": "seed",
+      "steps": [],
+      "check_run_url": "https://api.github.com/repos/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/check-runs/149072532400",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": null,
+      "runner_name": null,
+      "runner_group_id": null,
+      "runner_group_name": null
+    },
+    {
+      "id": 149072532636,
+      "run_id": 48522753335,
+      "workflow_name": "Production dictionary build equivalence",
+      "head_branch": "ci/japanese-audit-derived-data-20261210",
+      "run_url": "https://api.github.com/repos/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/48522753335",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOWJnQcM8AAAAitWpUnA",
+      "head_sha": "c5743acbe8859b3bbb9ca5029f6b19880aa1c52b",
+      "url": "https://api.github.com/repos/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/jobs/149072532636",
+      "html_url": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/48522753335/job/149072532636",
+      "status": "completed",
+      "conclusion": "skipped",
+      "created_at": "2026-12-10T10:18:34Z",
+      "started_at": "2026-12-10T10:18:34Z",
+      "completed_at": "2026-12-10T10:18:33Z",
+      "name": "db-cache",
+      "steps": [],
+      "check_run_url": "https://api.github.com/repos/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/check-runs/149072532636",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": null,
+      "runner_name": null,
+      "runner_group_id": null,
+      "runner_group_name": null
+    },
+    {
+      "id": 149072532749,
+      "run_id": 48522753335,
+      "workflow_name": "Production dictionary build equivalence",
+      "head_branch": "ci/japanese-audit-derived-data-20261210",
+      "run_url": "https://api.github.com/repos/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/48522753335",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOWJnQcM8AAAAitWpVDQ",
+      "head_sha": "c5743acbe8859b3bbb9ca5029f6b19880aa1c52b",
+      "url": "https://api.github.com/repos/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/jobs/149072532749",
+      "html_url": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/48522753335/job/149072532749",
+      "status": "completed",
+      "conclusion": "skipped",
+      "created_at": "2026-12-10T10:18:34Z",
+      "started_at": "2026-12-10T10:18:34Z",
+      "completed_at": "2026-12-10T10:18:33Z",
+      "name": "json-seed",
+      "steps": [],
+      "check_run_url": "https://api.github.com/repos/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/check-runs/149072532749",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": null,
+      "runner_name": null,
+      "runner_group_id": null,
+      "runner_group_name": null
+    },
+    {
+      "id": 149072533514,
+      "run_id": 48522753335,
+      "workflow_name": "Production dictionary build equivalence",
+      "head_branch": "ci/japanese-audit-derived-data-20261210",
+      "run_url": "https://api.github.com/repos/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/48522753335",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOWJnQcM8AAAAitWpYCg",
+      "head_sha": "c5743acbe8859b3bbb9ca5029f6b19880aa1c52b",
+      "url": "https://api.github.com/repos/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/jobs/149072533514",
+      "html_url": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/48522753335/job/149072533514",
+      "status": "completed",
+      "conclusion": "skipped",
+      "created_at": "2026-12-10T10:18:34Z",
+      "started_at": "2026-12-10T10:18:34Z",
+      "completed_at": "2026-12-10T10:18:33Z",
+      "name": "assemble",
+      "steps": [],
+      "check_run_url": "https://api.github.com/repos/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/check-runs/149072533514",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": null,
+      "runner_name": null,
+      "runner_group_id": null,
+      "runner_group_name": null
+    }
+  ]
+}

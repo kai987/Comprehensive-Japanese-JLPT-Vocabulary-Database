@@ -1,0 +1,567 @@
+{
+  "schema": 1,
+  "kind": "independent-raw-metadata-and-diagnostic-timing-review",
+  "status": "PASS",
+  "report": {
+    "path": "/workspace/scratch/83b9237bce6f/ci-audit-work/verification/timing/hosted-timing-48525334018-attempt1.json",
+    "bytes": 241998,
+    "sha256": "7cb7b1b6a3ae2e0fe5dbd5217e4ce85600ec85903f99358f0ba5478fc0c5a439"
+  },
+  "workflow": {
+    "path": "/workspace/scratch/83b9237bce6f/vocab-ci-audit/.github/workflows/data-build-performance.yml",
+    "bytes": 37038,
+    "sha256": "93017516f5ff57a6f66f7942a2376bfd5c633b658bdd835f1061d34990a002dc"
+  },
+  "previous_workflow_same_bytes": true,
+  "counts": {
+    "jobs": 24,
+    "steps": 310,
+    "hardware_records": 14,
+    "scenario_records": 18,
+    "current_profiles": 8,
+    "old_profiles": 0,
+    "input_hashes": 33
+  },
+  "checks": {
+    "previous": {
+      "run_id": 48507556697,
+      "critical_path": [
+        "route",
+        "db-seed",
+        "json-seed",
+        "json-cache (json-recovery)",
+        "assemble",
+        "full-source"
+      ],
+      "elapsed_seconds": 936.0,
+      "critical_path_execution_seconds": 924.0,
+      "critical_path_wait_seconds": 12.0,
+      "jobs": {
+        "route": {
+          "wall": 8.0,
+          "wait": 2.0,
+          "dispatch": 1.0,
+          "queue": 1.0,
+          "blockers": [],
+          "step_seconds": 6.0,
+          "job_minus_recorded_steps_seconds": 2.0
+        },
+        "cold": {
+          "wall": 266.0,
+          "wait": 2.0,
+          "dispatch": 0,
+          "queue": 2.0,
+          "blockers": [
+            "route"
+          ],
+          "step_seconds": 263.0,
+          "job_minus_recorded_steps_seconds": 3.0
+        },
+        "db-seed": {
+          "wall": 276.0,
+          "wait": 2.0,
+          "dispatch": 0,
+          "queue": 2.0,
+          "blockers": [
+            "route"
+          ],
+          "step_seconds": 273.0,
+          "job_minus_recorded_steps_seconds": 3.0
+        },
+        "browser": {
+          "wall": 126.0,
+          "wait": 2.0,
+          "dispatch": 0,
+          "queue": 2.0,
+          "blockers": [
+            "cold"
+          ],
+          "step_seconds": 122.0,
+          "job_minus_recorded_steps_seconds": 4.0
+        },
+        "quality": {
+          "wall": 65.0,
+          "wait": 2.0,
+          "dispatch": 0,
+          "queue": 2.0,
+          "blockers": [
+            "cold"
+          ],
+          "step_seconds": 62.0,
+          "job_minus_recorded_steps_seconds": 3.0
+        },
+        "json-seed": {
+          "wall": 183.0,
+          "wait": 2.0,
+          "dispatch": 0,
+          "queue": 2.0,
+          "blockers": [
+            "db-seed"
+          ],
+          "step_seconds": 180.0,
+          "job_minus_recorded_steps_seconds": 3.0
+        },
+        "seed": {
+          "wall": 11.0,
+          "wait": 2.0,
+          "dispatch": 0,
+          "queue": 2.0,
+          "blockers": [
+            "db-seed"
+          ],
+          "step_seconds": 8.0,
+          "job_minus_recorded_steps_seconds": 3.0
+        },
+        "db-cache": {
+          "wall": 363.0,
+          "wait": 3.0,
+          "dispatch": 0,
+          "queue": 3.0,
+          "blockers": [
+            "seed"
+          ],
+          "step_seconds": 360.0,
+          "job_minus_recorded_steps_seconds": 3.0
+        },
+        "json-cache (json-warm)": {
+          "wall": 206.0,
+          "wait": 2.0,
+          "dispatch": 0,
+          "queue": 2.0,
+          "blockers": [
+            "json-seed"
+          ],
+          "step_seconds": 202.0,
+          "job_minus_recorded_steps_seconds": 4.0
+        },
+        "json-cache (json-recovery)": {
+          "wall": 422.0,
+          "wait": 2.0,
+          "dispatch": 0,
+          "queue": 2.0,
+          "blockers": [
+            "json-seed"
+          ],
+          "step_seconds": 418.0,
+          "job_minus_recorded_steps_seconds": 4.0
+        },
+        "assemble": {
+          "wall": 16.0,
+          "wait": 2.0,
+          "dispatch": 0,
+          "queue": 2.0,
+          "blockers": [
+            "json-cache (json-recovery)"
+          ],
+          "step_seconds": 13.0,
+          "job_minus_recorded_steps_seconds": 3.0
+        },
+        "full-source": {
+          "wall": 19.0,
+          "wait": 2.0,
+          "dispatch": 0,
+          "queue": 2.0,
+          "blockers": [
+            "assemble"
+          ],
+          "step_seconds": 16.0,
+          "job_minus_recorded_steps_seconds": 3.0
+        }
+      }
+    },
+    "current": {
+      "run_id": 48525334018,
+      "critical_path": [
+        "route",
+        "db-seed",
+        "json-seed",
+        "json-cache (json-recovery)",
+        "assemble",
+        "full-source"
+      ],
+      "elapsed_seconds": 1170.0,
+      "critical_path_execution_seconds": 951.0,
+      "critical_path_wait_seconds": 219.0,
+      "jobs": {
+        "route": {
+          "wall": 15.0,
+          "wait": 3.0,
+          "dispatch": 1.0,
+          "queue": 2.0,
+          "blockers": [],
+          "step_seconds": 11.0,
+          "job_minus_recorded_steps_seconds": 4.0
+        },
+        "cold": {
+          "wall": 285.0,
+          "wait": 2.0,
+          "dispatch": 0,
+          "queue": 2.0,
+          "blockers": [
+            "route"
+          ],
+          "step_seconds": 282.0,
+          "job_minus_recorded_steps_seconds": 3.0
+        },
+        "db-seed": {
+          "wall": 234.0,
+          "wait": 2.0,
+          "dispatch": 0,
+          "queue": 2.0,
+          "blockers": [
+            "route"
+          ],
+          "step_seconds": 232.0,
+          "job_minus_recorded_steps_seconds": 2.0
+        },
+        "json-seed": {
+          "wall": 221.0,
+          "wait": 169.0,
+          "dispatch": 1.0,
+          "queue": 168.0,
+          "blockers": [
+            "db-seed"
+          ],
+          "step_seconds": 217.0,
+          "job_minus_recorded_steps_seconds": 4.0
+        },
+        "browser": {
+          "wall": 122.0,
+          "wait": 222.0,
+          "dispatch": 0,
+          "queue": 222.0,
+          "blockers": [
+            "cold"
+          ],
+          "step_seconds": 118.0,
+          "job_minus_recorded_steps_seconds": 4.0
+        },
+        "seed": {
+          "wall": 13.0,
+          "wait": 207.0,
+          "dispatch": 0,
+          "queue": 207.0,
+          "blockers": [
+            "cold"
+          ],
+          "step_seconds": 11.0,
+          "job_minus_recorded_steps_seconds": 2.0
+        },
+        "quality": {
+          "wall": 89.0,
+          "wait": 183.0,
+          "dispatch": 0,
+          "queue": 183.0,
+          "blockers": [
+            "cold"
+          ],
+          "step_seconds": 85.0,
+          "job_minus_recorded_steps_seconds": 4.0
+        },
+        "db-cache": {
+          "wall": 349.0,
+          "wait": 125.0,
+          "dispatch": 0,
+          "queue": 125.0,
+          "blockers": [
+            "seed"
+          ],
+          "step_seconds": 346.0,
+          "job_minus_recorded_steps_seconds": 3.0
+        },
+        "json-cache (json-warm)": {
+          "wall": 202.0,
+          "wait": 108.0,
+          "dispatch": 1.0,
+          "queue": 107.0,
+          "blockers": [
+            "json-seed"
+          ],
+          "step_seconds": 200.0,
+          "job_minus_recorded_steps_seconds": 2.0
+        },
+        "json-cache (json-recovery)": {
+          "wall": 441.0,
+          "wait": 40.0,
+          "dispatch": 1.0,
+          "queue": 39.0,
+          "blockers": [
+            "json-seed"
+          ],
+          "step_seconds": 438.0,
+          "job_minus_recorded_steps_seconds": 3.0
+        },
+        "assemble": {
+          "wall": 21.0,
+          "wait": 3.0,
+          "dispatch": 0,
+          "queue": 3.0,
+          "blockers": [
+            "json-cache (json-recovery)"
+          ],
+          "step_seconds": 18.0,
+          "job_minus_recorded_steps_seconds": 3.0
+        },
+        "full-source": {
+          "wall": 19.0,
+          "wait": 2.0,
+          "dispatch": 0,
+          "queue": 2.0,
+          "blockers": [
+            "assemble"
+          ],
+          "step_seconds": 17.0,
+          "job_minus_recorded_steps_seconds": 2.0
+        }
+      }
+    }
+  },
+  "current_profile_counters": {
+    "core_entries": 219427,
+    "core_files_read": 1024,
+    "core_senses": 680123,
+    "japanese_buckets": 256,
+    "source_english_computations": 121984,
+    "source_pos_computations": 150123,
+    "source_records": 150123,
+    "target_english_computations": 340403,
+    "target_projection_computations": 43997
+  },
+  "profile_phase_count": 10,
+  "all_18_evidence_digests_recomputed": true,
+  "old_new_evidence_digests_equal_all_9_cases": true,
+  "source_runtime_and_producer_equal_between_runs": true,
+  "workflow_head_current": "92a6a100d497e88beb091fc882a23a2a2a56fad7",
+  "tested_merge_current": "d4b5feaa93e53f566f00ca94f5f40570670ab9b2",
+  "current_critical_execution_increase_seconds": 27,
+  "current_critical_wait_increase_seconds": 207,
+  "current_elapsed_increase_seconds": 234,
+  "critical_build_steps": {
+    "previous": {
+      "db-seed": {
+        "number": 4,
+        "name": "Build the isolated database seed pending cold-candidate comparison",
+        "conclusion": "success",
+        "started_at": "2026-12-10T08:45:28Z",
+        "completed_at": "2026-12-10T08:49:29Z",
+        "wall_seconds": 241
+      },
+      "json-seed": {
+        "number": 6,
+        "name": "Build and seal the pending JSON cache snapshot",
+        "conclusion": "success",
+        "started_at": "2026-12-10T08:50:04Z",
+        "completed_at": "2026-12-10T08:52:37Z",
+        "wall_seconds": 153
+      },
+      "json-cache (json-recovery)": {
+        "number": 8,
+        "name": "Verify the private JSON cache branch",
+        "conclusion": "success",
+        "started_at": "2026-12-10T08:53:23Z",
+        "completed_at": "2026-12-10T08:59:46Z",
+        "wall_seconds": 383
+      }
+    },
+    "current": {
+      "db-seed": {
+        "number": 4,
+        "name": "Build the isolated database seed pending cold-candidate comparison",
+        "conclusion": "success",
+        "started_at": "2026-12-10T10:29:00Z",
+        "completed_at": "2026-12-10T10:32:26Z",
+        "wall_seconds": 206
+      },
+      "json-seed": {
+        "number": 6,
+        "name": "Build and seal the pending JSON cache snapshot",
+        "conclusion": "success",
+        "started_at": "2026-12-10T10:35:56Z",
+        "completed_at": "2026-12-10T10:38:54Z",
+        "wall_seconds": 178
+      },
+      "json-cache (json-recovery)": {
+        "number": 8,
+        "name": "Verify the private JSON cache branch",
+        "conclusion": "success",
+        "started_at": "2026-12-10T10:40:11Z",
+        "completed_at": "2026-12-10T10:47:03Z",
+        "wall_seconds": 412
+      }
+    }
+  },
+  "input_references": [
+    {
+      "path": "/workspace/scratch/83b9237bce6f/ci-pending-work/verification/artifacts-48507556697-attempt1/ci-cold-diagnostics-48507556697-1/hardware.txt",
+      "bytes": 3362,
+      "sha256": "0535bb1480e83c69fe356e41634e13a277dab7414cf5d563975b02388982cb37"
+    },
+    {
+      "path": "/workspace/scratch/83b9237bce6f/ci-pending-work/verification/artifacts-48507556697-attempt1/ci-db-seed-diagnostics-48507556697-1/hardware.txt",
+      "bytes": 3394,
+      "sha256": "b270d120b00462a1c884f76ee0253a1031c37b8aad0d38517908766f4cb1c771"
+    },
+    {
+      "path": "/workspace/scratch/83b9237bce6f/ci-pending-work/verification/artifacts-48507556697-attempt1/ci-quality-diagnostics-48507556697-1/quality-inputs/hardware.txt",
+      "bytes": 3374,
+      "sha256": "f468ff863890a6077de6f4d1e3cb7740fca9d34ef837dd496aea9a0ca9879510"
+    },
+    {
+      "path": "/workspace/scratch/83b9237bce6f/ci-pending-work/verification/artifacts-48507556697-attempt1/ci-db-cache-diagnostics-48507556697-1/hardware.txt",
+      "bytes": 3427,
+      "sha256": "3d9601a374bc3faf0c92865c7dfdd07f45e654ae6742304cea818ce3e5a7bdb4"
+    },
+    {
+      "path": "/workspace/scratch/83b9237bce6f/ci-pending-work/verification/artifacts-48507556697-attempt1/ci-json-seed-diagnostics-48507556697-1/hardware.txt",
+      "bytes": 3459,
+      "sha256": "503c0ffeef2aad87ded71643817c8664c284dbb6d8bbe07fc2e454f7b2d3f173"
+    },
+    {
+      "path": "/workspace/scratch/83b9237bce6f/ci-pending-work/verification/artifacts-48507556697-attempt1/ci-json-warm-diagnostics-48507556697-1/hardware.txt",
+      "bytes": 3362,
+      "sha256": "fcadccdcc8aed598fa1d501729ffa0efa2502c5e6ab8afb3aadf261efdcc233d"
+    },
+    {
+      "path": "/workspace/scratch/83b9237bce6f/ci-pending-work/verification/artifacts-48507556697-attempt1/ci-json-recovery-diagnostics-48507556697-1/hardware.txt",
+      "bytes": 3339,
+      "sha256": "4b1ebe526b12ce9b830b970d257dd9f342e7c06f1ccb5020f2b081d5998ea3c4"
+    },
+    {
+      "path": "/workspace/scratch/83b9237bce6f/ci-pending-work/verification/artifacts-48507556697-attempt1/ci-cold-diagnostics-48507556697-1/cold.json",
+      "bytes": 3351405,
+      "sha256": "73541e962739673de1293ed28a8174d2fbcef36b48d4bec2de0289b4ff86ee41"
+    },
+    {
+      "path": "/workspace/scratch/83b9237bce6f/ci-pending-work/verification/artifacts-48507556697-attempt1/ci-db-seed-diagnostics-48507556697-1/db-seed.json",
+      "bytes": 2844463,
+      "sha256": "a06a6f3cf1b4b897dae5770885475399b944646c07faef4bd642c448ce8fe00a"
+    },
+    {
+      "path": "/workspace/scratch/83b9237bce6f/ci-pending-work/verification/artifacts-48507556697-attempt1/ci-db-cache-diagnostics-48507556697-1/result.json",
+      "bytes": 5683720,
+      "sha256": "d9d249402960aa0ac7f1e8d993e0ff978400ad273a91ef0694eb52f461ec34cf"
+    },
+    {
+      "path": "/workspace/scratch/83b9237bce6f/ci-pending-work/verification/artifacts-48507556697-attempt1/ci-json-seed-diagnostics-48507556697-1/result.json",
+      "bytes": 2843632,
+      "sha256": "cdcfbc8eaa826d9f8c3ba214858fb235d19c446af8492b48ae299c13bcf25c5d"
+    },
+    {
+      "path": "/workspace/scratch/83b9237bce6f/ci-pending-work/verification/artifacts-48507556697-attempt1/ci-json-warm-diagnostics-48507556697-1/result.json",
+      "bytes": 2843775,
+      "sha256": "b07da162b6f72520482ea54cb1b89329c3af885600f0d7d1a6e64df01a5444aa"
+    },
+    {
+      "path": "/workspace/scratch/83b9237bce6f/ci-pending-work/verification/artifacts-48507556697-attempt1/ci-json-recovery-diagnostics-48507556697-1/result.json",
+      "bytes": 5684333,
+      "sha256": "54e83e3c2a564e3c52ce3098b67132715aa8e8795b589008ad27e913f7e5da3a"
+    },
+    {
+      "path": "/workspace/scratch/83b9237bce6f/ci-pending-work/verification/run-48507556697-attempt1.json",
+      "bytes": 17345,
+      "sha256": "a7f4e1931ef5255dafda03f00ac4cbc15ceba6627dcf641360934ee42a2baec0"
+    },
+    {
+      "path": "/workspace/scratch/83b9237bce6f/ci-pending-work/verification/jobs-48507556697-attempt1.json",
+      "bytes": 56583,
+      "sha256": "9a924debd89e854f6b510cf7ba2b31b98a585c36f7a4f50dce1c5c7948723d3e"
+    },
+    {
+      "path": "/workspace/scratch/83b9237bce6f/ci-pending-work/verification/artifacts-48507556697-attempt1/ci-assembled-diagnostics-48507556697-1/full-build.json",
+      "bytes": 1365748,
+      "sha256": "4a5c45c65de3d99affebedbf6786dbca53a31031a17fb40d89370bafa0bfa680"
+    },
+    {
+      "path": "/workspace/scratch/83b9237bce6f/ci-audit-work/verification/artifacts-48525334018-attempt1/ci-cold-diagnostics-48525334018-1/hardware.txt",
+      "bytes": 3339,
+      "sha256": "59939a2a8dd414c55335629f8d7d8b0608b14166a82336a29461aeb48bab0c8a"
+    },
+    {
+      "path": "/workspace/scratch/83b9237bce6f/ci-audit-work/verification/artifacts-48525334018-attempt1/ci-db-seed-diagnostics-48525334018-1/hardware.txt",
+      "bytes": 3339,
+      "sha256": "1dc34b38b1d2c1f1ecb0a0c44332ec02d33b4f0902581ca00eac33c9e11d4910"
+    },
+    {
+      "path": "/workspace/scratch/83b9237bce6f/ci-audit-work/verification/artifacts-48525334018-attempt1/ci-quality-diagnostics-48525334018-1/quality-inputs/hardware.txt",
+      "bytes": 3427,
+      "sha256": "3d9601a374bc3faf0c92865c7dfdd07f45e654ae6742304cea818ce3e5a7bdb4"
+    },
+    {
+      "path": "/workspace/scratch/83b9237bce6f/ci-audit-work/verification/artifacts-48525334018-attempt1/ci-db-cache-diagnostics-48525334018-1/hardware.txt",
+      "bytes": 3459,
+      "sha256": "6eab4728414bc8297e460cbbed47a20437843a60f7bdb06e71a9063d6d038607"
+    },
+    {
+      "path": "/workspace/scratch/83b9237bce6f/ci-audit-work/verification/artifacts-48525334018-attempt1/ci-json-seed-diagnostics-48525334018-1/hardware.txt",
+      "bytes": 3339,
+      "sha256": "d53395eb22c253f3a0299c1dbdbdd80d7487a420a47f2f957b93828db88909cc"
+    },
+    {
+      "path": "/workspace/scratch/83b9237bce6f/ci-audit-work/verification/artifacts-48525334018-attempt1/ci-json-warm-diagnostics-48525334018-1/hardware.txt",
+      "bytes": 3339,
+      "sha256": "4b1ebe526b12ce9b830b970d257dd9f342e7c06f1ccb5020f2b081d5998ea3c4"
+    },
+    {
+      "path": "/workspace/scratch/83b9237bce6f/ci-audit-work/verification/artifacts-48525334018-attempt1/ci-json-recovery-diagnostics-48525334018-1/hardware.txt",
+      "bytes": 3394,
+      "sha256": "b930deee101d9eca90a2c1e52999d61a44ae96f10d5d72e097daa1ae11d6965f"
+    },
+    {
+      "path": "/workspace/scratch/83b9237bce6f/ci-audit-work/verification/artifacts-48525334018-attempt1/ci-cold-diagnostics-48525334018-1/cold.json",
+      "bytes": 3352556,
+      "sha256": "8aad11871d629529a706667410552ee04acfc806b142ba090bf2a957995f11e5"
+    },
+    {
+      "path": "/workspace/scratch/83b9237bce6f/ci-audit-work/verification/artifacts-48525334018-attempt1/ci-db-seed-diagnostics-48525334018-1/db-seed.json",
+      "bytes": 2845579,
+      "sha256": "64f6cfd95810f409be0cd07b224dae6f8dcade99a351aa7153c8cf2af89f8b0c"
+    },
+    {
+      "path": "/workspace/scratch/83b9237bce6f/ci-audit-work/verification/artifacts-48525334018-attempt1/ci-db-cache-diagnostics-48525334018-1/result.json",
+      "bytes": 5685954,
+      "sha256": "121aceaf7a8932fd8af8f5f319dd9ff1b078783baae3cd2a8aaa4debc6e80633"
+    },
+    {
+      "path": "/workspace/scratch/83b9237bce6f/ci-audit-work/verification/artifacts-48525334018-attempt1/ci-json-seed-diagnostics-48525334018-1/result.json",
+      "bytes": 2844746,
+      "sha256": "5b217912f1bba3d32eb707c47c442871e3800d2256212af44a7fd2b01e6751a6"
+    },
+    {
+      "path": "/workspace/scratch/83b9237bce6f/ci-audit-work/verification/artifacts-48525334018-attempt1/ci-json-warm-diagnostics-48525334018-1/result.json",
+      "bytes": 2844885,
+      "sha256": "5da8c3983359da388e3d28cf1036c67f942f9ce9dc08d4370f7e152f14968a0b"
+    },
+    {
+      "path": "/workspace/scratch/83b9237bce6f/ci-audit-work/verification/artifacts-48525334018-attempt1/ci-json-recovery-diagnostics-48525334018-1/result.json",
+      "bytes": 5686558,
+      "sha256": "ce1f8b84dee2598f17a4f7db2bbadbfa4fe60324823e2f00d8438d26c6d5c548"
+    },
+    {
+      "path": "/workspace/scratch/83b9237bce6f/ci-audit-work/verification/run-48525334018-attempt1.json",
+      "bytes": 17549,
+      "sha256": "dafaa175a06ee66502cad096b9ad9e0b108c5527a02aaf378bfab3187350e7f1"
+    },
+    {
+      "path": "/workspace/scratch/83b9237bce6f/ci-audit-work/verification/jobs-48525334018-attempt1.json",
+      "bytes": 56631,
+      "sha256": "422fff6145a2a9a874c95e8e55063e30a770b906f737fb908348dea739df8b53"
+    },
+    {
+      "path": "/workspace/scratch/83b9237bce6f/ci-audit-work/verification/artifacts-48525334018-attempt1/ci-assembled-diagnostics-48525334018-1/full-build.json",
+      "bytes": 1374837,
+      "sha256": "a24937fbfaa3afe21029ae4ba0b4c01a3a45c450c5b61b335fb938af733e1eb6"
+    },
+    {
+      "path": "/workspace/scratch/83b9237bce6f/ci-audit-work/verification/timing/analyze_full_run_timing.py",
+      "bytes": 37671,
+      "sha256": "d82a0728998f4d4663987db7ffe886ebd0fbe1e902c4e788beb37c4b90955369"
+    }
+  ],
+  "boundaries": [
+    "Independent arithmetic, raw metadata, field types, source bytes, profile/worker separation and timing coverage only. Full content/transport/publication acceptance is separate.",
+    "Hosted CPU observations are recorded hardware model/topology; no process CPU-time measurements are supplied by these scenario records.",
+    "Current 19:30 versus previous 15:36 is an observed regression, not a stable causal effect estimate.",
+    "Step timestamps have one-second resolution; recorded step gaps are retained rather than classified as build CPU.",
+    "This review did not import the analyzer or production validators, execute builds, trigger tests, or access remote services."
+  ]
+}

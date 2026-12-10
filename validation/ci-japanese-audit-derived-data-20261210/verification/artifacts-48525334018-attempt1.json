@@ -1,0 +1,485 @@
+{
+  "total_count": 24,
+  "artifacts": [
+    {
+      "id": 16398465348,
+      "node_id": "MDg6QXJ0aWZhY3QxNjM5ODQ2NTM0OA==",
+      "name": "ci-json-snapshot-48525334018-1",
+      "size_in_bytes": 242268,
+      "url": "https://api.github.com/repos/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/artifacts/16398465348",
+      "archive_download_url": "https://api.github.com/repos/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/artifacts/16398465348/zip",
+      "expired": false,
+      "digest": "sha256:6bea3fa27d059e30a39dfcd970f02f751ac6f7674906a9aae4fc78a016c34502",
+      "created_at": "2026-12-10T10:39:03Z",
+      "updated_at": "2026-12-10T10:39:03Z",
+      "expires_at": "2026-12-11T10:39:02Z",
+      "workflow_run": {
+        "id": 48525334018,
+        "repository_id": 1486475376,
+        "head_repository_id": 1486475376,
+        "head_branch": "ci/japanese-audit-derived-data-20261210",
+        "head_sha": "92a6a100d497e88beb091fc882a23a2a2a56fad7"
+      }
+    },
+    {
+      "id": 16398455026,
+      "node_id": "MDg6QXJ0aWZhY3QxNjM5ODQ1NTAyNg==",
+      "name": "ci-seed-diagnostics-48525334018-1",
+      "size_in_bytes": 704,
+      "url": "https://api.github.com/repos/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/artifacts/16398455026",
+      "archive_download_url": "https://api.github.com/repos/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/artifacts/16398455026/zip",
+      "expired": false,
+      "digest": "sha256:be68500a640645661a7ce2c89798d451842ce16ba434169b49d98c8bcbb7c66b",
+      "created_at": "2026-12-10T10:37:07Z",
+      "updated_at": "2026-12-10T10:37:07Z",
+      "expires_at": "2027-01-09T10:37:07Z",
+      "workflow_run": {
+        "id": 48525334018,
+        "repository_id": 1486475376,
+        "head_repository_id": 1486475376,
+        "head_branch": "ci/japanese-audit-derived-data-20261210",
+        "head_sha": "92a6a100d497e88beb091fc882a23a2a2a56fad7"
+      }
+    },
+    {
+      "id": 16398455021,
+      "node_id": "MDg6QXJ0aWZhY3QxNjM5ODQ1NTAyMQ==",
+      "name": "ci-seed-reference-48525334018-1",
+      "size_in_bytes": 914279,
+      "url": "https://api.github.com/repos/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/artifacts/16398455021",
+      "archive_download_url": "https://api.github.com/repos/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/artifacts/16398455021/zip",
+      "expired": false,
+      "digest": "sha256:fcfa08a7c680c3eec0283eaa141a78927ace8dced680fd8aa6345f379d62ae99",
+      "created_at": "2026-12-10T10:37:06Z",
+      "updated_at": "2026-12-10T10:37:06Z",
+      "expires_at": "2026-12-11T10:37:06Z",
+      "workflow_run": {
+        "id": 48525334018,
+        "repository_id": 1486475376,
+        "head_repository_id": 1486475376,
+        "head_branch": "ci/japanese-audit-derived-data-20261210",
+        "head_sha": "92a6a100d497e88beb091fc882a23a2a2a56fad7"
+      }
+    },
+    {
+      "id": 16398411987,
+      "node_id": "MDg6QXJ0aWZhY3QxNjM5ODQxMTk4Nw==",
+      "name": "ci-result-db-cache-48525334018-1",
+      "size_in_bytes": 785741,
+      "url": "https://api.github.com/repos/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/artifacts/16398411987",
+      "archive_download_url": "https://api.github.com/repos/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/artifacts/16398411987/zip",
+      "expired": false,
+      "digest": "sha256:2af3c03338e8cfa121f272d6fab4385a2685b6585fa6185b4ccbb4b012636d4e",
+      "created_at": "2026-12-10T10:44:59Z",
+      "updated_at": "2026-12-10T10:44:59Z",
+      "expires_at": "2026-12-11T10:44:58Z",
+      "workflow_run": {
+        "id": 48525334018,
+        "repository_id": 1486475376,
+        "head_repository_id": 1486475376,
+        "head_branch": "ci/japanese-audit-derived-data-20261210",
+        "head_sha": "92a6a100d497e88beb091fc882a23a2a2a56fad7"
+      }
+    },
+    {
+      "id": 16398320390,
+      "node_id": "MDg6QXJ0aWZhY3QxNjM5ODMyMDM5MA==",
+      "name": "ci-json-seed-state-48525334018-1",
+      "size_in_bytes": 104436000,
+      "url": "https://api.github.com/repos/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/artifacts/16398320390",
+      "archive_download_url": "https://api.github.com/repos/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/artifacts/16398320390/zip",
+      "expired": false,
+      "digest": "sha256:38e5d8201f6bf3fc398b00551818f374eb574043564c535cc769bdc1f463bccf",
+      "created_at": "2026-12-10T10:39:00Z",
+      "updated_at": "2026-12-10T10:39:00Z",
+      "expires_at": "2026-12-11T10:38:55Z",
+      "workflow_run": {
+        "id": 48525334018,
+        "repository_id": 1486475376,
+        "head_repository_id": 1486475376,
+        "head_branch": "ci/japanese-audit-derived-data-20261210",
+        "head_sha": "92a6a100d497e88beb091fc882a23a2a2a56fad7"
+      }
+    },
+    {
+      "id": 16398137065,
+      "node_id": "MDg6QXJ0aWZhY3QxNjM5ODEzNzA2NQ==",
+      "name": "ci-db-cache-diagnostics-48525334018-1",
+      "size_in_bytes": 787963,
+      "url": "https://api.github.com/repos/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/artifacts/16398137065",
+      "archive_download_url": "https://api.github.com/repos/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/artifacts/16398137065/zip",
+      "expired": false,
+      "digest": "sha256:16744ba0ee244ec666a3912814038948dbff1e84da17f9ca8261a56a2794c7ec",
+      "created_at": "2026-12-10T10:45:00Z",
+      "updated_at": "2026-12-10T10:45:00Z",
+      "expires_at": "2026-12-17T10:44:59Z",
+      "workflow_run": {
+        "id": 48525334018,
+        "repository_id": 1486475376,
+        "head_repository_id": 1486475376,
+        "head_branch": "ci/japanese-audit-derived-data-20261210",
+        "head_sha": "92a6a100d497e88beb091fc882a23a2a2a56fad7"
+      }
+    },
+    {
+      "id": 16398072853,
+      "node_id": "MDg6QXJ0aWZhY3QxNjM5ODA3Mjg1Mw==",
+      "name": "verified-public-catalog-02123a73f0dfe4151201430fadef893ad82c6302-48525334018-1",
+      "size_in_bytes": 119046274,
+      "url": "https://api.github.com/repos/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/artifacts/16398072853",
+      "archive_download_url": "https://api.github.com/repos/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/artifacts/16398072853/zip",
+      "expired": false,
+      "digest": "sha256:da957d14812b4ace8c9bdba1d3f7510e82178702a4cdec57e533a4862722f8b9",
+      "created_at": "2026-12-10T10:47:50Z",
+      "updated_at": "2026-12-10T10:47:50Z",
+      "expires_at": "2026-12-17T10:47:49Z",
+      "workflow_run": {
+        "id": 48525334018,
+        "repository_id": 1486475376,
+        "head_repository_id": 1486475376,
+        "head_branch": "ci/japanese-audit-derived-data-20261210",
+        "head_sha": "92a6a100d497e88beb091fc882a23a2a2a56fad7"
+      }
+    },
+    {
+      "id": 16397962044,
+      "node_id": "MDg6QXJ0aWZhY3QxNjM5Nzk2MjA0NA==",
+      "name": "production-build-comparison",
+      "size_in_bytes": 16760676,
+      "url": "https://api.github.com/repos/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/artifacts/16397962044",
+      "archive_download_url": "https://api.github.com/repos/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/artifacts/16397962044/zip",
+      "expired": false,
+      "digest": "sha256:7121ef5bff1c160a8db34ebb5de8bd10b66ca1b01718b270b9bbd0e5bdaafb4b",
+      "created_at": "2026-12-10T10:47:52Z",
+      "updated_at": "2026-12-10T10:47:52Z",
+      "expires_at": "2027-01-09T10:47:51Z",
+      "workflow_run": {
+        "id": 48525334018,
+        "repository_id": 1486475376,
+        "head_repository_id": 1486475376,
+        "head_branch": "ci/japanese-audit-derived-data-20261210",
+        "head_sha": "92a6a100d497e88beb091fc882a23a2a2a56fad7"
+      }
+    },
+    {
+      "id": 16397847691,
+      "node_id": "MDg6QXJ0aWZhY3QxNjM5Nzg0NzY5MQ==",
+      "name": "ci-result-json-recovery-48525334018-1",
+      "size_in_bytes": 785969,
+      "url": "https://api.github.com/repos/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/artifacts/16397847691",
+      "archive_download_url": "https://api.github.com/repos/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/artifacts/16397847691/zip",
+      "expired": false,
+      "digest": "sha256:a589193c084c99f53692f13061ca91c8041aac9f47431bbadf8602846733344b",
+      "created_at": "2026-12-10T10:47:04Z",
+      "updated_at": "2026-12-10T10:47:04Z",
+      "expires_at": "2026-12-11T10:47:03Z",
+      "workflow_run": {
+        "id": 48525334018,
+        "repository_id": 1486475376,
+        "head_repository_id": 1486475376,
+        "head_branch": "ci/japanese-audit-derived-data-20261210",
+        "head_sha": "92a6a100d497e88beb091fc882a23a2a2a56fad7"
+      }
+    },
+    {
+      "id": 16397810502,
+      "node_id": "MDg6QXJ0aWZhY3QxNjM5NzgxMDUwMg==",
+      "name": "ci-result-json-seed-48525334018-1",
+      "size_in_bytes": 393444,
+      "url": "https://api.github.com/repos/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/artifacts/16397810502",
+      "archive_download_url": "https://api.github.com/repos/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/artifacts/16397810502/zip",
+      "expired": false,
+      "digest": "sha256:8cdfbd79f74e5bce1d511fd3a2928f31de91512db8f100715d8f1c59579c16a9",
+      "created_at": "2026-12-10T10:39:02Z",
+      "updated_at": "2026-12-10T10:39:02Z",
+      "expires_at": "2026-12-11T10:39:00Z",
+      "workflow_run": {
+        "id": 48525334018,
+        "repository_id": 1486475376,
+        "head_repository_id": 1486475376,
+        "head_branch": "ci/japanese-audit-derived-data-20261210",
+        "head_sha": "92a6a100d497e88beb091fc882a23a2a2a56fad7"
+      }
+    },
+    {
+      "id": 16397775573,
+      "node_id": "MDg6QXJ0aWZhY3QxNjM5Nzc3NTU3Mw==",
+      "name": "ci-json-seed-diagnostics-48525334018-1",
+      "size_in_bytes": 395629,
+      "url": "https://api.github.com/repos/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/artifacts/16397775573",
+      "archive_download_url": "https://api.github.com/repos/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/artifacts/16397775573/zip",
+      "expired": false,
+      "digest": "sha256:c9fc0db9e40e2eeaea706107875e20cab8c040f6741a8e7ad74cc4c4c67b71eb",
+      "created_at": "2026-12-10T10:39:05Z",
+      "updated_at": "2026-12-10T10:39:05Z",
+      "expires_at": "2026-12-17T10:39:04Z",
+      "workflow_run": {
+        "id": 48525334018,
+        "repository_id": 1486475376,
+        "head_repository_id": 1486475376,
+        "head_branch": "ci/japanese-audit-derived-data-20261210",
+        "head_sha": "92a6a100d497e88beb091fc882a23a2a2a56fad7"
+      }
+    },
+    {
+      "id": 16397772765,
+      "node_id": "MDg6QXJ0aWZhY3QxNjM5Nzc3Mjc2NQ==",
+      "name": "ci-json-recovery-diagnostics-48525334018-1",
+      "size_in_bytes": 788171,
+      "url": "https://api.github.com/repos/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/artifacts/16397772765",
+      "archive_download_url": "https://api.github.com/repos/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/artifacts/16397772765/zip",
+      "expired": false,
+      "digest": "sha256:7ac0b3e10e40989d623db7c25a8310b2e339637b0fd76768395d642253653c82",
+      "created_at": "2026-12-10T10:47:06Z",
+      "updated_at": "2026-12-10T10:47:06Z",
+      "expires_at": "2026-12-17T10:47:05Z",
+      "workflow_run": {
+        "id": 48525334018,
+        "repository_id": 1486475376,
+        "head_repository_id": 1486475376,
+        "head_branch": "ci/japanese-audit-derived-data-20261210",
+        "head_sha": "92a6a100d497e88beb091fc882a23a2a2a56fad7"
+      }
+    },
+    {
+      "id": 16397740780,
+      "node_id": "MDg6QXJ0aWZhY3QxNjM5Nzc0MDc4MA==",
+      "name": "ci-browser-diagnostics-48525334018-1",
+      "size_in_bytes": 12339478,
+      "url": "https://api.github.com/repos/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/artifacts/16397740780",
+      "archive_download_url": "https://api.github.com/repos/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/artifacts/16397740780/zip",
+      "expired": false,
+      "digest": "sha256:66865c34cb32ac419f806b6fcea3678cbde46943366f4b842ca8028a9db7aa82",
+      "created_at": "2026-12-10T10:39:09Z",
+      "updated_at": "2026-12-10T10:39:09Z",
+      "expires_at": "2027-01-09T10:39:08Z",
+      "workflow_run": {
+        "id": 48525334018,
+        "repository_id": 1486475376,
+        "head_repository_id": 1486475376,
+        "head_branch": "ci/japanese-audit-derived-data-20261210",
+        "head_sha": "92a6a100d497e88beb091fc882a23a2a2a56fad7"
+      }
+    },
+    {
+      "id": 16397537996,
+      "node_id": "MDg6QXJ0aWZhY3QxNjM5NzUzNzk5Ng==",
+      "name": "ci-assembled-diagnostics-48525334018-1",
+      "size_in_bytes": 3868569,
+      "url": "https://api.github.com/repos/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/artifacts/16397537996",
+      "archive_download_url": "https://api.github.com/repos/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/artifacts/16397537996/zip",
+      "expired": false,
+      "digest": "sha256:d474eebc274556434eb7b4f29af0c69e36243b5cfccb02e2ef4daf7268af7996",
+      "created_at": "2026-12-10T10:47:31Z",
+      "updated_at": "2026-12-10T10:47:31Z",
+      "expires_at": "2027-01-09T10:47:29Z",
+      "workflow_run": {
+        "id": 48525334018,
+        "repository_id": 1486475376,
+        "head_repository_id": 1486475376,
+        "head_branch": "ci/japanese-audit-derived-data-20261210",
+        "head_sha": "92a6a100d497e88beb091fc882a23a2a2a56fad7"
+      }
+    },
+    {
+      "id": 16396466260,
+      "node_id": "MDg6QXJ0aWZhY3QxNjM5NjQ2NjI2MA==",
+      "name": "ci-quality-diagnostics-48525334018-1",
+      "size_in_bytes": 27857,
+      "url": "https://api.github.com/repos/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/artifacts/16396466260",
+      "archive_download_url": "https://api.github.com/repos/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/artifacts/16396466260/zip",
+      "expired": false,
+      "digest": "sha256:fb59728b848c3fe13b314912b20031addf754ff1845d126e4b1c5b7e015b822d",
+      "created_at": "2026-12-10T10:37:57Z",
+      "updated_at": "2026-12-10T10:37:57Z",
+      "expires_at": "2027-01-09T10:37:56Z",
+      "workflow_run": {
+        "id": 48525334018,
+        "repository_id": 1486475376,
+        "head_repository_id": 1486475376,
+        "head_branch": "ci/japanese-audit-derived-data-20261210",
+        "head_sha": "92a6a100d497e88beb091fc882a23a2a2a56fad7"
+      }
+    },
+    {
+      "id": 16395727546,
+      "node_id": "MDg6QXJ0aWZhY3QxNjM5NTcyNzU0Ng==",
+      "name": "ci-result-json-warm-48525334018-1",
+      "size_in_bytes": 393520,
+      "url": "https://api.github.com/repos/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/artifacts/16395727546",
+      "archive_download_url": "https://api.github.com/repos/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/artifacts/16395727546/zip",
+      "expired": false,
+      "digest": "sha256:01dfc85056c3e56ab6185895c02188affa3723eef68fa9e2196460ac2cb13090",
+      "created_at": "2026-12-10T10:44:14Z",
+      "updated_at": "2026-12-10T10:44:14Z",
+      "expires_at": "2026-12-11T10:44:14Z",
+      "workflow_run": {
+        "id": 48525334018,
+        "repository_id": 1486475376,
+        "head_repository_id": 1486475376,
+        "head_branch": "ci/japanese-audit-derived-data-20261210",
+        "head_sha": "92a6a100d497e88beb091fc882a23a2a2a56fad7"
+      }
+    },
+    {
+      "id": 16395577888,
+      "node_id": "MDg6QXJ0aWZhY3QxNjM5NTU3Nzg4OA==",
+      "name": "ci-json-warm-diagnostics-48525334018-1",
+      "size_in_bytes": 395704,
+      "url": "https://api.github.com/repos/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/artifacts/16395577888",
+      "archive_download_url": "https://api.github.com/repos/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/artifacts/16395577888/zip",
+      "expired": false,
+      "digest": "sha256:5c0678ea9fe969340b65ca1ef3249985cbd1c64247fb86b042a1329207d1ad13",
+      "created_at": "2026-12-10T10:44:15Z",
+      "updated_at": "2026-12-10T10:44:15Z",
+      "expires_at": "2026-12-17T10:44:15Z",
+      "workflow_run": {
+        "id": 48525334018,
+        "repository_id": 1486475376,
+        "head_repository_id": 1486475376,
+        "head_branch": "ci/japanese-audit-derived-data-20261210",
+        "head_sha": "92a6a100d497e88beb091fc882a23a2a2a56fad7"
+      }
+    },
+    {
+      "id": 16395371123,
+      "node_id": "MDg6QXJ0aWZhY3QxNjM5NTM3MTEyMw==",
+      "name": "ci-db-seed-state-48525334018-1",
+      "size_in_bytes": 193439878,
+      "url": "https://api.github.com/repos/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/artifacts/16395371123",
+      "archive_download_url": "https://api.github.com/repos/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/artifacts/16395371123/zip",
+      "expired": false,
+      "digest": "sha256:89459a297cd53efd42f860b6c8b6beaf5eccde21648e83623acab7b59a031430",
+      "created_at": "2026-12-10T10:32:33Z",
+      "updated_at": "2026-12-10T10:32:33Z",
+      "expires_at": "2026-12-11T10:32:26Z",
+      "workflow_run": {
+        "id": 48525334018,
+        "repository_id": 1486475376,
+        "head_repository_id": 1486475376,
+        "head_branch": "ci/japanese-audit-derived-data-20261210",
+        "head_sha": "92a6a100d497e88beb091fc882a23a2a2a56fad7"
+      }
+    },
+    {
+      "id": 16394264020,
+      "node_id": "MDg6QXJ0aWZhY3QxNjM5NDI2NDAyMA==",
+      "name": "ci-cold-diagnostics-48525334018-1",
+      "size_in_bytes": 524116,
+      "url": "https://api.github.com/repos/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/artifacts/16394264020",
+      "archive_download_url": "https://api.github.com/repos/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/artifacts/16394264020/zip",
+      "expired": false,
+      "digest": "sha256:ce0d91c6da33d4d1c0fdec69adcc2d9d28955e8b8ebbe210f1be711018306a3e",
+      "created_at": "2026-12-10T10:33:26Z",
+      "updated_at": "2026-12-10T10:33:26Z",
+      "expires_at": "2027-01-09T10:33:25Z",
+      "workflow_run": {
+        "id": 48525334018,
+        "repository_id": 1486475376,
+        "head_repository_id": 1486475376,
+        "head_branch": "ci/japanese-audit-derived-data-20261210",
+        "head_sha": "92a6a100d497e88beb091fc882a23a2a2a56fad7"
+      }
+    },
+    {
+      "id": 16393909436,
+      "node_id": "MDg6QXJ0aWZhY3QxNjM5MzkwOTQzNg==",
+      "name": "ci-cold-result-48525334018-1",
+      "size_in_bytes": 521901,
+      "url": "https://api.github.com/repos/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/artifacts/16393909436",
+      "archive_download_url": "https://api.github.com/repos/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/artifacts/16393909436/zip",
+      "expired": false,
+      "digest": "sha256:f296e1436dbb300c90f91af958ea78e2cb94230dbd1a4fe8b10b4b47845ab851",
+      "created_at": "2026-12-10T10:33:24Z",
+      "updated_at": "2026-12-10T10:33:24Z",
+      "expires_at": "2026-12-11T10:33:23Z",
+      "workflow_run": {
+        "id": 48525334018,
+        "repository_id": 1486475376,
+        "head_repository_id": 1486475376,
+        "head_branch": "ci/japanese-audit-derived-data-20261210",
+        "head_sha": "92a6a100d497e88beb091fc882a23a2a2a56fad7"
+      }
+    },
+    {
+      "id": 16393679617,
+      "node_id": "MDg6QXJ0aWZhY3QxNjM5MzY3OTYxNw==",
+      "name": "ci-catalog-input-48525334018-1",
+      "size_in_bytes": 119047550,
+      "url": "https://api.github.com/repos/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/artifacts/16393679617",
+      "archive_download_url": "https://api.github.com/repos/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/artifacts/16393679617/zip",
+      "expired": false,
+      "digest": "sha256:27f7a859fe22bb2760f370a40e094328fa6cf256666709da3b47a118f1e8dfa6",
+      "created_at": "2026-12-10T10:33:25Z",
+      "updated_at": "2026-12-10T10:33:25Z",
+      "expires_at": "2026-12-11T10:33:24Z",
+      "workflow_run": {
+        "id": 48525334018,
+        "repository_id": 1486475376,
+        "head_repository_id": 1486475376,
+        "head_branch": "ci/japanese-audit-derived-data-20261210",
+        "head_sha": "92a6a100d497e88beb091fc882a23a2a2a56fad7"
+      }
+    },
+    {
+      "id": 16393679485,
+      "node_id": "MDg6QXJ0aWZhY3QxNjM5MzY3OTQ4NQ==",
+      "name": "ci-db-seed-diagnostics-48525334018-1",
+      "size_in_bytes": 395970,
+      "url": "https://api.github.com/repos/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/artifacts/16393679485",
+      "archive_download_url": "https://api.github.com/repos/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/artifacts/16393679485/zip",
+      "expired": false,
+      "digest": "sha256:3f3d58a87dbf09db336974f637afaaed744ac683e403f6f299eab4119500e138",
+      "created_at": "2026-12-10T10:32:35Z",
+      "updated_at": "2026-12-10T10:32:35Z",
+      "expires_at": "2026-12-17T10:32:34Z",
+      "workflow_run": {
+        "id": 48525334018,
+        "repository_id": 1486475376,
+        "head_repository_id": 1486475376,
+        "head_branch": "ci/japanese-audit-derived-data-20261210",
+        "head_sha": "92a6a100d497e88beb091fc882a23a2a2a56fad7"
+      }
+    },
+    {
+      "id": 16393679480,
+      "node_id": "MDg6QXJ0aWZhY3QxNjM5MzY3OTQ4MA==",
+      "name": "ci-db-seed-result-48525334018-1",
+      "size_in_bytes": 393757,
+      "url": "https://api.github.com/repos/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/artifacts/16393679480",
+      "archive_download_url": "https://api.github.com/repos/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/artifacts/16393679480/zip",
+      "expired": false,
+      "digest": "sha256:a1aa4f2442469514278ca902d8e8247bf16e4169f775981eb3ca88e8eb7b480b",
+      "created_at": "2026-12-10T10:32:34Z",
+      "updated_at": "2026-12-10T10:32:34Z",
+      "expires_at": "2026-12-11T10:32:33Z",
+      "workflow_run": {
+        "id": 48525334018,
+        "repository_id": 1486475376,
+        "head_repository_id": 1486475376,
+        "head_branch": "ci/japanese-audit-derived-data-20261210",
+        "head_sha": "92a6a100d497e88beb091fc882a23a2a2a56fad7"
+      }
+    },
+    {
+      "id": 16392709681,
+      "node_id": "MDg6QXJ0aWZhY3QxNjM5MjcwOTY4MQ==",
+      "name": "ci-impact-48525334018-1",
+      "size_in_bytes": 356,
+      "url": "https://api.github.com/repos/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/artifacts/16392709681",
+      "archive_download_url": "https://api.github.com/repos/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/artifacts/16392709681/zip",
+      "expired": false,
+      "digest": "sha256:23abc426e72250a9aa0d4a9891e2f3f343ef0e3e1b97ec9e64ba2d4a5654b005",
+      "created_at": "2026-12-10T10:28:39Z",
+      "updated_at": "2026-12-10T10:28:39Z",
+      "expires_at": "2027-01-09T10:28:37Z",
+      "workflow_run": {
+        "id": 48525334018,
+        "repository_id": 1486475376,
+        "head_repository_id": 1486475376,
+        "head_branch": "ci/japanese-audit-derived-data-20261210",
+        "head_sha": "92a6a100d497e88beb091fc882a23a2a2a56fad7"
+      }
+    }
+  ]
+}

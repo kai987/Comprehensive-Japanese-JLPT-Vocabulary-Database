@@ -1,0 +1,57 @@
+{
+  "audit_module": {
+    "bytes": 30354,
+    "sha256": "112c26bb0ef548e8c105e3937bb9d74b929fcf8bd247299b2a39d58b6f478720"
+  },
+  "counter_count": 9,
+  "fixed_worker": {
+    "bytes": 7882,
+    "sha256": "d1c47d9cb60fff1c159df828db8ce3518a3d3962904dc32d5561bce06f13f260"
+  },
+  "isolation": {
+    "added_sys_path": "only repository benchmarks directory",
+    "cwd": "fresh TemporaryDirectory",
+    "fixture": "complete actual final-paired Japanese profile and proof; no reference to newly added worker constants",
+    "python_flag": "-I",
+    "source_package_find_spec_none_before_call": true
+  },
+  "kind": "independent-isolated-profile-import-fix-review",
+  "literal_contract_matches_frozen_audit": true,
+  "measured_tree": "076440712cc09b7988fd3d085c957e6f9a944957",
+  "old_worker": {
+    "bytes": 7333,
+    "sha256": "f5c20b9152d3164094e4b2da6ab8c40dd91b460aeb518ef90ef4c57745b010bc"
+  },
+  "other_worker_function_AST_unchanged": true,
+  "phase_count": 10,
+  "reproduction_script": "\nimport importlib.util,json,sys\nsys.path.insert(0,sys.argv[2])\nassert importlib.util.find_spec('scripts') is None, sys.path\nspec=importlib.util.spec_from_file_location('isolated_review_worker',sys.argv[1])\nworkers=importlib.util.module_from_spec(spec);spec.loader.exec_module(workers)\nfixture=json.loads(sys.argv[3])\nfiles={'version/entries/'+str(bucket)+'.json':{} for bucket in range(1024)}\nworkers.validate_japanese_profile(fixture['profile'],fixture['elapsed'],fixture['proof'],files,'version')\nassert 'scripts' not in sys.modules\nassert 'japanese_catalog_audit' not in sys.modules\nfixture['profile']['schema']=True\ntry: workers.validate_japanese_profile(fixture['profile'],fixture['elapsed'],fixture['proof'],files,'version')\nexcept ValueError: pass\nelse: raise AssertionError('invalid schema was accepted')\nprint(json.dumps({'isolated_validation':'PASS','invalid_schema_rejected':True,'source_module_loaded':False}))\n",
+  "results": {
+    "fixed": {
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "{\"isolated_validation\": \"PASS\", \"invalid_schema_rejected\": true, \"source_module_loaded\": false}\n"
+    },
+    "old": {
+      "exit_code": 1,
+      "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 9, in <module>\n  File \"/tmp/profile-import-review-e45xof4l/old_build_audit_workers.py\", line 17, in validate_japanese_profile\n    from japanese_catalog_audit import PROFILE_COUNTERS, PROFILE_PHASES\n  File \"/workspace/scratch/83b9237bce6f/vocab-ci-audit/benchmarks/japanese_catalog_audit.py\", line 20, in <module>\n    from scripts.japanese_layer import validate_layer\nModuleNotFoundError: No module named 'scripts'\n",
+      "stdout": ""
+    }
+  },
+  "reviewed_at_utc": "2026-12-10T10:27:31.750129+00:00",
+  "schema": 1,
+  "scope": "Tiny isolated validator reproduction only; no original content audit, build or performance rerun. Original measured-tree claim remains separate from the additional import fix.",
+  "status": "PASS",
+  "updated_isolation_regression_test": {
+    "bytes": 48562,
+    "child_profile_input": "JSON argument constructed by parent; child uses no new worker constants",
+    "file": "tests/test_build_parallelism.py",
+    "isolated_python": true,
+    "method": "AuditWorkerTests.test_stage_profile_validation_is_independent_of_repository_import_path",
+    "result": "PASS",
+    "sha256": "809093a8fb2c84d3a7ed27a3c9e24ca29b7bdc59542851dab5c2a39d49fccf1c",
+    "temporary_cwd": true,
+    "tests_run": 1,
+    "unittest_seconds": 0.071
+  },
+  "validator_AST_unchanged_except_removed_source_import": true
+}

@@ -1,0 +1,165 @@
+{
+  "actual_push_workflows": [
+    {
+      "conclusion": "success",
+      "id": 48529635748,
+      "jobs_url": "https://api.github.com/repos/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/48529635748/jobs",
+      "logs_url": "https://api.github.com/repos/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/48529635748/logs",
+      "name": "Vocabulary infrastructure CI",
+      "run_number": 158,
+      "status": "completed",
+      "workflow_id": 443636708
+    }
+  ],
+  "artifact_count": 0,
+  "branch": "main",
+  "event": "push",
+  "evidence": {
+    "main-artifacts-48529635748-initial.json": {
+      "bytes": 33,
+      "path": "/workspace/scratch/83b9237bce6f/ci-audit-work/verification/supporting-ci/main-artifacts-48529635748-initial.json",
+      "sha256": "d3ad979d01443a9d7342e7fbe39064b41ebdb340029293f1b099bcfb6c493c42"
+    },
+    "main-artifacts-48529635748.json": {
+      "bytes": 33,
+      "path": "/workspace/scratch/83b9237bce6f/ci-audit-work/verification/supporting-ci/main-artifacts-48529635748.json",
+      "sha256": "d3ad979d01443a9d7342e7fbe39064b41ebdb340029293f1b099bcfb6c493c42"
+    },
+    "main-jobs-48529635748-initial.json": {
+      "bytes": 4971,
+      "path": "/workspace/scratch/83b9237bce6f/ci-audit-work/verification/supporting-ci/main-jobs-48529635748-initial.json",
+      "sha256": "1fa54742ba45cc5529712c3b740723a63533454ea1c13a362b3d1ab19d2a428a"
+    },
+    "main-jobs-48529635748.json": {
+      "bytes": 5253,
+      "path": "/workspace/scratch/83b9237bce6f/ci-audit-work/verification/supporting-ci/main-jobs-48529635748.json",
+      "sha256": "5baec8b8667be4d9da81ad66ece40635638c05001a4cbf25cfb2473f83129689"
+    },
+    "main-python310.log": {
+      "bytes": 106898,
+      "path": "/workspace/scratch/83b9237bce6f/ci-audit-work/verification/supporting-ci/main-python310.log",
+      "sha256": "8e282ecdc438d7b49dfc2c4e6d99b5fa55bf809674ca9d97fbd88f1f9a3ded68"
+    },
+    "main-python312.log": {
+      "bytes": 132047,
+      "path": "/workspace/scratch/83b9237bce6f/ci-audit-work/verification/supporting-ci/main-python312.log",
+      "sha256": "9032a3e499c749a6c263805152691b3a2346aef231e56c1897e96924e3622fff"
+    },
+    "main-run-48529635748-initial.json": {
+      "bytes": 15156,
+      "path": "/workspace/scratch/83b9237bce6f/ci-audit-work/verification/supporting-ci/main-run-48529635748-initial.json",
+      "sha256": "248883bd5515b52564b5d140f84287132769f789fa163cb3726426d184a64335"
+    },
+    "main-run-48529635748.json": {
+      "bytes": 15159,
+      "path": "/workspace/scratch/83b9237bce6f/ci-audit-work/verification/supporting-ci/main-run-48529635748.json",
+      "sha256": "f20aee4a9683f89d0649628da0887281841a4c9a7f76b3ee5100d2af5a763c38"
+    },
+    "main-runs-76498-complete.json": {
+      "bytes": 498,
+      "path": "/workspace/scratch/83b9237bce6f/ci-audit-work/verification/supporting-ci/main-runs-76498-complete.json",
+      "sha256": "d180065dc92a4de22ab9aa5e4a115e2b183dcc82a1c513478e9d4e49f180ae88"
+    },
+    "main-runs-76498-initial.json": {
+      "bytes": 495,
+      "path": "/workspace/scratch/83b9237bce6f/ci-audit-work/verification/supporting-ci/main-runs-76498-initial.json",
+      "sha256": "84378625b350e547b479676a89c3bb23e5e62bb5eaacef2b6f46cc5aa7fb4f70"
+    }
+  },
+  "full_build_triggered_for_this_push": false,
+  "head_sha": "76498a7d9515741d463b815c529adde4a9bdb0fe",
+  "kind": "independent-main-infrastructure-acceptance",
+  "last_job_completed_at": "2026-12-10T10:54:47+00:00",
+  "merged_commit_metadata": {
+    "bytes": 3196,
+    "path": "/workspace/scratch/83b9237bce6f/ci-audit-work/verification/merged-code-commit.json",
+    "sha256": "d5752e6d12eea7eaecc3317761a09be289ab849f8564bc894139dd4a46f43f70"
+  },
+  "pages_triggered_for_this_push": false,
+  "python": [
+    {
+      "all_job_steps_success": true,
+      "checkout_commit": "76498a7d9515741d463b815c529adde4a9bdb0fe",
+      "job_id": 149093367556,
+      "job_seconds": 103.0,
+      "log": {
+        "bytes": 106898,
+        "path": "/workspace/scratch/83b9237bce6f/ci-audit-work/verification/supporting-ci/main-python310.log",
+        "sha256": "8e282ecdc438d7b49dfc2c4e6d99b5fa55bf809674ca9d97fbd88f1f9a3ded68"
+      },
+      "python": "3.10",
+      "skips": [
+        {
+          "reason": "set VOCAB_JA_SOURCE_DIR to run pinned real-package acceptance",
+          "test": "test_real_counts_and_explicit_language_filter"
+        },
+        {
+          "reason": "set VOCAB_JA_SOURCE_DIR to run pinned real-package acceptance",
+          "test": "test_source_identities_hashes_licenses_and_known_gap"
+        }
+      ],
+      "static_checks": {
+        "compileall": "passed",
+        "ruff_F821_F822_F823": "passed",
+        "shell_bash_n": "passed"
+      },
+      "test_seconds": 65.847,
+      "tests_discovered": 494,
+      "tests_passed": 492,
+      "tests_skipped": 2
+    },
+    {
+      "all_job_steps_success": true,
+      "checkout_commit": "76498a7d9515741d463b815c529adde4a9bdb0fe",
+      "job_id": 149093368082,
+      "job_seconds": 71.0,
+      "log": {
+        "bytes": 132047,
+        "path": "/workspace/scratch/83b9237bce6f/ci-audit-work/verification/supporting-ci/main-python312.log",
+        "sha256": "9032a3e499c749a6c263805152691b3a2346aef231e56c1897e96924e3622fff"
+      },
+      "python": "3.12",
+      "skips": [
+        {
+          "reason": "set VOCAB_JA_SOURCE_DIR to run pinned real-package acceptance",
+          "test": "test_real_counts_and_explicit_language_filter"
+        },
+        {
+          "reason": "set VOCAB_JA_SOURCE_DIR to run pinned real-package acceptance",
+          "test": "test_source_identities_hashes_licenses_and_known_gap"
+        }
+      ],
+      "static_checks": {
+        "compileall": "passed",
+        "ruff_F821_F822_F823": "passed",
+        "shell_bash_n": "passed"
+      },
+      "test_seconds": 59.987,
+      "tests_discovered": 494,
+      "tests_passed": 492,
+      "tests_skipped": 2
+    }
+  ],
+  "run_attempt": 1,
+  "run_id": 48529635748,
+  "run_started_at": "2026-12-10T10:53:01Z",
+  "schema": 1,
+  "scope": "Actual main-push infrastructure CI after merge. Observed complete push-workflow listing contains only this infra run. No local tests, SDK rerun, Pages/deployment check, or full build was executed by this verifier; two source-env conditional skips are explicit.",
+  "sdk_triggered_for_this_push": false,
+  "status": "PASS",
+  "tree": "02123a73f0dfe4151201430fadef893ad82c6302",
+  "url": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/48529635748",
+  "verifier": {
+    "bytes": 7477,
+    "path": "/workspace/scratch/83b9237bce6f/ci-audit-work/verification/supporting-ci/verify_main_ci.py",
+    "sha256": "2129fb7e865b44c6ee291056587fa8374f7b5a2f0a3694763f08697fb36fc4f8"
+  },
+  "workflow_conclusion": "success",
+  "workflow_elapsed_seconds": 106.0,
+  "workflow_listing_query": {
+    "commit_sha": "76498a7d9515741d463b815c529adde4a9bdb0fe",
+    "event": "push",
+    "tool": "github.fetch_commit_workflow_runs"
+  },
+  "workflow_status": "completed"
+}

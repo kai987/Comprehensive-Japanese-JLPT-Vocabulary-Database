@@ -1,0 +1,40 @@
+{
+  "sha": "d4b5feaa93e53f566f00ca94f5f40570670ab9b2",
+  "node_id": "C_kwDOWJnQcNoAKGQ0YjVmZWFhOTNlNTNmNTY2ZjAwY2E5NGY1ZjQwNTcwNjcwYWI5YjI",
+  "url": "https://api.github.com/repos/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/git/commits/d4b5feaa93e53f566f00ca94f5f40570670ab9b2",
+  "html_url": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/commit/d4b5feaa93e53f566f00ca94f5f40570670ab9b2",
+  "author": {
+    "name": "Kai",
+    "email": "65030330+kai987@users.noreply.github.com",
+    "date": "2026-12-10T10:28:20Z"
+  },
+  "committer": {
+    "name": "GitHub",
+    "email": "noreply@github.com",
+    "date": "2026-12-10T10:28:20Z"
+  },
+  "tree": {
+    "sha": "02123a73f0dfe4151201430fadef893ad82c6302",
+    "url": "https://api.github.com/repos/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/git/trees/02123a73f0dfe4151201430fadef893ad82c6302"
+  },
+  "message": "Merge 92a6a100d497e88beb091fc882a23a2a2a56fad7 into a10613293ff194ea65713215ac09405e27c5f28e",
+  "parents": [
+    {
+      "sha": "a10613293ff194ea65713215ac09405e27c5f28e",
+      "url": "https://api.github.com/repos/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/git/commits/a10613293ff194ea65713215ac09405e27c5f28e",
+      "html_url": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/commit/a10613293ff194ea65713215ac09405e27c5f28e"
+    },
+    {
+      "sha": "92a6a100d497e88beb091fc882a23a2a2a56fad7",
+      "url": "https://api.github.com/repos/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/git/commits/92a6a100d497e88beb091fc882a23a2a2a56fad7",
+      "html_url": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/commit/92a6a100d497e88beb091fc882a23a2a2a56fad7"
+    }
+  ],
+  "verification": {
+    "verified": true,
+    "reason": "valid",
+    "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsFcBAABCAAQBQJrGn7ECRC1aQ7uu5UhlAAA4okQAKQK1VXVRh38TM5YCJaNfYFr\na88Eyo222kzAzTcSBoXMMga8cXRrZ/Ge66NdLSTxg2Qc6aQKlSWKaoQ7BOa5VSn5\nwd1BOedV+/TALWuBWVzhDeGkrLI0K6KV7xMCdxDANp2+DhwuguwWziEi/c7zJx+7\nWgvVxI4r9o35cVx0Y2acSOMC04Xn/6L1QTSYRxkRMRMIxSI/+o6NXQ1IkD0uggKp\n3lk2OB30zRxAkNwlzPzU5/4KKqUvEqITTjEJpT5y3QTTuQIk10sNQU/VZHKcsIYj\ntE16tD9xAMJOrK3NMioMBUbSt/6MVnq3a8kwXUJdcDD6Hu5UTeNCUUecItQG8PnP\nCVNQ3x5OGwLnHIeeuXfnbeamvmQMM6U2X7LPS7JR7sIx8RS6RW2lU8XLd9F+6UZ6\n/FRHdJyxGg0qcauXNtR26pzIpQaqN2559Ljyc3puklh4mPgYgNxhMUTYbajPL+1t\n0H97Fp0NfsmfIYqb5SBOQnlKum6NSgkL0bQDjRkr42Gjv/Hn+VcB2QOXoLrOPIE1\n/w1i+LM84CJhzfSCLpUXO/9Pz3M6htpQz+1QpMozFge9jZb2b5zXR2Huj0AYta+F\njaJZum0HvxNM62SCvfZwhmeUmXJGHxHHUAYQwYmI/YWJtiNt1grJUOyd574t7pb3\n3d6w2AW/sZxME8oPTFDB\n=T6JP\n-----END PGP SIGNATURE-----\n",
+    "payload": "tree 02123a73f0dfe4151201430fadef893ad82c6302\nparent a10613293ff194ea65713215ac09405e27c5f28e\nparent 92a6a100d497e88beb091fc882a23a2a2a56fad7\nauthor Kai <65030330+kai987@users.noreply.github.com> 1796898500 +0000\ncommitter GitHub <noreply@github.com> 1796898500 +0000\n\nMerge 92a6a100d497e88beb091fc882a23a2a2a56fad7 into a10613293ff194ea65713215ac09405e27c5f28e\n",
+    "verified_at": "2026-12-10T10:28:21Z"
+  }
+}

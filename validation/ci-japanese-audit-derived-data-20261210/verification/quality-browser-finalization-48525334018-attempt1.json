@@ -1,0 +1,97 @@
+{
+  "accepted_quality_browser_jobs": [
+    {
+      "accepted_log": {
+        "bytes": 60628,
+        "path": "/workspace/scratch/83b9237bce6f/ci-audit-work/verification/quality.log",
+        "sha256": "64f3dc1d31e414d7aa2c645435534f9f35a6342fda7d4839ef86e3cdd4f88598"
+      },
+      "complete_checkpoint_job_metadata_equal": true,
+      "completed_at": "2026-12-10T10:38:01Z",
+      "conclusion": "success",
+      "executed_job_wall_seconds": 89.0,
+      "id": 149081588836,
+      "name": "quality",
+      "started_at": "2026-12-10T10:36:32Z"
+    },
+    {
+      "accepted_log": {
+        "bytes": 159254,
+        "path": "/workspace/scratch/83b9237bce6f/ci-audit-work/verification/browser.log",
+        "sha256": "dd2835e6e5d4649a26c42e7136c35d5c773ce9150ab3e3453bd3a1de7a977190"
+      },
+      "complete_checkpoint_job_metadata_equal": true,
+      "completed_at": "2026-12-10T10:39:13Z",
+      "conclusion": "success",
+      "executed_job_wall_seconds": 122.0,
+      "id": 149081588784,
+      "name": "browser",
+      "started_at": "2026-12-10T10:37:11Z"
+    }
+  ],
+  "all_checkpoint_job_ids_preserved": true,
+  "all_final_jobs_success": true,
+  "browser_learning_reports": 8,
+  "content_checks_rerun": false,
+  "empty_page_error_arrays": 13,
+  "evidence": {
+    "aggregate_acceptance": {
+      "bytes": 3720,
+      "path": "/workspace/scratch/83b9237bce6f/ci-audit-work/verification/aggregate-acceptance-48525334018-attempt1.json",
+      "sha256": "23b077e5b9604b1616a3e204f6a983d434a5d6ba778dd8d496d08978d3fc4f7c"
+    },
+    "checkout_binding": {
+      "bytes": 1089,
+      "path": "/workspace/scratch/83b9237bce6f/ci-audit-work/verification/quality-browser-checkout-48525334018-attempt1.json",
+      "sha256": "c5fb3872020da29da82f11f89e41ebc5bccd77ad7f8d97bd544a880ec237748e"
+    },
+    "checkpoint_acceptance": {
+      "bytes": 56609,
+      "path": "/workspace/scratch/83b9237bce6f/ci-audit-work/verification/quality-browser-acceptance-48525334018-attempt1.json",
+      "sha256": "34573ac90ea6b8b4f2d5bf42ec88329f278be11eddf2a72ecb81bb1c176b7dbf"
+    },
+    "checkpoint_jobs": {
+      "bytes": 45522,
+      "path": "/workspace/scratch/83b9237bce6f/ci-audit-work/verification/jobs-48525334018-quality-checkpoint.json",
+      "sha256": "f439d6aeaed0a6d9579269009a11520cf7f2ce54750e3ac48f1d82f52ce5211e"
+    },
+    "checkpoint_run": {
+      "bytes": 17546,
+      "path": "/workspace/scratch/83b9237bce6f/ci-audit-work/verification/run-48525334018-quality-checkpoint.json",
+      "sha256": "af8ac8f30aa3563575412d15a29157a5966f277f107c974ade7345c6e934bf4f"
+    },
+    "final_jobs": {
+      "bytes": 56631,
+      "path": "/workspace/scratch/83b9237bce6f/ci-audit-work/verification/jobs-48525334018-attempt1.json",
+      "sha256": "422fff6145a2a9a874c95e8e55063e30a770b906f737fb908348dea739df8b53"
+    },
+    "final_run": {
+      "bytes": 17549,
+      "path": "/workspace/scratch/83b9237bce6f/ci-audit-work/verification/run-48525334018-attempt1.json",
+      "sha256": "dafaa175a06ee66502cad096b9ad9e0b108c5527a02aaf378bfab3187350e7f1"
+    }
+  },
+  "final_aggregate_files": 69,
+  "final_aggregate_uses_exact_accepted_diagnostics": true,
+  "final_jobs": 12,
+  "final_workflow_conclusion": "success",
+  "final_workflow_status": "completed",
+  "head_sha": "92a6a100d497e88beb091fc882a23a2a2a56fad7",
+  "kind": "quality-browser-checkpoint-finalization",
+  "original_checkpoint_status_preserved": "QUALITY_BROWSER_PASS_WORKFLOW_PENDING",
+  "quality_reports": 4,
+  "run_attempt": 1,
+  "run_id": 48525334018,
+  "schema": 1,
+  "scope": "The existing 4 quality/8 Web-learning/13 empty pageErrors/39 PNG content acceptance is attached to the same completed run/attempt/job IDs and exact aggregate source transports. No browser or content check was rerun. This does not substitute for full build-proof protocol or deployment verification.",
+  "status": "PASS",
+  "tested_commit": "d4b5feaa93e53f566f00ca94f5f40570670ab9b2",
+  "tested_tree": "02123a73f0dfe4151201430fadef893ad82c6302",
+  "valid_png_files": 39,
+  "verifier": {
+    "bytes": 7107,
+    "path": "/workspace/scratch/83b9237bce6f/ci-audit-work/verification/finalize_quality_browser.py",
+    "sha256": "4f02f0f4ef1ceebf4e377e21f372067fbb985212893877aa2f3c30e57d5fe7ea"
+  },
+  "workflow_elapsed_seconds": 1170.0
+}

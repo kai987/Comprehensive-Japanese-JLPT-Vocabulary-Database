@@ -1,0 +1,40 @@
+{
+  "sha": "76498a7d9515741d463b815c529adde4a9bdb0fe",
+  "node_id": "C_kwDOWJnQcNoAKDc2NDk4YTdkOTUxNTc0MWQ0NjNiODE1YzUyOWFkZGU0YTliZGIwZmU",
+  "url": "https://api.github.com/repos/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/git/commits/76498a7d9515741d463b815c529adde4a9bdb0fe",
+  "html_url": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/commit/76498a7d9515741d463b815c529adde4a9bdb0fe",
+  "author": {
+    "name": "Kai",
+    "email": "65030330+kai987@users.noreply.github.com",
+    "date": "2026-12-10T10:52:58Z"
+  },
+  "committer": {
+    "name": "GitHub",
+    "email": "noreply@github.com",
+    "date": "2026-12-10T10:52:58Z"
+  },
+  "tree": {
+    "sha": "02123a73f0dfe4151201430fadef893ad82c6302",
+    "url": "https://api.github.com/repos/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/git/trees/02123a73f0dfe4151201430fadef893ad82c6302"
+  },
+  "message": "Merge pull request #78 from kai987/ci/japanese-audit-derived-data-20261210\n\nperf(ci): reduce Japanese audit allocation with separate diagnostics",
+  "parents": [
+    {
+      "sha": "a10613293ff194ea65713215ac09405e27c5f28e",
+      "url": "https://api.github.com/repos/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/git/commits/a10613293ff194ea65713215ac09405e27c5f28e",
+      "html_url": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/commit/a10613293ff194ea65713215ac09405e27c5f28e"
+    },
+    {
+      "sha": "92a6a100d497e88beb091fc882a23a2a2a56fad7",
+      "url": "https://api.github.com/repos/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/git/commits/92a6a100d497e88beb091fc882a23a2a2a56fad7",
+      "html_url": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/commit/92a6a100d497e88beb091fc882a23a2a2a56fad7"
+    }
+  ],
+  "verification": {
+    "verified": true,
+    "reason": "valid",
+    "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsFcBAABCAAQBQJrGoSKCRC1aQ7uu5UhlAAAdpgQAGxjp7zOXvXHsO7+qnho1pj+\n+Fz9fuVU/xSijVnv2xCTg0O1Af6twsNTJJRi2XMC93UQRGGLStxqacKzvr7N/4ny\ntO8Xz4oek4NExWVRuYaKA145iLmZbBt3BDhZ15Mke51VNFbnFLfLFTi2la4Rxtlr\nKlxxmbkfZ9Mv4ApBZc1qHkBofd/kh4lx+FE1sQ0pCQ6zAPlKz3B9K4boU2S0rQbY\ntsc/c8OqVp6fPpwwb9dmeVwb4SME6f9gb0LD7xo1WSjfvK3RA/xxpzXk/21cULRS\nV/edyWluXJvAs6M/Vv7skP8uGdqyOZMfKJUWbvB2+x4lDSRz+sKUxPRGehhYACKM\nP2EFS23pjXeWCKS9sBmZuFaQRNDVeVQwXhMvoKFuGcYtoC0VVU09F7wwMWVJb/ZR\nFkEc5axNoa1nhi9p08CRbw0OqPxG0eM4n6eG3TxZAocUkQPTYFgl0NHcMnEoLVhF\nOggy324ajD4mprCOkHz/owX6qiy5MscOylccvzeMim73Jdqx53YhFiL3YQ75y30P\nBhencIxtbAO72OMEXT1lLMkdkG/sd+kmmjcWN/jHVub1EdvfP3P7T1ySMifkC8H4\nMFjtenPRNWYKLmAgloMPOYOdxRPlmfiZdBvWtJSOeFqGuQd57EcZ5fmYw1alHh7n\nIsduAiXXF0a+opX4i8i4\n=8HGJ\n-----END PGP SIGNATURE-----\n",
+    "payload": "tree 02123a73f0dfe4151201430fadef893ad82c6302\nparent a10613293ff194ea65713215ac09405e27c5f28e\nparent 92a6a100d497e88beb091fc882a23a2a2a56fad7\nauthor Kai <65030330+kai987@users.noreply.github.com> 1796899978 +0900\ncommitter GitHub <noreply@github.com> 1796899978 +0900\n\nMerge pull request #78 from kai987/ci/japanese-audit-derived-data-20261210\n\nperf(ci): reduce Japanese audit allocation with separate diagnostics",
+    "verified_at": "2026-12-10T10:52:58Z"
+  }
+}

@@ -1,0 +1,183 @@
+{
+  "boundary": [
+    "SDK uses its pinned historical catalog, not the full build candidate.",
+    "Both Python jobs explicitly skip the two real-package source tests; the full-source workflow owns hosted real-data acceptance.",
+    "This receipt covers supporting CI only, not the full nine-build workflow or publication.",
+    "Elapsed time is run start to last job completion, not the later API update timestamp."
+  ],
+  "evidence": {
+    "infra-artifacts-48525334037.json": {
+      "bytes": 33,
+      "sha256": "d3ad979d01443a9d7342e7fbe39064b41ebdb340029293f1b099bcfb6c493c42"
+    },
+    "infra-jobs-48525334037-initial.json": {
+      "bytes": 4759,
+      "sha256": "518d83a909a867bb89bd3727a02c771eb98b8f4dd665fe52e13234c8555302ec"
+    },
+    "infra-jobs-48525334037.json": {
+      "bytes": 5323,
+      "sha256": "004379f05a2bc43135da6400a903ed0fc047eaa40b699667e8adcd04e4abe425"
+    },
+    "infra-python310.log": {
+      "bytes": 106602,
+      "sha256": "995712df16eebe87a3e9adf1c82c4cc459b314830332fd34d35032e0473a902f"
+    },
+    "infra-python312.log": {
+      "bytes": 133113,
+      "sha256": "48db944b9810cd040b1a2f4070b69afec90e09694294cdb82a6160069a777bd5"
+    },
+    "infra-run-48525334037-initial.json": {
+      "bytes": 15971,
+      "sha256": "5e1fa4d2ed8f3c76bf6996206ed0a9b01e0b11b4bbe2c688c502d8f3d4ba28a8"
+    },
+    "infra-run-48525334037.json": {
+      "bytes": 15974,
+      "sha256": "34ed437106538cb900a4e226114e0d8e817949692079cdd13ae02a0c1bbfb22d"
+    },
+    "pr78-at-new-head.json": {
+      "bytes": 21550,
+      "sha256": "2fb8b841c53d2e4cf520429b3f6acef0faf071346407c0857e8256c6aed1353d"
+    },
+    "sdk-artifacts-48525334041.json": {
+      "bytes": 823,
+      "sha256": "548a359e870e78dd2d56908ebc638e371252b6b7e0c4014caf20bf8bae9df27c"
+    },
+    "sdk-compare.log": {
+      "bytes": 35636,
+      "sha256": "dfcd1a5f78039a0948b500fe25bb3e6bb501ed880cf2107cbd3090a00143ab00"
+    },
+    "sdk-jobs-48525334041-initial.json": {
+      "bytes": 2937,
+      "sha256": "0a4511249356050b612626d8c4c589aa3e17bb7aca2392d7d493498b1dcf7c37"
+    },
+    "sdk-jobs-48525334041.json": {
+      "bytes": 3176,
+      "sha256": "1ada7b084f04c3e778b92d85154027a984bcac445b3c07b6b7b92960dec4a6ce"
+    },
+    "sdk-performance-report-48525334041-1.zip": {
+      "bytes": 736,
+      "sha256": "59f2b9b854c1624f9b33bd2e6629ecab4a397544976bbedb83ca7a260c2aaaf2"
+    },
+    "sdk-performance-report.metadata.json": {
+      "bytes": 873,
+      "sha256": "0e442f3e82c6174d05df33007ceaaf3bcad173874d89895588b26cb254e9b40d"
+    },
+    "sdk-performance.json": {
+      "bytes": 2039,
+      "sha256": "62b3f88113ce708b29f7d6277e4ce6104927e49ed95834795e4b7927f46de280"
+    },
+    "sdk-run-48525334041-initial.json": {
+      "bytes": 15997,
+      "sha256": "78609ac5f293596e1b78d931a268d4fc32f4bcb6ac389a7fa945730930a50db6"
+    },
+    "sdk-run-48525334041.json": {
+      "bytes": 16000,
+      "sha256": "356159139cd2309e8faf961af0161009ece23f58ac6ff612c8562ff957f560d9"
+    },
+    "tested-merge-commit.json": {
+      "bytes": 76231,
+      "sha256": "02167dd30033c34b51561e94499cccb2cb3467bd0ce927f79dfc72cb2dac1933"
+    }
+  },
+  "head_sha": "92a6a100d497e88beb091fc882a23a2a2a56fad7",
+  "infrastructure": {
+    "artifacts": 0,
+    "elapsed_seconds": 85.0,
+    "python": [
+      {
+        "all_job_steps_success": true,
+        "job_id": 149078463972,
+        "job_seconds": 66.0,
+        "log": "infra-python310.log",
+        "skips": [
+          {
+            "reason": "set VOCAB_JA_SOURCE_DIR to run pinned real-package acceptance",
+            "test": "test_real_counts_and_explicit_language_filter"
+          },
+          {
+            "reason": "set VOCAB_JA_SOURCE_DIR to run pinned real-package acceptance",
+            "test": "test_source_identities_hashes_licenses_and_known_gap"
+          }
+        ],
+        "static_checks": {
+          "compileall": "passed",
+          "ruff_F821_F822_F823": "passed",
+          "shell_bash_n": "passed"
+        },
+        "test_seconds": 50.551,
+        "tests_discovered": 494,
+        "tests_passed": 492,
+        "tests_skipped": 2,
+        "version": "3.10"
+      },
+      {
+        "all_job_steps_success": true,
+        "job_id": 149078464515,
+        "job_seconds": 82.0,
+        "log": "infra-python312.log",
+        "skips": [
+          {
+            "reason": "set VOCAB_JA_SOURCE_DIR to run pinned real-package acceptance",
+            "test": "test_real_counts_and_explicit_language_filter"
+          },
+          {
+            "reason": "set VOCAB_JA_SOURCE_DIR to run pinned real-package acceptance",
+            "test": "test_source_identities_hashes_licenses_and_known_gap"
+          }
+        ],
+        "static_checks": {
+          "compileall": "passed",
+          "ruff_F821_F822_F823": "passed",
+          "shell_bash_n": "passed"
+        },
+        "test_seconds": 69.076,
+        "tests_discovered": 494,
+        "tests_passed": 492,
+        "tests_skipped": 2,
+        "version": "3.12"
+      }
+    ],
+    "run_id": 48525334037,
+    "status": "success",
+    "url": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/48525334037"
+  },
+  "pull_request": 78,
+  "repository": "kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database",
+  "run_attempt": 1,
+  "schema": 1,
+  "sdk": {
+    "all_job_steps_success": true,
+    "artifact_id": 16393189158,
+    "batch_request_count_gate_passed": true,
+    "batch_requests_baseline": 1414,
+    "batch_requests_optimized": 929,
+    "distinct_queries": 1515,
+    "elapsed_seconds": 52.0,
+    "frozen_catalog": {
+      "snapshot": "18bcfffb78a3d3d00b2d54280aa9569bceb712dd251e4cf1b0214f03c392df66",
+      "version": "834854b66761feeff3bc"
+    },
+    "github_digest_verified": true,
+    "job_id": 149078470638,
+    "job_seconds": 49.0,
+    "lexical_cases": 294,
+    "matched_outputs": true,
+    "occurrences": 4125,
+    "performance_repetitions": 3,
+    "reference_checks": 1230,
+    "report_matches_log_canonical_json": true,
+    "run_id": 48525334041,
+    "status": "success",
+    "url": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/48525334041",
+    "wall_time_improvement_is_not_an_acceptance_gate": true,
+    "warm_requests_baseline_and_optimized": 0,
+    "zip_bytes": 736,
+    "zip_sha256": "59f2b9b854c1624f9b33bd2e6629ecab4a397544976bbedb83ca7a260c2aaaf2"
+  },
+  "status": "PASS",
+  "tested_merge_commit_from_logs": "d4b5feaa93e53f566f00ca94f5f40570670ab9b2",
+  "verifier": {
+    "bytes": 12343,
+    "sha256": "b609e7b0937906a824b17c94391b13c5daa38ea73ead4867ae0a922d3a94b1df"
+  }
+}

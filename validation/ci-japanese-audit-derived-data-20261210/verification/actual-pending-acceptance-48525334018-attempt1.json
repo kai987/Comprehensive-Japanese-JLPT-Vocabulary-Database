@@ -1,0 +1,1188 @@
+{
+  "schema": 1,
+  "kind": "independent-ci-pending-artifact-acceptance",
+  "status": "PASS",
+  "requested_run": {
+    "id": 48525334018,
+    "attempt": 1,
+    "pr_head": "92a6a100d497e88beb091fc882a23a2a2a56fad7",
+    "tested_merge": "d4b5feaa93e53f566f00ca94f5f40570670ab9b2"
+  },
+  "verification_method": "Independent standard-library proof, ZIP, metadata, snapshot and original log inspection; no candidate validation imports or new builds.",
+  "unverified": [
+    "Actual newly published public catalog body was not supplied to this invocation; all nine complete inventories exactly match the trusted prior full proof.",
+    "Current-run large JSON state body was not downloaded locally. Every descriptor payload byte/SHA equals the trusted full candidate inventory; complete payload checks by formal consumers are bound through checked helper/benchmark code and successful job results.",
+    "Current-run raw DB state files were not downloaded; exact six-file sealed inventory and DB keys are bound through pending seed, joined reference, consumers and canonical full audits.",
+    "This artifact verifier compares opaque DB/learning subset digests to the prior exact full proof. It does not rerun the expensive original content audits or browser semantic assertions."
+  ],
+  "identity": {
+    "run_id": 48525334018,
+    "attempt": 1,
+    "tested_commit": "d4b5feaa93e53f566f00ca94f5f40570670ab9b2",
+    "candidate_producer": "8321a48bf10bdcbd0a621e1b94195e24e57812f1937e96ded2947bde93ca6d24",
+    "runtime": {
+      "python": "3.12.16 (main, Oct 26 2026, 02:48:44) [GCC 15.2.0]",
+      "sqlite_source_id": "2024-08-13 09:16:08 c9c2ab54ba1f5f46360f1b4f35d849cd3f080e6fc2b6c60e91b16c63f69aalt1"
+    }
+  },
+  "db_seed_keys": {
+    "master": "ea5ad288c2aa3cfe81ddce1a2f7b2eafb6bd83b5ee73fb5d4cac8d6378ac1d05",
+    "examples": "4b5f28e899dd75e5d7b0a1651681efbed1782cbb147a3aa502c73cfc14852eff",
+    "chinese": "1624e2fa5999115b9db669f03fa6086031d2923a8dd4d4cde854385c8fdf223d"
+  },
+  "db_seed_inventory_matches_prior": true,
+  "json_snapshot": {
+    "schema": 2,
+    "parent": {
+      "kind": "db-seed-pending",
+      "sha256": "64f6cfd95810f409be0cd07b224dae6f8dcade99a351aa7153c8cf2af89f8b0c"
+    },
+    "key": "f867f4b4c8e5571b778c1b761a10d907d09b55d221134d6cf93d10d3ae647b40",
+    "file_count": 2649,
+    "payload_file_count": 2648,
+    "payload_bytes": 400644709,
+    "total_bytes": 400957089,
+    "core_manifest": {
+      "bytes": 312380,
+      "sha256": "7ba2df4e070735f7a91e09896099bf6a6a7aa09da13c4487036432c7f6fc4500"
+    },
+    "inventory_canonical_sha256": "4350e29c77780cb1c84cf1271c5bb8332111fc6975905b14d07c32853c31b992",
+    "core_payload_canonical_sha256": "e734c1300b3cf290e2a235033ae1a03b69b28036e7482cebd4873056cb64f1f9",
+    "payloads_match_trusted_full_proof": true,
+    "actual_downloaded_snapshot_bytes_rehashed": false,
+    "scope": "Descriptor, complete byte/SHA inventory and code/layer identity verified independently; large current-run snapshot body not downloaded by this verifier."
+  },
+  "pending_json_acceptance": {
+    "stage_schema": 3,
+    "snapshot_schema": 2,
+    "raw_kind": "json-seed-pending",
+    "raw_comparison_authority": null,
+    "assembled_comparison_authority": true,
+    "db_pending_raw_sha256": "64f6cfd95810f409be0cd07b224dae6f8dcade99a351aa7153c8cf2af89f8b0c",
+    "json_pending_raw_sha256": "5b217912f1bba3d32eb707c47c442871e3800d2256212af44a7fd2b01e6751a6",
+    "snapshot_raw_sha256": "3af54e5a625e6e3efef9f77fb10d60564ae2c9f2a170f21c3a7028d6adb3237f",
+    "formal_reference_raw_sha256": "ffa2d001f9c12384f32302d94330d3c97e4563ddb4c7f9403af02f628b86f38c",
+    "complete_evidence_sha256": "dfca6e8ae40fb0e2c98f6d50a9981c08d0db94e54e89a7c6042242df91f35882",
+    "pending_context_excludes_baseline_producer": true,
+    "pending_record_excludes_formal_reference": true,
+    "complete_raw_pending_proof_equals_cold_candidate_and_prior": true,
+    "scope": "Original raw pending bytes remain null; only the assembled in-memory summary marks true. Complete proof, all other metrics, actual consumer log events and exact parent SHA links are independently checked.",
+    "original_log_acceptance_events": {
+      "json-warm": {
+        "timestamp": "2026-12-10T10:41:16.0735261Z",
+        "job_id": 149084999400,
+        "stage": "json-seed-acceptance",
+        "comparison": "exact-cold-reference",
+        "db_seed_sha256": "64f6cfd95810f409be0cd07b224dae6f8dcade99a351aa7153c8cf2af89f8b0c",
+        "json_seed_sha256": "5b217912f1bba3d32eb707c47c442871e3800d2256212af44a7fd2b01e6751a6",
+        "reference_sha256": "ffa2d001f9c12384f32302d94330d3c97e4563ddb4c7f9403af02f628b86f38c",
+        "evidence_sha256": "dfca6e8ae40fb0e2c98f6d50a9981c08d0db94e54e89a7c6042242df91f35882"
+      },
+      "json-recovery": {
+        "timestamp": "2026-12-10T10:40:13.6902964Z",
+        "job_id": 149084999438,
+        "stage": "json-seed-acceptance",
+        "comparison": "exact-cold-reference",
+        "db_seed_sha256": "64f6cfd95810f409be0cd07b224dae6f8dcade99a351aa7153c8cf2af89f8b0c",
+        "json_seed_sha256": "5b217912f1bba3d32eb707c47c442871e3800d2256212af44a7fd2b01e6751a6",
+        "reference_sha256": "ffa2d001f9c12384f32302d94330d3c97e4563ddb4c7f9403af02f628b86f38c",
+        "evidence_sha256": "dfca6e8ae40fb0e2c98f6d50a9981c08d0db94e54e89a7c6042242df91f35882"
+      },
+      "assemble": {
+        "timestamp": "2026-12-10T10:47:27.6735382Z",
+        "job_id": 149089858745,
+        "stage": "json-seed-acceptance",
+        "comparison": "exact-cold-reference",
+        "db_seed_sha256": "64f6cfd95810f409be0cd07b224dae6f8dcade99a351aa7153c8cf2af89f8b0c",
+        "json_seed_sha256": "5b217912f1bba3d32eb707c47c442871e3800d2256212af44a7fd2b01e6751a6",
+        "reference_sha256": "ffa2d001f9c12384f32302d94330d3c97e4563ddb4c7f9403af02f628b86f38c",
+        "evidence_sha256": "dfca6e8ae40fb0e2c98f6d50a9981c08d0db94e54e89a7c6042242df91f35882"
+      }
+    }
+  },
+  "cache_recovery": {
+    "matrix": {
+      "baseline": {
+        "database": {
+          "master": false,
+          "examples": false,
+          "chinese": false
+        },
+        "json": null
+      },
+      "candidate": {
+        "database": {
+          "master": false,
+          "examples": false,
+          "chinese": false
+        },
+        "json": false
+      },
+      "db-seed": {
+        "database": {
+          "master": false,
+          "examples": false,
+          "chinese": false
+        },
+        "json": false
+      },
+      "db-warm": {
+        "database": {
+          "master": true,
+          "examples": true,
+          "chinese": true
+        },
+        "json": false
+      },
+      "db-partial": {
+        "database": {
+          "master": true,
+          "examples": false,
+          "chinese": true
+        },
+        "json": false
+      },
+      "json-seed": {
+        "database": {
+          "master": true,
+          "examples": true,
+          "chinese": true
+        },
+        "json": false
+      },
+      "json-warm": {
+        "database": {
+          "master": true,
+          "examples": true,
+          "chinese": true
+        },
+        "json": true
+      },
+      "json-missing": {
+        "database": {
+          "master": true,
+          "examples": true,
+          "chinese": true
+        },
+        "json": false
+      },
+      "json-corrupt": {
+        "database": {
+          "master": true,
+          "examples": true,
+          "chinese": true
+        },
+        "json": false
+      }
+    },
+    "db_partial_recoveries": 1,
+    "json_missing_recoveries": 1,
+    "json_corrupt_recoveries": 1,
+    "total_recoveries": 3,
+    "json_warm_hits": 1,
+    "json_initial_seeds": 1,
+    "candidate_proofs_exact_after_all_recoveries": true
+  },
+  "timings": {
+    "baseline": {
+      "cold_seconds": 46.532,
+      "audit_wall_seconds": 20.549,
+      "subprocess_seconds": 67.328,
+      "optional_group_seconds": 0,
+      "optional_member_seconds": 0,
+      "japanese_profile": null
+    },
+    "candidate": {
+      "cold_seconds": 116.326,
+      "audit_wall_seconds": 77.332,
+      "subprocess_seconds": 194.396,
+      "optional_group_seconds": 48.272,
+      "optional_member_seconds": 59.657,
+      "japanese_profile": {
+        "profile_canonical_sha256": "93364fc9ed8a563d5e4ff0cdad522f9f024810a2001f9c2b0126eadbf22c412f",
+        "total_seconds": 47.69573097599999,
+        "phases_seconds": {
+          "input_file_proof": 0.11428872900000897,
+          "structural_validation": 8.457611942000028,
+          "source_loading": 15.355042546999982,
+          "source_index": 4.220613242000013,
+          "editorial_loading": 0.059168102999990424,
+          "sidecar_reads": 1.9614036250000026,
+          "core_reads": 5.196329594000019,
+          "core_reconstruction": 12.316522100999975,
+          "provenance": 0.011439114000040718,
+          "orchestration": 0.0033119789999318527
+        },
+        "counters": {
+          "core_entries": 219427,
+          "core_senses": 680123,
+          "source_records": 150123,
+          "core_files_read": 1024,
+          "japanese_buckets": 256,
+          "source_pos_computations": 150123,
+          "source_english_computations": 121984,
+          "target_projection_computations": 43997,
+          "target_english_computations": 340403
+        },
+        "scope": "Diagnostic work only, already inside Japanese worker and optional group wall; no additional proof authority or wall-time addition."
+      }
+    },
+    "db-seed": {
+      "cold_seconds": 125.238,
+      "audit_wall_seconds": 78.098,
+      "subprocess_seconds": 204.056,
+      "optional_group_seconds": 48.736,
+      "optional_member_seconds": 61.262,
+      "japanese_profile": {
+        "profile_canonical_sha256": "40fcd80856c4c2df1088f06739ae7463aec4783d7d9daf16e72894fea83c6886",
+        "total_seconds": 48.15461870500002,
+        "phases_seconds": {
+          "input_file_proof": 0.11415675400002101,
+          "structural_validation": 8.739337132999992,
+          "source_loading": 15.399147053000007,
+          "source_index": 4.213822254999997,
+          "editorial_loading": 0.05902939599999968,
+          "sidecar_reads": 2.030457670000004,
+          "core_reads": 5.197594756000029,
+          "core_reconstruction": 12.386484628999938,
+          "provenance": 0.011312510999999859,
+          "orchestration": 0.0032765480000307434
+        },
+        "counters": {
+          "core_entries": 219427,
+          "core_senses": 680123,
+          "source_records": 150123,
+          "core_files_read": 1024,
+          "japanese_buckets": 256,
+          "source_pos_computations": 150123,
+          "source_english_computations": 121984,
+          "target_projection_computations": 43997,
+          "target_english_computations": 340403
+        },
+        "scope": "Diagnostic work only, already inside Japanese worker and optional group wall; no additional proof authority or wall-time addition."
+      }
+    },
+    "db-warm": {
+      "cold_seconds": 82.537,
+      "audit_wall_seconds": 68.715,
+      "subprocess_seconds": 151.931,
+      "optional_group_seconds": 43.958,
+      "optional_member_seconds": 54.439,
+      "japanese_profile": {
+        "profile_canonical_sha256": "0d482c096a435a13dee45b4e689c51293358f483e559d8951f85cd43e08d71fa",
+        "total_seconds": 43.51926649400002,
+        "phases_seconds": {
+          "input_file_proof": 0.11150208899999825,
+          "structural_validation": 7.432136603000004,
+          "source_loading": 12.967518347999999,
+          "source_index": 3.9407896259999973,
+          "editorial_loading": 0.050407922999994526,
+          "sidecar_reads": 1.900586805000131,
+          "core_reads": 5.044068897999864,
+          "core_reconstruction": 12.057308853000023,
+          "provenance": 0.012328414999984716,
+          "orchestration": 0.0026189340000257744
+        },
+        "counters": {
+          "core_entries": 219427,
+          "core_senses": 680123,
+          "source_records": 150123,
+          "core_files_read": 1024,
+          "japanese_buckets": 256,
+          "source_pos_computations": 150123,
+          "source_english_computations": 121984,
+          "target_projection_computations": 43997,
+          "target_english_computations": 340403
+        },
+        "scope": "Diagnostic work only, already inside Japanese worker and optional group wall; no additional proof authority or wall-time addition."
+      }
+    },
+    "db-partial": {
+      "cold_seconds": 84.99,
+      "audit_wall_seconds": 70.298,
+      "subprocess_seconds": 155.966,
+      "optional_group_seconds": 45.36,
+      "optional_member_seconds": 55.461,
+      "japanese_profile": {
+        "profile_canonical_sha256": "bd24deb8f76814421aff693fef91eb99dddda6f5a5583598d06cfc6b79a08119",
+        "total_seconds": 44.84839878899999,
+        "phases_seconds": {
+          "input_file_proof": 0.11581697700000859,
+          "structural_validation": 7.009594694999976,
+          "source_loading": 13.23775323000001,
+          "source_index": 3.9639220589999695,
+          "editorial_loading": 0.050749685000027966,
+          "sidecar_reads": 2.526022777000719,
+          "core_reads": 5.496264952998672,
+          "core_reconstruction": 12.432930591000627,
+          "provenance": 0.012655397999992601,
+          "orchestration": 0.0026884239999844795
+        },
+        "counters": {
+          "core_entries": 219427,
+          "core_senses": 680123,
+          "source_records": 150123,
+          "core_files_read": 1024,
+          "japanese_buckets": 256,
+          "source_pos_computations": 150123,
+          "source_english_computations": 121984,
+          "target_projection_computations": 43997,
+          "target_english_computations": 340403
+        },
+        "scope": "Diagnostic work only, already inside Japanese worker and optional group wall; no additional proof authority or wall-time addition."
+      }
+    },
+    "json-seed": {
+      "cold_seconds": 96.21,
+      "audit_wall_seconds": 77.773,
+      "subprocess_seconds": 174.742,
+      "optional_group_seconds": 48.469,
+      "optional_member_seconds": 60.425,
+      "japanese_profile": {
+        "profile_canonical_sha256": "a65920c297d7e921ba2757e9554071976c0e7374c46165c989a3412d001fb398",
+        "total_seconds": 47.88592328200002,
+        "phases_seconds": {
+          "input_file_proof": 0.11418122000000608,
+          "structural_validation": 8.822197538000012,
+          "source_loading": 15.257936563999976,
+          "source_index": 4.161320469999993,
+          "editorial_loading": 0.06035151400001837,
+          "sidecar_reads": 2.001293680999737,
+          "core_reads": 5.185839415000629,
+          "core_reconstruction": 12.267894754999674,
+          "provenance": 0.011670660999982374,
+          "orchestration": 0.003237463999994361
+        },
+        "counters": {
+          "core_entries": 219427,
+          "core_senses": 680123,
+          "source_records": 150123,
+          "core_files_read": 1024,
+          "japanese_buckets": 256,
+          "source_pos_computations": 150123,
+          "source_english_computations": 121984,
+          "target_projection_computations": 43997,
+          "target_english_computations": 340403
+        },
+        "scope": "Diagnostic work only, already inside Japanese worker and optional group wall; no additional proof authority or wall-time addition."
+      }
+    },
+    "json-warm": {
+      "cold_seconds": 92.004,
+      "audit_wall_seconds": 82.501,
+      "subprocess_seconds": 175.287,
+      "optional_group_seconds": 52.904,
+      "optional_member_seconds": 65.68,
+      "japanese_profile": {
+        "profile_canonical_sha256": "96feb12b7075a701d871b78d97fe7c7f584f7b954dfcf32118b88ba3f2afa5a7",
+        "total_seconds": 52.308735756000004,
+        "phases_seconds": {
+          "input_file_proof": 0.11317224000001147,
+          "structural_validation": 9.036963836000012,
+          "source_loading": 16.040131453999976,
+          "source_index": 4.323077197999993,
+          "editorial_loading": 0.06170698799999741,
+          "sidecar_reads": 2.4402432059998205,
+          "core_reads": 6.333672649000107,
+          "core_reconstruction": 13.944222374000105,
+          "provenance": 0.012199121000008972,
+          "orchestration": 0.003346689999972341
+        },
+        "counters": {
+          "core_entries": 219427,
+          "core_senses": 680123,
+          "source_records": 150123,
+          "core_files_read": 1024,
+          "japanese_buckets": 256,
+          "source_pos_computations": 150123,
+          "source_english_computations": 121984,
+          "target_projection_computations": 43997,
+          "target_english_computations": 340403
+        },
+        "scope": "Diagnostic work only, already inside Japanese worker and optional group wall; no additional proof authority or wall-time addition."
+      }
+    },
+    "json-missing": {
+      "cold_seconds": 110.598,
+      "audit_wall_seconds": 93.474,
+      "subprocess_seconds": 204.99,
+      "optional_group_seconds": 58.374,
+      "optional_member_seconds": 72.281,
+      "japanese_profile": {
+        "profile_canonical_sha256": "d387d8748c2bb0c7cfcf48411051b930edcca96ca9924a82ab274157fa66b27a",
+        "total_seconds": 57.82777352699998,
+        "phases_seconds": {
+          "input_file_proof": 0.14481194900000105,
+          "structural_validation": 10.402625917999984,
+          "source_loading": 16.80510727799998,
+          "source_index": 4.96282366600002,
+          "editorial_loading": 0.06489384299999301,
+          "sidecar_reads": 2.540648200999726,
+          "core_reads": 6.654402535000315,
+          "core_reconstruction": 16.233078963000025,
+          "provenance": 0.015538026999990961,
+          "orchestration": 0.0038431469999409273
+        },
+        "counters": {
+          "core_entries": 219427,
+          "core_senses": 680123,
+          "source_records": 150123,
+          "core_files_read": 1024,
+          "japanese_buckets": 256,
+          "source_pos_computations": 150123,
+          "source_english_computations": 121984,
+          "target_projection_computations": 43997,
+          "target_english_computations": 340403
+        },
+        "scope": "Diagnostic work only, already inside Japanese worker and optional group wall; no additional proof authority or wall-time addition."
+      }
+    },
+    "json-corrupt": {
+      "cold_seconds": 109.346,
+      "audit_wall_seconds": 90.854,
+      "subprocess_seconds": 201.118,
+      "optional_group_seconds": 56.656,
+      "optional_member_seconds": 70.285,
+      "japanese_profile": {
+        "profile_canonical_sha256": "83cd2094fd07e8bda1b53cf53e60f30aced9811767a4ea2930852a0feb2eb73d",
+        "total_seconds": 56.11695076800004,
+        "phases_seconds": {
+          "input_file_proof": 0.1441571419999832,
+          "structural_validation": 10.146408696000037,
+          "source_loading": 16.53367469699998,
+          "source_index": 4.932034798000018,
+          "editorial_loading": 0.06587890499997684,
+          "sidecar_reads": 2.388123440000129,
+          "core_reads": 6.142329636999023,
+          "core_reconstruction": 15.745097982000914,
+          "provenance": 0.015399191999961204,
+          "orchestration": 0.003846279000015329
+        },
+        "counters": {
+          "core_entries": 219427,
+          "core_senses": 680123,
+          "source_records": 150123,
+          "core_files_read": 1024,
+          "japanese_buckets": 256,
+          "source_pos_computations": 150123,
+          "source_english_computations": 121984,
+          "target_projection_computations": 43997,
+          "target_english_computations": 340403
+        },
+        "scope": "Diagnostic work only, already inside Japanese worker and optional group wall; no additional proof authority or wall-time addition."
+      }
+    }
+  },
+  "timing_totals": {
+    "subprocess_cumulative_work_seconds": 1529.814,
+    "audit_cumulative_wall_seconds": 659.594,
+    "same_runner_cold_reduction_percent": -149.99,
+    "scope": "Nine subprocess/audit sums are cumulative work; cross-job cache observations have no speedup claim."
+  },
+  "transport": {
+    "ci-cold-result": {
+      "artifact_id": 16393909436,
+      "name": "ci-cold-result-48525334018-1",
+      "zip_bytes": 521901,
+      "zip_sha256": "f296e1436dbb300c90f91af958ea78e2cb94230dbd1a4fe8b10b4b47845ab851",
+      "member_count": 1,
+      "member_inventory_canonical_sha256": "48bd784abb22d031aea6ce6e86e72ae15bfee886a0ebd2de985152c5bc86d35d"
+    },
+    "ci-db-seed-result": {
+      "artifact_id": 16393679480,
+      "name": "ci-db-seed-result-48525334018-1",
+      "zip_bytes": 393757,
+      "zip_sha256": "a1aa4f2442469514278ca902d8e8247bf16e4169f775981eb3ca88e8eb7b480b",
+      "member_count": 1,
+      "member_inventory_canonical_sha256": "886d8ffea32c7ce2d0668ff7f46fe30b35c219e4646cea3ea1ddb27af8f45261"
+    },
+    "ci-seed-reference": {
+      "artifact_id": 16398455021,
+      "name": "ci-seed-reference-48525334018-1",
+      "zip_bytes": 914279,
+      "zip_sha256": "fcfa08a7c680c3eec0283eaa141a78927ace8dced680fd8aa6345f379d62ae99",
+      "member_count": 1,
+      "member_inventory_canonical_sha256": "35e0aca28b7c81f7d757b8f7e014734cf07eca2947e9ec2fffb902e232ba3a15"
+    },
+    "ci-json-snapshot": {
+      "artifact_id": 16398465348,
+      "name": "ci-json-snapshot-48525334018-1",
+      "zip_bytes": 242268,
+      "zip_sha256": "6bea3fa27d059e30a39dfcd970f02f751ac6f7674906a9aae4fc78a016c34502",
+      "member_count": 1,
+      "member_inventory_canonical_sha256": "b7a29853d17871f621cb8c91e3eed37bf14beff0bcce251f8e2b827182f46758"
+    },
+    "ci-result-db-cache": {
+      "artifact_id": 16398411987,
+      "name": "ci-result-db-cache-48525334018-1",
+      "zip_bytes": 785741,
+      "zip_sha256": "2af3c03338e8cfa121f272d6fab4385a2685b6585fa6185b4ccbb4b012636d4e",
+      "member_count": 1,
+      "member_inventory_canonical_sha256": "c9856343bd7a6916406a15589b1d18599588271405b690c7b63388c46129c7a6"
+    },
+    "ci-result-json-seed": {
+      "artifact_id": 16397810502,
+      "name": "ci-result-json-seed-48525334018-1",
+      "zip_bytes": 393444,
+      "zip_sha256": "8cdfbd79f74e5bce1d511fd3a2928f31de91512db8f100715d8f1c59579c16a9",
+      "member_count": 1,
+      "member_inventory_canonical_sha256": "4f6ebe882bd14ad5d0245ecf38e894a9372a36264caf04a3fb76388b48f3bc50"
+    },
+    "ci-result-json-warm": {
+      "artifact_id": 16395727546,
+      "name": "ci-result-json-warm-48525334018-1",
+      "zip_bytes": 393520,
+      "zip_sha256": "01dfc85056c3e56ab6185895c02188affa3723eef68fa9e2196460ac2cb13090",
+      "member_count": 1,
+      "member_inventory_canonical_sha256": "8fbde23ace2afd8279fda35c99a1dd8dfcf88d5f403c0e58aa6c4f2c00702d86"
+    },
+    "ci-result-json-recovery": {
+      "artifact_id": 16397847691,
+      "name": "ci-result-json-recovery-48525334018-1",
+      "zip_bytes": 785969,
+      "zip_sha256": "a589193c084c99f53692f13061ca91c8041aac9f47431bbadf8602846733344b",
+      "member_count": 1,
+      "member_inventory_canonical_sha256": "ac0dad32228e67ddcdf87c09a9214ea5164daa3192f32e91faa8b9579e491923"
+    },
+    "ci-seed-diagnostics": {
+      "artifact_id": 16398455026,
+      "name": "ci-seed-diagnostics-48525334018-1",
+      "zip_bytes": 704,
+      "zip_sha256": "be68500a640645661a7ce2c89798d451842ce16ba434169b49d98c8bcbb7c66b",
+      "member_count": 2,
+      "member_inventory_canonical_sha256": "03764e401d5806b757356c4849a6f80a56272a2e84b3c300000ec8f4ecdf210b"
+    },
+    "ci-assembled-diagnostics": {
+      "artifact_id": 16397537996,
+      "name": "ci-assembled-diagnostics-48525334018-1",
+      "zip_bytes": 3868569,
+      "zip_sha256": "d474eebc274556434eb7b4f29af0c69e36243b5cfccb02e2ef4daf7268af7996",
+      "member_count": 7,
+      "member_inventory_canonical_sha256": "29b3deca9727de4ea4224f6218b193e31011b5d5d53e9fcde26bd9d46cc7204c"
+    },
+    "ci-cold-diagnostics": {
+      "artifact_id": 16394264020,
+      "name": "ci-cold-diagnostics-48525334018-1",
+      "zip_bytes": 524116,
+      "zip_sha256": "ce0d91c6da33d4d1c0fdec69adcc2d9d28955e8b8ebbe210f1be711018306a3e",
+      "member_count": 4,
+      "member_inventory_canonical_sha256": "4bae36d40a20e94f9bd7e6a20ea1fee9eda5f093f6e16c137d6dffce1a36e6c2"
+    },
+    "ci-db-seed-diagnostics": {
+      "artifact_id": 16393679485,
+      "name": "ci-db-seed-diagnostics-48525334018-1",
+      "zip_bytes": 395970,
+      "zip_sha256": "3f3d58a87dbf09db336974f637afaaed744ac683e403f6f299eab4119500e138",
+      "member_count": 4,
+      "member_inventory_canonical_sha256": "164f09c912f325d1975c6469e7ed3f9ffbd1cc38ddfd57bec7f6aef9eeceb6a2"
+    },
+    "ci-db-cache-diagnostics": {
+      "artifact_id": 16398137065,
+      "name": "ci-db-cache-diagnostics-48525334018-1",
+      "zip_bytes": 787963,
+      "zip_sha256": "16744ba0ee244ec666a3912814038948dbff1e84da17f9ca8261a56a2794c7ec",
+      "member_count": 4,
+      "member_inventory_canonical_sha256": "7fea56e93f13cabe0baa20d591a3f3bf64b553d1cd3653a44119d0e0a439bb7d"
+    },
+    "ci-json-seed-diagnostics": {
+      "artifact_id": 16397775573,
+      "name": "ci-json-seed-diagnostics-48525334018-1",
+      "zip_bytes": 395629,
+      "zip_sha256": "c9fc0db9e40e2eeaea706107875e20cab8c040f6741a8e7ad74cc4c4c67b71eb",
+      "member_count": 4,
+      "member_inventory_canonical_sha256": "accdf7caf3af049e68dcc85f78bf8155af863a47974c27da08e8794c549918c2"
+    },
+    "ci-json-warm-diagnostics": {
+      "artifact_id": 16395577888,
+      "name": "ci-json-warm-diagnostics-48525334018-1",
+      "zip_bytes": 395704,
+      "zip_sha256": "5c0678ea9fe969340b65ca1ef3249985cbd1c64247fb86b042a1329207d1ad13",
+      "member_count": 4,
+      "member_inventory_canonical_sha256": "86e6688698770690af28d1e300bb95d7c34e8a7cd4728625b5aefe91ef71596a"
+    },
+    "ci-json-recovery-diagnostics": {
+      "artifact_id": 16397772765,
+      "name": "ci-json-recovery-diagnostics-48525334018-1",
+      "zip_bytes": 788171,
+      "zip_sha256": "7ac0b3e10e40989d623db7c25a8310b2e339637b0fd76768395d642253653c82",
+      "member_count": 4,
+      "member_inventory_canonical_sha256": "d1870886452852b9b6c41308b1e022d5e93d86d6548e245a2126ac0f135d92f5"
+    }
+  },
+  "all_required_small_artifact_zip_bytes_verified": true,
+  "internal_run_receipt_count": 6,
+  "github_run": {
+    "id": 48525334018,
+    "run_attempt": 1,
+    "head_sha": "92a6a100d497e88beb091fc882a23a2a2a56fad7",
+    "html_url": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/48525334018",
+    "status": "completed",
+    "conclusion": "success",
+    "run_started_at": "2026-12-10T10:28:24Z",
+    "updated_at": "2026-12-10T10:47:55Z"
+  },
+  "code_identity": {
+    "pr_head": "92a6a100d497e88beb091fc882a23a2a2a56fad7",
+    "tested_merge": "d4b5feaa93e53f566f00ca94f5f40570670ab9b2",
+    "tested_tree": "02123a73f0dfe4151201430fadef893ad82c6302",
+    "context": {
+      "producer_inputs_sha256": "f0d92cbbdf602230627b1214a788af54c8e9e3bd00bd434cdb1336d8b3dd0337",
+      "benchmarks": {
+        "data-build-performance.py": {
+          "bytes": 77701,
+          "sha256": "d177194b646c1f898a210c4d3c61a32a1b23ad941446042b7b3c0b19c19e767d"
+        },
+        "build_audit_workers.py": {
+          "bytes": 7882,
+          "sha256": "d1c47d9cb60fff1c159df828db8ce3518a3d3962904dc32d5561bce06f13f260"
+        },
+        "chinese_correction_audit.py": {
+          "bytes": 15894,
+          "sha256": "04a7e0599a00cc172063e02b17071b18e8aef9898cf55e02b8424b3941bd3fa7"
+        },
+        "chinese_matching_audit.py": {
+          "bytes": 33421,
+          "sha256": "b08586475668cc70864c0139a92662ef3de945be2059b0f7916abf204fe9e79e"
+        },
+        "historical_context.py": {
+          "bytes": 1734,
+          "sha256": "f6a7d6919b9fb94bd704d0a81e6a1b267b1ecd64b2a1c86f830351e9ee83fda4"
+        },
+        "paged_catalog_audit.py": {
+          "bytes": 6429,
+          "sha256": "7a54900d08870ac8f0aa2deb563f774aaa8685d43e51aba0fd38aad88f049878"
+        },
+        "japanese_catalog_audit.py": {
+          "bytes": 30354,
+          "sha256": "112c26bb0ef548e8c105e3937bb9d74b929fcf8bd247299b2a39d58b6f478720"
+        },
+        "japanese_learning_audit.py": {
+          "bytes": 18055,
+          "sha256": "1fe625b32b784137f2c0339a17427e9b3df623da9e215293b99ec46bd78fccff"
+        },
+        "pitch_accent_audit.py": {
+          "bytes": 11477,
+          "sha256": "43e5b147074afd4c56dd64833101448f4d87dd11669b3804796dcc247b8aaa66"
+        }
+      },
+      "ci_helpers": {
+        "cache_snapshot.py": {
+          "bytes": 16135,
+          "sha256": "a784a922cb66226492dd1a2b81bd6e201a60868416d1c66ed62b0e2796ebe8be"
+        }
+      },
+      "frozen_lock": {
+        "bytes": 369,
+        "sha256": "e9d7a9dac4beb9cc205f965ef41238b0d4bc42e027c3ecd32839f81e607b10b3"
+      }
+    }
+  },
+  "job_timing": {
+    "jobs": {
+      "route": {
+        "id": 149078464205,
+        "runner_id": 1000025336,
+        "runner_name": "GitHub Actions 1000025336",
+        "started_at": "2026-12-10T10:28:27Z",
+        "completed_at": "2026-12-10T10:28:42Z",
+        "wall_seconds": 15.0
+      },
+      "cold": {
+        "id": 149078640468,
+        "runner_id": 1000025340,
+        "runner_name": "GitHub Actions 1000025340",
+        "started_at": "2026-12-10T10:28:44Z",
+        "completed_at": "2026-12-10T10:33:29Z",
+        "wall_seconds": 285.0,
+        "benchmark_step_seconds": 263.0,
+        "build_subprocess_cumulative_seconds": 261.724
+      },
+      "db-seed": {
+        "id": 149078640475,
+        "runner_id": 1000025341,
+        "runner_name": "GitHub Actions 1000025341",
+        "started_at": "2026-12-10T10:28:44Z",
+        "completed_at": "2026-12-10T10:32:38Z",
+        "wall_seconds": 234.0,
+        "benchmark_step_seconds": 206.0,
+        "build_subprocess_cumulative_seconds": 204.056
+      },
+      "json-seed": {
+        "id": 149081068258,
+        "runner_id": 1000025367,
+        "runner_name": "GitHub Actions 1000025367",
+        "started_at": "2026-12-10T10:35:27Z",
+        "completed_at": "2026-12-10T10:39:08Z",
+        "wall_seconds": 221.0,
+        "benchmark_step_seconds": 178.0,
+        "build_subprocess_cumulative_seconds": 174.742
+      },
+      "browser": {
+        "id": 149081588784,
+        "runner_id": 1000025372,
+        "runner_name": "GitHub Actions 1000025372",
+        "started_at": "2026-12-10T10:37:11Z",
+        "completed_at": "2026-12-10T10:39:13Z",
+        "wall_seconds": 122.0
+      },
+      "seed": {
+        "id": 149081588835,
+        "runner_id": 1000025371,
+        "runner_name": "GitHub Actions 1000025371",
+        "started_at": "2026-12-10T10:36:56Z",
+        "completed_at": "2026-12-10T10:37:09Z",
+        "wall_seconds": 13.0
+      },
+      "quality": {
+        "id": 149081588836,
+        "runner_id": 1000025369,
+        "runner_name": "GitHub Actions 1000025369",
+        "started_at": "2026-12-10T10:36:32Z",
+        "completed_at": "2026-12-10T10:38:01Z",
+        "wall_seconds": 89.0
+      },
+      "db-cache": {
+        "id": 149083804238,
+        "runner_id": 1000025377,
+        "runner_name": "GitHub Actions 1000025377",
+        "started_at": "2026-12-10T10:39:14Z",
+        "completed_at": "2026-12-10T10:45:03Z",
+        "wall_seconds": 349.0,
+        "benchmark_step_seconds": 312.0,
+        "build_subprocess_cumulative_seconds": 307.897
+      },
+      "json-cache (json-warm)": {
+        "id": 149084999400,
+        "runner_id": 1000025379,
+        "runner_name": "GitHub Actions 1000025379",
+        "started_at": "2026-12-10T10:40:56Z",
+        "completed_at": "2026-12-10T10:44:18Z",
+        "wall_seconds": 202.0,
+        "benchmark_step_seconds": 180.0,
+        "build_subprocess_cumulative_seconds": 175.287
+      },
+      "json-cache (json-recovery)": {
+        "id": 149084999438,
+        "runner_id": 1000025378,
+        "runner_name": "GitHub Actions 1000025378",
+        "started_at": "2026-12-10T10:39:48Z",
+        "completed_at": "2026-12-10T10:47:09Z",
+        "wall_seconds": 441.0,
+        "benchmark_step_seconds": 412.0,
+        "build_subprocess_cumulative_seconds": 406.108
+      },
+      "assemble": {
+        "id": 149089858745,
+        "runner_id": 1000025383,
+        "runner_name": "GitHub Actions 1000025383",
+        "started_at": "2026-12-10T10:47:12Z",
+        "completed_at": "2026-12-10T10:47:33Z",
+        "wall_seconds": 21.0
+      },
+      "full-source": {
+        "id": 149090105314,
+        "runner_id": 1000025384,
+        "runner_name": "GitHub Actions 1000025384",
+        "started_at": "2026-12-10T10:47:35Z",
+        "completed_at": "2026-12-10T10:47:54Z",
+        "wall_seconds": 19.0
+      }
+    },
+    "all_job_wall_seconds_sum": 2011.0,
+    "observed_job_envelope_seconds": 1167.0,
+    "job_envelope_start": "2026-12-10T10:28:27+00:00",
+    "job_envelope_end": "2026-12-10T10:47:54+00:00",
+    "workflow_from_run_start_to_last_job_seconds": 1170.0,
+    "scope": "Job envelope and workflow-start interval are elapsed observations. Sum of job walls and nine subprocess walls are cumulative work; neither is workflow elapsed or an expense estimate."
+  },
+  "early_json_seed_observation": {
+    "db_seed_completed_at": "2026-12-10T10:32:38Z",
+    "json_seed_started_at": "2026-12-10T10:35:27Z",
+    "json_seed_completed_at": "2026-12-10T10:39:08Z",
+    "cold_completed_at": "2026-12-10T10:33:29Z",
+    "formal_reference_completed_at": "2026-12-10T10:37:09Z",
+    "json_seed_started_before_cold_completed": false,
+    "json_seed_started_before_formal_reference_completed": true,
+    "cold_json_seed_job_window_overlap_seconds": 0.0,
+    "scope": "Observed job windows only; queue/setup/download time is included. An early-capable DAG may still queue later, so overlap is recorded rather than assumed or required."
+  },
+  "job_logs": {
+    "cold": {
+      "path": "/workspace/scratch/83b9237bce6f/ci-audit-work/verification/logs-48525334018-attempt1/cold.log",
+      "bytes": 57263,
+      "sha256": "b5b981ed5a6712142f2a32cd808dd920633c0f2c0f52350569624a8e98286fbd",
+      "job_id": 149078640468,
+      "completed_builds": [
+        "baseline",
+        "candidate"
+      ],
+      "completion_timestamps": [
+        "2026-12-10T10:30:06.6215880Z",
+        "2026-12-10T10:33:21.2175528Z"
+      ],
+      "cache_rejections": [],
+      "external_environment_bindings": {
+        "EXECUTION_ID": "48525334018-1-d4b5feaa93e53f566f00ca94f5f40570670ab9b2",
+        "PRODUCER": "8321a48bf10bdcbd0a621e1b94195e24e57812f1937e96ded2947bde93ca6d24",
+        "BASELINE_PRODUCER": "a7aa55ddeeeebaa83caf89e53fc3da42512ed1d1134e2c6c7864c949e679c77c"
+      }
+    },
+    "db-seed": {
+      "path": "/workspace/scratch/83b9237bce6f/ci-audit-work/verification/logs-48525334018-attempt1/db-seed.log",
+      "bytes": 45313,
+      "sha256": "6275c71d007c48c10642649d5d6322abe3795f6a5b5a28447fdb1ec31d963af9",
+      "job_id": 149078640475,
+      "completed_builds": [
+        "db-seed"
+      ],
+      "completion_timestamps": [
+        "2026-12-10T10:32:25.5062716Z"
+      ],
+      "cache_rejections": [],
+      "external_environment_bindings": {
+        "EXECUTION_ID": "48525334018-1-d4b5feaa93e53f566f00ca94f5f40570670ab9b2",
+        "PRODUCER": "8321a48bf10bdcbd0a621e1b94195e24e57812f1937e96ded2947bde93ca6d24"
+      }
+    },
+    "seed": {
+      "path": "/workspace/scratch/83b9237bce6f/ci-audit-work/verification/logs-48525334018-attempt1/seed.log",
+      "bytes": 28496,
+      "sha256": "a4b023eb773ad4733805823c73374acdc407176ee61e3c6a245d0bed7470419b",
+      "job_id": 149081588835,
+      "completed_builds": [],
+      "completion_timestamps": [],
+      "cache_rejections": [],
+      "external_environment_bindings": {
+        "EXECUTION_ID": "48525334018-1-d4b5feaa93e53f566f00ca94f5f40570670ab9b2",
+        "COLD_SHA256": "8aad11871d629529a706667410552ee04acfc806b142ba090bf2a957995f11e5",
+        "DB_SEED_SHA256": "64f6cfd95810f409be0cd07b224dae6f8dcade99a351aa7153c8cf2af89f8b0c"
+      }
+    },
+    "db-cache": {
+      "path": "/workspace/scratch/83b9237bce6f/ci-audit-work/verification/logs-48525334018-attempt1/db-cache.log",
+      "bytes": 46256,
+      "sha256": "1602a390264ade1fcf7e55f6bac7b2269e07a0d525782ebb4bffa2b4753e4282",
+      "job_id": 149083804238,
+      "completed_builds": [
+        "db-warm",
+        "db-partial"
+      ],
+      "completion_timestamps": [
+        "2026-12-10T10:42:20.2597053Z",
+        "2026-12-10T10:44:57.2042605Z"
+      ],
+      "cache_rejections": [],
+      "external_environment_bindings": {
+        "EXECUTION_ID": "48525334018-1-d4b5feaa93e53f566f00ca94f5f40570670ab9b2",
+        "PRODUCER": "8321a48bf10bdcbd0a621e1b94195e24e57812f1937e96ded2947bde93ca6d24",
+        "STATE_SHA256": "ffa2d001f9c12384f32302d94330d3c97e4563ddb4c7f9403af02f628b86f38c"
+      }
+    },
+    "json-seed": {
+      "path": "/workspace/scratch/83b9237bce6f/ci-audit-work/verification/logs-48525334018-attempt1/json-seed.log",
+      "bytes": 54037,
+      "sha256": "a0b0baa5f6010cb19a9a426656e46926662c87c25ff8c3820ab2658357d4a5c5",
+      "job_id": 149081068258,
+      "completed_builds": [
+        "json-seed"
+      ],
+      "completion_timestamps": [
+        "2026-12-10T10:38:53.5581284Z"
+      ],
+      "cache_rejections": [],
+      "external_environment_bindings": {
+        "EXECUTION_ID": "48525334018-1-d4b5feaa93e53f566f00ca94f5f40570670ab9b2",
+        "PRODUCER": "8321a48bf10bdcbd0a621e1b94195e24e57812f1937e96ded2947bde93ca6d24",
+        "DB_SEED_SHA256": "64f6cfd95810f409be0cd07b224dae6f8dcade99a351aa7153c8cf2af89f8b0c"
+      }
+    },
+    "json-warm": {
+      "path": "/workspace/scratch/83b9237bce6f/ci-audit-work/verification/logs-48525334018-attempt1/json-cache_json-warm_.log",
+      "bytes": 52466,
+      "sha256": "4e70349f763183b2d0e65be3cdbf54928c938be9b7d04f655834b44dc889b2d4",
+      "job_id": 149084999400,
+      "completed_builds": [
+        "json-warm"
+      ],
+      "completion_timestamps": [
+        "2026-12-10T10:44:13.4720920Z"
+      ],
+      "cache_rejections": [],
+      "external_environment_bindings": {
+        "EXECUTION_ID": "48525334018-1-d4b5feaa93e53f566f00ca94f5f40570670ab9b2",
+        "PRODUCER": "8321a48bf10bdcbd0a621e1b94195e24e57812f1937e96ded2947bde93ca6d24",
+        "STATE_SHA256": "ffa2d001f9c12384f32302d94330d3c97e4563ddb4c7f9403af02f628b86f38c",
+        "JSON_SEED_SHA256": "5b217912f1bba3d32eb707c47c442871e3800d2256212af44a7fd2b01e6751a6",
+        "JSON_SNAPSHOT_SHA256": "3af54e5a625e6e3efef9f77fb10d60564ae2c9f2a170f21c3a7028d6adb3237f",
+        "STAGE": "json-warm"
+      }
+    },
+    "json-recovery": {
+      "path": "/workspace/scratch/83b9237bce6f/ci-audit-work/verification/logs-48525334018-attempt1/json-cache_json-recovery_.log",
+      "bytes": 53112,
+      "sha256": "c0ef5cea10504cf178b7f62c5c6caa4ecb446ea15ffd13116c71df53ade10fe4",
+      "job_id": 149084999438,
+      "completed_builds": [
+        "json-missing",
+        "json-corrupt"
+      ],
+      "completion_timestamps": [
+        "2026-12-10T10:43:41.1123537Z",
+        "2026-12-10T10:47:02.8949293Z"
+      ],
+      "cache_rejections": [
+        {
+          "index": 468,
+          "timestamp": "2026-12-10T10:40:25.4267802Z",
+          "reason": "Export cache rejected: core file set mismatch"
+        },
+        {
+          "index": 470,
+          "timestamp": "2026-12-10T10:43:51.2854622Z",
+          "reason": "Export cache rejected: core checksum mismatch"
+        }
+      ],
+      "external_environment_bindings": {
+        "EXECUTION_ID": "48525334018-1-d4b5feaa93e53f566f00ca94f5f40570670ab9b2",
+        "PRODUCER": "8321a48bf10bdcbd0a621e1b94195e24e57812f1937e96ded2947bde93ca6d24",
+        "STATE_SHA256": "ffa2d001f9c12384f32302d94330d3c97e4563ddb4c7f9403af02f628b86f38c",
+        "JSON_SEED_SHA256": "5b217912f1bba3d32eb707c47c442871e3800d2256212af44a7fd2b01e6751a6",
+        "JSON_SNAPSHOT_SHA256": "3af54e5a625e6e3efef9f77fb10d60564ae2c9f2a170f21c3a7028d6adb3237f",
+        "STAGE": "json-recovery"
+      }
+    },
+    "assemble": {
+      "path": "/workspace/scratch/83b9237bce6f/ci-audit-work/verification/logs-48525334018-attempt1/assemble.log",
+      "bytes": 31504,
+      "sha256": "9764ec544c01d3b89e0b6bdc2e63bca20beea6f5afe1f3e1e4fdca12e1a57005",
+      "job_id": 149089858745,
+      "completed_builds": [],
+      "completion_timestamps": [],
+      "cache_rejections": [],
+      "external_environment_bindings": {
+        "EXECUTION_ID": "48525334018-1-d4b5feaa93e53f566f00ca94f5f40570670ab9b2",
+        "STATE_SHA256": "ffa2d001f9c12384f32302d94330d3c97e4563ddb4c7f9403af02f628b86f38c",
+        "JSON_SEED_SHA256": "5b217912f1bba3d32eb707c47c442871e3800d2256212af44a7fd2b01e6751a6",
+        "JSON_SNAPSHOT_SHA256": "3af54e5a625e6e3efef9f77fb10d60564ae2c9f2a170f21c3a7028d6adb3237f"
+      }
+    }
+  },
+  "continuous_recovery": {
+    "verified": true,
+    "same_job": "json-cache (json-recovery)",
+    "job_id": 149084999438,
+    "sequence": [
+      "missing-file rejection",
+      "json-missing full build completion",
+      "checksum rejection",
+      "json-corrupt full build completion"
+    ],
+    "scope": "Observed original job rejection/completion sequence, exact raw result bindings and checked code establish the continuous chain. Logs do not contain syscall tracing or an inode dump."
+  },
+  "hardware": {
+    "cold": {
+      "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+      "visible_vcpus": 4,
+      "hardware_file": {
+        "bytes": 3339,
+        "sha256": "59939a2a8dd414c55335629f8d7d8b0608b14166a82336a29461aeb48bab0c8a"
+      },
+      "source_pair_file": {
+        "bytes": 372,
+        "sha256": "45261e29c3400ca3023059840bc5bec8a4844d33986ad982821b27eb4e67ed4d"
+      }
+    },
+    "db-seed": {
+      "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+      "visible_vcpus": 4,
+      "hardware_file": {
+        "bytes": 3339,
+        "sha256": "1dc34b38b1d2c1f1ecb0a0c44332ec02d33b4f0902581ca00eac33c9e11d4910"
+      },
+      "source_pair_file": {
+        "bytes": 372,
+        "sha256": "45261e29c3400ca3023059840bc5bec8a4844d33986ad982821b27eb4e67ed4d"
+      }
+    },
+    "db-cache": {
+      "cpu_model": "Intel(R) Xeon(R) 6973P-C",
+      "visible_vcpus": 4,
+      "hardware_file": {
+        "bytes": 3459,
+        "sha256": "6eab4728414bc8297e460cbbed47a20437843a60f7bdb06e71a9063d6d038607"
+      },
+      "source_pair_file": {
+        "bytes": 372,
+        "sha256": "45261e29c3400ca3023059840bc5bec8a4844d33986ad982821b27eb4e67ed4d"
+      }
+    },
+    "json-seed": {
+      "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+      "visible_vcpus": 4,
+      "hardware_file": {
+        "bytes": 3339,
+        "sha256": "d53395eb22c253f3a0299c1dbdbdd80d7487a420a47f2f957b93828db88909cc"
+      },
+      "source_pair_file": {
+        "bytes": 372,
+        "sha256": "45261e29c3400ca3023059840bc5bec8a4844d33986ad982821b27eb4e67ed4d"
+      }
+    },
+    "json-warm": {
+      "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+      "visible_vcpus": 4,
+      "hardware_file": {
+        "bytes": 3339,
+        "sha256": "4b1ebe526b12ce9b830b970d257dd9f342e7c06f1ccb5020f2b081d5998ea3c4"
+      },
+      "source_pair_file": {
+        "bytes": 372,
+        "sha256": "45261e29c3400ca3023059840bc5bec8a4844d33986ad982821b27eb4e67ed4d"
+      }
+    },
+    "json-recovery": {
+      "cpu_model": "INTEL(R) XEON(R) PLATINUM 8573C",
+      "visible_vcpus": 4,
+      "hardware_file": {
+        "bytes": 3394,
+        "sha256": "b930deee101d9eca90a2c1e52999d61a44ae96f10d5d72e097daa1ae11d6965f"
+      },
+      "source_pair_file": {
+        "bytes": 372,
+        "sha256": "45261e29c3400ca3023059840bc5bec8a4844d33986ad982821b27eb4e67ed4d"
+      }
+    }
+  },
+  "proofs": {
+    "scenario_count": 9,
+    "candidate_complete_audit_count": 8,
+    "canonical_digests": {
+      "baseline": "e8d16def9ffbbf36a1ddaf67341d6a702330b022199a10825e327125a7232a77",
+      "candidate": "dfca6e8ae40fb0e2c98f6d50a9981c08d0db94e54e89a7c6042242df91f35882",
+      "db-seed": "dfca6e8ae40fb0e2c98f6d50a9981c08d0db94e54e89a7c6042242df91f35882",
+      "db-warm": "dfca6e8ae40fb0e2c98f6d50a9981c08d0db94e54e89a7c6042242df91f35882",
+      "db-partial": "dfca6e8ae40fb0e2c98f6d50a9981c08d0db94e54e89a7c6042242df91f35882",
+      "json-seed": "dfca6e8ae40fb0e2c98f6d50a9981c08d0db94e54e89a7c6042242df91f35882",
+      "json-warm": "dfca6e8ae40fb0e2c98f6d50a9981c08d0db94e54e89a7c6042242df91f35882",
+      "json-missing": "dfca6e8ae40fb0e2c98f6d50a9981c08d0db94e54e89a7c6042242df91f35882",
+      "json-corrupt": "dfca6e8ae40fb0e2c98f6d50a9981c08d0db94e54e89a7c6042242df91f35882"
+    },
+    "trusted_prior_digests": {
+      "baseline": "e8d16def9ffbbf36a1ddaf67341d6a702330b022199a10825e327125a7232a77",
+      "candidate": "dfca6e8ae40fb0e2c98f6d50a9981c08d0db94e54e89a7c6042242df91f35882"
+    },
+    "source_entries": 219427,
+    "candidate_public_files": 3041,
+    "candidate_public_bytes": 558236566,
+    "optional_file_counts": {
+      "paging_verification": 1427,
+      "japanese_verification": 258,
+      "japanese_learning_verification": 1,
+      "pitch_accent_verification": 2
+    }
+  },
+  "inputs": {
+    "cold": {
+      "path": "/workspace/scratch/83b9237bce6f/ci-audit-work/verification/artifacts-48525334018-attempt1/ci-cold-result-48525334018-1/cold.json",
+      "bytes": 3352556,
+      "sha256": "8aad11871d629529a706667410552ee04acfc806b142ba090bf2a957995f11e5"
+    },
+    "db-seed": {
+      "path": "/workspace/scratch/83b9237bce6f/ci-audit-work/verification/artifacts-48525334018-attempt1/ci-db-seed-result-48525334018-1/db-seed.json",
+      "bytes": 2845579,
+      "sha256": "64f6cfd95810f409be0cd07b224dae6f8dcade99a351aa7153c8cf2af89f8b0c"
+    },
+    "seed": {
+      "path": "/workspace/scratch/83b9237bce6f/ci-audit-work/verification/artifacts-48525334018-attempt1/ci-seed-reference-48525334018-1/reference.json",
+      "bytes": 6195410,
+      "sha256": "ffa2d001f9c12384f32302d94330d3c97e4563ddb4c7f9403af02f628b86f38c"
+    },
+    "json-snapshot": {
+      "path": "/workspace/scratch/83b9237bce6f/ci-audit-work/verification/artifacts-48525334018-attempt1/ci-json-snapshot-48525334018-1/snapshot.json",
+      "bytes": 956997,
+      "sha256": "3af54e5a625e6e3efef9f77fb10d60564ae2c9f2a170f21c3a7028d6adb3237f"
+    },
+    "db-cache": {
+      "path": "/workspace/scratch/83b9237bce6f/ci-audit-work/verification/artifacts-48525334018-attempt1/ci-result-db-cache-48525334018-1/result.json",
+      "bytes": 5685954,
+      "sha256": "121aceaf7a8932fd8af8f5f319dd9ff1b078783baae3cd2a8aaa4debc6e80633"
+    },
+    "json-seed": {
+      "path": "/workspace/scratch/83b9237bce6f/ci-audit-work/verification/artifacts-48525334018-attempt1/ci-result-json-seed-48525334018-1/result.json",
+      "bytes": 2844746,
+      "sha256": "5b217912f1bba3d32eb707c47c442871e3800d2256212af44a7fd2b01e6751a6"
+    },
+    "json-warm": {
+      "path": "/workspace/scratch/83b9237bce6f/ci-audit-work/verification/artifacts-48525334018-attempt1/ci-result-json-warm-48525334018-1/result.json",
+      "bytes": 2844885,
+      "sha256": "5da8c3983359da388e3d28cf1036c67f942f9ce9dc08d4370f7e152f14968a0b"
+    },
+    "json-recovery": {
+      "path": "/workspace/scratch/83b9237bce6f/ci-audit-work/verification/artifacts-48525334018-attempt1/ci-result-json-recovery-48525334018-1/result.json",
+      "bytes": 5686558,
+      "sha256": "ce1f8b84dee2598f17a4f7db2bbadbfa4fe60324823e2f00d8438d26c6d5c548"
+    },
+    "report": {
+      "path": "/workspace/scratch/83b9237bce6f/ci-audit-work/verification/artifacts-48525334018-attempt1/ci-assembled-diagnostics-48525334018-1/full-build.json",
+      "bytes": 1374837,
+      "sha256": "a24937fbfaa3afe21029ae4ba0b4c01a3a45c450c5b61b335fb938af733e1eb6"
+    },
+    "evidence": {
+      "path": "/workspace/scratch/83b9237bce6f/ci-audit-work/verification/artifacts-48525334018-attempt1/ci-assembled-diagnostics-48525334018-1/full-build-evidence.json",
+      "bytes": 2971552,
+      "sha256": "c5a662948ec59984ef0921965d7373577b4727157ec94f8a48324c493ab1d61e"
+    },
+    "scenarios": {
+      "path": "/workspace/scratch/83b9237bce6f/ci-audit-work/verification/artifacts-48525334018-attempt1/ci-assembled-diagnostics-48525334018-1/full-build-scenarios.json",
+      "bytes": 20539322,
+      "sha256": "7c7a32872841d9a15dfe7230c41504e0a11d40002c6984251acecc0b4f7ba123"
+    },
+    "workflow_run": {
+      "path": "/workspace/scratch/83b9237bce6f/ci-audit-work/verification/run-48525334018-attempt1.json",
+      "bytes": 17549,
+      "sha256": "dafaa175a06ee66502cad096b9ad9e0b108c5527a02aaf378bfab3187350e7f1"
+    },
+    "jobs": {
+      "path": "/workspace/scratch/83b9237bce6f/ci-audit-work/verification/jobs-48525334018-attempt1.json",
+      "bytes": 56631,
+      "sha256": "422fff6145a2a9a874c95e8e55063e30a770b906f737fb908348dea739df8b53"
+    },
+    "tested_commit_metadata": {
+      "path": "/workspace/scratch/83b9237bce6f/ci-audit-work/verification/fixed-tested-commit.json",
+      "bytes": 3090,
+      "sha256": "a1ba798c8c16ebeae710313d42e4025646aeb49b2f2fd66997340b0bde739187"
+    },
+    "prior_evidence": {
+      "path": "/workspace/scratch/83b9237bce6f/ci-opt-work/baseline-report/full-build-evidence.json",
+      "bytes": 2971552,
+      "sha256": "c5a662948ec59984ef0921965d7373577b4727157ec94f8a48324c493ab1d61e"
+    },
+    "prior_reference": {
+      "path": "/workspace/scratch/83b9237bce6f/ci-opt-work/verification/artifacts/ci-seed-reference-48479413586-1/reference.json",
+      "bytes": 6192782,
+      "sha256": "9cc6ba34ccfc25cc2eab877ab628892b5508325d8d5709d00d76641083709813"
+    },
+    "artifact_metadata": {
+      "path": "/workspace/scratch/83b9237bce6f/ci-audit-work/verification/artifacts-48525334018-attempt1.json",
+      "bytes": 23337,
+      "sha256": "e444ce9a228599b2f6b587b3c62d0e2726a60b9f84e56a922381a7d1e2cb5d42"
+    }
+  },
+  "checks": 241714,
+  "sections_passed": [
+    "Eight original stage SHA bindings, pending DB/JSON parents, strict reference join and all execution contexts",
+    "Nine unchanged complete deterministic proofs: one original baseline and eight exact candidate audits",
+    "Actual JSON descriptor: complete payload inventory, canonical metadata and source/code/layer identity",
+    "Exact DB/JSON reuse matrix, sole warm hit and three complete recovery proofs",
+    "All audit stages, eight complete Japanese diagnostic profiles, optional worker group walls, non-overlapping timing and 27 catalog checks",
+    "All required original small ZIP/API digests, exact members and six internal Actions receipts",
+    "Twelve successful jobs, dependency order, distinct concurrent runners and mandatory quality steps",
+    "Original logs: nine exact builds, three independent pending acceptances, external SHA environments and continuous missing-then-corrupt recovery",
+    "Exact source-pair diagnostics and actual per-build-job CPU observations"
+  ],
+  "verifier": {
+    "path": "/workspace/scratch/83b9237bce6f/ci-audit-work/verification/verify_pending_artifacts.py",
+    "bytes": 91913,
+    "sha256": "87908949239c2793669cecb5be7e3aa82bd49bc615ca0379e8b4ff0cd5f4dfc6"
+  }
+}

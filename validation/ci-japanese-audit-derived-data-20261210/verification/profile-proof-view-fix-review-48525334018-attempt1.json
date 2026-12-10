@@ -1,0 +1,121 @@
+{
+  "ast": {
+    "all_other_module_ast_equal_after_reversing_only_argument": true,
+    "changed_function": "verify",
+    "check_timing_call_count": 1,
+    "new_argument": "{**metrics[name], 'evidence': scenarios[name]}",
+    "normalized_module_ast_sha256": "06dfcb17961d05b1fcdf598626fdce299ef93b70f32695d757b2fd294ad1ae15",
+    "old_argument": "metrics[name]",
+    "unchanged_other_functions": [
+      "artifact_name",
+      "canonical",
+      "check_cache_snapshot",
+      "check_catalog",
+      "check_context",
+      "check_diagnostics",
+      "check_download_receipt",
+      "check_file_proof",
+      "check_japanese_profile",
+      "check_json_snapshot",
+      "check_logs",
+      "check_no_times",
+      "check_proof",
+      "check_run_receipt",
+      "check_stage_records",
+      "check_timing",
+      "check_transport",
+      "check_workflow",
+      "choose",
+      "comparison_core",
+      "digest",
+      "exact_metadata",
+      "file_info",
+      "finite",
+      "first_differences",
+      "job_steps",
+      "main",
+      "member_path",
+      "metadata_rows",
+      "moment",
+      "producer_files",
+      "read_json",
+      "read_logs",
+      "repo_identity",
+      "safe_relative",
+      "stage_paths",
+      "verify_zip"
+    ]
+  },
+  "failed_acceptance": {
+    "bytes": 5811,
+    "path": "/workspace/scratch/83b9237bce6f/ci-audit-work/verification/actual-pending-acceptance-48525334018-attempt1-failed-profile-read.json",
+    "sha256": "ecb90c078a1e83fc614cc63f8299f83febe6e57404b6fce4f00590c479246ebd"
+  },
+  "failed_log": {
+    "bytes": 5811,
+    "path": "/workspace/scratch/83b9237bce6f/ci-audit-work/verification/actual-pending-acceptance-48525334018-attempt1-failed-profile-read.log",
+    "sha256": "ecb90c078a1e83fc614cc63f8299f83febe6e57404b6fce4f00590c479246ebd"
+  },
+  "failure": {
+    "checks_before_failure": 240540,
+    "error": "KeyError: 'evidence'",
+    "status": "FAIL"
+  },
+  "final": {
+    "checks": 241714,
+    "status": "PASS"
+  },
+  "final_acceptance": {
+    "bytes": 50695,
+    "path": "/workspace/scratch/83b9237bce6f/ci-audit-work/verification/actual-pending-acceptance-48525334018-attempt1.json",
+    "sha256": "d664b340ce88eb4108a16052a0235cb5ada17acdab03171ccec9f63b8c16c383"
+  },
+  "final_log": {
+    "bytes": 50695,
+    "path": "/workspace/scratch/83b9237bce6f/ci-audit-work/verification/actual-pending-acceptance-48525334018-attempt1.log",
+    "sha256": "d664b340ce88eb4108a16052a0235cb5ada17acdab03171ccec9f63b8c16c383"
+  },
+  "full_protocol_reexecuted_for_this_review": false,
+  "identity": {
+    "attempt": 1,
+    "candidate_producer": "8321a48bf10bdcbd0a621e1b94195e24e57812f1937e96ded2947bde93ca6d24",
+    "run_id": 48525334018,
+    "runtime": {
+      "python": "3.12.16 (main, Oct 26 2026, 02:48:44) [GCC 15.2.0]",
+      "sqlite_source_id": "2024-08-13 09:16:08 c9c2ab54ba1f5f46360f1b4f35d849cd3f080e6fc2b6c60e91b16c63f69aalt1"
+    },
+    "tested_commit": "d4b5feaa93e53f566f00ca94f5f40570670ab9b2"
+  },
+  "kind": "independent-profile-proof-view-fix-review",
+  "new_verifier": {
+    "bytes": 91913,
+    "path": "/workspace/scratch/83b9237bce6f/ci-audit-work/verification/verify_pending_artifacts.py",
+    "sha256": "87908949239c2793669cecb5be7e3aa82bd49bc615ca0379e8b4ff0cd5f4dfc6"
+  },
+  "old_verifier": {
+    "bytes": 91681,
+    "path": "/workspace/scratch/83b9237bce6f/ci-audit-work/verification/failed-profile-read-verifier.py",
+    "sha256": "e3cde969e4d0fcd354b3aa1f97f9db7b6c110bd1232ab6b3aa0dd6a91f6d989a"
+  },
+  "requested_run": {
+    "attempt": 1,
+    "id": 48525334018,
+    "pr_head": "92a6a100d497e88beb091fc882a23a2a2a56fad7",
+    "tested_merge": "d4b5feaa93e53f566f00ca94f5f40570670ab9b2"
+  },
+  "schema": 1,
+  "scope": "Read-only source/AST and saved-receipt review. The only executable change reattaches the already authenticated scenario proof to a new view of metrics for the unchanged profile validator. All other module AST, including every validation function and threshold, is identical. Failure evidence is retained; final PASS is the separately completed protocol run, not a rerun by this reviewer.",
+  "semantic_review": {
+    "already_passed_before_timing_sections": [
+      "Eight original stage SHA bindings, pending DB/JSON parents, strict reference join and all execution contexts",
+      "Nine unchanged complete deterministic proofs: one original baseline and eight exact candidate audits"
+    ],
+    "each_scenario_full_proof_equals_external_pinned_previous_proof_before_call": true,
+    "new_dictionary_view_only_no_raw_record_mutation": true,
+    "no_missing_evidence_default_or_validation_skip_added": true,
+    "profile_phase_counter_type_accounting_and_worker_bounds_unchanged": true,
+    "raw_stage_evidence_equals_assembled_scenarios_before_call": true,
+    "raw_stage_non_evidence_metrics_exactly_equal_assembled_metrics_before_call": true
+  },
+  "status": "PASS"
+}

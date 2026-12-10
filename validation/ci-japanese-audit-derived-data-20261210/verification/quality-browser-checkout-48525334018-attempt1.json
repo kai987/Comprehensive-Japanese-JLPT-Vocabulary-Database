@@ -1,0 +1,27 @@
+{
+  "commit_metadata": {
+    "bytes": 76231,
+    "path": "/workspace/scratch/83b9237bce6f/ci-audit-work/verification/supporting-ci/tested-merge-commit.json",
+    "sha256": "02167dd30033c34b51561e94499cccb2cb3467bd0ce927f79dfc72cb2dac1933"
+  },
+  "head_sha": "92a6a100d497e88beb091fc882a23a2a2a56fad7",
+  "log_bindings": {
+    "browser": {
+      "bytes": 159254,
+      "checkout_commit": "d4b5feaa93e53f566f00ca94f5f40570670ab9b2",
+      "sha256": "dd2835e6e5d4649a26c42e7136c35d5c773ce9150ab3e3453bd3a1de7a977190"
+    },
+    "quality": {
+      "bytes": 60628,
+      "checkout_commit": "d4b5feaa93e53f566f00ca94f5f40570670ab9b2",
+      "sha256": "64f3dc1d31e414d7aa2c645435534f9f35a6342fda7d4839ef86e3cdd4f88598"
+    }
+  },
+  "run_attempt": 1,
+  "run_id": 48525334018,
+  "schema": 1,
+  "scope": "First actual checkout git-log commit in each complete accepted log; merge API parents/tree bound. This does not mark the full workflow successful.",
+  "status": "PASS",
+  "tested_commit": "d4b5feaa93e53f566f00ca94f5f40570670ab9b2",
+  "tested_tree": "02123a73f0dfe4151201430fadef893ad82c6302"
+}

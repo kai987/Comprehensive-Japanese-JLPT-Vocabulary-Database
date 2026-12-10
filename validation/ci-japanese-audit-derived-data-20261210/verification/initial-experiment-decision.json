@@ -1,0 +1,23 @@
+{
+  "status": "REJECTED_PERFORMANCE_REGRESSION",
+  "experiment_status": "INTERRUPTED_AFTER_FIRST_PAIR",
+  "reason": "First completed pair showed wall and CPU regression; stopped remaining trials before modifying code.",
+  "completed_samples": 2,
+  "uncompleted_sample_not_counted": true,
+  "stop_method": "exec session SIGINT/control-C, exit 130",
+  "original_progress_report_left_unmodified": true,
+  "baseline_seconds": 49.149999313998705,
+  "candidate_seconds": 75.66639648899945,
+  "proof_equal": true,
+  "candidate_audit_source": {
+    "path": "/workspace/scratch/83b9237bce6f/ci-audit-work/initial-japanese-catalog-audit.py",
+    "bytes": 29966,
+    "sha256": "9178c1e05ca82a7299124034088798b5a7078808e86a67cf247d8031ef433125"
+  },
+  "original_diff": {
+    "path": "/workspace/scratch/83b9237bce6f/ci-audit-work/initial-candidate.patch",
+    "bytes": 63977,
+    "sha256": "065393d2239eac29e0f571b2c70c528c7a08ef293dd5041d2239ad461102e158"
+  },
+  "remaining_risks": "Attribution pending; no performance conclusion from incomplete 3-pair experiment."
+}
