@@ -12,10 +12,22 @@ import sys
 import time
 
 
+# The CLI coordinator validates stage results without loading source/audit
+# modules. Keep this diagnostic wire contract independent of their import paths.
+PROFILE_PHASES = (
+    'input_file_proof', 'structural_validation', 'source_loading', 'source_index',
+    'editorial_loading', 'sidecar_reads', 'core_reads', 'core_reconstruction',
+    'provenance', 'orchestration',
+)
+PROFILE_COUNTERS = (
+    'core_entries', 'core_senses', 'source_records', 'core_files_read',
+    'japanese_buckets', 'source_pos_computations', 'source_english_computations',
+    'target_projection_computations', 'target_english_computations',
+)
+
+
 def validate_japanese_profile(profile, elapsed, proof, files=None, version=None):
     """Check diagnostic accounting without granting it content authority."""
-    from japanese_catalog_audit import PROFILE_COUNTERS, PROFILE_PHASES
-
     def require(condition, message):
         if not condition:
             raise ValueError('invalid Japanese audit profile: ' + message)

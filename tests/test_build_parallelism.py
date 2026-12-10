@@ -11,6 +11,7 @@ import json
 import os
 from pathlib import Path
 import shutil
+import subprocess
 import sys
 import tempfile
 from types import SimpleNamespace
@@ -117,6 +118,9 @@ class AuditWorkerTests(unittest.TestCase):
                 comparison.no_evidence_timings({'nested': {key: {}}})
 
     def test_profile_rejects_impossible_intervals_types_and_scope(self):
+        from japanese_catalog_audit import PROFILE_COUNTERS, PROFILE_PHASES
+        self.assertEqual(workers.PROFILE_PHASES, PROFILE_PHASES)
+        self.assertEqual(workers.PROFILE_COUNTERS, PROFILE_COUNTERS)
         proof = {'file_count': 258, 'core_entries_checked': 2, 'source_records_checked': 1}
         original = profile_fixture(proof, {'v/entries/0.json': {}}, 'v')
         workers.validate_japanese_profile(original, 1, proof, {'v/entries/0.json': {}}, 'v')
@@ -139,6 +143,25 @@ class AuditWorkerTests(unittest.TestCase):
             mutate(profile)
             with self.subTest(label=label), self.assertRaisesRegex(ValueError, 'Japanese audit profile'):
                 workers.validate_japanese_profile(profile, 1, proof, {'v/entries/0.json': {}}, 'v')
+
+    def test_stage_profile_validation_is_independent_of_repository_import_path(self):
+        script = '''
+import json
+import sys
+sys.path.insert(0, sys.argv[1])
+import build_audit_workers as workers
+profile = json.loads(sys.argv[2])
+workers.validate_japanese_profile(profile, 1.0, {'file_count': 0}, {}, 'version')
+assert 'scripts' not in sys.modules
+assert 'japanese_catalog_audit' not in sys.modules
+'''
+        with tempfile.TemporaryDirectory() as directory:
+            result = subprocess.run(
+                [sys.executable, '-I', '-c', script, str(BENCHMARKS),
+                 json.dumps(profile_fixture({'file_count': 0}))],
+                cwd=directory, capture_output=True, text=True, check=False,
+            )
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 
 
 class StageHandoffTests(unittest.TestCase):
