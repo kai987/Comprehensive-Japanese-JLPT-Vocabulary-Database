@@ -38,4 +38,66 @@
 
 本地启用真实固定日语来源的完整回归已通过：534 项，59.273 秒。相关门禁／工作流聚焦测试共 55 项通过；actionlint、Python 未定义名称检查和差异检查通过。新产物接受逻辑也直接接受了未经改写的 PR #81 实际十-job API 记录，验证旧拓扑兼容性。
 
-实际 CI 时间、PR 与合并结果在远端验收后追加。
+## 完整 GitHub CI 实测
+
+[PR #83](https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/pull/83) 的完整运行 [48624317474，attempt 1](https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/48624317474) 已成功。触发时间为 2026-12-11 04:07:14 JST，最后一个必需任务于 04:22:57 JST 完成。统计终点取实际全部 job 完成时间的最大值，没有用工作流状态更新时间替代。
+
+| 同一口径 | PR #81 | PR #83 | 本次变化 |
+| --- | ---: | ---: | ---: |
+| 触发至全部任务完成 | 20 分 58 秒 | **15 分 43 秒** | **减少 5 分 15 秒（25.04%）** |
+| 实际关键路径 job 执行 | 1,022 秒 | 934 秒 | 减少 88 秒 |
+| 关键路径依赖就绪至启动间隔 | 236 秒 | 9 秒 | 减少 227 秒 |
+| 全部 job 累计执行 | 2,097 秒 | 2,017 秒 | 减少 80 秒 |
+| 最终组装与发布准备执行 | 38 秒 | 26 秒 | 减少 12 秒 |
+| 全部上游就绪至最终完成 | 43 秒 | 28 秒 | 减少 15 秒 |
+
+全部 job 的累计执行包含并行重叠，不是整条 CI 的 wall time，也不是 CPU 时间。PR #83 比更早 PR #78 的 19 分 30 秒少 3 分 47 秒，但这仍然是不同 runner、不同调度条件下的单次实际运行对照。
+
+本次真实关键路径为 `route → seed → db-cache → full-source`，上一轮为 `route → seed → json-recovery → assemble → full-source`。整体减少的 315 秒中，227 秒来自实际调度间隔减少；其余 88 秒是两条真实关键路径的执行差，包含未改代码的运行波动和最慢分支切换，不能全部计为本次代码收益。
+
+直接调整的收尾区间从 43 秒降到 28 秒：执行从 38 秒降到 26 秒，原先单独 job 的 2 秒交接消失，初始依赖就绪后等待从 3 秒变为 2 秒。实际下载和验证步骤累计 13→6 秒，上传 6→4 秒，运行环境和初始化 9→5 秒；完整组装校验本身 2→3 秒、catalog 恢复与发布验证 2→5 秒的变慢也完整保留。这些是此次观察值，不能保证以后每次都节省相同秒数。
+
+### 所有任务，包含变慢项
+
+| Job | PR #81 | PR #83 |
+| --- | ---: | ---: |
+| route | 9 秒 | 9 秒 |
+| cold | 313 秒 | 366 秒 |
+| seed | 511 秒 | 536 秒 |
+| quality | 87 秒 | 87 秒 |
+| browser | 108 秒 | 109 秒 |
+| db-cache | 398 秒 | 363 秒 |
+| json-cache (json-warm) | 169 秒 | 190 秒 |
+| json-cache (json-recovery) | 464 秒 | 331 秒 |
+| assemble | 18 秒 | 已并入 full-source |
+| full-source | 20 秒 | 26 秒 |
+
+九个实际 job 全部成功。最明显的未改代码运行差异是 JSON recovery 命令 434→303 秒；DB 恢复命令则为 347→344 秒。反向变化包括 seed 的 DB 命令 243→265 秒、JSON 命令 211→223 秒、JSON warm 命令 150→163 秒。不能只挑其中的变快项解释本轮收益。
+
+## 内容、门禁与合并
+
+实际报告 artifact 为 `16444249498`，16,762,100 bytes，SHA-256 为 `f1ac8d3760bb50d43c18eac688fdb94fdadb81658ba57d4dd13f2f6431debd13`，与 GitHub artifact metadata 精确相等。基础报告验收、完整内容等价补充验收，以及真实 Jobs API／inline assembly 条件验收均为 PASS。
+
+九场景、八次候选独立审计及八份 browser／Node 报告全部有效，13 个页面错误数组为空。完整 candidate 与 baseline 的内容证明、固定来源身份、runtime 和公开文件清单与 PR #81 精确一致。公开文件包括根 manifest 共 **3,041 个、558,236,566 bytes**；catalog version 仍为 `f48927e913e1f8181703`。这是已验证构建产物的完整 SHA-256／长度证明相等；报告验收没有重新下载全部公开正文或重跑构建。
+
+PR head 为 `46ea0910312171a2932a42de0f156c2c3e429ddc`，实际 tested merge 为 `f3393408eddefd75c69f46baeef51e7f4d5be05d`。最终合并为 [`8e3570f850ee3986ec4a03d1e4d20a5847e51070`](https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/commit/8e3570f850ee3986ec4a03d1e4d20a5847e51070)，有序父提交与已测合并相同，tree 同为 `9b042134a00b593642add896a95adc2f1eb07360`。PR 的 infrastructure 与 Pages validation 也已通过。
+
+本地筛选与诊断记录保留在原有目录中；本轮最终运行、验收脚本、原始 API、时长分解和部署证据汇总在 [hosted 验收目录](../validation/ci-inline-assembly-20261211/hosted/README.md)。未采用的并发实验仍只在实验分支与归档记录中，不在 main 的执行代码中。
+
+## 实际部署及两段自动流程
+
+合并提交的 [Pages 运行 48627931164](https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/48627931164) 已成功，JST 04:25:25 触发、04:29:51 最后一个任务完成，共 **266 秒（4 分 26 秒）**。与上一轮 59 秒相比，这次发布阶段增加 207 秒，不能仅用完整 CI 的改善代表整个发布过程。
+
+`catalog` 用时 24 秒、`frontend` 23 秒，两者并行；`deploy` 用时 236 秒。其中最后的 `Deploy` 步骤从上一轮 11 秒增至 211 秒（本次 04:26:18→04:29:49 JST），增加的 200 秒占本次 Pages 总增量 207 秒中的绝大部分。这些时间戳只能定位延迟所在步骤，不能单独证明是 GitHub 服务内部排队、网络或其他原因。本轮没有修改 Pages 工作流或构建／审计算法。
+
+catalog 日志确认精确复用了本轮成功 full CI `48624317474`／attempt 1 的 artifact `16445926408`，`reused=true`，重新构建词典及来源准备步骤实际跳过。主分支 [infrastructure 运行 48627931404](https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/48627931404) 的 Python 3.10、3.12 均成功：每个版本发现 534 项，532 通过、2 项按既有条件跳过；本地启用真实来源的 534 项全部通过，二者口径不混用。
+
+线上核验为 PASS：首页及 manifest HTTP 200，manifest 原始 2,416 bytes 与已验收报告 SHA 精确一致。核验同时绑定实际合并 SHA 和成功 Pages run/jobs；由于词库版本未变，单凭相同版本号不能证明本次部署完成。
+
+| 串行自动流程时长之和 | PR #81 对应流程 | PR #83 对应流程 |
+| --- | ---: | ---: |
+| 完整 CI | 20 分 58 秒 | 15 分 43 秒 |
+| 合并后的 Pages 发布 | 59 秒 | 4 分 26 秒 |
+| 两段相加 | **21 分 57 秒** | **20 分 09 秒** |
+
+两段自动流程合计减少 **108 秒（1 分 48 秒，8.20%）**。这个相加口径明确排除中间的人工／助手验收、PR 合并及其等待，不冒充直接测量的“触发至上线 wall time”，也不用于承诺每次都可复现相同节省。完整 CI 更快的同时，发布服务步骤本次更慢，两个结果均保留。

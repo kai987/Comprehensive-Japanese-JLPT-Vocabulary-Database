@@ -1,0 +1,11 @@
+{
+  "head": "46ea0910312171a2932a42de0f156c2c3e429ddc",
+  "tested_merge": "f3393408eddefd75c69f46baeef51e7f4d5be05d",
+  "path": "/workspace/scratch/d0bca42b954a/ci-round3/hosted/pr83-data-build-performance.yml",
+  "bytes": 35279,
+  "sha256": "de297be00e1027c45b953af3685e4bafffd4c58e6d0c4e73a846828d03b5a42a",
+  "source_path": "/workspace/scratch/d0bca42b954a/vocab-ci-compute/.github/workflows/data-build-performance.yml",
+  "run_id": 48624317474,
+  "attempt": 1,
+  "scope": "Immutable local candidate workflow checked byte-equal to committed PR83 head before monitoring."
+}

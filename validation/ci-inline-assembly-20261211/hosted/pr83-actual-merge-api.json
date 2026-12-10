@@ -1,0 +1,40 @@
+{
+  "sha": "8e3570f850ee3986ec4a03d1e4d20a5847e51070",
+  "node_id": "C_kwDOWJnQcNoAKDhlMzU3MGY4NTBlZTM5ODZlYzRhMDNkMWU0ZDIwYTU4NDdlNTEwNzA",
+  "url": "https://api.github.com/repos/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/git/commits/8e3570f850ee3986ec4a03d1e4d20a5847e51070",
+  "html_url": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/commit/8e3570f850ee3986ec4a03d1e4d20a5847e51070",
+  "author": {
+    "name": "Kai",
+    "email": "65030330+kai987@users.noreply.github.com",
+    "date": "2026-12-10T19:25:21Z"
+  },
+  "committer": {
+    "name": "GitHub",
+    "email": "noreply@github.com",
+    "date": "2026-12-10T19:25:21Z"
+  },
+  "tree": {
+    "sha": "9b042134a00b593642add896a95adc2f1eb07360",
+    "url": "https://api.github.com/repos/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/git/trees/9b042134a00b593642add896a95adc2f1eb07360"
+  },
+  "message": "Merge pull request #83 from kai987/ci/inline-build-assembly-20261211\n\nperf(ci): assemble complete build proofs inside the final gate",
+  "parents": [
+    {
+      "sha": "943b16d5baf342704b1cd9aa3627f82f2d770bde",
+      "url": "https://api.github.com/repos/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/git/commits/943b16d5baf342704b1cd9aa3627f82f2d770bde",
+      "html_url": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/commit/943b16d5baf342704b1cd9aa3627f82f2d770bde"
+    },
+    {
+      "sha": "46ea0910312171a2932a42de0f156c2c3e429ddc",
+      "url": "https://api.github.com/repos/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/git/commits/46ea0910312171a2932a42de0f156c2c3e429ddc",
+      "html_url": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/commit/46ea0910312171a2932a42de0f156c2c3e429ddc"
+    }
+  ],
+  "verification": {
+    "verified": true,
+    "reason": "valid",
+    "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsFcBAABCAAQBQJrGvyhCRC1aQ7uu5UhlAAA63cQACqjEwOt7DbFxST96H8LySxK\n8J8MoCbWhqkv3UHpgENk5CDz6OzcSFWwgoHj/kehZ9gDiYqhg6glqygDDwou4+p2\n0rmG+DQsUFeVhJQuCdfdXssXcXJ+ZeT6lhyZTHyqbZ3cTU6UoYcnNnTbyyM+zr+r\nT78x/8R0Zlrta2RibYbyTH/K/76DGygDJZ4tGlUYz9+f/FewcIKHdpIFPRcegFRu\nSCGBXgQmwcwZ+cCZDJLymwoFW/RKquLNctp670rsL6inDYZjlIQOoqPArIHa5QL6\n1bMg1rYCjSGLhFriTlRLbDMe9GfOZETOdqloPsed6NiTGlBycnNAUhbYxKOWL3tm\ng/rjwv90onp5hkUcNfddooboF0fj71ebGkqXTUybPP8XhZ+rchdyzJJ2Xa1r7YA3\n90Dm6WR3udgKI3YaxE+EjrREEXY53XmWc0cB2eia0u++AUY6RrWTOgbrzLIw3Fye\n9ZrIJo5hwB+Oh/q0rf8xBcjJ4SVlVswXnVl52ctatRmcgtWJ7CkA+Ibhx+w0NpwH\nJAsjyKSq/EP/fOleLSMa1MLl8RHeqNBy273DJjVYPdjU+dUjsjf8sKAZkUsPczum\nf8MefGWOOfOpxewdma7WVnf+yilA7cFIJ+ZvWnzNENTLhMhlC8+eLrt7XhRV8rKH\nvuSv6G+QkGC6p/abVRZH\n=h+Ib\n-----END PGP SIGNATURE-----\n",
+    "payload": "tree 9b042134a00b593642add896a95adc2f1eb07360\nparent 943b16d5baf342704b1cd9aa3627f82f2d770bde\nparent 46ea0910312171a2932a42de0f156c2c3e429ddc\nauthor Kai <65030330+kai987@users.noreply.github.com> 1796930721 +0900\ncommitter GitHub <noreply@github.com> 1796930721 +0900\n\nMerge pull request #83 from kai987/ci/inline-build-assembly-20261211\n\nperf(ci): assemble complete build proofs inside the final gate",
+    "verified_at": "2026-12-10T19:25:22Z"
+  }
+}

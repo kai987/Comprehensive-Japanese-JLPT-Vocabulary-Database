@@ -1,0 +1,238 @@
+{
+  "archive_bytes_excluding_manifest": 988349,
+  "archive_file_count_excluding_manifest": 29,
+  "copied_evidence_bytes_unchanged": true,
+  "encoded_original_files": {
+    "job-149443643377-pages-frontend.log": {
+      "bytes": 34726,
+      "encoded_file": "job-149443643377-pages-frontend.log.base64",
+      "encoding": "base64",
+      "sha256": "3da7c45b2b57d313277911376cfac2408a3d48b9732d8a7c95650dab074867f0"
+    },
+    "job-149443643916-pages-catalog.log": {
+      "bytes": 21208,
+      "encoded_file": "job-149443643916-pages-catalog.log.base64",
+      "encoding": "base64",
+      "sha256": "566380bbc7cd585afdd154135a39cc4ddf41c862d8b548f6bbe934338199319f"
+    },
+    "job-149443644948-main-infrastructure-312.log": {
+      "bytes": 140302,
+      "encoded_file": "job-149443644948-main-infrastructure-312.log.base64",
+      "encoding": "base64",
+      "sha256": "0f78d2456a9e749ec72fb242f92f10740933d537bcabebc76dd4b8b4048dfe9b"
+    },
+    "job-149443645613-main-infrastructure-310.log": {
+      "bytes": 111271,
+      "encoded_file": "job-149443645613-main-infrastructure-310.log.base64",
+      "encoding": "base64",
+      "sha256": "62388d72312d83f200c922626713370770b3626ffb65b046f48d4561cd9ea7ab"
+    },
+    "job-149443966495-pages-deploy.log": {
+      "bytes": 273114,
+      "encoded_file": "job-149443966495-pages-deploy.log.base64",
+      "encoding": "base64",
+      "sha256": "98a1251232ad242234895f6e64201359ae5c714693608f05fa5686bc315fa7be"
+    }
+  },
+  "encoding_note": "Five raw job logs contain intentional timestamp whitespace and terminal blank lines. Their Base64 files preserve every original byte; files hashes cover stored encodings and encoded_original_files hashes cover decoded originals.",
+  "files": {
+    "README.md": {
+      "bytes": 18224,
+      "sha256": "0da1077268b4b66c055f71d17932a9194f966480e696be8f099545936a0c0876"
+    },
+    "analyze_timing.py": {
+      "bytes": 30245,
+      "sha256": "4f99ad3b7b3943708fb46c84a37415aa7e7f958a00b853ec7d30cc5749cbf028"
+    },
+    "artifact-16444249498.json": {
+      "bytes": 828,
+      "sha256": "ed62f1ad31e9169802843de3df631416dc5323ad6f0e0f146cae223b78935873"
+    },
+    "catalog-artifact-16445926408.json": {
+      "bytes": 802,
+      "sha256": "7ecb16ad531eaa8dcb5a74b1688627b7249df2cce274f71d3fb84928c8d63d41"
+    },
+    "hosted-timing.json": {
+      "bytes": 121741,
+      "sha256": "d4b5f008664f1776016e883273ee8ec73c121f8ec4ed121e5c6c66da2c641b2e"
+    },
+    "infrastructure-main-final.json": {
+      "bytes": 20411,
+      "sha256": "99b4f9ddd561476bcc874202152987d808fc04537c0a96801ff443975235015a"
+    },
+    "job-149443643377-pages-frontend.log.base64": {
+      "bytes": 46914,
+      "sha256": "ac4219ab7d3bb0c67d3c664148e90d4a6363c5a95a5779c00c93d34e12944c7e"
+    },
+    "job-149443643916-pages-catalog.log.base64": {
+      "bytes": 28653,
+      "sha256": "15f4fa4bb5ae06b4180dffff2c567744af07ce70ec6e524d674a6b3f342a97ba"
+    },
+    "job-149443644948-main-infrastructure-312.log.base64": {
+      "bytes": 189534,
+      "sha256": "4dc10f6a2f375601552d0bc92f7520020be059327642f792f53aa4c0052a800f"
+    },
+    "job-149443645613-main-infrastructure-310.log.base64": {
+      "bytes": 150317,
+      "sha256": "f6ddded8fdb67e141e9eead01dbac2c93e8c55b928f1f2ad8ae142a24822a330"
+    },
+    "job-149443966495-pages-deploy.log.base64": {
+      "bytes": 368944,
+      "sha256": "d258cd62f1fbca1e30057d51b6b8286ec7319239f0f72eaebb3c95f977e8e8c5"
+    },
+    "jobs-48624317474-final.json": {
+      "bytes": 33233,
+      "sha256": "dd8c758f2afb2ade2032a2c1bcd559d6fae5316f6855e36fd9d9f1bcc4ec7d52"
+    },
+    "pages-main-final.json": {
+      "bytes": 28218,
+      "sha256": "60f24492738b5f91fb7f3587df163c13dcff8e64e77a7d1be77cddda299acb67"
+    },
+    "pr83-acceptance.json": {
+      "bytes": 11705,
+      "sha256": "07c8760ab65290b9740f94f713e9c8f0ddced3c9c9759bce610a8fa210fc3bd5"
+    },
+    "pr83-actual-merge-api.json": {
+      "bytes": 3172,
+      "sha256": "5a98d4b914c14fa131577f8fb50d92e84f68ae99be8df4d70065562cee7af743"
+    },
+    "pr83-content-acceptance.json": {
+      "bytes": 5320,
+      "sha256": "6efdbcc105ed483e56cd82712c32afce87ce7176885c6cfa3fff86a73e9744a3"
+    },
+    "pr83-data-build-performance.yml": {
+      "bytes": 35279,
+      "sha256": "de297be00e1027c45b953af3685e4bafffd4c58e6d0c4e73a846828d03b5a42a"
+    },
+    "pr83-deployment.json": {
+      "bytes": 11013,
+      "sha256": "13f76c8d5d9a32900d75c6cc01a5f1dbf8b47cb962587fb453425f3b6b3a6e6f"
+    },
+    "pr83-inline-gate-acceptance.json": {
+      "bytes": 5292,
+      "sha256": "e6afbc96f9b974c3a254480a40588d60c162454faa9be261b0875bb6691bf8d2"
+    },
+    "pr83-live-site.json": {
+      "bytes": 8036,
+      "sha256": "dadd98cc3d80fc0c0759e83c3ef76362e2ebd5e23ce7f25aae12b603482d43cc"
+    },
+    "pr83-merge.json": {
+      "bytes": 123,
+      "sha256": "363fb10327eaa00aa33715750fd91f122cbdae2ced9aa14ac2a3d13aafbb56f6"
+    },
+    "pr83-premerge-main.json": {
+      "bytes": 445,
+      "sha256": "37bb8bd2b283f0ab2efe77938501c724f9b1ed20292d4eef2ce72b78ca674224"
+    },
+    "pr83-premerge-pr.json": {
+      "bytes": 3625,
+      "sha256": "ff6b6ce616ce0db6442455eadf21505d3dd2414ad1e427e313c11c7994eb1abb"
+    },
+    "pr83-tested-merge-api.json": {
+      "bytes": 3090,
+      "sha256": "a6bf34a305a13b53681639ff9d97edefbe91053fb2250cd6ac48c31f3b885778"
+    },
+    "pr83-workflow-receipt.json": {
+      "bytes": 576,
+      "sha256": "f5ddc3b5a7cd28a6d5d624aa6a18bf6c84a7121040f9af6d3785913ec74436fd"
+    },
+    "run-48624317305-final.json": {
+      "bytes": 17315,
+      "sha256": "b2b0d6793231c4f98ea734bd0179c17f81ca6b70bf5becbdfcbb4bab57b73ec3"
+    },
+    "run-48624317410-final.json": {
+      "bytes": 17312,
+      "sha256": "19ae33287a67286eecab6d7d28e1dd19cb4377ff21a2543f2b921bd4d8d595a7"
+    },
+    "run-48624317474-final.json": {
+      "bytes": 15800,
+      "sha256": "700657b0e6867ee9f1325fc9b7538f9c4f5b6ed9f6c867661044d86be5514ec6"
+    },
+    "verify_inline_gate.py": {
+      "bytes": 16645,
+      "sha256": "0482f7515babfdb15c6f38ba5b4ed283f2bc8a58b2161874824576d586a88645"
+    }
+  },
+  "identity": {
+    "actual_merge": "8e3570f850ee3986ec4a03d1e4d20a5847e51070",
+    "base": "943b16d5baf342704b1cd9aa3627f82f2d770bde",
+    "head": "46ea0910312171a2932a42de0f156c2c3e429ddc",
+    "infrastructure_run_id": 48627931404,
+    "pages_run_id": 48627931164,
+    "pr": 83,
+    "repository": "kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database",
+    "run_attempt": 1,
+    "run_id": 48624317474,
+    "tested_merge": "f3393408eddefd75c69f46baeef51e7f4d5be05d",
+    "tree": "9b042134a00b593642add896a95adc2f1eb07360"
+  },
+  "large_proof_json_archived_here": false,
+  "manifest_excludes_itself": true,
+  "omitted_artifacts": [
+    {
+      "archive_download_url": "https://api.github.com/repos/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/artifacts/16444249498/zip",
+      "artifact_id": 16444249498,
+      "created_at_utc": "2026-12-10T19:22:54Z",
+      "expires_at_utc": "2027-01-09T19:22:53Z",
+      "github_digest": "sha256:f1ac8d3760bb50d43c18eac688fdb94fdadb81658ba57d4dd13f2f6431debd13",
+      "metadata_file": "artifact-16444249498.json",
+      "name": "production-build-comparison",
+      "zip_archived_here": false,
+      "zip_bytes": 16762100
+    },
+    {
+      "archive_download_url": "https://api.github.com/repos/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/artifacts/16445926408/zip",
+      "artifact_id": 16445926408,
+      "created_at_utc": "2026-12-10T19:22:52Z",
+      "expires_at_utc": "2026-12-17T19:22:51Z",
+      "github_digest": "sha256:fa06e1181b68eced013f53ed3d33646ee203f71df58cfe2fa39c23ffa94a1af3",
+      "metadata_file": "catalog-artifact-16445926408.json",
+      "name": "verified-public-catalog-9b042134a00b593642add896a95adc2f1eb07360-48624317474-1",
+      "zip_archived_here": false,
+      "zip_bytes": 119051254
+    }
+  ],
+  "public_catalog_body_archived_here": false,
+  "purpose": "Byte inventory of the PR83 hosted evidence archive; content and deployment proof scopes remain those of the original receipts.",
+  "referenced_files": {
+    ".github/workflows/data-build-performance.yml": {
+      "bytes": 35279,
+      "sha256": "de297be00e1027c45b953af3685e4bafffd4c58e6d0c4e73a846828d03b5a42a"
+    },
+    "ci/catalog_reuse.py": {
+      "bytes": 25531,
+      "sha256": "a2cf23c44677bcae126e0f28623fcb6c3c37f8b754e939941c0daa41dd1b0cd0"
+    },
+    "validation/ci-batched-seed-20261210/deployment.json": {
+      "bytes": 4297,
+      "sha256": "280d4599dd800295f79d038d098cdbc560778014abb7d0afad8e59fc2d1d5558"
+    },
+    "validation/ci-batched-seed-20261210/hosted-timing.json": {
+      "bytes": 113602,
+      "sha256": "781c14c9ca0e77f7b3adeda6a03f78a213e4ecf6426bac6968dbacb1775225ad"
+    },
+    "validation/ci-batched-seed-20261210/pages-run.json": {
+      "bytes": 36611,
+      "sha256": "943a1f56d2d5a2fc46ce6c61935aa140c0f7000a8e78d19f6d98c0e8c39fb47e"
+    },
+    "validation/ci-batched-seed-20261210/verify_batched_seed.py": {
+      "bytes": 16398,
+      "sha256": "6b9e54b6a35446ae0e5926c707260b74cfbdc33afbf2a6de633dda1201bb86f3"
+    },
+    "validation/ci-batched-seed-20261210/verify_live_site.py": {
+      "bytes": 11806,
+      "sha256": "6aadc05c1cb61ca73768021de94f5cf4c927924b193d8c9471fab44aafe2b687"
+    },
+    "validation/ci-source-parser-matching-20261210/hosted-timing.json": {
+      "bytes": 111889,
+      "sha256": "f7eee923851b9590b5ceb04e8e894b820a816cd88040c69104256e221165800b"
+    },
+    "validation/ci-source-parser-matching-20261210/verify_hosted_report.py": {
+      "bytes": 21078,
+      "sha256": "a371f97a7ea2aeff45099665f767a61cba5fe45a28484e62d53d480218dc6951"
+    }
+  },
+  "referenced_files_base": "repository root at the archived implementation head; compare the listed hashes before reuse",
+  "retention_note": "GitHub metadata reports expiry at capture; a digest or receipt is not a durable copy of omitted bytes and does not guarantee later download availability.",
+  "schema": 1
+}

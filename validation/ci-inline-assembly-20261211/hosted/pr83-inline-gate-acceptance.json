@@ -1,0 +1,134 @@
+{
+  "archive": {
+    "bytes": 16762100,
+    "sha256": "f1ac8d3760bb50d43c18eac688fdb94fdadb81658ba57d4dd13f2f6431debd13"
+  },
+  "artifact_id": 16444249498,
+  "base_sha": "943b16d5baf342704b1cd9aa3627f82f2d770bde",
+  "candidate_proof_sha256": "a9df7eea0412eb8eee7a0ae2a9f380dacdf6062b1e42fe867f32d7bb84b1bbf5",
+  "catalog_artifact_upload_step_succeeded": true,
+  "catalog_version": "f48927e913e1f8181703",
+  "execution_id": "48624317474-1-f3393408eddefd75c69f46baeef51e7f4d5be05d",
+  "expected_tested_tree": "9b042134a00b593642add896a95adc2f1eb07360",
+  "head_sha": "46ea0910312171a2932a42de0f156c2c3e429ddc",
+  "inline_assembly_and_publication_steps": {
+    "assembly": {
+      "completed_at": "2026-12-10T19:22:45Z",
+      "conclusion": "success",
+      "name": "Require all nine complete and equivalent scenarios",
+      "number": 13,
+      "started_at": "2026-12-10T19:22:42Z",
+      "status": "completed",
+      "workflow_if": "success() && needs.route.outputs.full == 'true'"
+    },
+    "catalog_download": {
+      "completed_at": "2026-12-10T19:22:46Z",
+      "conclusion": "success",
+      "name": "Run actions/download-artifact@v4",
+      "number": 14,
+      "started_at": "2026-12-10T19:22:45Z",
+      "status": "completed",
+      "workflow_if": "success() && needs.route.outputs.full == 'true' && steps.assemble.outcome == 'success'"
+    },
+    "catalog_upload": {
+      "completed_at": "2026-12-10T19:22:53Z",
+      "conclusion": "success",
+      "name": "Run actions/upload-artifact@v4",
+      "number": 17,
+      "started_at": "2026-12-10T19:22:51Z",
+      "status": "completed",
+      "workflow_if": "success() && steps.assemble.outcome == 'success' && steps.publish.outputs.eligible == 'true'"
+    },
+    "prepare": {
+      "completed_at": "2026-12-10T19:22:51Z",
+      "conclusion": "success",
+      "name": "Prepare a publication-eligible catalog only after every full gate",
+      "number": 16,
+      "started_at": "2026-12-10T19:22:49Z",
+      "status": "completed",
+      "workflow_if": "success() && needs.route.outputs.full == 'true' && steps.assemble.outcome == 'success'"
+    },
+    "restore": {
+      "completed_at": "2026-12-10T19:22:49Z",
+      "conclusion": "success",
+      "name": "Restore the fully accepted candidate",
+      "number": 15,
+      "started_at": "2026-12-10T19:22:46Z",
+      "status": "completed",
+      "workflow_if": "success() && needs.route.outputs.full == 'true' && steps.assemble.outcome == 'success'"
+    }
+  },
+  "input_files": {
+    "base_acceptance": {
+      "bytes": 11705,
+      "sha256": "07c8760ab65290b9740f94f713e9c8f0ddced3c9c9759bce610a8fa210fc3bd5"
+    },
+    "base_verifier": {
+      "bytes": 21078,
+      "sha256": "a371f97a7ea2aeff45099665f767a61cba5fe45a28484e62d53d480218dc6951"
+    },
+    "batched_acceptance": {
+      "bytes": 5320,
+      "sha256": "6efdbcc105ed483e56cd82712c32afce87ce7176885c6cfa3fff86a73e9744a3"
+    },
+    "batched_verifier": {
+      "bytes": 16398,
+      "sha256": "6b9e54b6a35446ae0e5926c707260b74cfbdc33afbf2a6de633dda1201bb86f3"
+    },
+    "catalog_reuse": {
+      "bytes": 25531,
+      "sha256": "a2cf23c44677bcae126e0f28623fcb6c3c37f8b754e939941c0daa41dd1b0cd0"
+    },
+    "jobs": {
+      "bytes": 33233,
+      "sha256": "dd8c758f2afb2ade2032a2c1bcd559d6fae5316f6855e36fd9d9f1bcc4ec7d52"
+    },
+    "run": {
+      "bytes": 15800,
+      "sha256": "700657b0e6867ee9f1325fc9b7538f9c4f5b6ed9f6c867661044d86be5514ec6"
+    },
+    "tested_merge_api": {
+      "bytes": 3090,
+      "sha256": "a6bf34a305a13b53681639ff9d97edefbe91053fb2250cd6ac48c31f3b885778"
+    },
+    "workflow": {
+      "bytes": 35279,
+      "sha256": "de297be00e1027c45b953af3685e4bafffd4c58e6d0c4e73a846828d03b5a42a"
+    }
+  },
+  "job_ids": {
+    "browser": 149435238645,
+    "cold": 149430894020,
+    "db-cache": 149437255073,
+    "full-source": 149441575228,
+    "json-cache (json-recovery)": 149437255268,
+    "json-cache (json-warm)": 149437255164,
+    "quality": 149435238550,
+    "route": 149430757319,
+    "seed": 149430893975
+  },
+  "kind": "inline-assembly-hosted-gate",
+  "physical_jobs": [
+    "browser",
+    "cold",
+    "db-cache",
+    "full-source",
+    "json-cache (json-recovery)",
+    "json-cache (json-warm)",
+    "quality",
+    "route",
+    "seed"
+  ],
+  "repository": "kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database",
+  "run_attempt": 1,
+  "run_id": 48624317474,
+  "schema": 1,
+  "scope": "Validated preserved final API run/jobs, exact nine-job success via the head-bound repository gate, API numeric/time step order and the unique successful inline assembly before candidate restore/preparation/conditional upload. Bound two successful content acceptance receipts and their verifier files; did not rerun content audits or read catalog bodies. Verified the preserved tested-merge API commit/tree/ordered parents and equality of that tree with the locally available head tree containing the checked workflow/gate code. Current PR/main state, publication artifact bytes, freshness and Pages deployment remain separate verification.",
+  "status": "PASS",
+  "tested_merge_api_tree_and_ordered_parents_verified": true,
+  "tested_merge_sha": "f3393408eddefd75c69f46baeef51e7f4d5be05d",
+  "verifier": {
+    "bytes": 16645,
+    "sha256": "0482f7515babfdb15c6f38ba5b4ed283f2bc8a58b2161874824576d586a88645"
+  }
+}
