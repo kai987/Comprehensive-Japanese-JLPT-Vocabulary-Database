@@ -3,6 +3,8 @@
 本轮优化只改变验证与产物传递，不改变词条、释义、例句、音调或前端展示。
 实际性能数字与验收结果另外记录；这里说明工作流契约和故障处理。
 
+本轮完整 CI、实际 UI 分流、Pages 发布及线上核对均已完成，详见[正式验收与实测计时](ci-parallel-optimization-20261210.md)。
+
 ## 按改动范围选择检查
 
 `Production dictionary build equivalence` 对每个 main PR 都运行 `route` 和最终的 `full-source`。
