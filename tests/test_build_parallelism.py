@@ -40,6 +40,19 @@ def proof_probe(value):
     return {'proof': hashlib.sha256(str(value).encode()).hexdigest()}
 
 
+def profile_fixture(proof, files=None, version=None):
+    from japanese_catalog_audit import PROFILE_COUNTERS, PROFILE_PHASES
+    counters = dict.fromkeys(PROFILE_COUNTERS, 0)
+    counters.update(core_entries=proof.get('core_entries_checked', 0),
+                    core_senses=proof.get('core_entries_checked', 0),
+                    source_records=proof.get('source_records_checked', 0),
+                    japanese_buckets=256 if proof['file_count'] else 0,
+                    core_files_read=sum(path.startswith(version + '/entries/') for path in files)
+                    if files is not None and proof['file_count'] else 0)
+    return {'schema': 1, 'total_seconds': 0.5, 'counters': counters,
+            'phases_seconds': {**dict.fromkeys(PROFILE_PHASES, 0.0), 'orchestration': 0.5}}
+
+
 class AuditWorkerTests(unittest.TestCase):
     def test_real_spawn_is_bounded_and_preserves_result_order(self):
         results, wall = workers.run_jobs(list(range(6)), 2, runner=process_probe)
@@ -70,21 +83,62 @@ class AuditWorkerTests(unittest.TestCase):
             comparison.audit_wall_seconds(result)
 
     def test_optional_proofs_are_complete_and_timings_stay_separate(self):
-        proofs = [('japanese_catalog', {'file_count': 258, 'proof': 'ja'}, 7),
-                  ('japanese_learning', {'file_count': 1, 'proof': 'learning'}, 3),
-                  ('pitch_accent', {'file_count': 2, 'proof': 'pitch'}, 2)]
+        profile = profile_fixture({'file_count': 258})
+        proofs = [('japanese_catalog', {'file_count': 258, 'proof': 'ja'}, 7, profile),
+                  ('japanese_learning', {'file_count': 1, 'proof': 'learning'}, 3, {}),
+                  ('pitch_accent', {'file_count': 2, 'proof': 'pitch'}, 2, {})]
+        profiles = {}
         with patch.object(workers, 'run_jobs', return_value=(proofs, 8)):
             evidence, seconds, groups = workers.optional_layer_audits(
-                Path('catalog'), ROOT, {'japaneseIndex': 1, 'pitchAccent': 1}, {}, Path('source'), 2)
+                Path('catalog'), ROOT, {'japaneseIndex': 1, 'pitchAccent': 1}, {}, Path('source'), 2,
+                profiles=profiles)
         self.assertEqual(evidence, {
             'japanese_verification': proofs[0][1],
             'japanese_learning_verification': proofs[1][1],
             'pitch_accent_verification': proofs[2][1]})
         self.assertEqual(sum(seconds.values()), 12)
         self.assertEqual(groups['optional_layers']['wall_seconds'], 8)
+        self.assertEqual(profiles, {'japanese_catalog': profile})
         comparison.no_evidence_timings(evidence)
         with self.assertRaisesRegex(ValueError, 'Japanese source proof'):
             workers.optional_layer_audits('catalog', ROOT, {'japaneseIndex': 1}, {}, None, 2)
+
+    def test_diagnostics_cannot_escape_failed_workers_or_contaminate_proofs(self):
+        profiles = {}
+        with patch.object(workers, 'run_jobs', side_effect=ValueError('worker rejected')):
+            with self.assertRaisesRegex(ValueError, 'worker rejected'):
+                workers.optional_layer_audits('catalog', ROOT, {'japaneseIndex': 1}, {}, 'source',
+                                             profiles=profiles)
+        self.assertEqual(profiles, {})
+        with self.assertRaisesRegex(ValueError, 'must start as an empty dictionary'):
+            workers.optional_layer_audits('catalog', ROOT, {}, {}, None, profiles={'old': {}})
+        for key in ('audit_profiles', 'phases_seconds', 'total_seconds'):
+            with self.subTest(key=key), self.assertRaisesRegex(ValueError, 'timings leaked'):
+                comparison.no_evidence_timings({'nested': {key: {}}})
+
+    def test_profile_rejects_impossible_intervals_types_and_scope(self):
+        proof = {'file_count': 258, 'core_entries_checked': 2, 'source_records_checked': 1}
+        original = profile_fixture(proof, {'v/entries/0.json': {}}, 'v')
+        workers.validate_japanese_profile(original, 1, proof, {'v/entries/0.json': {}}, 'v')
+        cases = {
+            'NaN time': lambda p: p['phases_seconds'].__setitem__('core_reconstruction', float('nan')),
+            'boolean time': lambda p: p['phases_seconds'].__setitem__('core_reconstruction', True),
+            'missing phase': lambda p: p['phases_seconds'].pop('core_reconstruction'),
+            'overlap': lambda p: p['phases_seconds'].__setitem__('core_reconstruction', 0.25),
+            'worker interval': lambda p: p.update(total_seconds=2, phases_seconds={
+                **p['phases_seconds'], 'orchestration': 2}),
+            'missing bucket': lambda p: p['counters'].__setitem__('japanese_buckets', 255),
+            'core count': lambda p: p['counters'].__setitem__('core_entries', 1),
+            'core files': lambda p: p['counters'].__setitem__('core_files_read', 0),
+            'bool schema': lambda p: p.__setitem__('schema', True),
+            'unbounded source cache': lambda p: p['counters'].__setitem__('source_pos_computations', 2),
+            'repeated target': lambda p: p['counters'].__setitem__('target_projection_computations', 3),
+        }
+        for label, mutate in cases.items():
+            profile = copy.deepcopy(original)
+            mutate(profile)
+            with self.subTest(label=label), self.assertRaisesRegex(ValueError, 'Japanese audit profile'):
+                workers.validate_japanese_profile(profile, 1, proof, {'v/entries/0.json': {}}, 'v')
 
 
 class StageHandoffTests(unittest.TestCase):
@@ -167,7 +221,9 @@ class StageHandoffTests(unittest.TestCase):
         candidate['paging_verification'] = {'files': []}
         ja = version + '/japanese/entries/0.json'
         candidate['public_files'][ja] = dict(file)
-        candidate['japanese_verification'] = {'files': [ja]}
+        candidate['japanese_verification'] = {'files': [ja], 'file_count': 1,
+                                             'core_entries_checked': comparison.ENTRIES,
+                                             'source_records_checked': 1}
         candidate['public_manifest'].update(japaneseIndex=1, japaneseLearning=1,
                                              japaneseLearningEntryCount=1, japaneseLearningNoteCount=1,
                                              pitchAccent=1, pitchAccentEntryCount=1,
@@ -200,6 +256,8 @@ class StageHandoffTests(unittest.TestCase):
         if name != 'baseline':
             result['audit_groups'] = {'optional_layers': {
                 'stages': ['japanese_catalog', 'japanese_learning', 'pitch_accent'], 'workers': 2, 'wall_seconds': 1.5}}
+            result['audit_profiles'] = {'japanese_catalog': profile_fixture(
+                evidence['japanese_verification'], files, manifest['version'])}
         result['audit_wall_seconds'] = comparison.audit_wall_seconds(result)
         reuse = dict.fromkeys(('master', 'examples', 'chinese'), name not in ('baseline', 'candidate', 'db-seed'))
         if name == 'db-partial':
@@ -350,6 +408,9 @@ class StageHandoffTests(unittest.TestCase):
             'miss reported hit': lambda value: value['runs']['json-missing'].__setitem__('export_cache_reuse', True),
             'changed cache key': lambda value: value['runs']['json-corrupt'].__setitem__('export_cache_key', '0' * 64),
             'missing audit': lambda value: value['runs']['json-missing']['audit_seconds'].pop('pitch_accent'),
+            'missing profile': lambda value: value['runs']['json-corrupt'].pop('audit_profiles'),
+            'profile disagreement': lambda value: value['runs']['json-corrupt']['audit_profiles'][
+                'japanese_catalog']['counters'].__setitem__('core_entries', 0),
             'overlapping total': lambda value: value['runs']['json-missing'].__setitem__('audit_wall_seconds', 100),
             'different JSON seed': lambda value: value.__setitem__('json_seed_sha256', '0' * 64),
             'different JSON snapshot': lambda value: value.__setitem__('snapshot_sha256', '0' * 64),

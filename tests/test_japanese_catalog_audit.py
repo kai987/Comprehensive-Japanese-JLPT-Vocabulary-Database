@@ -3,6 +3,8 @@
 import copy
 import hashlib
 import json
+import math
+import os
 import tempfile
 import unittest
 from pathlib import Path
@@ -132,8 +134,36 @@ class JapaneseCatalogAuditTests(unittest.TestCase):
             'bytes': path.stat().st_size, 'sha256': hashlib.sha256(path.read_bytes()).hexdigest()}
             for path in self.base.rglob('*.json')}
 
-    def audit(self):
-        return ja.audit(self.root, self.manifest, self.inventory(), self.source_dir)
+    def audit(self, *, profile=None):
+        return ja.audit(self.root, self.manifest, self.inventory(), self.source_dir,
+                        **({'profile': profile} if profile is not None else {}))
+
+    def normalized_editorial_fixture(self):
+        """Published expectations are authored here, not by the production matcher."""
+        self.entry['senses'][0]['glosses'][0]['text'] = '  Ｏｐｅｎ\t'
+        self.entry['senses'][1]['glosses'][0]['text'] = '\nempty  '
+        self.write('entries/1.json', [self.entry])
+        original = self.sources[0]
+        original['pairs'] = [{'form': ' 開ける ', 'reading': 'ｱｹﾙ'}]
+        original['englishGlosses'] = [' ＯＰＥＮ ', 'open', '\topen\n']
+        original['sourceHash'] = fingerprint({key: value for key, value in original.items()
+                                              if key != 'sourceHash'})
+        candidate = self.reference(original)
+        candidate['pairs'] = [{'form': '開ける', 'reading': 'あける'}]
+        reviewed_source = self.source('wordnet', 'w2', '1', '空ける', ['v'], [' ＥＭＰＴＹ '])
+        reviewed_source['pairs'][0]['reading'] = 'アケル'
+        reviewed_source['sourceHash'] = fingerprint({key: value for key, value in reviewed_source.items()
+                                                     if key != 'sourceHash'})
+        self.sources.append(reviewed_source)
+        reviewed = self.reference(reviewed_source)
+        reviewed.update(pairs=[{'form': '空ける', 'reading': 'あける'}], status='reviewed',
+                        method='human', reviewStatus='reviewed', sense=2,
+                        targetHash=self.target_hash(2), reviewer='Reviewer', reviewDate='2026-12-09')
+        editorial = {'id': 1, 'key': reviewed['key'], 'sourceHash': reviewed['sourceHash'],
+                     'sense': 2, 'targetHash': self.target_hash(2), 'method': 'human',
+                     'reviewStatus': 'reviewed', 'reviewer': 'Reviewer', 'reviewDate': '2026-12-09'}
+        self.registry.write_text(json.dumps([editorial]), encoding='utf-8')
+        self.publish([candidate, self.definitions[1], reviewed])
 
     def test_complete_source_and_core_proof_has_version_prefixed_files(self):
         proof = self.audit()
@@ -183,6 +213,212 @@ class JapaneseCatalogAuditTests(unittest.TestCase):
         self.assertEqual(ja._target_hash(contexts[3]), fingerprint({
             'id': entry['id'], 'forms': entry['forms'], 'readings': entry['readings'],
             'pairs': entry['pairs'], 'sense': sense}))
+
+    def test_unused_core_senses_still_reject_required_field_and_scope_errors(self):
+        invalid = [
+            ('missing glosses', lambda sense: sense.pop('glosses')),
+            ('null glosses', lambda sense: sense.update(glosses=None)),
+            ('non-object gloss', lambda sense: sense.update(glosses=[None])),
+            ('missing language', lambda sense: sense.update(glosses=[{'text': 'tree'}])),
+            ('missing non-English text', lambda sense: sense.update(glosses=[{'lang': 'deu'}])),
+            ('null English text', lambda sense: sense.update(glosses=[{'lang': 'eng', 'text': None}])),
+            ('numeric English text', lambda sense: sense.update(glosses=[{'lang': 'eng', 'text': 7}])),
+            ('non-iterable POS', lambda sense: sense.update(pos=7)),
+            ('invalid inherited POS tag', lambda sense: sense.update(pos=['n', None])),
+            ('non-array restrictions', lambda sense: sense.update(restrictions={'stagk': '木'})),
+            ('missing restriction field', lambda sense: sense.update(restrictions=[{'type': 'stagk'}])),
+            ('unsupported restriction', lambda sense: sense.update(restrictions=[{'type': 'unknown', 'value': '木'}])),
+            ('empty restriction', lambda sense: sense.update(restrictions=[{'type': 'stagr', 'value': ''}])),
+        ]
+        for label, mutate in invalid:
+            with self.subTest(case=label):
+                other = copy.deepcopy(self.other)
+                mutate(other['senses'][0])
+                # Entry 2 has no Japanese source match. Exercise the independent
+                # context contract directly as well as the complete audit path.
+                with self.assertRaises((ValueError, KeyError, TypeError, AttributeError)):
+                    ja._contexts(other)
+                self.write('entries/2.json', [other])
+                with self.assertRaises((ValueError, KeyError, TypeError, AttributeError)):
+                    self.audit()
+
+    def test_unused_non_english_text_and_notes_keep_the_prior_finite_json_domain(self):
+        values = [None, True, 7, 1.25, [], {'original': ['木', '\U0001f600', r'\ud800', False]}]
+        for text in values:
+            with self.subTest(text=text):
+                other = copy.deepcopy(self.other)
+                other['senses'][0]['glosses'] = [{'lang': 'deu', 'text': text}]
+                other['senses'][0]['notes'] = {'original': [None, 3.5, '\U0001f600', r'\udfff']}
+                before = copy.deepcopy(other)
+                _, contexts = ja._contexts(other)
+                expected = {'id': 2, 'forms': ['木'], 'readings': ['き'],
+                            'pairs': [{'form': '木', 'reading': 'き'}],
+                            'sense': {**other['senses'][0],
+                                      'glosses': [{'lang': 'deu', 'text': text, 'kind': None}]}}
+                self.assertEqual(ja._target_hash(contexts[1]), fingerprint(expected))
+                self.assertEqual(other, before)
+                self.write('entries/2.json', [other])
+                self.assertEqual(self.audit()['core_entries_checked'], 2)
+
+    def test_nfkc_whitespace_inheritance_and_editorial_proof_matches_frozen_baseline(self):
+        self.normalized_editorial_fixture()
+        proof = self.audit()
+        self.assertEqual(proof['counts'], {'entry': 1, 'definition': 3, 'candidate': 1,
+                                          'supplement': 0, 'reviewed': 1})
+        # Frozen from the unchanged a106132 audit and this exact authored fixture.
+        self.assertEqual(fingerprint(proof),
+                         'bb07210c2f3235fd48208ce61eb8f982a0835fd4d515f7d3bfb46fb050b30cae')
+
+    def test_same_length_same_mtime_tampering_is_rejected_after_a_successful_audit(self):
+        for relative, before_text, after_text in (
+            ('entries/2.json', b'tree', b'reed'),
+            ('japanese/entries/1.json', '元'.encode('utf-8'), '別'.encode('utf-8')),
+        ):
+            with self.subTest(path=relative):
+                path = self.base / relative
+                raw, metadata = path.read_bytes(), path.stat()
+                inventory = self.inventory()
+                ja.audit(self.root, self.manifest, inventory, self.source_dir)
+                changed = raw.replace(before_text, after_text, 1)
+                self.assertNotEqual(changed, raw)
+                self.assertEqual(len(changed), len(raw))
+                try:
+                    path.write_bytes(changed)
+                    os.utime(path, ns=(metadata.st_atime_ns, metadata.st_mtime_ns))
+                    self.assertEqual(path.stat().st_mtime_ns, metadata.st_mtime_ns)
+                    with self.assertRaisesRegex(ValueError, 'sealed inventory'):
+                        ja.audit(self.root, self.manifest, inventory, self.source_dir)
+                finally:
+                    path.write_bytes(raw)
+                    os.utime(path, ns=(metadata.st_atime_ns, metadata.st_mtime_ns))
+
+    def test_raw_source_tampering_is_not_cached_between_successive_audits(self):
+        self.audit()
+        path = self.source_dir / self.lock['files'][0]['filename']
+        raw, metadata = path.read_bytes(), path.stat()
+        changed = raw.replace(b'pinned', b'edited')
+        self.assertEqual(len(changed), len(raw))
+        self.assertNotEqual(changed, raw)
+        path.write_bytes(changed)
+        os.utime(path, ns=(metadata.st_atime_ns, metadata.st_mtime_ns))
+        with self.assertRaisesRegex(ValueError, 'raw source provenance changed'):
+            self.audit()
+
+    def test_source_derivations_are_local_to_each_audit_and_do_not_mutate_inputs(self):
+        source_path = self.source_dir / self.lock['files'][0]['filename']
+        source_raw, source_stat = source_path.read_bytes(), source_path.stat()
+        original_lock = copy.deepcopy(self.lock)
+        for field, value in (
+            ('englishGlosses', ['unfasten']),
+            ('pos', ['n']),
+            ('pairs', [{'form': '木', 'reading': 'き'}]),
+        ):
+            with self.subTest(field=field):
+                self.lock = copy.deepcopy(original_lock)
+                source_path.write_bytes(source_raw)
+                self.publish(self.definitions)
+                records, credits = copy.deepcopy(self.sources), copy.deepcopy(self.credits)
+                original_records, original_credits = copy.deepcopy(records), copy.deepcopy(credits)
+                raw_files = {p.name: p.read_bytes() for p in self.source_dir.iterdir()}
+                with patch.object(ja, 'load_sources', return_value=(records, credits)) as loader:
+                    first = self.audit()
+                    self.assertEqual(records, original_records)
+                    self.assertEqual(credits, original_credits)
+                    self.assertEqual({p.name: p.read_bytes() for p in self.source_dir.iterdir()}, raw_files)
+                    records[0][field] = copy.deepcopy(value)
+                    records[0]['sourceHash'] = fingerprint({key: item for key, item in records[0].items()
+                                                          if key != 'sourceHash'})
+                    source_path.write_bytes(source_raw.replace(b'pinned', b'edited'))
+                    os.utime(source_path, ns=(source_stat.st_atime_ns, source_stat.st_mtime_ns))
+                    self.lock['files'][0]['sha256'] = hashlib.sha256(source_path.read_bytes()).hexdigest()
+                    if field == 'englishGlosses':
+                        rows = copy.deepcopy(self.definitions)
+                        rows[0].pop('candidates')
+                        rows[0].update(sourceHash=records[0]['sourceHash'], status='reference', method='exact_pair_pos')
+                    else:
+                        rows = [self.definitions[1]]
+                    self.publish(rows)
+                    changed_records = copy.deepcopy(records)
+                    changed_files = {p.name: p.read_bytes() for p in self.source_dir.iterdir()}
+                    second = self.audit()
+                    self.assertEqual(loader.call_count, 2)
+                    self.assertEqual(records, changed_records)
+                    self.assertEqual(credits, original_credits)
+                    self.assertEqual({p.name: p.read_bytes() for p in self.source_dir.iterdir()}, changed_files)
+                self.assertEqual(first['counts']['candidate'], 1)
+                self.assertEqual(second['counts']['candidate'], 0)
+                self.assertNotEqual(second['source_records_sha256'], first['source_records_sha256'])
+                self.assertNotEqual(second['raw_source_provenance_sha256'], first['raw_source_provenance_sha256'])
+
+    def test_shared_source_derivations_preserve_per_entry_candidate_scope(self):
+        second_entry = copy.deepcopy(self.entry)
+        second_entry['id'] = 2
+        second_entry['senses'][0]['glosses'][0]['text'] = 'unfasten'
+        self.write('entries/2.json', [second_entry])
+        second_definitions = copy.deepcopy(self.definitions)
+        second_definitions[0].pop('candidates')
+        second_definitions[0].update(status='reference', method='exact_pair_pos')
+        self.write('japanese/entries/2.json', [{'id': 2, 'definitions':
+                                               sorted(second_definitions, key=lambda row: row['key'])}])
+        index = json.loads((self.base / 'japanese/index.json').read_text())
+        index[2] = [2, 1, 2]
+        self.write('japanese/index.json', index)
+        self.manifest.update(japaneseEntryCount=2, japaneseDefinitionCount=4)
+        original = copy.deepcopy(self.sources)
+        with patch.object(ja, 'load_sources', return_value=(self.sources, self.credits)):
+            proof = self.audit()
+        self.assertEqual(proof['counts'], {'entry': 2, 'definition': 4, 'candidate': 1,
+                                          'supplement': 0, 'reviewed': 0})
+        self.assertEqual(self.sources, original)
+
+    def test_profile_is_separate_from_proof_and_has_disjoint_finite_phase_timings(self):
+        with patch.object(ja.time, 'perf_counter', side_effect=AssertionError('unexpected diagnostic clock')):
+            plain = self.audit()
+        profile = {'stale': 'prior diagnostic'}
+        profiled = self.audit(profile=profile)
+        self.assertEqual(ja.encode(profiled), ja.encode(plain))
+        self.assertEqual(set(profile), {'schema', 'phases_seconds', 'counters', 'total_seconds'})
+        self.assertEqual(profile['schema'], 1)
+        self.assertEqual(set(profile['phases_seconds']), set(ja.PROFILE_PHASES))
+        self.assertEqual(set(profile['counters']), set(ja.PROFILE_COUNTERS))
+        self.assertTrue(all(type(value) is float and math.isfinite(value) and value >= 0
+                            for value in profile['phases_seconds'].values()))
+        self.assertTrue(all(type(value) is int and value >= 0 for value in profile['counters'].values()))
+        self.assertTrue(math.isfinite(profile['total_seconds']) and profile['total_seconds'] > 0)
+        self.assertAlmostEqual(sum(profile['phases_seconds'].values()), profile['total_seconds'], places=8)
+        counters = profile['counters']
+        self.assertEqual({key: counters[key] for key in ('core_entries', 'core_senses', 'source_records',
+                                                        'core_files_read', 'japanese_buckets')},
+                         {'core_entries': 2, 'core_senses': 3, 'source_records': 3,
+                          'core_files_read': 2, 'japanese_buckets': 256})
+        self.assertEqual(counters['target_projection_computations'], 1)
+        self.assertLessEqual(counters['source_pos_computations'], 3)
+        self.assertLessEqual(counters['source_english_computations'], 3)
+        self.assertLessEqual(counters['target_english_computations'], 2)
+
+    def test_failed_audit_clears_a_previously_successful_profile(self):
+        profile = {}
+        self.audit(profile=profile)
+        self.assertIn('total_seconds', profile)
+        path = self.source_dir / self.lock['files'][0]['filename']
+        path.write_bytes(b'x' * path.stat().st_size)
+        with self.assertRaisesRegex(ValueError, 'raw source provenance changed'):
+            self.audit(profile=profile)
+        self.assertEqual(profile, {})
+
+    def test_legacy_no_extension_profile_has_no_source_or_reconstruction_work(self):
+        root = self.work / 'legacy'
+        (root / self.version).mkdir(parents=True)
+        manifest = {'version': self.version, 'entries': 2}
+        profile = {}
+        proof = ja.audit(root, manifest, {}, self.source_dir, profile=profile)
+        self.assertEqual(proof, {'files': [], 'file_count': 0, 'counts': {},
+                                 'raw_source_provenance_sha256': None})
+        self.assertEqual(set(profile['counters']), set(ja.PROFILE_COUNTERS))
+        self.assertTrue(all(value == 0 for value in profile['counters'].values()))
+        self.assertTrue(all(value == 0 for key, value in profile['phases_seconds'].items()
+                            if key not in {'input_file_proof', 'orchestration'}))
+        self.assertAlmostEqual(sum(profile['phases_seconds'].values()), profile['total_seconds'], places=8)
 
     def test_nonfinite_json_in_an_unused_core_sense_is_rejected(self):
         other = copy.deepcopy(self.other)

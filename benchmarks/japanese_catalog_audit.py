@@ -10,6 +10,7 @@ import hashlib
 import json
 import math
 import re
+import time
 import unicodedata
 from collections import Counter, defaultdict
 from datetime import date
@@ -30,6 +31,16 @@ SURROGATE_ESCAPE = re.compile(r'\\u[dD][89a-fA-F][0-9a-fA-F]{2}')
 _encode_json = json.JSONEncoder(ensure_ascii=False, sort_keys=True,
                                separators=(',', ':'), allow_nan=False).encode
 _NO_EXPECTED_PROOF = object()
+PROFILE_PHASES = (
+    'input_file_proof', 'structural_validation', 'source_loading', 'source_index',
+    'editorial_loading', 'sidecar_reads', 'core_reads', 'core_reconstruction',
+    'provenance', 'orchestration',
+)
+PROFILE_COUNTERS = (
+    'core_entries', 'core_senses', 'source_records', 'core_files_read',
+    'japanese_buckets', 'source_pos_computations', 'source_english_computations',
+    'target_projection_computations', 'target_english_computations',
+)
 PROJECT_CREDIT = {
     'id': 'jmdict_ja_supplement', 'name': 'Project-authored Japanese explanations',
     'version': '1', 'url': 'https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database',
@@ -38,6 +49,41 @@ PROJECT_CREDIT = {
     'attribution': 'JMdict © EDRDG (https://www.edrdg.org/); Japanese wording authored for this project, with method and human-review status recorded separately.',
     'modifications': 'Original Japanese explanations and examples, not quotations from a Japanese monolingual dictionary. AI-assisted records remain unreviewed until an identified human reviews them.',
 }
+
+
+class _Profile:
+    """A disjoint measured wall-clock interval for one requested audit.
+
+    Switch phases at file/shard boundaries, not inside per-entry helpers. The
+    final dictionary is diagnostic only: it is never part of a canonical proof
+    or reused by another audit. Failed audits leave the caller's dictionary
+    empty, rather than retaining a previous successful measurement.
+
+    The interval begins at the initialization clock sample and ends after proof
+    and counter assembly. Final output-dictionary assignment and return-time
+    cleanup remain in the caller's outer worker wall time, outside this profile.
+    """
+
+    def __init__(self, output):
+        if not isinstance(output, dict):
+            raise TypeError('Japanese audit profile must be a dictionary or None')
+        output.clear()
+        self.output = output
+        self.phases = dict.fromkeys(PROFILE_PHASES, 0.0)
+        self.counters = dict.fromkeys(PROFILE_COUNTERS, 0)
+        self.started = self.previous = time.perf_counter()
+        self.current = 'input_file_proof'
+
+    def phase(self, name):
+        now = time.perf_counter()
+        self.phases[self.current] += now - self.previous
+        self.previous, self.current = now, name
+
+    def finish(self):
+        self.phase('orchestration')
+        self.output.update(schema=1, phases_seconds=self.phases,
+                           counters=self.counters,
+                           total_seconds=self.previous - self.started)
 
 
 def require(condition, message):
@@ -158,7 +204,7 @@ def _classes(tags):
 def _contexts(entry):
     actual = _pairs(entry['pairs'])
     fixed = {'id': entry['id'], 'forms': entry['forms'], 'readings': entry['readings'],
-             'pairs': _pair_json(actual)}
+             'pairs': actual}
     contexts = {}
     inherited, classes = [], set()
     scopes = {(frozenset(), frozenset()): actual}
@@ -181,44 +227,93 @@ def _contexts(entry):
         if scope not in scopes:
             scopes[scope] = {(form, reading) for form, reading in actual
                             if (not forms or form in forms) and (not readings or reading in readings)}
-        projection = {
-            **fixed,
-            'sense': {'id': number,
-                      'glosses': [{'lang': gloss['lang'], 'text': gloss['text'],
-                                   'kind': gloss.get('kind')} for gloss in sense['glosses']],
-                      'pos': list(inherited), 'restrictions': restrictions,
-                      'notes': sense.get('notes', [])},
-        }
+        # The eager projection and English set used to touch every gloss, even
+        # for a sense with no source match. Keep those checks here: deferring a
+        # projection must not hide missing fields or invalid English text.
+        # Non-English text and notes keep their previous finite-JSON semantics;
+        # read() separately rejects non-finite numbers and invalid UTF-8 strings.
+        glosses = sense['glosses']
+        for gloss in glosses:
+            language, text = gloss['lang'], gloss['text']
+            gloss.get('kind')
+            if language == 'eng':
+                text.strip()
+        notes = sense.get('notes', [])
         contexts[number] = {
-            'pairs': scopes[scope], 'pos': classes, 'projection': projection,
-            'english': {whole_gloss(gloss['text']) for gloss in sense['glosses']
-                        if gloss['lang'] == 'eng' and gloss['text'].strip()},
+            'pairs': scopes[scope], 'pos': classes, 'fixed': fixed,
+            'sense': number, 'glosses': glosses, 'inherited_pos': inherited,
+            'restrictions': restrictions, 'notes': notes,
         }
     return actual, contexts
 
 
 def _target_hash(context):
-    # Scope and projection fields are still reconstructed for every core sense.
-    # Only candidates/editorial alignments use the fingerprint. Keep their exact
-    # independent digest once per sense within this audit, never across runs.
-    # read() rejects non-finite numbers and invalid UTF-8 strings even in
-    # projections that are never hashed.
+    # Scope and field validity are checked for every sense. Construct the exact
+    # independent projection only for a candidate/editorial fingerprint, once
+    # per sense. The fixed entry fields and sorted pairs are shared only among
+    # contexts created from this entry, never retained across audit calls.
     if 'hash' not in context:
-        context['hash'] = digest(context['projection'])
+        fixed = context['fixed']
+        if 'projection' not in fixed:
+            fixed['projection'] = {
+                'id': fixed['id'], 'forms': fixed['forms'],
+                'readings': fixed['readings'], 'pairs': _pair_json(fixed['pairs']),
+            }
+        projection = {
+            **fixed['projection'],
+            'sense': {
+                'id': context['sense'],
+                'glosses': [{'lang': gloss['lang'], 'text': gloss['text'],
+                             'kind': gloss.get('kind')} for gloss in context['glosses']],
+                'pos': list(context['inherited_pos']),
+                'restrictions': context['restrictions'], 'notes': context['notes'],
+            },
+        }
+        context['hash'] = digest(projection)
     return context['hash']
 
 
-def _source_catalog(records):
+def _target_english(context):
+    if 'english' not in context:
+        context['english'] = {
+            whole_gloss(gloss['text']) for gloss in context['glosses']
+            if gloss['lang'] == 'eng' and gloss['text'].strip()
+        }
+    return context['english']
+
+
+def _source_english_values(glosses):
+    # Normalize and deduplicate every original gloss, but retain only a compact
+    # immutable tuple for this audit's source cache. Prefer an already-normalized
+    # original string even if an earlier variant normalized to the same value.
+    # Source strings are immutable; neither they nor their record are modified.
+    values = {}
+    for text in glosses:
+        if text.strip():
+            normalized = whole_gloss(text)
+            if normalized == text:
+                values[normalized] = text
+            else:
+                values.setdefault(normalized, normalized)
+    return tuple(values.values())
+
+
+def _source_catalog(records, *, source_pos=None):
     sources, pairs = {}, defaultdict(set)
+    # At most 15 nonempty POS subsets exist. Reuse these immutable values within
+    # this catalog, without adding derived fields to authenticated source rows.
+    pos_values = {}
     proof = hashlib.sha256()
     for row in sorted(records, key=lambda r: (r['source'], r['sourceEntry'], r['sourceSense'])):
         key = f'{row["source"]}:{row["sourceEntry"]}:{row["sourceSense"]}'
         require(key not in sources, 'Japanese audit duplicate original source identity')
         require(row['sourceHash'] == digest({k: v for k, v in row.items() if k != 'sourceHash'}),
                 'Japanese audit original source fingerprint mismatch')
-        pos = set(row['pos'])
+        pos = frozenset(row['pos'])
         require(pos and pos <= {'n', 'v', 'a', 'r'},
                 'Japanese audit original source POS is invalid')
+        if source_pos is not None:
+            source_pos[key] = pos_values.setdefault(pos, pos)
         sources[key] = row
         for form, reading in _pairs(row['pairs']):
             pairs[(lexical_key(form), lexical_key(reading))].add(key)
@@ -227,7 +322,8 @@ def _source_catalog(records):
     return sources, pairs, proof.hexdigest()
 
 
-def _expected_references(actual_pairs, contexts, sources, source_index):
+def _expected_references(actual_pairs, contexts, sources, source_index, *,
+                         source_pos=None, source_english=None):
     matched = defaultdict(set)
     for form, reading in actual_pairs:
         for key in source_index.get((lexical_key(form), lexical_key(reading)), ()):
@@ -235,7 +331,7 @@ def _expected_references(actual_pairs, contexts, sources, source_index):
     expected = {}
     for key, original_pairs in matched.items():
         source = sources[key]
-        pos = set(source['pos'])
+        pos = source_pos[key] if source_pos is not None else set(source['pos'])
         eligible = {number: context for number, context in contexts.items()
                     if pos & context['pos']
                     and original_pairs & context['pairs']}
@@ -248,13 +344,19 @@ def _expected_references(actual_pairs, contexts, sources, source_index):
             'source', 'sourceEntry', 'sourceSense', 'sourceHash', 'text', 'examples')}
         row.update(key=key, pairs=_pair_json(scope), status='reference',
                    method='exact_pair_pos', reviewStatus='unreviewed')
-        english = {whole_gloss(text) for text in source['englishGlosses'] if text.strip()}
+        if source_english is not None and key in source_english:
+            english = source_english[key]
+        else:
+            english = _source_english_values(source['englishGlosses'])
+            if source_english is not None:
+                source_english[key] = english
         candidates = []
-        for number, context in sorted(eligible.items()):
-            shared = english & context['english']
-            if shared and scope <= context['pairs']:
-                candidates.append({'sense': number, 'sharedGlosses': sorted(shared),
-                                   'targetHash': _target_hash(context)})
+        if english:
+            for number, context in sorted(eligible.items()):
+                shared = _target_english(context).intersection(english)
+                if shared and scope <= context['pairs']:
+                    candidates.append({'sense': number, 'sharedGlosses': sorted(shared),
+                                       'targetHash': _target_hash(context)})
         if candidates:
             row.update(status='candidate', method='english_gloss_overlap', candidates=candidates)
         expected[key] = row
@@ -312,7 +414,7 @@ def _editorial_registry():
     return by_entry, _file_proof(EDITORIAL)
 
 
-def _authorize_editorial(expected, edits, contexts, sources):
+def _authorize_editorial(expected, edits, contexts, sources, *, source_pos=None):
     for edit in edits:
         context = contexts.get(edit['sense'])
         require(context is not None and edit['targetHash'] == _target_hash(context),
@@ -322,8 +424,9 @@ def _authorize_editorial(expected, edits, contexts, sources):
             key = edit['key']
             require(key in expected and expected[key]['sourceHash'] == edit['sourceHash'],
                     'Japanese reviewed source is missing or its fingerprint changed')
+            pos = source_pos[key] if source_pos is not None else set(sources[key]['pos'])
             require(_pairs(expected[key]['pairs']) <= context['pairs']
-                    and set(sources[key]['pos']) & context['pos'],
+                    and pos & context['pos'],
                     'Japanese reviewed scope or POS violates the authorized target')
             row = {field: value for field, value in expected[key].items() if field != 'candidates'}
             row.update(status='reviewed', method='human', sense=edit['sense'],
@@ -345,8 +448,20 @@ def _authorize_editorial(expected, edits, contexts, sources):
         expected[key] = row
 
 
-def audit(root, manifest, files, source_dir):
-    """Return proved version-prefixed files, counts and pinned-source digests."""
+def audit(root, manifest, files, source_dir, *, profile=None):
+    """Return proved version-prefixed files, counts and pinned-source digests.
+
+    When supplied, ``profile`` receives a separate schema-1 diagnostic after a
+    successful audit. Its phases partition the interval from the profile's
+    initialization clock sample through proof/counter assembly at shard/file
+    boundaries. Final diagnostic assignment and return-time cleanup are counted
+    only by the outer worker wall timer. All structural and independent checks
+    remain active; no cached verification result or timer is used when profiling
+    is disabled. Source
+    POS/English derivations live only in this call, and never modify the pinned
+    source records. The returned canonical proof is independent of profiling.
+    """
+    measurement = _Profile(profile) if profile is not None else None
     root = Path(root)
     version = manifest['version']
     require(isinstance(version, str) and re.fullmatch(r'[0-9a-f]{20}', version),
@@ -357,6 +472,8 @@ def audit(root, manifest, files, source_dir):
         require(not present and not any(field in manifest for field in CAPABILITIES),
                 'unregistered Japanese catalog extension')
         require(not (root / version / 'japanese').exists(), 'undeclared Japanese files on disk')
+        if measurement:
+            measurement.finish()
         return {'files': [], 'file_count': 0, 'counts': {}, 'raw_source_provenance_sha256': None}
     expected_files = {prefix + 'index.json', prefix + 'sources.json'} | {
         prefix + f'entries/{bucket}.json' for bucket in range(256)}
@@ -374,14 +491,27 @@ def audit(root, manifest, files, source_dir):
         proof = _file_proof(root / relative)
         require(same(proof, files[relative]), 'Japanese bytes differ from sealed inventory: ' + relative)
         verified_files[relative] = proof
+    if measurement:
+        measurement.phase('structural_validation')
     structural_counts = validate_layer(base, manifest)
+    if measurement:
+        measurement.phase('source_loading')
     records, credits = load_sources(source_dir)
+    if measurement:
+        measurement.phase('sidecar_reads')
     expected_credits = sorted([*credits, dict(PROJECT_CREDIT)], key=lambda row: row['id'])
     require(same(read(base / 'japanese/sources.json'), expected_credits),
             'Japanese credits or complete license text differ from original source bundle')
-    sources, source_index, records_digest = _source_catalog(records)
+    if measurement:
+        measurement.phase('source_index')
+    source_pos, source_english = {}, {}
+    sources, source_index, records_digest = _source_catalog(records, source_pos=source_pos)
+    if measurement:
+        measurement.phase('editorial_loading')
     editorial, editorial_proof = _editorial_registry()
     pending_editorial = set(editorial)
+    if measurement:
+        measurement.phase('orchestration')
     core_paths = defaultdict(list)
     for relative in files:
         if relative.startswith(version + '/entries/'):
@@ -391,13 +521,26 @@ def audit(root, manifest, files, source_dir):
             core_paths[int(match[1]) % 256].append((int(match[1]), relative))
     counts = Counter(entry=0, definition=0, candidate=0, supplement=0, reviewed=0)
     core_entries = 0
+    core_senses = target_projections = target_english = 0
     for bucket in range(256):
+        if measurement:
+            measurement.phase('sidecar_reads')
         published = {row['id']: row['definitions'] for row in read(
             base / 'japanese/entries' / f'{bucket}.json')}
         inspected = set()
+        if measurement:
+            measurement.counters['japanese_buckets'] += 1
         for core_bucket, relative in sorted(core_paths[bucket]):
+            if measurement:
+                measurement.phase('core_reads')
             payload = read(root / relative, expected=files[relative])
             require(isinstance(payload, list), 'Japanese audit core bucket is not an array')
+            if measurement:
+                measurement.counters['core_files_read'] += 1
+                measurement.phase('core_reconstruction')
+            # Reconstruct, compare and release one entry at a time. Timing the
+            # whole shard's loop does not require retaining every entry's
+            # derived contexts or references until a later comparison pass.
             previous = 0
             for entry in payload:
                 eid = entry['id']
@@ -407,8 +550,10 @@ def audit(root, manifest, files, source_dir):
                 inspected.add(eid)
                 core_entries += 1
                 actual, contexts = _contexts(entry)
-                expected = _expected_references(actual, contexts, sources, source_index)
-                _authorize_editorial(expected, editorial.get(eid, []), contexts, sources)
+                expected = _expected_references(actual, contexts, sources, source_index,
+                                                source_pos=source_pos, source_english=source_english)
+                _authorize_editorial(expected, editorial.get(eid, []), contexts, sources,
+                                     source_pos=source_pos)
                 pending_editorial.discard(eid)
                 observed = {row['key']: row for row in published.get(eid, [])}
                 require(set(observed) == set(expected),
@@ -422,12 +567,30 @@ def audit(root, manifest, files, source_dir):
                     counts['candidate'] += sum(row['status'] == 'candidate' for row in expected.values())
                     counts['supplement'] += sum(row['status'] == 'supplement' for row in expected.values())
                     counts['reviewed'] += sum(row['reviewStatus'] == 'reviewed' for row in expected.values())
+                if measurement:
+                    core_senses += len(contexts)
+                    for context in contexts.values():
+                        target_projections += 'hash' in context
+                        target_english += 'english' in context
+                    context = None
+                # Loop variables otherwise retain their last value. Neither
+                # diagnostic counting nor comparison keeps an entry context
+                # alive while the next entry is reconstructed.
+                reference = None
+                del actual, contexts, expected, observed
+            del payload
+        if measurement:
+            measurement.phase('core_reconstruction')
         require(set(published) <= inspected, 'Japanese sidecar references an unaudited core entry')
+    if measurement:
+        measurement.phase('core_reconstruction')
     require(not pending_editorial, 'Japanese editorial registry entry missing from public core')
     require(same(dict(counts), structural_counts), 'Japanese independently computed counts differ')
     if 'entries' in manifest:
         require(type(manifest['entries']) is int and core_entries == manifest['entries'],
                 'Japanese audit did not inspect the complete public core')
+    if measurement:
+        measurement.phase('provenance')
     provenance = []
     for spec in sorted(load_lock()['files'], key=lambda row: row['id']):
         actual = _file_proof(Path(source_dir) / spec['filename'])
@@ -435,7 +598,9 @@ def audit(root, manifest, files, source_dir):
                 'Japanese raw source provenance changed during audit')
         provenance.append({'id': spec['id'], 'version': spec['version'],
                            'filename': spec['filename'], 'url': spec['url'], **actual})
-    return {
+    if measurement:
+        measurement.phase('orchestration')
+    proof = {
         'files': sorted(verified_files), 'file_count': len(verified_files),
         'bytes': sum(row['bytes'] for row in verified_files.values()),
         'files_sha256': digest(verified_files), 'counts': dict(counts),
@@ -444,3 +609,13 @@ def audit(root, manifest, files, source_dir):
         'editorial_registry': editorial_proof, 'raw_source_provenance': provenance,
         'raw_source_provenance_sha256': digest(provenance),
     }
+    if measurement:
+        measurement.counters.update(
+            core_entries=core_entries, core_senses=core_senses,
+            source_records=len(records), source_pos_computations=len(source_pos),
+            source_english_computations=len(source_english),
+            target_projection_computations=target_projections,
+            target_english_computations=target_english,
+        )
+        measurement.finish()
+    return proof
