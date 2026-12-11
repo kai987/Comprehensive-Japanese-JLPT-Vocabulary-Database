@@ -1,26 +1,70 @@
 # 日语综合词汇数据库
 
+**Comprehensive Japanese JLPT Vocabulary Database**
+
 [日本語（主 README）](../README.md) | [English](README.en.md) | 简体中文
 
-[打开在线词典与学习网站](https://kai987.github.io/Comprehensive-Japanese-JLPT-Vocabulary-Database/)
+[![Version](https://img.shields.io/badge/version-V1.11.0-blue)](../web/package.json)
+[![Python](https://img.shields.io/badge/Python-3.10%2B-blue)](../requirements.txt)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](../LICENSE)
+[![CI](https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/workflows/ci.yml/badge.svg)](https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/workflows/ci.yml)
 
-> 本文保留原中文 README 的详细开发记录；最新项目概览、数据口径及使用入口以[日文主 README](../README.md)为准。
+面向 JLPT N1～N5 及通用日语学习的词汇数据库，提供日文、中文和英文释义、义项关联例句、日语音调、间隔重复学习，以及与其他学习应用的数据联动。
 
-N1–N5 已接入 **UniDic 2025.12** 辞书形音调，覆盖 **7,152 / 7,777** 个词条。
-N3–N5 本轮新增 **3,279** 条原创日中例句，并补入「茹でる」经确认的历史义例句。
-音调支持编号、分拍高低图、表记／读音切换及来源许可；缺失值保留，未确认义项不以相近用法填充。
-详见[本轮补充与验证](../docs/sense-example-n3-n5-20261210.md)和[音调数据与覆盖口径](../docs/pitch-accent.md)。
+本项目旨在为日语学习者、教育与研究人员，以及开发日语学习应用的开发者提供独立、可验证的词汇数据基础设施。
 
-独立的日语词汇数据基础设施，面向 N1–N5、通用日语及其他学习应用。当前版本 **V1.11.0**，
-提供可追踪的日文释义审校、精确义项绑定的中日学习说明与辞书形音调。
-独立词汇库、IT 日报及 N1 沉浸式陪练通过固定版本的 SDK 共用词汇数据。
-本轮已通过正式来源重建、Pages 部署和线上 SDK 全量回读，正式目录版本为 `59cbbe80307dc641b4f6`。
-发布状态与证据见[正式发布凭据](../validation/sense-examples-n3-n5-20261210-release.json)。
-全部 7,777 个 N1–N5 词条至少有一条例句；仍有 40 个精确义项保留来源疑点，继续计入覆盖率分母。
+**[打开在线词典与学习网站](https://kai987.github.io/Comprehensive-Japanese-JLPT-Vocabulary-Database/)**
+
+## 主要功能
+
+| 功能 | 说明 |
+| --- | --- |
+| 词汇检索 | 按表记、读音或词条 ID 查询，支持五十音顺序、JLPT 等级及词性分类 |
+| 多语言释义 | 默认优先显示日文，可切换中文和英文；逐义项管理来源与对应关系 |
+| 例句与学习说明 | 义项关联例句、日中对照翻译、用法、近义表达辨析和常用搭配 |
+| 日语音调 | UniDic 2025.12 辞书形音调、音调编号、逐拍高低图及表记／读音对应关系 |
+| 学习与复习 | IndexedDB 学习记录、FSRS-6 间隔复习、备份、合并与版本迁移 |
+| 数据联动 | 固定版本的共享 SDK、经验证的公开 JSON 分片、本地 API |
+| 数据质量验证 | 来源追踪与 SHA-256 完整性检查、独立审计、缓存恢复及真实数据浏览器回归测试 |
+
+## 数据发布情况
+
+当前应用版本为 **V1.11.0**。以下数据基于 2026 年 12 月 10 日经过验证的词汇数据发布记录，并非实时计数；数据快照更新后可能变化。
+
+| 等级 | 目标词条数 | 有例句的可读义项 / 全部可读义项 | 义项例句覆盖率 |
+| --- | ---: | ---: | ---: |
+| N1 | 3,054 | 5,387 / 5,390 | 99.94% |
+| N2 | 1,737 | 3,232 / 3,240 | 99.75% |
+| N3 | 1,648 | 3,900 / 3,916 | 99.59% |
+| N4 | 646 | 1,861 / 1,865 | 99.79% |
+| N5 | 692 | 2,304 / 2,313 | 99.61% |
+| 合计 | 7,777 | 16,684 / 16,724 | 99.76% |
+
+- 全部 7,777 个目标词条均至少有一条例句，但并非每个义项都有例句。
+- 40 个存在来源或义项对应疑点的义项继续保留为未解决状态，并计入覆盖率分母。
+- UniDic 音调覆盖 7,152 / 7,777 个目标词条（约 91.96%），其余 625 个词条不使用推测值补齐。
+- 2026 年 12 月 10 日的补充新增 N3～N5 原创日中例句 3,279 组，以及 N2 动词「茹でる」一组经确认的历史义项例句。
+- 项目原创学习说明与例句均标明 AI 辅助及人工审校状态；该次发布的原创学习记录中，人工审校完成数为 0。
+
+JLPT 等级依据本项目的资料与学习分类，不代表官方完整 JLPT 词汇表。
+
+详见：[正式发布凭据](../validation/sense-examples-n3-n5-20261210-release.json) · [例句补充与验证](sense-example-n3-n5-20261210.md) · [音调数据说明](pitch-accent.md)。
+
+## 数据设计
+
+- 使用 JMdict 的稳定词条标识 `ent_seq`；义项、表记、读音序号仅在同一数据快照内有效，不直接视为跨版本稳定标识。
+- 保留完整 XML、DTD 实体代码、读音与义项限制及 NG 格式已知的交叉引用属性。候选检索使用 NFKC 和假名归一化，不在缺乏依据时合并同音异义词或推断活用、词性及义项对应关系。
+- 日文释义以独立、可验证的分片发布。未确认的参考释义与匹配候选独立展示，不强行绑定为已确认义项。
+- 保留中文释义原文、修订记录、来源绑定，以及学习补充的来源和审校状态。
+- 公开数据附有完整性清单，仅将符合公开许可要求并通过核验的数据发布至 GitHub Pages；私有研究数据和学习记录与词典主体分离。
+
+详见：[数据模型](data-model.md) · [开发路线](roadmap.md) · [初始版本验证](../validation/v1.0.json)。
 
 ## 快速开始
 
-Python 3.10+。将自行取得的原始文件放在 data/raw/，将有权使用的固定测试样本放在 data/private/。不要将未经许可的词典、语料库或考试数据提交到公开仓库；本项目保留的 UniDic 音调摘录遵循下述来源许可。
+### 1. 构建本地词典
+
+需要 Python 3.10 或更高版本。请在仓库根目录执行以下命令，将合法取得的原始资料放入 `data/raw/`，有权使用的评估样本放入 `data/private/`。
 
 ```sh
 python -m pip install -r requirements.txt
@@ -32,65 +76,13 @@ python scripts/vocab.py lookup data/processed/dictionary.sqlite --id 1215660
 python scripts/vocab.py coverage data/processed/dictionary.sqlite data/private/sample.csv
 ```
 
-对于已验证的 2026-12-06 NG 1.10 快照，可在 build 添加 --expected-entries 219410，在 coverage 添加 --expect-c 578 579。更新快照时不要沿用旧词条数量断言。默认拒绝覆盖现有数据库；显式 --replace 会在新数据库通过完整性检查后原子替换，学习进度须另存。构建产物约 374 MiB，需预留充足临时磁盘空间。
+仅针对已验证的 2026 年 12 月 6 日 NG 1.10 快照，可在构建命令中使用 `--expected-entries 219410`，在覆盖率命令中使用 `--expect-c 578 579`。更新数据快照时，不应沿用旧版词条数断言。
 
-## 数据设计与范围
+默认拒绝覆盖现有数据库；显式指定 `--replace` 后，新数据库通过完整性检查才会原子替换旧数据库。学习记录需单独保存，并预留充足的临时磁盘空间（该初始构建示例约 374 MiB）。
 
-- ent_seq 是 JMdict 稳定词条标识；sense_no、表记和读音序号是**快照内**序号，不视为跨版本稳定 ID。
-- 保留完整词条 XML、DTD 实体代码、读音限制和义项限制、NG xref 全部已知属性。候选搜索使用 NFKC 与假名归一并尊重 re_restr/re_nokanji；不自动合并同音词，不推断活用、词性或义项。
-- 当前查询为精确候选检索，非全文检索。结构化例句导入、词性继承的解析视图、跨快照义项迁移、考试标签及公共导出均属于后续版本。
-- coverage CSV 要求 word_id, lemma, reading_hiragana, sample_A, sample_B, sample_C；组标记为 0/1，ID 唯一。命中仅指存在匹配候选；多个候选单独计数。固定样本不是完整 JLPT 历年试题集。
+覆盖率 CSV 需要 `word_id, lemma, reading_hiragana, sample_A, sample_B, sample_C` 字段；组标记为 0/1，ID 唯一。存在匹配候选与存在多个候选分别统计。固定评估样本不代表完整的历年 JLPT 试题集。
 
-详见 docs/data-model.md、docs/roadmap.md、validation/v1.0.json。
-
-## 数据来源及许可
-
-代码沿用仓库 LICENSE；第三方数据不受代码许可证覆盖。JMdict 由 Electronic Dictionary Research and Development Group (EDRDG) 提供：https://www.edrdg.org/jmdict/j_jmdict.html 。原始文件：https://ftp.edrdg.org/pub/Nihongo/JMdict_NG.gz 。使用及分发前应遵循 EDRDG 当前许可、署名及更新要求：https://www.edrdg.org/edrdg/licence.html 。例句、BCCWJ、等级库和考试材料的许可须分别审查。公开仓库保存代码、合成测试、项目原创学习补充、文档和验证指标，并保存按 BSD-3-Clause 许可分发的固定 UniDic 音调摘录及完整声明；不公开未经许可的第三方数据或试题。公开 Pages 仅发布经许可白名单与完整性核验的词汇分片；本地研究数据仍不公开。音调来源的具体范围与提取凭据见[音调数据说明](../docs/pitch-accent.md)。
-
-## V1.2 BCCWJ 词频侧库
-
-已实现 LUW/SUW 独立本地导入、词条候选查询及固定样本回归；使用方法见 [docs/frequencies.md](../docs/frequencies.md)，验收见 [validation/v1.2.json](../validation/v1.2.json)。不公开语料库数据。
-
-## V1.3 JLPT 考试证据侧库
-
-实现冻结样本、考试记录、缺失题位与证据等级的本地管理，见 [docs/exams.md](../docs/exams.md) 和 [validation/v1.3.json](../validation/v1.3.json)。不公开真实试题或私有记录。
-
-## V1.4 等级与优先级
-
-本地整合 Tomoshi、JEV、Shikken 与考试证据、BCCWJ 频率代理，生成可追溯学习评分。见 [docs/priority.md](../docs/priority.md)、[validation/v1.4.json](../validation/v1.4.json)。
-
-## V1.5 中文释义与辨析
-
-保守对齐 Tomoshi 中文源义项，保留原始使用说明及数据许可。见 [docs/chinese.md](../docs/chinese.md)、[validation/v1.5.json](../validation/v1.5.json)。
-
-2026-12-08 完成既有中文的全量格式筛查及 N1–N5 逐项 AI 复核，修订保留原文和精确来源绑定。检查范围、逐条修改及未完成人工审校的说明见 [中文释义复核记录](../docs/chinese-source-review-20261208.md)。
-
-## V1.6 词汇检索与学习界面
-
-提供公开分片数据学习网页、本地六层数据 API，以及 GitHub Pages 构建配置。参见 [使用说明与许可边界](../docs/v1.6-web.md)。
-
-## V1.7 智能复习与数据更新
-
-浏览器 IndexedDB 学习历史、FSRS-6 复习、备份合并、保守词条版本迁移、数据库快照对比和考试审核迁移。见 [V1.7 使用及维护说明](../docs/v1.7-study.md)。
-
-## V1.8 跨项目共享词汇服务
-
-[词汇数据库](https://kai987.github.io/Comprehensive-Japanese-JLPT-Vocabulary-Database/) · [IT 日报](https://kai987.github.io/japan-it-ai-daily/) · [N1 陪练](https://kai987.github.io/Japanese-N1-Immersive-Sparring-Partner/)
-
-共享 SDK 固定源码版本，按需读取经校验的公开词库。参见 [SDK](../docs/shared-sdk.md)、[联合词汇身份](../docs/cross-project-registry.md)、[统一复习](../docs/shared-review.md) 与 [联合验收](../docs/cross-project-acceptance.md)。
-
-## V1.8.6–V1.8.9 历史词汇关联与核查
-
-独立解析器、正文/原形读音证据、39 组扩展项及 25 条限定语境的歧义候选。参见 [词汇解析与回归口径](../docs/lexical-resolution.md)。
-
-
-## V1.9 日文释义与多语言显示
-
-此前三站共享服务的部署和核验记录见 [V1.9.1–V1.9.3 发布说明](../docs/v1.9.3-release.md)、[正式 CI](../validation/v1.9.3-learning-ci.json)及[线上验收](../validation/v1.9.3-learning-live.json)。最初的日文释义接入记录保留于 [V1.9.0 发布说明](../docs/japanese-definitions-release.md)及[验收报告](../validation/v1.9.0-japanese.json)。
-
-引入 Japanese WordNet 2.1 和国立国语研究所《基本動詞ハンドブック》开放数据。来源许可、下载校验和导入边界见 [日文来源说明](../docs/japanese-sources.md)；固定 N1 样本的来源覆盖与实际发布覆盖分开记录于 [覆盖率汇总](../docs/japanese-coverage.json)。
-
-日文释义以独立、可校验的分片发布。网页默认日文优先，可切换中文和英文；未确认义项对应的来源参考独立展示，原创补充保留 AI 辅助与人工审校状态。表记、读音限制、词条指纹和原复习记录继续沿用。
+### 2. 日文释义与例句数据
 
 ```sh
 python -m scripts.japanese_sources download --directory data/raw/japanese
@@ -101,72 +93,74 @@ python scripts/catalog.py export data/processed/dictionary.sqlite data/public \
 python -m scripts.japanese_review queue data/public data/private/japanese-review.json --kind all --limit 200
 ```
 
-完整发布仍使用 `scripts.production_build` 的核验和 seal；本地服务可通过 `--japanese-catalog <同快照已seal的公开词库目录>` 加载日文资料。操作、审校、SDK 兼容说明见 [日文释义维护说明](../docs/japanese-definitions.md)。
+正式发布使用 `scripts.production_build` 完成构建、完整性核验与封存。本地服务可通过 `--japanese-catalog` 加载同一快照中已封存的公开词库目录。
 
-## V1.9.1–V1.9.2 阅读与审校
+[日文释义维护](japanese-definitions.md) · [审校批次指南](japanese-review-batches.md) · [固定评估集与统计口径](japanese-review-evaluation.md) · [例句覆盖率](examples.md)
 
-三个界面按实际可读内容展示义项，保留独立例句和原始编号，将空记录合并说明。两个学习端可原位展开超过十个的可读义项；日文参考与候选分组折叠，标明数量，并可查看超过十二条的全部记录。
+### 3. Web 前端
 
-审校队列支持显式重点词、公开课程词和社区等级优先级，仍保留实际表记、读音与义项限制。批次保存来源、目标和中文／例句上下文的指纹，可记录草稿、保留歧义、暂缓或否决，检查变更并生成并列报告。处理状态不会变成人工审校状态。
+`web/` 使用 React 19、TypeScript 和 Vite 开发。推荐使用与 CI 一致的 Node.js 24。
 
 ```sh
-python -m scripts.japanese_review queue data/public data/private/ja-priority.json \
-  --priority-file scripts/japanese-review-priorities.json --prefer-level N1 \
-  --only-priority --kind missing --limit 200
-python -m scripts.japanese_review batch data/public data/private/ja-priority.json \
-  data/private/ja-batch.json --batch-id n1-initial
-python -m scripts.japanese_review report data/public data/private/ja-batch.json \
-  data/private/ja-review.html
-python -m scripts.japanese_review recheck data/public data/private/ja-batch.json \
-  data/private/ja-recheck.json
-python -m scripts.japanese_review evaluate tests/fixtures/japanese-review-evaluation-v1.json \
-  data/private/ja-evaluation.json --catalog data/public --sources data/raw/japanese
+cd web
+npm ci
+npm test
+npm run build
+npm run dev
 ```
 
-优先级规则见[维护说明](../docs/japanese-definitions.md)，批次和报告见[批次指南](../docs/japanese-review-batches.md)，固定评估集及指标口径见[评估说明](../docs/japanese-review-evaluation.md)。合成契约测试、公开词例的 AI 辅助判断与人工基准分别统计；通过测试不代表人工确认了词义匹配准确率。真实词库正文、批次和 HTML 报告保留在本地，公开仓库保存工具、合成案例、最小评估元数据及聚合结果。
+本地真实数据的配置方式及公开发布限制，参见 [Web 使用指南](v1.6-web.md)。
 
-## V1.9.3 重点词的中日学习说明
+## 数据来源与许可
 
-首批覆盖 30 个公开课程标为 N1 的词条，以及用户指定的「構える」，共 31 个词条。新增 47 条原创日文释义和例句；保留「構える」原有 7 条日文补充，合计 54 条义项学习说明、52 组完整中日对照例句及 108 组搭配。中文说明包括释义、用法和相近表达辨析，页面可折叠展开用法内容。
+项目代码采用 [MIT License](../LICENSE)。第三方词典、语料库及学习资料分别遵循其自身许可与署名要求，不适用本项目的代码许可证。
 
-这批内容全部标为“项目原创学习补充 · AI 辅助 · 未审校”，人工审校数为 0；课程的 N1 标签不是官方 JLPT 词表。学习内容遵守原词条、义项、表记和读音限制，例如「埋まる」的相关说明使用 `うまる`，不会扩展到未获许可的读音。「手数」的课程步数用法未被强行确认为当前辞典的棋类义项，原课程内容保持原样。
+| 数据来源 | 用途及参考资料 |
+| --- | --- |
+| JMdict / JMdict examples | EDRDG 提供的词汇、释义和例句。[官方网站](https://www.edrdg.org/jmdict/j_jmdict.html) · [原始数据](https://ftp.edrdg.org/pub/Nihongo/JMdict_NG.gz) · [许可说明](https://www.edrdg.org/edrdg/licence.html) |
+| Japanese WordNet 2.1 / 基本動詞ハンドブック | 日文释义及来源匹配候选。[数据来源与许可](japanese-sources.md) |
+| Tomoshi | 中文释义与用法补充。[中文数据说明](chinese.md) |
+| BCCWJ | 在本地使用 LUW/SUW 词频数据。[词频数据说明](frequencies.md) |
+| JEV / Shikken / 考试证据 | 学习等级与优先级参考。[学习优先级](priority.md) · [考试证据](exams.md) |
+| UniDic 2025.12 | 辞书形音调，保留固定数据摘录及许可声明。[来源、BSD-3-Clause 等许可详情](pitch-accent.md) |
 
-新文件 `japanese-learning.json` 与父日文补充、目标上下文及原例句逐条绑定，并加入公开完整性清单。SDK 1.2 通过 `getEntry(id, { japanese: true, learning: true })` 显式加载；旧调用没有额外学习文件请求。学习资料失败时保留可用词典释义，允许重试；日文、中文和英文切换不会改变原学习记录。
+请勿向公开仓库提交未经许可的词典、语料库、真实考试题目或私有研究数据。GitHub Pages 仅发布通过许可白名单和完整性检查的数据。使用或重新分发第三方数据前，应核查相应许可及署名要求。
 
-数据字段、维护及独立审计见[学习说明规范](../docs/japanese-learning.md)，首批选词与语义边界见[内容批次说明](../docs/japanese-learning-batch-001.md)，正式验收见[发布记录](../docs/v1.9.3-release.md)及[机器可读报告](../validation/v1.9.3-learning.json)。
+## 关联项目
 
-### 后续按义项补例：第二批
+以下学习服务以本数据库为共用词汇数据基础：
 
-2026-12-09 继续为 104 个词条的 142 个 N1 缺例句义项补充原创日中例句，包括
-「相」的两种接头辞功能及常用动词、名词、形容词、副词。第二批完成时，原创学习层累计为
-135 个词条、196 个义项、196 组日中例句及 322 组搭配；全部仍为 AI 辅助、
-未人工审校。首批内容保持不变。
+| 项目 | 服务 |
+| --- | --- |
+| 日语综合词汇数据库 | [在线词典与词汇学习](https://kai987.github.io/Comprehensive-Japanese-JLPT-Vocabulary-Database/) |
+| Japanese N1 Immersive Sparring Partner | [N1 沉浸式陪练](https://kai987.github.io/Japanese-N1-Immersive-Sparring-Partner/) |
+| Japan IT & AI Daily | [日本 IT 与 AI 日报](https://kai987.github.io/japan-it-ai-daily/) |
 
-正式基线的 N1 可读义项共 5,390 个，本批将缺例句义项从 2,479 个减少到 2,337
-个；全库缺口从 222,567 个减少到 222,425 个，尚未全部补齐。新增统计工具按
-实际义项去重，区分词条数、可读义项、隐藏记录、来源参考及不同语言下的显示，
-并接入正式构建报告。详见[第二批内容与覆盖口径](../docs/sense-example-batch-002.md)、
-[验收汇总](../validation/sense-examples-batch-002.json)及[统计命令](../docs/examples.md)。
+[共享 SDK](shared-sdk.md) · [跨项目统一词汇标识](cross-project-registry.md) · [共享复习](shared-review.md) · [联合验收](cross-project-acceptance.md)
 
-### N1 全量缺口补充（2026-12-09）
+## 开发历史与技术资料
 
-本轮逐项处理此前全部 2,337 个 N1 缺例句义项，新增 **2,334 组日中例句**。
-N1 可读义项覆盖达到 **5,387 / 5,390（99.9443%）**，
-剩余 3 个源数据疑点保持缺口并列出依据，未从分母剔除。学习层累计 1,499 个词条、
-2,530 条说明与日中例句；原有 196 条保持不变，全部仍为 AI 辅助、未人工审校。
+| 版本 | 主要更新及文档 |
+| --- | --- |
+| V1.0 | [词典基础设计](data-model.md) |
+| V1.2 | [BCCWJ 词频](frequencies.md) · [验证](../validation/v1.2.json) |
+| V1.3 | [JLPT 考试证据](exams.md) · [验证](../validation/v1.3.json) |
+| V1.4 | [学习优先级](priority.md) · [验证](../validation/v1.4.json) |
+| V1.5 | [中文释义与义项匹配](chinese.md) · [验证](../validation/v1.5.json) · [AI 辅助复核记录](chinese-source-review-20261208.md) |
+| V1.6 | [词汇检索与学习 Web UI](v1.6-web.md) |
+| V1.7 | [FSRS-6 复习、学习记录及数据更新](v1.7-study.md) |
+| V1.8～V1.8.9 | [共享 SDK](shared-sdk.md) · [词汇关联与核查](lexical-resolution.md) |
+| V1.9～V1.9.3 | [日文释义](japanese-definitions.md) · [覆盖率](japanese-coverage.json) · [发布说明](v1.9.3-release.md) · [学习说明规范](japanese-learning.md) |
+| V1.9.3 之后 | [N1 例句补充](sense-example-n1-20261209.md) · [N2 例句补充](sense-example-n2-20261209.md) · [N3～N5 例句补充](sense-example-n3-n5-20261210.md) · [音调数据](pitch-accent.md) |
 
-范围、例句、三个待核实条目及验证方式见[N1 补充记录](../docs/sense-example-n1-20261209.md)、
-[验收汇总](../validation/sense-examples-n1-20261209.json)和[逐条 AI 复核记录](../validation/sense-examples-n1-20261209-review.json)。
+2026 年 12 月 11 日的 CI 优化，在保留全部 9 个构建场景与 8 次候选独立审计的前提下，将最终组装整合至最终验收任务。单次完整 CI 实测由 20 分 58 秒缩短至 15 分 43 秒，其中包含 runner 调度等待的波动，不保证每次运行均获得相同的提速幅度。
 
-正式来源重建、浏览器检查与发布后回读均已通过，详见[N1 发布凭据](../validation/sense-examples-n1-20261209-release.json)。
+[CI 优化与验收记录](ci-inline-assembly-20261211.md) · [GitHub Actions](https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions)
 
-### N2 全量缺口处理（2026-12-09）
+原中文版 README 的逐版本详细开发记录已单独归档：[历史开发记录（中文）](README.zh-CN.history.md)。
 
-逐项处理 N2 的 1,321 个缺例句义项，新增 **1,312 组原创日中例句**，
-覆盖达到 **3,231 / 3,240（99.7222%）**。
-全部 1,737 个 N2 词条至少有一条例句，另有 9 个来源疑点保留缺口及依据。
-新增内容全部完成独立 AI 逐项复核，仍标为未人工审校；原有 2,530 条学习记录保持不变。
-详见[N2 补充记录](../docs/sense-example-n2-20261209.md)、[验收汇总](../validation/sense-examples-n2-20261209.json)
-和[逐条 AI 复核记录](../validation/sense-examples-n2-20261209-review.json)。
+## 参与贡献
 
-N2 已先独立发布并完成全量线上回读，之后发布音调；详见[N2 正式发布凭据](../validation/sense-examples-n2-20261209-release.json)。
+欢迎通过 [GitHub Issues](https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/issues) 反馈错字、释义、例句、音调问题及功能改进建议。反馈词汇内容时，请尽可能附上表记、读音、义项编号和来源，以便准确核查。来源不明或未经确认的义项匹配不会作为已确认数据录入。
+
+[日本語（主 README）](../README.md) | [English](README.en.md)

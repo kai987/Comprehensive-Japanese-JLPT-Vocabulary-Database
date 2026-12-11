@@ -136,4 +136,4 @@ The December 11, 2026 CI optimization retained nine build scenarios and eight in
 
 Report problems or suggestions via [GitHub Issues](https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/issues). Include spelling, reading, sense number, and source when reporting vocabulary content issues. Unverified source matches should remain unresolved rather than be treated as confirmed.
 
-[日本語 (main)](../README.md) | [简体中文（原有详细开发记录）](README.zh-CN.md)
+[日本語 (main)](../README.md) | [简体中文](README.zh-CN.md) | [Historical development notes (Chinese)](README.zh-CN.history.md)

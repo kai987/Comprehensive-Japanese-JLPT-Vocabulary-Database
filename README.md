@@ -161,4 +161,4 @@ npm run dev
 
 誤記・語義・例文・アクセントの問題や改善提案は [Issues](https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/issues) にお寄せください。該当語彙の表記・読み・語義番号・出典を添えていただけると確認しやすくなります。出典不明の内容や未確認の語義対応を確定情報として登録しない方針です。
 
-[English](docs/README.en.md) | [简体中文（従来の詳細な開発記録を含む）](docs/README.zh-CN.md)
+[English](docs/README.en.md) | [简体中文](docs/README.zh-CN.md) | [中国語の開発履歴アーカイブ](docs/README.zh-CN.history.md)
