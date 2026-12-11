@@ -54,6 +54,72 @@ class BuildComparisonTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'existing Chinese change'):
             comparison.comparison_pair(old, new)
 
+    def search_pair(self):
+        old, new = self.pair()
+        new['public_manifest'].update(chineseSearch=1,chineseSearchTermBuckets=128,
+                                      chineseSearchEntryBuckets=256)
+        names = ([f'new/zh-search/terms/{i}.json' for i in range(128)] +
+                 [f'new/zh-search/entries/{i}.json' for i in range(256)])
+        for name in names:
+            new['public_files'][name] = {'bytes': 2, 'sha256': hashlib.sha256(b'[]').hexdigest()}
+        files = sorted(names + new['paging_verification']['files'])
+        bound = {name: new['public_files'][name] for name in files}
+        new['paging_verification'].update(files=files, file_count=len(files),
+            bytes=sum(value['bytes'] for value in bound.values()),
+            files_sha256=comparison.evidence_digest(bound))
+        # The real comparator has both actual and normalized inventories.
+        new['public_files_normalized'] = copy.deepcopy(new['public_files'])
+        return old, new
+
+    def test_search_proof_is_checked_before_exclusion_and_version_stripping(self):
+        old, new = self.search_pair()
+        original = copy.deepcopy(new)
+        left, right, scope = comparison.comparison_pair(old, new)
+        self.assertEqual(left, right)
+        self.assertEqual(new, original)
+        self.assertIn('384 Chinese search shards', scope)
+
+    def test_search_proof_cannot_mask_incomplete_stale_or_unrelated_files(self):
+        for case in ('missing proof','missing shard','wrong digest','wrong bytes',
+                     'duplicate','extra shard','wrong capability','normalized change','core file'):
+            with self.subTest(case=case):
+                old, new = self.search_pair()
+                p = new['paging_verification']
+                name = 'new/zh-search/terms/0.json'
+                if case == 'missing proof':
+                    new.pop('paging_verification')
+                elif case == 'missing shard':
+                    new['public_files'].pop(name)
+                    new['public_files_normalized'].pop(name)
+                elif case == 'wrong digest':
+                    p['files_sha256'] = '0'*64
+                elif case == 'wrong bytes':
+                    p['bytes'] += 1
+                elif case == 'duplicate':
+                    p['files'].append(name)
+                elif case == 'extra shard':
+                    new['public_files']['new/zh-search/terms/128.json'] = {'bytes':2,'sha256':'extra'}
+                elif case == 'wrong capability':
+                    new['public_manifest']['chineseSearchTermBuckets'] = True
+                elif case == 'normalized change':
+                    new['public_files_normalized'][name]['sha256'] = 'altered'
+                elif case == 'core file':
+                    p['files'].append('new/entries/1.json')
+                    p['files'].sort()
+                    p['file_count'] = len(p['files'])
+                    bound = {key:new['public_files'][key] for key in p['files']}
+                    p['bytes'] = sum(value['bytes'] for value in bound.values())
+                    p['files_sha256'] = comparison.evidence_digest(bound)
+                with self.assertRaisesRegex(ValueError, 'Chinese search comparison proof'):
+                    comparison.comparison_pair(old, new)
+
+    def test_proved_search_does_not_hide_existing_core_changes(self):
+        old, new = self.search_pair()
+        new['public_files']['new/entries/1.json']['sha256'] = 'changed'
+        new['public_files_normalized']['new/entries/1.json']['sha256'] = 'changed'
+        left, right, _ = comparison.comparison_pair(old, new)
+        self.assertNotEqual(left, right)
+
     def test_existing_entry_changes_and_unproved_extra_files_still_differ(self):
         for path in ('new/entries/1.json', 'new/browse/unproved.json'):
             with self.subTest(file=path):
