@@ -86,6 +86,7 @@ export async function openPublicManifest(base:string):Promise<Manifest>{
  }
  if('browseIndex' in value||'browseBlockSize' in value)require(value.browseIndex===1&&value.browseBlockSize===960&&value.kanaIndex===true&&value.posIndex===true,'分页浏览能力标记无效');
  if('chineseIndex' in value||'chineseBucketCount' in value)require(value.chineseIndex===1&&value.chineseBucketCount===64&&'chineseReferenceCount' in value&&'chineseSupplementCount' in value,'中文分桶能力标记无效');
+ if('chineseSearch' in value||'chineseSearchTermBuckets' in value||'chineseSearchEntryBuckets' in value)require(value.chineseSearch===1&&value.chineseSearchTermBuckets===128&&value.chineseSearchEntryBuckets===256,'中文检索能力标记无效');
  // Optional Japanese capability/schema errors are handled by its loader.
  // They must not hide an otherwise verified legacy dictionary entry.
  const integrityHash=await sha(rawInventory);

@@ -10,8 +10,9 @@ import type {JapaneseDefinition,JapaneseSource,JapaneseStatus} from './japanese-
 import {attachJapaneseLearning,hasJapaneseLearningMetadata,loadJapaneseLearning} from './japanese-learning.ts';
 import type {JapaneseLearningNote} from './japanese-learning.ts';
 import type {ChineseGlossPair} from './chinese-gloss-variants.ts';
-export type Manifest={pitchAccent?:1;pitchAccentEntryCount?:number;pitchAccentPatternCount?:number;pitchAccentTargetCount?:number;mode:'local'|'public';kanaIndex?:boolean;kanaCounts?:Record<string,number>;posIndex?:boolean;posCounts?:Record<string,number>;browseIndex?:1;browseBlockSize?:number;chineseIndex?:1;chineseBucketCount?:number;japaneseIndex?:1;japaneseBucketCount?:number;japaneseEntryCount?:number;japaneseDefinitionCount?:number;japaneseCandidateCount?:number;japaneseSupplementCount?:number;japaneseReviewedCount?:number;japaneseLearning?:1;japaneseLearningEntryCount?:number;japaneseLearningNoteCount?:number;snapshot:string;created:string;version?:string;integrityHash?:string;entries:number;levelCount?:number;chineseCount?:number;chineseReferenceCount?:number;chineseReferenceOnlyCount?:number;chineseCandidateCount?:number;chineseSupplementCount?:number;chineseSupplementEntryCount?:number;exampleCount?:number;sources:string[];credits:Record<string,string>;license:string;modifications?:string};
-export type Hit={id:number;form:string;reading:string;tier?:string;score?:number};
+import {searchChinese,hasHan} from './chinese-search.ts';
+export type Manifest={chineseSearch?:1;chineseSearchTermBuckets?:number;chineseSearchEntryBuckets?:number;pitchAccent?:1;pitchAccentEntryCount?:number;pitchAccentPatternCount?:number;pitchAccentTargetCount?:number;mode:'local'|'public';kanaIndex?:boolean;kanaCounts?:Record<string,number>;posIndex?:boolean;posCounts?:Record<string,number>;browseIndex?:1;browseBlockSize?:number;chineseIndex?:1;chineseBucketCount?:number;japaneseIndex?:1;japaneseBucketCount?:number;japaneseEntryCount?:number;japaneseDefinitionCount?:number;japaneseCandidateCount?:number;japaneseSupplementCount?:number;japaneseReviewedCount?:number;japaneseLearning?:1;japaneseLearningEntryCount?:number;japaneseLearningNoteCount?:number;snapshot:string;created:string;version?:string;integrityHash?:string;entries:number;levelCount?:number;chineseCount?:number;chineseReferenceCount?:number;chineseReferenceOnlyCount?:number;chineseCandidateCount?:number;chineseSupplementCount?:number;chineseSupplementEntryCount?:number;exampleCount?:number;sources:string[];credits:Record<string,string>;license:string;modifications?:string};
+export type Hit={id:number;form:string;reading:string;tier?:string;score?:number;matchedMeaning?:string;meaningSource?:number;meaningSense?:number};
 export type IndexRow=[string,number,string,string,string,string];
 export type Sense={id:number;glosses:{lang:string;text:string;kind:string|null}[];pos:string[];restrictions:{type:string;value:string}[];notes:string[]};
 export type ChineseRestriction={type:'stagk'|'stagr';value:string};
@@ -196,17 +197,35 @@ async function posMembership(m:Manifest,pos:string){
  if(!ids){ids=new Set(rows.map(r=>r[0]));memberships.set(rows,ids)}
  return ids
 }
-export async function search(m:Manifest,q:string,reading:string,level:string,pos='',signal?:AbortSignal):Promise<Hit[]>{
+export async function search(m:Manifest,q:string,reading:string,level:string,pos='',signal?:AbortSignal,meaning=false):Promise<Hit[]>{
  const term=q.trim()||reading.trim(),key=norm(term);if(!key&&!level&&!pos)return [];
  if(pos&&(!m.posIndex||!POS_OPTIONS.some(x=>x.id===pos)))throw new Error('无效或不可用的词性索引');
+ if(meaning&&(m.mode!=='public'||m.chineseSearch!==1))throw Error('当前词库版本尚未提供中文释义检索');
  if(m.mode==='local')return json<Hit[]>('/api/search?'+new URLSearchParams({q:term,reading,level,pos}),false,signal);
+ const reverse=async()=>{
+  if(!hasHan(q))return [];
+  if(level&&!['N1','N2','N3','N4','N5'].includes(level))throw Error('无效的词汇等级');
+  const [posIds,levelRows,readingRows]=await Promise.all([
+   pos?posMembership(m,pos):Promise.resolve(undefined),
+   level?shardJson<[number,string,string][]>(m,'levels/'+level+'.json',true):Promise.resolve(undefined),
+   reading.trim()?searchRows(m,'search/'+((norm(reading).codePointAt(0)??0)%256)+'.json'):Promise.resolve(undefined)
+  ]);
+  const ids=levelRows?new Set(levelRows.map(r=>r[0])):undefined;
+  const readKey=norm(reading),readIds=readingRows?new Set(readingRows.rows.filter(r=>r[0]===readKey&&r[4]===readKey).map(r=>r[1])):undefined;
+  return searchChinese(m,q,reading,level,id=>(!posIds||posIds.has(id))&&(!ids||ids.has(id))&&(!readIds||readIds.has(id)),path=>shardJson(m,path),path=>shardKey(m,path),signal);
+ };
+ if(meaning)return reverse();
  if(!key){
   if(m.posIndex)return (await browse(m,'all',level,1,pos)).items;
   const rows=await shardJson<[number,string,string][]>(m,'levels/'+level+'.json',true);
   return rows.slice(0,60).map(r=>({id:r[0],form:r[1],reading:r[2]}));
  }
  const [rows,allowed]=await Promise.all([searchRows(m,'search/'+((key.codePointAt(0)??0)%256)+'.json'),pos?posMembership(m,pos):Promise.resolve(undefined)]);
- return chooseIndexed(rows,term,reading,level,60,allowed);
+ const hits=chooseIndexed(rows,term,reading,level,60,allowed);
+ // Preserve the established Japanese search path and avoid extra downloads
+ // when it already finds a result. Explicit Chinese mode handles ambiguity.
+ if(!hits.length&&m.chineseSearch===1&&hasHan(q))return reverse();
+ return hits;
 }
 export async function detail(m:Manifest,id:number,signal?:AbortSignal):Promise<Entry>{
  if(!Number.isSafeInteger(id)||id<=0)throw new Error('无效的词条编号');

@@ -10,7 +10,7 @@ A Japanese vocabulary database for JLPT N1–N5 and general Japanese learning, w
 
 | Feature | Description |
 | --- | --- |
-| Vocabulary search | Search by spelling, reading, or entry ID; browse by kana, JLPT level, and part of speech. |
+| Vocabulary search | Search by spelling, reading, entry ID, or [Chinese meaning](chinese-search.md); browse by kana, JLPT level, and part of speech. |
 | Multilingual definitions | Japanese-first presentation with Chinese and English alternatives; source-traceable sense alignment. |
 | Examples and learning notes | Sense-linked Japanese–Chinese examples, usage notes, comparisons, and collocations. |
 | Pitch accent | UniDic 2025.12 dictionary-form accents, numeric patterns and mora-level pitch visualization. |

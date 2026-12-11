@@ -335,6 +335,11 @@ def comparison_pair(reference,candidate):
         for k in ('version','bytes','chineseReferenceCount','chineseReferenceOnlyCount','chineseCandidateCount','chineseSupplementCount','chineseSupplementEntryCount'):manifest.pop(k,None)
         if paging_proof:
             for key in ('browseIndex','browseBlockSize','chineseIndex','chineseBucketCount'):manifest.pop(key,None)
+            if 'chineseSearch' in manifest:
+                expected={version+f'/zh-search/terms/{i}.json' for i in range(128)} | {version+f'/zh-search/entries/{i}.json' for i in range(256)}
+                if not expected<=proved_extensions or not expected<=result['public_files'].keys() or any(type(manifest.get(k)) is not int or manifest[k]!=v for k,v in (('chineseSearch',1),('chineseSearchTermBuckets',128),('chineseSearchEntryBuckets',256))):
+                    raise ValueError('Chinese search comparison proof is incomplete')
+                for key in ('chineseSearch','chineseSearchTermBuckets','chineseSearchEntryBuckets'):manifest.pop(key)
         result['public_manifest']=manifest
         result.pop('chinese_references',None)
         result.pop('chinese_candidates',None)
