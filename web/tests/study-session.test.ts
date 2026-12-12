@@ -13,7 +13,7 @@ beforeEach(async()=>{
 });
 async function rawWrite(value:StudyCard,remove=false){
  await new Promise<void>((resolve,reject)=>{
-  const r=indexedDB.open(database,1);r.onerror=()=>reject(r.error);
+  const r=indexedDB.open(database);r.onerror=()=>reject(r.error);
   r.onsuccess=()=>{const db=r.result,t=db.transaction('cards','readwrite');if(remove)t.objectStore('cards').delete(value.key);else t.objectStore('cards').put(value);t.oncomplete=()=>{db.close();resolve()};t.onabort=()=>{db.close();reject(t.error)}};
  });
 }

@@ -1,3 +1,4 @@
+import {settingsChanged} from './progress-settings.ts';
 import {createContext,useContext,useEffect,useMemo,useState} from 'react';
 import type {ReactNode} from 'react';
 import {messages} from './messages.ts';
@@ -29,11 +30,16 @@ export const UiContext=createContext({lang:'zh' as UiLanguage,t:translator('zh')
 export const useUi=()=>useContext(UiContext);
 export function UiProvider({children}:{children:ReactNode}){
  const [lang,setLang]=useState(initial);
+ useEffect(()=>{
+  const change=()=>setLang(initial());
+  window.addEventListener(settingsChanged,change);
+  return ()=>window.removeEventListener(settingsChanged,change);
+ },[]);
  const value=useMemo(()=>({lang,setLang,t:translator(lang)}),[lang]);
  useEffect(()=>{
   document.documentElement.lang=lang==='zh'?'zh-CN':lang;
   document.title={zh:'日本語词汇数据库',ja:'日本語語彙データベース',en:'Japanese Vocabulary Database'}[lang]+' · JLPT Vocabulary';
-  try{localStorage.setItem(key,lang)}catch{}
+  try{if(lang!=='zh'||localStorage.getItem(key)!==null)localStorage.setItem(key,lang)}catch{}
  },[lang]);
  return <UiContext.Provider value={value}>{children}</UiContext.Provider>;
 }

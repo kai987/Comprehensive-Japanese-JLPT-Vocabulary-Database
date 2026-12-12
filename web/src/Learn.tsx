@@ -107,7 +107,7 @@ function CourseHome({course,summary,navigate}:{navigate:Navigate}&Loaded){
    <span>{page+1} / {pages}</span>
    <button className="secondary" disabled={page+1===pages} onClick={()=>setPage(page+1)}>{t('下一页')}</button>
   </nav>
-  <p className="muted">{t('每课最多十个词，按读音排列。课程记录仅保存在此浏览器，与复习备份分开。')}</p>
+  <p className="muted">{t('每课最多十个词，按读音排列。课程记录仅保存在此浏览器。')}</p>
  </>;
 }
 
@@ -137,7 +137,10 @@ function PathContent({meta,route,navigate,level}:Props&{level:string}){
  }
  return <>
   <CourseHome {...loaded} navigate={navigate}/>
-  <LessonBackup course={loaded.course} onChange={()=>setAttempt(n=>n+1)}/>
+  <LessonBackup meta={meta} course={loaded.course} onChange={async()=>{
+   const summary=await loadLessons(loaded.course);
+   setLoaded({course:loaded.course,summary});
+  }}/>
  </>;
 }
 
@@ -146,8 +149,8 @@ export default function Learn({meta,route,navigate}:Props){
  const [initial]=useState(preferredLevel);
  const level=meta.offlineLevel??route.level??initial;
  useEffect(()=>{
-  if(!meta.offlineLevel)try{localStorage.setItem(lastLevel,level)}catch{}
- },[meta,level]);
+  if(!meta.offlineLevel&&route.level)try{localStorage.setItem(lastLevel,level)}catch{}
+ },[meta,level,route.level]);
  return <section className="learn" aria-label={t('分级学习')}>
   <div className="section-head path-header">
    <h2>{t('分级学习')}</h2>

@@ -1,0 +1,29 @@
+.progress-backup{border-top:1px solid var(--line);padding:20px 0 12px;margin-top:22px;font-size:14px;color:var(--muted);overflow-wrap:anywhere}
+.lesson-backup .progress-backup{margin-top:0;border:0}
+.progress-backup h3,.progress-preview h4{margin:0 0 6px;font-size:18px;color:var(--heading)}
+.progress-backup p{margin:6px 0;line-height:1.6}
+.progress-backup button{font-size:14px;padding:9px 13px}
+.progress-backup .backup{align-items:center}
+.progress-backup .backup label{display:flex;gap:8px;align-items:center;flex-wrap:wrap;min-width:0;color:var(--heading)}
+.progress-backup input[type=file]{max-width:100%;min-width:0;font-size:13px}
+.progress-backup input::file-selector-button{cursor:pointer;font:inherit;color:var(--accent);background:var(--accent-soft);border:1px solid var(--line);border-radius:7px;padding:8px 10px}
+.progress-backup [role=alert]{font-weight:600;color:var(--danger)}
+.progress-backup [role=status]{color:var(--accent)}
+.progress-preview{min-width:0;border:1px solid var(--line);border-radius:14px;padding:16px;margin:14px 0;background:var(--surface-subtle)}
+.progress-row,.progress-filters,.progress-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.progress-row{justify-content:space-between}
+.progress-row b{color:var(--heading)}
+.progress-row strong{color:var(--accent);font-weight:600}
+.progress-filters,.progress-preview .progress-controls{margin-top:15px}
+.progress-backup button.secondary{margin:0}
+.progress-filters button.secondary{font-size:13px;padding:7px 10px}
+.progress-filters button[aria-pressed=true]{color:var(--accent);background:var(--accent-soft);border-color:var(--accent)}
+.progress-preview ul{padding:0;list-style:none}
+.progress-preview li{border-top:1px solid var(--line);padding:12px 0}
+.progress-preview [data-state=conflict] strong,.progress-preview [data-state=hold] strong{color:var(--danger)}
+.progress-compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:5px 0;font-variant-numeric:tabular-nums}
+.progress-compare pre{white-space:pre-wrap;max-height:200px;overflow:auto;padding:8px;background:var(--surface);font-size:12px}
+.progress-preview summary{cursor:pointer;color:var(--accent)}
+.replace-record{display:flex;align-items:center;gap:7px;color:var(--heading);cursor:pointer;padding:9px 0}
+.progress-backup .replace-record input{width:18px;height:18px;margin:0;accent-color:var(--accent)}
+@media(max-width:660px){.progress-compare{grid-template-columns:minmax(0,1fr)}.progress-preview{padding:12px}.progress-backup .backup label{display:grid;grid-template-columns:minmax(0,1fr)}}

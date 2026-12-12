@@ -5,7 +5,7 @@ import type {Pair} from './review.ts';
 export const lessonSize=10;
 export const validLevel=(level:unknown):level is string=>typeof level==='string'&&/^N[1-5]$/.test(level);
 export type Lesson={number:number;words:Hit[]};
-export type Course={key:string;level:string;lessons:Lesson[];total:number};
+export type Course={key:string;snapshot:string;level:string;lessons:Lesson[];total:number};
 export type Checkpoint={key:string;lesson:number;step:number;answers:boolean[];best:number|null;revision:number;updated:number};
 export type LessonAction='next'|'previous'|'restart'|boolean;
 
@@ -28,7 +28,13 @@ export async function courseFor(snapshot:string,level:string,rows:[number,string
  const key=Array.from(new Uint8Array(digest),v=>v.toString(16).padStart(2,'0')).join('');
  const lessons:Lesson[]=[];
  for(let i=0;i<words.length;i+=lessonSize)lessons.push({number:lessons.length+1,words:words.slice(i,i+lessonSize)});
- return {key,level,lessons,total:words.length};
+ return {key,snapshot,level,lessons,total:words.length};
+}
+
+export type CourseProof={key:string;snapshot:string;level:string;rows:[number,string,string][]};
+export function courseProof(course:Course):CourseProof{
+ const {key,snapshot,level}=course;
+ return {key,snapshot,level,rows:course.lessons.flatMap(l=>l.words.map(w=>[w.id,w.form,w.reading] as [number,string,string]))};
 }
 
 export function lessonPair(entry:Entry,word:Hit):Pair|undefined{
@@ -45,7 +51,10 @@ export function initialCheckpoint(course:Course,lesson:number):Checkpoint{
 export const score=(answers:boolean[])=>answers.filter(Boolean).length;
 export function validCheckpoint(course:Course,row:Checkpoint){
  const n=course.lessons[row?.lesson-1]?.words.length;
- return !!n&&row.key===course.key&&Number.isSafeInteger(row.lesson)&&Number.isSafeInteger(row.revision)&&row.revision>=0&&
+ return !!n&&row.key===course.key&&Number.isSafeInteger(row.lesson)&&validProgress(n,row);
+}
+export function validProgress(n:number,row:Checkpoint){
+ return Number.isSafeInteger(row.revision)&&row.revision>=0&&
   Number.isSafeInteger(row.updated)&&row.updated>=0&&row.updated<=8.64e15&&Number.isInteger(row.step)&&row.step>=0&&row.step<=2*n&&
   Array.isArray(row.answers)&&row.answers.length===Math.max(0,row.step-n)&&row.answers.every(a=>typeof a==='boolean')&&
   (row.best===null?row.step<2*n:Number.isInteger(row.best)&&row.best>=0&&row.best<=n&&

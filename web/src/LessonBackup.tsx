@@ -1,13 +1,15 @@
 import {useState} from 'react';
+import type {Manifest} from './catalog.ts';
 import type {Course} from './learning-path.ts';
-import {exportLessons,loadLessons,restoreLessons} from './lesson-store.ts';
+import {exportLessons,loadLessons} from './lesson-store.ts';
 import {useUi} from './ui-language.tsx';
+import {ProgressBackup} from './ProgressBackup.tsx';
 
-export function LessonBackup({course,onChange}:{course:Course;onChange:()=>void}){
+export function LessonBackup({meta,course,onChange}:{meta:Manifest;course:Course;onChange:()=>Promise<void>}){
  const {t}=useUi();
- const [busy,setBusy]=useState(false),[status,setStatus]=useState<string|number>('');
+ const [busy,setBusy]=useState(false),[failed,setFailed]=useState(false);
  async function download(){
-  setBusy(true);setStatus('');
+  setBusy(true);setFailed(false);
   try{
    const summary=await loadLessons(course);
    const text=exportLessons(course,[...summary.checkpoints.values()]);
@@ -15,27 +17,15 @@ export function LessonBackup({course,onChange}:{course:Course;onChange:()=>void}
    const a=document.createElement('a');
    a.href=url;a.download='jlpt-lessons-'+course.level+'.json';a.click();
    setTimeout(()=>URL.revokeObjectURL(url),30000);
-  }catch{setStatus('无法导出课程记录。')}
-  finally{setBusy(false)}
- }
- async function restore(file:File){
-  setBusy(true);setStatus('');
-  try{
-   if(file.size>1024*1024)throw Error('Too large');
-   const added=await restoreLessons(course,await file.text());
-   setStatus(added);onChange();
-  }catch{setStatus('无法导入。请使用相同词典和等级的课程备份。')}
+  }catch{setFailed(true)}
   finally{setBusy(false)}
  }
  return <details className="lesson-backup">
-  <summary>{t('课程进度备份')} · {course.level}</summary>
-  <p>{t('仅导入当前等级缺少的课程记录，保留已有进度。复习卡片请另行备份。')}</p>
-  <div className="backup">
+  <summary>{t('学习进度备份')}</summary>
+  <ProgressBackup meta={meta} course={course} disabled={busy} onChange={onChange}>
    <button className="secondary" disabled={busy} onClick={()=>void download()}>{t('导出课程记录')}</button>
-   <label>{t('导入课程记录')}<input type="file" disabled={busy} accept=".json,application/json" onChange={e=>{
-    const file=e.target.files?.[0];e.target.value='';if(file)void restore(file);
-   }}/></label>
-  </div>
-  <p role="status">{typeof status==='number'?t('已恢复课程数')+' · '+status:t(status)}</p>
+   <span>{course.level}</span>
+  </ProgressBackup>
+  {failed&&<p role="alert">{t('无法导出课程记录。')}</p>}
  </details>;
 }

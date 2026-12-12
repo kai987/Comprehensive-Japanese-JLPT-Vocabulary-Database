@@ -500,6 +500,7 @@ jobs:
           node benchmarks/offline-levels.mjs http://127.0.0.1:8765/ "$RUNNER_TEMP/build-report" || browser_status=1
           node --experimental-strip-types benchmarks/learning-catalog.mjs web/dist/data web/dist/offline-levels "$RUNNER_TEMP/build-report/learning-catalog.json" || browser_status=1
           node benchmarks/learning-path.mjs http://127.0.0.1:8765/ "$RUNNER_TEMP/build-report" || browser_status=1
+          node benchmarks/progress-management.mjs http://127.0.0.1:8765/ "$RUNNER_TEMP/build-report" || browser_status=1
           node benchmarks/paged-browser-performance.mjs http://127.0.0.1:8765/ "$RUNNER_TEMP/build-report" || browser_status=1
           node benchmarks/japanese-definitions.mjs http://127.0.0.1:8765/ "$RUNNER_TEMP/build-report" || browser_status=1
           node benchmarks/pitch-accent-browser.mjs http://127.0.0.1:8765/ "$RUNNER_TEMP/build-report" || browser_status=1

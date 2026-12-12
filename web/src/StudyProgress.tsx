@@ -1,3 +1,4 @@
+import {settingsChanged} from './progress-settings.ts';
 import {useEffect,useState} from 'react';
 import {goalKey,goalValue} from './study-progress.ts';
 import type {Progress} from './study-progress.ts';
@@ -14,8 +15,10 @@ export function DailyGoal({count}:{count:number}){
   const changed=(event:StorageEvent)=>{
    if(event.key===goalKey||event.key===null){setGoal(initialGoal());setTemporary(false)}
   };
+  const restored=()=>{setGoal(initialGoal());setEditing(false);setTemporary(false)};
+  window.addEventListener(settingsChanged,restored);
   window.addEventListener('storage',changed);
-  return ()=>window.removeEventListener('storage',changed);
+  return ()=>{window.removeEventListener('storage',changed);window.removeEventListener(settingsChanged,restored)};
  },[]);
  return <div className="daily-goal">
   <div className="goal-copy"><strong>{t('每日目标')}</strong> <span>{count} / {goal} {t('张不同卡片')}</span>

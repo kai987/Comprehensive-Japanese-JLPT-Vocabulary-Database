@@ -1,3 +1,4 @@
+import {progressTransaction,request as req} from './progress-db.ts';
 import {createEmptyCard,fsrs,Rating} from 'ts-fsrs';
 import type {Grade} from 'ts-fsrs';
 import {norm} from './catalog.ts';
@@ -126,20 +127,8 @@ export function mergeCards(existing:StudyCard[],incoming:StudyCard[]):StudyCard[
   if(JSON.stringify(merged)!==JSON.stringify(a))out.set(b.key,merged);
  }return [...out.values()];
 }
-function req<T>(r:IDBRequest<T>):Promise<T>{return new Promise((resolve,reject)=>{r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})}
-function openDB():Promise<IDBDatabase>{
- return new Promise((resolve,reject)=>{
-  const r=indexedDB.open('comprehensive-japanese-jlpt-study-v1',1);
-  r.onupgradeneeded=()=>{if(!r.result.objectStoreNames.contains('cards'))r.result.createObjectStore('cards',{keyPath:'key'})};
-  r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);r.onblocked=()=>reject(new Error('关闭其他页面后重试'));
- });
-}
-async function tx<T>(mode:IDBTransactionMode,run:(s:IDBObjectStore)=>Promise<T>):Promise<T>{
- const d=await openDB();const t=d.transaction('cards',mode);
- const done=new Promise<void>((resolve,reject)=>{t.oncomplete=()=>resolve();t.onabort=()=>reject(t.error??new Error('存储操作回滚'));t.onerror=()=>reject(t.error??new Error('存储失败'))});
- try{const result=await run(t.objectStore('cards'));await done;return result}
- catch(e){try{t.abort()}catch{}await done.catch(()=>{});throw e}
- finally{d.close()}
+function tx<T>(mode:IDBTransactionMode,run:(s:IDBObjectStore)=>Promise<T>){
+ return progressTransaction(['cards'],mode,t=>run(t.objectStore('cards')));
 }
 export async function loadCards(){return tx('readonly',async s=>(await req(s.getAll())).map(record))}
 
