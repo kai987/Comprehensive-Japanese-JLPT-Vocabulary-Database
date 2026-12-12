@@ -1,0 +1,49 @@
+{
+  "version": "1.8.9",
+  "baseline": {
+    "matched": 2743,
+    "ambiguous": 25,
+    "missing": 1357
+  },
+  "missingRecords": 1357,
+  "missingPairs": 269,
+  "counts": {
+    "morphology": 1261,
+    "extension": 63,
+    "reading-adapted": 33
+  },
+  "distinct": {
+    "morphology": 204,
+    "extension": 39,
+    "reading-adapted": 26
+  },
+  "byProject": {
+    "it-daily": {
+      "morphology": 687,
+      "extension": 39,
+      "reading-adapted": 26
+    },
+    "n1": {
+      "morphology": 574,
+      "extension": 24,
+      "reading-adapted": 7
+    }
+  },
+  "unchangedOriginalOccurrences": 4125,
+  "limitation": "Candidate lexical relation only; does not change exact-match baseline, contextual sense, original ID or reading.",
+  "contextReview": {
+    "records": 25,
+    "distinct": 16,
+    "byProject": {
+      "it-daily": {
+        "context-candidate": 17
+      },
+      "n1": {
+        "context-candidate": 8
+      }
+    }
+  },
+  "dictionaryCandidates": 4062,
+  "independentExpressions": 63,
+  "handledRecords": 4125
+}

@@ -1,0 +1,110 @@
+{
+  "root": "https://kai987.github.io/Comprehensive-Japanese-JLPT-Vocabulary-Database/",
+  "lessons": [
+    {
+      "level": "N5",
+      "lesson": 2,
+      "index": 1,
+      "form": "朝",
+      "answer": "あさ",
+      "options": [
+        "あそこ",
+        "あたま",
+        "あさ",
+        "あし"
+      ]
+    },
+    {
+      "level": "N5",
+      "lesson": 6,
+      "index": 4,
+      "form": "一",
+      "answer": "いち",
+      "options": [
+        "いつつ",
+        "いたい",
+        "いち",
+        "いす"
+      ]
+    },
+    {
+      "level": "N4",
+      "lesson": 21,
+      "index": 7,
+      "form": "子",
+      "answer": "こ",
+      "options": [
+        "こうぎ",
+        "げんいん",
+        "こ",
+        "げしゅく"
+      ]
+    },
+    {
+      "level": "N1",
+      "lesson": 33,
+      "index": 1,
+      "form": "乙",
+      "answer": "おつ",
+      "options": [
+        "おどす",
+        "おとも",
+        "おつ",
+        "おとめ"
+      ]
+    }
+  ],
+  "practice": [
+    {
+      "form": "引く",
+      "options": [
+        "では",
+        "にし",
+        "くろ",
+        "ひく"
+      ],
+      "answer": "ひく"
+    },
+    {
+      "form": "竪",
+      "options": [
+        "だけ",
+        "のむ",
+        "つく",
+        "たて"
+      ],
+      "answer": "たて"
+    },
+    {
+      "form": "手",
+      "options": [
+        "はし",
+        "き",
+        "て",
+        "は"
+      ],
+      "answer": "て"
+    },
+    {
+      "form": "くつ下",
+      "options": [
+        "ついたち",
+        "くつした",
+        "はじめて",
+        "ちいさな"
+      ],
+      "answer": "くつした"
+    },
+    {
+      "form": "着く",
+      "options": [
+        "くつ",
+        "たて",
+        "でも",
+        "つく"
+      ],
+      "answer": "つく"
+    }
+  ],
+  "errors": []
+}

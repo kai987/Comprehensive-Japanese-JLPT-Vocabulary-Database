@@ -1,0 +1,95 @@
+{
+  "scope": "Local Chromium, five alternating runs with isolated IndexedDB. Time from scripted Good click to the review count DOM change. Catalog bytes use the sealed sizes for observed requests, including manifest and inventory. No WAN timing.",
+  "catalog": "9db8161e03fce9f11220",
+  "inventorySHA256": "1200028165f1d60c46b46f4c19f2d10c6be580200ce17453c1be85b42183ebcf",
+  "browser": "153.0.8010.12",
+  "cards": 2000,
+  "entryId": 1279700,
+  "answerSHA256": "6982c9615a3297796973b90cfc893579647fbd51e38a73288a3a8864aca6d32c",
+  "samples": [
+    {
+      "round": 1,
+      "variant": "baseline",
+      "ratingMs": 27.3,
+      "fullDeckReads": 1,
+      "requests": 12,
+      "decodedCatalogBytes": 7406987
+    },
+    {
+      "round": 1,
+      "variant": "candidate",
+      "ratingMs": 7.2,
+      "fullDeckReads": 0,
+      "requests": 9,
+      "decodedCatalogBytes": 2108035
+    },
+    {
+      "round": 2,
+      "variant": "candidate",
+      "ratingMs": 8.5,
+      "fullDeckReads": 0,
+      "requests": 9,
+      "decodedCatalogBytes": 2108035
+    },
+    {
+      "round": 2,
+      "variant": "baseline",
+      "ratingMs": 19.4,
+      "fullDeckReads": 1,
+      "requests": 12,
+      "decodedCatalogBytes": 7406987
+    },
+    {
+      "round": 3,
+      "variant": "baseline",
+      "ratingMs": 23.9,
+      "fullDeckReads": 1,
+      "requests": 12,
+      "decodedCatalogBytes": 7406987
+    },
+    {
+      "round": 3,
+      "variant": "candidate",
+      "ratingMs": 6.6,
+      "fullDeckReads": 0,
+      "requests": 9,
+      "decodedCatalogBytes": 2108035
+    },
+    {
+      "round": 4,
+      "variant": "candidate",
+      "ratingMs": 5.7,
+      "fullDeckReads": 0,
+      "requests": 9,
+      "decodedCatalogBytes": 2108035
+    },
+    {
+      "round": 4,
+      "variant": "baseline",
+      "ratingMs": 24.5,
+      "fullDeckReads": 1,
+      "requests": 12,
+      "decodedCatalogBytes": 7406987
+    },
+    {
+      "round": 5,
+      "variant": "baseline",
+      "ratingMs": 22.2,
+      "fullDeckReads": 1,
+      "requests": 12,
+      "decodedCatalogBytes": 7406987
+    },
+    {
+      "round": 5,
+      "variant": "candidate",
+      "ratingMs": 5.6,
+      "fullDeckReads": 0,
+      "requests": 9,
+      "decodedCatalogBytes": 2108035
+    }
+  ],
+  "medianMs": {
+    "baseline": 23.9,
+    "candidate": 6.6
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "version": "2.1.0",
+  "base": "79f1f04981f1a13312ad99a7585547f7240cb3c7",
+  "head": "d07f831ef3a55c08100fa2d647d09aabba44fe05",
+  "testMerge": "cedac2f7fa777599534860218f1f338abebefdce",
+  "merge": "740c4203a4a4ceca41be92fb3835b37cc2a06033",
+  "tree": "8866daee1efdf53047c5518d1191dc27739ccf84",
+  "branches": [
+    "feat/v2.1.0-unified-progress",
+    "archive/v2.1.0-acceptance"
+  ],
+  "pr": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/pull/97",
+  "generatedAssetsSHA256": {
+    "progress-courses.json": "471da9d595d51b075004d8c9b96d8aa476a273d19c7f0229def792ba1a8fcde4",
+    "reading-variants.json": "39c2982eeec0836f3e753bd01c232b34cf1e8d34d07508380634f590e86b8912"
+  },
+  "sourceInventorySHA256": "1200028165f1d60c46b46f4c19f2d10c6be580200ce17453c1be85b42183ebcf",
+  "verifiedCatalogFiles": 4015,
+  "legacyFixtureSHA256": "cf52b06571a54b5bae76b642c61e7793339fa6ddca54ed1bdce72edc1c82cc6c",
+  "webPassed": 191,
+  "integrationPassed": 10,
+  "pythonRun": 562,
+  "pythonSkipped": 2,
+  "typescript": true,
+  "build": true
+}

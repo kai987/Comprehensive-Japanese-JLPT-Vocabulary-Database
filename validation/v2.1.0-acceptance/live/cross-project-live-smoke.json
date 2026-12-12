@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "catalog": {
+    "snapshot": "18bcfffb78a3d3d00b2d54280aa9569bceb712dd251e4cf1b0214f03c392df66",
+    "version": "9db8161e03fce9f11220",
+    "created": "2026-12-07",
+    "credits": {
+      "dictionary": "JMdict © EDRDG — https://www.edrdg.org/ ; CC BY-SA 4.0",
+      "examples": "Tanaka Corpus / Tatoeba — https://tatoeba.org/ ; CC BY (source IDs retained)",
+      "chinese": "Tomoshi (Y1Z), JMdict-derived Chinese glosses and usage notes; CC BY-SA 4.0",
+      "levels": "Community estimates: Jonathan Waller / tanos.co.uk lineage, yomitan-jlpt-vocab via Tomoshi; CC BY-SA 4.0; not official JLPT lists"
+    },
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "sources": {
+    "itCommit": "a12eee165213d1aa639114f7d31b40882e54c19e",
+    "n1Commit": "b27ea726881f3e561e81ec36fa2bfa86c973a0df",
+    "n1StudySnapshotCommit": "f850711049dc0609110756d877d341ffc2e2ce0a"
+  },
+  "checks": {
+    "liveSdkAndCatalog": {
+      "coldRequests": 4,
+      "warmRequests": 0
+    },
+    "deployedSdkBytes": true,
+    "realSharedReference": {
+      "id": 1350810,
+      "form": "焦点",
+      "reading": "しょうてん",
+      "itDate": "2026-12-06",
+      "n1Date": "2026-12-06"
+    },
+    "itLiveHandoff": true,
+    "n1LiveHandoff": true,
+    "explicitConfirmation": true,
+    "fsrsGradePersists": true,
+    "crossSiteDedupPreservesHistory": true,
+    "originalN1ProgressUnchanged": true,
+    "staleReferenceRejected": true,
+    "backupExportImportPreservesHistory": true
+  },
+  "timingsMs": {
+    "coldLookup": 518,
+    "warmLookup": 0
+  },
+  "isolatedBrowser": true,
+  "word": {
+    "id": 1350810,
+    "form": "焦点",
+    "reading": "しょうてん",
+    "itDate": "2026-12-06",
+    "n1Date": "2026-12-06"
+  },
+  "status": "pass"
+}

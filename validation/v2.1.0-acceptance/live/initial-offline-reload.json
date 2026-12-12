@@ -1,0 +1,5 @@
+{
+  "shell": "./assets/index-CB46Dwok.js",
+  "error": "VersionError: The requested version (1) is less than the existing version (2).",
+  "recovery": "Reopen online and wait for the new application to finish caching, then go offline again. The same isolated profile and N5 download were used."
+}
