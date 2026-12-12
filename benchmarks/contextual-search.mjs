@@ -71,6 +71,8 @@ const ready=()=>at('.searchbox form button:enabled').waitFor();
 let phase='setup';
 try{
  await page.goto(new URL('#review',root).href);
+ const catalog=await page.evaluate(async()=> (await (await fetch('./data/manifest.json')).json()).version);
+ assert.match(catalog,/^[a-f0-9]{20}$/);
  await at('.ui-switch select').selectOption('en');
  for(const value of [legacy.review,legacy.lessons]){
   await at('.progress-backup input').setInputFiles({name:'synthetic.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(value))});
@@ -209,7 +211,7 @@ try{
  }
  await page.goto(new URL('#review',root).href);assert.deepEqual(await backup(),original);
  assert.deepEqual(errors,[]);assert.equal(leaks,0);
- const report={root,catalog:sample.catalog,fixtureSHA256:createHash('sha256').update(readFileSync(new URL('../web/tests/fixtures/context-v230.json',import.meta.url))).digest('hex'),
+ const report={root,catalog,fixtureSHA256:createHash('sha256').update(readFileSync(new URL('../web/tests/fixtures/context-v230.json',import.meta.url))).digest('hex'),
   cases,words,offline,comparison:{related:[1597125,2264460],homophones:[1237410,1476410],missingExampleMarked:true,readingRestrictions:true},
   privateInput:{leaks,unexpectedRequests:unexpected,historyUnchanged:true,storageUnchanged:true,backupUnchanged:true},errors};
  writeFileSync(resolve(out,'contextual-search.json'),JSON.stringify(report,null,2)+'\n');

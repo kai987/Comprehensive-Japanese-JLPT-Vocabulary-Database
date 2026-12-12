@@ -36,6 +36,8 @@ header .row button{flex:auto;white-space:nowrap}
 .row>*{flex:1;min-width:0}label{display:block;font-size:14px;font-weight:550;margin:10px 0 0}
 label>*{font-weight:400} a{color:var(--teal)}
 p+p,details{margin-top:8px}#info p{white-space:pre-line}
+.assessment{margin:14px 0;padding:14px 18px;background:#eaf6f4;border-left:4px solid #176a5d;overflow-wrap:anywhere}
+.assessment h3{margin:0;font-size:16px}
 .issue{margin:16px 0;padding:16px;background:#fff5e1;color:#624512;border-radius:8px}
 .issue h3{margin:0 0 6px;font-size:15px}.issue a{display:inline-block;margin:8px 14px 0 0}
 form{border-top:1px solid var(--line);margin-top:20px}form .foot{margin-top:16px}
@@ -62,6 +64,11 @@ nav strong{font-size:20px}.row{gap:8px}h2{font-size:30px}
    <select id="level" aria-label="JLPT level"><option value="">All levels</option><option>N1</option><option>N2</option><option>N3</option><option>N4</option><option>N5</option></select>
    <select id="state" aria-label="Decision status"><option value="">All items</option><option value="open">Pending</option><option value="saved">Recorded</option><option value="defer">Deferred</option></select>
   </div>
+  <select id="stage" aria-label="Evidence assessment" hidden>
+   <option value="">All evidence</option>
+   <option value="priority">N5–N4 first pass</option>
+   <option value="triage">N3–N1 classified</option>
+  </select>
   <select id="pitchFilter" aria-label="Pitch evidence" hidden>
    <option value="">All pitch gaps</option>
    <option value="scope">Pair found, alignment unresolved</option>
@@ -149,6 +156,14 @@ function details(i) {
   heading.lang = 'ja';
   heading.tabIndex = -1;
   add(box, 'p', i.pairs.map(pairName).join(' · ') || 'No permitted pairs').lang = 'ja';
+  const assessment = data.triage?.[i.key];
+  if (assessment) {
+    const panel = add(box,'div','','assessment');
+    add(panel,'h3','Pending · '+(assessment.stage === 'priority' ? 'First pass' : 'Classified')+' · '+assessment.category);
+    add(panel,'p',assessment.reason);
+    add(panel,'p','Evidence needed · '+assessment.needed);
+    add(panel,'small','Automated assessment only. A recorded decision cannot grant publication rights.');
+  }
   if (i.kind === 'pitch') {
     const issue = add(box,'div','','issue');
     add(issue,'h3',i.reason === 'scope' ? 'Pair found, alignment unresolved' : 'No matching pair in the UniDic excerpt');
@@ -248,14 +263,16 @@ function select(i, focus = false) {
   }
 }
 const normalize = value => value.normalize('NFKC').toLowerCase().replace(/[ァ-ヶ]/g,c => String.fromCharCode(c.charCodeAt(0)-96));
-const filterIds = ['query','level','state','pitchFilter'];
+const filterIds = ['query','level','state','pitchFilter','stage'];
 let filters = {};
 function filter(preferred) {
   $('pitchFilter').hidden = kind !== 'pitch';
+  $('stage').hidden = !data.triage || kind === 'note';
   for (const id of filterIds) filters[id] = $(id).value;
   const query = normalize(filters.query.trim());
   matches = data.items.filter(i => {
     if (i.kind !== kind || (filters.level && !i.levels.includes(filters.level))) return false;
+    if (!$('stage').hidden && filters.stage && data.triage[i.key]?.stage !== filters.stage) return false;
     if (kind === 'pitch' && filters.pitchFilter && i.reason !== filters.pitchFilter) return false;
     const record = journal.get(i.key);
     if (filters.state === 'open' && record || filters.state === 'saved' && !record ||

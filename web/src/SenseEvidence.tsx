@@ -1,3 +1,5 @@
+import {ExampleLayer,ExtraExamples} from './ExampleLayer.tsx';
+import type {Manifest} from './catalog.ts';
 import {useEffect,useRef} from 'react';
 import {displayNote,partLabels} from './jmdict-labels.ts';
 import {applies} from './study-meaning.ts';
@@ -27,17 +29,19 @@ export function SenseEvidence({value,heading=true}:{value:Finding;heading?:boole
   {reason&&<p className="context-clue" data-evidence={reason}>
    <b lang="ja">{cue}</b> · {t(reason==='example'?'原例句中也有这个搭配':'与本地搭配规则相符')}
   </p>}
-  {example?<div className="context-example">
+  {example?<div className="context-example" data-example-source="core">
+   <strong className="core-source">{t('词库原始例句')}</strong>
    <div lang="ja">{example.ja}</div>
    {example.en&&<div lang="en">{example.en}</div>}
    <small>{t('例句来源')} · JMdict / {example.source_type==='tat'&&/^\d+$/.test(example.source_id)?
     <a target="_blank" rel="noreferrer" href={'https://tatoeba.org/en/sentences/show/'+example.source_id}>Tatoeba #{example.source_id}</a>:
     example.source_type+' #'+example.source_id}</small>
-  </div>:<small className="no-example">{t('此义项暂无来源例句')}</small>}
+  </div>:<small className="no-example">{t('此义项暂无词库原始例句。')}</small>}
+  <ExtraExamples value={value}/>
  </article>;
 }
 
-export function Comparison({left,right,close,shared}:{left:Finding;right:Finding;close:()=>void;shared?:string}){
+export function Comparison({meta,left,right,close,shared}:{meta:Manifest;left:Finding;right:Finding;close:()=>void;shared?:string}){
  const {t}=useUi(),box=useRef<HTMLDialogElement>(null);
  useEffect(()=>{
   const dialog=box.current!;
@@ -48,6 +52,9 @@ export function Comparison({left,right,close,shared}:{left:Finding;right:Finding
   <div className="context-heading"><h3>{t('词条对比')}</h3>
    <button className="secondary" onClick={close}>{t('关闭')}</button></div>
   <p>{shared?<><b lang="en">{shared}</b> · {t('基于相同英文释义，具体用法可能不同。')}</>:t('对照候选词条，结合上下文判断。')}</p>
-  <div className="comparison-columns"><SenseEvidence value={left}/><SenseEvidence value={right}/></div>
+  <div className="comparison-columns">
+   <ExampleLayer comparison meta={meta} entry={left.entry}><SenseEvidence value={left}/></ExampleLayer>
+   <ExampleLayer comparison meta={meta} entry={right.entry}><SenseEvidence value={right}/></ExampleLayer>
+  </div>
  </dialog>;
 }

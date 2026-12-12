@@ -1,5 +1,9 @@
 // Interface copy only. Chinese source strings index the Japanese and English variants.
 export const messages:Record<string,readonly [string,string]>={
+ "暂时无法核验补充例句。":["補足例文を確認できませんでした。","Could not verify additional examples."],
+ "项目补充例句":["プロジェクト作成の補足例文","Project example"],
+ "仅供学习，不参与语境排序。":["学習用の例文です。文脈による順位付けには使いません。","For study only. Excluded from context ranking."],
+ "此义项暂无词库原始例句。":["この語義に辞書の原例文はありません。","No core dictionary example for this sense."],
  "首个假名的清浊音不同":["最初の仮名の濁点が異なる候補","Spelling suggestion · first kana differs by a voicing mark"],
  "没有完全匹配，仅显示拼写建议。":["完全一致がないため、表記の候補を表示しています。","No exact match. These are spelling suggestions."],
  "已下载等级中没有完全匹配，仅显示拼写建议。":["保存したレベルに完全一致がないため、表記の候補を表示しています。","No exact match in the saved level. These are spelling suggestions."],

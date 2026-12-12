@@ -323,7 +323,7 @@ function studyFields(entry:Entry):Entry{
  const {id,forms,readings,pairs,senses,translations,chineseReferences,chineseSupplements,japaneseDefinitions,japaneseStatus}=entry;
  return {id,forms,readings,pairs,senses,translations,chineseReferences,chineseSupplements,japaneseDefinitions,japaneseStatus};
 }
-export type DetailView='dictionary'|'study'|'practice'|'lesson';
+export type DetailView='dictionary'|'study'|'practice'|'lesson'|'examples';
 export async function detail(m:Manifest,id:number,signal?:AbortSignal,view:DetailView='dictionary'):Promise<Entry>{
  if(!Number.isSafeInteger(id)||id<=0)throw new Error('无效的词条编号');
  if(m.mode==='local'){
@@ -340,6 +340,19 @@ export async function detail(m:Manifest,id:number,signal?:AbortSignal,view:Detai
   const entry=(await core).find(row=>row.id===id);
   if(!entry)throw Error('当前词典快照没有此词条');
   return entry;
+ }
+ // Contextual display is a separate, optional projection. Both parent
+ // definitions and translations are authenticated before reaching the UI.
+ if(view==='examples'){
+  const entry=(await core).find(row=>row.id===id);
+  if(!entry||m.offlineLevel&&!entry.levels?.some(l=>l.level===m.offlineLevel))throw Error('当前词典快照没有此词条');
+  if(!hasJapaneseMetadata(m))return {...entry,japaneseStatus:'unsupported'};
+  const [definitions,notes]=await Promise.all([
+   loadJapaneseDetails(m,id,path=>shardJson(m,path),root(m)),
+   loadJapaneseLearning(m,id,path=>shardJson(m,path),root(m))
+  ]);
+  const verified=await attachJapanese(entry,definitions);
+  return notes===undefined?verified:attachJapaneseLearning(verified,notes);
  }
  const learningRows=view==='study'?undefined:loadJapaneseLearning(m,id,path=>shardJson(m,path),root(m)).catch(failure);
  const pitch=view==='study'||view==='lesson'?undefined:core.then(rows=>{const e=rows.find(r=>r.id===id);return e&&pitchInScope(e)?loadPitchAccent(m,id,path=>shardJson(m,path),root(m)):undefined}).catch(failure);

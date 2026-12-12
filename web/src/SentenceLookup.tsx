@@ -1,3 +1,4 @@
+import {ExampleLayer} from './ExampleLayer.tsx';
 import {useEffect,useMemo,useRef,useState} from 'react';
 import {detail,search} from './catalog-client.ts';
 import type {Manifest,Entry} from './catalog.ts';
@@ -87,7 +88,7 @@ export function SentenceLookup({meta,initial,hints,close,open}:Props){
    {result.matches[0]?.hit.suggestion==='spelling'&&<p>{t(meta.offlineLevel?'已下载等级中没有完全匹配，仅显示拼写建议。':'没有完全匹配，仅显示拼写建议。')}</p>}
    {result.matches.map(({hit,senses})=>{
     const top=senses[0];
-    return <div key={hit.id+'/'+hit.reading} className="context-result" data-context-id={hit.id}>
+    return <ExampleLayer key={hit.id+'/'+hit.reading} meta={meta} entry={top.entry}>
      <div className="context-heading">
       <h3 lang="ja">{top.pair.form} {top.pair.form!==top.pair.reading&&<span>{top.pair.reading}</span>}</h3>
       <div>{first&&first!==top&&<button className="text-button" data-context-compare onClick={()=>setCompare(top)}>
@@ -103,9 +104,9 @@ export function SentenceLookup({meta,initial,hints,close,open}:Props){
      {senses.length>1&&<details><summary>{t('其他候选义项')} · {senses.length-1}</summary>
       {senses.slice(1).map(item=><SenseEvidence key={item.sense.id} value={item} heading={false}/>)}
      </details>}
-    </div>;
+    </ExampleLayer>;
    })}
   </div>}
-  {first&&compare&&<Comparison left={first} right={compare} close={()=>setCompare(undefined)}/>}
+  {first&&compare&&<Comparison meta={meta} left={first} right={compare} close={()=>setCompare(undefined)}/>}
  </section>;
 }

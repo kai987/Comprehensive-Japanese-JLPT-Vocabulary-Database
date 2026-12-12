@@ -45,3 +45,15 @@
  .context-result .text-button{margin:0 10px 0 0}
  .context-heading button,.context-actions button{padding:8px 10px;font-size:14px}
 }
+.context-example .core-source{display:block;color:var(--accent);font-size:13px;margin-bottom:5px}
+.supplement-examples{margin:12px 0 4px;padding:12px 15px;background:var(--surface-subtle);border:1px solid var(--line);border-radius:10px}
+.example-badges{display:flex;flex-wrap:wrap;align-items:center;gap:5px 10px;font-size:13px;color:var(--heading)}
+.example-badges span{background:var(--surface);border:1px solid var(--line);border-radius:5px;padding:2px 7px}
+.supplement-examples[data-review=reviewed] .example-badges span{background:var(--accent-soft);color:var(--accent)}
+.supplement-examples small{display:block;margin-top:6px}
+.paired-example{margin:9px 0}
+.paired-example [lang=ja]{font-size:17px}
+.paired-example [lang=zh]{font-size:14px;color:var(--muted)}
+.example-credit,.comparison-entry{min-width:0;overflow-wrap:anywhere}
+.example-credit a{color:var(--accent)}
+.example-unavailable{font-size:14px}
