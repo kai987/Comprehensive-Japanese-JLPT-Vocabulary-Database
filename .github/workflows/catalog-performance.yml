@@ -60,17 +60,30 @@ jobs:
           python benchmarks/sqlite-profile.py "$RUNNER_TEMP/performance/sqlite-profile.json"
       - name: Build both websites with the same locked dependencies
         run: |
-          # Release metadata may advance while the complete dependency and
-          # build-script configuration must remain identical to the baseline.
+          # Compare the original source trees with identical installed dependencies.
+          # V1.16 adds OpenCC for Chinese input. Only that exact package and
+          # release metadata may differ from the historical checkout.
           python - <<'PY'
           import json
           from pathlib import Path
-          candidate=json.loads(Path('web/package.json').read_text())
-          baseline=json.loads(Path('baseline/web/package.json').read_text())
-          candidate.pop('version',None)
-          baseline.pop('version',None)
-          if candidate!=baseline:
-              raise SystemExit('Package contents other than release version differ')
+          def read(path):
+              return json.loads(Path(path).read_text())
+          candidate=read('web/package.json')
+          baseline=read('baseline/web/package.json')
+          expected=read('baseline/web/package-lock.json')
+          version=candidate['version']
+          expected['version']=version
+          expected['packages']['']['version']=version
+          baseline['version']=version
+          for package in (baseline,expected['packages']['']):
+              package['dependencies']['opencc-js']='1.4.2'
+          expected['packages']['node_modules/opencc-js']={
+              'version':'1.4.2','resolved':'https://registry.npmjs.org/opencc-js/-/opencc-js-1.4.2.tgz',
+              'integrity':'sha512-EdcspgdROiCCZDM+jZR6Pa670xW+EW2QhctPBQ8gRjg6lrx4IHEl+2s+kt5izk/TkxVRgdWuFgaGkaEdIUfdaw==',
+              'license':'MIT AND Apache-2.0'}
+          if candidate!=baseline or read('web/package-lock.json')!=expected:
+              raise SystemExit('Unexpected browser benchmark dependency or script change')
+          Path('baseline/web/package.json').write_text(json.dumps(baseline))
           PY
           cp web/package-lock.json baseline/web/package-lock.json
           npm ci --prefix web --prefer-offline --no-audit --no-fund
