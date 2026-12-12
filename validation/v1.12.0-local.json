@@ -1,0 +1,188 @@
+{
+  "version": "1.12.0",
+  "dateJST": "2026-12-12",
+  "scope": "Local build and regression checks with frozen inputs. No production deployment or hosted CI run.",
+  "environment": {
+    "node": "v24.18.0",
+    "platform": "darwin",
+    "architecture": "arm64",
+    "chromium": "153.0.8010.12",
+    "python": "3.13.16",
+    "sqlite": "3.50.4"
+  },
+  "catalog": {
+    "created": "2026-12-07",
+    "snapshot": "18bcfffb78a3d3d00b2d54280aa9569bceb712dd251e4cf1b0214f03c392df66",
+    "version": "f44ab087f8fc4b5024cc",
+    "entries": 219427,
+    "japaneseLearningNoteCount": 7122,
+    "japaneseLearningEntryCount": 3796,
+    "files": 3185,
+    "bytesExcludingInventory": 565494381,
+    "manifestSHA256": "59a5e2dd62d0afb2f50bb13285bad614776772422929c0095b90d4afa7d7cc62",
+    "inventorySHA256": "e117f0148787ff3ef4e92e80e9bb802f198bb410e73cfb82e3acbc27532750dc"
+  },
+  "decodedFileBytes": {
+    "originalLearning": 6502635,
+    "learningShards": {
+      "count": 127,
+      "min": 30893,
+      "median": 49751,
+      "max": 95106,
+      "sum": 6502760
+    },
+    "originalNouns": 9468488,
+    "nounMembership": 530606,
+    "allPosMemberships": 753978
+  },
+  "localApi": {
+    "baselineCommit": "f6050138cb0d8603927902eb43e80d1e6feaab6f",
+    "candidateCatalogLocalSHA256": "8494cdc2242da51c2aa23701098b5a807077fd750667809c1a4dcd69cd73c1e4",
+    "workload": "benchmarks/project-local-api-stress.py --single with a shared master and priority fixture, 1200 mixed queries per run, eight threads, warmed kana and POS indexes. Timings exclude warmup.",
+    "allOutputsEqual": true,
+    "orderedOutputHashesSHA256": "20995edbe6b02e25511fa408f173cb23255499dc9ca74658bd90a7188458e882",
+    "runsInOrder": [
+      {
+        "round": 1,
+        "variant": "baseline",
+        "wall_seconds": 1.521,
+        "median_ms": 1.387,
+        "p95_ms": 64.04
+      },
+      {
+        "round": 1,
+        "variant": "candidate",
+        "wall_seconds": 1.29,
+        "median_ms": 1.347,
+        "p95_ms": 33.594
+      },
+      {
+        "round": 2,
+        "variant": "candidate",
+        "wall_seconds": 1.261,
+        "median_ms": 1.473,
+        "p95_ms": 32.085
+      },
+      {
+        "round": 2,
+        "variant": "baseline",
+        "wall_seconds": 1.461,
+        "median_ms": 1.504,
+        "p95_ms": 62.231
+      },
+      {
+        "round": 3,
+        "variant": "baseline",
+        "wall_seconds": 1.535,
+        "median_ms": 1.517,
+        "p95_ms": 59.867
+      },
+      {
+        "round": 3,
+        "variant": "candidate",
+        "wall_seconds": 1.297,
+        "median_ms": 1.334,
+        "p95_ms": 25.601
+      },
+      {
+        "round": 4,
+        "variant": "candidate",
+        "wall_seconds": 1.27,
+        "median_ms": 1.364,
+        "p95_ms": 32.757
+      },
+      {
+        "round": 4,
+        "variant": "baseline",
+        "wall_seconds": 1.561,
+        "median_ms": 1.566,
+        "p95_ms": 68.484
+      },
+      {
+        "round": 5,
+        "variant": "baseline",
+        "wall_seconds": 1.424,
+        "median_ms": 1.41,
+        "p95_ms": 58.535
+      },
+      {
+        "round": 5,
+        "variant": "candidate",
+        "wall_seconds": 1.156,
+        "median_ms": 1.292,
+        "p95_ms": 26.71
+      }
+    ]
+  },
+  "verification": {
+    "pythonPassed": 539,
+    "webPassed": 125,
+    "sdkV1": {
+      "entry": 1279700,
+      "notes": 7,
+      "pitchStatus": "available"
+    },
+    "independentPagedAudit": {
+      "combinations": 5184,
+      "indexedRows": 1003709,
+      "filesSHA256": "2338572e21647a30e81ad9b7f5f39de0eaf619466b2c676c7959f710588b2ffd"
+    },
+    "browserChecks": [
+      "paged-browser-performance",
+      "japanese-definitions",
+      "jlpt-examples-browser"
+    ],
+    "catalogRequestsByRoute": [
+      {
+        "name": "default-n1-a",
+        "requests": 3,
+        "decodedBytesIncludingManifestAndInventory": 449478,
+        "lookupFiles": []
+      },
+      {
+        "name": "n1-all",
+        "requests": 4,
+        "decodedBytesIncludingManifestAndInventory": 518815,
+        "lookupFiles": []
+      },
+      {
+        "name": "all-all",
+        "requests": 4,
+        "decodedBytesIncludingManifestAndInventory": 581754,
+        "lookupFiles": []
+      },
+      {
+        "name": "noun-prefix",
+        "requests": 4,
+        "decodedBytesIncludingManifestAndInventory": 2496046,
+        "lookupFiles": [
+          "pos-ids/noun.json"
+        ]
+      },
+      {
+        "name": "detail-supplement",
+        "requests": 12,
+        "decodedBytesIncludingManifestAndInventory": 7237243,
+        "lookupFiles": [
+          "learning/117.json"
+        ]
+      },
+      {
+        "name": "detail-revised",
+        "requests": 12,
+        "decodedBytesIncludingManifestAndInventory": 7355013,
+        "lookupFiles": [
+          "learning/54.json"
+        ]
+      },
+      {
+        "name": "detail-candidate",
+        "requests": 10,
+        "decodedBytesIncludingManifestAndInventory": 2088816,
+        "lookupFiles": [
+          "learning/88.json"
+        ]
+      }
+    ]
+  }
+}

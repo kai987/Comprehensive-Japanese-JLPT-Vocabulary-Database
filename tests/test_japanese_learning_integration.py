@@ -71,7 +71,8 @@ class JapaneseLearningProductionTests(unittest.TestCase):
             version = report['manifest']['version']
             return {name.removeprefix(version + '/'): proof for name, proof in files['files'].items()
                     if name not in ('manifest.json', version + '/japanese-learning.json')
-                    and name.removeprefix(version + '/') not in search_proof}
+                    and name.removeprefix(version + '/') not in search_proof
+                    and not name.startswith(version + '/learning/')}
 
         self.assertEqual(without_learning(old, old_inventory, old_search),
                          without_learning(new, inventory, new_search))
@@ -134,6 +135,8 @@ class JapaneseLearningProductionTests(unittest.TestCase):
         manifest = json.loads(manifest_raw)
         for key in learning.MANIFEST_FIELDS:
             manifest.pop(key)
+        manifest.pop('learningIndex')
+        manifest.pop('learningCounts')
         manifest_path.write_text(json.dumps(manifest))
         with self.assertRaisesRegex(ValueError, 'unexpected public file'):
             public.check(root, self.fixture.producer)
@@ -142,6 +145,27 @@ class JapaneseLearningProductionTests(unittest.TestCase):
         path.symlink_to(base / 'entries/1.json')
         with self.assertRaisesRegex(ValueError, 'symlink'):
             public.check(root, self.fixture.producer)
+
+    def test_learning_shards_match_flat_rows_and_reject_moved_or_missing_notes(self):
+        report, _ = self.build('shards')
+        root = self.fixture.root / 'shards'
+        m = report['manifest']
+        self.assertEqual(m['learningCounts'][1], [1, 1])
+        self.assertEqual(len(m['learningCounts']), 127)
+        folder = root / m['version'] / 'learning'
+        self.assertEqual(json.loads((folder / '1.json').read_bytes()), [self.note])
+        (root / public.INVENTORY).unlink()
+        (folder / '0.json').write_text('[]')
+        (folder / '1.json').write_text('[]')
+        with self.assertRaisesRegex(ValueError, 'learning bucket differs'):
+            public.seal(root, self.fixture.producer)
+        (folder / '1.json').unlink()
+        with self.assertRaisesRegex(ValueError, 'missing required'):
+            public.seal(root, self.fixture.producer)
+        m['learningCounts'][1] = [True, 1]
+        (root / 'manifest.json').write_text(json.dumps(m))
+        with self.assertRaisesRegex(ValueError, 'learning bucket counts'):
+            public.seal(root, self.fixture.producer)
 
     def test_reseal_does_not_authorize_changed_learning_target(self):
         report, _ = self.build('reseal')
@@ -192,6 +216,10 @@ class JapaneseLearningProductionTests(unittest.TestCase):
         self.assertEqual({key: content for key, content in value.items() if not key.startswith(('japanese', 'pitchAccent'))}, original)
         self.assertEqual(value.get('pitchAccentStatus'), 'missing')
         self.assertEqual(value.get('pitchAccents'), [])
+        study = local.detail(1, study=True)
+        keys = ('id', 'forms', 'readings', 'pairs', 'senses', 'japaneseDefinitions', 'japaneseStatus')
+        self.assertEqual(study, {key: value[key] for key in keys})
+        self.assertIsNone(local.detail(99, study=True))
         newly_in_scope = local.detail(3)
         self.assertEqual(newly_in_scope['levels'], [{'source': 'fixture', 'level': 'N3'}])
         self.assertEqual(newly_in_scope['pitchAccentStatus'], 'missing')

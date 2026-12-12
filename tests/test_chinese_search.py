@@ -15,7 +15,7 @@ class ChineseSearchTests(unittest.TestCase):
             (base/'entries').mkdir(parents=True)
             def write(name, value):
                 (base/name).write_text(json.dumps(value,ensure_ascii=False),encoding='utf-8')
-            entry={'id':1,'pairs':[{'form':'準備','reading':'じゅんび'},{'form':'じゅんび','reading':'じゅんび'},{'form':'準備','reading':'べつ'}],
+            entry={'id':1,'forms':['準備'],'readings':['じゅんび','べつ'],'pairs':[{'form':'準備','reading':'じゅんび'},{'form':'じゅんび','reading':'じゅんび'},{'form':'準備','reading':'べつ'}],
                    'levels':[{'level':'N1'}],
                    'senses':[{'id':1,'restrictions':[{'type':'stagr','value':'じゅんび'}],
                               'glosses':[{'lang':'zho','text':'准备；預備'}]},
@@ -32,6 +32,7 @@ class ChineseSearchTests(unittest.TestCase):
             self.assertEqual(len(verify(root,manifest,inventory())),384)
             rows=json.loads((base/'zh-search/entries/1.json').read_text())
             self.assertEqual(rows[0][0:2],[1,'N1'])
+            self.assertEqual(rows[0][2][0], ['準備', 'じゅんび'])
             scopes={(r[0],r[1]):r[2] for r in rows[0][3]}
             self.assertEqual(len(scopes[(2,3)]),1)
             self.assertEqual(rows[0][2][scopes[(2,3)][0]],['準備','べつ'])

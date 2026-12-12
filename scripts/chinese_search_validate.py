@@ -81,8 +81,13 @@ def verify(root, manifest, inventory):
                 batch = []
                 for entry in read(path):
                     eid = entry['id']
-                    pairs = sorted({(p['form'], p['reading']) for p in entry['pairs']},
-                                   key=lambda p: (p[0] == p[1], p[0], p[1]))
+                    forms, readings = entry.get('forms', []), entry.get('readings', [])
+                    def order(pair):
+                        spelling, reading = pair
+                        return (spelling == reading,
+                                forms.index(spelling) if spelling in forms else len(forms),
+                                readings.index(reading) if reading in readings else len(readings), pair)
+                    pairs = sorted({(p['form'], p['reading']) for p in entry['pairs']}, key=order)
                     by_sense = defaultdict(list)
                     for item in entry.get('translations', []):
                         by_sense[item['master_sense']].extend((1, g['text'], None) for g in item['glosses'])

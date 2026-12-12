@@ -27,6 +27,50 @@ class CatalogTests(unittest.TestCase):
         self.assertEqual(m['posCounts']['all'],2);self.assertEqual(m['posCounts']['noun'],1)
         self.assertEqual(json.loads((out/m['version']/'pos/noun.json').read_text())[0][:3],[1,'甲','こう'])
         with self.assertRaises(ValueError):c.browse('all',pos='../secret')
+    def test_prefix_range_orders_exact_hits_before_filtered_limit(self):
+        with closing(sqlite3.connect(self.master)) as db:
+            db.execute('CREATE INDEX search_form ON search_pairs(form_key,reading_key)')
+            db.executemany('INSERT INTO search_pairs VALUES(?,?,?,?,?)', [
+                (5,'甲乙','こう','甲乙','こう'), (4,'甲','かぶと','甲','かぶと'),
+                (3,'甲','こう','甲','こう'), (1,'甲','か','甲','か')])
+            db.commit()
+        catalog = Catalog(self.master)
+        self.assertEqual([r['id'] for r in catalog.search('甲',limit=3)], [1,3,4])
+        self.assertEqual([r['id'] for r in catalog.search('甲','コウ')], [1,3,5])
+        self.assertEqual(catalog.search('甲',pos='other',limit=1)[0]['id'], 3)
+
+    def test_sparse_filter_preserves_first_normalized_alias_and_empty_intersection(self):
+        with closing(sqlite3.connect(self.master)) as db:
+            db.execute('CREATE INDEX search_form ON search_pairs(form_key,reading_key)')
+            db.executemany('INSERT INTO search_pairs VALUES(?,?,?,?,?)', [
+                (1,'カミ','カミ','かみ','かみ'), (1,'かみ','かみ','かみ','かみ')])
+            db.commit()
+        catalog = Catalog(self.master)
+        self.assertEqual(catalog.search('か',pos='noun'),catalog.search('か'))
+        self.assertEqual(catalog.search('か',pos='noun')[0]['form'],'カミ')
+        self.assertEqual(catalog.search('か',pos='verb'),[])
+
+    def test_study_detail_skips_extra_databases_and_preserves_translations(self):
+        catalog = Catalog(self.master)
+        full = catalog.detail(1)
+        sidecar = self.root / 'translations.sqlite'
+        with closing(sqlite3.connect(sidecar)) as db:
+            db.executescript(chinese.DDL)
+            db.executescript('''INSERT INTO entry_links VALUES('a',1,'id');
+              INSERT INTO translations VALUES('a',0,1,'aligned_candidate','[]','[{"text":"一"}]','{}','source_unreviewed');''')
+            expected = chinese.lookup(db,1)['translations']
+        catalog.paths = {'chinese':sidecar, 'examples':self.root/'nonexistent.sqlite'}
+        self.assertEqual(catalog.detail(1,study=True), {**full,'translations':expected})
+
+    def test_nearby_candidates_retain_pair_and_filters(self):
+        c=Catalog(self.master)
+        self.assertEqual(c.nearby('甲丙',pos='other'),[['甲乙',2,'甲乙','こうおつ','こうおつ','']])
+        self.assertEqual(c.nearby('甲丙',reading='コウ'),[['甲',1,'甲','こう','こう','']])
+        self.assertEqual(c.nearby('甲丙',level='N1'),[])
+        self.assertEqual(c.nearby('甲'),[])
+        self.assertEqual(c.nearby('甲'*65),[])
+        with self.assertRaises(ValueError):c.nearby('甲丙',pos='unknown')
+
     def test_immutable_local_indices_reuse_and_thread_safety(self):
         pr=self.root/'priority.sqlite'
         with closing(sqlite3.connect(pr)) as db:
@@ -130,6 +174,8 @@ class CatalogTests(unittest.TestCase):
             t=threading.Thread(target=s.serve_forever,daemon=True); t.start(); base=f'http://127.0.0.1:{s.server_port}'
             try:
                 with urlopen(base+'/api/entry/1') as r: self.assertEqual(json.load(r)['id'],1); self.assertIsNone(r.headers.get('Access-Control-Allow-Origin'))
+                with urlopen(base+'/api/entry/1?view=study') as r:
+                    self.assertEqual(json.load(r),Catalog(self.master).detail(1,study=True))
                 for path,host,status in [('/api/entry/1','evil.example',403),('/leak',None,404),('/api/entry/9',None,404)]:
                     req=Request(base+path,headers={'Host':host} if host else {})
                     with self.assertRaises(HTTPError) as cm: urlopen(req)

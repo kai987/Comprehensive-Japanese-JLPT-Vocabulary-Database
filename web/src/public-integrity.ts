@@ -85,6 +85,7 @@ export async function openPublicManifest(base:string):Promise<Manifest>{
   require(typeof n==='number'&&Number.isSafeInteger(n)&&n>=0&&typeof e==='number'&&Number.isSafeInteger(e)&&e>=0&&e<=n&&e<=Number(value.entries),'中文补充译文数量无效');
  }
  if('browseIndex' in value||'browseBlockSize' in value)require(value.browseIndex===1&&value.browseBlockSize===960&&value.kanaIndex===true&&value.posIndex===true,'分页浏览能力标记无效');
+ if('posMembershipIndex' in value)require(value.posMembershipIndex===1&&value.posIndex===true&&validObject(value.posCounts),'词性成员索引标记无效');
  if('chineseIndex' in value||'chineseBucketCount' in value)require(value.chineseIndex===1&&value.chineseBucketCount===64&&'chineseReferenceCount' in value&&'chineseSupplementCount' in value,'中文分桶能力标记无效');
  if('chineseSearch' in value||'chineseSearchTermBuckets' in value||'chineseSearchEntryBuckets' in value)require(value.chineseSearch===1&&value.chineseSearchTermBuckets===128&&value.chineseSearchEntryBuckets===256,'中文检索能力标记无效');
  // Optional Japanese capability/schema errors are handled by its loader.
@@ -103,4 +104,29 @@ export async function readVerifiedShard<T>(base:string,m:Manifest,path:string,mi
  await checked(raw,p);
  const rows=parse(raw);require(Array.isArray(rows),'词库分片格式无效');
  return rows as T;
+}
+
+/** Snapshot-pinned offline export. Never enumerate URLs from the server or
+ * follow arbitrary paths from an inventory. Validate every byte before storage. */
+export async function offlinePlan(base:string,m:Manifest){
+ const {raw,value}=await verifiedInventory(base,m);
+ const files=Object.keys(value.files).map(path=>{
+  require(path==='manifest.json'||(path.startsWith(m.version+'/')&&/^[a-zA-Z0-9_-]+(?:\/[a-zA-Z0-9_-]+)+\.json$/.test(path)),'Invalid offline path');
+  const p=proof(value,path)!;
+  return {path,...p};
+ });
+ const total=files.reduce((n,p)=>n+p.bytes,raw.length);
+ require(files.length<=4096&&files.some(p=>p.path==='manifest.json')&&total<=752*1024*1024,'Invalid offline catalog');
+ return {files,total,inventory:raw.slice()};
+}
+export async function offlineBytes(url:string,expected:Proof,signal:AbortSignal,existing?:Response){
+ if(existing){
+  const raw=new Uint8Array(await existing.arrayBuffer());
+  if(raw.length===expected.bytes&&await sha(raw)===expected.sha256)return;
+ }
+ const response=await fetch(url,{signal:AbortSignal.any([signal,AbortSignal.timeout(45000)]),cache:'no-store',redirect:'error'});
+ require(response.ok&&Number(response.headers.get('content-length')||0)<=expected.bytes,'Offline download failed');
+ const raw=new Uint8Array(await response.arrayBuffer());
+ await checked(raw,expected);
+ return raw;
 }

@@ -1,3 +1,4 @@
+import {suggest} from './suggestions.ts';
 import {attachPitchAccent,hasPitchMetadata,loadPitchAccent} from './pitch-accent.ts';
 import {pitchInScope} from '../public/sdk/v1/client.mjs';
 import type {PitchPattern,PitchSource,PitchStatus} from './pitch-accent.ts';
@@ -11,8 +12,16 @@ import {attachJapaneseLearning,hasJapaneseLearningMetadata,loadJapaneseLearning}
 import type {JapaneseLearningNote} from './japanese-learning.ts';
 import type {ChineseGlossPair} from './chinese-gloss-variants.ts';
 import {searchChinese,hasHan} from './chinese-search.ts';
-export type Manifest={chineseSearch?:1;chineseSearchTermBuckets?:number;chineseSearchEntryBuckets?:number;pitchAccent?:1;pitchAccentEntryCount?:number;pitchAccentPatternCount?:number;pitchAccentTargetCount?:number;mode:'local'|'public';kanaIndex?:boolean;kanaCounts?:Record<string,number>;posIndex?:boolean;posCounts?:Record<string,number>;browseIndex?:1;browseBlockSize?:number;chineseIndex?:1;chineseBucketCount?:number;japaneseIndex?:1;japaneseBucketCount?:number;japaneseEntryCount?:number;japaneseDefinitionCount?:number;japaneseCandidateCount?:number;japaneseSupplementCount?:number;japaneseReviewedCount?:number;japaneseLearning?:1;japaneseLearningEntryCount?:number;japaneseLearningNoteCount?:number;snapshot:string;created:string;version?:string;integrityHash?:string;entries:number;levelCount?:number;chineseCount?:number;chineseReferenceCount?:number;chineseReferenceOnlyCount?:number;chineseCandidateCount?:number;chineseSupplementCount?:number;chineseSupplementEntryCount?:number;exampleCount?:number;sources:string[];credits:Record<string,string>;license:string;modifications?:string};
-export type Hit={id:number;form:string;reading:string;tier?:string;score?:number;matchedMeaning?:string;meaningSource?:number;meaningSense?:number};
+export type SearchOptions={hints?:boolean;meaning?:boolean};
+export type Manifest={
+ chineseSearch?:1;
+ chineseSearchTermBuckets?:number;
+ chineseSearchEntryBuckets?:number;
+ posMembershipIndex?:1;
+ learningIndex?:1;
+ learningCounts?:[number,number][];
+ pitchAccent?:1;pitchAccentEntryCount?:number;pitchAccentPatternCount?:number;pitchAccentTargetCount?:number;mode:'local'|'public';kanaIndex?:boolean;kanaCounts?:Record<string,number>;posIndex?:boolean;posCounts?:Record<string,number>;browseIndex?:1;browseBlockSize?:number;chineseIndex?:1;chineseBucketCount?:number;japaneseIndex?:1;japaneseBucketCount?:number;japaneseEntryCount?:number;japaneseDefinitionCount?:number;japaneseCandidateCount?:number;japaneseSupplementCount?:number;japaneseReviewedCount?:number;japaneseLearning?:1;japaneseLearningEntryCount?:number;japaneseLearningNoteCount?:number;snapshot:string;created:string;version?:string;integrityHash?:string;entries:number;levelCount?:number;chineseCount?:number;chineseReferenceCount?:number;chineseReferenceOnlyCount?:number;chineseCandidateCount?:number;chineseSupplementCount?:number;chineseSupplementEntryCount?:number;exampleCount?:number;sources:string[];credits:Record<string,string>;license:string;modifications?:string};
+export type Hit={id:number;form:string;reading:string;tier?:string;score?:number;suggestion?:'base'|'spelling';matchedMeaning?:string;meaningSource?:number;meaningSense?:number};
 export type IndexRow=[string,number,string,string,string,string];
 export type Sense={id:number;glosses:{lang:string;text:string;kind:string|null}[];pos:string[];restrictions:{type:string;value:string}[];notes:string[]};
 export type ChineseRestriction={type:'stagk'|'stagr';value:string};
@@ -107,7 +116,7 @@ async function json<T>(url:string,missing=false,signal?:AbortSignal):Promise<T>{
  return r.json();
 }
 export async function manifest():Promise<Manifest>{
- if(['localhost','127.0.0.1'].includes(location.hostname)){
+ if(['localhost','127.0.0.1'].includes(location.hostname)&&!(navigator.onLine===false&&navigator.serviceWorker?.controller)){
   const r=await fetch('/api/manifest',{cache:'no-store'}).catch(()=>null);
   if(r?.ok&&r.headers.get('content-type')?.includes('application/json'))return r.json();
  }return openPublicManifest('./data/');
@@ -192,16 +201,42 @@ function searchRows(m:Manifest,path:string){return searchCache.get(shardKey(m,pa
 function detailRows(m:Manifest,path:string){return detailCache.get(shardKey(m,path),()=>shardJson<Entry[]>(m,path))}
 function cachedRows(m:Manifest,path:string){return browseCache.get(shardKey(m,path),()=>shardJson<KanaRow[]>(m,path))}
 const memberships=new WeakMap<KanaRow[],ReadonlySet<number>>();
+const compactMemberships=createAsyncLru<ReadonlySet<number>>(5,{maxWeight:260000,weight:ids=>ids.size});
 async function posMembership(m:Manifest,pos:string){
+ if(Object.hasOwn(m,'posMembershipIndex')){
+  const expected=m.posCounts?.[pos];
+  if(m.posMembershipIndex!==1||expected===undefined||!Number.isSafeInteger(expected)||expected<0||expected>m.entries)
+   throw new Error('无效的词性成员索引');
+  const path='pos-ids/'+pos+'.json';
+  return compactMemberships.get(shardKey(m,path),async()=>{
+   const deltas=await shardJson<number[]>(m,path);
+   if(!Array.isArray(deltas)||deltas.length!==expected)throw new Error('词性成员数量不一致');
+   const ids=new Set<number>();
+   let id=0;
+   for(const delta of deltas){
+    if(!Number.isSafeInteger(delta)||delta<=0||!Number.isSafeInteger(id+delta))throw new Error('词性成员编号无效');
+    id+=delta;
+    ids.add(id);
+   }
+   return ids;
+  });
+ }
  const rows=await posRows(m,pos);let ids=memberships.get(rows);
  if(!ids){ids=new Set(rows.map(r=>r[0]));memberships.set(rows,ids)}
  return ids
 }
-export async function search(m:Manifest,q:string,reading:string,level:string,pos='',signal?:AbortSignal,meaning=false):Promise<Hit[]>{
+export async function search(m:Manifest,q:string,reading:string,level:string,pos='',signal?:AbortSignal,{hints=false,meaning=false}:SearchOptions={}):Promise<Hit[]>{
  const term=q.trim()||reading.trim(),key=norm(term);if(!key&&!level&&!pos)return [];
  if(pos&&(!m.posIndex||!POS_OPTIONS.some(x=>x.id===pos)))throw new Error('无效或不可用的词性索引');
  if(meaning&&(m.mode!=='public'||m.chineseSearch!==1))throw Error('当前词库版本尚未提供中文释义检索');
- if(m.mode==='local')return json<Hit[]>('/api/search?'+new URLSearchParams({q:term,reading,level,pos}),false,signal);
+ const canSuggest=hints&&!!q.trim()&&key.length>=2&&key.length<=64&&/^[\p{Script=Han}\p{Script=Hiragana}ー々]+$/u.test(key);
+ if(m.mode==='local'){
+  const params=new URLSearchParams({q:term,reading,level,pos});
+  const hits=await json<Hit[]>('/api/search?'+params,false,signal);
+  if(hits.length||!canSuggest)return hits;
+  const rows=await json<IndexRow[]>('/api/nearby?'+params,true,signal);
+  return suggest(rows,key,norm(reading),level);
+ }
  const reverse=async()=>{
   if(!hasHan(q))return [];
   if(level&&!['N1','N2','N3','N4','N5'].includes(level))throw Error('无效的词汇等级');
@@ -222,27 +257,43 @@ export async function search(m:Manifest,q:string,reading:string,level:string,pos
  }
  const [rows,allowed]=await Promise.all([searchRows(m,'search/'+((key.codePointAt(0)??0)%256)+'.json'),pos?posMembership(m,pos):Promise.resolve(undefined)]);
  const hits=chooseIndexed(rows,term,reading,level,60,allowed);
- // Preserve the established Japanese search path and avoid extra downloads
- // when it already finds a result. Explicit Chinese mode handles ambiguity.
- if(!hits.length&&m.chineseSearch===1&&hasHan(q))return reverse();
- return hits;
+ if(hits.length)return hits;
+ // A Japanese conjugation should not need Chinese shards. For Han-only
+ // queries prefer a matching Chinese definition to a guessed spelling.
+ const guesses=canSuggest?suggest(rows.rows,key,norm(reading),level,allowed):[];
+ if(guesses.length&&/[\p{Script=Hiragana}\p{Script=Katakana}]/u.test(q))return guesses;
+ if(m.chineseSearch===1&&hasHan(q)){
+  const matches=await reverse();
+  if(matches.length)return matches;
+ }
+ return guesses;
 }
-export async function detail(m:Manifest,id:number,signal?:AbortSignal):Promise<Entry>{
+// Keep every field in signature() and studyMeaning(). Project after verification
+// so dictionary cache entries stay complete and never cross the worker by mistake.
+function studyFields(entry:Entry):Entry{
+ const {id,forms,readings,pairs,senses,translations,chineseReferences,chineseSupplements,japaneseDefinitions,japaneseStatus}=entry;
+ return {id,forms,readings,pairs,senses,translations,chineseReferences,chineseSupplements,japaneseDefinitions,japaneseStatus};
+}
+export type DetailView='dictionary'|'study';
+export async function detail(m:Manifest,id:number,signal?:AbortSignal,view:DetailView='dictionary'):Promise<Entry>{
  if(!Number.isSafeInteger(id)||id<=0)throw new Error('无效的词条编号');
  if(m.mode==='local'){
-  const entry=await json<Entry>('/api/entry/'+id,false,signal);
+  const entry=await json<Entry>('/api/entry/'+id+(view==='study'?'?view=study':''),false,signal);
+  if(view==='study')return studyFields(entry);
   if(entry.japaneseLearningStatus==='error'||entry.japaneseLearningStatus==='unsupported')return {...entry,japaneseLearningNotes:[]};
   return entry.japaneseLearningNotes!==undefined?attachJapaneseLearning(entry,entry.japaneseLearningNotes):entry;
  }
  const failure=(error:unknown)=>error instanceof Error?error:new Error(String(error));
  const core=detailRows(m,'entries/'+(id%1024)+'.json');
- const pitch=core.then(rows=>{const e=rows.find(r=>r.id===id);return e&&pitchInScope(e)?loadPitchAccent(m,id,path=>shardJson(m,path),root(m)):undefined}).catch(failure);
- const [rows,[refs,supplements],japanese,learning,accent]=await Promise.all([core,chineseDetails(m,id),loadJapaneseDetails(m,id,path=>shardJson(m,path),root(m)).catch(failure),loadJapaneseLearning(m,id,path=>shardJson(m,path),root(m)).catch(failure),pitch]);
+ const learningRows=view==='study'?undefined:loadJapaneseLearning(m,id,path=>shardJson(m,path),root(m)).catch(failure);
+ const pitch=view==='study'?undefined:core.then(rows=>{const e=rows.find(r=>r.id===id);return e&&pitchInScope(e)?loadPitchAccent(m,id,path=>shardJson(m,path),root(m)):undefined}).catch(failure);
+ const [rows,[refs,supplements],japanese,learning,accent]=await Promise.all([core,chineseDetails(m,id),loadJapaneseDetails(m,id,path=>shardJson(m,path),root(m)).catch(failure),learningRows,pitch]);
  const x=rows.find(r=>r.id===id);
  if(!x)throw new Error('当前词典快照没有此词条');
  const found=refs?.get(id),supplement=supplements?.get(id);
  const merged=found?.length||supplement?.length?{...x,...(found?.length?{chineseReferences:found}:{}),...(supplement?.length?{chineseSupplements:supplement}:{})}:x;
  const enriched=hasJapaneseMetadata(m)?await attachJapanese(merged,japanese):merged;
+ if(view==='study')return studyFields(enriched);
  const withLearning=hasJapaneseLearningMetadata(m)?await attachJapaneseLearning(enriched,learning):enriched;
  return hasPitchMetadata(m)?attachPitchAccent(withLearning,accent):withLearning;
 }

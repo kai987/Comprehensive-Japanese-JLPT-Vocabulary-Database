@@ -26,7 +26,34 @@ try{
  await page.goBack();
  await page.locator('[data-matched-meaning]').first().waitFor({timeout:60000});
  assert.equal(new URL(page.url()).searchParams.get('meaning'),'zh');
+ // Exercise the actual form in the default N1 scope. 即使 spans two
+ // unrelated words in 構える's explanation (立即 | 使用).
+ await page.goto(base,{waitUntil:'domcontentloaded'});
+ const submit=page.locator('.searchbox form button');
+ await page.locator('.searchbox form button:enabled').waitFor();
+ await page.locator('.searchbox form input').first().fill('即使');
+ await submit.click();
+ const matched=page.locator('.hit').filter({hasText:'仮令'});
+ await matched.waitFor({timeout:60000});
+ assert.equal(new URL(page.url()).searchParams.get('level'),'N1');
+ assert.equal(await matched.locator('small[lang=ja]').innerText(),'たとえ');
+ assert.match(await matched.locator('[data-matched-meaning]').innerText(),/即使/);
+ assert.equal(await page.locator('.hit').filter({hasText:'構える'}).count(),0);
+ await page.getByRole('button',{name:'中文释义',exact:true}).click();
+ await matched.waitFor();
+ assert.equal(new URL(page.url()).searchParams.get('meaning'),'zh');
+ await page.locator('.level-grid button').first().click();
+ await page.locator('.hit strong').filter({hasText:/^ても$/}).first().waitFor({timeout:60000});
+ await page.setViewportSize({width:390,height:844});
+ await page.locator('.searchbox form input').nth(1).fill('たとえ');
+ await submit.click();
+ await matched.waitFor();
+ assert.equal(await page.locator('.hit').count(),1);
+ assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+ await matched.click();
+ await page.locator('.entryhead h2').waitFor();
+ assert.equal(new URL(page.url()).searchParams.get('entry'),'1597125');
  assert.deepEqual(errors,[]);
  mkdirSync(out,{recursive:true});
- writeFileSync(resolve(out,'chinese-search-browser.json'),JSON.stringify({passed:true,query:'增添庄重',id:1400800,elapsedMs:elapsed,version:manifest.version})+'\n');
+ writeFileSync(resolve(out,'chinese-search-browser.json'),JSON.stringify({passed:true,query:'增添庄重',id:1400800,reverseQuery:'即使',reverseId:1597125,elapsedMs:elapsed,version:manifest.version})+'\n');
 }finally{await browser.close()}

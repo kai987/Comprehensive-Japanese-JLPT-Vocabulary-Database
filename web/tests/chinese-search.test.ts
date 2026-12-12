@@ -27,10 +27,10 @@ test('verified-format reverse search respects provenance, scope, filters and ded
  };
  globalThis.fetch=async input=>{const path=String(input).split('/').slice(3).join('/');calls.push(path);return Object.hasOwn(rows,path)?new Response(JSON.stringify(rows[path])):new Response('',{status:404})};
  try{
-  const all=await search(m,'准备','','','',undefined,true);
+  const all=await search(m,'准备','','','',undefined,{meaning:true});
   assert.deepEqual(all.map(r=>[r.id,r.meaningSource,r.meaningSense]),[[1,1,1],[2,4,0],[3,0,1]]);
-  assert.deepEqual((await search(m,'准备','','N1','noun',undefined,true)).map(r=>r.id),[1]);
-  assert.equal((await search(m,'准备','ベツ','N1','',undefined,true))[0].meaningSense,2);
+  assert.deepEqual((await search(m,'准备','','N1','noun',undefined,{meaning:true})).map(r=>r.id),[1]);
+  assert.equal((await search(m,'准备','ベツ','N1','',undefined,{meaning:true}))[0].meaningSense,2);
   assert.deepEqual((await search(m,'准备','','N1')).map(r=>r.id),[1,3]);
   assert.equal(calls.filter(p=>p.startsWith('zh-search/terms/')).length,1);
   assert.equal(calls.some(p=>p.startsWith('entries/')),false,'do not download full entry shards');
@@ -40,4 +40,14 @@ test('explicit meaning mode survives reload and history URL',()=>{
  const route={kind:'search' as const,word:'准备',reading:'じゅんび',level:'N1',pos:'noun',meaning:true as const};
  assert.deepEqual(readNavigation(navigationUrl('https://example.invalid/',route)),route);
  assert.equal(readNavigation('https://example.invalid/?q=準備&meaning=invalid').kind,'invalid');
+});
+
+test('short Chinese matches respect word boundaries while retaining valid occurrences',()=>{
+ assert.equal(meaningRank('拿好器具或预先备好所需物品,使其能立即使用或应对。','即使'),-1);
+ assert.equal(meaningRank('立即使用','即使'),-1);
+ assert.equal(meaningRank('立即使用','使用'),2);
+ assert.equal(meaningRank('立即使用。即使下雨也能工作。','即使'),1);
+ assert.equal(meaningRank('立即使用或即使下雨也可以','即使'),2);
+ assert.equal(meaningRank('即使;虽然','即使'),0);
+ assert.equal(meaningRank('拿好器具以便立即使用','立即使用'),2);
 });

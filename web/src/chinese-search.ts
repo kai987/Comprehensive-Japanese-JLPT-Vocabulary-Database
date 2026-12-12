@@ -33,10 +33,26 @@ function parseMeta(rows:Meta[],bucket:number){
  }
  return map;
 }
+let segmenter:Intl.Segmenter|undefined;
+// A two-character query can straddle unrelated words, e.g. 立即 | 使用.
+// Keep longer substring searches and exact / prefix matching independent of ICU.
+function wholeWord(text:string,q:string){
+ if(typeof Intl.Segmenter!=='function')return false;
+ segmenter??=new Intl.Segmenter('zh',{granularity:'word'});
+ const words=segmenter.segment(text);
+ for(let i=text.indexOf(q);i>=0;i=text.indexOf(q,i+1)){
+  const last=words.containing(i+q.length-1);
+  if(words.containing(i)?.index===i&&last&&last.index+last.segment.length===i+q.length)return true;
+ }
+ return false;
+}
 export function meaningRank(text:string,q:string){
  if(!text.includes(q))return -1;
  const parts=text.split(/[;、,，；。]/u).map(s=>s.trim());
- return text===q||parts.includes(q)?0:text.startsWith(q)||parts.some(s=>s.startsWith(q))?1:2;
+ if(parts.includes(q))return 0;
+ if(parts.some(s=>s.startsWith(q)))return 1;
+ if([...q].length===2&&[...q].every(han)&&!wholeWord(text,q))return -1;
+ return 2;
 }
 export const meaningSourceLabels=['JMdict 中文释义','源译文','补充译文','AI辅助学习说明 · 未人工审校','未对齐参考译文'] as const;
 export async function searchChinese(m:Manifest,query:string,reading:string,level:string,allowed:(id:number)=>boolean,read:Read,key:(p:string)=>string,signal?:AbortSignal):Promise<Hit[]>{

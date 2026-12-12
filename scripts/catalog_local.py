@@ -9,13 +9,13 @@ from http.server import SimpleHTTPRequestHandler
 from urllib.parse import urlsplit,parse_qs
 try:
     from .frequencies import ro,norm,dictionary_lookup
-    from .chinese import lookup as chinese_lookup
+    from .chinese import lookup as chinese_lookup,lookup_translations
     from .kana_index import GROUPS,collect_kana,paginate
     from .pos_index import POS_GROUPS,groups_for,collect_pos
     from .catalog_common import LICENSE,CREDITS,meta,js,qrows,base_entry,example_rows
 except ImportError:
     from frequencies import ro,norm,dictionary_lookup
-    from chinese import lookup as chinese_lookup
+    from chinese import lookup as chinese_lookup,lookup_translations
     from kana_index import GROUPS,collect_kana,paginate
     from pos_index import POS_GROUPS,groups_for,collect_pos
     from catalog_common import LICENSE,CREDITS,meta,js,qrows,base_entry,example_rows
@@ -69,7 +69,7 @@ class Catalog:
         if self._japanese:result.update({k:v for k,v in self._japanese[1].items() if k.startswith('japanese')})
         if self._pitch:result.update({k:v for k,v in self._japanese[1].items() if k.startswith('pitchAccent')})
         return result
-    def japanese_detail(self,eid):
+    def japanese_detail(self,eid,*,study=False):
         if self._japanese is None:return {}
         version,_,sources=self._japanese;bucket=eid%256
         with self._index_lock:
@@ -80,6 +80,8 @@ class Catalog:
             self._japanese_buckets.move_to_end(bucket)
             definitions=self._japanese_buckets[bucket].get(eid,[])
         result=dict(japaneseDefinitions=definitions,japaneseSources=sources,japaneseStatus='available' if definitions else 'missing')
+        if study:
+            return {'japaneseDefinitions': definitions, 'japaneseStatus': result['japaneseStatus']}
         if self._japanese_learning is not None:
             notes=self._japanese_learning.get(eid,[])
             result.update(japaneseLearningNotes=deepcopy(notes),japaneseLearningStatus='available' if notes else 'missing')
@@ -102,12 +104,52 @@ class Catalog:
             if not key:
                 source=iter(self.pos_rows()[pos or 'all'])
             else:
-                source=m.execute('SELECT ent_seq,form,reading FROM search_pairs WHERE form_key>=? AND form_key<? AND (?="" OR reading_key=?) ORDER BY (form_key=?) DESC,form_key,ent_seq,reading_key',(key,key+chr(0x10ffff),read,read,key))
+                # The exact key is first in the BINARY prefix range. Preserve
+                # insertion order for normalized aliases even on an ID lookup.
+                args = (key, key + chr(0x10ffff), read, read)
+                eligible = ids if ids is not None else allowed
+                # Short prefixes can match tens of thousands of rows. Push
+                # small filters into SQLite so rejected rows never cross the
+                # Python boundary. Bound the parameters below SQLite's old 999 limit.
+                clause = ''
+                if len(key) <= 2 and eligible is not None:
+                    if ids is not None and allowed is not None:
+                        eligible = ids & allowed
+                    if not eligible:
+                        return []
+                    if len(eligible) <= 800:
+                        clause = 'AND ent_seq IN (' + ','.join('?' * len(eligible)) + ') '
+                        args += tuple(eligible)
+                source=m.execute("SELECT ent_seq,form,reading FROM search_pairs "
+                                 "WHERE form_key>=? AND form_key<? AND (?='' OR reading_key=?) "
+                                 + clause + "ORDER BY form_key,ent_seq,reading_key,rowid", args)
             for eid,form,kana in source:
                 if eid in seen or (ids is not None and eid not in ids) or (allowed is not None and eid not in allowed) or (read and norm(kana)!=read): continue
                 seen.add(eid); result.append(dict(id=eid,form=form,reading=kana))
                 if len(result)>=limit: break
             return result
+    def nearby(self, q, reading='', level='', pos=''):
+        """Bounded candidates for the same display-only matcher used by public search."""
+        word, read = norm(q), norm(reading)
+        if not 2 <= len(word) <= 64 or len(read) > 100:
+            return []
+        allowed = self.pos_membership(pos) if pos else None
+        levels = self.level_membership(level) if level else None
+        first = word[0]
+        rows = []
+        with closing(ro(self.master)) as db:
+            matches = db.execute(
+                "SELECT form_key,ent_seq,form,reading,reading_key FROM search_pairs "
+                "WHERE form_key>=? AND form_key<? AND (?='' OR reading_key=?) "
+                "AND length(form_key) BETWEEN ? AND ? "
+                "ORDER BY form_key,ent_seq,reading_key,rowid LIMIT 30000",
+                (first, first+chr(0x10ffff), read, read, max(1,len(word)-7), len(word)+1))
+            for key, eid, form, kana, rk in matches:
+                if (allowed is not None and eid not in allowed) or (levels is not None and eid not in levels):
+                    continue
+                rows.append([key, eid, form, kana, rk, level])
+        return rows
+
     def kana_rows(self):
         with self._index_lock:
             if self._kana is None:
@@ -153,11 +195,18 @@ class Catalog:
                 # Keep only one filtered combination; no unbounded cross-product.
                 self._last_browse=(key,rows)
         return paginate(rows,page)
-    def detail(self,eid):
+    def detail(self,eid,*,study=False):
         with ExitStack() as stack:
             m=stack.enter_context(closing(ro(self.master)))
             if not m.execute('SELECT 1 FROM entries WHERE ent_seq=?',(eid,)).fetchone(): return None
             result=base_entry(m,eid)
+            if study:
+                # Preserve every field in the card signature and all answer languages.
+                if 'chinese' in self.paths:
+                    db=stack.enter_context(closing(ro(self.paths['chinese'])))
+                    result['translations']=lookup_translations(db,eid)
+                result.update(self.japanese_detail(eid,study=True))
+                return result
             for key,path in self.paths.items():
                 db=stack.enter_context(closing(ro(path)))
                 if key=='examples': result['examples']=example_rows(db,eid)
@@ -196,9 +245,10 @@ def handler(catalog,dist):
                 try:
                     if u.path=='/api/manifest': value=catalog.manifest()
                     elif u.path=='/api/search': value=catalog.search(get('q'),get('reading'),get('limit','60'),get('level'),get('pos'))
+                    elif u.path=='/api/nearby': value=catalog.nearby(get('q'),get('reading'),get('level'),get('pos'))
                     elif u.path=='/api/kana': value=catalog.browse(get('group'),get('level'),get('page','1'),get('pos'))
                     elif u.path=='/api/ranked': value=catalog.ranked(get('limit','100'))
-                    elif re.fullmatch(r'/api/entry/[0-9]+',u.path): value=catalog.detail(int(u.path.rsplit('/',1)[1]))
+                    elif re.fullmatch(r'/api/entry/[0-9]+',u.path): value=catalog.detail(int(u.path.rsplit('/',1)[1]),study=get('view')=='study')
                     else: self.send_error(404); return
                     if value is None: self.send_error(404); return
                     payload=js(value).encode(); self.send_response(200); self.send_header('Content-Type','application/json; charset=utf-8'); self.send_header('Cache-Control','no-store'); self.send_header('Content-Length',str(len(payload))); self.end_headers(); self.wfile.write(payload)

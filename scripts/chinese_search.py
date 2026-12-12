@@ -74,7 +74,12 @@ def projection(entry, additional):
     eid = entry['id']
     pairs = list(dict.fromkeys((p['form'], p['reading']) for p in entry['pairs']))
     # Prefer actual written forms while retaining all valid reading variants.
-    pairs.sort(key=lambda p: (p[0] == p[1], p[0], p[1]))
+    # Use the entry's original ordering within the allowed pairs. Alphabetic
+    # kana order can surface a secondary reading ahead of the main one.
+    forms = {v: i for i, v in enumerate(entry.get('forms', []))}
+    readings = {v: i for i, v in enumerate(entry.get('readings', []))}
+    pairs.sort(key=lambda p: (p[0] == p[1], forms.get(p[0], len(forms)),
+                              readings.get(p[1], len(readings)), p))
     senses = {s['id']: s for s in entry['senses']}
     sources = [(s['id'], 0, [g['text'] for g in s['glosses'] if g['lang'] == 'zho'], None)
                for s in senses.values()]

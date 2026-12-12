@@ -182,10 +182,14 @@ def build(master,tomoshi,exam_db,output,replace=False):
         if db is not None: db.close()
         if os.path.exists(tmp): os.unlink(tmp)
 
-def lookup(db,eid):
+def lookup_translations(db,eid):
     db.row_factory=sqlite3.Row
     translations=[dict(r) for r in db.execute("SELECT t.master_sense,t.glosses_json,t.review_status,t.source_id,t.source_sense FROM translations t JOIN entry_links l USING(source_id) WHERE l.ent_seq=? AND t.status='aligned_candidate' ORDER BY t.master_sense",(eid,))]
     for r in translations: r['glosses']=json.loads(r.pop('glosses_json'))
+    return translations
+
+def lookup(db,eid):
+    translations=lookup_translations(db,eid)
     notes=[dict(r) for r in db.execute('SELECT DISTINCT n.id,n.source_table,n.source_key,n.locale,n.source_json,n.review_status FROM notes n JOIN note_links l ON n.id=l.note_id WHERE l.ent_seq=? ORDER BY n.source_table,n.id',(eid,))]
     for r in notes: r['data']=json.loads(r.pop('source_json'))
     return {'ent_seq':eid,'translations':translations,'notes':notes,'warning':'source-derived, not independently reviewed; example translations not aligned'}

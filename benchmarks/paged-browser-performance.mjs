@@ -34,11 +34,11 @@ function sorted(value){
  return value;
 }
 function legacyProjection(){
- // A byte model of this same catalog with only the two optional capabilities
+ // A byte model of this same catalog with the optional lookup and paging capabilities
  // removed. This projection is never served to the browser or timed.
- const manifest={...meta};for(const key of ['browseIndex','browseBlockSize','chineseIndex','chineseBucketCount'])delete manifest[key];
+ const manifest={...meta};for(const key of ['browseIndex','browseBlockSize','chineseIndex','chineseBucketCount','posMembershipIndex','learningIndex','learningCounts'])delete manifest[key];
  const manifestBytes=Buffer.from(JSON.stringify(manifest));
- const files=Object.fromEntries(Object.entries(inventory.files).filter(([path])=>!path.startsWith(meta.version+'/browse/')&&!path.startsWith(meta.version+'/chinese/')));
+ const files=Object.fromEntries(Object.entries(inventory.files).filter(([path])=>!path.startsWith(meta.version+'/browse/')&&!path.startsWith(meta.version+'/chinese/')&&!path.startsWith(meta.version+'/pos-ids/')&&!path.startsWith(meta.version+'/learning/')));
  files['manifest.json']=proof(manifestBytes);
  const inventoryBytes=Buffer.from(JSON.stringify(sorted({...inventory,files}))+'\n');
  return {manifest:proof(manifestBytes),inventory:proof(inventoryBytes),files:Object.keys(files).length};
@@ -47,13 +47,13 @@ function pathsForBrowse(scope,level,total){
  const prefix=`${meta.version}/browse/${scope}-${level||'all'}`;
  return [prefix+'.json',...(total>960?[prefix+'-all-0.json']:[])];
 }
-async function japanesePaths(id){
+async function japanesePaths(id,legacy=false){
  if(meta.japaneseIndex!==1)return [];
  const prefix=meta.version+'/japanese/',index=await source(prefix+'index.json');
- // Both detail expectations and the retained-file byte model include the same
- // explicitly advertised learning capability. Browse still loads neither layer.
+ const path=meta.learningIndex===1&&!legacy?'learning/'+id%127+'.json':'japanese-learning.json';
+ const loadNotes=meta.japaneseLearning===1&&(legacy||!meta.learningIndex||meta.learningCounts[id%127][0]>0);
  return [prefix+'index.json',prefix+'sources.json',...(index[id%256][1]?[prefix+'entries/'+id%256+'.json']:[]),
-  ...(meta.japaneseLearning===1?[meta.version+'/japanese-learning.json']:[])];
+  ...(loadNotes?[meta.version+'/'+path]:[])];
 }
 async function pitchPaths(id){
  if(meta.pitchAccent!==1)return [];
@@ -61,7 +61,7 @@ async function pitchPaths(id){
  assert.ok(entry);
  // Count the same advertised optional detail layer in both byte models. This
  // benchmark compares browse/Chinese sharding, not removal of pitch content.
- return entry.levels?.some(row=>row.level==='N1'||row.level==='N2')
+ return entry.levels?.some(row=>/^N[1-5]$/.test(row.level))
   ?[meta.version+'/pitch-accent.json',meta.version+'/pitch-accent-sources.json']:[];
 }
 async function pathsForDetail(id){
@@ -121,7 +121,7 @@ async function exercise({name,query,expectedPaths,legacyPaths,check}){
   const data=responses.filter(row=>row.path!=='manifest.json'&&row.path!=='catalog-integrity.json');
   assert.deepEqual([...new Set(data.map(row=>row.path))].sort(),[...expectedPaths].sort(),`${name}: unexpected catalog data paths`);
   for(const path of expectedPaths)assert.equal(data.filter(row=>row.path===path).length,1,`${name}: duplicate data request ${path}`);
-  assert.ok(!data.some(row=>/\/(?:pos|kana|search|levels)\//.test(row.path)||/\/chinese-(?:references|supplements)\.json$/.test(row.path)));
+  assert.ok(!data.some(row=>/\/(?:pos|kana|levels)\//.test(row.path)||/\/chinese-(?:references|supplements)\.json$/.test(row.path)));
   await page.screenshot({path:resolve(out,`paged-${name}.png`),fullPage:true});
   const model=byteModels(responses,legacyPaths),actualBytes=responses.reduce((n,row)=>n+row.decodedBodyBytes,0);
   const report={name,url:page.url(),coldBrowserUiReadyMs:readyMs,workers,requests:responses,
@@ -187,10 +187,27 @@ try{
   {name:'all-all',query:{view:'browse',kana:'all'},scope:'all',kana:'all',level:'',legacy:'pos/all.json',rows:all},
  ])await exercise({...scenario,expectedPaths:pathsForBrowse(scenario.scope,scenario.level,scenario.rows.length),legacyPaths:[meta.version+'/'+scenario.legacy],
   check:(page,ready)=>checkBrowse(page,ready,scenario.rows,scenario.level,scenario.kana)});
+ if(meta.posMembershipIndex===1){
+  const q='か',searchPath=meta.version+'/search/'+q.codePointAt(0)%256+'.json';
+  const legacy=meta.version+'/pos/noun.json',members=new Set((await source(legacy)).map(row=>row[0]));
+  const expected=new Map();
+  for(const [key,id,form,reading] of await source(searchPath)){
+   if(key.startsWith(q)&&members.has(id)&&!expected.has(id))expected.set(id,[form,reading]);
+   if(expected.size===60)break;
+  }
+  assert.equal(expected.size,60);
+  await exercise({name:'noun-prefix',query:{q,pos:'noun'},expectedPaths:[searchPath,meta.version+'/pos-ids/noun.json'],
+   legacyPaths:[searchPath,legacy],check:async(page,ready)=>{
+    await page.locator('.hit-list .hit').nth(59).waitFor();ready();
+    const rows=await page.locator('.hit-list .hit').evaluateAll(nodes=>nodes.map(n=>[n.querySelector('strong').textContent,n.querySelector('small').textContent]));
+    assert.deepEqual(rows,[...expected.values()]);
+    return {prefix:q,pos:'noun',legacyDisplayOrderEqual:true,firstPageRows:rows.length};
+   }});
+ }
  for(const [id,kind] of [[1400800,'supplement'],[1325680,'revised'],[1143850,'candidate']]){
   const entryPath=`${meta.version}/entries/${id%1024}.json`,entry=(await source(entryPath)).find(row=>row.id===id);assert.ok(entry);
   await exercise({name:`detail-${kind}`,query:{entry:String(id)},expectedPaths:await pathsForDetail(id),
-   legacyPaths:[entryPath,...(meta.chineseReferenceCount?[meta.version+'/chinese-references.json']:[]),...(meta.chineseSupplementCount?[meta.version+'/chinese-supplements.json']:[]),...await japanesePaths(id),...await pitchPaths(id)],
+   legacyPaths:[entryPath,...(meta.chineseReferenceCount?[meta.version+'/chinese-references.json']:[]),...(meta.chineseSupplementCount?[meta.version+'/chinese-supplements.json']:[]),...await japanesePaths(id,true),...await pitchPaths(id)],
    check:(page,ready)=>checkDetail(page,ready,entry,kind,references,supplements)});
  }
  const report={scope:'Actual built Chromium UI and full sealed catalog on the supplied localhost/CI server. Each case has a fresh browser context and worker cache; server/OS caches are not reset. One observation per route, not WAN latency or a statistical speed claim. No data interception or API fixture is used.',

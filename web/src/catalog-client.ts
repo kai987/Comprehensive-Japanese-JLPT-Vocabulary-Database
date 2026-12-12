@@ -2,15 +2,15 @@
  * Shared SDK consumers and loopback/private API calls retain their existing paths.
  */
 import {search as directSearch,detail as directDetail,browse as directBrowse} from './catalog.ts';
-import type {Manifest,Hit,Entry,BrowsePage} from './catalog.ts';
+import type {Manifest,Hit,Entry,BrowsePage,DetailView,SearchOptions} from './catalog.ts';
 import {createRequestQueue} from './request-queue.ts';
 import {exportPublicInventory,publicInventoryKey} from './public-integrity.ts';
 import type {PublicInventoryTransfer} from './public-integrity.ts';
 const requests=createRequestQueue(3,32);
 
 export type CatalogRequest=
- | {kind:'search';meta:Manifest;q:string;reading:string;level:string;pos:string;meaning?:boolean}
- | {kind:'detail';meta:Manifest;id:number}
+ | {kind:'search';meta:Manifest;q:string;reading:string;level:string;pos:string;options?:SearchOptions}
+ | {kind:'detail';meta:Manifest;id:number;view?:DetailView}
  | {kind:'browse';meta:Manifest;group:string;level:string;page:number;pos:string};
 export type WorkerRequest={id:number;base:string;request:CatalogRequest;inventory?:PublicInventoryTransfer};
 export type WorkerReply={id:number;value:Hit[]|Entry|BrowsePage}|{id:number;error:string};
@@ -62,11 +62,11 @@ function request<T>(r:CatalogRequest,fallback:()=>Promise<T>):Promise<T>{
   });
  });
 }
-export function search(meta:Manifest,q:string,reading:string,level:string,pos='',signal?:AbortSignal,meaning=false){
- return requests.run(()=>request<Hit[]>({kind:'search',meta,q,reading,level,pos,meaning},()=>directSearch(meta,q,reading,level,pos,signal,meaning)),signal);
+export function search(meta:Manifest,q:string,reading:string,level:string,pos='',signal?:AbortSignal,options:SearchOptions={}){
+ return requests.run(()=>request<Hit[]>({kind:'search',meta,q,reading,level,pos,options},()=>directSearch(meta,q,reading,level,pos,signal,options)),signal);
 }
-export function detail(meta:Manifest,id:number,signal?:AbortSignal){
- return requests.run(()=>request<Entry>({kind:'detail',meta,id},()=>directDetail(meta,id,signal)),signal);
+export function detail(meta:Manifest,id:number,signal?:AbortSignal,view:DetailView='dictionary'){
+ return requests.run(()=>request<Entry>({kind:'detail',meta,id,view},()=>directDetail(meta,id,signal,view)),signal);
 }
 export function browse(meta:Manifest,group:string,level:string,page=1,pos='',signal?:AbortSignal){
  return requests.run(()=>request<BrowsePage>({kind:'browse',meta,group,level,page,pos},()=>directBrowse(meta,group,level,page,pos,signal)),signal);

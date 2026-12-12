@@ -9,6 +9,7 @@ from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 from datetime import date
 from pathlib import Path
 try:
+    from . import lookup_indexes
     from .kana_index import GROUPS, group_for, shard_name
     from .pos_index import POS_KEYS,entry_groups
     from .chinese_references import FILENAME as REFERENCE_FILE,validate as validate_references,candidate_fits_entry
@@ -19,6 +20,7 @@ try:
     from .japanese_learning import FILENAME as LEARNING_FILE,validate_capability as validate_learning_capability,validate_layer as validate_learning_layer
     from .pitch_accent import FILES as PITCH_FILES,validate_capability as validate_pitch_capability,validate_layer as validate_pitch_layer
 except ImportError:
+    import lookup_indexes
     from kana_index import GROUPS, group_for, shard_name
     from pos_index import POS_KEYS,entry_groups
     from chinese_references import FILENAME as REFERENCE_FILE,validate as validate_references,candidate_fits_entry
@@ -100,6 +102,7 @@ def manifest(root,today=None,*,frozen=None):
     validate_search(m)
     validate_learning_capability(m)
     validate_pitch_capability(m)
+    lookup_indexes.validate_capabilities(m)
     return m
 
 def available_workers():
@@ -132,6 +135,12 @@ def file_inventory(root,m,*,workers=1):
     except ImportError:from chinese_search import FILES as SEARCH_FILES,validate_capability as validate_search
     search_files={f'{version}/{name}' for name in SEARCH_FILES} if validate_search(m) else set()
     if search_files:dirs.update(version+'/'+name for name in ('zh-search','zh-search/terms','zh-search/entries'))
+    if m.get('posMembershipIndex') == 1:
+        dirs.add(version + '/pos-ids')
+        pos_files.update(f'{version}/{name}' for name in lookup_indexes.POS_FILES)
+    if m.get('learningIndex') == 1:
+        dirs.add(version + '/learning')
+        learning_files.update(f'{version}/{name}' for name in lookup_indexes.LEARNING_FILES)
     if browse_required:dirs.add(version+'/browse')
     if chinese_bucket_files:dirs.update(version+'/'+name for name in ('chinese','chinese/references','chinese/supplements'))
     if japanese_files:dirs.update(version+'/'+name for name in ('japanese','japanese/entries'))
@@ -241,6 +250,8 @@ def validate_rows(root,m,files,*,workers=1):
     for g in POS_KEYS:
         rows=read_json(root/version/'pos'/f'{g}.json')
         require(isinstance(rows,list) and len(rows)==m['posCounts'][g] and rows==expected[g],f'POS index membership/order mismatch: {g}')
+        if g != 'all' and m.get('posMembershipIndex') == 1:
+            lookup_indexes.validate_membership(root/version, g, expected[g])
     del expected,rows
     if m.get('browseIndex')==BROWSE_SCHEMA:validate_browse_index(root,m,files,entries)
     if m.get('chineseIndex')==CHINESE_BUCKET_SCHEMA:validate_chinese_buckets(root,m,files,references,supplement_rows)
@@ -249,6 +260,8 @@ def validate_rows(root,m,files,*,workers=1):
         except ImportError:from japanese_layer import validate_layer
         validate_layer(root/version,m)
     if m.get('japaneseLearning')==1:validate_learning_layer(root/version,m)
+    if m.get('learningIndex') == 1:
+        lookup_indexes.validate_learning_buckets(root/version, m)
     if m.get('pitchAccent')==1:validate_pitch_layer(root/version,m)
     if m.get('chineseSearch')==1:
         try:from .chinese_search_validate import verify as verify_search

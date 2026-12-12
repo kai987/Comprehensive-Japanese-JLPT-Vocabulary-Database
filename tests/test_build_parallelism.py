@@ -168,7 +168,7 @@ class StageHandoffTests(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
-        self.root = Path(self.temp.name)
+        self.root = Path(self.temp.name).resolve()
         # A real, tiny production export cache exercises the handoff format.
         # Only source volume and build subprocesses are synthetic here.
         self.fixture = test_public_catalog.PublicCatalogTests()

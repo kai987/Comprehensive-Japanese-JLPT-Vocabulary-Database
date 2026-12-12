@@ -317,7 +317,7 @@ def comparison_pair(reference,candidate):
             expected={search_prefix+f'terms/{i}.json' for i in range(128)} | {
                       search_prefix+f'entries/{i}.json' for i in range(256)}
             actual_paging={p for p in raw_files if p.startswith(
-                (version+'/browse/',version+'/chinese/',search_prefix))}
+                (version+'/browse/',version+'/chinese/',version+'/pos-ids/',version+'/learning/',search_prefix))}
             names=paging_proof.get('files',[])
             if (any(type(manifest.get(k)) is not int or manifest[k]!=v
                     for k,v in search_fields.items())
@@ -364,7 +364,7 @@ def comparison_pair(reference,candidate):
         result['public_files']={k.removeprefix(version+'/'):v for k,v in result['public_files'].items() if k not in ('manifest.json',version+'/chinese-references.json',version+'/chinese-supplements.json') and k not in proved_extensions}
         for k in ('version','bytes','chineseReferenceCount','chineseReferenceOnlyCount','chineseCandidateCount','chineseSupplementCount','chineseSupplementEntryCount'):manifest.pop(k,None)
         if paging_proof:
-            for key in ('browseIndex','browseBlockSize','chineseIndex','chineseBucketCount'):manifest.pop(key,None)
+            for key in ('browseIndex','browseBlockSize','chineseIndex','chineseBucketCount','posMembershipIndex','learningIndex','learningCounts'):manifest.pop(key,None)
         result['public_manifest']=manifest
         result.pop('chinese_references',None)
         result.pop('chinese_candidates',None)

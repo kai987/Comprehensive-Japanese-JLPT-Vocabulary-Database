@@ -59,7 +59,8 @@ class BuildComparisonTests(unittest.TestCase):
         new['public_manifest'].update(chineseSearch=1,chineseSearchTermBuckets=128,
                                       chineseSearchEntryBuckets=256)
         names = ([f'new/zh-search/terms/{i}.json' for i in range(128)] +
-                 [f'new/zh-search/entries/{i}.json' for i in range(256)])
+                 [f'new/zh-search/entries/{i}.json' for i in range(256)] +
+                 ['new/pos-ids/noun.json', 'new/learning/0.json'])
         for name in names:
             new['public_files'][name] = {'bytes': 2, 'sha256': hashlib.sha256(b'[]').hexdigest()}
         files = sorted(names + new['paging_verification']['files'])

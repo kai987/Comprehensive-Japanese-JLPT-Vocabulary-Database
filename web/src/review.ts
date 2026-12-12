@@ -2,6 +2,7 @@ import {createEmptyCard,fsrs,Rating} from 'ts-fsrs';
 import type {Grade} from 'ts-fsrs';
 import {norm} from './catalog.ts';
 import type {Entry} from './catalog.ts';
+import {announceStudyWrite,needsFullRefresh} from './study-notifications.ts';
 import {signature} from './entry-signature.ts';
 export {signature} from './entry-signature.ts';
 
@@ -39,10 +40,19 @@ const compareScheduled=(a:ScheduledCard,b:ScheduledCard)=>a.due-b.due||a.card.ke
 export function scheduleCards(cards:readonly StudyCard[]):ScheduledCard[]{
  return cards.map(card=>({card,due:replay(card).due.getTime()})).sort(compareScheduled);
 }
-export function dueFromSchedule(schedule:readonly ScheduledCard[],now=Date.now()){
+export function dueCount(schedule:readonly ScheduledCard[],now=Date.now()){
  let lo=0,hi=schedule.length;
  while(lo<hi){const mid=lo+Math.floor((hi-lo)/2);if(schedule[mid]!.due<=now)lo=mid+1;else hi=mid}
- return schedule.slice(0,lo).map(x=>x.card);
+ return lo;
+}
+export function dueFromSchedule(schedule:readonly ScheduledCard[],now=Date.now()){
+ return schedule.slice(0,dueCount(schedule,now)).map(x=>x.card);
+}
+export function nextDueCard(schedule:readonly ScheduledCard[],skipped:ReadonlySet<string>,now=Date.now()){
+ for(const item of schedule){
+  if(item.due>now)break;
+  if(!skipped.has(item.card.key))return item.card;
+ }
 }
 export function dueCards(cards:StudyCard[],now=Date.now()){
  return dueFromSchedule(scheduleCards(cards),now);
@@ -148,7 +158,7 @@ function immutableCard(card:StudyCard){
 export function createStudySession(readRecords:()=>Promise<unknown[]>=()=>tx('readonly',async s=>req(s.getAll()))){
  let checked=new Map<string,CheckedCard>();
  let snapshot:StudySnapshot=Object.freeze({cards:Object.freeze([]),schedule:Object.freeze([])});
- let sequence=0,latest:Promise<StudySnapshot>|undefined;
+ let sequence=0,reconciled=0,latest:Promise<StudySnapshot>|undefined;
  function reconcile(rows:unknown[]):StudySnapshot{
   const next=new Map<string,CheckedCard>(),cards:StudyCard[]=[],changed:ScheduledCard[]=[];
   for(const raw of rows){
@@ -176,24 +186,59 @@ export function createStudySession(readRecords:()=>Promise<unknown[]>=()=>tx('re
    const rows=await readRecords();
    // An earlier read must not overwrite a later refresh after an import/write.
    if(id!==sequence)return latest!;
-   return reconcile(rows);
+   const result=reconcile(rows);
+   reconciled=id;
+   return result;
   })();
   latest=pending;return pending;
  }
- return {read};
+ // Only publish a change after the IndexedDB compare-and-write commits.
+ // A concurrent read, a different snapshot or an unavailable cross-tab
+ // channel requires a new full read. Never merge against an obsolete snapshot.
+ async function update(expected:StudyCard,next:StudyCard):Promise<StudySnapshot>{
+  const observed=reconciled,previous=checked.get(expected.key);
+  const card=immutableCard(recordFields(next));
+  await updateCard(expected,card);
+  if(observed!==sequence||previous?.scheduled.card!==expected||needsFullRefresh())return read();
+
+  const scheduled=Object.freeze({card,due:replay(card).due.getTime()});
+  const cards=snapshot.cards.slice(),schedule=snapshot.schedule.slice();
+  cards[cards.indexOf(expected)]=card;
+  schedule.splice(schedule.indexOf(previous.scheduled),1);
+  let lo=0,hi=schedule.length;
+  while(lo<hi){
+   const mid=(lo+hi)>>>1;
+   if(compareScheduled(schedule[mid]!,scheduled)<0)lo=mid+1;
+   else hi=mid;
+  }
+  schedule.splice(lo,0,scheduled);
+  checked.set(card.key,{encoded:JSON.stringify(card),scheduled});
+  snapshot=Object.freeze({cards:Object.freeze(cards),schedule:Object.freeze(schedule)});
+  reconciled=++sequence;
+  latest=Promise.resolve(snapshot);
+  return snapshot;
+ }
+ return {read,update};
 }
 export async function saveNew(c:StudyCard){
- record(c);return tx('readwrite',async s=>{if(await req(s.get(c.key)))return false;await req(s.add(c));return true});
+ record(c);
+ const added=await tx('readwrite',async s=>{if(await req(s.get(c.key)))return false;await req(s.add(c));return true});
+ if(added)announceStudyWrite();
+ return added;
 }
 export async function updateCard(expected:StudyCard,next:StudyCard){
  record(next);if(next.key!==expected.key)throw new Error('不能覆盖其他词条');
- return tx('readwrite',async s=>{const old=await req(s.get(expected.key));if(!old||JSON.stringify(record(old))!==JSON.stringify(record(expected)))throw new Error('另一页面已修改记录，请重新加载');await req(s.put(next));return next});
+ await tx('readwrite',async s=>{const old=await req(s.get(expected.key));if(!old||JSON.stringify(record(old))!==JSON.stringify(record(expected)))throw new Error('另一页面已修改记录，请重新加载');await req(s.put(next))});
+ announceStudyWrite();
+ return next;
 }
 export async function importCards(input:unknown){
  const incoming=parseBackup(input);
- return tx('readwrite',async s=>{
+ const count=await tx('readwrite',async s=>{
   const old=(await req(s.getAll())).map(record),merged=mergeCards(old,incoming),unchanged=new Set(old);
   for(const c of merged)if(!unchanged.has(c))await req(s.put(c));
   return merged.length;
  });
+ announceStudyWrite();
+ return count;
 }
