@@ -4,34 +4,31 @@ import type {Manifest} from './catalog.ts';
 import {canCompress,canInflate,downloadFile,reusable,storedResponse} from './offline-codec.ts';
 import {openPublicManifest,offlinePlan} from './public-integrity.ts';
 
-type Saved={version:string;hash:string;level?:string;sourceInventory?:string;compact?:boolean;bytes?:number;reused?:number;downloaded?:number};
-const cacheId=(saved:Saved)=>saved.hash+(saved.compact?':gz':'');
-const validHash=(s:unknown)=>typeof s==='string'&&/^[0-9a-f]{64}$/.test(s);
-export const validLevel=(s:unknown):s is string=>typeof s==='string'&&/^N[1-5]$/.test(s);
+import {cacheId,complete,exclusive,inspectPack,names,offlineState,publish,validHash,validLevel,writeCache} from './pack-registry.ts';
+import type {Saved} from './pack-registry.ts';
+import {currentShell} from './shell-status.ts';
+export {offlineState,removeOffline,validLevel} from './pack-registry.ts';
+export type {OfflineState} from './pack-registry.ts';
 
-export type OfflineState={active?:Saved;partial:boolean;pending:string[]};
 export const available=()=>Boolean(import.meta.env?.PROD&&window.isSecureContext&&
  'serviceWorker' in navigator&&'caches' in window&&'locks' in navigator);
-function names(){
- const scope=new URL('./',document.baseURI).href,prefix='jlpt:'+scope+':';
- return {scope,settings:prefix+'settings',pointer:scope+'offline-version',catalog:prefix+'catalog:'};
+
+export type Failure='space'|'busy'|'network'|'integrity'|'shell'|'changed'|'storage';
+export function failure(e:unknown):Failure{
+ if(e instanceof DOMException&&e.name==='QuotaExceededError')return 'space';
+ if(e instanceof DOMException&&['SecurityError','InvalidStateError','NotAllowedError'].includes(e.name))return 'storage';
+ if(e instanceof Error){
+  if(e.message==='storage'||e.message==='busy'||e.message==='changed')return e.message;
+  if(e.message==='installation')return 'shell';
+  if(e instanceof TypeError||e.name==='TimeoutError'||/^(HTTP |network|Offline download failed)/.test(e.message))return 'network';
+ }
+ return 'integrity';
 }
-export async function offlineState():Promise<OfflineState>{
- const {settings,pointer,catalog}=names();
- const marker=await caches.match(pointer,{cacheName:settings});
- const active:Saved|undefined=await marker?.json();
- const keys=(await caches.keys()).filter(key=>key.startsWith(catalog));
- const exists=active&&validHash(active.hash)&&/^[0-9a-f]{20}$/.test(active.version)&&keys.includes(catalog+cacheId(active));
- const pending=keys.filter(key=>!active||key!==catalog+cacheId(active)).map(key=>key.slice(catalog.length));
- return {active:exists?active:undefined,partial:!!pending.length,pending};
-}
-export async function removeOffline(){
- const {settings,catalog}=names();
- return navigator.locks.request(settings,{ifAvailable:true},async lock=>{
-  if(!lock)throw Error('busy');
-  await caches.delete(settings);
-  for(const key of await caches.keys())if(key.startsWith(catalog))await caches.delete(key);
- });
+export async function freeBytes(){
+ try{
+  const value=await navigator.storage?.estimate?.();
+  if(Number.isFinite(value?.quota)&&Number.isFinite(value?.usage))return Math.max(0,value.quota!-value.usage!);
+ }catch{/* Estimates are optional. Actual write failures are still handled. */}
 }
 
 function sourceBase(m:Pick<Manifest,'sourceInventory'|'offlineLevel'>){
@@ -70,13 +67,30 @@ export function transferBatches<T extends {bytes:number}>(files:T[],lanes:number
  return batches;
 }
 
+// Confirm that the active worker can read this exact generation. A window
+// read alone did not survive navigation in temporary WebKit contexts.
+export function workerReady(worker:ServiceWorker,id:string,signal:AbortSignal){
+ return new Promise<void>((resolve,reject)=>{
+  const channel=new MessageChannel();
+  const finish=(ok:boolean)=>{
+   clearTimeout(timer);channel.port1.close();signal.removeEventListener('abort',cancel);
+   if(ok)resolve();else reject(signal.aborted?signal.reason:Error('storage'));
+  };
+  const cancel=()=>finish(false);
+  const timer=setTimeout(cancel,10000);
+  if(signal.aborted){cancel();return}
+  signal.addEventListener('abort',cancel);
+  channel.port1.onmessage=e=>finish(e.data?.type==='jlpt-staged'&&e.data.ok===true);
+  try{worker.postMessage({type:'jlpt-staged',id},[channel.port2])}catch{cancel()}
+ });
+}
+
 export async function saveOffline(m:Manifest,signal:AbortSignal,progress:(n:number)=>void){
- const {scope,settings,pointer,catalog}=names(),base=scope+'data/',source=sourceBase(m);
+ const {scope,settings,draft,catalog}=names(),base=scope+'data/',source=sourceBase(m);
  const {files,total,inventory}=await offlinePlan(source,m);
  const hash=m.integrityHash!,compact=canCompress()||!!m.offlineLevel;
- const saved:Saved={version:m.version!,hash,level:m.offlineLevel,sourceInventory:m.sourceInventory,compact};
- return navigator.locks.request(settings,{ifAvailable:true},async lock=>{
-  if(!lock)throw Error('busy');
+ const saved:Saved={version:m.version!,hash,level:m.offlineLevel,sourceInventory:m.sourceInventory,snapshot:m.snapshot,compact};
+ return exclusive(async()=>{
   signal.throwIfAborted();
   // Re-registering an unchanged URL can immediately return the previous
   // active worker. Pin the URL to the public inventory so a catalog upgrade
@@ -98,9 +112,16 @@ export async function saveOffline(m:Manifest,signal:AbortSignal,progress:(n:numb
   });
   signal.throwIfAborted();
   if(registration.active?.scriptURL!==script.href)throw Error('installation');
-  const previous=(await offlineState()).active;
+  if(typeof window!=='undefined'&&!await currentShell())throw Error('installation');
+  const state=await offlineState(),previous=state.packs.find(p=>p.level===saved.level);
+  // A repair may have exactly the same inventory as the active pack. Never
+  // stage any bytes into a committed cache, even during a same-hash repair.
+  if(previous&&cacheId(saved)===cacheId(previous))saved.alternate=true;
+  if(state.packs.some(p=>cacheId(p)===cacheId(saved)))throw Error('changed');
   const key=catalog+cacheId(saved),resume=await caches.has(key),cache=await caches.open(key);
-  const prior=previous&&catalog+cacheId(previous)!==key&&previous.level===saved.level?
+  const control=await caches.open(settings);
+  await writeCache(control,draft+cacheId(saved),Response.json({...saved,bytes:total}));
+  const prior=previous&&await caches.has(catalog+cacheId(previous))?
    await caches.open(catalog+cacheId(previous)):undefined;
   let done=0,stored=inventory.length,reused=0,downloaded=inventory.length;
   const stop=new AbortController(),cancel=AbortSignal.any([signal,stop.signal]);
@@ -122,10 +143,10 @@ export async function saveOffline(m:Manifest,signal:AbortSignal,progress:(n:numb
     downloaded+=file.packedBytes??file.bytes;
    }
    cancel.throwIfAborted();
-   if(!existing)await cache.put(url,storedResponse(payload));
+   if(!existing)await writeCache(cache,url,storedResponse(payload));
    stored+=payload.data.length;
    done+=file.packedBytes??file.bytes;
-   progress(done/total);
+   progress(.8*done/total);
   }
   const lanes=smallDevice()||typeof matchMedia==='function'&&matchMedia('(max-width: 760px)').matches?2:4;
   for(const batch of transferBatches(files,lanes)){
@@ -133,12 +154,19 @@ export async function saveOffline(m:Manifest,signal:AbortSignal,progress:(n:numb
    try{await Promise.all(tasks)}catch(error){stop.abort();await Promise.allSettled(tasks);throw error}
   }
   signal.throwIfAborted();
-  await cache.put(base+'catalog-integrity.json',new Response(inventory,{headers:{'Content-Type':'application/json'}}));
-  const control=await caches.open(settings);
+  await writeCache(cache,base+'catalog-integrity.json',new Response(inventory,{headers:{'Content-Type':'application/json'}}));
+  // Read back each stored block, including the header and inventory, before
+  // committing. A write that was lost under storage pressure cannot go live.
+  const checked=await inspectPack(saved,signal,n=>progress(.8+.19*n));
+  if(!complete(checked))throw Error('integrity');
   signal.throwIfAborted();
-  // This single write switches readers only after every file is verified.
-  await control.put(pointer,Response.json({...saved,bytes:stored,reused,downloaded}));
-  if(previous&&catalog+cacheId(previous)!==key)await caches.delete(catalog+cacheId(previous));
+  await workerReady(registration.active,cacheId(saved),signal);
+  const ready={...saved,bytes:stored,reused,downloaded};
+  await publish([...state.packs.filter(p=>p!==previous),ready],ready,signal);
+  // Only this scope's superseded generation can be reclaimed.
+  if(previous)await caches.delete(catalog+cacheId(previous)).catch(()=>false);
+  await control.delete?.(draft+cacheId(saved)).catch(()=>false);
   progress(1);
+  return ready;
  });
 }

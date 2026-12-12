@@ -276,13 +276,13 @@ try{
   await at('.practice-setup').waitFor();
   for(const level of levels)await exercise(level);
  }else{
-  for(const [i,pack] of (mode==='full'?['']:levels).entries()){
+  for(const pack of mode==='full'?['']:levels){
    phase='download '+(pack||'full');
    await context.setOffline(false);
    await page.goto(root);await page.reload();
    await at('.offline-panel summary').click();
    await at('.offline-choice select').selectOption(pack);
-   await btn(i?'Update dictionary':'Download dictionary').click();
+   await btn('Download dictionary').click();
    await at('.offline-current strong').waitFor({timeout:850000});
    await at('.offline-actions .secondary').waitFor({timeout:850000});
    if(pack)await at('.offline-current strong').filter({hasText:pack}).waitFor();

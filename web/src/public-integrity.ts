@@ -72,6 +72,13 @@ export async function adoptPublicInventory(base:string,m:Manifest,input:unknown)
 }
 export async function openPublicManifest(base:string):Promise<Manifest>{
  const [raw,rawInventory]=await Promise.all([bytes(base+'manifest.json',65536,'no-store'),bytes(base+'catalog-integrity.json',MAX_INVENTORY,'no-store')]);
+ return verifiedManifest(base,raw,rawInventory);
+}
+// Use the same parser for a downloaded header and for the on-disk pair.
+export async function verifiedManifest(base:string,raw:Uint8Array,rawInventory:Uint8Array,expected?:string){
+ require(raw.length<=65536&&rawInventory.length<=MAX_INVENTORY,'Invalid catalog header size');
+ const integrityHash=await sha(rawInventory);
+ require(!expected||expected===integrityHash,'Invalid offline inventory');
  const inv=inventory(rawInventory);
  await checked(raw,proof(inv,'manifest.json'));
  const value=parse(raw);
@@ -105,7 +112,6 @@ export async function openPublicManifest(base:string):Promise<Manifest>{
   require(Object.values(inv.groups).every(i=>Number.isSafeInteger(i)&&i>=0&&i<names.length-1&&
     Object.hasOwn(inv.files,value.version+'/blocks/'+i+'.json')),'Invalid offline block index');
  }
- const integrityHash=await sha(rawInventory);
  const opened={...value,integrityHash} as unknown as Manifest;
  await inventoryCache.get(publicInventoryKey(base,opened),async()=>({raw:rawInventory,value:inv}));
  return opened;

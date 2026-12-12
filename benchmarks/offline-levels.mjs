@@ -29,7 +29,7 @@ try{
   await at('.offline-panel summary').click();
   const select=at('.offline-choice select');
   await select.selectOption(level);
-  const action=btn(level==='N5'?/Download dictionary/:/Update dictionary/);
+  const action=btn('Download dictionary');
   await action.waitFor();
   await fit();
   if(level==='N5')await shot('choose-level');
@@ -40,7 +40,8 @@ try{
   assert.equal(saved.level,level);
   assert.equal(saved.compact,true);
   assert.ok(saved.bytes>0&&saved.bytes<32*1024*1024);
-  assert.equal(await page.evaluate(async()=>(await caches.keys()).filter(k=>k.includes(':catalog:')).length),1);
+  assert.equal(await page.evaluate(async()=>(await caches.keys()).filter(k=>k.includes(':catalog:')).length),results.length+1);
+  assert.deepEqual(saved.packs.map(p=>p.level),[...results.map(r=>r.level),level]);
   if(level==='N5')await shot('saved-level');
   const rows=await (await fetch(data+manifest.version+'/levels/'+level+'.json')).json();
   await context.setOffline(true);
@@ -88,7 +89,17 @@ try{
  await page.reload();
  await at('.study .metrics').waitFor();
  await at('.offline-panel summary').click();
- await btn('Remove offline data').click();await btn('Confirm removal').click();
+ for(const level of ['N3','N1','N4','N2','N5']){
+  const row=at('[data-pack='+level+']');
+  await row.getByRole('button',{name:'Remove offline data'}).click();
+  await row.getByRole('button',{name:'Confirm removal'}).click();
+  await row.waitFor({state:'detached'});
+  if(level==='N3'){
+   const saved=await marker();
+   assert.equal(saved.level,'N1');
+   assert.deepEqual(saved.packs.map(p=>p.level),['N5','N4','N2','N1']);
+  }
+ }
  await btn('Download dictionary').waitFor();
  assert.equal(await at('.study .metrics strong').first().innerText(),'1');
  assert.equal(await page.evaluate(async()=>(await caches.keys()).filter(k=>k.includes(':catalog:')).length),0);

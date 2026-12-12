@@ -186,11 +186,11 @@ try{
   for(const level of levelList){stage=level;completed.push(...await runLevel(page,level))}
   await shot('exam-history');
  }else{
-  for(const [i,level] of (mode==='full'?['']:levelList).entries()){
+  for(const level of mode==='full'?['']:levelList){
    stage='download '+level;
    await ctx.setOffline(false);await page.goto(root);await page.reload();
    await at('.offline-panel summary').click();await at('.offline-choice select').selectOption(level);
-   await btn(i?'Update dictionary':'Download dictionary').click();
+   await btn('Download dictionary').click();
    await at('.offline-actions .secondary').waitFor({timeout:850000});
    if(level)await at('.offline-current strong').filter({hasText:level}).waitFor();
    await ctx.setOffline(true);await page.reload();await page.goto(route);await at('.exam-config').waitFor();
