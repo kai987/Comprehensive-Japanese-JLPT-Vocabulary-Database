@@ -1,0 +1,77 @@
+{
+  "version": "9db8161e03fce9f11220",
+  "snapshot": "18bcfffb78a3d3d00b2d54280aa9569bceb712dd251e4cf1b0214f03c392df66",
+  "inventorySha256": "1200028165f1d60c46b46f4c19f2d10c6be580200ce17453c1be85b42183ebcf",
+  "lessonSize": 10,
+  "dictionaryEntries": 219427,
+  "multipleReadings": 2056,
+  "entries": 7777,
+  "lessons": 780,
+  "levels": [
+    {
+      "level": "N5",
+      "courseKey": "4c88c0e83e493f59740da302facc16cfdb2a576420cf7ee20d3959b9b67c179b",
+      "entries": 692,
+      "lessons": 70,
+      "normalizedPairs": 1,
+      "checks": {
+        "reading": 302,
+        "sentence": 355,
+        "selfCheck": 35
+      },
+      "practiceReadings": 487
+    },
+    {
+      "level": "N4",
+      "courseKey": "747b15e223de2eedca2dc419dba8ce9cb947fda43c9b3da39d02c006dead7e65",
+      "entries": 646,
+      "lessons": 65,
+      "normalizedPairs": 1,
+      "checks": {
+        "reading": 305,
+        "sentence": 330,
+        "selfCheck": 11
+      },
+      "practiceReadings": 534
+    },
+    {
+      "level": "N3",
+      "courseKey": "ce924cca0c0bbc6e6a5244572178db954a25dd591d7899ca1681427a7a7e3b10",
+      "entries": 1648,
+      "lessons": 165,
+      "normalizedPairs": 1,
+      "checks": {
+        "reading": 815,
+        "sentence": 797,
+        "selfCheck": 36
+      },
+      "practiceReadings": 1394
+    },
+    {
+      "level": "N2",
+      "courseKey": "c7e854cf02483590183dc4f375809ded4ddd9c499fae7156e6be643de0c6927e",
+      "entries": 1737,
+      "lessons": 174,
+      "normalizedPairs": 3,
+      "checks": {
+        "reading": 832,
+        "sentence": 870,
+        "selfCheck": 35
+      },
+      "practiceReadings": 1453
+    },
+    {
+      "level": "N1",
+      "courseKey": "bf5f07940079893671d8b6cb45782a7b02e435f9d5022d1f15c8a9997c9248a5",
+      "entries": 3054,
+      "lessons": 306,
+      "normalizedPairs": 0,
+      "checks": {
+        "reading": 1626,
+        "sentence": 1315,
+        "selfCheck": 113
+      },
+      "practiceReadings": 2610
+    }
+  ]
+}
