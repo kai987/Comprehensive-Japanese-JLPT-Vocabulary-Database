@@ -1,3 +1,4 @@
+import {UpdateNotice} from './UpdateNotice.tsx';
 import {lazy,Suspense} from 'react';
 import {useUi} from './ui-language.tsx';
 import './style.css';
@@ -17,6 +18,7 @@ export default function App(){
  const model=useDictionaryModel(),{mode,meta,StudyView,studyError,error}=model;
  return <main>
   <DictionaryHeader {...model}/>
+  <UpdateNotice/>
   {mode==='learn'&&meta?<ReviewBoundary key="learn">
    <Suspense fallback={<section className="study" role="status">{t('正在加载课程…')}</section>}>
     <Learn meta={meta} route={model.learnRoute} navigate={model.navigate}/>

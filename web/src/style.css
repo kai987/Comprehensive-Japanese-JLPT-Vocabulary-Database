@@ -200,3 +200,6 @@ details.offline-panel summary{font-size:12px;padding:4px 6px}
 .offline-choice{display:flex;gap:8px;justify-content:space-between;align-items:center;font-weight:650;margin-bottom:8px}
 .offline-choice select{padding:7px 10px;max-width:66%;font-size:15px}
 .offline-body .offline-actions button{padding:9px 11px;font-size:13px}
+.update-notice{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:16px 0;padding:16px 20px;color:var(--heading);border:1px solid var(--accent);border-radius:12px;background:var(--accent-soft)}
+.update-notice p{font-size:14px;margin:6px 0 0}
+.update-notice button{white-space:nowrap}

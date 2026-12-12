@@ -1,3 +1,4 @@
+import {currentShell,requestRefresh} from './shell-status.ts';
 // Keep the existing card store and keys. Putting checkpoints and pending
 // preference writes here lets IndexedDB commit a restore in one transaction.
 const database='comprehensive-japanese-jlpt-study-v1';
@@ -10,16 +11,27 @@ export function request<T>(r:IDBRequest<T>){
  });
 }
 
-function open(name:string,upgrade:(db:IDBDatabase)=>void){
+async function open(name:string,upgrade:(db:IDBDatabase)=>void){
+ // Do not strand an older offline shell on an unreadable database version.
+ // An already compatible database remains usable during an app update.
+ const current=await currentShell();
+ if(!current)requestRefresh('shell');
  return new Promise<IDBDatabase>((resolve,reject)=>{
   const r=indexedDB.open(name,2);
   let blocked=false;
-  r.onupgradeneeded=()=>{if(blocked)r.transaction?.abort();else upgrade(r.result)};
-  r.onblocked=()=>{blocked=true;reject(Error('关闭其他页面后重试'))};
-  r.onerror=()=>reject(r.error);
+  r.onupgradeneeded=()=>{
+   if(blocked||!current){r.transaction?.abort();reject(Error('请刷新应用版本'));return}
+   upgrade(r.result);
+  };
+  r.onblocked=()=>{blocked=true;requestRefresh('blocked');reject(Error('关闭其他页面后重试'))};
+  r.onerror=()=>{
+   if(r.error?.name==='VersionError'){
+    requestRefresh('storage');reject(Error('请刷新应用版本'));
+   }else reject(r.error);
+  };
   r.onsuccess=()=>{
    const db=r.result;
-   db.onversionchange=()=>db.close();
+   db.onversionchange=()=>{db.close();requestRefresh('storage')};
    if(blocked)db.close();else resolve(db);
   };
  });

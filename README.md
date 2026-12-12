@@ -4,7 +4,7 @@
 
 日本語 | [English](docs/README.en.md) | [简体中文](docs/README.zh-CN.md)
 
-[![Version](https://img.shields.io/badge/release-V2.1.0-blue)](web/package.json)
+[![Version](https://img.shields.io/badge/release-V2.2.0-blue)](web/package.json)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-blue)](requirements.txt)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![CI](https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/workflows/ci.yml/badge.svg)](https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/workflows/ci.yml)
@@ -28,6 +28,8 @@ JLPT N1〜N5・一般日本語に対応した語彙データベースです。�
 | データ検証 | 出典とSHA-256による追跡、独立監査、キャッシュ復旧、実データによるブラウザ回帰テスト |
 
 ## データの公開状況
+
+**[V2.2.0](docs/v2.2.0.md)** では、「学習」で今日の計画と単語の定着度を確認できます。復習期限、苦手な語、学習途中のレッスンを優先し、目標と最近の復習結果に合わせて新出語の数を調整します。レベルチェックは任意で、回答は保存されません。
 
 **[V2.1.0](docs/v2.1.0.md)** では、全5レベルのレッスン、復習カード、設定をまとめて保存できます。復元前に変更内容を確認でき、辞書更新時には同じ語が同じ順序で並ぶレッスンだけを移行します。
 

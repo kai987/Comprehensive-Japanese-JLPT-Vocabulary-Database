@@ -2,7 +2,7 @@ name: Public vocabulary Pages
 on:
   push:
     branches: [main]
-    paths: ['web/**', 'benchmarks/reading-variants.mjs', 'benchmarks/progress-courses.mjs', 'scripts/**', 'ci/catalog_transport.py', 'ci/catalog_reuse.py', 'ci/offline_levels.py', 'ci/frozen-source-pair.json', 'requirements*.txt','requirements*.lock','pyproject.toml','uv.lock','poetry.lock', '.github/workflows/pages.yml']
+    paths: ['web/**', 'benchmarks/reading-variants.mjs', 'benchmarks/progress-courses.mjs', 'benchmarks/adaptive-evidence.mjs', 'scripts/**', 'ci/catalog_transport.py', 'ci/catalog_reuse.py', 'ci/offline_levels.py', 'ci/frozen-source-pair.json', 'requirements*.txt','requirements*.lock','pyproject.toml','uv.lock','poetry.lock', '.github/workflows/pages.yml']
   pull_request:
     branches: [main]
     paths: ['ci/catalog_transport.py', 'ci/catalog_reuse.py', '.github/workflows/pages.yml']
@@ -262,6 +262,7 @@ jobs:
         run: |
           set -euo pipefail
           node benchmarks/reading-variants.mjs "$CATALOG_DIR" "$RUNNER_TEMP/reading-variants.json"
+          node benchmarks/adaptive-evidence.mjs "$CATALOG_DIR" "$RUNNER_TEMP/adaptive-evidence.json"
           node benchmarks/progress-courses.mjs "$CATALOG_DIR" "$RUNNER_TEMP/progress-courses.json"
       - uses: actions/upload-artifact@v4
         with:
@@ -269,6 +270,7 @@ jobs:
           path: |
             ${{ runner.temp }}/reading-variants.json
             ${{ runner.temp }}/progress-courses.json
+            ${{ runner.temp }}/adaptive-evidence.json
           if-no-files-found: error
           retention-days: 7
       - name: Catalog summary
@@ -301,7 +303,7 @@ jobs:
           name: readings-${{ needs.catalog.outputs.artifact }}
           path: ${{ runner.temp }}/quiz
       - name: Bundle current reading variants and course lists for online and offline use
-        run: cp "$RUNNER_TEMP/quiz/reading-variants.json" "$RUNNER_TEMP/quiz/progress-courses.json" src/
+        run: cp "$RUNNER_TEMP/quiz/reading-variants.json" "$RUNNER_TEMP/quiz/progress-courses.json" "$RUNNER_TEMP/quiz/adaptive-evidence.json" src/
       - run: npm test && npm run build
       - name: Verify clean frontend
         id: name

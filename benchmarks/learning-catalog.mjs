@@ -8,6 +8,8 @@ import {courseFor,lessonSize} from '../web/src/learning-path.ts';
 import {verifyWord,lessonQuestion} from '../web/src/lesson-content.ts';
 import {levels,question} from '../web/src/practice.ts';
 import {norm} from '../web/src/catalog.ts';
+import adaptive from '../web/src/adaptive-evidence.json' with {type:'json'};
+import {signature} from '../web/src/entry-signature.ts';
 import variants from '../web/src/reading-variants.json' with {type:'json'};
 
 const [directory,downloads,output]=process.argv.slice(2);
@@ -59,6 +61,16 @@ function checkReading(q){
 const results=[];
 for(const [level,rows] of levelRows){
  const course=await courseFor(manifest.snapshot,level,rows);
+ const proof=adaptive.find(p=>p.level===level);
+ assert.equal(proof.key,course.key);
+ assert.equal(proof.proofs.length,course.lessons.length);
+ assert.equal(proof.questions.length,4);
+ for(const q of proof.questions){
+  const word=rows.find(([,form,reading])=>form===q.form&&norm(reading)===norm(q.answer));
+  assert.ok(word);
+  checkReading({...q,pair:{form:q.form}});
+  assert.equal(allReadings.get(norm(q.form)).size,1);
+ }
  const file=path=>readFileSync(resolve(downloads,hash(raw),level,path));
  const inv=JSON.parse(file('catalog-integrity.json'));
  const meta=verify(file('manifest.json'),inv.files['manifest.json']);
@@ -96,6 +108,8 @@ for(const [level,rows] of levelRows){
    return word;
   });
   for(const [i,word] of words.entries()){
+   assert.equal(proof.aliases[word.entry.id]??lesson.words[i].reading,word.pair.reading);
+   assert.equal(proof.proofs[lesson.number-1][i],Buffer.from(await signature(word.entry),'hex').toString('base64'));
    const q=lessonQuestion(word,words,i);
    assert.equal(q.entry.id,word.entry.id);
    assert.deepEqual(q.pair,word.pair);

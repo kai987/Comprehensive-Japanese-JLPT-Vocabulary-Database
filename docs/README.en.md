@@ -20,6 +20,8 @@ A Japanese vocabulary database for JLPT N1–N5 and general Japanese learning, w
 
 ## Published data
 
+**[V2.2.0](v2.2.0.md)** adds an optional level check, a daily plan and a mastery dashboard in **Learn**. Due reviews, weak words and unfinished lessons come first. Your goal and recent recall set the new vocabulary allowance. Recommendations stay on your device.
+
 **[V2.1.0](v2.1.0.md)** saves lessons across all five levels, scheduled cards and preferences in one local file. Preview changes and choose which conflicts to replace. After a dictionary update, only verified lesson matches can transfer.
 
 **[V2.0.1](v2.0.1.md)** excludes other valid readings of the same spelling from wrong answers in lessons and practice, including offline. Existing course progress carries over.
