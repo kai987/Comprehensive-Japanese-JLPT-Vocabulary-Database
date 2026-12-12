@@ -7,6 +7,6 @@ export function visibleSupplements(entry:Entry|undefined){
  for(const s of entry.chineseSupplements??[])if(s.id===entry.id&&eligible.has(s.sense)&&!reserved.has(s.sense)&&!result.has(s.sense))result.set(s.sense,s);
  return result;
 }
-export function supplementLabel(s:ChineseSupplement){
- return 'JMdict 补充译文 · '+(s.method==='ai_assisted'?'AI 辅助':'人工翻译')+' · '+(s.reviewStatus==='reviewed'?'已审校':'待审校');
+export function supplementLabel(s:ChineseSupplement,t:(label:string)=>string=label=>label){
+ return t('JMdict 补充译文')+' · '+t(s.method==='ai_assisted'?'AI 辅助':'人工翻译')+' · '+t(s.reviewStatus==='reviewed'?'已审校':'待审校');
 }

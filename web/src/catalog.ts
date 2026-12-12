@@ -1,3 +1,4 @@
+import {suggest} from './suggestions.ts';
 import {attachPitchAccent,hasPitchMetadata,loadPitchAccent} from './pitch-accent.ts';
 import {pitchInScope} from '../public/sdk/v1/client.mjs';
 import type {PitchPattern,PitchSource,PitchStatus} from './pitch-accent.ts';
@@ -15,7 +16,7 @@ export type Manifest={
  learningIndex?:1;
  learningCounts?:[number,number][];
  pitchAccent?:1;pitchAccentEntryCount?:number;pitchAccentPatternCount?:number;pitchAccentTargetCount?:number;mode:'local'|'public';kanaIndex?:boolean;kanaCounts?:Record<string,number>;posIndex?:boolean;posCounts?:Record<string,number>;browseIndex?:1;browseBlockSize?:number;chineseIndex?:1;chineseBucketCount?:number;japaneseIndex?:1;japaneseBucketCount?:number;japaneseEntryCount?:number;japaneseDefinitionCount?:number;japaneseCandidateCount?:number;japaneseSupplementCount?:number;japaneseReviewedCount?:number;japaneseLearning?:1;japaneseLearningEntryCount?:number;japaneseLearningNoteCount?:number;snapshot:string;created:string;version?:string;integrityHash?:string;entries:number;levelCount?:number;chineseCount?:number;chineseReferenceCount?:number;chineseReferenceOnlyCount?:number;chineseCandidateCount?:number;chineseSupplementCount?:number;chineseSupplementEntryCount?:number;exampleCount?:number;sources:string[];credits:Record<string,string>;license:string;modifications?:string};
-export type Hit={id:number;form:string;reading:string;tier?:string;score?:number};
+export type Hit={id:number;form:string;reading:string;tier?:string;score?:number;suggestion?:'base'|'spelling'};
 export type IndexRow=[string,number,string,string,string,string];
 export type Sense={id:number;glosses:{lang:string;text:string;kind:string|null}[];pos:string[];restrictions:{type:string;value:string}[];notes:string[]};
 export type ChineseRestriction={type:'stagk'|'stagr';value:string};
@@ -110,7 +111,7 @@ async function json<T>(url:string,missing=false,signal?:AbortSignal):Promise<T>{
  return r.json();
 }
 export async function manifest():Promise<Manifest>{
- if(['localhost','127.0.0.1'].includes(location.hostname)){
+ if(['localhost','127.0.0.1'].includes(location.hostname)&&!(navigator.onLine===false&&navigator.serviceWorker?.controller)){
   const r=await fetch('/api/manifest',{cache:'no-store'}).catch(()=>null);
   if(r?.ok&&r.headers.get('content-type')?.includes('application/json'))return r.json();
  }return openPublicManifest('./data/');
@@ -219,17 +220,26 @@ async function posMembership(m:Manifest,pos:string){
  if(!ids){ids=new Set(rows.map(r=>r[0]));memberships.set(rows,ids)}
  return ids
 }
-export async function search(m:Manifest,q:string,reading:string,level:string,pos='',signal?:AbortSignal):Promise<Hit[]>{
+export async function search(m:Manifest,q:string,reading:string,level:string,pos='',signal?:AbortSignal,hints=false):Promise<Hit[]>{
  const term=q.trim()||reading.trim(),key=norm(term);if(!key&&!level&&!pos)return [];
  if(pos&&(!m.posIndex||!POS_OPTIONS.some(x=>x.id===pos)))throw new Error('无效或不可用的词性索引');
- if(m.mode==='local')return json<Hit[]>('/api/search?'+new URLSearchParams({q:term,reading,level,pos}),false,signal);
+ const canSuggest=hints&&!!q.trim()&&key.length>=2&&key.length<=64&&/^[\p{Script=Han}\p{Script=Hiragana}ー々]+$/u.test(key);
+ if(m.mode==='local'){
+  const params=new URLSearchParams({q:term,reading,level,pos});
+  const hits=await json<Hit[]>('/api/search?'+params,false,signal);
+  if(hits.length||!canSuggest)return hits;
+  const rows=await json<IndexRow[]>('/api/nearby?'+params,true,signal);
+  return suggest(rows,key,norm(reading),level);
+ }
  if(!key){
   if(m.posIndex)return (await browse(m,'all',level,1,pos)).items;
   const rows=await shardJson<[number,string,string][]>(m,'levels/'+level+'.json',true);
   return rows.slice(0,60).map(r=>({id:r[0],form:r[1],reading:r[2]}));
  }
  const [rows,allowed]=await Promise.all([searchRows(m,'search/'+((key.codePointAt(0)??0)%256)+'.json'),pos?posMembership(m,pos):Promise.resolve(undefined)]);
- return chooseIndexed(rows,term,reading,level,60,allowed);
+ const hits=chooseIndexed(rows,term,reading,level,60,allowed);
+ if(!canSuggest||hits.length)return hits;
+ return suggest(rows.rows,key,norm(reading),level,allowed);
 }
 // Keep every field in signature() and studyMeaning(). Project after verification
 // so dictionary cache entries stay complete and never cross the worker by mistake.

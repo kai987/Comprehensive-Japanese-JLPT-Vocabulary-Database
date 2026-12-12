@@ -1,3 +1,4 @@
+import {useUi} from './ui-language.tsx';
 import {PitchAccent} from './PitchAccent.tsx';
 import {useState} from 'react';
 import type {DictionaryModel} from './useDictionaryModel.ts';
@@ -23,22 +24,23 @@ function noteText(v:unknown):string[]{
  }return out;
 }
 export function EntryDetail({meta,entry,detailBusy,incoming,detailRef,resultsRef,retryLearning,learningBusy}:Props){
+ const {t}=useUi();
  const {bySense,unassigned}=groupChineseReferences(entry),supplements=visibleSupplements(entry);
  const [language,setLanguage]=useState(definitionLanguage);
  const presentation=entry?readableSenses(entry,language):{readable:[],emptyIds:[]};
  function chooseLanguage(value:DefinitionLanguage){setLanguage(value);rememberDefinitionLanguage(value)}
  return <>
- <section ref={detailRef} className="detail" aria-label="词条详情" aria-busy={detailBusy}>{!entry?<div className="empty"><div className="empty-symbol" aria-hidden="true">語</div><h2>{detailBusy?'正在加载词条…':'选择一个词汇开始'}</h2><p>{detailBusy?'正在获取释义、例句及相关学习资料。':'从列表中选择词条，查看读音、分义项释义、例句，并加入智能复习。'}</p></div>:<><div className="entryhead"><button type="button" className="mobile-back text-button" onClick={()=>resultsRef.current?.scrollIntoView({block:'start',behavior:'smooth'})}>‹ 返回词汇列表</button><span className="eyebrow">WORD DETAIL · JMdict #{entry.id}</span><h2 lang="ja">{entry.forms.join('・')||entry.readings[0]}</h2><p lang="ja">{entry.readings.join('・')}</p><div className="tags">{entry.levels?.map((x,i)=><span key={i} className="tag">{x.source} · {x.level}</span>)}</div>{incoming&&<p className="info" data-shared-review-confirmation>{incoming.notice}</p>}{meta&&<AddCard key={JSON.stringify([entry.id,incoming?.pair])} meta={meta} entry={entry} initialPair={incoming?.pair}/>}</div>
- {entry.priority&&<div className="info">本地学习优先级：{entry.priority.tier} · {entry.priority.score.toFixed(2)}（P = 待核实考点；非出题概率）</div>}
+ <section ref={detailRef} className="detail" aria-label={t("词条详情")} aria-busy={detailBusy}>{!entry?<div className="empty"><div className="empty-symbol" aria-hidden="true">語</div><h2>{detailBusy?t("正在加载词条…"):t("选择一个词汇开始")}</h2><p>{detailBusy?t("正在获取释义、例句及相关学习资料。"):t("从列表中选择词条，查看读音、分义项释义、例句，并加入智能复习。")}</p></div>:<><div className="entryhead"><button type="button" className="mobile-back text-button" onClick={()=>resultsRef.current?.scrollIntoView({block:'start',behavior:'smooth'})}>{t("‹ 返回词汇列表")}</button><span className="eyebrow">WORD DETAIL · JMdict #{entry.id}</span><h2 lang="ja">{entry.forms.join('・')||entry.readings[0]}</h2><p lang="ja">{entry.readings.join('・')}</p><div className="tags">{entry.levels?.map((x,i)=><span key={i} className="tag">{x.source} · {x.level}</span>)}</div>{incoming&&<p className="info" data-shared-review-confirmation>{t('来自')} {t(incoming.origin)} · {t(incoming.exact?'词条与原快照一致':'词典已更新，但词条语义指纹未变')}{t('。请确认表记与读音后点击加入复习；原教材学习记录不会改变。')}</p>}{meta&&<AddCard key={JSON.stringify([entry.id,incoming?.pair])} meta={meta} entry={entry} initialPair={incoming?.pair}/>}</div>
+ {entry.priority&&<div className="info">{t("本地学习优先级：")}{entry.priority.tier} · {entry.priority.score.toFixed(2)}{t("（P = 待核实考点；非出题概率）")}</div>}
  <PitchAccent key={entry.id} entry={entry}/>
- <div className="definition-toolbar"><h3 className="section-title">释义与例句</h3><div className="language-buttons" role="group" aria-label="释义显示语言">{([['ja','日文优先'],['zh','中文'],['en','英文']] as const).map(([value,label])=><button type="button" key={value} aria-pressed={language===value} onClick={()=>chooseLanguage(value)}>{label}</button>)}</div></div>
+ <div className="definition-toolbar"><h3 className="section-title">{t("释义与例句")}</h3><div className="language-buttons" role="group" aria-label={t("释义显示语言")}>{([['ja',t("日文优先")],['zh',t("中文")],['en',t("英文")]] as const).map(([value,label])=><button type="button" key={value} aria-pressed={language===value} onClick={()=>chooseLanguage(value)}>{label}</button>)}</div></div>
  {language==='ja'&&<>
-  {entry.japaneseStatus==='error'?<p className="info" role="status">日文资料加载失败，以下保留中文及原始释义。请刷新页面重试。</p>:entry.japaneseStatus==='missing'?<p className="muted" data-japanese-missing>此词暂无日文来源释义，以下显示中文及原始释义。</p>:null}
+  {entry.japaneseStatus==='error'?<p className="info" role="status">{t("日文资料加载失败，以下保留中文及原始释义。请刷新页面重试。")}</p>:entry.japaneseStatus==='missing'?<p className="muted" data-japanese-missing>{t("此词暂无日文来源释义，以下显示中文及原始释义。")}</p>:null}
   <JapaneseReferences key={entry.id} entry={entry}/>
  </>}
- {language!=='en'&&entry.japaneseLearningStatus==='error'&&<div className="info" role="status" data-japanese-learning-error><p>中文学习补充暂时加载失败，{entry.japaneseStatus==='available'?'日文释义与原始词条':'原始词条'}仍可阅读。</p><button type="button" className="secondary" disabled={learningBusy} onClick={()=>void retryLearning()}>{learningBusy?'正在重试…':'重试学习补充'}</button></div>}
- {!entry.translations?.length&&!entry.chineseReferences?.length&&!supplements.size&&!entry.japaneseLearningNotes?.length&&!entry.senses.some(s=>s.glosses.some(g=>g.lang==='zho'))&&<p className="muted">暂无中文释义，以下保留 JMdict 原始释义。</p>}
- {!presentation.readable.length&&<p className="muted" data-no-readable-senses>当前语言暂无可显示的释义或例句。</p>}
+ {language!=='en'&&entry.japaneseLearningStatus==='error'&&<div className="info" role="status" data-japanese-learning-error><p>{t("中文学习补充暂时加载失败，")}{entry.japaneseStatus==='available'?t("日文释义与原始词条"):t("原始词条")}{t("仍可阅读。")}</p><button type="button" className="secondary" disabled={learningBusy} onClick={()=>void retryLearning()}>{learningBusy?t("正在重试…"):t("重试学习补充")}</button></div>}
+ {!entry.translations?.length&&!entry.chineseReferences?.length&&!supplements.size&&!entry.japaneseLearningNotes?.length&&!entry.senses.some(s=>s.glosses.some(g=>g.lang==='zho'))&&<p className="muted">{t("暂无中文释义，以下保留 JMdict 原始释义。")}</p>}
+ {!presentation.readable.length&&<p className="muted" data-no-readable-senses>{t("当前语言暂无可显示的释义或例句。")}</p>}
  {presentation.readable.map(s=>{
   const japanese=japaneseForSense(entry,s.id),nativeJapanese=s.glosses.filter(g=>g.lang==='jpn'&&g.text.trim());
   const learning=japaneseLearningForSense(entry,s.id);
@@ -47,30 +49,30 @@ export function EntryDetail({meta,entry,detailBusy,incoming,detailRef,resultsRef
   const hasChinese=hasSourceChinese||learning.length;
   const secondaryChinese=language==='ja'&&(japanese.length>0||nativeJapanese.length>0);
   const chineseContent=language!=='en'&&hasSourceChinese?<div className={'chinese-meanings'+(secondaryChinese?' secondary-meaning':'')}>
-   <h4 className="content-label">{secondaryChinese?'中文参考':'中文释义'}</h4>
-   {translations.map((t,i)=><p className="zh" lang="zh" key={i}>{t.glosses.map(g=>g.text).join('；')} <small>{t.review_status==='ai_revised_unreviewed'?'源译文 · AI复核修订，未人工审校':'源译文 · 未独立审校'}</small></p>)}
-   {nativeChinese.map((g,i)=><p className="zh" lang="zh" key={'native-'+i}>{g.text} <small>JMdict 中文释义</small></p>)}
-   {supplements.get(s.id)&&<p className="zh" lang="zh" data-chinese-supplement>{supplements.get(s.id)!.glosses.join('；')} <small>{supplementLabel(supplements.get(s.id)!)}</small></p>}
-   {bySense.get(s.id)?.map(r=><p className="zh" lang="zh" data-chinese-reference data-chinese-candidate data-candidate-method={r.candidate?.method} data-source-sense={r.sourceSense} key={r.sourceSense}>{r.glosses.join('；')} <small>{chineseCandidateLabel(r)}</small></p>)}
+   <h4 className="content-label">{secondaryChinese?t("中文参考"):t("中文释义")}</h4>
+   {translations.map((translation,i)=><p className="zh" lang="zh" key={i}>{translation.glosses.map(g=>g.text).join('；')} <small>{translation.review_status==='ai_revised_unreviewed'?t("源译文 · AI复核修订，未人工审校"):t("源译文 · 未独立审校")}</small></p>)}
+   {nativeChinese.map((g,i)=><p className="zh" lang="zh" key={'native-'+i}>{g.text} <small>{t("JMdict 中文释义")}</small></p>)}
+   {supplements.get(s.id)&&<p className="zh" lang="zh" data-chinese-supplement>{supplements.get(s.id)!.glosses.join('；')} <small>{supplementLabel(supplements.get(s.id)!,t)}</small></p>}
+   {bySense.get(s.id)?.map(r=><p className="zh" lang="zh" data-chinese-reference data-chinese-candidate data-candidate-method={r.candidate?.method} data-source-sense={r.sourceSense} key={r.sourceSense}>{r.glosses.join('；')} <small>{chineseCandidateLabel(r,t)}</small></p>)}
   </div>:null;
   const coreExamples=entry.examples?.filter(e=>e.sense===s.id&&e.ja.trim())??[];
   const original=s.glosses.some(g=>g.text.trim())?<p data-original-gloss>{s.glosses.map(g=>g.text).join('；')}</p>:null;
   return <article className="sense" data-sense-id={s.id} key={s.id}>
-   <div className="sense-heading"><span className="sense-number">义项 {s.id}</span><div className="sense-pos">{s.pos.map((p,i)=><span key={i}>{labels[p]??(p.startsWith('v5')?'五段动词 · '+p:p)}</span>)}</div></div>
-   {s.restrictions.length>0&&<small data-sense-restrictions>限定：{s.restrictions.map(x=>(x.type==='stagk'?'表记 ':x.type==='stagr'?'读音 ':'')+x.value).join('、')}</small>}
-   {language==='ja'&&<>{japanese.map((d,i)=><JapaneseText key={d.key} definition={d} entry={entry} learning={learning.find(note=>note.definitionKey===d.key)}>{i===0?chineseContent:null}</JapaneseText>)}{nativeJapanese.map((g,i)=><p key={i} className="ja-definition" lang="ja">{g.text} <small>JMdict 日文释义</small></p>)}</>}
+   <div className="sense-heading"><span className="sense-number">{t("义项")} {s.id}</span><div className="sense-pos">{s.pos.map((p,i)=><span key={i}>{labels[p]?t(labels[p]):(p.startsWith('v5')?t("五段动词 · ")+p:p)}</span>)}</div></div>
+   {s.restrictions.length>0&&<small data-sense-restrictions>{t("限定：")}{s.restrictions.map(x=>(x.type==='stagk'?t("表记 "):x.type==='stagr'?t("读音 "):'')+x.value).join('、')}</small>}
+   {language==='ja'&&<>{japanese.map((d,i)=><JapaneseText key={d.key} definition={d} entry={entry} learning={learning.find(note=>note.definitionKey===d.key)}>{i===0?chineseContent:null}</JapaneseText>)}{nativeJapanese.map((g,i)=><p key={i} className="ja-definition" lang="ja">{g.text} <small>{t("JMdict 日文释义")}</small></p>)}</>}
    {(language!=='ja'||!japanese.length)&&chineseContent}
    {language!=='en'&&learning.filter(note=>language==='zh'||!japanese.some(d=>d.key===note.definitionKey)).map(note=><JapaneseLearning key={note.contentHash+language} note={note} entry={entry} language={language} primary={!hasSourceChinese&&!secondaryChinese}/>)}
-   {original&&(language==='en'||(!hasChinese&&(language!=='ja'||(!japanese.length&&!nativeJapanese.length)))?original:<details className="original-definition reading-disclosure"><summary>JMdict 原始释义</summary>{original}</details>)}
-   {s.notes.length>0&&<small>{s.notes.map(displayNote).join('；')}</small>}
-   {coreExamples.length>0&&<section className="sense-examples core-examples" aria-label="词库原始例句"><h4 className="content-label">{language==='en'?'例句':'词库例句'}</h4>{coreExamples.map((e,i)=><div className="example" key={i}><div lang="ja">{e.ja}</div>{language==='en'?<small>{e.en}</small>:e.en&&<details className="reading-disclosure"><summary>英文译文</summary><small>{e.en}</small></details>}<p className="source">{e.source_type==='tat'&&/^\d+$/.test(e.source_id)?<a href={'https://tatoeba.org/en/sentences/show/'+e.source_id} target="_blank" rel="noreferrer">Tatoeba #{e.source_id}</a>:e.source_type+' '+e.source_id}</p></div>)}</section>}
+   {original&&(language==='en'||(!hasChinese&&(language!=='ja'||(!japanese.length&&!nativeJapanese.length)))?original:<details className="original-definition reading-disclosure"><summary>{t("JMdict 原始释义")}</summary>{original}</details>)}
+   {s.notes.length>0&&<small>{s.notes.map(note=>note.startsWith('&')?t(displayNote(note)):note).join('；')}</small>}
+   {coreExamples.length>0&&<section className="sense-examples core-examples" aria-label={t("词库原始例句")}><h4 className="content-label">{language==='en'?t("例句"):t("词库例句")}</h4>{coreExamples.map((e,i)=><div className="example" key={i}><div lang="ja">{e.ja}</div>{language==='en'?<small>{e.en}</small>:e.en&&<details className="reading-disclosure"><summary>{t("英文译文")}</summary><small>{e.en}</small></details>}<p className="source">{e.source_type==='tat'&&/^\d+$/.test(e.source_id)?<a href={'https://tatoeba.org/en/sentences/show/'+e.source_id} target="_blank" rel="noreferrer">Tatoeba #{e.source_id}</a>:e.source_type+' '+e.source_id}</p></div>)}</section>}
   </article>;
  })}
- {presentation.emptyIds.length>0&&<details data-empty-senses><summary>{presentation.emptyIds.length} 个义项在当前语言中暂无可读内容</summary><p>原始义项编号：{presentation.emptyIds.join('、')}。这些记录保留在词库中；切换语言可能显示其他已有释义。</p></details>}
+ {presentation.emptyIds.length>0&&<details data-empty-senses><summary>{presentation.emptyIds.length} {t("个义项在当前语言中暂无可读内容")}</summary><p>{t("原始义项编号：")}{presentation.emptyIds.join('、')}{t("。这些记录保留在词库中；切换语言可能显示其他已有释义。")}</p></details>}
  {(language==='ja'||(language==='zh'&&!!entry.japaneseLearningNotes?.length))&&<JapaneseAttribution entry={entry}/>}
- {language!=='en'&&unassigned.length>0&&<article className="sense" data-unassigned-references><div className="tags"><span className="tag">未对应义项的参考译文</span></div>{unassigned.map(r=><p className="zh" data-chinese-reference key={r.sourceSense}>{r.glosses.join('；')} <small>Tomoshi · {referenceReason[r.status]}，{r.reviewStatus==='ai_revised_unreviewed'?'AI复核修订，未人工审校':'待审校'}</small></p>)}</article>}
- {entry.notes?.length?<><h3>使用区别与搭配</h3>{entry.notes.map(n=><details key={n.id}><summary>{noteNames[n.source_table]??n.source_table} · {n.source_key}</summary>{noteText(n.data).map((line,i)=><p key={i}>{line}</p>)}<small>Tomoshi 源资料 · 未独立审校</small></details>)}</>:null}
- {entry.frequencies&&<><h3>语料频率候选（本地）</h3>{Object.entries(entry.frequencies).map(([u,rows])=><details key={u}><summary>{u} · {rows.length} 个候选</summary>{rows.slice(0,30).map((r,i)=><p key={i}>{r.lemma}（{r.reading}） · {r.pos} · 频次 {r.frequency.toLocaleString()} · PMW {r.pmw.toFixed(2)}</p>)}</details>)}</>}
- {entry.examEvidence?.length?<><h3>考试证据（本地）</h3>{entry.examEvidence.map((e,i)=><p className="evidence" key={i}>{e.session} · {e.role} · {e.evidence_class} · {e.review_status}{e.candidates>1?' · 歧义候选':''}</p>)}</>:null}</>}</section>
+ {language!=='en'&&unassigned.length>0&&<article className="sense" data-unassigned-references><div className="tags"><span className="tag">{t("未对应义项的参考译文")}</span></div>{unassigned.map(r=><p className="zh" data-chinese-reference key={r.sourceSense}>{r.glosses.join('；')} <small>Tomoshi · {t(referenceReason[r.status])}，{r.reviewStatus==='ai_revised_unreviewed'?t("AI复核修订，未人工审校"):t("待审校")}</small></p>)}</article>}
+ {entry.notes?.length?<><h3>{t("使用区别与搭配")}</h3>{entry.notes.map(n=><details key={n.id}><summary>{t(noteNames[n.source_table]??n.source_table)} · {n.source_key}</summary>{noteText(n.data).map((line,i)=><p key={i}>{line}</p>)}<small>{t("Tomoshi 源资料 · 未独立审校")}</small></details>)}</>:null}
+ {entry.frequencies&&<><h3>{t("语料频率候选（本地）")}</h3>{Object.entries(entry.frequencies).map(([u,rows])=><details key={u}><summary>{u} · {rows.length} {t("个候选")}</summary>{rows.slice(0,30).map((r,i)=><p key={i}>{r.lemma}（{r.reading}） · {r.pos} {t("· 频次")} {r.frequency.toLocaleString()} · PMW {r.pmw.toFixed(2)}</p>)}</details>)}</>}
+ {entry.examEvidence?.length?<><h3>{t("考试证据（本地）")}</h3>{entry.examEvidence.map((e,i)=><p className="evidence" key={i}>{e.session} · {e.role} · {e.evidence_class} · {e.review_status}{e.candidates>1?t(" · 歧义候选"):''}</p>)}</>:null}</>}</section>
  </>;
 }

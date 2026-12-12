@@ -21,7 +21,7 @@ scope.onmessage=async({data})=>{
   // even when differently keyed messages arrive during async seed validation.
   if(boundBase!==undefined&&boundBase!==canonical)throw new Error('Worker catalog base changed');
   boundBase=canonical;setPublicDataBase(canonical);
-  const value=r.kind==='search'?await search(r.meta,r.q,r.reading,r.level,r.pos)
+  const value=r.kind==='search'?await search(r.meta,r.q,r.reading,r.level,r.pos,undefined,r.hints)
    :r.kind==='detail'?await detail(r.meta,r.id,undefined,r.view):await browse(r.meta,r.group,r.level,r.page,r.pos);
   scope.postMessage({id,value});
  }catch(e){scope.postMessage({id,error:e instanceof Error?e.message:String(e)})}

@@ -104,3 +104,28 @@ export async function readVerifiedShard<T>(base:string,m:Manifest,path:string,mi
  const rows=parse(raw);require(Array.isArray(rows),'词库分片格式无效');
  return rows as T;
 }
+
+/** Snapshot-pinned offline export. Never enumerate URLs from the server or
+ * follow arbitrary paths from an inventory. Validate every byte before storage. */
+export async function offlinePlan(base:string,m:Manifest){
+ const {raw,value}=await verifiedInventory(base,m);
+ const files=Object.keys(value.files).map(path=>{
+  require(path==='manifest.json'||(path.startsWith(m.version+'/')&&/^[a-zA-Z0-9_-]+(?:\/[a-zA-Z0-9_-]+)+\.json$/.test(path)),'Invalid offline path');
+  const p=proof(value,path)!;
+  return {path,...p};
+ });
+ const total=files.reduce((n,p)=>n+p.bytes,raw.length);
+ require(files.length<=4096&&files.some(p=>p.path==='manifest.json')&&total<=752*1024*1024,'Invalid offline catalog');
+ return {files,total,inventory:raw.slice()};
+}
+export async function offlineBytes(url:string,expected:Proof,signal:AbortSignal,existing?:Response){
+ if(existing){
+  const raw=new Uint8Array(await existing.arrayBuffer());
+  if(raw.length===expected.bytes&&await sha(raw)===expected.sha256)return;
+ }
+ const response=await fetch(url,{signal:AbortSignal.any([signal,AbortSignal.timeout(45000)]),cache:'no-store',redirect:'error'});
+ require(response.ok&&Number(response.headers.get('content-length')||0)<=expected.bytes,'Offline download failed');
+ const raw=new Uint8Array(await response.arrayBuffer());
+ await checked(raw,expected);
+ return raw;
+}

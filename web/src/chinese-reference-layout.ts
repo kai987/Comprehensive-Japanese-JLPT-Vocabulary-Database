@@ -31,10 +31,10 @@ function eligibleCandidate(entry:Entry,sense:Sense,reference:ChineseReference){
  return true;
 }
 
-export function chineseCandidateLabel(reference:ChineseReference){
+export function chineseCandidateLabel(reference:ChineseReference,t:(label:string)=>string=label=>label){
  const method=reference.candidate?.method;
  const reason=method==='restricted_exact'?'限定用法待审校':method==='notes_equal'?'用法说明一致，待审校':method==='metadata_review'?'英文释义一致，词性／用法标记待审校':method==='spelling_review'?'英文拼写形式对应，待审校':'候选义项，待审校';
- return 'Tomoshi 参考译文 · '+(reference.reviewStatus==='ai_revised_unreviewed'?'AI复核修订，':'')+reason;
+ return t('Tomoshi 参考译文')+' · '+(reference.reviewStatus==='ai_revised_unreviewed'?t('AI复核修订，'):'')+t(reason);
 }
 
 /** Placement only. Never invent a sense assignment for an unconfirmed reference. */

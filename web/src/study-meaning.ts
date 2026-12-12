@@ -14,7 +14,7 @@ function applies(sense:Sense,pair:Pair){
 }
 
 /** Answers belong to the card's verified spelling/reading, not every reading in an entry. */
-export function studyMeaning(entry:Entry|undefined,pair:Pair|undefined,language:DefinitionLanguage='zh'):string{
+export function studyMeaning(entry:Entry|undefined,pair:Pair|undefined,language:DefinitionLanguage='zh',t:(label:string)=>string=label=>label):string{
  if(!entry||!pair)return '';
  const exact=entry.pairs?.filter(p=>p.form===pair.form&&p.reading===pair.reading)??[];
  const possible=exact.length?exact:entry.pairs?.filter(p=>norm(p.form)===norm(pair.form)&&norm(p.reading)===norm(pair.reading))??[];
@@ -27,21 +27,21 @@ export function studyMeaning(entry:Entry|undefined,pair:Pair|undefined,language:
  const native=senses.flatMap(s=>s.glosses.filter(g=>g.lang==='zho').map(g=>g.text)).filter(t=>t.trim());
  const aligned=(entry.translations??[]).filter(t=>ids.has(t.master_sense)).flatMap(t=>t.glosses.map(g=>g.text)).filter(t=>t.trim());
  const primary=[...new Set([...native,...aligned])].join('；');
- const supplements=[...visibleSupplements(entry).values()].filter(s=>ids.has(s.sense)).map(s=>'义项 '+s.sense+'：'+s.glosses.join('；')+'（'+supplementLabel(s)+'）');
+ const supplements=[...visibleSupplements(entry).values()].filter(s=>ids.has(s.sense)).map(s=>t('义项')+' '+s.sense+'：'+s.glosses.join('；')+'（'+supplementLabel(s,t)+'）');
  const chinese=[primary,...supplements].filter(Boolean).join('\n');
  if(language==='ja'){
   const nativeJapanese=senses.flatMap(s=>s.glosses.filter(g=>g.lang==='jpn').map(g=>g.text)).filter(t=>t.trim());
   const japanese=(entry.japaneseDefinitions??[]).filter(d=>(d.status==='supplement'||d.status==='reviewed')&&d.sense!==undefined&&ids.has(d.sense)&&possible.every(p=>d.pairs.some(q=>q.form===p.form&&q.reading===p.reading)))
-   .map(d=>'义项 '+d.sense+'：'+d.text+'（'+japaneseReviewLabel(d)+'）');
-  if(nativeJapanese.length||japanese.length)return [...nativeJapanese,...japanese,...(chinese?['中文：'+chinese]:[])].join('\n');
+   .map(d=>t('义项')+' '+d.sense+'：'+d.text+'（'+japaneseReviewLabel(d,t)+'）');
+  if(nativeJapanese.length||japanese.length)return [...nativeJapanese,...japanese,...(chinese?[t('中文：')+chinese]:[])].join('\n');
  }
  if(chinese)return chinese;
  const grouped=groupChineseReferences(entry);
  const candidates=[...grouped.bySense].filter(([id])=>ids.has(id)).flatMap(([,refs])=>refs.flatMap(r=>r.glosses)).filter(t=>t.trim());
- if(candidates.length)return '参考释义（候选义项，待审校）：'+candidates.join('；');
+ if(candidates.length)return t('参考释义（候选义项，待审校）：')+candidates.join('；');
  // Unassigned references cannot prove which reading they cover. Keep their
  // label only when no entry sense was excluded for this card's pair.
  const references=senses.length===entry.senses.length?grouped.unassigned.filter(r=>!r.candidate).flatMap(r=>r.glosses).filter(t=>t.trim()):[];
- if(references.length)return '参考释义（未匹配义项）：'+references.join('；');
+ if(references.length)return t('参考释义（未匹配义项）：')+references.join('；');
  return (english.length?english:senses.flatMap(s=>s.glosses.filter(g=>g.lang==='jpn').map(g=>g.text)).filter(t=>t.trim())).join('；');
 }

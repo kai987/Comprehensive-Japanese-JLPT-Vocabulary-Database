@@ -1,0 +1,54 @@
+// Vite supplies revision and shell. Never intercept local API, third-party
+// requests or private handoff parameters. All cache names include the app scope.
+const scope=self.registration.scope;
+const prefix='jlpt:'+scope+':';
+const shellCache=prefix+'shell:'+revision;
+const assets=new Set(shell.map(path=>new URL(path,scope).href));
+const pointer=scope+'offline-version';
+const index=scope+'index.html';
+self.addEventListener('install',event=>{
+ event.waitUntil((async()=>{
+  const cache=await caches.open(shellCache);
+  await cache.addAll([...assets].map(url=>new Request(url,{cache:'reload'})));
+  await self.skipWaiting();
+ })());
+});
+self.addEventListener('activate',event=>{
+ event.waitUntil((async()=>{
+  for(const key of await caches.keys()){
+   if(key.startsWith(prefix+'shell:')&&key!==shellCache)await caches.delete(key);
+  }
+  await self.clients.claim();
+ })());
+});
+async function saved(url){
+ const active=await caches.match(pointer,{cacheName:prefix+'settings'});
+ if(!active)return;
+ const {version,hash}=await active.json();
+ if(!/^[a-f0-9]{20}$/.test(version)||!/^[a-f0-9]{64}$/.test(hash))return;
+ const path=url.slice(scope.length);
+ if(path!=='data/manifest.json'&&path!=='data/catalog-integrity.json'&&!path.startsWith('data/'+version+'/'))return;
+ return caches.match(url,{cacheName:prefix+'catalog:'+hash});
+}
+async function serve(request,lookup){
+ if(!self.navigator.onLine){
+  const cached=await lookup();
+  if(cached)return cached;
+ }
+ try{return await fetch(request)}
+ catch(error){
+  const cached=await lookup();
+  if(cached)return cached;
+  throw error;
+ }
+}
+self.addEventListener('fetch',event=>{
+ const request=event.request,url=new URL(request.url);
+ if(request.method!=='GET'||!url.href.startsWith(scope))return;
+ const navigation=request.mode==='navigate'&&(url.origin+url.pathname===scope||url.origin+url.pathname===index);
+ if(navigation||assets.has(url.href)){
+  event.respondWith(serve(request,()=>caches.match(navigation?index:url.href,{cacheName:shellCache})));
+ }else if(url.href.startsWith(scope+'data/')&&!url.search&&url.pathname.endsWith('.json')){
+  event.respondWith(serve(request,()=>saved(url.href)));
+ }
+});

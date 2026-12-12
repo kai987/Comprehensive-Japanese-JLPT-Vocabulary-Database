@@ -79,8 +79,8 @@ export async function attachJapanese(entry:Entry,result:Awaited<ReturnType<typeo
 export function japaneseForSense(entry:Entry,sense:number){
  return (entry.japaneseDefinitions??[]).filter(d=>d.sense===sense&&(d.status==='supplement'||d.status==='reviewed'));
 }
-export function japaneseReviewLabel(d:JapaneseDefinition){
- if(d.reviewStatus==='reviewed')return '人工审校 · '+d.reviewer+' · '+d.reviewDate;
- if(d.status==='supplement')return d.method==='ai_assisted'?'AI 辅助整理 · 未人工审校':'原创补充 · 未人工审校';
- return d.status==='candidate'?'义项候选 · 待审校':'来源参考 · 尚未对应义项';
+export function japaneseReviewLabel(d:JapaneseDefinition,t:(label:string)=>string=label=>label){
+ if(d.reviewStatus==='reviewed')return t('人工审校')+' · '+d.reviewer+' · '+d.reviewDate;
+ if(d.status==='supplement')return t(d.method==='ai_assisted'?'AI 辅助整理 · 未人工审校':'原创补充 · 未人工审校');
+ return t(d.status==='candidate'?'义项候选 · 待审校':'来源参考 · 尚未对应义项');
 }

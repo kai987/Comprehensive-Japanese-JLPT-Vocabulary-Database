@@ -62,6 +62,15 @@ class CatalogTests(unittest.TestCase):
         catalog.paths = {'chinese':sidecar, 'examples':self.root/'nonexistent.sqlite'}
         self.assertEqual(catalog.detail(1,study=True), {**full,'translations':expected})
 
+    def test_nearby_candidates_retain_pair_and_filters(self):
+        c=Catalog(self.master)
+        self.assertEqual(c.nearby('甲丙',pos='other'),[['甲乙',2,'甲乙','こうおつ','こうおつ','']])
+        self.assertEqual(c.nearby('甲丙',reading='コウ'),[['甲',1,'甲','こう','こう','']])
+        self.assertEqual(c.nearby('甲丙',level='N1'),[])
+        self.assertEqual(c.nearby('甲'),[])
+        self.assertEqual(c.nearby('甲'*65),[])
+        with self.assertRaises(ValueError):c.nearby('甲丙',pos='unknown')
+
     def test_immutable_local_indices_reuse_and_thread_safety(self):
         pr=self.root/'priority.sqlite'
         with closing(sqlite3.connect(pr)) as db:
