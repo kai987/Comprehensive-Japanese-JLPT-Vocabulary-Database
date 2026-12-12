@@ -32,6 +32,21 @@ const exportFile=async()=>{
 try{
  await page.goto(pathToFileURL(resolve(html)).href);
  await fits();
+ if(await at('#stage').count()&&await at('#stage').isVisible()){
+  await at('#stage').selectOption('priority');
+  assert.equal(await at('#list button').count(),13);
+  await at('#query').fill('1177800');
+  assert.match(await at('.assessment').innerText(),/Pending.*First pass[\s\S]+目が遠い[\s\S]+Automated assessment/);
+  await at('#query').fill('');
+  await selectTab('Pitch gaps');
+  assert.equal(await at('#list button').count(),7);
+  await at('#query').fill('1194480');
+  assert.match(await at('.assessment').innerText(),/Seven spelling rows/);
+  assert.equal(await at('#accents').inputValue(),'');
+  await at('#query').fill('');
+  await at('#stage').selectOption('');
+  await selectTab('Example gaps');
+ }
  await at('#level').selectOption('N1');
  await at('#query').fill('コゴラス');
  assert.match(await at('#info').innerText(),/1239000 · Sense 2/i);

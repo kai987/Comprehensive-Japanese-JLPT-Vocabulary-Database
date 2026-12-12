@@ -11,7 +11,7 @@ from pathlib import Path
 import re
 from urllib.parse import urlsplit
 
-from . import example_coverage as coverage, japanese_layer as ja, pitch_accent as pitch
+from . import example_coverage as coverage, japanese_layer as ja, pitch_accent as pitch, quality_evidence
 from .japanese_learning import FILENAME
 from .public_catalog import read_json
 
@@ -82,7 +82,9 @@ def pitch_gap(entry, levels, index):
 
 def collect(rows, pitch_ids, index, questions):
     items = []
-    fields = ('entries', 'readable', 'examples', 'missingExamples', 'pitch', 'missingPitch', 'notes')
+    fields = ('entries', 'readable', 'examples', 'missingExamples', 'pitch', 'missingPitch', 'notes',
+              'coreOnly', 'boundOnly', 'both', 'unreviewedSupplementSenses', 'reviewedDefinitionSenses',
+              'pitchNoPair', 'pitchScope')
     counts = {key: Counter(dict.fromkeys(fields, 0)) for key in ('all', *coverage.LEVELS)}
     for entry, definitions, notes, supplements, references in rows:
         levels = sorted({r['level'] for r in entry.get('levels', [])} & pitch.LEVELS)
@@ -91,10 +93,21 @@ def collect(rows, pitch_ids, index, questions):
         state = coverage.sense_state(entry, definitions, notes, supplements, references, language='ja')
         missing = state['missing']
         covered = entry['id'] in pitch_ids
+        gap = None if covered else pitch_gap(entry, levels, index)
+        core = {r['sense'] for r in entry.get('examples', []) if r['ja'].strip()}
+        bound_rows = [d for d in definitions if d['status'] in ('supplement', 'reviewed')
+                      and any(e.strip() for e in d['examples'])]
+        unreviewed = {d['sense'] for d in bound_rows if d['reviewStatus'] == 'unreviewed'}
+        reviewed = {d['sense'] for d in bound_rows if d['reviewStatus'] == 'reviewed'}
+        bound = unreviewed | reviewed
         for group in ['all', *levels]:
             counts[group].update(entries=1, readable=len(state['readable']),
                                  examples=len(state['readable'])-len(missing), missingExamples=len(missing),
-                                 pitch=int(covered), missingPitch=int(not covered), notes=len(notes))
+                                 pitch=int(covered), missingPitch=int(not covered), notes=len(notes),
+                                 coreOnly=len(core - bound), boundOnly=len(bound - core), both=len(core & bound),
+                                 unreviewedSupplementSenses=len(unreviewed), reviewedDefinitionSenses=len(reviewed),
+                                 pitchNoPair=int(bool(gap) and gap['reason'] == 'noPair'),
+                                 pitchScope=int(bool(gap) and gap['reason'] == 'scope'))
         senses = {s['id']: s for s in entry['senses']}
         for sid in sorted(missing):
             sense = senses[sid]
@@ -102,8 +115,8 @@ def collect(rows, pitch_ids, index, questions):
             question = questions.get((entry['id'], sid, details['targetHash']))
             items.append(item(entry, levels, 'example', pair_list(ja.sense_pairs(entry, sense)),
                               **details, question=question))
-        if not covered:
-            items.append(pitch_gap(entry, levels, index))
+        if gap:
+            items.append(gap)
         parents = {d['key']: d for d in definitions if d.get('status') == 'supplement'}
         for note in notes:
             parent = parents[note['definitionKey']]
@@ -227,8 +240,12 @@ def main():
     parser.add_argument('catalog', type=Path, help='Sealed public catalog root')
     parser.add_argument('--frozen-lock', type=Path)
     parser.add_argument('--check', type=Path, help='Revalidate a private decision export')
+    parser.add_argument('--audit', type=Path, help='Check a complete catalog-specific pending case register')
+    parser.add_argument('--publication', type=Path, help='Preflight separately attested proposals from --check')
     parser.add_argument('--html', type=Path, help='New standalone workspace outside this checkout')
     args = parser.parse_args()
+    if args.publication and not args.check:
+        parser.error('--publication requires --check')
     try:
         if args.html:
             target = args.html.resolve()
@@ -237,8 +254,15 @@ def main():
                        'choose a new HTML path outside the checkout and catalog')
         workspace = build(args.catalog, args.frozen_lock)
         report = {**workspace['identity'], **workspace['summary']}
+        if args.audit:
+            register = strict_json(args.audit)
+            report['triage'] = quality_evidence.audit(workspace, register)
+            workspace['triage'] = {row['key']: row for row in register['cases']}
         if args.check:
-            report['localReview'] = check(workspace, strict_json(args.check))
+            decisions = strict_json(args.check)
+            report['localReview'] = check(workspace, decisions)
+            if args.publication:
+                report['preflight'] = quality_evidence.publication(workspace, decisions, strict_json(args.publication))
         if args.html:
             text = render(workspace)
             with target.open('x', encoding='utf-8') as out:

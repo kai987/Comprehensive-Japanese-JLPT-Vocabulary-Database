@@ -55,7 +55,7 @@ export function RelatedWords({meta,entry,sense,open}:Props){
      onClick={()=>{if(other===row)return;setComparison(undefined);selectOther(row)}}>{t('对比')} · <span lang="ja">{row.form}</span></button>)}
    </div>}
    {other&&(comparison===null||!left?<p role="alert">{t('无法核对词典数据，请重试。')}</p>:
-    comparison?<Comparison left={left} right={comparison} shared={gloss} close={()=>selectOther(undefined)}/>:
+    comparison?<Comparison meta={meta} left={left} right={comparison} shared={gloss} close={()=>selectOther(undefined)}/>:
     <p role="status">{t('正在加载词条…')}</p>)}
   </>}
  </details>;
