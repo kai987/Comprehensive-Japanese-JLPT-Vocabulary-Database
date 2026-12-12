@@ -6,7 +6,7 @@ import {groupChineseReferences} from './chinese-reference-layout.ts';
 import {japaneseReviewLabel} from './japanese-definitions.ts';
 import type {DefinitionLanguage} from './japanese-definitions.ts';
 
-function applies(sense:Sense,pair:Pair){
+export function applies(sense:Sense,pair:Pair){
  if(sense.restrictions.some(r=>r.type!=='stagk'&&r.type!=='stagr'))return false;
  const forms=sense.restrictions.filter(r=>r.type==='stagk').map(r=>r.value);
  const readings=sense.restrictions.filter(r=>r.type==='stagr').map(r=>r.value);

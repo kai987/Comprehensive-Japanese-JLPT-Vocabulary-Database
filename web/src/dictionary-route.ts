@@ -2,8 +2,11 @@ import {KANA_ROWS,POS_OPTIONS} from './catalog.ts';
 import {readDictionaryRoute} from './handoff.mjs';
 import type {ReviewTarget} from './handoff.mjs';
 
+export type LearnRoute={kind:'learn';level?:string;lesson?:number};
+export type ReviewRoute={kind:'review';panel?:'practice'|'progress';level?:string};
 export type DictionaryRoute=
- | {kind:'default'|'invalid'|'review'|'ranked'}
+ | {kind:'default'|'invalid'|'ranked'}
+ | LearnRoute|ReviewRoute
  | {kind:'entry';id:number}
  | {kind:'add';target:ReviewTarget}
  | {kind:'search';word:string;reading:string;level:string;pos:string;meaning?:true|'en'}
@@ -16,6 +19,16 @@ const word=(text:string)=>text.length<=100&&!!text.trim();
 /** Preserve the existing private handoff parser and add bookmarkable filters. */
 export function readNavigation(input:URL|string):DictionaryRoute{
  const url=input instanceof URL?input:new URL(input),params=url.searchParams;
+ if(url.hash.startsWith('#learn')||url.hash.startsWith('#review/')){
+  if(url.search)return {kind:'invalid'};
+  if(url.hash==='#learn')return {kind:'learn'};
+  if(url.hash==='#review/progress')return {kind:'review',panel:'progress'};
+  const lesson=/^#learn\/(N[1-5])(?:\/([1-9]\d{0,3}))?$/.exec(url.hash);
+  if(lesson)return {kind:'learn',level:lesson[1],...(lesson[2]?{lesson:Number(lesson[2])}:{})};
+  const practice=/^#review\/practice\/(N[1-5])$/.exec(url.hash);
+  if(practice)return {kind:'review',panel:'practice',level:practice[1]};
+  return {kind:'invalid'};
+ }
  if(url.hash==='#review'||url.hash.startsWith('#review-add')||params.has('entry')||params.get('mode')==='review'){
   if(params.getAll('entry').length>1)return {kind:'invalid'};
   const route=readDictionaryRoute(url);
@@ -46,7 +59,8 @@ export function navigationUrl(current:URL|string,route:DictionaryRoute){
  const url=new URL(current);url.search='';url.hash='';
  const p=url.searchParams;
  if(route.kind==='entry')p.set('entry',String(route.id));
- else if(route.kind==='review')url.hash='review';
+ else if(route.kind==='learn')url.hash='learn'+(route.level?'/'+route.level:'')+(route.lesson?'/'+route.lesson:'');
+ else if(route.kind==='review')url.hash=route.panel==='practice'?'review/practice/'+route.level:route.panel==='progress'?'review/progress':'review';
  else if(route.kind==='ranked')p.set('view','ranked');
  else if(route.kind==='search'){
   if(route.word)p.set('q',route.word);if(route.reading)p.set('reading',route.reading);if(route.meaning)p.set('meaning',route.meaning==='en'?'en':'zh');

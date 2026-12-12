@@ -220,11 +220,22 @@ export function createStudySession(readRecords:()=>Promise<unknown[]>=()=>tx('re
  }
  return {read,update};
 }
-export async function saveNew(c:StudyCard){
- record(c);
- const added=await tx('readwrite',async s=>{if(await req(s.get(c.key)))return false;await req(s.add(c));return true});
+/** Only insert missing cards. Existing schedules and bindings stay untouched. */
+export async function saveNewCards(cards:readonly StudyCard[]){
+ const checked=cards.map(record);
+ const added=await tx('readwrite',async s=>{
+  let count=0;
+  for(const card of checked){
+   if(await req(s.get(card.key)))continue;
+   await req(s.add(card));count++;
+  }
+  return count;
+ });
  if(added)announceStudyWrite();
  return added;
+}
+export async function saveNew(c:StudyCard){
+ return (await saveNewCards([c]))===1;
 }
 export async function updateCard(expected:StudyCard,next:StudyCard){
  record(next);if(next.key!==expected.key)throw new Error('不能覆盖其他词条');

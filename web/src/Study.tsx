@@ -8,6 +8,7 @@ import {Rating} from 'ts-fsrs';
 import type {Grade} from 'ts-fsrs';
 import {detail} from './catalog-client.ts';
 import type {Entry,Manifest} from './catalog.ts';
+import type {ReviewRoute} from './dictionary-route.ts';
 import {studyMeaning} from './study-meaning.ts';
 import {loadCards,createStudySession,dueCount,nextDueCard,preview,appendReview,bindingStatus,rebind,signature,importCards} from './review.ts';
 import type {StudyCard,StudySnapshot} from './review.ts';
@@ -28,10 +29,10 @@ const CardList=memo(function CardList({cards}:{cards:StudySnapshot['cards']}){
  </details>;
 });
 
-export function StudyPanel({meta}:{meta:Manifest}){
+export function StudyPanel({meta,destination}:{meta:Manifest;destination?:ReviewRoute}){
  const {t,lang}=useUi();
  const [language,setLanguage]=useState(definitionLanguage);
- const [panel,setPanel]=useState<'review'|'practice'|'progress'>('review');
+ const [panel,setPanel]=useState<'review'|'practice'|'progress'>(destination?.panel??'review');
  const [initialWeak,setInitialWeak]=useState(false);
  const [session]=useState(createStudySession),[snapshot,setSnapshot]=useState<StudySnapshot>({cards:[],schedule:[]});
  const [active,setActive]=useState<Active>(),[reveal,setReveal]=useState(false),[busy,setBusy]=useState(false),[message,setMessage]=useState(''),[now,setNow]=useState(Date.now());
@@ -125,7 +126,7 @@ export function StudyPanel({meta}:{meta:Manifest}){
  </nav>
  <div hidden={panel==='practice'}><DailyGoal count={stats.today.cards}/></div>
  {panel==='progress'?<StudyProgress stats={stats} onPractice={()=>{setInitialWeak(true);setPanel('practice')}}/>:
- panel==='practice'?<Practice weak={stats.weak} initialWeak={initialWeak} meta={meta} language={language}
+ panel==='practice'?<Practice weak={stats.weak} initialWeak={initialWeak} initialLevel={destination?.level} meta={meta} language={language}
   onSaved={()=>void refresh().catch(e=>setMessage(String(e)))}/>:<>
  <div className="metrics"><div><small>{t("卡片总数")}</small><strong>{cards.length}</strong></div><div><small>{t("已到期")}</small><strong>{due}</strong></div><div><small>{t("复习次数")}</small><strong>{stats.attempts}</strong></div></div>
  <div className="definition-toolbar" aria-label={t("复习释义语言")}><span>{t("释义语言")}</span><div className="language-buttons">{([['ja',t("日文优先")],['zh',t("中文")],['en',t("英文")]] as const).map(([value,label])=><button type="button" key={value} aria-pressed={language===value} onClick={()=>{setLanguage(value);rememberDefinitionLanguage(value)}}>{label}</button>)}</div></div>
