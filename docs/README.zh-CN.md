@@ -4,7 +4,7 @@
 
 [日本語（主 README）](../README.md) | [English](README.en.md) | 简体中文
 
-[![Version](https://img.shields.io/badge/release-V1.16.0-blue)](../web/package.json)
+[![Version](https://img.shields.io/badge/development-V1.17.0-blue)](../web/package.json)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-blue)](../requirements.txt)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](../LICENSE)
 [![CI](https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/workflows/ci.yml/badge.svg)](https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/workflows/ci.yml)
@@ -26,6 +26,10 @@
 | 学习与复习 | IndexedDB 学习记录、FSRS-6 间隔复习、备份、合并与版本迁移 |
 | 数据联动 | 固定版本的共享 SDK、经验证的公开 JSON 分片、本地 API |
 | 数据质量验证 | 来源追踪与 SHA-256 完整性检查、独立审计、缓存恢复及真实数据浏览器回归测试 |
+
+## 开发进展
+
+**[V1.17.0](v1.17.0.md)** 修订了 30 条中文译文，在搜索联想和结果中标明 AI 修订、未经人工审校的译文。新增「つなぐ」金融义的日中对照例句。编辑者可按 UniDic 是否存在表记和读音一致的记录筛选音调缺口。
 
 ## 数据发布情况
 

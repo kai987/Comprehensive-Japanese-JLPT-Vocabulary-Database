@@ -54,13 +54,16 @@ class BuildComparisonTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'existing Chinese change'):
             comparison.comparison_pair(old, new)
 
-    def search_pair(self):
+    def search_pair(self, revisions=False):
         old, new = self.pair()
         new['public_manifest'].update(chineseSearch=1,chineseSearchTermBuckets=128,
                                       chineseSearchEntryBuckets=256)
         names = ([f'new/zh-search/terms/{i}.json' for i in range(128)] +
                  [f'new/zh-search/entries/{i}.json' for i in range(256)] +
                  ['new/pos-ids/noun.json', 'new/learning/0.json'])
+        if revisions:
+            new['public_manifest']['chineseSearchRevisions'] = 1
+            names.append('new/zh-search/revisions.json')
         for name in names:
             new['public_files'][name] = {'bytes': 2, 'sha256': hashlib.sha256(b'[]').hexdigest()}
         files = sorted(names + new['paging_verification']['files'])
@@ -79,6 +82,18 @@ class BuildComparisonTests(unittest.TestCase):
         self.assertEqual(left, right)
         self.assertEqual(new, original)
         self.assertIn('384 Chinese search shards', scope)
+
+    def test_revision_extension_needs_both_capability_and_proof(self):
+        old, new = self.search_pair(revisions=True)
+        left, right, _ = comparison.comparison_pair(old, new)
+        self.assertEqual(left, right)
+        del new['public_manifest']['chineseSearchRevisions']
+        with self.assertRaisesRegex(ValueError, 'proof is incomplete'):
+            comparison.comparison_pair(old, new)
+        old, new = self.search_pair()
+        new['public_manifest']['chineseSearchRevisions'] = 1
+        with self.assertRaisesRegex(ValueError, 'proof is incomplete'):
+            comparison.comparison_pair(old, new)
 
     def test_search_proof_cannot_mask_incomplete_stale_or_unrelated_files(self):
         for case in ('missing proof','missing shard','wrong digest','wrong bytes',

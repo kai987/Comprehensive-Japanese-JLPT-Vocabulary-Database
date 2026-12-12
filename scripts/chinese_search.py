@@ -26,6 +26,7 @@ FIELDS = {'chineseSearch': SCHEMA, 'chineseSearchTermBuckets': TERMS,
 FILES = frozenset([f'zh-search/terms/{i}.json' for i in range(TERMS)] +
                   [f'zh-search/entries/{i}.json' for i in range(ENTRIES)])
 MAX_BYTES = 32 * 1024 * 1024
+REVISION_FILE = 'zh-search/revisions.json'
 # 0: JMdict Chinese; 1: aligned source; 2: supplemental translation;
 # 3: sense-bound learning explanation; 4: unconfirmed entry-level reference.
 
@@ -49,7 +50,7 @@ def normalized(text):
     return unicodedata.normalize('NFKC', text).strip()
 
 
-def sidecars(root):
+def sidecars(root, revisions):
     """Read only already-published Chinese and learning layers."""
     extra = defaultdict(list)
     for name, kind in (('chinese-supplements.json', 2),
@@ -65,6 +66,9 @@ def sidecars(root):
                 extra[row['id']].append((row['sense'], kind, [row['explanationZh']],
                                          {(p['form'], p['reading']) for p in row['pairs']}))
             else:
+                for ref in row['references']:
+                    if ref.get('reviewStatus') == 'ai_revised_unreviewed':
+                        revisions.update((row['id'], 0, normalized(g)) for g in ref['glosses'])
                 extra[row['id']].append((0, kind,
                     [g for ref in row['references'] for g in ref['glosses']], None))
     return extra
@@ -119,7 +123,10 @@ def write_index(root):
     (destination / 'entries').mkdir()
     meta = JsonShards(destination / 'entries', ENTRIES)
     terms = JsonShards(destination / 'terms', TERMS)
-    extra = sidecars(root)
+    # Keep v1 posting triples and ranking unchanged. The same entry may have
+    # several unaligned references, only some of which have been revised.
+    revisions = set()
+    extra = sidecars(root, revisions)
     # Disk-backed grouping bounds memory even for the complete dictionary.
     with tempfile.TemporaryDirectory(prefix='zh-search-', dir=root.parent) as tmp:
         with closing(sqlite3.connect(str(Path(tmp) / 'terms.sqlite'))) as db:
@@ -127,6 +134,10 @@ def write_index(root):
             for path in sorted((root / 'entries').glob('*.json')):
                 batch = []
                 for entry in read(path):
+                    for tr in entry.get('translations', []):
+                        if tr.get('review_status') == 'ai_revised_unreviewed':
+                            revisions.update((entry['id'], tr['master_sense'], normalized(g['text']))
+                                             for g in tr['glosses'])
                     row, postings = projection(entry, extra.get(entry['id'], []))
                     if row is not None:
                         meta.add(entry['id'] % ENTRIES, row)
@@ -144,10 +155,20 @@ def write_index(root):
             path.write_text('[]', encoding='utf-8')
         if path.stat().st_size > MAX_BYTES:
             raise ValueError('Chinese search shard exceeds browser size budget')
+    if revisions:
+        data = json.dumps(sorted(revisions), ensure_ascii=False, separators=(',', ':')).encode('utf-8')
+        if len(data) > MAX_BYTES:
+            raise ValueError('Chinese revision index exceeds browser size budget')
+        (root / REVISION_FILE).write_bytes(data)
+        return {**FIELDS, 'chineseSearchRevisions': 1}
     return dict(FIELDS)
 
 
 def validate_capability(manifest):
+    if 'chineseSearchRevisions' in manifest:
+        if (type(manifest['chineseSearchRevisions']) is not int or manifest['chineseSearchRevisions'] != 1
+                or 'chineseSearch' not in manifest):
+            raise ValueError('invalid Chinese revision capability')
     if FIELDS.keys() & manifest.keys():
         if any(type(manifest.get(k)) is not int or manifest[k] != v for k, v in FIELDS.items()):
             raise ValueError('invalid Chinese search capability')

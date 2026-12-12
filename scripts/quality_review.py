@@ -65,8 +65,15 @@ def pitch_gap(entry, levels, index):
     evidence = []
     for pair in pairs:
         records = index.get((pair['form'], pitch.kana(pair['reading'])), [])
+        if not records:
+            continue
+        allowed = [s['id'] for s in entry['senses'] if any(g['text'].strip() for g in s['glosses'])
+                   and (pair['form'], pair['reading']) in ja.sense_pairs(entry, s)]
         for row in records:
-            evidence.append({**pair, 'pos': row['pos'], 'line': row['evidence']['line'],
+            evidence.append({**pair, 'pos': row['pos'], 'lemma': row['lemma'],
+                             'conjugationType': row['conjugationType'], 'pronunciation': row['pronunciation'],
+                             'accentTypes': row['accentTypes'], 'permittedSenses': allowed,
+                             'line': row['evidence']['line'],
                              'rowSha256': row['evidence']['rowSha256']})
     senses = [context(entry, s) for s in entry['senses'] if any(g['text'].strip() for g in s['glosses'])]
     return item(entry, levels, 'pitch', pairs, senses=senses, sourceRows=evidence,

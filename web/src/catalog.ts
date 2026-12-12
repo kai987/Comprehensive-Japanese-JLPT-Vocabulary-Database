@@ -18,6 +18,7 @@ export type SearchMode='auto'|'zh'|'en';
 export type SearchOptions={hints?:boolean;meaning?:boolean|'zh'|'en';preview?:boolean;relatedTo?:number};
 export type Manifest={
  chineseSearch?:1;
+ chineseSearchRevisions?:1;
  chineseSearchTermBuckets?:number;
  chineseSearchEntryBuckets?:number;
  englishSearch?:1;
@@ -27,7 +28,7 @@ export type Manifest={
  learningIndex?:1;
  learningCounts?:[number,number][];
  pitchAccent?:1;pitchAccentEntryCount?:number;pitchAccentPatternCount?:number;pitchAccentTargetCount?:number;mode:'local'|'public';kanaIndex?:boolean;kanaCounts?:Record<string,number>;posIndex?:boolean;posCounts?:Record<string,number>;browseIndex?:1;browseBlockSize?:number;chineseIndex?:1;chineseBucketCount?:number;japaneseIndex?:1;japaneseBucketCount?:number;japaneseEntryCount?:number;japaneseDefinitionCount?:number;japaneseCandidateCount?:number;japaneseSupplementCount?:number;japaneseReviewedCount?:number;japaneseLearning?:1;japaneseLearningEntryCount?:number;japaneseLearningNoteCount?:number;snapshot:string;created:string;version?:string;integrityHash?:string;entries:number;levelCount?:number;chineseCount?:number;chineseReferenceCount?:number;chineseReferenceOnlyCount?:number;chineseCandidateCount?:number;chineseSupplementCount?:number;chineseSupplementEntryCount?:number;exampleCount?:number;sources:string[];credits:Record<string,string>;license:string;modifications?:string};
-export type Hit={id:number;form:string;reading:string;tier?:string;score?:number;suggestion?:'base'|'spelling';matchedMeaning?:string;meaningSource?:number;meaningSense?:number;matchedQuery?:string;meaningLanguage?:'en'|'zh';level?:string};
+export type Hit={id:number;form:string;reading:string;tier?:string;score?:number;suggestion?:'base'|'spelling';matchedMeaning?:string;meaningSource?:number;meaningSense?:number;meaningRevised?:boolean;matchedQuery?:string;meaningLanguage?:'en'|'zh';level?:string};
 export type IndexRow=[string,number,string,string,string,string];
 export type Sense={id:number;glosses:{lang:string;text:string;kind:string|null}[];pos:string[];restrictions:{type:string;value:string}[];notes:string[]};
 export type ChineseRestriction={type:'stagk'|'stagr';value:string};

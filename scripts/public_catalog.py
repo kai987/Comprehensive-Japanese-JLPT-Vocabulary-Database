@@ -132,9 +132,10 @@ def file_inventory(root,m,*,workers=1):
     japanese_files={f'{version}/{name}' for name in JAPANESE_FILES} if m.get('japaneseIndex')==1 else set()
     learning_files={f'{version}/{LEARNING_FILE}'} if m.get('japaneseLearning')==1 else set()
     pitch_files={f'{version}/{name}' for name in PITCH_FILES} if m.get('pitchAccent')==1 else set()
-    try:from .chinese_search import FILES as SEARCH_FILES,validate_capability as validate_search
-    except ImportError:from chinese_search import FILES as SEARCH_FILES,validate_capability as validate_search
+    try:from .chinese_search import FILES as SEARCH_FILES,REVISION_FILE,validate_capability as validate_search
+    except ImportError:from chinese_search import FILES as SEARCH_FILES,REVISION_FILE,validate_capability as validate_search
     search_files={f'{version}/{name}' for name in SEARCH_FILES} if validate_search(m) else set()
+    if 'chineseSearchRevisions' in m:search_files.add(f'{version}/{REVISION_FILE}')
     if english_search.validate_capability(m):
         dirs.update(version+'/'+name for name in ('en-search','en-search/terms','en-search/pairs'))
         search_files.update(f'{version}/{name}' for name in english_search.FILES)

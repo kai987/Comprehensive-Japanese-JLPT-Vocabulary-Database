@@ -68424,6 +68424,45 @@
   },
   {
     "id": 1251900,
+    "sense": 5,
+    "definitionKey": "jmdict_ja_supplement:1251900:5",
+    "definitionHash": "1ee7420c3ec069969a05f2e7d769a4372a974f475ccde7709698596ffaf697d1",
+    "targetHash": "e301e75732abdbe34847f08a3abf105855061d517230fa705c8a9c6aa73b23f4",
+    "pairs": [
+      {
+        "form": "つなぐ",
+        "reading": "つなぐ"
+      },
+      {
+        "form": "繋ぐ",
+        "reading": "つなぐ"
+      },
+      {
+        "form": "繫ぐ",
+        "reading": "つなぐ"
+      }
+    ],
+    "explanationZh": "在交易语境中指套期保值，即通过方向相反的交易来降低价格波动带来的风险。",
+    "usageZh": "多用假名书写。先物でつなぐ中的「で」表示用来对冲的手段。",
+    "collocations": [
+      {
+        "ja": "先物でつなぐ",
+        "zh": "用期货对冲"
+      }
+    ],
+    "distinctionZh": "这里指对冲价格风险，区别于连接物体或在围棋中把棋子连起来。",
+    "exampleTranslations": [
+      {
+        "ja": "講師は、現物を持ったまま先物でつなぐ取引を図で説明した。",
+        "zh": "讲师用图示说明了在持有现货的同时用期货对冲的交易。"
+      }
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed",
+    "contentHash": "4f0236aa02cbc66cf0c2ac163fdb0f7e58551bde6f46ee5f7381cfcc365366b0"
+  },
+  {
+    "id": 1251900,
     "sense": 6,
     "definitionKey": "jmdict_ja_supplement:1251900:6",
     "definitionHash": "689ff09dbeebb7b898c68b9021357d44e3170ba3a50e472663d3bf56be2188f6",

@@ -16,6 +16,22 @@ const terms=createAsyncLru<Term[]>(2,{maxWeight:160000,weight:rows=>rows.reduce(
 const metadata=createAsyncLru<Map<number,Meta>>(24,{maxWeight:30000,weight:rows=>rows.size});
 const positive=(v:unknown):v is number=>Number.isSafeInteger(v)&&Number(v)>0;
 const natural=(v:unknown):v is number=>Number.isSafeInteger(v)&&Number(v)>=0;
+const revisions=createAsyncLru<Set<string>>(2);
+const revisionKey=(id:number,sense:number,text:string)=>id+'/'+sense+'/'+text;
+function loadRevisions(read:Read,key:(p:string)=>string){
+ const path='zh-search/revisions.json';
+ return revisions.get(key(path),async()=>{
+  const rows=await read<[number,number,string][]>(path),result=new Set<string>();
+  if(!Array.isArray(rows)||!rows.length)throw Error('中文修订索引无效');
+  for(const row of rows){
+   if(!Array.isArray(row)||row.length!==3||!positive(row[0])||!natural(row[1])||
+      typeof row[2]!=='string'||!row[2]||row[2]!==normalized(row[2]))throw Error('中文修订记录无效');
+   result.add(revisionKey(row[0],row[1],row[2]));
+  }
+  if(result.size!==rows.length)throw Error('中文修订记录重复');
+  return result;
+ });
+}
 function parseTerms(rows:Term[],bucket:number){
  if(!Array.isArray(rows))throw Error('中文释义索引格式无效');
  for(const row of rows){
@@ -64,10 +80,10 @@ export async function searchChinese(m:Manifest,query:string,reading:string,level
  // An unavailable optional converter must not break literal Chinese search.
  const queries=await chineseQueries(q).catch(()=>[q]);
  const buckets=[...new Set(queries.map(v=>[...v].find(han)!.codePointAt(0)!%TERM_BUCKETS))];
- const [shards,ranks]=await Promise.all([Promise.all(buckets.map(bucket=>{
+ const [shards,ranks,revised]=await Promise.all([Promise.all(buckets.map(bucket=>{
   const path='zh-search/terms/'+bucket+'.json';
   return terms.get(key(path),async()=>parseTerms(await read<Term[]>(path),bucket));
- })),m.englishSearch===1?loadRanks(read,key):undefined]);
+ })),m.englishSearch===1?loadRanks(read,key):undefined,m.chineseSearchRevisions===1?loadRevisions(read,key):undefined]);
  signal?.throwIfAborted();
  const candidates:{text:string;rank:number;posting:Posting;match:string}[]=[];
  const visited=new Set<string>();
@@ -105,7 +121,8 @@ export async function searchChinese(m:Manifest,query:string,reading:string,level
    if(!scope)throw Error('中文检索索引缺少义项范围');
    const pair=scope[2].map(i=>row[2][i]).find(p=>!readKey||kana(p[1])===readKey);
    if(!pair)continue;
-   seen.add(id);result.push({id,form:pair[0],reading:pair[1],matchedMeaning:text,meaningSource:source,meaningSense:sense,meaningLanguage:'zh',matchedQuery:match,level:row[1]});
+   const meaningRevised=(source===1||source===4)&&revised?.has(revisionKey(id,sense,text));
+   seen.add(id);result.push({id,form:pair[0],reading:pair[1],matchedMeaning:text,meaningSource:source,meaningSense:sense,meaningRevised,meaningLanguage:'zh',matchedQuery:match,level:row[1]});
    if(result.length===limit)break;
   }
  }

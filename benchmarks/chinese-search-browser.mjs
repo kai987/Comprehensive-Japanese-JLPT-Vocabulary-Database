@@ -53,6 +53,31 @@ try{
  await matched.click();
  await page.locator('.entryhead h2').waitFor();
  assert.equal(new URL(page.url()).searchParams.get('entry'),'1597125');
+ if(manifest.chineseSearchRevisions===1){
+  await page.goto(base);
+  await page.locator('.searchbox form button:enabled').waitFor();
+  await page.getByRole('button',{name:'中文释义',exact:true}).click();
+  await page.locator('.query-field input').fill('门诊患者');
+  const revised=page.locator('[role=option]').filter({hasText:'外来'}).locator('[data-matched-meaning] small').first();
+  await revised.waitFor();
+  assert.match(await revised.innerText(),/AI复核修订，未人工审校/);
+  assert.ok(await revised.evaluate(el=>el.scrollWidth<=el.clientWidth+1&&el.getBoundingClientRect().right<=el.parentElement.getBoundingClientRect().right+1));
+  for(const [query,word,source] of [['门诊患者','外来',/义项 2 · 源译文/],['临时剧棚','小屋',/未对齐参考译文/]]){
+   await page.goto(new URL('?meaning=zh&q='+encodeURIComponent(query),base).href);
+   const row=page.locator('.hit').filter({hasText:word}).locator('[data-matched-meaning]').first();
+   await row.waitFor();
+   const label=await row.innerText();
+   assert.match(label,source);
+   assert.match(label,/AI复核修订，未人工审校/);
+   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+  }
+  await page.goto(new URL('?entry=1251900',base).href);
+  const sense=page.locator('[data-sense-id="5"]');
+  await sense.getByText(/先物でつなぐ取引/).first().waitFor();
+  assert.doesNotMatch(await page.locator('[data-sense-id="6"]').innerText(),/先物でつなぐ/);
+  await page.locator('.language-buttons button').nth(1).click();
+  await sense.getByText(/持有现货的同时用期货对冲/).first().waitFor();
+ }
  assert.deepEqual(errors,[]);
  mkdirSync(out,{recursive:true});
  writeFileSync(resolve(out,'chinese-search-browser.json'),JSON.stringify({passed:true,query:'增添庄重',id:1400800,reverseQuery:'即使',reverseId:1597125,elapsedMs:elapsed,version:manifest.version})+'\n');

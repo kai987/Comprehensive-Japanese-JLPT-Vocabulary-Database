@@ -173,7 +173,9 @@ details.offline-panel summary{font-size:12px;padding:4px 6px}
 .hit-body{min-width:0;flex:1;overflow-wrap:anywhere}
 .typeahead .hit-body strong{font-size:16px}
 .typeahead .hit-body small{margin-left:10px;color:var(--muted)}
-.typeahead .matched-meaning{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:13px}
+.typeahead .matched-meaning{display:block;font-size:13px}
+.typeahead .matched-meaning>span{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.typeahead .matched-meaning small{display:block;margin:2px 0 0;font-size:11px;white-space:normal;line-height:1.45}
 .matched-meaning mark{background:#ffecaf;color:#483000;font-weight:650;border-radius:3px}
 .related-words{margin:8px 0 0;padding:0;font-size:14px;min-width:0;border:0;background:none;overflow-wrap:anywhere}
 .related-words summary{color:var(--accent);font-weight:600;cursor:pointer}
