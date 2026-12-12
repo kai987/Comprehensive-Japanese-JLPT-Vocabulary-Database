@@ -68,6 +68,13 @@ try{
  await at('#state').selectOption('');
  await page.setViewportSize({width:390,height:844});
  await selectTab('Pitch gaps');
+ await at('#pitchFilter').selectOption('scope');
+ assert.match(await at('.issue').innerText(),/unverified[\s\S]*UniDic line \d+[\s\S]*Source accent \d/);
+ assert.equal(await at('#accents').inputValue(),'');
+ assert.equal(await at('#pronunciation').inputValue(),'');
+ await fits();
+ await at('#pitchFilter').selectOption('noPair');
+ assert.match(await at('.issue').innerText(),/No matching pair/);
  await at('#action').selectOption('propose');
  await at('#pair').selectOption({index:1});
  await at('#reviewer').fill('fixture');
@@ -81,6 +88,7 @@ try{
  page.once('dialog',dialog=>dialog.accept());
  await at('[type=reset]').click();
  await selectTab('Learning notes');
+ assert.ok(await at('#pitchFilter').isHidden());
  assert.match(await at('#info').innerText(),/AI-assisted, unreviewed/);
  await at('#next').click();
  assert.match(await at('#range').innerText(),/^26/);

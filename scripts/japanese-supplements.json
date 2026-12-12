@@ -51690,6 +51690,17 @@
   },
   {
     "id": 1251900,
+    "sense": 5,
+    "targetHash": "e301e75732abdbe34847f08a3abf105855061d517230fa705c8a9c6aa73b23f4",
+    "text": "相場の変動による損失を抑えるため、現物の売買などに対して、先物市場などで反対の取引をする。",
+    "examples": [
+      "講師は、現物を持ったまま先物でつなぐ取引を図で説明した。"
+    ],
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1251900,
     "sense": 6,
     "targetHash": "b47545c8e423ad055ffee9a559e6d67b53154c7422558f5dbb36d59a20520441",
     "text": "囲碁で、自分の石が切り離されないようにつなげる。",

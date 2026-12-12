@@ -313,10 +313,13 @@ def comparison_pair(reference,candidate):
         for language,code,search_fields,groups in languages:
             search_prefix=version+'/'+code+'-search/'
             actual_search={p for p in raw_files if p.startswith(search_prefix)}
+            if code=='zh' and 'chineseSearchRevisions' in manifest:
+                search_fields['chineseSearchRevisions']=1
             if not (search_fields.keys() & manifest.keys() or actual_search):
                 continue
             expected={search_prefix+f'{kind}/{i}.json' for kind,count in groups.items() for i in range(count)}
             if code=='en':expected.add(search_prefix+'rank.json')
+            if 'chineseSearchRevisions' in search_fields:expected.add(search_prefix+'revisions.json')
             actual_paging={p for p in raw_files if p.startswith(tuple(version+'/'+name+'/' for name in
                 ('browse','chinese','pos-ids','learning','zh-search','en-search')))}
             names=paging_proof.get('files',[])
@@ -377,7 +380,7 @@ def comparison_pair(reference,candidate):
     correction_extension='chinese_corrections' in candidate or 'chinese_corrections' in reference
     matching_extension='chinese_matching' in candidate or 'chinese_matching' in reference
     search_extension=any(
-        any(k in record['public_manifest'] for k in ('chineseSearch','chineseSearchTermBuckets','chineseSearchEntryBuckets'))
+        any(k in record['public_manifest'] for k in ('chineseSearch','chineseSearchTermBuckets','chineseSearchEntryBuckets','chineseSearchRevisions'))
         or any(p.startswith(record['public_manifest']['version']+'/zh-search/') for p in record['public_files'])
         for record in (reference,candidate))
     english_extension=any(

@@ -1,0 +1,782 @@
+{
+  "schema": 1,
+  "baseline": "v1.16.0",
+  "proposalsCommit": "c69b33511ee7a83af3fbf151c57b476800e66d5b",
+  "proposalsSha256": "1476f418ed89c773ac8d4e99d9ac7a1dc3f7528c6b11828572f0d796154a1140",
+  "baselineSha256": "4ae8284917e31f0a1ce529b87e3ecd3519245e54be381d2c41f2a4279264a59e",
+  "sourceSha256": "86d95f8f0760ce6cc8505c467c6b5613010a3ba8a0ea4c9e9427eb521f0e29bc",
+  "method": "ai_assisted",
+  "reviewStatus": "unreviewed",
+  "counts": {
+    "proposals": 208,
+    "identical": 170,
+    "add": 26,
+    "amend": 4,
+    "retain": 8
+  },
+  "decisions": [
+    {
+      "id": 1011840,
+      "sourceSense": 2,
+      "masterSense": 3,
+      "sourceHash": "22e304442dbdd874834392844ce46a266a4189841f75cef105368000d8127a28",
+      "action": "add",
+      "before": [
+        "到处；零散地"
+      ],
+      "proposed": [
+        "零零星星地；零散地"
+      ],
+      "after": [
+        "零零星星地；零散地"
+      ],
+      "reason": "说明点状分布的稀疏性，避免把散见各处误解为遍布。",
+      "evidence": [
+        "https://kotobank.jp/jeword/%E3%81%BC%E3%81%A4%E3%81%BC%E3%81%A4"
+      ]
+    },
+    {
+      "id": 1035550,
+      "sourceSense": 0,
+      "masterSense": 1,
+      "sourceHash": "2c8d0e5f36059dc8f1174489e9a986e9f8d16b5f1dd98e48c901d518bcbcad6a",
+      "action": "add",
+      "before": [
+        "方向；定向；入学（入职）指导"
+      ],
+      "proposed": [
+        "入学（入职）指导；情况介绍；确定方向或方针"
+      ],
+      "after": [
+        "入学、入职等的适应指导；情况介绍；确定方向或方针"
+      ],
+      "reason": "借词用于说明新环境或明确方针，单列“方向”容易误作空间朝向。",
+      "evidence": [
+        "https://kotobank.jp/word/%E3%81%8A%E3%82%8A%E3%81%88%E3%82%93%E3%81%A6%E3%83%BC%E3%81%97%E3%82%88%E3%82%93-3146670"
+      ]
+    },
+    {
+      "id": 1064050,
+      "sourceSense": 0,
+      "masterSense": 1,
+      "sourceHash": "46aaa3af35c73a7429f24b2c6d71aaac66a0bc83e16a29f2229324780ac3f41c",
+      "action": "add",
+      "before": [
+        "牛仔裤；工装裤"
+      ],
+      "proposed": [
+        "牛仔裤（粗斜纹棉布制）"
+      ],
+      "after": [
+        "牛仔裤（牛仔布制的裤子）"
+      ],
+      "reason": "该俗称指牛仔裤，不能泛指各种工装裤。",
+      "evidence": [
+        "https://kotobank.jp/word/%E3%81%98%E3%83%BC%E3%81%B1%E3%82%93-3181597"
+      ]
+    },
+    {
+      "id": 1103110,
+      "sourceSense": 0,
+      "masterSense": 1,
+      "sourceHash": "ee425dad1f619635723e2abcb304be8556252d6d3f798acbfff7b01b1406fb22",
+      "action": "add",
+      "before": [
+        "轮胎爆裂；扁胎；爆胎"
+      ],
+      "proposed": [
+        "轮胎扎破；轮胎漏气；瘪胎；爆胎"
+      ],
+      "after": [
+        "轮胎被扎破；轮胎漏气；瘪胎；爆胎"
+      ],
+      "reason": "补回 puncture 与漏气的常见用法，区分扎破、瘪胎和爆裂。",
+      "evidence": [
+        "https://kotobank.jp/word/%E3%81%B1%E3%82%93%E3%81%8F-3165074"
+      ]
+    },
+    {
+      "id": 1167650,
+      "sourceSense": 2,
+      "masterSense": 3,
+      "sourceHash": "be26b9be974bb30a69a5b4e7810904d65430c4a43578cb9816e13c9f768b2de9",
+      "action": "add",
+      "before": [
+        "未击中；偏离（目标、球等）"
+      ],
+      "proposed": [
+        "未击中（目标）；漏接（球）"
+      ],
+      "after": [
+        "未击中（目标）；漏接（球）"
+      ],
+      "reason": "按宾语区分偏离目标和没有接住球。",
+      "evidence": [
+        "https://kotobank.jp/word/%E9%80%B8%E3%82%89%E3%81%99-555432"
+      ]
+    },
+    {
+      "id": 1182940,
+      "sourceSense": 1,
+      "masterSense": 2,
+      "sourceHash": "0df2a188115fa4b3c3e47429430043dd080485870e9a82c29e78b3c3457b5508",
+      "action": "add",
+      "before": [
+        "时髦的；别致的；机智的；有品味的"
+      ],
+      "proposed": [
+        "时髦的；别致的；机智的；有品味的；别有风味的（食物等）"
+      ],
+      "after": [
+        "时髦的；别致的；机智的；有品味的；别有风味的（食物等）"
+      ],
+      "reason": "有品味与有滋味不同，补出形容食物时的含义。",
+      "evidence": [
+        "https://kotobank.jp/jazhword/%E4%B9%99"
+      ]
+    },
+    {
+      "id": 1195250,
+      "sourceSense": 0,
+      "masterSense": 1,
+      "sourceHash": "e37f52b43601d92287034b95f7e6295ffbb7c32df2a993754b5bd17c10add280",
+      "action": "add",
+      "before": [
+        "货物；行李；货运；商品"
+      ],
+      "proposed": [
+        "货物；行李；运载的物品"
+      ],
+      "after": [
+        "货物；行李；运载的物品"
+      ],
+      "reason": "这里指所载之物，排除运输业务义。",
+      "evidence": [
+        "https://kotobank.jp/word/%E8%8D%B7-456291"
+      ]
+    },
+    {
+      "id": 1199900,
+      "sourceSense": 2,
+      "masterSense": 3,
+      "sourceHash": "f7c3c09119ca3dfa2ef578f6b1c46339c7c7d8da82cf52e0e99698d2a0b6352c",
+      "action": "add",
+      "before": [
+        "落空；破裂；失败；中止；破坏（气氛、形象等）"
+      ],
+      "proposed": [
+        "落空；破裂；失败；中止；（气氛、形象等）被破坏"
+      ],
+      "after": [
+        "（计划等）落空；（关系等）破裂；（谈判等）失败、中止；（气氛、形象等）被破坏"
+      ],
+      "reason": "自动词描述事物自身的变化，避免把气氛或形象当作被主动破坏的宾语。",
+      "evidence": [
+        "https://kotobank.jp/word/%E5%A3%8A%E3%82%8C%E3%82%8B-505755"
+      ]
+    },
+    {
+      "id": 1203410,
+      "sourceSense": 0,
+      "masterSense": 1,
+      "sourceHash": "624a1ebe83634828308ec74fc99b4896b482c3fb6aebf83e197c74a6ceda1e14",
+      "action": "add",
+      "before": [
+        "外币；外汇；外国汇兑"
+      ],
+      "proposed": [
+        "外币；外汇"
+      ],
+      "after": [
+        "外币；外汇"
+      ],
+      "reason": "区分外币、外汇与汇兑业务。",
+      "evidence": [
+        "https://kotobank.jp/word/%E5%A4%96%E8%B2%A8-456833"
+      ]
+    },
+    {
+      "id": 1204240,
+      "sourceSense": 1,
+      "masterSense": 2,
+      "sourceHash": "d9300b097b512109e5819b1aa6c5c81107c868b8033b4042cd9c5f10524838cb",
+      "action": "add",
+      "before": [
+        "门诊；门诊护理；门诊部"
+      ],
+      "proposed": [
+        "门诊患者；门诊诊疗；门诊部"
+      ],
+      "after": [
+        "门诊患者；门诊诊疗；门诊部"
+      ],
+      "reason": "补出患者本人，并将门诊护理扩展到诊疗服务。",
+      "evidence": [
+        "https://kotobank.jp/word/%E5%A4%96%E6%9D%A5-458645",
+        "https://kotobank.jp/word/%E5%A4%96%E6%9D%A5%E6%82%A3%E8%80%85-458646"
+      ]
+    },
+    {
+      "id": 1207560,
+      "sourceSense": 0,
+      "masterSense": 1,
+      "sourceHash": "d508a1b90c65a6c56454ae675522ece71a98696ffb6c9d2a1cc3523eb3149139",
+      "action": "add",
+      "before": [
+        "下颌；下巴"
+      ],
+      "proposed": [
+        "颌（包括上颌、下颌）；下巴"
+      ],
+      "after": [
+        "颌（包括上颌和下颌）；下巴"
+      ],
+      "reason": "区分上下颌的统称与特指下巴的用法。",
+      "evidence": [
+        "https://kotobank.jp/word/%E9%A1%8E-24913"
+      ]
+    },
+    {
+      "id": 1225920,
+      "sourceSense": 1,
+      "masterSense": 2,
+      "sourceHash": "a05980e76639c7a233454780d569199a41d525338aa340de487ded103c8fa75d",
+      "action": "add",
+      "before": [
+        "姻亲；婚姻关系"
+      ],
+      "proposed": [
+        "姻亲的；由婚姻形成的亲属关系"
+      ],
+      "after": [
+        "姻亲；因婚姻而形成的亲属关系"
+      ],
+      "reason": "说明婚姻产生的亲属联系，避免与夫妻间的婚姻关系混同。",
+      "evidence": [
+        "https://kotobank.jp/word/%E7%BE%A9%E7%90%86-53569"
+      ]
+    },
+    {
+      "id": 1232920,
+      "sourceSense": 0,
+      "masterSense": 1,
+      "sourceHash": "7fac0263bd381147f33f3fb0533c8b50060ce32050a729aa08c96b11f74787db",
+      "action": "add",
+      "before": [
+        "距离；射程；间隔"
+      ],
+      "proposed": [
+        "距离；间隔"
+      ],
+      "after": [
+        "距离；间隔；相隔的远近"
+      ],
+      "reason": "这里表示一般的空间或时间间隔，不把 range 限于射程。",
+      "evidence": [
+        "https://kotobank.jp/word/%E8%B7%9D%E9%9B%A2-480002"
+      ]
+    },
+    {
+      "id": 1235190,
+      "sourceSense": 0,
+      "masterSense": 1,
+      "sourceHash": "ba63827d41314cec100c05de53454b771391ab9aab36faee96044c25ed4a3b25",
+      "action": "add",
+      "before": [
+        "共鸣；谐振"
+      ],
+      "proposed": [
+        "共振（物理、化学）；共鸣；谐振"
+      ],
+      "after": [
+        "共振（物理、化学）；共鸣；谐振"
+      ],
+      "reason": "按物理和化学领域标记补出共振，与下一义项的情感共鸣区分。",
+      "evidence": [
+        "https://www.dxhx.pku.edu.cn/CN/abstract/article/1000-8438/30418"
+      ]
+    },
+    {
+      "id": 1239040,
+      "sourceSense": 0,
+      "masterSense": 1,
+      "sourceHash": "b157dbfd2e018235e3d88357a64b3bc2fa9b1e2bd47b27db9f3b76e17da66565",
+      "action": "amend",
+      "before": [
+        "凝结；凝固；硬化；凝块"
+      ],
+      "proposed": [
+        "凝结；凝固；硬化；凝结成块"
+      ],
+      "after": [
+        "凝结；凝固；硬化；凝结成块"
+      ],
+      "reason": "原有去重修订仍含名词“凝块”，改成表达状态变化的自动词短语。",
+      "evidence": [
+        "https://kotobank.jp/word/凝り固まる-505180"
+      ]
+    },
+    {
+      "id": 1244180,
+      "sourceSense": 0,
+      "masterSense": 1,
+      "sourceHash": "9467f9cff47a1d3e51306fadb5f60d13750ae2f0662733f0e19f2ec7526cc5c9",
+      "action": "add",
+      "before": [
+        "停顿；标点符号"
+      ],
+      "proposed": [
+        "停顿；句读；断句（话语或文章的分隔）"
+      ],
+      "after": [
+        "停顿；句读；断句（话语或文章的分隔）"
+      ],
+      "reason": "这里指语义、发音上的停顿或分界，不能只理解成书面符号。",
+      "evidence": [
+        "https://kotobank.jp/word/%E5%8F%A5%E5%88%87%E3%82%8A-482862"
+      ]
+    },
+    {
+      "id": 1245370,
+      "sourceSense": 2,
+      "masterSense": 3,
+      "sourceHash": "cb701a94b4d94230de4356e52dc90b86700d549bb7bcdae79f78377d7c2fef0e",
+      "action": "add",
+      "before": [
+        "了无生气的；毫无生机的"
+      ],
+      "proposed": [
+        "无生命的；已死去的"
+      ],
+      "after": [
+        "无生命的；已死去的"
+      ],
+      "reason": "补出生命终结的用法，避免只理解为没有精神。",
+      "evidence": [
+        "https://kotobank.jp/word/%E7%A9%BA%E3%81%97%E3%81%84-642074"
+      ]
+    },
+    {
+      "id": 1263630,
+      "sourceSense": 0,
+      "masterSense": 1,
+      "sourceHash": "9bd11769a9a21860328784d6fa710e8727838848de5e06b96f5e2e5eab135c84",
+      "action": "retain",
+      "before": [
+        "现行；正在实行的"
+      ],
+      "proposed": [
+        "现行；目前施行（如制度、法规等）"
+      ],
+      "after": [
+        "现行；正在实行的"
+      ],
+      "reason": "原有“现行；正在实行的”已覆盖适用范围，避免限定为制度或法规。",
+      "evidence": [
+        "https://kotobank.jp/word/%E7%8F%BE%E8%A1%8C-60376"
+      ]
+    },
+    {
+      "id": 1289060,
+      "sourceSense": 0,
+      "masterSense": 1,
+      "sourceHash": "77f317231e1c2bc2afb5a69b5466bd3b6562ecb6587efd9ae507426e39e08e35",
+      "action": "retain",
+      "before": [
+        "今年夏天；今夏（可指今年尚未来临或已过去的夏天）"
+      ],
+      "proposed": [
+        "今年夏天；今夏"
+      ],
+      "after": [
+        "今年夏天；今夏（可指今年尚未来临或已过去的夏天）"
+      ],
+      "reason": "保留今年夏天的相对时态说明，避免把 next 或 last 误学为跨年。",
+      "evidence": [
+        "https://kotobank.jp/word/%E4%BB%8A%E5%A4%8F-505830"
+      ]
+    },
+    {
+      "id": 1338240,
+      "sourceSense": 14,
+      "masterSense": 15,
+      "sourceHash": "943eb1387a9705e0f7de1d9ddfb944160badff88b77026acc859a5881bdd0b11",
+      "action": "add",
+      "before": [
+        "获得；得到；收到；被授予；被提供"
+      ],
+      "proposed": [
+        "获得；得到；收到；被授予；被提供；（文件等）被提交；（款项）被支付"
+      ],
+      "after": [
+        "获得；得到；收到；被授予；被提供；（文件等）被提交；（款项）被支付"
+      ],
+      "reason": "第15义还包括文件提交和款项支付，原译只覆盖给予、获得和提供。",
+      "evidence": [
+        "https://www2.ninjal.ac.jp/verbhandbook/headwords/%E5%87%BA%E3%82%8B.html"
+      ]
+    },
+    {
+      "id": 1374550,
+      "sourceSense": 2,
+      "masterSense": 3,
+      "sourceHash": "090905530c0caf2debb70482df2082345078296f051510d4beb63b0c5bab8da7",
+      "action": "add",
+      "before": [
+        "数量庞大的；极其广大的"
+      ],
+      "proposed": [
+        "程度惊人的；数量庞大的"
+      ],
+      "after": [
+        "程度惊人的；数量庞大的"
+      ],
+      "reason": "兼顾一般程度与数量，避免将程度限定为空间广大。",
+      "evidence": [
+        "https://kotobank.jp/word/%E5%87%84%E3%81%84-541501"
+      ]
+    },
+    {
+      "id": 1429060,
+      "sourceSense": 0,
+      "masterSense": 1,
+      "sourceHash": "d20ebafb2482a2c123ecfc26ee4e6eef72b613b07169a59d26db86845ffbebdf",
+      "action": "retain",
+      "before": [
+        "调查；检查；查阅；核查；研究；询问；搜索"
+      ],
+      "proposed": [
+        "查阅；核查；感知；研究；询问；搜索"
+      ],
+      "after": [
+        "调查；检查；查阅；核查；研究；询问；搜索"
+      ],
+      "reason": "保留调查、检查和查阅的区分，不恢复已排除的“感知”义。",
+      "evidence": [
+        "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+      ]
+    },
+    {
+      "id": 1444610,
+      "sourceSense": 1,
+      "masterSense": 2,
+      "sourceHash": "404a63e5356f62d5a60f944553fd5ebe764f733765dd1c859bc6d05411b9d347",
+      "action": "add",
+      "before": [
+        "架设；搭建；跨越"
+      ],
+      "proposed": [
+        "架设；搭建；横架（桥、梁等）"
+      ],
+      "after": [
+        "架设；搭建；横架（桥、梁等）"
+      ],
+      "reason": "保留使物体连接两端的他动用法，区别于主体自行跨越。",
+      "evidence": [
+        "https://kotobank.jp/word/%E6%B8%A1%E3%81%99-665244"
+      ]
+    },
+    {
+      "id": 1508750,
+      "sourceSense": 1,
+      "masterSense": 2,
+      "sourceHash": "9c6623aa8684e4728412871ef7285a1569c9f49d441b6d9198c39b634b58528e",
+      "action": "add",
+      "before": [
+        "主食；生活必需品"
+      ],
+      "proposed": [
+        "（比喻）重要的基础产品；不可缺少的东西"
+      ],
+      "after": [
+        "（比喻）重要的基础产品；不可缺少的东西"
+      ],
+      "reason": "保留产业基础产品等比喻用法，区别于第一义的食用米。",
+      "evidence": [
+        "https://kotobank.jp/word/%E7%94%A3%E6%A5%AD%E3%81%AE%E7%B1%B3-667546"
+      ]
+    },
+    {
+      "id": 1569170,
+      "sourceSense": 0,
+      "masterSense": 1,
+      "sourceHash": "e3dabbbcee8978ecb1eb6b0ed5e0a50820305fc13df14b0e74d7d12ccb45cd5d",
+      "action": "retain",
+      "before": [
+        "（皮肤、黏膜等）发炎；糜烂；溃烂"
+      ],
+      "proposed": [
+        "溃烂；发炎；眼睛模糊"
+      ],
+      "after": [
+        "（皮肤、黏膜等）发炎；糜烂；溃烂"
+      ],
+      "reason": "保留皮肤、黏膜等组织发炎的限定，避免把眼部症状泛化为视力模糊。",
+      "evidence": [
+        "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+      ]
+    },
+    {
+      "id": 1595010,
+      "sourceSense": 0,
+      "masterSense": 1,
+      "sourceHash": "7c57c1c000cf9fc38c90b420d0a44b0eccf5457c5dcf82a7af4768cbe85f40ef",
+      "action": "amend",
+      "before": [
+        "承认；同意；服从；顺从；承诺"
+      ],
+      "proposed": [
+        "接受；承认；同意；服从；顺从"
+      ],
+      "after": [
+        "接受；承认；同意；服从；顺从"
+      ],
+      "reason": "强调认可并接受或服从，删去易被理解为许诺的“承诺”。",
+      "evidence": [
+        "https://kotobank.jp/word/承服-533149"
+      ]
+    },
+    {
+      "id": 1955970,
+      "sourceSense": 0,
+      "masterSense": 1,
+      "sourceHash": "da578932bd0c9da62cc2c5dab4376c5ecaa68bae4e97fd2aa04721a37782a56f",
+      "action": "amend",
+      "before": [
+        "感觉；感受；情感；印象"
+      ],
+      "proposed": [
+        "感觉；感受；情感；赞叹；印象"
+      ],
+      "after": [
+        "感觉；感受；情感；赞叹；印象"
+      ],
+      "reason": "补出源义项中的 admiration，保留原有的感觉和印象义。",
+      "evidence": [
+        "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+      ]
+    },
+    {
+      "id": 2374320,
+      "sourceSense": 0,
+      "masterSense": 1,
+      "sourceHash": "493f83e64127cf69971e7dbe807e094e0b4ca4f130d99dc7f32bab994458e86b",
+      "action": "add",
+      "before": [
+        "地面波；地表波"
+      ],
+      "proposed": [
+        "地面波；地面广播信号（区别于卫星信号）"
+      ],
+      "after": [
+        "地面波；地表波；地面广播信号（区别于卫星信号）"
+      ],
+      "reason": "保留传播术语并补出与卫星广播相对的地面广播用法。",
+      "evidence": [
+        "https://www.apab.or.jp/chideji/"
+      ]
+    },
+    {
+      "id": 2419980,
+      "sourceSense": 0,
+      "masterSense": 1,
+      "sourceHash": "badd603eafe2b8670049124f6535404dd4ca1ae838cfcd5d88d0e3320b06deca",
+      "action": "add",
+      "before": [
+        "残留物中也有福气；废物利用；一人之弃，他人之宝"
+      ],
+      "proposed": [
+        "剩下的东西中也可能有意外的好东西；别人挑剩的未必不好"
+      ],
+      "after": [
+        "别人挑剩的东西里也可能有意外的好东西"
+      ],
+      "reason": "谚语强调剩下的东西可能反而好，删除废物利用等不相干的解释。",
+      "evidence": [
+        "https://kotobank.jp/word/%E6%AE%8B%E3%82%8A%E7%89%A9%E3%81%AB%E7%A6%8F%E3%81%8C%E3%81%82%E3%82%8B-596792"
+      ]
+    },
+    {
+      "id": 2640910,
+      "sourceSense": 0,
+      "masterSense": 1,
+      "sourceHash": "8f45f48e7066ce5e4e2e63e05d2d86f045af1f9648e4cb5c271d900f65e2a8fa",
+      "action": "add",
+      "before": [
+        "呸"
+      ],
+      "proposed": [
+        "略略略（吐舌头嘲弄人时的声音）"
+      ],
+      "after": [
+        "略略略（吐舌头嘲弄人时的声音）"
+      ],
+      "reason": "依据源义项的动作说明，区分吐舌头嘲弄和啐吐。",
+      "evidence": [
+        "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+      ]
+    },
+    {
+      "id": 2827354,
+      "sourceSense": 0,
+      "masterSense": 1,
+      "sourceHash": "6bc2bb36fda010a5c2e5bfe4dfd51a6c7ec0c8e661d20451dc0a7840c874d61a",
+      "action": "add",
+      "before": [
+        "温情地看待；以宽容的态度观察；给予改过的机会"
+      ],
+      "proposed": [
+        "以温暖、宽容的态度关注；给予对方机会"
+      ],
+      "after": [
+        "以温暖、宽容的态度关注；给对方机会"
+      ],
+      "reason": "不预设对方已经犯错，去掉强加的改过前提。",
+      "evidence": [
+        "https://www.japandict.com/%E6%9A%96%E3%81%8B%E3%81%84%E7%9B%AE%E3%81%A7%E8%A6%8B%E5%AE%88%E3%82%8B"
+      ]
+    },
+    {
+      "id": 2834656,
+      "sourceSense": 0,
+      "masterSense": 1,
+      "sourceHash": "130b225fb6a1e6e38361fde3fd575eca1d46399f0dfd6734f1f5ba1cea4202ba",
+      "action": "retain",
+      "before": [
+        "无力者徒然愤怒、懊恼；字面义：小鱼干咬牙切齿"
+      ],
+      "proposed": [
+        "无力的愤怒（因无力而无法采取行动）；沙丁鱼干咬牙（字面义）"
+      ],
+      "after": [
+        "无力者徒然愤怒、懊恼；字面义：小鱼干咬牙切齿"
+      ],
+      "reason": "现有译文已修复乱码且区分比喻义和字面义。",
+      "evidence": [
+        "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16",
+        "https://kotobank.jp/word/%E9%B1%93%E3%81%AE%E6%AD%AF%E8%BB%8B%E3%82%8A-504486"
+      ]
+    },
+    {
+      "id": 2835397,
+      "sourceSense": 0,
+      "masterSense": 1,
+      "sourceHash": "f226f53b68c358ef501639bfcae31241897ebd18ea30e73af67c4a70be3de72a",
+      "action": "add",
+      "before": [
+        "残羹剩饭中有福气；捡到便宜；最后但同样重要"
+      ],
+      "proposed": [
+        "别人挑剩的东西中也可能有意外的好东西；剩下的东西里也有福气（字面义）"
+      ],
+      "after": [
+        "别人挑剩的东西里也可能有意外的好东西；剩下的东西里也有福气（字面义）"
+      ],
+      "reason": "与同义谚语余り物に福がある一致，去除剩饭和列举顺序的误解。",
+      "evidence": [
+        "https://kotobank.jp/word/%E6%AE%8B%E3%82%8A%E7%89%A9%E3%81%AB%E7%A6%8F%E3%81%8C%E3%81%82%E3%82%8B-596792"
+      ]
+    },
+    {
+      "id": 2852973,
+      "sourceSense": 0,
+      "masterSense": 1,
+      "sourceHash": "6ccefbdbbb3ae69afc1b02bba15220bbd2a7ca52cf462aa12707bea17b42e831",
+      "action": "retain",
+      "before": [
+        "福娘（十日戎祭期间临时在神社奉仕、授予福笹等的巫女）"
+      ],
+      "proposed": [
+        "福娘（十日惠比寿祭期间临时雇用的神社巫女）"
+      ],
+      "after": [
+        "福娘（十日戎祭期间临时在神社奉仕、授予福笹等的巫女）"
+      ],
+      "reason": "保留十日戎祭和授予福笹的文化说明；现有译文已修复乱码。",
+      "evidence": [
+        "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16",
+        "https://horikawa-ebisu.or.jp/pdf/fukumusume2026.pdf"
+      ]
+    },
+    {
+      "id": 2853506,
+      "sourceSense": 0,
+      "masterSense": 1,
+      "sourceHash": "9905401837287c9b346e4ee8673eb6b688b5ce486e286202a894bc4b4c0e8206",
+      "action": "add",
+      "before": [
+        "喜欢主动讲解或教授事物的人；自作聪慧的人"
+      ],
+      "proposed": [
+        "好为人师的人；爱主动教导、讲解的人（往往未经请求）"
+      ],
+      "after": [
+        "好为人师的人；爱主动教导、讲解的人（往往未经请求）；自以为什么都懂的人"
+      ],
+      "reason": "保留自负的语气，并交代未经请求就爱教别人的含义。",
+      "evidence": [
+        "https://www.japandict.com/%E6%95%99%E3%81%88%E9%AD%94"
+      ]
+    },
+    {
+      "id": 2856321,
+      "sourceSense": 0,
+      "masterSense": 1,
+      "sourceHash": "aed9526f91d71360043b71a5048291e0aaa33df6e8f502f207189d6bed49dc7b",
+      "action": "retain",
+      "before": [
+        "（动作或进展等）慢吞吞而令人着急；（说明等）绕圈子、啰嗦而令人厌烦"
+      ],
+      "proposed": [
+        "令人恼火的缓慢；冗长乏味；迂回啰嗦；令人厌烦"
+      ],
+      "after": [
+        "（动作或进展等）慢吞吞而令人着急；（说明等）绕圈子、啰嗦而令人厌烦"
+      ],
+      "reason": "保留速度慢和表达迂回的用法区分；现有译文已修复乱码。",
+      "evidence": [
+        "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+      ]
+    },
+    {
+      "id": 2858625,
+      "sourceSense": 0,
+      "masterSense": 1,
+      "sourceHash": "2c7531c3dbf36e7a8d225a7d38b72aa5cfcde055a615957075bce49874e80a84",
+      "action": "retain",
+      "before": [
+        "超过……；多于……（不包括所述数值本身）"
+      ],
+      "proposed": [
+        "超过……；高于……"
+      ],
+      "after": [
+        "超过……；多于……（不包括所述数值本身）"
+      ],
+      "reason": "保留严格超过界限的明确说明。",
+      "evidence": [
+        "https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16"
+      ]
+    },
+    {
+      "id": 2870857,
+      "sourceSense": 1,
+      "masterSense": 2,
+      "sourceHash": "a62e681da531275e275268610549314e549163f09501b388072bd9e4166d6519",
+      "action": "amend",
+      "before": [
+        "过度用力；过分努力"
+      ],
+      "proposed": [
+        "过度用力；过分努力；装腔作势（言语或态度）"
+      ],
+      "after": [
+        "过度用力；过分努力；（言语或态度上的）刻意做作"
+      ],
+      "reason": "补出第二义中言语或姿态过于刻意的含义，区分单纯用力和逞强。",
+      "evidence": [
+        "https://kotobank.jp/word/力み-657329"
+      ]
+    }
+  ]
+}

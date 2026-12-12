@@ -51,3 +51,33 @@ test('short Chinese matches respect word boundaries while retaining valid occurr
  assert.equal(meaningRank('即使;虽然','即使'),0);
  assert.equal(meaningRank('拿好器具以便立即使用','立即使用'),2);
 });
+
+test('revision labels follow the precise source, sense and normalized text without affecting ranking',async()=>{
+ const m:Manifest={mode:'public',version:'01234567890123456789',snapshot:'a'.repeat(64),created:'2026-12-07',entries:3,sources:['dictionary','chinese'],credits:{},license:'test',chineseSearch:1,chineseSearchTermBuckets:128,chineseSearchEntryBuckets:256,chineseSearchRevisions:1};
+ const old=globalThis.fetch;
+ let requests=0;
+ const rows:Record<string,unknown>={
+  ['zh-search/terms/'+('门'.codePointAt(0)!%128)+'.json']:[
+    ['门诊患者',[[1,2,1],[2,0,4],[3,2,0]]],['门诊护理',[[1,1,1],[2,0,4]]]],
+  'zh-search/entries/1.json':[[1,'N3',[['外来','がいらい']],[[2,1,[0]],[1,1,[0]]]]],
+  'zh-search/entries/2.json':[[2,'',[['参考','さんこう']],[[0,4,[0]]]]],
+  'zh-search/entries/3.json':[[3,'',[['別','べつ']],[[2,0,[0]]]]],
+  'zh-search/revisions.json':[[1,2,'门诊患者'],[2,0,'门诊患者'],[3,2,'门诊患者']],
+ };
+ globalThis.fetch=async input=>{
+  const path=String(input).split('/').slice(3).join('/');
+  if(path.endsWith('/revisions.json'))requests++;
+  return new Response(JSON.stringify(rows[path]));
+ };
+ const lookup=(q:string)=>search(m,q,'','','',undefined,{meaning:true});
+ try{
+  assert.deepEqual((await lookup('门诊患者')).map(r=>[r.id,r.meaningRevised]),[[3,false],[1,true],[2,true]]);
+  assert.deepEqual((await lookup('门诊护理')).map(r=>[r.id,r.meaningRevised]),[[1,false],[2,false]]);
+  assert.equal(requests,1);
+  m.version='01234567890123456788';
+  rows['zh-search/revisions.json']=[[1,-1,'门诊患者']];
+  await assert.rejects(lookup('门诊患者'),/修订记录/);
+  rows['zh-search/revisions.json']=[[1,1,'门诊患者']];
+  assert.equal((await lookup('门诊患者')).find(r=>r.id===1)?.meaningRevised,false);
+ }finally{globalThis.fetch=old}
+});

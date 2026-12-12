@@ -20,6 +20,8 @@ A Japanese vocabulary database for JLPT N1–N5 and general Japanese learning, w
 
 ## Published data
 
+**[V1.17.0](v1.17.0.md)** revises 30 Chinese translations and identifies unreviewed AI revisions in search suggestions and results. It adds a Japanese–Chinese example for the financial sense of つなぐ and lets editors filter pitch gaps by the availability of matching UniDic records.
+
 **[V1.16.0](v1.16.0.md)** adds English reverse lookup, live suggestions, Chinese script conversion, tab-local search history and related words by sense.
 
 **[V1.15.0](v1.15.0.md)** adds Chinese meaning search, example coverage by definition language and an offline editorial workspace. The counts below were verified on December 12, 2026 and may change with later snapshots.
@@ -28,12 +30,12 @@ A Japanese vocabulary database for JLPT N1–N5 and general Japanese learning, w
 | --- | ---: | ---: | ---: |
 | N1 | 3,054 | 5,387 / 5,390 | 99.94% |
 | N2 | 1,737 | 3,232 / 3,240 | 99.75% |
-| N3 | 1,648 | 3,900 / 3,916 | 99.59% |
+| N3 | 1,648 | 3,901 / 3,916 | 99.62% |
 | N4 | 646 | 1,861 / 1,865 | 99.79% |
 | N5 | 692 | 2,304 / 2,313 | 99.61% |
-| Total | 7,777 | 16,684 / 16,724 | 99.76% |
+| Total | 7,777 | 16,685 / 16,724 | 99.77% |
 
-Every target entry has at least one example; 40 unresolved senses remain in the coverage denominator. Pitch accent is available for 7,152 of 7,777 target entries (approximately 91.96%); 625 missing entries are not filled by guessing. The December 10 batch added 3,279 N3–N5 example pairs and one confirmed historical-sense example for the N2 verb 茹でる.
+Every target entry has at least one example; 39 unresolved senses remain in the coverage denominator. Pitch accent is available for 7,152 of 7,777 target entries (approximately 91.96%); 625 missing entries are not filled by guessing. The December 10 batch added 3,279 N3–N5 example pairs and one confirmed historical-sense example for the N2 verb 茹でる.
 
 Project-authored learning notes and examples disclose AI assistance and human-review status. The release recorded zero human-reviewed learning records. JLPT classifications are project learning labels, not an official exhaustive JLPT vocabulary list.
 

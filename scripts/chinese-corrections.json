@@ -55,6 +55,17 @@
     "reviewStatus": "unreviewed"
   },
   {
+    "id": 1011840,
+    "sourceSense": 2,
+    "sourceHash": "22e304442dbdd874834392844ce46a266a4189841f75cef105368000d8127a28",
+    "glosses": [
+      "零零星星地；零散地"
+    ],
+    "reason": "说明点状分布的稀疏性，避免把散见各处误解为遍布。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
     "id": 1012470,
     "sourceSense": 0,
     "sourceHash": "64ba7e98a6ce0f8b53321b8d0010b9f9e84de8bd4f10d909f99d42bd511091af",
@@ -77,6 +88,17 @@
     "reviewStatus": "unreviewed"
   },
   {
+    "id": 1035550,
+    "sourceSense": 0,
+    "sourceHash": "2c8d0e5f36059dc8f1174489e9a986e9f8d16b5f1dd98e48c901d518bcbcad6a",
+    "glosses": [
+      "入学、入职等的适应指导；情况介绍；确定方向或方针"
+    ],
+    "reason": "借词用于说明新环境或明确方针，单列“方向”容易误作空间朝向。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
     "id": 1037670,
     "sourceSense": 0,
     "sourceHash": "72a33236d62eee0d33d7be2e6a3b9db6d249e0eab7171ecb41090facc699ebd1",
@@ -84,6 +106,17 @@
       "杯子；量杯；罩杯；奖杯"
     ],
     "reason": "brassiere 语境的 cup 是文胸的罩杯，不是整件文胸。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1064050,
+    "sourceSense": 0,
+    "sourceHash": "46aaa3af35c73a7429f24b2c6d71aaac66a0bc83e16a29f2229324780ac3f41c",
+    "glosses": [
+      "牛仔裤（牛仔布制的裤子）"
+    ],
+    "reason": "该俗称指牛仔裤，不能泛指各种工装裤。",
     "method": "ai_assisted",
     "reviewStatus": "unreviewed"
   },
@@ -106,6 +139,17 @@
       "（棒球）击球供守备练习；守备击球练习"
     ],
     "reason": "ノック包括各类打球供守备练习，不专指击高飞球；避免误限于高飞球练习。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1103110,
+    "sourceSense": 0,
+    "sourceHash": "ee425dad1f619635723e2abcb304be8556252d6d3f798acbfff7b01b1406fb22",
+    "glosses": [
+      "轮胎被扎破；轮胎漏气；瘪胎；爆胎"
+    ],
+    "reason": "补回 puncture 与漏气的常见用法，区分扎破、瘪胎和爆裂。",
     "method": "ai_assisted",
     "reviewStatus": "unreviewed"
   },
@@ -187,6 +231,17 @@
     "reviewStatus": "unreviewed"
   },
   {
+    "id": 1167650,
+    "sourceSense": 2,
+    "sourceHash": "be26b9be974bb30a69a5b4e7810904d65430c4a43578cb9816e13c9f768b2de9",
+    "glosses": [
+      "未击中（目标）；漏接（球）"
+    ],
+    "reason": "按宾语区分偏离目标和没有接住球。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
     "id": 1170280,
     "sourceSense": 0,
     "sourceHash": "d3fe2e8e143f42e2c63b5042f0fa0f9dc4a54e57aae48dc7363daa595534dfe3",
@@ -205,6 +260,17 @@
       "延长；拉长；延伸"
     ],
     "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1182940,
+    "sourceSense": 1,
+    "sourceHash": "0df2a188115fa4b3c3e47429430043dd080485870e9a82c29e78b3c3457b5508",
+    "glosses": [
+      "时髦的；别致的；机智的；有品味的；别有风味的（食物等）"
+    ],
+    "reason": "有品味与有滋味不同，补出形容食物时的含义。",
     "method": "ai_assisted",
     "reviewStatus": "unreviewed"
   },
@@ -242,6 +308,17 @@
     "reviewStatus": "unreviewed"
   },
   {
+    "id": 1195250,
+    "sourceSense": 0,
+    "sourceHash": "e37f52b43601d92287034b95f7e6295ffbb7c32df2a993754b5bd17c10add280",
+    "glosses": [
+      "货物；行李；运载的物品"
+    ],
+    "reason": "这里指所载之物，排除运输业务义。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
     "id": 1198230,
     "sourceSense": 0,
     "sourceHash": "49f4af6a9110916934e0df8e77886d2e3d0237329b7ce8c4bccee491a1ec59d0",
@@ -275,6 +352,39 @@
     "reviewStatus": "unreviewed"
   },
   {
+    "id": 1199900,
+    "sourceSense": 2,
+    "sourceHash": "f7c3c09119ca3dfa2ef578f6b1c46339c7c7d8da82cf52e0e99698d2a0b6352c",
+    "glosses": [
+      "（计划等）落空；（关系等）破裂；（谈判等）失败、中止；（气氛、形象等）被破坏"
+    ],
+    "reason": "自动词描述事物自身的变化，避免把气氛或形象当作被主动破坏的宾语。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1203410,
+    "sourceSense": 0,
+    "sourceHash": "624a1ebe83634828308ec74fc99b4896b482c3fb6aebf83e197c74a6ceda1e14",
+    "glosses": [
+      "外币；外汇"
+    ],
+    "reason": "区分外币、外汇与汇兑业务。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1204240,
+    "sourceSense": 1,
+    "sourceHash": "d9300b097b512109e5819b1aa6c5c81107c868b8033b4042cd9c5f10524838cb",
+    "glosses": [
+      "门诊患者；门诊诊疗；门诊部"
+    ],
+    "reason": "补出患者本人，并将门诊护理扩展到诊疗服务。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
     "id": 1206530,
     "sourceSense": 0,
     "sourceHash": "8d694eac03ed76aca25d3b8b6c7b106962ea6ba179cb32d5620f0ea8cefebf7a",
@@ -293,6 +403,17 @@
       "学会；学术团体；学术会议；学术研讨会"
     ],
     "reason": "academy误译学院",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1207560,
+    "sourceSense": 0,
+    "sourceHash": "d508a1b90c65a6c56454ae675522ece71a98696ffb6c9d2a1cc3523eb3149139",
+    "glosses": [
+      "颌（包括上颌和下颌）；下巴"
+    ],
+    "reason": "区分上下颌的统称与特指下巴的用法。",
     "method": "ai_assisted",
     "reviewStatus": "unreviewed"
   },
@@ -385,6 +506,17 @@
     "reviewStatus": "unreviewed"
   },
   {
+    "id": 1225920,
+    "sourceSense": 1,
+    "sourceHash": "a05980e76639c7a233454780d569199a41d525338aa340de487ded103c8fa75d",
+    "glosses": [
+      "姻亲；因婚姻而形成的亲属关系"
+    ],
+    "reason": "说明婚姻产生的亲属联系，避免与夫妻间的婚姻关系混同。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
     "id": 1226480,
     "sourceSense": 3,
     "sourceHash": "cb9ae9edf3171c907b36a7404292195f973bc67c1f0e319977f257e2b43e0dbb",
@@ -403,6 +535,28 @@
       "假期；休假；休息日；请假"
     ],
     "reason": "furlough 在此泛指准许离岗的假期；“留职停薪假”无端限定了停薪属性。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1232920,
+    "sourceSense": 0,
+    "sourceHash": "7fac0263bd381147f33f3fb0533c8b50060ce32050a729aa08c96b11f74787db",
+    "glosses": [
+      "距离；间隔；相隔的远近"
+    ],
+    "reason": "这里表示一般的空间或时间间隔，不把 range 限于射程。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1235190,
+    "sourceSense": 0,
+    "sourceHash": "ba63827d41314cec100c05de53454b771391ab9aab36faee96044c25ed4a3b25",
+    "glosses": [
+      "共振（物理、化学）；共鸣；谐振"
+    ],
+    "reason": "按物理和化学领域标记补出共振，与下一义项的情感共鸣区分。",
     "method": "ai_assisted",
     "reviewStatus": "unreviewed"
   },
@@ -444,9 +598,9 @@
     "sourceSense": 0,
     "sourceHash": "b157dbfd2e018235e3d88357a64b3bc2fa9b1e2bd47b27db9f3b76e17da66565",
     "glosses": [
-      "凝结；凝固；硬化；凝块"
+      "凝结；凝固；硬化；凝结成块"
     ],
-    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "reason": "原有去重修订仍含名词“凝块”，改成表达状态变化的自动词短语。",
     "method": "ai_assisted",
     "reviewStatus": "unreviewed"
   },
@@ -480,6 +634,28 @@
       "（将棋）纵列；纵线"
     ],
     "reason": "筋泛指棋盘的纵列，并非专指第九列；源 ninth vertical line 明显有误。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1244180,
+    "sourceSense": 0,
+    "sourceHash": "9467f9cff47a1d3e51306fadb5f60d13750ae2f0662733f0e19f2ec7526cc5c9",
+    "glosses": [
+      "停顿；句读；断句（话语或文章的分隔）"
+    ],
+    "reason": "这里指语义、发音上的停顿或分界，不能只理解成书面符号。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1245370,
+    "sourceSense": 2,
+    "sourceHash": "cb701a94b4d94230de4356e52dc90b86700d549bb7bcdae79f78377d7c2fef0e",
+    "glosses": [
+      "无生命的；已死去的"
+    ],
+    "reason": "补出生命终结的用法，避免只理解为没有精神。",
     "method": "ai_assisted",
     "reviewStatus": "unreviewed"
   },
@@ -891,6 +1067,17 @@
     "reviewStatus": "unreviewed"
   },
   {
+    "id": 1338240,
+    "sourceSense": 14,
+    "sourceHash": "943eb1387a9705e0f7de1d9ddfb944160badff88b77026acc859a5881bdd0b11",
+    "glosses": [
+      "获得；得到；收到；被授予；被提供；（文件等）被提交；（款项）被支付"
+    ],
+    "reason": "第15义还包括文件提交和款项支付，原译只覆盖给予、获得和提供。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
     "id": 1338820,
     "sourceSense": 0,
     "sourceHash": "d4caa402b5c290ec1fea9c75b4ba6fb05ba263e4d015fcddd4f7f103e2573223",
@@ -1096,6 +1283,17 @@
       "尺寸；大小；规格；长短"
     ],
     "reason": "dimension误译维度",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1374550,
+    "sourceSense": 2,
+    "sourceHash": "090905530c0caf2debb70482df2082345078296f051510d4beb63b0c5bab8da7",
+    "glosses": [
+      "程度惊人的；数量庞大的"
+    ],
+    "reason": "兼顾一般程度与数量，避免将程度限定为空间广大。",
     "method": "ai_assisted",
     "reviewStatus": "unreviewed"
   },
@@ -1639,6 +1837,17 @@
     "reviewStatus": "unreviewed"
   },
   {
+    "id": 1444610,
+    "sourceSense": 1,
+    "sourceHash": "404a63e5356f62d5a60f944553fd5ebe764f733765dd1c859bc6d05411b9d347",
+    "glosses": [
+      "架设；搭建；横架（桥、梁等）"
+    ],
+    "reason": "保留使物体连接两端的他动用法，区别于主体自行跨越。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
     "id": 1445360,
     "sourceSense": 2,
     "sourceHash": "d5ca145aaddcbe6aadea9312f32bb92fd4457b47694131733f61dcb0dd9a89ce",
@@ -2053,6 +2262,17 @@
       "分配；分割；共享；分发；传播"
     ],
     "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 1508750,
+    "sourceSense": 1,
+    "sourceHash": "9c6623aa8684e4728412871ef7285a1569c9f49d441b6d9198c39b634b58528e",
+    "glosses": [
+      "（比喻）重要的基础产品；不可缺少的东西"
+    ],
+    "reason": "保留产业基础产品等比喻用法，区别于第一义的食用米。",
     "method": "ai_assisted",
     "reviewStatus": "unreviewed"
   },
@@ -2666,9 +2886,9 @@
     "sourceSense": 0,
     "sourceHash": "7c57c1c000cf9fc38c90b420d0a44b0eccf5457c5dcf82a7af4768cbe85f40ef",
     "glosses": [
-      "承认；同意；服从；顺从；承诺"
+      "接受；承认；同意；服从；顺从"
     ],
-    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "reason": "强调认可并接受或服从，删去易被理解为许诺的“承诺”。",
     "method": "ai_assisted",
     "reviewStatus": "unreviewed"
   },
@@ -3018,9 +3238,9 @@
     "sourceSense": 0,
     "sourceHash": "da578932bd0c9da62cc2c5dab4376c5ecaa68bae4e97fd2aa04721a37782a56f",
     "glosses": [
-      "感觉；感受；情感；印象"
+      "感觉；感受；情感；赞叹；印象"
     ],
-    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "reason": "补出源义项中的 admiration，保留原有的感觉和印象义。",
     "method": "ai_assisted",
     "reviewStatus": "unreviewed"
   },
@@ -3311,6 +3531,17 @@
     "reviewStatus": "unreviewed"
   },
   {
+    "id": 2374320,
+    "sourceSense": 0,
+    "sourceHash": "493f83e64127cf69971e7dbe807e094e0b4ca4f130d99dc7f32bab994458e86b",
+    "glosses": [
+      "地面波；地表波；地面广播信号（区别于卫星信号）"
+    ],
+    "reason": "保留传播术语并补出与卫星广播相对的地面广播用法。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
     "id": 2376240,
     "sourceSense": 0,
     "sourceHash": "25aa274fa39bf0e919b2292784ae6dec2af3bfb58664820e7e7fb2a32a4ba23c",
@@ -3384,6 +3615,17 @@
       "暴行；残暴"
     ],
     "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 2419980,
+    "sourceSense": 0,
+    "sourceHash": "badd603eafe2b8670049124f6535404dd4ca1ae838cfcd5d88d0e3320b06deca",
+    "glosses": [
+      "别人挑剩的东西里也可能有意外的好东西"
+    ],
+    "reason": "谚语强调剩下的东西可能反而好，删除废物利用等不相干的解释。",
     "method": "ai_assisted",
     "reviewStatus": "unreviewed"
   },
@@ -3549,6 +3791,17 @@
       "职业群体；专业集团"
     ],
     "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 2640910,
+    "sourceSense": 0,
+    "sourceHash": "8f45f48e7066ce5e4e2e63e05d2d86f045af1f9648e4cb5c271d900f65e2a8fa",
+    "glosses": [
+      "略略略（吐舌头嘲弄人时的声音）"
+    ],
+    "reason": "依据源义项的动作说明，区分吐舌头嘲弄和啐吐。",
     "method": "ai_assisted",
     "reviewStatus": "unreviewed"
   },
@@ -3751,6 +4004,17 @@
     "reviewStatus": "unreviewed"
   },
   {
+    "id": 2827354,
+    "sourceSense": 0,
+    "sourceHash": "6bc2bb36fda010a5c2e5bfe4dfd51a6c7ec0c8e661d20451dc0a7840c874d61a",
+    "glosses": [
+      "以温暖、宽容的态度关注；给对方机会"
+    ],
+    "reason": "不预设对方已经犯错，去掉强加的改过前提。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
     "id": 2828179,
     "sourceSense": 0,
     "sourceHash": "b3d62d5513224db577cfb0a0b4e76acaeb66f47c76c4381d584e308326352126",
@@ -3857,6 +4121,17 @@
       "无力者徒然愤怒、懊恼；字面义：小鱼干咬牙切齿"
     ],
     "reason": "修复乱码，区分惯用比喻与源记录的字面义。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
+    "id": 2835397,
+    "sourceSense": 0,
+    "sourceHash": "f226f53b68c358ef501639bfcae31241897ebd18ea30e73af67c4a70be3de72a",
+    "glosses": [
+      "别人挑剩的东西里也可能有意外的好东西；剩下的东西里也有福气（字面义）"
+    ],
+    "reason": "与同义谚语余り物に福がある一致，去除剩饭和列举顺序的误解。",
     "method": "ai_assisted",
     "reviewStatus": "unreviewed"
   },
@@ -4004,6 +4279,17 @@
     "reviewStatus": "unreviewed"
   },
   {
+    "id": 2853506,
+    "sourceSense": 0,
+    "sourceHash": "9905401837287c9b346e4ee8673eb6b688b5ce486e286202a894bc4b4c0e8206",
+    "glosses": [
+      "好为人师的人；爱主动教导、讲解的人（往往未经请求）；自以为什么都懂的人"
+    ],
+    "reason": "保留自负的语气，并交代未经请求就爱教别人的含义。",
+    "method": "ai_assisted",
+    "reviewStatus": "unreviewed"
+  },
+  {
     "id": 2854616,
     "sourceSense": 0,
     "sourceHash": "330610096f48f84cdc98975ee651cd72689ef5035cdb8f03610a3d6842bb64f6",
@@ -4118,9 +4404,9 @@
     "sourceSense": 1,
     "sourceHash": "a62e681da531275e275268610549314e549163f09501b388072bd9e4166d6519",
     "glosses": [
-      "过度用力；过分努力"
+      "过度用力；过分努力；（言语或态度上的）刻意做作"
     ],
-    "reason": "删除同一义项内完全重复的中文释义片段，保留首次出现顺序和所有不同片段。",
+    "reason": "补出第二义中言语或姿态过于刻意的含义，区分单纯用力和逞强。",
     "method": "ai_assisted",
     "reviewStatus": "unreviewed"
   },

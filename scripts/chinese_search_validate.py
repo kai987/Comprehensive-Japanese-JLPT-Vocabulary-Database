@@ -54,7 +54,8 @@ class Stream:
 
 
 def verify(root, manifest, inventory):
-    if not (FIELDS.keys() & manifest.keys()):
+    revised = 'chineseSearchRevisions' in manifest
+    if not revised and not (FIELDS.keys() & manifest.keys()):
         return {}
     if any(type(manifest.get(k)) is not int or manifest[k] != v for k, v in FIELDS.items()):
         raise ValueError('invalid Chinese search capability')
@@ -62,6 +63,12 @@ def verify(root, manifest, inventory):
     version = manifest['version']
     base = root / version
     paths = {version + '/' + name for name in FILES}
+    revisions = set()
+    if revised:
+        if type(manifest['chineseSearchRevisions']) is not int or manifest['chineseSearchRevisions'] != 1:
+            raise ValueError('invalid Chinese revision capability')
+        revision_path = version + '/zh-search/revisions.json'
+        paths.add(revision_path)
     if {p for p in inventory if p.startswith(version + '/zh-search/')} != paths:
         raise ValueError('missing or extra Chinese search files')
     metadata = [Stream() for _ in range(ENTRY_COUNT)]
@@ -91,6 +98,9 @@ def verify(root, manifest, inventory):
                     by_sense = defaultdict(list)
                     for item in entry.get('translations', []):
                         by_sense[item['master_sense']].extend((1, g['text'], None) for g in item['glosses'])
+                        if item.get('review_status') == 'ai_revised_unreviewed':
+                            for gloss in item['glosses']:
+                                revisions.add((eid, item['master_sense'], unicodedata.normalize('NFKC', gloss['text']).strip()))
                     for item in supplements.get(eid, []):
                         by_sense[item['sense']].extend((2, g, None) for g in item['glosses'])
                     for item in learning.get(eid, []):
@@ -120,6 +130,8 @@ def verify(root, manifest, inventory):
                     for record in refs.get(eid, []):
                         for ref in record['references']:
                             for value in ref['glosses']:
+                                if ref.get('reviewStatus') == 'ai_revised_unreviewed':
+                                    revisions.add((eid, 0, unicodedata.normalize('NFKC', value).strip()))
                                 add(0, 4, value, list(range(len(pairs))))
                     if rows:
                         level = next((r['level'] for r in entry.get('levels', [])
@@ -138,4 +150,10 @@ def verify(root, manifest, inventory):
             rel = f'{version}/zh-search/{kind}/{bucket}.json'
             if stream.proof() != inventory[rel]:
                 raise ValueError('Chinese search projection differs: ' + rel)
+    if revised:
+        expected = Stream()
+        for row in sorted(revisions):
+            expected.add(row)
+        if not revisions or expected.proof() != inventory[revision_path]:
+            raise ValueError('Chinese revision index differs from source translations')
     return {p: inventory[p] for p in sorted(paths)}

@@ -44,9 +44,15 @@ class QualityReviewTests(unittest.TestCase):
 
     def test_pitch_scope_and_note_binding(self):
         self.assertEqual(self.items[1]['reason'], 'noPair')
-        index = {('甲', 'コウ'): [{'pos': 'fixture', 'evidence': {'line': 5, 'rowSha256': 'b'*64}}]}
+        source = dict(pos=['動詞'], lemma='甲', conjugationType='サ行変格', pronunciation='コー',
+                      accentTypes=[0, 1], evidence={'line': 5, 'rowSha256': 'b'*64})
+        index = {('甲', 'コウ'): [source], ('甲', 'カブト'): [{**source, 'pronunciation': 'カブト'}]}
         item = review.collect(self.rows, set(), index, {})[1][1]
         self.assertEqual(item['reason'], 'scope')
+        self.assertEqual([row['permittedSenses'] for row in item['sourceRows']], [[1, 2], [1]])
+        self.assertEqual(item['sourceRows'][0]['accentTypes'], [0, 1])
+        index[('甲', 'コウ')] = [{**source, 'accentTypes': [1]}]
+        self.assertNotEqual(item['evidenceHash'], review.collect(self.rows, set(), index, {})[1][1]['evidenceHash'])
         self.assertNotEqual(item['evidenceHash'], self.items[1]['evidenceHash'])
         self.rows[0][2][0]['definitionHash'] = 'b'*64
         with self.assertRaises(ValueError):

@@ -15,7 +15,8 @@ export function SearchHit({hit:h,compact=false}:{hit:Hit;compact?:boolean}){
   <strong lang="ja">{h.form}</strong><small lang="ja">{h.reading}</small>
   {h.matchedMeaning&&<span className="matched-meaning" data-matched-meaning>
    <span lang={h.meaningLanguage??'zh'}><Highlight text={h.matchedMeaning} query={h.matchedQuery}/></span>
-   {!compact&&<small>{!!h.meaningSense&&<>{t('义项')} {h.meaningSense} · </>}{source}</small>}
+   {(!compact||h.meaningRevised)&&<small>{!!h.meaningSense&&<>{t('义项')} {h.meaningSense} · </>}{source}
+    {h.meaningRevised&&<> · {t('AI复核修订，未人工审校')}</>}</small>}
   </span>}
   {h.suggestion&&<small className="hint-kind">{t(h.suggestion==='base'?'可能的原形':'近似拼写')}</small>}
  </span>;

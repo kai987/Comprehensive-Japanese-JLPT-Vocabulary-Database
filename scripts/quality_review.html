@@ -50,7 +50,7 @@ nav strong{font-size:20px}.row{gap:8px}h2{font-size:30px}
 @media(max-width:450px){form .row{display:block}nav button{font-size:12px}}
 </style>
 <header>
- <div><div class="eyebrow">JLPT · Editorial tools &nbsp; / &nbsp; V1.15.0</div><h1>Vocabulary review</h1></div>
+ <div><div class="eyebrow">JLPT · Editorial tools &nbsp; / &nbsp; V1.17.0</div><h1>Vocabulary review</h1></div>
  <div class="row"><input type="file" id="file" accept=".json" hidden><button id="import">Import</button><button id="export" class="primary">Export JSON</button></div>
 </header>
 <nav aria-label="Review queues"></nav>
@@ -62,6 +62,11 @@ nav strong{font-size:20px}.row{gap:8px}h2{font-size:30px}
    <select id="level" aria-label="JLPT level"><option value="">All levels</option><option>N1</option><option>N2</option><option>N3</option><option>N4</option><option>N5</option></select>
    <select id="state" aria-label="Decision status"><option value="">All items</option><option value="open">Pending</option><option value="saved">Recorded</option><option value="defer">Deferred</option></select>
   </div>
+  <select id="pitchFilter" aria-label="Pitch evidence" hidden>
+   <option value="">All pitch gaps</option>
+   <option value="scope">Pair found, alignment unresolved</option>
+   <option value="noPair">No matching UniDic pair</option>
+  </select>
   <div id="list"></div>
   <div class="foot"><button id="prev" aria-label="Previous page">←</button><small id="range"></small><button id="next" aria-label="Next page">→</button></div>
  </aside>
@@ -147,8 +152,15 @@ function details(i) {
   if (i.kind === 'pitch') {
     const issue = add(box,'div','','issue');
     add(issue,'h3',i.reason === 'scope' ? 'Pair found, alignment unresolved' : 'No matching pair in the UniDic excerpt');
-    add(issue,'p','Check pronunciation and grammatical scope. Zero means an explicitly verified flat accent.');
-    for (const row of i.sourceRows) add(issue,'p',pairName(row)+' · '+row.pos+' · UniDic line '+row.line);
+    add(issue,'p',i.sourceRows.length ? 'These UniDic rows are unverified for this entry. Check the sense and grammatical class before proposing an accent.' :
+      'Find an independent source for the exact spelling and reading. Use zero only for a verified flat accent.');
+    for (const row of i.sourceRows) {
+      add(issue,'p',pairName(row)+' · UniDic line '+row.line+' · '+row.lemma);
+      add(issue,'div',[...row.pos,row.conjugationType].filter(v=>v!=='*').join(' / ')).lang='ja';
+      add(issue,'div','Pronunciation '+row.pronunciation+' · Source accent '+row.accentTypes.join(', '));
+      add(issue,'div',row.permittedSenses.length ? 'Before checking grammatical class, this pair fits sense(s) '+row.permittedSenses.join(', ')+'.' :
+        'Sense restrictions exclude this pair.');
+    }
     for (const s of i.senses) context(box,s);
   } else {
     context(box,i);
@@ -236,12 +248,15 @@ function select(i, focus = false) {
   }
 }
 const normalize = value => value.normalize('NFKC').toLowerCase().replace(/[ァ-ヶ]/g,c => String.fromCharCode(c.charCodeAt(0)-96));
+const filterIds = ['query','level','state','pitchFilter'];
 let filters = {};
 function filter(preferred) {
-  for (const id of ['query','level','state']) filters[id] = $(id).value;
+  $('pitchFilter').hidden = kind !== 'pitch';
+  for (const id of filterIds) filters[id] = $(id).value;
   const query = normalize(filters.query.trim());
   matches = data.items.filter(i => {
     if (i.kind !== kind || (filters.level && !i.levels.includes(filters.level))) return false;
+    if (kind === 'pitch' && filters.pitchFilter && i.reason !== filters.pitchFilter) return false;
     const record = journal.get(i.key);
     if (filters.state === 'open' && record || filters.state === 'saved' && !record ||
         filters.state === 'defer' && record?.action !== 'defer') return false;
@@ -384,7 +399,7 @@ $('review').onsubmit = save;
 $('review').onreset = event => {event.preventDefault(); if (discard()) showForm();};
 $('review').oninput = () => {edited = true; $('error').textContent = '';};
 $('action').onchange = toggleProposal;
-for (const id of ['query','level','state']) $(id).oninput = () => {
+for (const id of filterIds) $(id).oninput = () => {
   if (discard()) filter();
   else $(id).value = filters[id];
 };

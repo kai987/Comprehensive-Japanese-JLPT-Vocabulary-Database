@@ -4,11 +4,41 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from scripts.chinese_search import write_index, buckets, FILES
+from scripts.chinese_search import write_index, buckets, FILES, REVISION_FILE, validate_capability
 from scripts.chinese_search_validate import verify
 
 
 class ChineseSearchTests(unittest.TestCase):
+    def test_revisions_are_bound_to_exact_translation_and_scope(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            base = root / 'new'
+            (base / 'entries').mkdir(parents=True)
+            entry = {'id': 1, 'pairs': [{'form': '仮', 'reading': 'かり'}],
+                     'senses': [{'id': 2, 'restrictions': [], 'glosses': []}],
+                     'translations': [{'master_sense': 2, 'review_status': 'ai_revised_unreviewed',
+                                       'glosses': [{'text': ' 临时；暂时 '}]}]}
+            refs = [{'id': 1, 'references': [{'glosses': ['未修订']},
+                     {'glosses': ['参考'], 'reviewStatus': 'ai_revised_unreviewed'}]}]
+            (base / 'entries/1.json').write_text(json.dumps([entry]))
+            (base / 'chinese-references.json').write_text(json.dumps(refs))
+            manifest = {'version': 'new', **write_index(base)}
+            self.assertTrue(validate_capability(manifest))
+            self.assertEqual(manifest['chineseSearchRevisions'], 1)
+            self.assertEqual(json.loads((base / REVISION_FILE).read_bytes()), [[1, 0, '参考'], [1, 2, '临时;暂时']])
+            inventory = {'new/'+name: {'bytes': (base/name).stat().st_size,
+                         'sha256': hashlib.sha256((base/name).read_bytes()).hexdigest()}
+                         for name in FILES | {REVISION_FILE}}
+            self.assertEqual(verify(root, manifest, inventory), inventory)
+            for bad in ({'chineseSearchRevisions': 1}, {**manifest, 'chineseSearchRevisions': True}):
+                with self.assertRaises(ValueError):
+                    validate_capability(bad)
+                with self.assertRaises(ValueError):
+                    verify(root, bad, inventory)
+            inventory['new/'+REVISION_FILE]['sha256'] = '0'*64
+            with self.assertRaisesRegex(ValueError, 'revision index differs'):
+                verify(root, manifest, inventory)
+
     def test_full_projection_and_corruption(self):
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp); version='a'*20; base=root/version
