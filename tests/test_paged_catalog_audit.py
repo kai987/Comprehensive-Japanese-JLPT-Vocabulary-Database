@@ -69,6 +69,26 @@ class PagedCatalogAuditTests(unittest.TestCase):
         self.assertGreater(proof['file_count'], 140)
         self.assertEqual(len(proof['files']), len(set(proof['files'])))
 
+    def test_lookup_proof_rebuilds_legacy_membership_and_learning_order(self):
+        self.fixture(3)
+        notes = [{'id': 1, 'sense': 1}, {'id': 1, 'sense': 2}, {'id': 128, 'sense': 1}]
+        self.manifest.update(posIndex=True, posMembershipIndex=1, japaneseLearning=1, learningIndex=1,
+                             learningCounts=[[2, 3] if i == 1 else [0, 0] for i in range(127)])
+        self.write('pos-ids/noun.json', [1, 2])
+        self.write('japanese-learning.json', notes)
+        for i in range(127):
+            self.write(f'learning/{i}.json', notes if i == 1 else [])
+        proof = audit(self.root, self.manifest, self.inventory())
+        self.assertIn(self.version + '/learning/1.json', proof['files'])
+        for path, invalid in [('learning/1.json', notes[::-1]), ('pos-ids/noun.json', [1, 3]),
+                              ('pos-ids/noun.json', [True, 2])]:
+            with self.subTest(path=path):
+                original = (self.base / path).read_bytes()
+                self.write(path, invalid)
+                with self.assertRaises(ValueError):
+                    audit(self.root, self.manifest, self.inventory())
+                (self.base / path).write_bytes(original)
+
     def test_resealed_wrong_display_pair_or_order_is_rejected(self):
         self.fixture(961)
         path = self.base / 'browse/all-N1-all-0.json'

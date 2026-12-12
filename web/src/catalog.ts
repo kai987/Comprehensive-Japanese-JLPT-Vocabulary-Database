@@ -10,7 +10,11 @@ import type {JapaneseDefinition,JapaneseSource,JapaneseStatus} from './japanese-
 import {attachJapaneseLearning,hasJapaneseLearningMetadata,loadJapaneseLearning} from './japanese-learning.ts';
 import type {JapaneseLearningNote} from './japanese-learning.ts';
 import type {ChineseGlossPair} from './chinese-gloss-variants.ts';
-export type Manifest={pitchAccent?:1;pitchAccentEntryCount?:number;pitchAccentPatternCount?:number;pitchAccentTargetCount?:number;mode:'local'|'public';kanaIndex?:boolean;kanaCounts?:Record<string,number>;posIndex?:boolean;posCounts?:Record<string,number>;browseIndex?:1;browseBlockSize?:number;chineseIndex?:1;chineseBucketCount?:number;japaneseIndex?:1;japaneseBucketCount?:number;japaneseEntryCount?:number;japaneseDefinitionCount?:number;japaneseCandidateCount?:number;japaneseSupplementCount?:number;japaneseReviewedCount?:number;japaneseLearning?:1;japaneseLearningEntryCount?:number;japaneseLearningNoteCount?:number;snapshot:string;created:string;version?:string;integrityHash?:string;entries:number;levelCount?:number;chineseCount?:number;chineseReferenceCount?:number;chineseReferenceOnlyCount?:number;chineseCandidateCount?:number;chineseSupplementCount?:number;chineseSupplementEntryCount?:number;exampleCount?:number;sources:string[];credits:Record<string,string>;license:string;modifications?:string};
+export type Manifest={
+ posMembershipIndex?:1;
+ learningIndex?:1;
+ learningCounts?:[number,number][];
+ pitchAccent?:1;pitchAccentEntryCount?:number;pitchAccentPatternCount?:number;pitchAccentTargetCount?:number;mode:'local'|'public';kanaIndex?:boolean;kanaCounts?:Record<string,number>;posIndex?:boolean;posCounts?:Record<string,number>;browseIndex?:1;browseBlockSize?:number;chineseIndex?:1;chineseBucketCount?:number;japaneseIndex?:1;japaneseBucketCount?:number;japaneseEntryCount?:number;japaneseDefinitionCount?:number;japaneseCandidateCount?:number;japaneseSupplementCount?:number;japaneseReviewedCount?:number;japaneseLearning?:1;japaneseLearningEntryCount?:number;japaneseLearningNoteCount?:number;snapshot:string;created:string;version?:string;integrityHash?:string;entries:number;levelCount?:number;chineseCount?:number;chineseReferenceCount?:number;chineseReferenceOnlyCount?:number;chineseCandidateCount?:number;chineseSupplementCount?:number;chineseSupplementEntryCount?:number;exampleCount?:number;sources:string[];credits:Record<string,string>;license:string;modifications?:string};
 export type Hit={id:number;form:string;reading:string;tier?:string;score?:number};
 export type IndexRow=[string,number,string,string,string,string];
 export type Sense={id:number;glosses:{lang:string;text:string;kind:string|null}[];pos:string[];restrictions:{type:string;value:string}[];notes:string[]};
@@ -191,7 +195,26 @@ function searchRows(m:Manifest,path:string){return searchCache.get(shardKey(m,pa
 function detailRows(m:Manifest,path:string){return detailCache.get(shardKey(m,path),()=>shardJson<Entry[]>(m,path))}
 function cachedRows(m:Manifest,path:string){return browseCache.get(shardKey(m,path),()=>shardJson<KanaRow[]>(m,path))}
 const memberships=new WeakMap<KanaRow[],ReadonlySet<number>>();
+const compactMemberships=createAsyncLru<ReadonlySet<number>>(5,{maxWeight:260000,weight:ids=>ids.size});
 async function posMembership(m:Manifest,pos:string){
+ if(Object.hasOwn(m,'posMembershipIndex')){
+  const expected=m.posCounts?.[pos];
+  if(m.posMembershipIndex!==1||expected===undefined||!Number.isSafeInteger(expected)||expected<0||expected>m.entries)
+   throw new Error('无效的词性成员索引');
+  const path='pos-ids/'+pos+'.json';
+  return compactMemberships.get(shardKey(m,path),async()=>{
+   const deltas=await shardJson<number[]>(m,path);
+   if(!Array.isArray(deltas)||deltas.length!==expected)throw new Error('词性成员数量不一致');
+   const ids=new Set<number>();
+   let id=0;
+   for(const delta of deltas){
+    if(!Number.isSafeInteger(delta)||delta<=0||!Number.isSafeInteger(id+delta))throw new Error('词性成员编号无效');
+    id+=delta;
+    ids.add(id);
+   }
+   return ids;
+  });
+ }
  const rows=await posRows(m,pos);let ids=memberships.get(rows);
  if(!ids){ids=new Set(rows.map(r=>r[0]));memberships.set(rows,ids)}
  return ids

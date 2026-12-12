@@ -4,7 +4,7 @@
 
 [日本語（主 README）](../README.md) | [English](README.en.md) | 简体中文
 
-[![Version](https://img.shields.io/badge/version-V1.11.0-blue)](../web/package.json)
+[![Version](https://img.shields.io/badge/version-V1.12.0-blue)](../web/package.json)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-blue)](../requirements.txt)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](../LICENSE)
 [![CI](https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/workflows/ci.yml/badge.svg)](https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/workflows/ci.yml)
@@ -29,7 +29,7 @@
 
 ## 数据发布情况
 
-当前应用版本为 **V1.11.0**。以下数据基于 2026 年 12 月 10 日经过验证的词汇数据发布记录，并非实时计数；数据快照更新后可能变化。
+当前开发版本为 **[V1.12.0](v1.12.0.md)**。以下数据基于 2026 年 12 月 10 日经过验证的词汇数据发布记录，并非实时计数；数据快照更新后可能变化。
 
 | 等级 | 目标词条数 | 有例句的可读义项 / 全部可读义项 | 义项例句覆盖率 |
 | --- | ---: | ---: | ---: |

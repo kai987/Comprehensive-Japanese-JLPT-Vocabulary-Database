@@ -102,7 +102,25 @@ class Catalog:
             if not key:
                 source=iter(self.pos_rows()[pos or 'all'])
             else:
-                source=m.execute('SELECT ent_seq,form,reading FROM search_pairs WHERE form_key>=? AND form_key<? AND (?="" OR reading_key=?) ORDER BY (form_key=?) DESC,form_key,ent_seq,reading_key',(key,key+chr(0x10ffff),read,read,key))
+                # The exact key is first in the BINARY prefix range. Preserve
+                # insertion order for normalized aliases even on an ID lookup.
+                args = (key, key + chr(0x10ffff), read, read)
+                eligible = ids if ids is not None else allowed
+                # Short prefixes can match tens of thousands of rows. Push
+                # small filters into SQLite so rejected rows never cross the
+                # Python boundary. Bound the parameters below SQLite's old 999 limit.
+                clause = ''
+                if len(key) <= 2 and eligible is not None:
+                    if ids is not None and allowed is not None:
+                        eligible = ids & allowed
+                    if not eligible:
+                        return []
+                    if len(eligible) <= 800:
+                        clause = 'AND ent_seq IN (' + ','.join('?' * len(eligible)) + ') '
+                        args += tuple(eligible)
+                source=m.execute("SELECT ent_seq,form,reading FROM search_pairs "
+                                 "WHERE form_key>=? AND form_key<? AND (?='' OR reading_key=?) "
+                                 + clause + "ORDER BY form_key,ent_seq,reading_key,rowid", args)
             for eid,form,kana in source:
                 if eid in seen or (ids is not None and eid not in ids) or (allowed is not None and eid not in allowed) or (read and norm(kana)!=read): continue
                 seen.add(eid); result.append(dict(id=eid,form=form,reading=kana))

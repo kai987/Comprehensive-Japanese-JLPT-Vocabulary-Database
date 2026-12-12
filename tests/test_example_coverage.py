@@ -161,7 +161,7 @@ class ExampleCoverageTests(unittest.TestCase):
             coverage.private_queue_path(checkout / 'validation/example-queue.json')
         self.assertEqual(coverage.private_queue_path(checkout / 'data/private/queue.json'), checkout / 'data/private/queue.json')
         with tempfile.TemporaryDirectory() as tmp:
-            self.assertEqual(coverage.private_queue_path(Path(tmp) / 'queue.json'), Path(tmp) / 'queue.json')
+            self.assertEqual(coverage.private_queue_path(Path(tmp) / 'queue.json'), Path(tmp).resolve() / 'queue.json')
 
 
 class SealedCoverageTests(unittest.TestCase):

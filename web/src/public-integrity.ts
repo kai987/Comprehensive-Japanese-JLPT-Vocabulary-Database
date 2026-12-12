@@ -85,6 +85,7 @@ export async function openPublicManifest(base:string):Promise<Manifest>{
   require(typeof n==='number'&&Number.isSafeInteger(n)&&n>=0&&typeof e==='number'&&Number.isSafeInteger(e)&&e>=0&&e<=n&&e<=Number(value.entries),'中文补充译文数量无效');
  }
  if('browseIndex' in value||'browseBlockSize' in value)require(value.browseIndex===1&&value.browseBlockSize===960&&value.kanaIndex===true&&value.posIndex===true,'分页浏览能力标记无效');
+ if('posMembershipIndex' in value)require(value.posMembershipIndex===1&&value.posIndex===true&&validObject(value.posCounts),'词性成员索引标记无效');
  if('chineseIndex' in value||'chineseBucketCount' in value)require(value.chineseIndex===1&&value.chineseBucketCount===64&&'chineseReferenceCount' in value&&'chineseSupplementCount' in value,'中文分桶能力标记无效');
  // Optional Japanese capability/schema errors are handled by its loader.
  // They must not hide an otherwise verified legacy dictionary entry.
