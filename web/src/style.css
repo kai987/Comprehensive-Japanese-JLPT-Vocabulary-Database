@@ -226,3 +226,7 @@ details.offline-panel summary{font-size:12px;padding:4px 6px}
  .offline-panel .offline-body{padding:12px}
  .offline-body .offline-feedback{top:-12px}
 }
+@media(max-width:430px){
+ .overview .tabs{width:100%;flex-wrap:wrap}
+ .overview .tabs button{flex:1 1 auto;padding-inline:8px;overflow-wrap:anywhere}
+}
