@@ -2,7 +2,8 @@ import assert from 'node:assert/strict';
 import {readFile,writeFile} from 'node:fs/promises';
 import {join,resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
-import {DEFAULT_BASE} from '../web/public/sdk/v1/client.mjs';
+import {resolveLexical} from '../web/public/sdk/v1/lexical.mjs';
+import {createVocabularyClient,DEFAULT_BASE} from '../web/public/sdk/v1/client.mjs';
 import {readDictionaryRoute} from '../web/src/handoff.mjs';
 const dir=resolve(process.argv[2]??'');
 const registry=JSON.parse(await readFile(join(dir,'registry.json'),'utf8'));
@@ -39,11 +40,25 @@ try{
  async function association(box,relation){
   const el=box.locator('[data-lexical-association]');await el.waitFor({state:'visible'});assert.equal(await el.getAttribute('data-lexical-association'),relation);
  }
+ // Both deployed projects changed their review selection. Verify the
+ // historical pair against the live catalog, and exercise the same strict
+ // suru-stem handoff on a review item still published by both consumers.
+ stage='historical strict morphology';
+ const snapshot=await createVocabularyClient({timeoutMs:30000}).openSnapshot();
+ const historical=await resolveLexical(snapshot,{word:'検証する',reading:'けんしょうする'},{readingRole:'lemma'});
+ assert.equal(historical.status,'morphology');
+ assert.deepEqual(historical.candidates.map(c=>[c.id,c.form,c.reading,c.relation]),[[1257950,'検証','けんしょう','suru-stem']]);
+ const original=await open('it-daily','2026-08-12','検証する','けんしょうする','new');
+ await association(original,'suru-stem');await link(original,1257950,'検証','けんしょう');
+ assert.equal(await original.getAttribute('data-reading'),'けんしょうする');
+ result.checks.historicalMorphology=true;
  for(const project of ['it-daily','n1']){
+  assert.ok(registry.occurrences.some(row=>row.project===project&&row.date==='2026-09-18'&&row.scope==='review'&&
+   row.word==='検証する'&&row.reading==='けんしょうする'));
   stage=project+' strict morphology';
-  let box=await open(project,'2026-09-18','検証する','けんしょうする','review');
-  await association(box,'suru-stem');await link(box,1257950,'検証','けんしょう');
-  assert.equal(await box.getAttribute('data-reading'),'けんしょうする');result.checks[project+'Morphology']=true;
+  let box=await open(project,'2026-12-06','派生する','はせいする','review');
+  await association(box,'suru-stem');await link(box,1471150,'派生','はせい');
+  assert.equal(await box.getAttribute('data-reading'),'はせいする');result.checks[project+'Morphology']=true;
   stage=project+' authored stem reading';
   box=await open(project,'2026-09-24','同期する','どうき','new');
   await association(box,'suru-stem-reading');await link(box,1452030,'同期','どうき');
@@ -68,7 +83,7 @@ try{
  box=await open('it-daily','2026-08-24','利用量','りようりょう','new');
  const ext=box.locator('[data-lexical-extension]');await ext.waitFor({state:'visible'});assert.equal(await ext.getAttribute('data-lexical-extension'),'ext:m180');
  assert.ok((await ext.innerText()).includes('#2254350'));assert.equal(await box.locator('[data-review-handoff]').count(),0);result.checks.itHomophoneNotMerged=true;
- assert.equal(Object.keys(result.checks).length,11);
+ assert.equal(Object.keys(result.checks).length,12);
  result.status='pass';console.log(JSON.stringify(result,null,2));
 }catch(error){result.status='fail';result.stage=stage;result.error=String(error);console.error(JSON.stringify(result,null,2));throw error}
 finally{await writeFile(join(dir,'lexical-live-smoke.json'),JSON.stringify(result,null,2)+'\n');if(browser)await browser.close()}

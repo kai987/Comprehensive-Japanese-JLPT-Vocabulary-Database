@@ -2,5 +2,8 @@
   "schema": 1,
   "itCommit": "a12eee165213d1aa639114f7d31b40882e54c19e",
   "n1Commit": "b27ea726881f3e561e81ec36fa2bfa86c973a0df",
-  "dictionarySnapshot": "18bcfffb78a3d3d00b2d54280aa9569bceb712dd251e4cf1b0214f03c392df66"
+  "dictionarySnapshot": "18bcfffb78a3d3d00b2d54280aa9569bceb712dd251e4cf1b0214f03c392df66",
+  "itSdkCommit": "a3cb4300df2d3d812dfb8a264878c0b8ad3c4f12",
+  "n1SdkCommit": "7d1990af77189b0027c0eb20343e8d571d3dbc6d",
+  "registrySdkCommit": "e9d7bdeab06305f8f15da6320e61899a3a935b29"
 }

@@ -74,7 +74,20 @@ try{
   assert.equal(referenceKey(route.target.ent_seq,route.target.form,route.target.reading),selected.key);
   return url;
  }
- const stored=page=>page.evaluate(()=>Object.fromEntries(Object.keys(localStorage).filter(k=>k.startsWith('n1-')).sort().map(k=>[k,localStorage.getItem(k)])));
+ // Preserve both the legacy keys and the current N1 IndexedDB history.
+ // Only inspect this disposable browser's N1 stores.
+ const stored=page=>page.evaluate(async()=>{
+  const local=Object.fromEntries(Object.keys(localStorage).filter(k=>k.startsWith('n1-')).sort().map(k=>[k,localStorage.getItem(k)]));
+  const name='n1-compact-learning-production-v1';
+  if(!(await indexedDB.databases()).some(d=>d.name===name))return {local};
+  const read=req=>new Promise((resolve,reject)=>{req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)});
+  const db=await read(indexedDB.open(name));
+  try{
+   const stores=[...db.objectStoreNames],tx=db.transaction(stores);
+   const rows=await Promise.all(stores.map(async key=>[key,await read(tx.objectStore(key).getAll())]));
+   return {local,records:Object.fromEntries(rows)};
+  }finally{db.close()}
+ });
  const cards=page=>page.evaluate(async()=>{
   const name='comprehensive-japanese-jlpt-study-v1';
   if(!(await indexedDB.databases()).some(x=>x.name===name))return [];
@@ -89,7 +102,17 @@ try{
  const nb=await boxFor(n1,selected.n1);
  const card=nb.locator('xpath=ancestor::*[@data-vocabulary-id][1]');
  await card.getByRole('button',{name:'要復習',exact:true}).click();
- const before=await stored(n1);assert.ok(before['n1-progress'],'Expected original progress to be saved');
+ const vocabId=await card.getAttribute('data-vocabulary-id');
+ await card.locator('.status-btn.active.review').waitFor({state:'visible'});
+ await n1.getByText(/保存済み（保存待ち 0 件・未永続化 0 件）/).waitFor();
+ await n1.reload({waitUntil:'domcontentloaded'});
+ await card.locator('.status-btn.active.review').waitFor({state:'visible'});
+ const before=await stored(n1);
+ if(before.records){
+  assert.equal(before.records.pending.length,0);
+  assert.ok(before.records.commits.some(c=>c.payload.includes(JSON.stringify(['vocab',vocabId]))&&c.payload.includes('"value":"review"')),
+   'Expected original vocabulary progress in the durable N1 history');
+ }else assert.ok(before.local['n1-progress'],'Expected original progress to be saved');
  await nb.getByRole('button',{name:'共通辞書で確認',exact:true}).click();
  const nlink=await href(nb,'n1');mark('n1LiveHandoff');
  stage='explicit confirmation and first card';
@@ -133,7 +156,15 @@ try{
  const download=await downloading,backup=JSON.parse(await readFile(await download.path(),'utf8'));
  assert.equal(backup.schema,1);assert.equal(backup.format,'jlpt-study');assert.deepEqual(backup.cards,rated);
  await review.locator('input[type=file]').setInputFiles({name:'isolated-review-backup.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(backup))});
- await review.getByRole('status').filter({hasText:/^备份合并成功，共 1 张卡片(?:；如有其他分卷，请继续导入。)?$/}).waitFor();
+ if(await review.locator('.progress-backup').count()){
+  await review.locator('[data-confirm]').waitFor();
+  assert.deepEqual(await cards(review),rated);
+  assert.equal(await review.locator('[data-state=same]').count(),1);
+  await review.locator('[data-confirm]').click();
+  await review.getByRole('status').filter({hasText:/^备份合并成功 · 更改数 0$/}).waitFor();
+ }else{
+  await review.getByRole('status').filter({hasText:/^备份合并成功，共 1 张卡片(?:；如有其他分卷，请继续导入。)?$/}).waitFor();
+ }
  assert.deepEqual(await cards(review),rated);assert.deepEqual(await stored(n1),before);
  mark('backupExportImportPreservesHistory');
  result.status='pass';

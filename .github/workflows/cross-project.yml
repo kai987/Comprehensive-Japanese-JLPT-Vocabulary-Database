@@ -25,7 +25,7 @@ jobs:
       - name: Read pinned source commits
         id: sources
         run: |
-          node --input-type=module -e "import {readFileSync} from 'node:fs';let s=JSON.parse(readFileSync('integration/sources.json'));for (const k of ['itCommit','n1Commit']) {if(!/^[0-9a-f]{40}$/.test(s[k]))throw Error('Invalid source pin');console.log(k+'='+s[k])}" >> "$GITHUB_OUTPUT"
+          node --input-type=module -e "import {readFileSync} from 'node:fs';let s=JSON.parse(readFileSync('integration/sources.json'));for (const k of ['itCommit','n1Commit','itSdkCommit','n1SdkCommit','registrySdkCommit']) {if(!/^[0-9a-f]{40}$/.test(s[k]))throw Error('Invalid source pin');console.log(k+'='+s[k])}" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@v4
         with:
           repository: kai987/japan-it-ai-daily
@@ -44,6 +44,28 @@ jobs:
           repository: kai987/Japanese-N1-Immersive-Sparring-Partner
           ref: ${{ steps.sources.outputs.n1Commit }}
           path: consumer-n1
+          persist-credentials: false
+      # The 4,125 historical occurrences stay fixed. Check their SDK at
+      # the original dictionary revision as well as today's deployed pair.
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ steps.sources.outputs.registrySdkCommit }}
+          path: registry-sdk
+          sparse-checkout: web/public/sdk/v1
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: kai987/japan-it-ai-daily
+          ref: ${{ steps.sources.outputs.itSdkCommit }}
+          path: current-it
+          sparse-checkout: src/vendor/jlpt-vocab
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: kai987/Japanese-N1-Immersive-Sparring-Partner
+          ref: ${{ steps.sources.outputs.n1SdkCommit }}
+          path: current-n1
+          sparse-checkout: src/vendor/jlpt-vocab
           persist-credentials: false
       - name: Install locked IT archive parser dependencies
         working-directory: consumer-it
@@ -90,9 +112,18 @@ jobs:
           python3 scripts/public_catalog.py check "$dest" "$PRODUCER"
       - name: Verify shared SDK source equality
         run: |
+          set -euo pipefail
           for p in client.mjs client.d.mts; do
-            cmp "web/public/sdk/v1/$p" "consumer-it/src/vendor/jlpt-vocab/$p"
-            cmp "web/public/sdk/v1/$p" "consumer-n1/src/vendor/jlpt-vocab/$p"
+            cmp "registry-sdk/web/public/sdk/v1/$p" "consumer-it/src/vendor/jlpt-vocab/$p"
+            cmp "registry-sdk/web/public/sdk/v1/$p" "consumer-n1/src/vendor/jlpt-vocab/$p"
+          done
+          for dir in current-it current-n1; do
+            for p in client.mjs client.d.mts lexical.mjs lexical.d.mts extension-data.mjs context-data.mjs; do
+              cmp "web/public/sdk/v1/$p" "$dir/src/vendor/jlpt-vocab/$p"
+            done
+            for p in handoff.mjs handoff.d.mts; do
+              cmp "web/src/$p" "$dir/src/vendor/jlpt-vocab/$p"
+            done
           done
       - name: Verify shared handoff source equality
         run: |
@@ -140,7 +171,13 @@ jobs:
           it_pid=$!
           verify_release kai987/Japanese-N1-Immersive-Sparring-Partner "$(git -C consumer-n1 rev-parse HEAD)" &
           n1_pid=$!
+          verify_release kai987/japan-it-ai-daily "$(git -C current-it rev-parse HEAD)" &
+          current_it_pid=$!
+          verify_release kai987/Japanese-N1-Immersive-Sparring-Partner "$(git -C current-n1 rev-parse HEAD)" &
+          current_n1_pid=$!
           status=0
+          wait "$current_it_pid" || status=1
+          wait "$current_n1_pid" || status=1
           wait "$it_pid" || status=1
           wait "$n1_pid" || status=1
           exit "$status"
