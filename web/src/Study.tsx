@@ -1,3 +1,7 @@
+import {DailyGoal,StudyProgress} from './StudyProgress.tsx';
+import {studyProgress} from './study-progress.ts';
+import {Practice} from './Practice.tsx';
+import './study.css';
 import {useUi} from './ui-language.tsx';
 import {memo,useEffect,useMemo,useRef,useState} from 'react';
 import {Rating} from 'ts-fsrs';
@@ -27,6 +31,8 @@ const CardList=memo(function CardList({cards}:{cards:StudySnapshot['cards']}){
 export function StudyPanel({meta}:{meta:Manifest}){
  const {t,lang}=useUi();
  const [language,setLanguage]=useState(definitionLanguage);
+ const [panel,setPanel]=useState<'review'|'practice'|'progress'>('review');
+ const [initialWeak,setInitialWeak]=useState(false);
  const [session]=useState(createStudySession),[snapshot,setSnapshot]=useState<StudySnapshot>({cards:[],schedule:[]});
  const [active,setActive]=useState<Active>(),[reveal,setReveal]=useState(false),[busy,setBusy]=useState(false),[message,setMessage]=useState(''),[now,setNow]=useState(Date.now());
  const {cards,schedule}=snapshot;
@@ -62,7 +68,7 @@ export function StudyPanel({meta}:{meta:Manifest}){
  },[]);
  useEffect(()=>()=>{for(const file of downloads)URL.revokeObjectURL(file.url)},[downloads]);
  const due=dueCount(schedule,now);
- const reviewCount=useMemo(()=>cards.reduce((n,c)=>n+c.reviews.length,0),[cards]);
+ const stats=useMemo(()=>studyProgress(cards,now),[cards,now]);
  async function next(current?:StudySnapshot){
   if(lock.current)return;lock.current=true;const id=++token.current;const signal=requests.current.start();setBusy(true);setReveal(false);setMessage('');setActive(undefined);
   try{
@@ -112,8 +118,16 @@ export function StudyPanel({meta}:{meta:Manifest}){
  const showMeaning=reveal||active?.status==='changed';
  const meaning=useMemo(()=>showMeaning?studyMeaning(e,current,language,t):'',[showMeaning,e,current,language,t]);
  return <section className="study">
- <div className="studyhead"><div><h2>{t("智能复习 · FSRS-6")}</h2><p className="muted">{t("学习记录仅保存在当前浏览器，不上传服务器。可导出备份。")}</p></div><button className="secondary" disabled={busy} onClick={()=>{skipped.current.clear();void next()}}>{t("开始 / 刷新复习")}</button></div>
- <div className="metrics"><div><small>{t("卡片总数")}</small><strong>{cards.length}</strong></div><div><small>{t("已到期")}</small><strong>{due}</strong></div><div><small>{t("复习次数")}</small><strong>{reviewCount}</strong></div></div>
+ <div className="studyhead"><div><h2>{t("智能复习 · FSRS-6")}</h2><p className="muted">{t("学习记录仅保存在当前浏览器，不上传服务器。可导出备份。")}</p></div>{panel==='review'&&<button className="secondary" disabled={busy} onClick={()=>{skipped.current.clear();void next()}}>{t("开始 / 刷新复习")}</button>}</div>
+ <nav className="study-nav" aria-label={t('学习模式')}>
+  {(['review','practice','progress'] as const).map((value,i)=><button key={value} type="button" aria-pressed={panel===value}
+   disabled={busy} onClick={()=>{if(value!==panel){setPanel(value);setInitialWeak(false)}}}>{t(['到期复习','词汇练习','学习进度'][i])}</button>)}
+ </nav>
+ <div hidden={panel==='practice'}><DailyGoal count={stats.today.cards}/></div>
+ {panel==='progress'?<StudyProgress stats={stats} onPractice={()=>{setInitialWeak(true);setPanel('practice')}}/>:
+ panel==='practice'?<Practice weak={stats.weak} initialWeak={initialWeak} meta={meta} language={language}
+  onSaved={()=>void refresh().catch(e=>setMessage(String(e)))}/>:<>
+ <div className="metrics"><div><small>{t("卡片总数")}</small><strong>{cards.length}</strong></div><div><small>{t("已到期")}</small><strong>{due}</strong></div><div><small>{t("复习次数")}</small><strong>{stats.attempts}</strong></div></div>
  <div className="definition-toolbar" aria-label={t("复习释义语言")}><span>{t("释义语言")}</span><div className="language-buttons">{([['ja',t("日文优先")],['zh',t("中文")],['en',t("英文")]] as const).map(([value,label])=><button type="button" key={value} aria-pressed={language===value} onClick={()=>{setLanguage(value);rememberDefinitionLanguage(value)}}>{label}</button>)}</div></div>
  {message&&<p role="status" className="info">{t(message)}</p>}
  {active&&current&&<article className="flash"><small>JMdict #{current.entryId} {t("· 已复习")} {current.reviews.length} {t("次")}</small><h2 lang="ja">{current.form}</h2>
@@ -122,5 +136,6 @@ export function StudyPanel({meta}:{meta:Manifest}){
  <div className="backup"><button className="secondary" disabled={busy} onClick={()=>void download()}>{t("导出学习备份")}</button><label>{t("导入并安全合并")}<input type="file" accept=".json,application/json" disabled={busy} onChange={ev=>{void restore(ev.target.files?.[0]);ev.target.value=''}}/></label></div>
  {downloads.length>0&&<div aria-label={t("学习备份下载")}><p>{downloads.length>1?t("请保存全部分卷，恢复时逐卷导入："):t("备份下载：")}</p><ul>{downloads.map(file=><li key={file.url}><a href={file.url} download={file.filename}>{file.filename}</a></li>)}</ul></div>}
  <CardList cards={cards}/>
+ </>}
  </section>
 }

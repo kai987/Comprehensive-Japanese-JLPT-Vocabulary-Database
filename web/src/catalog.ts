@@ -305,7 +305,7 @@ function studyFields(entry:Entry):Entry{
  const {id,forms,readings,pairs,senses,translations,chineseReferences,chineseSupplements,japaneseDefinitions,japaneseStatus}=entry;
  return {id,forms,readings,pairs,senses,translations,chineseReferences,chineseSupplements,japaneseDefinitions,japaneseStatus};
 }
-export type DetailView='dictionary'|'study';
+export type DetailView='dictionary'|'study'|'practice';
 export async function detail(m:Manifest,id:number,signal?:AbortSignal,view:DetailView='dictionary'):Promise<Entry>{
  if(!Number.isSafeInteger(id)||id<=0)throw new Error('无效的词条编号');
  if(m.mode==='local'){
@@ -316,6 +316,13 @@ export async function detail(m:Manifest,id:number,signal?:AbortSignal,view:Detai
  }
  const failure=(error:unknown)=>error instanceof Error?error:new Error(String(error));
  const core=detailRows(m,'entries/'+(id%1024)+'.json');
+ // A level quiz needs the exact pairs, senses and aligned source examples.
+ // Avoid fetching pitch, learning and reference layers for every candidate.
+ if(view==='practice'){
+  const entry=(await core).find(row=>row.id===id);
+  if(!entry)throw Error('当前词典快照没有此词条');
+  return entry;
+ }
  const learningRows=view==='study'?undefined:loadJapaneseLearning(m,id,path=>shardJson(m,path),root(m)).catch(failure);
  const pitch=view==='study'?undefined:core.then(rows=>{const e=rows.find(r=>r.id===id);return e&&pitchInScope(e)?loadPitchAccent(m,id,path=>shardJson(m,path),root(m)):undefined}).catch(failure);
  const [rows,[refs,supplements],japanese,learning,accent]=await Promise.all([core,chineseDetails(m,id),loadJapaneseDetails(m,id,path=>shardJson(m,path),root(m)).catch(failure),learningRows,pitch]);
