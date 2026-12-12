@@ -1,3 +1,4 @@
+import {NotebookButton} from './NotebookAccess.tsx';
 import {ExampleLayer} from './ExampleLayer.tsx';
 import {useEffect,useMemo,useRef,useState} from 'react';
 import {detail,search} from './catalog-client.ts';
@@ -91,7 +92,7 @@ export function SentenceLookup({meta,initial,hints,close,open}:Props){
     return <ExampleLayer key={hit.id+'/'+hit.reading} meta={meta} entry={top.entry}>
      <div className="context-heading">
       <h3 lang="ja">{top.pair.form} {top.pair.form!==top.pair.reading&&<span>{top.pair.reading}</span>}</h3>
-      <div>{first&&first!==top&&<button className="text-button" data-context-compare onClick={()=>setCompare(top)}>
+      <div><NotebookButton capture={{entry:top.entry,pair:top.pair,sense:top.sense.id}}/>{first&&first!==top&&<button className="text-button" data-context-compare onClick={()=>setCompare(top)}>
        {t('与首项对比')}</button>}
        <button className="text-button" onClick={()=>open(hit.id)}>{t('查看完整词条')} →</button>
       </div>

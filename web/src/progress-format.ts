@@ -1,3 +1,5 @@
+import {emptyBook,portable,validateBook} from './notebook.ts';
+import type {Book} from './notebook.ts';
 import {backup,parseBackup} from './review.ts';
 import type {StudyCard} from './review.ts';
 import {courseFor,courseProof,validCheckpoint,validProgress,validLevel,lessonSize} from './learning-path.ts';
@@ -12,8 +14,8 @@ const hash=(s:unknown):s is string=>typeof s==='string'&&/^[a-f0-9]{64}$/.test(s
 const object=(v:unknown):v is Record<string,unknown>=>!!v&&typeof v==='object'&&!Array.isArray(v);
 function check(ok:unknown):asserts ok{if(!ok)throw Error('备份格式无效')}
 export type SavedLesson=Checkpoint&{level?:string};
-export type LocalData={cards:StudyCard[];lessons:Checkpoint[];held:SavedLesson[];courses:CourseProof[];settings:Settings};
-export type Incoming={cards:StudyCard[];lessons:SavedLesson[];courses:Course[];settings:Settings};
+export type LocalData={cards:StudyCard[];lessons:Checkpoint[];held:SavedLesson[];courses:CourseProof[];settings:Settings;notebook?:Book};
+export type Incoming={cards:StudyCard[];lessons:SavedLesson[];courses:Course[];settings:Settings;notebook?:Book};
 export const lessonKey=(item:Checkpoint)=>item.key+'/'+item.lesson;
 
 export async function checksum(data:unknown){
@@ -73,7 +75,7 @@ export async function decodeProgress(text:string):Promise<Incoming>{
  if(size>maxProgressBytes)throw Error('进度备份超过64 MiB');
  const input:unknown=JSON.parse(text);
  check(object(input));
- if(input.schema!==1)throw Error('不兼容的备份版本或算法');
+ if(input.schema!==1&&!(input.format==='jlpt-progress'&&input.schema===2))throw Error('不兼容的备份版本或算法');
  if(input.format==='jlpt-study'){
   check(size<=BACKUP_MAX_BYTES);
   return {cards:parseBackup(input),lessons:[],courses:[],settings:{}};
@@ -85,6 +87,8 @@ export async function decodeProgress(text:string):Promise<Incoming>{
  if(input.format!=='jlpt-progress')throw Error('不兼容的备份版本或算法');
  const data=input.data;
  check(object(data)&&hash(input.sha256)&&input.sha256===await checksum(data));
+ check(input.schema===2||!Object.hasOwn(data,'notebook'));
+ const notebook=input.schema===2?validateBook(data.notebook):undefined;
  const courses=await verifiedCourses(data.courses);
  const byKey=new Map(courses.map(c=>[c.key,c]));
  const records=lessons(data.lessons);
@@ -92,7 +96,7 @@ export async function decodeProgress(text:string):Promise<Incoming>{
   const course=byKey.get(row.key);
   if(course)check((!row.level||row.level===course.level)&&validCheckpoint(course,row));
  }
- return {cards:parseBackup(data.review),lessons:records,courses,settings:settings(data.settings)};
+ return {cards:parseBackup(data.review),lessons:records,courses,settings:settings(data.settings),...(notebook?{notebook}:{})};
 }
 
 export async function readProgressFile(file:Pick<File,'size'|'text'>){
@@ -101,13 +105,15 @@ export async function readProgressFile(file:Pick<File,'size'|'text'>){
  return decodeProgress(await file.text());
 }
 
-export async function encodeProgress(local:LocalData,active:Course[]){
+export async function encodeProgress(local:LocalData,active:Course[],includeNotebook=false){
  const available=new Map([...await verifiedCourses(local.courses),...active].map(c=>[c.key,c]));
  const rows=[...local.lessons,...local.held];
  const keys=new Set(rows.map(r=>r.key));
  const courses=[...available.values()].filter(c=>keys.has(c.key)).map(courseProof);
- const data={review:backup(local.cards),lessons:rows,courses,settings:local.settings};
- const text=JSON.stringify({format:'jlpt-progress',schema:1,data,sha256:await checksum(data)});
+ const book=includeNotebook?local.notebook??emptyBook():undefined;
+ const data={review:backup(local.cards),lessons:rows,courses,settings:local.settings,
+  ...(book?{notebook:{lists:book.lists,words:book.words.map(portable)}}:{})};
+ const text=JSON.stringify({format:'jlpt-progress',schema:includeNotebook?2:1,data,sha256:await checksum(data)});
  // Never offer a file which cannot be read back.
  await decodeProgress(text);
  return text;

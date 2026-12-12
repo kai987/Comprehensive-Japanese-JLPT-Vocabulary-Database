@@ -230,3 +230,9 @@ details.offline-panel summary{font-size:12px;padding:4px 6px}
  .overview .tabs{width:100%;flex-wrap:wrap}
  .overview .tabs button{flex:1 1 auto;padding-inline:8px;overflow-wrap:anywhere}
 }
+button.notebook-button{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:9px 13px;font-size:14px}
+.notebook-button svg{flex:none}
+.entryhead .notebook-button{margin:4px 0 8px}
+.notebook-button[data-bookmark=saved]{background:var(--accent-soft)}
+.book-pages{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;padding:8px 0}
+[data-review-library] input{max-width:100%;min-height:44px}

@@ -21,7 +21,13 @@ function RecordRow({row,checked,toggle}:{row:Item;checked:boolean;toggle:()=>voi
  const lesson=(r:Checkpoint)=>t('步骤')+' '+r.step+' · '+t('最佳成绩')+' '+(r.best??'—')+' · '+when(r.updated);
  const card=(r:StudyCard)=>t('复习次数')+' '+r.reviews.length+' · '+when(r.reviews.at(-1)?.at??r.createdAt);
  let title:string,old:string|undefined,next:string;
- if(row.kind==='setting'){
+ if(row.kind==='list'){
+  title=t('个人词集');old=row.old?.name;next=row.originalName?row.originalName+' → '+row.next.name:row.next.name;
+ }else if(row.kind==='word'){
+  title=row.next.form+' · '+row.next.reading+' · #'+row.next.entryId;
+  const describe=(w:typeof row.next)=>[w.note,...w.senses.map(s=>'#'+s.number+' '+s.note)].join(' · ')||'—';
+  old=row.old&&describe(row.old);next=describe(row.next);
+ }else if(row.kind==='setting'){
   title=t(labels[row.name]);old=row.old;next=row.next;
  }else if(row.kind==='card'){
   title=row.next.form+' · '+row.next.reading+' · #'+row.next.entryId;
@@ -59,6 +65,7 @@ function Preview({plan,disabled,confirm,cancel}:{plan:Plan;disabled:boolean;conf
   <h4 ref={title} tabIndex={-1}>{t('恢复预览')}</h4>
   <p>{t('本机记录')} · {t('课程数')} {before.lessons.length} · {t('卡片')} {before.cards.length} · {t('偏好设置')} {Object.keys(before.settings).length} · {t('单独保留')} {before.held.length}</p>
   <p>{t('传入记录')} · {t('课程数')} {items.filter(r=>r.kind==='lesson'||r.kind==='held').length} · {t('卡片')} {items.filter(r=>r.kind==='card').length} · {t('偏好设置')} {items.filter(r=>r.kind==='setting').length}</p>
+  {before.notebook&&<p>{t('个人词汇')} · {t('本机记录')} {before.notebook.words.length} / {before.notebook.lists.length} {t('个人词集')} · {t('传入记录')} {items.filter(r=>r.kind==='word').length} / {items.filter(r=>r.kind==='list').length} {t('个人词集')} · {t('导入后需核对词条才能加入复习。')}</p>}
   <p>{t('未勾选的冲突保留本机记录。无法验证的课程单独保存，可再次导出。')}</p>
   <div className="progress-filters">
    {['',...Object.keys(statuses)].map(key=><button key={key} type="button" className="secondary"
@@ -81,7 +88,7 @@ function Preview({plan,disabled,confirm,cancel}:{plan:Plan;disabled:boolean;conf
  </fieldset>;
 }
 
-type Props={meta:Manifest;course?:Course;disabled?:boolean;onChange:()=>void|Promise<void>;children:ReactNode};
+type Props={meta?:Manifest;course?:Course;disabled?:boolean;onChange:()=>void|Promise<void>;children:ReactNode};
 
 export function ProgressBackup({meta,course,disabled,onChange,children}:Props){
  const {t}=useUi();
@@ -90,17 +97,17 @@ export function ProgressBackup({meta,course,disabled,onChange,children}:Props){
  useEffect(()=>{
   void prepareProgress().catch(()=>setError(t('无法读取课程或学习记录，请检查词典和浏览器存储。')));
  },[]);
- async function prepare(mode:'export'|'import'|'saved',file?:File){
+ async function prepare(mode:'export'|'private'|'import'|'saved',file?:File){
   setBusy(true);setStatus('');setError('');setPlan(undefined);
   try{
-   const active=await currentCourses(meta,course);
+   const active=meta?await currentCourses(meta,course):[];
    const incoming=file?await readProgressFile(file):undefined;
-   const local=await readLocal();
-   if(mode==='export'){
-    const text=await encodeProgress(local,active);
+   const local=await readLocal(mode==='private'||!!incoming?.notebook);
+   if(mode==='export'||mode==='private'){
+    const text=await encodeProgress(local,active,mode==='private');
     const url=URL.createObjectURL(new Blob([text],{type:'application/json'}));
     const link=document.createElement('a');
-    link.download='jlpt-progress.json';link.href=url;link.click();
+    link.download=mode==='private'?'jlpt-private-progress.json':'jlpt-progress.json';link.href=url;link.click();
     setTimeout(()=>URL.revokeObjectURL(url),30000);
     setStatus(t('已导出全部学习进度。请妥善保管此文件。'));
    }else{
@@ -108,7 +115,7 @@ export function ProgressBackup({meta,course,disabled,onChange,children}:Props){
     setPlan(await previewProgress(local,data,active));
    }
   }catch(e){
-   setError((mode==='export'?t('无法导出课程记录。'):t('未修改原记录：'))+
+   setError((mode==='export'||mode==='private'?t('无法导出课程记录。'):t('未修改原记录：'))+
     t(e instanceof Error&&['不兼容的备份版本或算法','请重试应用偏好设置','关闭其他页面后重试','进度备份超过64 MiB'].includes(e.message)?e.message:'备份格式无效'));
   }finally{setBusy(false)}
  }
@@ -135,6 +142,8 @@ export function ProgressBackup({meta,course,disabled,onChange,children}:Props){
     const file=e.target.files?.[0];e.target.value='';if(file)void prepare('import',file);
    }}/></label>
   </div>
+  <p>{t('普通导出不含个人词汇。含笔记的备份为可读明文，未加密，请妥善保管。')}</p>
+  <button className="secondary" data-export-private disabled={busy||disabled} onClick={()=>void prepare('private')}>{t('导出进度和个人笔记（可读，未加密）')}</button>
   <div className="progress-controls">
    <button data-recheck className="secondary" disabled={busy||disabled} onClick={()=>void prepare('saved')}>{t('核对本机课程')}</button>
    {children}
