@@ -68,7 +68,7 @@ async function verify(container,id,sense){
 async function save(level){
  await at('.offline-panel summary').click();
  if(level)await at('.offline-choice select').selectOption(level);
- await button(level&&level!=='N5'?'Update dictionary':'Download dictionary').click();
+ await button('Download dictionary').click();
  await at('.offline-current strong').filter({hasText:level||'Full dictionary'}).waitFor({timeout:full?480000:75000});
  await at('.offline-actions .secondary').waitFor();
  await ctx.setOffline(true);await page.reload();await at('[data-context-toggle]').waitFor();

@@ -141,7 +141,7 @@ try{
   await context.setOffline(false);
   await page.goto(root);await at('.hit').first().waitFor();
   await at('.offline-panel summary').click();await at('.offline-choice select').selectOption(c.level);
-  await button(i===0?'Download dictionary':'Update dictionary').click();
+  await button('Download dictionary').click();
   await at('.offline-current strong').filter({hasText:c.level}).waitFor();
   await at('.offline-actions .secondary').waitFor();
   await context.setOffline(true);

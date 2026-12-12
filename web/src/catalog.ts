@@ -3,6 +3,7 @@ import {attachPitchAccent,hasPitchMetadata,loadPitchAccent} from './pitch-accent
 import {pitchInScope} from '../public/sdk/v1/client.mjs';
 import type {PitchPattern,PitchSource,PitchStatus} from './pitch-accent.ts';
 import {createAsyncLru,createSearchCache} from './cache.ts';
+import {selectedManifest,useSaved} from './pack-registry.ts';
 import {openPublicManifest,readVerifiedShard} from './public-integrity.ts';
 import {isChineseGlossPairs} from './chinese-gloss-variants.ts';
 import {pagedBrowse} from './paged-browse.ts';
@@ -125,10 +126,22 @@ async function json<T>(url:string,missing=false,signal?:AbortSignal):Promise<T>{
  return r.json();
 }
 export async function manifest():Promise<Manifest>{
+ if(navigator.serviceWorker?.controller&&(!navigator.onLine||useSaved())){
+  const installed=await selectedManifest().catch(()=>undefined);
+  if(installed)return installed;
+ }
  if(['localhost','127.0.0.1'].includes(location.hostname)&&!(navigator.onLine===false&&navigator.serviceWorker?.controller)){
   const r=await fetch('/api/manifest',{cache:'no-store'}).catch(()=>null);
   if(r?.ok&&r.headers.get('content-type')?.includes('application/json'))return r.json();
- }return openPublicManifest('./data/');
+ }
+ try{return await openPublicManifest('./data/')}
+ catch(error){
+  // A transient disconnect between header requests can produce a mixed pair.
+  // Retry as one atomic installed snapshot, never as independent fragments.
+  const installed=await selectedManifest().catch(()=>undefined);
+  if(installed)return installed;
+  throw error;
+ }
 }
 let publicDataBase='./data/';
 /** Only the dedicated worker supplies an absolute page-relative base. */

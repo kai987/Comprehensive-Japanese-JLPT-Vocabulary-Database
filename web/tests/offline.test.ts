@@ -62,7 +62,10 @@ test('a failed update keeps the prior generation and retry publishes only comple
  mock('navigator',{serviceWorker:{register:async(url:URL)=>{
   scripts.push(url.href);
   const scriptURL=stale?scripts[0]:url.href;
-  return {active:Object.assign(new EventTarget(),{state:'activated',scriptURL})};
+  return {active:Object.assign(new EventTarget(),{state:'activated',scriptURL,
+   postMessage:({type,id}:{type:string;id:string},[port]:MessagePort[])=>{
+    port.postMessage({type,ok:stores.has('jlpt:https://example.invalid/dictionary/:catalog:'+id)});port.close();
+   }})};
  }},locks:{request:async(_k:string,_opts:unknown,run:Function)=>run(true)}});
  const v1='1'.repeat(20),v2='2'.repeat(20);
  let data=snapshot(v1);

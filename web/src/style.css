@@ -203,3 +203,26 @@ details.offline-panel summary{font-size:12px;padding:4px 6px}
 .update-notice{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:16px 0;padding:16px 20px;color:var(--heading);border:1px solid var(--accent);border-radius:12px;background:var(--accent-soft)}
 .update-notice p{font-size:14px;margin:6px 0 0}
 .update-notice button{white-space:nowrap}
+
+/* The offline library stays within the viewport, including in landscape. */
+.offline-panel .offline-body{width:min(416px,calc(100vw - 40px));max-height:min(640px,65dvh);overscroll-behavior:contain;line-height:1.45;white-space:normal}
+.offline-body .pack-row{border-top:1px solid var(--line);padding:12px 0;display:grid;gap:6px;overflow-wrap:anywhere}
+.pack-row small{color:var(--muted);font-variant-numeric:tabular-nums}
+.offline-body .pack-buttons,.offline-body .offline-actions{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.offline-body .offline-feedback{position:sticky;top:-15px;z-index:1;background:var(--surface);margin:10px 0}
+.offline-feedback p:not(:empty){background:var(--accent-soft);padding:9px;border-radius:7px}
+.offline-body progress{min-width:64px;flex:1}
+.offline-body button,.offline-body .offline-actions button{padding:8px 11px;font-size:13px;white-space:normal}
+.offline-body :is(button,select){min-height:44px;min-width:44px}
+@media(max-width:768px),(pointer:coarse){
+ main :is(button,select,summary,input[type=search],input[type=text]){min-height:44px!important}
+ /* WebKit caps the native menu at 20px. Keep the native picker and keyboard behavior. */
+ main select{appearance:none;padding-inline-end:26px!important;
+  background-image:linear-gradient(45deg,transparent 49%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 51%);
+  background-size:5px 5px;background-position:calc(100% - 15px) center,calc(100% - 10px) center;background-repeat:no-repeat}
+ @media(forced-colors:active){main select{appearance:auto;background-image:none}}
+ main :is(button,select,summary){min-width:44px}
+ main .offline-panel summary{line-height:26px}
+ .offline-panel .offline-body{padding:12px}
+ .offline-body .offline-feedback{top:-12px}
+}
