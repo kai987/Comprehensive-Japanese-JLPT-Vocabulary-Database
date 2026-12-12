@@ -1,0 +1,46 @@
+{
+  "root": "https://kai987.github.io/Comprehensive-Japanese-JLPT-Vocabulary-Database/",
+  "entry": "./assets/index-C5wOJjpS.js",
+  "title": "日本語词汇数据库 · JLPT Vocabulary",
+  "browser": "156.0.8078.4",
+  "checks": [
+    {
+      "lang": "zh",
+      "source": 100083,
+      "audio": "device-tts",
+      "transcript": true,
+      "writtenAccent": true
+    },
+    {
+      "lang": "ja",
+      "source": 100083,
+      "audio": "device-tts",
+      "transcript": true,
+      "writtenAccent": true
+    },
+    {
+      "lang": "en",
+      "source": 100083,
+      "audio": "device-tts",
+      "transcript": true,
+      "writtenAccent": true
+    }
+  ],
+  "regions": [
+    {
+      "offlineLevel": "N3",
+      "source": 162306,
+      "audio": "device-tts"
+    }
+  ],
+  "errors": [],
+  "localProbes": 0,
+  "permissions": [],
+  "audioActivated": false,
+  "microphoneActivated": false,
+  "mediaOverrides": false,
+  "viewports": [
+    "1280x880",
+    "375x812"
+  ]
+}

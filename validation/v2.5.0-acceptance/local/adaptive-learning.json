@@ -1,0 +1,63 @@
+{
+  "root": "http://127.0.0.1:18505/",
+  "fixedTime": "2026-12-13T03:00:00.000Z",
+  "zone": "Asia/Tokyo",
+  "coverage": [
+    {
+      "level": "N5",
+      "words": 692,
+      "online": true,
+      "offline": true,
+      "offlineReload": true,
+      "placementIsolated": true
+    },
+    {
+      "level": "N4",
+      "words": 646,
+      "online": true,
+      "offline": true,
+      "offlineReload": true,
+      "placementIsolated": true
+    },
+    {
+      "level": "N3",
+      "words": 1648,
+      "online": true,
+      "offline": true,
+      "offlineReload": true,
+      "placementIsolated": true
+    },
+    {
+      "level": "N2",
+      "words": 1737,
+      "online": true,
+      "offline": true,
+      "offlineReload": true,
+      "placementIsolated": true
+    },
+    {
+      "level": "N1",
+      "words": 3054,
+      "online": true,
+      "offline": true,
+      "offlineReload": true,
+      "placementIsolated": true
+    }
+  ],
+  "placementRequests": 0,
+  "placementWrites": 0,
+  "suggested": "N4",
+  "manualLevelRetained": "N5",
+  "masteryTotalsMatch": true,
+  "planOrder": [
+    "due",
+    "missed",
+    "resume",
+    "new"
+  ],
+  "repeatable": true,
+  "explicitRatings": 1,
+  "goalBefore": 8,
+  "goalAfter": 3,
+  "errors": []
+}

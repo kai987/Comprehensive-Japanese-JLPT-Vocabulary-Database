@@ -1,0 +1,33 @@
+{
+  "root": "http://127.0.0.1:18505/",
+  "levels": [
+    "N5",
+    "N4",
+    "N3",
+    "N2",
+    "N1"
+  ],
+  "checkpoints": 11,
+  "history": 2,
+  "preferences": [
+    "goal",
+    "level",
+    "definitions",
+    "language",
+    "theme",
+    "hints"
+  ],
+  "legacyExporter": "79f1f04981f1a13312ad99a7585547f7240cb3c7",
+  "previewUnchanged": true,
+  "restoreNetworkRequests": 0,
+  "canceled": true,
+  "corruptRejected": true,
+  "transactionAbortRolledBack": true,
+  "idempotent": true,
+  "explicitConflict": true,
+  "verifiedTransfer": 1,
+  "heldForRecheck": 1,
+  "offlineLevel": "N5",
+  "offlineAllLevelsRestored": true,
+  "errors": []
+}

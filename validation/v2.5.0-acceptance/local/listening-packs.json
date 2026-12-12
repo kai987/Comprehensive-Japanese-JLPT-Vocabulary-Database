@@ -1,0 +1,56 @@
+{
+  "root": "http://127.0.0.1:18505/",
+  "title": "Japanese Vocabulary Database · JLPT Vocabulary",
+  "mode": "packs",
+  "catalog": "869eb6e668e38e1ab4ab",
+  "browser": "156.0.8078.4",
+  "desktop": {
+    "width": 1240,
+    "height": 900
+  },
+  "mobile": {
+    "width": 375,
+    "height": 812
+  },
+  "completed": [
+    "100083",
+    "171597",
+    "234451",
+    "188051",
+    "210481",
+    "143025",
+    "169351",
+    "222446",
+    "137812",
+    "198077",
+    "162306",
+    "149359",
+    "147991",
+    "197942",
+    "171543",
+    "152679",
+    "179286",
+    "119174",
+    "124574",
+    "143762",
+    "191010",
+    "176543",
+    "175904",
+    "157816",
+    "182893"
+  ],
+  "checks": [
+    "N5 offline with real download",
+    "N4 offline with real download",
+    "N3 offline with real download",
+    "N2 offline with real download",
+    "N1 offline with real download"
+  ],
+  "media": "Simulated Japanese voice and Web Audio silent tracks only. No microphone or audible test.",
+  "unchangedBackup": "d6e5e0bf61e34e2347e7995c8f01eb0bdcfac576f21d96088f18969770fdf82c",
+  "leaks": 0,
+  "external": 0,
+  "posts": 0,
+  "errors": [],
+  "localApiProbes": 11
+}

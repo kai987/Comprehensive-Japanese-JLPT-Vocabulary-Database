@@ -1,0 +1,74 @@
+{
+  "version": "2.5.0",
+  "base": "6293ca99230b988a78aaedeadb64a2ae38ec3eba",
+  "head": "1910fd15cfa9ee0bb2574d82fd860c8f5fcf5cfc",
+  "testMerge": "fb1a3fdbfeb28b29a7788669ece0a7d97c46f530",
+  "merge": "bae97e2732f5eec684d6ce0a7cdbf5d5e6b1e662",
+  "tree": "7260e797ed5560decf2ae50fedbd2a163e637c40",
+  "development": {
+    "branch": "feat/v2.5.0-listening-pronunciation",
+    "url": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/tree/feat/v2.5.0-listening-pronunciation",
+    "head": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/commit/1910fd15cfa9ee0bb2574d82fd860c8f5fcf5cfc"
+  },
+  "archive": {
+    "branch": "archive/v2.5.0-acceptance",
+    "url": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/tree/archive/v2.5.0-acceptance/validation/v2.5.0-acceptance",
+    "parent": "bae97e2732f5eec684d6ce0a7cdbf5d5e6b1e662"
+  },
+  "pullRequest": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/pull/101",
+  "baseUrl": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/commit/6293ca99230b988a78aaedeadb64a2ae38ec3eba",
+  "mergeUrl": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/commit/bae97e2732f5eec684d6ce0a7cdbf5d5e6b1e662",
+  "priorAcceptance": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/tree/0a3c34f35c951a5f531c636a5eaecc5d1a030338/validation/v2.4.0-acceptance",
+  "prCI": {
+    "SDK performance and historical equivalence": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/49015423802",
+    "Catalog memory and browser performance": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/49015423806",
+    "Vocabulary web CI": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/49015423795",
+    "Vocabulary infrastructure CI": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/49015423953",
+    "Production dictionary build equivalence": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/49015423785"
+  },
+  "mainCI": {
+    "Vocabulary web CI": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/49017620285",
+    "Vocabulary infrastructure CI": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/49017620274",
+    "Public vocabulary Pages": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/49017620288"
+  },
+  "pages": {
+    "id": 8500994146,
+    "sha": "bae97e2732f5eec684d6ce0a7cdbf5d5e6b1e662",
+    "url": "https://api.github.com/repos/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/deployments/8500994146",
+    "status": "success",
+    "environment": "github-pages",
+    "site": "https://kai987.github.io/Comprehensive-Japanese-JLPT-Vocabulary-Database/",
+    "log": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/49017620288/job/150771709962",
+    "updated": "2026-12-12T19:43:16Z"
+  },
+  "site": "https://kai987.github.io/Comprehensive-Japanese-JLPT-Vocabulary-Database/#review",
+  "liveFilesCompared": 78,
+  "catalog": "869eb6e668e38e1ab4ab",
+  "inventorySha256": "b002bde993d13bb61f13bbe0df13569e60d91ef9a93603a729804937a21fd3dd",
+  "checks": {
+    "catalogFiles": 4015,
+    "identicalCourseAndQualityReports": true,
+    "contextAndOrdinaryMatches": 19,
+    "rankingMatches": 4,
+    "allThreeDictationModes": true,
+    "packs": 5,
+    "offlineBackup": true,
+    "interruptedUpgrade": true,
+    "recovery": true
+  },
+  "localSuites": {
+    "node": 215,
+    "python": 568,
+    "skipped": 0
+  },
+  "courseEntries": 7777,
+  "lessons": 780,
+  "writtenPatterns": 10924,
+  "sourceLinkedPrompts": 25,
+  "promptsPerLevel": 5,
+  "realClips": 0,
+  "recordingPermissionDecisions": "evidence/permissions.json",
+  "audioQualityAssessed": false,
+  "media": "Simulated Japanese voices and synthetic tracks. Additional unmodified Chromium rendering with no media activated. No learner input or recordings stored in this archive.",
+  "scope": "Level is the target word’s community label. Kana cues are project annotations. No independent human review claim."
+}

@@ -1,0 +1,53 @@
+{
+  "catalog": "869eb6e668e38e1ab4ab",
+  "manifestSha256": "139c9502967c32b093268cf8c931885e3d6de6c16b9a154623d407f919c66db1",
+  "entryEvidence": "dictation-evidence.json",
+  "exerciseFile": "web/src/dictation.json",
+  "text": {
+    "credit": "Tanaka Corpus / Tatoeba — https://tatoeba.org/ ; CC BY (source IDs retained)",
+    "terms": "https://www.edrdg.org/wiki/Tanaka_Corpus.html",
+    "corpus": "Professor Yasuhito Tanaka, students and Tatoeba contributors, via JMdict",
+    "license": "https://creativecommons.org/licenses/by/2.0/fr/",
+    "scope": "Previously distributed source sentences, each retaining its Japanese sentence ID. Kana cues and masking added by this project. No human review claim."
+  },
+  "written": {
+    "name": "NINJAL UniDic 2025.12",
+    "license": "BSD-3-Clause",
+    "terms": "licenses/unidic-2025.12/",
+    "attributionPayloadSha256": "6aa0bad08ad4a6453b7e92a91e4ea700c200aba935cc9dd5c377afae984136bf",
+    "patternFileSha256": "71d4eb17e1466981ae78a561fb9c74cbe79c2221caef0fbee78511ea49abcfe5",
+    "patterns": 10924,
+    "use": "Exact dictionary form, reading and applicable sense. Retain alternatives and unknowns."
+  },
+  "naturalRecordings": {
+    "included": 0,
+    "auditioned": 0,
+    "clipDownloads": 0,
+    "handbook": {
+      "readme": "https://repository.ninjal.ac.jp/record/2000145/files/readme_ja.txt",
+      "readmeSha256": "96171eb776b50e0fb01d9bf67eca82f1c1e461204a5f3028f5741f49daa26f39",
+      "metadata": "https://zenodo.org/api/records/10065382",
+      "archive": "verb_handbook_sound_files.20231102.zip",
+      "archiveBytesFromPublisher": 2008444895,
+      "licenseFromPublisher": "cc-by-sa-4.0",
+      "action": "Omitted. Only metadata and terms checked. No individual audio match, audition or edit history."
+    },
+    "tatoeba": {
+      "terms": "https://tatoeba.org/en/downloads",
+      "action": "Omitted. No contributor-specific audio permission and audition established for these items."
+    }
+  },
+  "deviceSpeech": {
+    "selector": "localService === true, Japanese only",
+    "redistributed": false,
+    "cached": false,
+    "inputs": "Fixed catalog readings and project kana cues only"
+  },
+  "recording": {
+    "lifetime": "In-memory question only, six seconds maximum per take",
+    "onRequestOnly": true,
+    "audioExport": false,
+    "uploaded": false,
+    "physicalTest": false
+  }
+}
