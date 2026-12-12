@@ -6,10 +6,20 @@ const shellCache=prefix+'shell:'+revision;
 const assets=new Set(shell.map(path=>new URL(path,scope).href));
 const pointer=scope+'offline-version';
 const index=scope+'index.html';
+const entry=shell.find(path=>/^assets\/index-[^/]+\.js$/.test(path));
+self.addEventListener('message',event=>{
+ if(event.data?.type==='jlpt-shell'&&entry){
+  event.ports[0]?.postMessage({type:'jlpt-shell',entry:new URL(entry,scope).href});
+ }
+});
 self.addEventListener('install',event=>{
  event.waitUntil((async()=>{
   const cache=await caches.open(shellCache);
   await cache.addAll([...assets].map(url=>new Request(url,{cache:'reload'})));
+  // A CDN may briefly serve index.html from a different deployment.
+  // Keep the old worker active until this shell is internally consistent.
+  const html=await cache.match(index);
+  if(!entry||!html||!(await html.text()).includes('src="./'+entry+'"'))throw Error('Mismatched offline app');
   await self.skipWaiting();
  })());
 });
@@ -39,7 +49,9 @@ async function serve(request,lookup){
   const cached=await lookup();
   if(cached)return cached;
  }
- try{return await fetch(request)}
+ // Never revive stale navigation HTML from the HTTP cache after an
+ // IndexedDB upgrade. The verified shell is the offline fallback.
+ try{return request.mode==='navigate'?await fetch(request,{cache:'no-store'}):await fetch(request)}
  catch(error){
   const cached=await lookup();
   if(cached)return cached;

@@ -7,6 +7,8 @@ import {validLevel} from './learning-path.ts';
 import type {Course} from './learning-path.ts';
 import {loadLessons} from './lesson-store.ts';
 import {levels} from './practice.ts';
+import {DailyLearning} from './DailyLearning.tsx';
+import type {StudySnapshot} from './review.ts';
 import {createStudySession,dueCount} from './review.ts';
 import {goalKey,goalValue,studyProgress} from './study-progress.ts';
 import {observeStudyWrites} from './study-notifications.ts';
@@ -28,26 +30,40 @@ function preferredLevel(){
  return 'N5';
 }
 
-function Today({navigate,level}:{navigate:Navigate;level:string}){
- const {t}=useUi();
- const [summary,setSummary]=useState<{due:number;reviewed:number;goal:number;weak:number}>();
+type Choose=(level:string)=>void;
+type Activity={history:StudySnapshot;now:number;goal:number;due:number;reviewed:number;weak:number;summary:Summary};
+function useActivity(course:Course,summary:Summary){
+ const [data,setData]=useState<Activity>();
+ const [failed,setFailed]=useState(false);
  const [session]=useState(createStudySession);
+ const [revision,refresh]=useState(0);
  useEffect(()=>{
-  let active=true;
-  async function refresh(){
+  let active=true,sequence=0;
+  async function read(){
+   const id=++sequence;
    try{
-    const data=await session.read(),now=Date.now(),stats=studyProgress(data.cards,now);
+    const [history,latest]=await Promise.all([session.read(),loadLessons(course)]);
+    const now=Date.now(),stats=studyProgress(history.cards,now);
     let goal=10;
     try{goal=goalValue(localStorage.getItem(goalKey))??10}catch{}
-    if(active)setSummary({due:dueCount(data.schedule,now),reviewed:stats.today.cards,goal,weak:stats.weak.length});
-   }catch{if(active)setSummary(undefined)}
+    if(active&&id===sequence){
+     setFailed(false);
+     setData({summary:latest,history,now,goal,due:dueCount(history.schedule,now),reviewed:stats.today.cards,weak:stats.weak.length});
+    }
+   }catch{if(active&&id===sequence){setData(undefined);setFailed(true)}}
   }
-  const stop=observeStudyWrites(refresh);
-  window.addEventListener('focus',refresh);
-  const timer=window.setInterval(refresh,60000);
-  void refresh();
-  return ()=>{active=false;stop();window.clearInterval(timer);window.removeEventListener('focus',refresh)};
- },[session]);
+  const stop=observeStudyWrites(read);
+  window.addEventListener('focus',read);
+  window.addEventListener('storage',read);
+  const timer=window.setInterval(read,60000);
+  void read();
+  return ()=>{active=false;stop();window.clearInterval(timer);window.removeEventListener('focus',read);window.removeEventListener('storage',read)};
+ },[course,summary,session,revision]);
+ return {data,failed,refresh:()=>refresh(n=>n+1)};
+}
+
+function Today({navigate,level,summary}:{navigate:Navigate;level:string;summary?:Activity}){
+ const {t}=useUi();
  return <aside className="learn-today">
   <h3>{t('今日学习')}</h3>
   <div className="today-goal">{t('每日目标')} <b>{summary?summary.reviewed+' / '+summary.goal:'—'}</b></div>
@@ -59,7 +75,8 @@ function Today({navigate,level}:{navigate:Navigate;level:string}){
 }
 
 const perPage=6;
-function CourseHome({course,summary,navigate}:{navigate:Navigate}&Loaded){
+function CourseHome({course,summary,navigate,meta,choose}:{navigate:Navigate;meta:Manifest;choose:Choose}&Loaded){
+ const {data,failed,refresh}=useActivity(course,summary);
  const {t,lang}=useUi();
  const {level,lessons}=course;
  const {checkpoints,next}=summary;
@@ -83,8 +100,11 @@ function CourseHome({course,summary,navigate}:{navigate:Navigate}&Loaded){
     </div>
     <button onClick={()=>open(current.number)}>{t(!next?'回顾课程':started?'继续学习':'开始学习')}　→</button>
    </section>
-   <Today navigate={navigate} level={level}/>
+   <Today navigate={navigate} level={level} summary={data}/>
   </div>
+  {data?<DailyLearning course={course} meta={meta} navigate={navigate} choose={choose} refresh={refresh}
+   history={data.history} now={data.now} goal={data.goal} checkpoints={data.summary.checkpoints}/>:
+   failed?<p role="alert">{t('无法读取课程或学习记录，请检查词典和浏览器存储。')} <button onClick={refresh}>{t('重试')}</button></p>:null}
   <div className="section-head lesson-heading">
    <h3>{t('课程目录')} <small>· {level}</small></h3>
    <form onSubmit={e=>{e.preventDefault();const n=Number(find);if(Number.isInteger(n)&&lessons[n-1])open(n)}}>
@@ -111,7 +131,7 @@ function CourseHome({course,summary,navigate}:{navigate:Navigate}&Loaded){
  </>;
 }
 
-function PathContent({meta,route,navigate,level}:Props&{level:string}){
+function PathContent({meta,route,navigate,level,choose}:Props&{level:string;choose:Choose}){
  const {t}=useUi();
  const [loaded,setLoaded]=useState<Loaded>(),[failed,setFailed]=useState(false),[attempt,setAttempt]=useState(0);
  useEffect(()=>{
@@ -136,7 +156,7 @@ function PathContent({meta,route,navigate,level}:Props&{level:string}){
    saved={loaded.summary.checkpoints.get(lesson.number)} navigate={navigate}/>;
  }
  return <>
-  <CourseHome {...loaded} navigate={navigate}/>
+  <CourseHome {...loaded} navigate={navigate} meta={meta} choose={choose}/>
   <LessonBackup meta={meta} course={loaded.course} onChange={async()=>{
    const summary=await loadLessons(loaded.course);
    setLoaded({course:loaded.course,summary});
@@ -148,15 +168,16 @@ export default function Learn({meta,route,navigate}:Props){
  const {t}=useUi();
  const [initial]=useState(preferredLevel);
  const level=meta.offlineLevel??route.level??initial;
- useEffect(()=>{
-  if(!meta.offlineLevel&&route.level)try{localStorage.setItem(lastLevel,level)}catch{}
- },[meta,level,route.level]);
+ function choose(level:string){
+  if(!meta.offlineLevel)try{localStorage.setItem(lastLevel,level)}catch{}
+  navigate({kind:'learn',level});
+ }
  return <section className="learn" aria-label={t('分级学习')}>
   <div className="section-head path-header">
    <h2>{t('分级学习')}</h2>
    <div role="group" aria-label={t('JLPT 等级')}>{levels.map(l=><button key={l} aria-pressed={l===level}
-    disabled={!!meta.offlineLevel&&l!==meta.offlineLevel} onClick={()=>navigate({kind:'learn',level:l})}>{l}</button>)}</div>
+    disabled={!!meta.offlineLevel&&l!==meta.offlineLevel} onClick={()=>choose(l)}>{l}</button>)}</div>
   </div>
-  <PathContent key={level+'/'+(route.lesson??0)} level={level} meta={meta} route={route} navigate={navigate}/>
+  <PathContent choose={choose} key={level+'/'+(route.lesson??0)} level={level} meta={meta} route={route} navigate={navigate}/>
  </section>;
 }
