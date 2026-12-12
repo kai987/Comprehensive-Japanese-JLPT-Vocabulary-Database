@@ -1,0 +1,8 @@
+.listen{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px}
+.playback{min-width:0;overflow-wrap:anywhere}
+.speech-label{font-size:13px;font-weight:600;color:var(--muted)}
+.listen [role=status]:empty{display:none}
+.entryhead .playback{margin-block:10px}
+.entryhead .listen,.word-title .listen{justify-content:flex-start;gap:8px}
+.entryhead .listen button.secondary,.word-title .listen button.secondary{font-size:14px;padding:6px 12px;margin:0}
+.listen [role=alert]{flex-basis:100%;font-size:14px;color:var(--danger)}

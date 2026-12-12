@@ -4,7 +4,7 @@
 
 [日本語（主 README）](../README.md) | [English](README.en.md) | 简体中文
 
-[![Version](https://img.shields.io/badge/release-V2.4.0-blue)](../web/package.json)
+[![Version](https://img.shields.io/badge/release-V2.5.0-blue)](../web/package.json)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-blue)](../requirements.txt)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](../LICENSE)
 [![CI](https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/workflows/ci.yml/badge.svg)](https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/workflows/ci.yml)
@@ -28,6 +28,8 @@
 | 数据质量验证 | 来源追踪与 SHA-256 完整性检查、独立审计、缓存恢复及真实数据浏览器回归测试 |
 
 ## 数据发布情况
+
+**[V2.5.0](v2.5.0.md)** 在「复习 → 词汇练习」中提供 25 道听写与跟读题，每级 5 道。可用设备上的日语合成语音播放，或查看原句、假名及辞书形音调。录音为可选功能，仅在当前题目中临时保留。
 
 **[V2.4.0](v2.4.0.md)** 在句子查词和词条对比中，分别展示词库原始例句与匹配义项、表记和读音的项目补充例句。补充例句不参与语境排序。本版逐条记录了84项仍待核实的问题。
 

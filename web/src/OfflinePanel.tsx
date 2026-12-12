@@ -75,7 +75,11 @@ export function OfflinePanel({meta}:{meta:Manifest}){
     {active.downloaded!==undefined&&<small>{t('上次下载')} {mb(active.downloaded)} · {t('复用文件')} {active.reused?.toLocaleString(lang)}</small>}
    </div>}
    {choose&&<label className="offline-choice">{t('离线范围')}
-    <select value={level} disabled={running||confirm} onChange={e=>{setPlan(undefined);setLevel(e.target.value);setNotice('')}}>
+    <select value={level} disabled={running||confirm} onChange={e=>{
+     // Reselecting the same option does not rerun the effect that builds the plan.
+     if(e.target.value===level)return;
+     setPlan(undefined);setLevel(e.target.value);setNotice('');
+    }}>
      <option value="">{t('完整词典')}</option>
      {canInflate()&&['N5','N4','N3','N2','N1'].map(l=><option key={l}>{l}</option>)}
     </select>
