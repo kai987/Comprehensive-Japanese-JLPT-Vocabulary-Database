@@ -2,6 +2,7 @@ import {browse,detail} from './catalog-client.ts';
 import type {Hit,Manifest} from './catalog.ts';
 import {bindingStatus,signature} from './review.ts';
 import {levels,question,shuffled} from './practice.ts';
+import {lessonPair} from './learning-path.ts';
 import type {QuizMode,Question} from './practice.ts';
 import type {WeakWord} from './study-progress.ts';
 
@@ -46,8 +47,8 @@ export async function createQuestions(meta:Manifest,mode:QuizMode,level:string,w
   const batch=candidates.slice(i,i+3);
   const entries=await Promise.all(batch.map(h=>detail(meta,h.id,signal,'practice')));
   for(const [index,entry] of entries.entries()){
-   const pair=batch[index];
-   if(entry.id!==pair.id||seen.has(pair.form)||!entry.levels?.some(l=>l.level===level))continue;
+   const pair=lessonPair(entry,batch[index]);
+   if(!pair||seen.has(pair.form)||!entry.levels?.some(l=>l.level===level))continue;
    const kind=mode==='exam'?(questions.length%2?'sentence':'reading'):mode;
    const q=question(kind,entry,pair,pool);
    if(q){questions.push(q);seen.add(pair.form)}

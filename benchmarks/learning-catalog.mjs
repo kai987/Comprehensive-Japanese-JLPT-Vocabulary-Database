@@ -6,7 +6,9 @@ import {resolve} from 'node:path';
 import {gunzipSync} from 'node:zlib';
 import {courseFor,lessonSize} from '../web/src/learning-path.ts';
 import {verifyWord,lessonQuestion} from '../web/src/lesson-content.ts';
-import {levels} from '../web/src/practice.ts';
+import {levels,question} from '../web/src/practice.ts';
+import {norm} from '../web/src/catalog.ts';
+import variants from '../web/src/reading-variants.json' with {type:'json'};
 
 const [directory,downloads,output]=process.argv.slice(2);
 if(!output)throw Error('Usage: learning-catalog.mjs CATALOG LEVEL_DOWNLOADS OUTPUT_JSON');
@@ -25,13 +27,33 @@ const catalog=path=>read(manifest.version+'/'+path);
 const levelRows=new Map(levels.map(l=>[l,catalog('levels/'+l+'.json')]));
 const ids=new Set([...levelRows.values()].flat().map(row=>row[0]));
 assert.equal(ids.size,manifest.levelCount);
-const entries=new Map();
+// Independently rebuild the search-derived exclusions from every permitted
+// dictionary pair. Do this before applying any JLPT or offline-level filter.
+const entries=new Map(),allReadings=new Map(),graded=new Set();
+let scanned=0;
 for(let i=0;i<1024;i++){
  for(const entry of catalog('entries/'+i+'.json')){
+  scanned++;
+  for(const {form,reading} of entry.pairs){
+   const key=norm(form);
+   if(!/\p{Script=Han}/u.test(key))continue;
+   if(!allReadings.has(key))allReadings.set(key,new Set());
+   allReadings.get(key).add(norm(reading));
+   if(ids.has(entry.id))graded.add(key);
+  }
   if(!ids.has(entry.id))continue;
   assert.equal(entry.id%1024,i);
   assert.ok(!entries.has(entry.id));entries.set(entry.id,entry);
  }
+}
+assert.equal(scanned,manifest.entries);
+const expected=[...graded].sort().filter(form=>allReadings.get(form).size>1)
+ .map(form=>[form,...[...allReadings.get(form)].sort()]);
+assert.deepEqual(variants,expected,'Stale reading exclusions. Regenerate with benchmarks/reading-variants.mjs');
+function checkReading(q){
+ const allowed=allReadings.get(norm(q.pair.form));
+ assert.equal(new Set(q.choices.map(norm)).size,4);
+ assert.deepEqual(q.choices.filter(option=>allowed.has(norm(option))),[q.answer],q.pair.form);
 }
 
 const results=[];
@@ -45,11 +67,26 @@ for(const [level,rows] of levelRows){
  assert.equal(meta.snapshot,manifest.snapshot);
  assert.match(meta.version,/^[a-f0-9]{20}$/);
  const name='levels/'+level+'.json';
- const index=inv.groups[name];
- assert.ok(Number.isSafeInteger(index)&&index>=0);
- const block=meta.version+'/blocks/'+index+'.json';
- const body=verify(gunzipSync(file(block+'.bin'),{maxOutputLength:8*1024*1024}),inv.files[block]);
- assert.deepEqual(await courseFor(meta.snapshot,level,body[name]),course);
+ const blocks=new Map();
+ function unpack(path){
+  const index=inv.groups[path];
+  assert.ok(Number.isSafeInteger(index)&&index>=0);
+  const block=meta.version+'/blocks/'+index+'.json';
+  if(!blocks.has(index))blocks.set(index,verify(gunzipSync(file(block+'.bin'),{maxOutputLength:8*1024*1024}),inv.files[block]));
+  return blocks.get(index)[path];
+ }
+ assert.deepEqual(await courseFor(meta.snapshot,level,unpack(name)),course);
+ // Exercise the separate standalone practice pool's display pairs too.
+ const pool=unpack('pos/all.json').map(([id,form,reading])=>({id,form,reading}));
+ assert.equal(pool.length,rows.length);
+ let practiceReadings=0;
+ for(const hit of pool){
+  const e=unpack('entries/'+hit.id%1024+'.json').find(entry=>entry.id===hit.id);
+  assert.deepEqual(e,entries.get(hit.id));
+  const {pair}=verifyWord(e,hit,level);
+  const q=question('reading',e,pair,pool.slice(0,60));
+  if(q){checkReading(q);practiceReadings++}
+ }
  const checks={reading:0,sentence:0,selfCheck:0};
  let normalizedPairs=0;
  for(const lesson of course.lessons){
@@ -68,15 +105,17 @@ for(const [level,rows] of levelRows){
    }else{
     assert.equal(new Set(q.choices).size,4);
     assert.ok(q.choices.includes(q.answer));
+    if(q.kind==='reading')checkReading(q);
     if(q.kind==='sentence')assert.equal(q.example.ja.split(q.answer).length,2);
     checks[q.kind]++;
    }
   }
  }
  assert.equal(Object.values(checks).reduce((a,b)=>a+b),rows.length);
- results.push({level,entries:rows.length,lessons:course.lessons.length,normalizedPairs,checks});
+ results.push({level,courseKey:course.key,entries:rows.length,lessons:course.lessons.length,normalizedPairs,checks,practiceReadings});
 }
 const evidence={version:manifest.version,snapshot:manifest.snapshot,inventorySha256:hash(raw),lessonSize,
+ dictionaryEntries:scanned,multipleReadings:variants.length,
  entries:entries.size,lessons:results.reduce((sum,r)=>sum+r.lessons,0),levels:results};
 writeFileSync(output,JSON.stringify(evidence,null,2)+'\n');
 console.log(evidence.entries+' entries, '+evidence.lessons+' lessons. Online and offline course lists match.');

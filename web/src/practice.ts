@@ -1,6 +1,11 @@
 import {norm} from './catalog.ts';
 import type {Entry,Hit,Sense} from './catalog.ts';
 import type {Pair} from './review.ts';
+import variants from './reading-variants.json' with {type:'json'};
+
+// Generated from the full catalog by benchmarks/reading-variants.mjs.
+// A saved level alone cannot tell us that another entry also reads 朝 as あした.
+const readingsByForm=new Map(variants.map(([form,...readings])=>[form,readings]));
 
 export type QuizMode='reading'|'listening'|'sentence'|'exam'|'weak';
 type Example=NonNullable<Entry['examples']>[number];
@@ -50,8 +55,8 @@ export function uniqueChoices(answer:string,alternatives:string[],exclude:string
  return [];
 }
 
-// Only grade exact, unambiguous readings. A kanji with two valid readings
-// has no single correct answer when presented without a sentence.
+// Keep the exact, sense-eligible pair for grading. Never use another
+// reading of the displayed spelling as a wrong choice.
 export function question(kind:Question['kind'],e:Entry,pair:Pair,pool:Hit[]):Question|undefined{
  const exact=e.pairs?.some(p=>p.form===pair.form&&p.reading===pair.reading);
  const senses=e.senses.filter(s=>applies(s,pair));
@@ -65,10 +70,17 @@ export function question(kind:Question['kind'],e:Entry,pair:Pair,pool:Hit[]):Que
   const wrong=other.map(h=>h.form).filter(form=>!example!.ja.includes(form));
   choices=uniqueChoices(answer,wrong,[...e.forms,...e.readings]);
  }else if(kind!=='weak'){
-  if(kind==='reading'&&(!/\p{Script=Han}/u.test(pair.form)||senses.every(s=>s.notes.includes('&uk;'))||
-    e.pairs?.some(p=>p.form===pair.form&&norm(p.reading)!==norm(pair.reading))))return;
-  if(kind==='listening'&&!/^[ぁ-ゖァ-ヺー]+$/u.test(pair.reading))return;
-  choices=uniqueChoices(answer,other.map(h=>h.reading),e.readings);
+  const exclude=[...e.readings];
+  if(kind==='reading'){
+   const form=norm(pair.form);
+   if(!/\p{Script=Han}/u.test(pair.form)||senses.every(s=>s.notes.includes('&uk;'))||
+     e.pairs?.some(p=>norm(p.form)===form&&norm(p.reading)!==norm(pair.reading)))return;
+   exclude.push(...(readingsByForm.get(form)??[]));
+   // Also honor aliases in a local or newer pool, including readings
+   // offered by a second, unrelated spelling in that pool.
+   for(const h of pool)if(norm(h.form)===form)exclude.push(h.reading);
+  }else if(!/^[ぁ-ゖァ-ヺー]+$/u.test(pair.reading))return;
+  choices=uniqueChoices(answer,other.map(h=>h.reading),exclude);
  }
  if(kind!=='weak'&&choices.length!==4)return;
  return {kind,entry:e,pair:{form:pair.form,reading:pair.reading},answer,choices,example};

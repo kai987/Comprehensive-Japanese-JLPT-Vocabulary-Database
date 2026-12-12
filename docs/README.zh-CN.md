@@ -4,7 +4,7 @@
 
 [日本語（主 README）](../README.md) | [English](README.en.md) | 简体中文
 
-[![Version](https://img.shields.io/badge/release-V2.0.0-blue)](../web/package.json)
+[![Version](https://img.shields.io/badge/release-V2.0.1-blue)](../web/package.json)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-blue)](../requirements.txt)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](../LICENSE)
 [![CI](https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/workflows/ci.yml/badge.svg)](https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/workflows/ci.yml)
@@ -28,6 +28,8 @@
 | 数据质量验证 | 来源追踪与 SHA-256 完整性检查、独立审计、缓存恢复及真实数据浏览器回归测试 |
 
 ## 数据发布情况
+
+**[V2.0.1](v2.0.1.md)** 修正了课程和练习中的读音选项，避免把同一写法的其他正确读音列为错误答案。离线学习同样适用，原有课程进度保持不变。
 
 **[V2.0.0](v2.0.0.md)** 新增「分级学习」，将 N5～N1 的 7,777 个词条按读音分为 780 课。学完例句和读音后，可通过随堂测验检查掌握情况，并把错词加入复习。同一浏览器中的在线和离线课程共用进度，也可以按等级单独备份。
 
