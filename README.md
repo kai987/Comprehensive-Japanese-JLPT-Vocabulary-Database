@@ -4,7 +4,7 @@
 
 日本語 | [English](docs/README.en.md) | [简体中文](docs/README.zh-CN.md)
 
-[![Version](https://img.shields.io/badge/release-V1.15.0-blue)](web/package.json)
+[![Version](https://img.shields.io/badge/release-V1.16.0-blue)](web/package.json)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-blue)](requirements.txt)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![CI](https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/workflows/ci.yml/badge.svg)](https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/workflows/ci.yml)
@@ -29,7 +29,9 @@ JLPT N1〜N5・一般日本語に対応した語彙データベースです。�
 
 ## データの公開状況
 
-公開版 **[V1.15.0](docs/v1.15.0.md)** では、中国語の意味から日本語の単語を検索できます。表示言語ごとの例文付き語義数と、編集者向けのオフライン点検ツールも追加しました。以下は2026年12月12日に確認した数値です。データの更新により変動します。
+公開版 **[V1.16.0](docs/v1.16.0.md)** では、英語訳からの逆引き、入力中の候補、簡体字と繁体字の変換、検索履歴、語義別の関連語を利用できます。
+
+**[V1.15.0](docs/v1.15.0.md)** では、中国語の意味から日本語の単語を検索できます。表示言語ごとの例文付き語義数と、編集者向けのオフライン点検ツールも追加しました。以下は2026年12月12日に確認した数値です。データの更新により変動します。
 
 | レベル | 対象語彙数 | 例文のある語義 / 読解可能な語義 | 語義カバー率 |
 | --- | ---: | ---: | ---: |

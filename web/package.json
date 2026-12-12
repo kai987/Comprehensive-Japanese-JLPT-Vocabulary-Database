@@ -2,13 +2,14 @@
   "name": "comprehensive-japanese-jlpt-vocabulary",
   "private": true,
   "type": "module",
-  "version": "1.15.0",
+  "version": "1.16.0",
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "test": "node --experimental-strip-types --test tests/*.test.ts"
   },
   "dependencies": {
+    "opencc-js": "1.4.2",
     "react": "19.2.0",
     "react-dom": "19.2.0",
     "ts-fsrs": "5.4.2"
@@ -16,8 +17,8 @@
   "devDependencies": {
     "@types/react": "19.2.2",
     "@types/react-dom": "19.2.2",
+    "fake-indexeddb": "6.2.4",
     "typescript": "5.9.3",
-    "vite": "8.4.1",
-    "fake-indexeddb": "6.2.4"
+    "vite": "8.4.1"
   }
 }

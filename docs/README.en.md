@@ -20,6 +20,8 @@ A Japanese vocabulary database for JLPT N1–N5 and general Japanese learning, w
 
 ## Published data
 
+**[V1.16.0](v1.16.0.md)** adds English reverse lookup, live suggestions, Chinese script conversion, tab-local search history and related words by sense.
+
 **[V1.15.0](v1.15.0.md)** adds Chinese meaning search, example coverage by definition language and an offline editorial workspace. The counts below were verified on December 12, 2026 and may change with later snapshots.
 
 | Level | Target entries | Readable senses with examples / total | Coverage |
