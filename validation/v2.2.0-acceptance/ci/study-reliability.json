@@ -1,0 +1,215 @@
+{
+  "checks": [
+    {
+      "entry": 1580400,
+      "reading": "うわて",
+      "meaning": "义项 1：ある場所より上の方にある所。（AI 辅助整理 · 未人工审校） 义项 4：比べた相手より能力や手腕が勝っていること。（AI 辅助整理 · 未人工审校） 义项 5：相撲で、相手の腕の外側からまわしをつかむこと。（AI 辅助整理 · 未人工审校） 中文：上部；上方 义项 4：较高的技艺；更高明；熟练（用于比较）（JMdict 补充译文 · AI 辅助 · 待审校） 义项 5：上手（相扑中手臂从对手臂外侧伸入抓住其腰带）（JMdict 补充译文 · AI 辅助 · 待审校）",
+      "restricted_senses_filtered": true,
+      "mobile_no_overflow": true
+    },
+    {
+      "entry": 1580400,
+      "reading": "かみて",
+      "meaning": "义项 1：ある場所より上の方にある所。（AI 辅助整理 · 未人工审校） 义项 2：川の流れの上流に当たる方。（AI 辅助整理 · 未人工审校） 中文：上部；上方 义项 2：河流上游（JMdict 补充译文 · AI 辅助 · 待审校） 义项 3：舞台上首（从观众或摄像机视角看为右侧，从演员视角看为左侧）（JMdict 补充译文 · AI 辅助 · 待审校）",
+      "restricted_senses_filtered": true,
+      "mobile_no_overflow": true
+    },
+    {
+      "coldStudyRequests": [
+        "/data/manifest.json",
+        "/data/catalog-integrity.json",
+        "/data/9db8161e03fce9f11220/entries/368.json",
+        "/data/9db8161e03fce9f11220/chinese/index.json",
+        "/data/9db8161e03fce9f11220/japanese/index.json",
+        "/data/9db8161e03fce9f11220/japanese/sources.json",
+        "/data/9db8161e03fce9f11220/chinese/references/48.json",
+        "/data/9db8161e03fce9f11220/chinese/supplements/48.json",
+        "/data/9db8161e03fce9f11220/japanese/entries/112.json"
+      ],
+      "lazyList": true
+    },
+    {
+      "ratingDeckScans": 0
+    },
+    {
+      "backup_schema": 1,
+      "backup_bytes": 848,
+      "export_import_exact_roundtrip": true,
+      "duplicate_cards_added": 0
+    },
+    {
+      "cross_tab_addition_before_focus": true,
+      "cross_tab_rating_before_visibilitychange": true,
+      "stale_active_card_cleared": true,
+      "total_cards": 3,
+      "total_reviews": 3
+    }
+  ],
+  "pageErrors": [],
+  "ratingClickToNextMs": [
+    62.33,
+    61.69
+  ],
+  "foregroundEvents": [
+    {
+      "type": "focus",
+      "stage": "after-other-tab-addition",
+      "before": 0,
+      "after": 1,
+      "visibility": "visible",
+      "focused": true,
+      "event": {
+        "type": "focus",
+        "count": 1,
+        "source": "injected",
+        "stage": "after-other-tab-addition",
+        "isTrusted": false,
+        "visibility": "visible",
+        "focused": true
+      }
+    },
+    {
+      "type": "visibilitychange",
+      "stage": "after-other-tab-rating",
+      "before": 0,
+      "after": 1,
+      "visibility": "visible",
+      "focused": true,
+      "event": {
+        "type": "visibilitychange",
+        "count": 1,
+        "source": "injected",
+        "stage": "after-other-tab-rating",
+        "isTrusted": false,
+        "visibility": "visible",
+        "focused": true
+      }
+    }
+  ],
+  "tabs": [
+    {
+      "index": 0,
+      "url": "http://127.0.0.1:8765/#review",
+      "visibility": "visible",
+      "focused": true,
+      "metrics": {
+        "卡片总数": "3",
+        "已到期": "0",
+        "复习次数": "3"
+      },
+      "active": null,
+      "messages": [
+        "备份合并成功 · 更改数 0"
+      ],
+      "lifecycle": {
+        "counts": {
+          "focus": 1,
+          "blur": 0,
+          "visibilitychange": 1
+        },
+        "events": [
+          {
+            "type": "focus",
+            "count": 1,
+            "source": "injected",
+            "stage": "after-other-tab-addition",
+            "isTrusted": false,
+            "visibility": "visible",
+            "focused": true
+          },
+          {
+            "type": "visibilitychange",
+            "count": 1,
+            "source": "injected",
+            "stage": "after-other-tab-rating",
+            "isTrusted": false,
+            "visibility": "visible",
+            "focused": true
+          }
+        ],
+        "injection": null
+      },
+      "stored": {
+        "count": 3,
+        "reviews": 3,
+        "cards": [
+          {
+            "key": "[1143850,\"るーむさーびす\",\"るーむさーびす\"]",
+            "entryId": 1143850,
+            "form": "ルームサービス",
+            "reading": "ルームサービス",
+            "reviews": 1
+          },
+          {
+            "key": "[1580400,\"上手\",\"うわて\"]",
+            "entryId": 1580400,
+            "form": "上手",
+            "reading": "うわて",
+            "reviews": 1
+          },
+          {
+            "key": "[1580400,\"上手\",\"かみて\"]",
+            "entryId": 1580400,
+            "form": "上手",
+            "reading": "かみて",
+            "reviews": 1
+          }
+        ]
+      }
+    },
+    {
+      "index": 1,
+      "url": "http://127.0.0.1:8765/#review",
+      "visibility": "visible",
+      "focused": true,
+      "metrics": {
+        "卡片总数": "3",
+        "已到期": "0",
+        "复习次数": "3"
+      },
+      "active": null,
+      "messages": [
+        "当前复习队列已完成，稍后可刷新到期卡片。"
+      ],
+      "lifecycle": {
+        "counts": {
+          "focus": 0,
+          "blur": 0,
+          "visibilitychange": 0
+        },
+        "events": [],
+        "injection": null
+      },
+      "stored": {
+        "count": 3,
+        "reviews": 3,
+        "cards": [
+          {
+            "key": "[1143850,\"るーむさーびす\",\"るーむさーびす\"]",
+            "entryId": 1143850,
+            "form": "ルームサービス",
+            "reading": "ルームサービス",
+            "reviews": 1
+          },
+          {
+            "key": "[1580400,\"上手\",\"うわて\"]",
+            "entryId": 1580400,
+            "form": "上手",
+            "reading": "うわて",
+            "reviews": 1
+          },
+          {
+            "key": "[1580400,\"上手\",\"かみて\"]",
+            "entryId": 1580400,
+            "form": "上手",
+            "reading": "かみて",
+            "reviews": 1
+          }
+        ]
+      }
+    }
+  ],
+  "dataScope": "Full sealed public catalog served by the built site; no API interception.",
+  "lifecycleScope": "Synthetic lifecycle only: explicitly dispatched window focus after another tab adds a card, and document visibilitychange after another tab rates it. Both documents remain visible under Playwright focus emulation. Event counters, application DOM, and real shared IndexedDB writes are checked; native OS/browser tab activation is not measured.",
+  "measurementScope": "Real Chromium UI with a fresh test-only browser context and real published entries. Wall-clock clicks include browser automation and rendering; this is correctness acceptance, not a large-deck performance benchmark."
+}

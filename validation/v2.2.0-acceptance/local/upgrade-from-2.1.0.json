@@ -1,0 +1,23 @@
+{
+  "before": {
+    "root": "http://127.0.0.1:18775/",
+    "version": "2.1.0",
+    "entry": "./assets/index-DVFWNgVX.js",
+    "review": "38ed67d4417c9224fcfa9c8ad5cf17b02147d85d26fdf284f68d7abe5686993b",
+    "lessons": "997c65efbb322a651a7431eaecdd24232e6d6890674a297f905d77666cbd2e0b",
+    "goal": "16",
+    "download": "0074d0f9d39de84196d7b11a780cecfc14ee6b15a10f3e1764859aa71cc76d8d"
+  },
+  "after": {
+    "root": "http://127.0.0.1:18775/",
+    "version": "2.2.0",
+    "entry": "./assets/index-9Qbv7HfH.js",
+    "review": "38ed67d4417c9224fcfa9c8ad5cf17b02147d85d26fdf284f68d7abe5686993b",
+    "lessons": "997c65efbb322a651a7431eaecdd24232e6d6890674a297f905d77666cbd2e0b",
+    "goal": "16",
+    "download": "0074d0f9d39de84196d7b11a780cecfc14ee6b15a10f3e1764859aa71cc76d8d",
+    "offlineBefore": true,
+    "offlineAfter": true,
+    "identicalProgress": true
+  }
+}

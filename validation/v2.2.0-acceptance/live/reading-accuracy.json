@@ -1,0 +1,110 @@
+{
+  "root": "https://kai987.github.io/Comprehensive-Japanese-JLPT-Vocabulary-Database/",
+  "lessons": [
+    {
+      "level": "N5",
+      "lesson": 2,
+      "index": 1,
+      "form": "朝",
+      "answer": "あさ",
+      "options": [
+        "あさ",
+        "あし",
+        "あそぶ",
+        "あそこ"
+      ]
+    },
+    {
+      "level": "N5",
+      "lesson": 6,
+      "index": 4,
+      "form": "一",
+      "answer": "いち",
+      "options": [
+        "いたい",
+        "いち",
+        "いつつ",
+        "いす"
+      ]
+    },
+    {
+      "level": "N4",
+      "lesson": 21,
+      "index": 7,
+      "form": "子",
+      "answer": "こ",
+      "options": [
+        "こ",
+        "こうぎ",
+        "げんいん",
+        "げしゅく"
+      ]
+    },
+    {
+      "level": "N1",
+      "lesson": 33,
+      "index": 1,
+      "form": "乙",
+      "answer": "おつ",
+      "options": [
+        "おとめ",
+        "おとも",
+        "おつ",
+        "おどす"
+      ]
+    }
+  ],
+  "practice": [
+    {
+      "form": "出る",
+      "options": [
+        "ふろ",
+        "でる",
+        "まち",
+        "ふく"
+      ],
+      "answer": "でる"
+    },
+    {
+      "form": "風呂",
+      "options": [
+        "なに",
+        "とき",
+        "だす",
+        "ふろ"
+      ],
+      "answer": "ふろ"
+    },
+    {
+      "form": "服",
+      "options": [
+        "ちず",
+        "では",
+        "ふく",
+        "とる"
+      ],
+      "answer": "ふく"
+    },
+    {
+      "form": "竪",
+      "options": [
+        "たて",
+        "どの",
+        "どう",
+        "ほん"
+      ],
+      "answer": "たて"
+    },
+    {
+      "form": "中",
+      "options": [
+        "なん",
+        "なか",
+        "なに",
+        "ふゆ"
+      ],
+      "answer": "なか"
+    }
+  ],
+  "errors": []
+}

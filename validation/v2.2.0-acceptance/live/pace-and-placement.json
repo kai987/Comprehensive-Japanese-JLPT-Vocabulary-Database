@@ -1,0 +1,61 @@
+{
+  "root": "https://kai987.github.io/Comprehensive-Japanese-JLPT-Vocabulary-Database/",
+  "chromium": "153.0.8010.12",
+  "timezone": "Asia/Tokyo",
+  "fixedTime": "2026-12-13T03:00:00.000Z",
+  "goal": 8,
+  "rounds": [
+    {
+      "lang": "en",
+      "width": 360,
+      "pace": "Lighter pace for extra practice · New word limit 2",
+      "repeatRatings": 3,
+      "grade": 1,
+      "cap": 2,
+      "newWords": 2,
+      "verifiedDue": 3,
+      "optionalWeakWithoutGrade": 0,
+      "unverifiedHeld": 1,
+      "keyboardQuestions": 20,
+      "retained": "N5",
+      "explicitSelection": "N1",
+      "learnerHistoryUnchanged": true,
+      "noHorizontalOverflow": true
+    },
+    {
+      "lang": "ja",
+      "width": 360,
+      "pace": "標準ペース · 今回の新出語の上限 4",
+      "repeatRatings": 1,
+      "grade": 2,
+      "cap": 4,
+      "newWords": 4,
+      "verifiedDue": 0,
+      "optionalWeakWithoutGrade": 1,
+      "unverifiedHeld": 1,
+      "keyboardQuestions": 20,
+      "retained": "N5",
+      "explicitSelection": "N1",
+      "learnerHistoryUnchanged": true,
+      "noHorizontalOverflow": true
+    },
+    {
+      "lang": "zh",
+      "width": 360,
+      "pace": "近期回忆稳定，可多学新词 · 本轮新词上限 8",
+      "repeatRatings": 3,
+      "grade": 3,
+      "cap": 8,
+      "newWords": 8,
+      "verifiedDue": 0,
+      "optionalWeakWithoutGrade": 0,
+      "unverifiedHeld": 1,
+      "keyboardQuestions": 20,
+      "retained": "N5",
+      "explicitSelection": "N1",
+      "learnerHistoryUnchanged": true,
+      "noHorizontalOverflow": true
+    }
+  ],
+  "errors": []
+}
