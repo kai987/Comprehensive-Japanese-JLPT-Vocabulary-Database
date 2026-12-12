@@ -1,0 +1,67 @@
+{
+  "date": "2026-12-12",
+  "environment": "Local Chromium, disposable profiles. Includes the catalog inventory, excludes browser overhead and shell assets. No wire-size or physical-device measurement.",
+  "fullCatalog": {
+    "sourceDate": "2026-12-07",
+    "localVersion": "c3e8b8eac172017c5fdb",
+    "originalBodyBytes": 754817088,
+    "conversionFromV118": {
+      "storedBodyBytes": 197231687,
+      "verifiedFilesReused": 4015,
+      "completingPassBytes": 553192
+    },
+    "updateFromV116": {
+      "storedBodyBytes": 197231687,
+      "verifiedFilesReused": 3865,
+      "completingPassBytes": 106339224
+    },
+    "checks": [
+      "cancel and resume",
+      "previous version readable during interruption",
+      "single active generation",
+      "offline search and rating"
+    ]
+  },
+  "levelsFromV118Release": [
+    {
+      "level": "N5",
+      "entries": 692,
+      "bytes": 3453963,
+      "transfer": 3455137,
+      "example": 1358280,
+      "form": "食べる"
+    },
+    {
+      "level": "N4",
+      "entries": 646,
+      "bytes": 3195613,
+      "transfer": 3196777,
+      "example": 1362950,
+      "form": "申し上げる"
+    },
+    {
+      "level": "N3",
+      "entries": 1648,
+      "bytes": 7335347,
+      "transfer": 7336521,
+      "example": 1369070,
+      "form": "人物"
+    },
+    {
+      "level": "N2",
+      "entries": 1737,
+      "bytes": 5726516,
+      "transfer": 5727693,
+      "example": 1379740,
+      "form": "盛る"
+    },
+    {
+      "level": "N1",
+      "entries": 3054,
+      "bytes": 9853825,
+      "transfer": 9855011,
+      "example": 1370870,
+      "form": "垂れる"
+    }
+  ]
+}

@@ -20,6 +20,8 @@ A Japanese vocabulary database for JLPT N1–N5 and general Japanese learning, w
 
 ## Published data
 
+**[V1.19.0](v1.19.0.md)** lets you save the full dictionary or one JLPT level. Updates reuse verified files, and compatible browsers compress saved data. The previous copy stays available until the replacement passes verification.
+
 **[V1.18.0](v1.18.0.md)** adds daily goals, weekly recall trends and targeted practice for difficult cards. Open **Review → Practice** for reading, sentence gaps, listening and pronunciation, or a ten-question JLPT vocabulary drill. Practice scores leave your scheduled reviews unchanged.
 
 **[V1.17.0](v1.17.0.md)** revises 30 Chinese translations and identifies unreviewed AI revisions in search suggestions and results. It adds a Japanese–Chinese example for the financial sense of つなぐ and lets editors filter pitch gaps by the availability of matching UniDic records.

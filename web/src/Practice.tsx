@@ -95,7 +95,7 @@ function Prompt({q,exam,answer,onAnswer,language,meta,onSaved,onNext,last}:{
 
 export function Practice({meta,language,weak,initialWeak,onSaved}:Props){
  const {t}=useUi();
- const [options,setOptions]=useState<Options>({mode:initialWeak?'weak':'reading',level:'N5'});
+ const [options,setOptions]=useState<Options>({mode:initialWeak?'weak':'reading',level:meta.offlineLevel??'N5'});
  const {mode,level}=options;
  const [round,setRound]=useState<Round>();
  const [loading,setLoading]=useState(false),[error,setError]=useState('');
@@ -124,7 +124,7 @@ export function Practice({meta,language,weak,initialWeak,onSaved}:Props){
   <div className="section-head">
    <h3>{t('选择练习')}</h3>
    {mode!=='weak'&&<label>{t('JLPT 等级')} <select value={level} disabled={loading} onChange={e=>{setOptions({...options,level:e.target.value});setError('')}}>
-    {levels.map(l=><option key={l}>{l}</option>)}
+    {levels.map(l=><option key={l} disabled={!!meta.offlineLevel&&l!==meta.offlineLevel}>{l}</option>)}
    </select></label>}
   </div>
   <div className="practice-modes">

@@ -26,3 +26,16 @@ export function createAsyncLru<T>(capacity:number,options?:{maxWeight:number;wei
   }
  }
 }
+
+// WorkerNavigator exposes hardware hints on some browsers. Unknown hardware
+// keeps the normal budgets. Weight limits count rows, not heap bytes.
+export function smallDevice(info:unknown=globalThis.navigator){
+ const hints=info as {deviceMemory?:number;userAgentData?:{mobile?:boolean}}|undefined;
+ const memory=hints?.deviceMemory;
+ return hints?.userAgentData?.mobile===true||typeof memory==='number'&&memory>0&&memory<=4;
+}
+
+export function createSearchCache<T>(capacity:number,options:{maxWeight:number;weight:(value:T)=>number}){
+ return smallDevice()?createAsyncLru<T>(Math.ceil(capacity/2),{...options,maxWeight:Math.ceil(options.maxWeight/2)}):
+  createAsyncLru<T>(capacity,options);
+}
