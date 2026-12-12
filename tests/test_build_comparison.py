@@ -114,6 +114,31 @@ class BuildComparisonTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, 'Chinese search comparison proof'):
                     comparison.comparison_pair(old, new)
 
+    def test_combined_search_proofs_and_english_integrity(self):
+        old,new=self.search_pair()
+        new['public_manifest'].update(englishSearch=1,englishTermBuckets=251,englishPairBuckets=193)
+        files=new['public_files']
+        extra=['new/en-search/rank.json']+[f'new/en-search/{part}/{n}.json'
+                for part,size in [('pairs',193),('terms',251)] for n in range(size)]
+        for path in extra:
+            files[path]={'bytes':2,'sha256':hashlib.sha256(b'[]').hexdigest()}
+        proof=new['paging_verification']
+        names=sorted(proof['files']+extra)
+        bound={name:files[name] for name in names}
+        proof.update(files=names,file_count=len(names),bytes=sum(v['bytes'] for v in bound.values()),
+                     files_sha256=comparison.evidence_digest(bound))
+        new['public_files_normalized']=copy.deepcopy(files)
+        left,right,scope=comparison.comparison_pair(old,new)
+        self.assertEqual(left,right)
+        self.assertIn('445 English',scope)
+        new['public_manifest']['englishPairBuckets']=192
+        with self.assertRaisesRegex(ValueError,'English search comparison proof'):
+            comparison.comparison_pair(old,new)
+        new['public_manifest']['englishPairBuckets']=193
+        new['public_files_normalized'][extra[0]]['bytes']=3
+        with self.assertRaisesRegex(ValueError,'comparison proof'):
+            comparison.comparison_pair(old,new)
+
     def test_proved_search_does_not_hide_existing_core_changes(self):
         old, new = self.search_pair()
         new['public_files']['new/entries/1.json']['sha256'] = 'changed'

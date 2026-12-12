@@ -303,21 +303,22 @@ def comparison_pair(reference,candidate):
         result=comparison_evidence(e);manifest=dict(result['public_manifest']);version=manifest['version']
         paging_proof=result.pop('paging_verification',{})
         proved_extensions=set(paging_proof.get('files',[]))
-        # The Chinese-search audit is part of the independently reconstructed
-        # paging proof. Validate its exact scope against the original, fully
-        # version-qualified inventory BEFORE removing extensions or stripping
-        # version prefixes for the historical comparison. A comparison copy
-        # must never be mistaken for evidence of the actual published files.
-        search_fields={'chineseSearch':1,'chineseSearchTermBuckets':128,
-                       'chineseSearchEntryBuckets':256}
+        # Prove each complete search extension before removing paths for
+        # historical comparisons, including the normalized inventory copy.
         raw_files=e['public_files']
-        search_prefix=version+'/zh-search/'
-        actual_search={p for p in raw_files if p.startswith(search_prefix)}
-        if search_fields.keys() & manifest.keys() or actual_search:
-            expected={search_prefix+f'terms/{i}.json' for i in range(128)} | {
-                      search_prefix+f'entries/{i}.json' for i in range(256)}
-            actual_paging={p for p in raw_files if p.startswith(
-                (version+'/browse/',version+'/chinese/',version+'/pos-ids/',version+'/learning/',search_prefix))}
+        languages=(('Chinese','zh',{'chineseSearch':1,'chineseSearchTermBuckets':128,
+                    'chineseSearchEntryBuckets':256}, {'terms':128,'entries':256}),
+                   ('English','en',{'englishSearch':1,'englishTermBuckets':251,
+                    'englishPairBuckets':193}, {'terms':251,'pairs':193}))
+        for language,code,search_fields,groups in languages:
+            search_prefix=version+'/'+code+'-search/'
+            actual_search={p for p in raw_files if p.startswith(search_prefix)}
+            if not (search_fields.keys() & manifest.keys() or actual_search):
+                continue
+            expected={search_prefix+f'{kind}/{i}.json' for kind,count in groups.items() for i in range(count)}
+            if code=='en':expected.add(search_prefix+'rank.json')
+            actual_paging={p for p in raw_files if p.startswith(tuple(version+'/'+name+'/' for name in
+                ('browse','chinese','pos-ids','learning','zh-search','en-search')))}
             names=paging_proof.get('files',[])
             if (any(type(manifest.get(k)) is not int or manifest[k]!=v
                     for k,v in search_fields.items())
@@ -325,13 +326,13 @@ def comparison_pair(reference,candidate):
                     or names!=sorted(actual_paging)
                     or type(paging_proof.get('file_count')) is not int
                     or paging_proof['file_count']!=len(actual_paging)):
-                raise ValueError('Chinese search comparison proof is incomplete')
+                raise ValueError(language+' search comparison proof is incomplete')
             bound={p:raw_files[p] for p in sorted(actual_paging)}
             if (paging_proof.get('files_sha256')!=evidence_digest(bound)
                     or type(paging_proof.get('bytes')) is not int
                     or paging_proof['bytes']!=sum(p['bytes'] for p in bound.values())
                     or any(result['public_files'].get(p)!=raw_files[p] for p in actual_paging)):
-                raise ValueError('Chinese search comparison proof differs from the actual file inventory')
+                raise ValueError(language+' search comparison proof differs from the actual file inventory')
             for key in search_fields:manifest.pop(key)
         japanese_proof=result.pop('japanese_verification',None)
         if japanese_proof is not None:
@@ -379,7 +380,11 @@ def comparison_pair(reference,candidate):
         any(k in record['public_manifest'] for k in ('chineseSearch','chineseSearchTermBuckets','chineseSearchEntryBuckets'))
         or any(p.startswith(record['public_manifest']['version']+'/zh-search/') for p in record['public_files'])
         for record in (reference,candidate))
-    paging_extension='paging_verification' in candidate or 'paging_verification' in reference or search_extension
+    english_extension=any(
+        any(k in record['public_manifest'] for k in ('englishSearch','englishTermBuckets','englishPairBuckets'))
+        or any(p.startswith(record['public_manifest']['version']+'/en-search/') for p in record['public_files'])
+        for record in (reference,candidate))
+    paging_extension='paging_verification' in candidate or 'paging_verification' in reference or search_extension or english_extension
     japanese_extension='japanese_verification' in candidate or 'japanese_verification' in reference
     learning_extension='japanese_learning_verification' in candidate or 'japanese_learning_verification' in reference
     pitch_extension='pitch_accent_verification' in candidate or 'pitch_accent_verification' in reference
@@ -402,6 +407,7 @@ def comparison_pair(reference,candidate):
     scope='exact rows, schemas and public bytes after independently verified Chinese revisions and candidate-policy changes are reversed; actual evidence retained' if correction_extension or matching_extension else 'existing entry/index bytes and DB fingerprints unchanged; intentional reference extension independently verified' if extension or candidate_extension or supplement_extension else 'exact full public and DB equality'
     if paging_extension:scope+='; additional paging files independently proved against retained legacy rows'
     if search_extension:scope+='; all 384 Chinese search shards independently reconstructed and bound to the actual inventory before historical normalization'
+    if english_extension:scope+='; all 445 English search and ranking files independently verified'
     if japanese_extension:scope+='; Japanese files independently checked against pinned original sources, target pairs and editorial records'
     if learning_extension:scope+='; only the independently proved Japanese learning file and three capability fields excluded, with exact committed text, parent definition/target/pair binding and complete example translations verified'
     if pitch_extension:scope+='; only the two independently reconstructed UniDic accent files and four capability fields excluded; exact pair/restricted POS, verb class, ordered accent types, attribution and complete declared JLPT coverage checked'

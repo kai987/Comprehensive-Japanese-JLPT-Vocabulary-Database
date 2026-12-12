@@ -103,6 +103,9 @@ def audit(root, manifest, inventory):
         # historical comparison can exclude the extension.
         from scripts.chinese_search_validate import verify as verify_search
         expected_files.update(verify_search(root, manifest, inventory))
+    if 'englishSearch' in manifest:
+        from scripts.english_search_validate import verify as verify_english
+        expected_files.update(verify_english(root, manifest, inventory))
     if 'posMembershipIndex' in manifest:
         require(same_json(manifest['posMembershipIndex'], 1) and manifest.get('posIndex') is True,
                 'unsupported POS membership extension')
@@ -132,7 +135,7 @@ def audit(root, manifest, inventory):
         require(same_json(counts, manifest.get('learningCounts')) and
                 same_json(combined, read(base / 'japanese-learning.json')),
                 'sharded learning notes differ from complete legacy records')
-    prefixes = tuple(version + '/' + name + '/' for name in ('browse', 'chinese', 'pos-ids', 'learning', 'zh-search'))
+    prefixes = tuple(version + '/' + name + '/' for name in ('browse', 'chinese', 'pos-ids', 'learning', 'zh-search', 'en-search'))
     actual_files = {path for path in inventory if path.startswith(prefixes)}
     require(actual_files == expected_files, 'unregistered, missing or extra paging files')
     files = {}

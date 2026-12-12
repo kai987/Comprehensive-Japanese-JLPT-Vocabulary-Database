@@ -41,6 +41,9 @@ class CatalogReuseTests(unittest.TestCase):
                              pitchAccentTargetCount=0)
         for name in pc.JAPANESE_FILES | {'japanese-learning.json', *pc.PITCH_FILES}:
             self.fixture.write(self.fixture.version + '/' + name, [])
+        self.manifest.update(pc.english_search.FIELDS)
+        for name in pc.english_search.FILES:
+            self.fixture.write(self.fixture.version + '/' + name, [])
         self.manifest.update(chinese_search.FIELDS)
         for name in chinese_search.FILES:
             self.fixture.write(self.fixture.version + '/' + name, [])

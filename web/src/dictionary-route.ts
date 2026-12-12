@@ -6,7 +6,7 @@ export type DictionaryRoute=
  | {kind:'default'|'invalid'|'review'|'ranked'}
  | {kind:'entry';id:number}
  | {kind:'add';target:ReviewTarget}
- | {kind:'search';word:string;reading:string;level:string;pos:string;meaning?:true}
+ | {kind:'search';word:string;reading:string;level:string;pos:string;meaning?:true|'en'}
  | {kind:'browse';kana:string;level:string;pos:string;page:number};
 const levels=new Set(['','N1','N2','N3','N4','N5']);
 const positions=new Set<string>(POS_OPTIONS.map(p=>p.id));
@@ -23,7 +23,7 @@ export function readNavigation(input:URL|string):DictionaryRoute{
  }
  for(const key of ['view','q','reading','level','pos','kana','page','meaning'])if(params.getAll(key).length>1)return {kind:'invalid'};
  const view=params.get('view'),level=params.get('level')??'',pos=params.get('pos')??'',meaning=params.get('meaning');
- if(meaning!==null&&(meaning!=='zh'||!params.get('q')?.trim()||view&&view!=='search'||params.has('kana')||params.has('page')))return {kind:'invalid'};
+ if(meaning!==null&&(meaning!=='zh'&&meaning!=='en'||!params.get('q')?.trim()||view&&view!=='search'||params.has('kana')||params.has('page')))return {kind:'invalid'};
  if(!levels.has(level)||!positions.has(pos))return {kind:'invalid'};
  if(view==='ranked')return {kind:'ranked'};
  if(view==='browse'||params.has('kana')||params.has('page')){
@@ -35,7 +35,7 @@ export function readNavigation(input:URL|string):DictionaryRoute{
  if(view&&view!=='search')return {kind:'invalid'};
  if(q||reading||view==='search'){
   if((!q&&!reading)||(q&&!word(q))||(reading&&!word(reading)))return {kind:'invalid'};
-  return {kind:'search',word:q,reading,level,pos,...(meaning==='zh'?{meaning:true as const}:{})};
+  return {kind:'search',word:q,reading,level,pos,...(meaning==='zh'?{meaning:true as const}:meaning==='en'?{meaning:'en' as const}:{})};
  }
  if(params.has('level')||params.has('pos'))return {kind:'browse',kana:'all',level,pos,page:1};
  return {kind:'default'};
@@ -49,7 +49,7 @@ export function navigationUrl(current:URL|string,route:DictionaryRoute){
  else if(route.kind==='review')url.hash='review';
  else if(route.kind==='ranked')p.set('view','ranked');
  else if(route.kind==='search'){
-  if(route.word)p.set('q',route.word);if(route.reading)p.set('reading',route.reading);if(route.meaning)p.set('meaning','zh');
+  if(route.word)p.set('q',route.word);if(route.reading)p.set('reading',route.reading);if(route.meaning)p.set('meaning',route.meaning==='en'?'en':'zh');
   if(route.level)p.set('level',route.level);if(route.pos)p.set('pos',route.pos);
  }else if(route.kind==='browse'){
   p.set('view','browse');p.set('kana',route.kana);

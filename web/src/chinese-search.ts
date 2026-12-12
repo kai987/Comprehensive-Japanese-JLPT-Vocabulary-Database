@@ -1,5 +1,7 @@
 /** Reverse Chinese definition lookup over integrity-verified, lazy shards. */
 import {createAsyncLru} from './cache.ts';
+import {chineseQueries} from './chinese-query.ts';
+import {compareRank,loadRanks} from './search-rank.ts';
 import type {Manifest,Hit} from './catalog.ts';
 type Posting=[number,number,number];
 type Term=[string,Posting[]];
@@ -49,37 +51,52 @@ function wholeWord(text:string,q:string){
 export function meaningRank(text:string,q:string){
  if(!text.includes(q))return -1;
  const parts=text.split(/[;、,，；。]/u).map(s=>s.trim());
- if(parts.includes(q))return 0;
+ if(parts.some(s=>s===q||s.startsWith(q+'(')))return 0;
  if(parts.some(s=>s.startsWith(q)))return 1;
  if([...q].length===2&&[...q].every(han)&&!wholeWord(text,q))return -1;
  return 2;
 }
 export const meaningSourceLabels=['JMdict 中文释义','源译文','补充译文','AI辅助学习说明 · 未人工审校','未对齐参考译文'] as const;
-export async function searchChinese(m:Manifest,query:string,reading:string,level:string,allowed:(id:number)=>boolean,read:Read,key:(p:string)=>string,signal?:AbortSignal):Promise<Hit[]>{
+export async function searchChinese(m:Manifest,query:string,reading:string,level:string,allowed:(id:number)=>boolean,read:Read,key:(p:string)=>string,signal?:AbortSignal,limit=60):Promise<Hit[]>{
  const q=normalized(query),first=[...q].find(han);
  if(!first||q.length>100)return [];
  if(m.chineseSearch!==1||m.chineseSearchTermBuckets!==TERM_BUCKETS||m.chineseSearchEntryBuckets!==ENTRY_BUCKETS)throw Error('中文检索能力标记无效');
- const bucket=first.codePointAt(0)!%TERM_BUCKETS,path='zh-search/terms/'+bucket+'.json';
- const index=await terms.get(key(path),async()=>parseTerms(await read<Term[]>(path),bucket));
- const candidates:{text:string;rank:number;posting:Posting}[]=[];
- for(const [text,postings] of index){
-  const rank=meaningRank(text,q);
-  if(rank<0)continue;
-  for(const posting of postings)if(allowed(posting[0]))candidates.push({text,rank,posting});
+ // An unavailable optional converter must not break literal Chinese search.
+ const queries=await chineseQueries(q).catch(()=>[q]);
+ const buckets=[...new Set(queries.map(v=>[...v].find(han)!.codePointAt(0)!%TERM_BUCKETS))];
+ const [shards,ranks]=await Promise.all([Promise.all(buckets.map(bucket=>{
+  const path='zh-search/terms/'+bucket+'.json';
+  return terms.get(key(path),async()=>parseTerms(await read<Term[]>(path),bucket));
+ })),m.englishSearch===1?loadRanks(read,key):undefined]);
+ signal?.throwIfAborted();
+ const candidates:{text:string;rank:number;posting:Posting;match:string}[]=[];
+ const visited=new Set<string>();
+ for(const index of shards)for(const [text,postings] of index){
+  let rank=-1,match='';
+  for(const candidate of queries){
+   const score=meaningRank(text,candidate);
+   if(score>=0&&(rank<0||score<rank)){rank=score;match=candidate}
+  }
+  if(rank<0||visited.has(text))continue;
+  visited.add(text);
+  for(const posting of postings)if(allowed(posting[0]))candidates.push({text,rank,posting,match});
  }
  // Source-bound results precede unconfirmed references at the same
  // match quality. Shorter matches and entry IDs provide deterministic ties.
- candidates.sort((a,b)=>a.rank-b.rank||a.posting[2]-b.posting[2]||a.text.length-b.text.length||a.posting[0]-b.posting[0]||a.posting[1]-b.posting[1]||(a.text<b.text?-1:a.text>b.text?1:0));
+ candidates.sort((a,b)=>a.rank-b.rank||a.posting[2]-b.posting[2]||
+  Number(b.text.startsWith(b.match))-Number(a.text.startsWith(a.match))||
+  compareRank(ranks,a.posting[0],b.posting[0],a.posting[1],b.posting[1])||a.text.length-b.text.length||a.posting[0]-b.posting[0]||a.posting[1]-b.posting[1]||(a.text<b.text?-1:a.text>b.text?1:0));
  const result:Hit[]=[],seen=new Set<number>(),readKey=kana(reading);
- for(let start=0;start<candidates.length&&result.length<60;start+=16){
+ const batchSize=Math.min(16,limit);
+ for(let start=0;start<candidates.length&&result.length<limit;start+=batchSize){
   signal?.throwIfAborted();
-  const batch=candidates.slice(start,start+16).filter(x=>!seen.has(x.posting[0]));
+  const batch=candidates.slice(start,start+batchSize).filter(x=>!seen.has(x.posting[0]));
   const unique=[...new Set(batch.map(x=>x.posting[0]%ENTRY_BUCKETS))];
   const maps=new Map(await Promise.all(unique.map(async n=>{
    const p='zh-search/entries/'+n+'.json';
    return [n,await metadata.get(key(p),async()=>parseMeta(await read<Meta[]>(p),n))] as const;
   })));
-  for(const {text,posting:[id,sense,source]} of batch){
+  for(const {text,match,posting:[id,sense,source]} of batch){
    if(seen.has(id))continue;
    const row=maps.get(id%ENTRY_BUCKETS)?.get(id);
    if(!row)throw Error('中文检索索引缺少词条');
@@ -88,8 +105,8 @@ export async function searchChinese(m:Manifest,query:string,reading:string,level
    if(!scope)throw Error('中文检索索引缺少义项范围');
    const pair=scope[2].map(i=>row[2][i]).find(p=>!readKey||kana(p[1])===readKey);
    if(!pair)continue;
-   seen.add(id);result.push({id,form:pair[0],reading:pair[1],matchedMeaning:text,meaningSource:source,meaningSense:sense});
-   if(result.length===60)break;
+   seen.add(id);result.push({id,form:pair[0],reading:pair[1],matchedMeaning:text,meaningSource:source,meaningSense:sense,meaningLanguage:'zh',matchedQuery:match,level:row[1]});
+   if(result.length===limit)break;
   }
  }
  return result;

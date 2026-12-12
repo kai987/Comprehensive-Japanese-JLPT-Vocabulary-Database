@@ -9,7 +9,7 @@ from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 from datetime import date
 from pathlib import Path
 try:
-    from . import lookup_indexes
+    from . import lookup_indexes, english_search
     from .kana_index import GROUPS, group_for, shard_name
     from .pos_index import POS_KEYS,entry_groups
     from .chinese_references import FILENAME as REFERENCE_FILE,validate as validate_references,candidate_fits_entry
@@ -20,7 +20,7 @@ try:
     from .japanese_learning import FILENAME as LEARNING_FILE,validate_capability as validate_learning_capability,validate_layer as validate_learning_layer
     from .pitch_accent import FILES as PITCH_FILES,validate_capability as validate_pitch_capability,validate_layer as validate_pitch_layer
 except ImportError:
-    import lookup_indexes
+    import lookup_indexes, english_search
     from kana_index import GROUPS, group_for, shard_name
     from pos_index import POS_KEYS,entry_groups
     from chinese_references import FILENAME as REFERENCE_FILE,validate as validate_references,candidate_fits_entry
@@ -100,6 +100,7 @@ def manifest(root,today=None,*,frozen=None):
     try:from .chinese_search import validate_capability as validate_search
     except ImportError:from chinese_search import validate_capability as validate_search
     validate_search(m)
+    english_search.validate_capability(m)
     validate_learning_capability(m)
     validate_pitch_capability(m)
     lookup_indexes.validate_capabilities(m)
@@ -134,7 +135,10 @@ def file_inventory(root,m,*,workers=1):
     try:from .chinese_search import FILES as SEARCH_FILES,validate_capability as validate_search
     except ImportError:from chinese_search import FILES as SEARCH_FILES,validate_capability as validate_search
     search_files={f'{version}/{name}' for name in SEARCH_FILES} if validate_search(m) else set()
-    if search_files:dirs.update(version+'/'+name for name in ('zh-search','zh-search/terms','zh-search/entries'))
+    if english_search.validate_capability(m):
+        dirs.update(version+'/'+name for name in ('en-search','en-search/terms','en-search/pairs'))
+        search_files.update(f'{version}/{name}' for name in english_search.FILES)
+    if m.get('chineseSearch')==1:dirs.update(version+'/'+name for name in ('zh-search','zh-search/terms','zh-search/entries'))
     if m.get('posMembershipIndex') == 1:
         dirs.add(version + '/pos-ids')
         pos_files.update(f'{version}/{name}' for name in lookup_indexes.POS_FILES)
@@ -267,6 +271,10 @@ def validate_rows(root,m,files,*,workers=1):
         try:from .chinese_search_validate import verify as verify_search
         except ImportError:from chinese_search_validate import verify as verify_search
         verify_search(root,m,files)
+    if m.get('englishSearch')==1:
+        try:from .english_search_validate import verify as verify_english
+        except ImportError:from english_search_validate import verify as verify_english
+        verify_english(root,m,files)
 
 def producer_valid(producer):
     require(re.fullmatch(r'[0-9a-f]{64}',producer) is not None,'invalid producer fingerprint')

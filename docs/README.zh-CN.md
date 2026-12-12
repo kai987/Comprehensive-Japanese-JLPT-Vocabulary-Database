@@ -4,7 +4,7 @@
 
 [日本語（主 README）](../README.md) | [English](README.en.md) | 简体中文
 
-[![Version](https://img.shields.io/badge/release-V1.15.0-blue)](../web/package.json)
+[![Version](https://img.shields.io/badge/dev-V1.16.0-blue)](../web/package.json)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-blue)](../requirements.txt)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](../LICENSE)
 [![CI](https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/workflows/ci.yml/badge.svg)](https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/workflows/ci.yml)
@@ -28,6 +28,8 @@
 | 数据质量验证 | 来源追踪与 SHA-256 完整性检查、独立审计、缓存恢复及真实数据浏览器回归测试 |
 
 ## 数据发布情况
+
+开发版 **[V1.16.0](v1.16.0.md)** 新增英文释义检索、输入联想、简繁转换、当前标签页的搜索记录和分义项相关词推荐。
 
 已发布 **[V1.15.0](v1.15.0.md)**，支持按中文释义检索日语词条、按释义语言查看带例句的义项数，并提供离线审校工具。以下数据于 2026 年 12 月 12 日核验，后续可能随数据快照更新而变化。
 
