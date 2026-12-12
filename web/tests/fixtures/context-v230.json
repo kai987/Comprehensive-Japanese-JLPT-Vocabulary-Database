@@ -1,0 +1,30 @@
+{
+  "catalog":"9db8161e03fce9f11220",
+  "review":"Synthetic inputs checked against the indicated JMdict spelling, reading, sense, English gloss and example ID in the sealed V2.2.0 catalog. Ranking targets describe likely interpretations for these prompts only.",
+  "contexts":[
+    {"name":"meal","sentence":"昨日、寿司を食べました。","span":"食べました","id":1358280,"form":"食べる","reading":"たべる","sense":1,"gloss":"to eat","example":"193344"},
+    {"name":"glasses","sentence":"眼鏡をかけた。","span":"かけた","id":1207610,"form":"掛ける","reading":"かける","sense":3,"gloss":"to put on (glasses, etc.)","example":"103969"},
+    {"name":"call","sentence":"家族に電話をかけた。","span":"かけた","id":1207610,"form":"掛ける","reading":"かける","sense":4,"gloss":"to make (a call)","example":"173049"},
+    {"name":"duration","sentence":"時間をかける。","span":"かける","id":1207610,"form":"掛ける","reading":"かける","sense":5,"gloss":"to spend (time, money)","example":"97977"},
+    {"name":"seat","sentence":"椅子に腰をかける。","span":"かける","id":1207610,"form":"掛ける","reading":"かける","sense":11,"gloss":"to take a seat","example":"80765"},
+    {"name":"second-occurrence","sentence":"電話をかけた。メガネをかけた。","span":"かけた","last":true,"id":1207610,"form":"掛ける","reading":"かける","sense":3,"gloss":"to put on (glasses, etc.)","example":"103969"},
+    {"name":"line","sentence":"線を引いた。","span":"引いた","id":1169250,"form":"引く","reading":"ひく","sense":5,"gloss":"to draw (a line, plan, etc.)","example":"105481"},
+    {"name":"cold","sentence":"風邪をひきました。","span":"ひきました","id":1169250,"form":"引く","reading":"ひく","sense":6,"gloss":"to catch (a cold)","example":"85504"},
+    {"name":"dictionary","sentence":"辞書でひく。","span":"ひく","id":1169250,"form":"引く","reading":"ひく","sense":8,"gloss":"to look up (in a dictionary, phone book, etc.)","example":"147555"}
+  ],
+  "uncertain":[
+    {"name":"homophones","sentence":"はし","span":"はし","ids":[1237410,1476410]},
+    {"name":"weak-context","sentence":"それをかける。","span":"かける","ids":[1207610,1244720]},
+    {"name":"other-clause","sentence":"眼鏡を買った。かける。","span":"かける","ids":[1207610,1244720]}
+  ],
+  "words":[
+    {"name":"initial-voicing","query":"だべもの","level":"","id":1358340,"kind":"spelling"},
+    {"name":"real-verb","query":"だべる","level":"","id":1409090,"kind":"direct"},
+    {"name":"chinese-n1","query":"即使","level":"N1","id":1597125,"kind":"meaning"},
+    {"name":"chinese-all","query":"即使","level":"","id":2264460,"kind":"meaning"},
+    {"name":"traditional","query":"學習","mode":"zh","level":"","id":1206820,"kind":"meaning"},
+    {"name":"english","query":"even if","mode":"en","level":"N1","id":1597125,"kind":"meaning"},
+    {"name":"voice","query":"書かせられました","level":"","id":1343950,"kind":"base"}
+  ],
+  "offline":[["N5","食べる",1358280],["N4","あんな",1000590],["N3","お前",1002290],["N2","うっかり",1001010],["N1","悪どい",1000260]]
+}

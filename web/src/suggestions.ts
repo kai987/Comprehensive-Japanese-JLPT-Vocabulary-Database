@@ -96,3 +96,41 @@ export function suggest(rows:IndexRow[],word:string,reading:string,level:string,
  // Avoid distracting spelling guesses when a dictionary form was found.
  return [...(forms.size?forms:similar).values()].slice(0,8);
 }
+
+// A single initial dakuten difference can live in another index shard.
+// Require three or more kana and an exact match for the entire suffix.
+export function voicingVariant(word:string){
+ if(!/^[ぁ-ゖー]{3,32}$/u.test(word))return;
+ const plain='かきくけこさしすせそたちつてとはひふへほ';
+ const voiced='がぎぐげござじずぜぞだぢづでどばびぶべぼ';
+ const i=plain.indexOf(word[0]),j=voiced.indexOf(word[0]);
+ const first=i>=0?voiced[i]:j>=0?plain[j]:undefined;
+ return first&&first+word.slice(1);
+}
+
+// Only the explicit sentence tool may look past an exact prefix for a
+// competing inflection. Keep distinct readings of a spelling separate.
+export function spanMatches(rows:IndexRow[],word:string,level:string){
+ const forms=[word,...possibleForms(word)];
+ const bins=new Map(forms.map(form=>[form,[] as Hit[]]));
+ const seen=new Set<string>();
+ for(const [key,id,form,reading,,tag] of rows){
+  const group=bins.get(key);
+  if(!group||(level&&tag!==level)||group.length>=8)continue;
+  const identity=key+'/'+id+'/'+reading;
+  if(seen.has(identity))continue;
+  seen.add(identity);
+  group.push({id,form,reading,...(key===word?{}:{suggestion:'base' as const})});
+ }
+ // Give each possible ending a chance even if a shorter candidate has
+ // dozens of homophones. Exact matches retain their original order.
+ const result=bins.get(word)!;
+ const keys=new Set(result.map(h=>h.id+'/'+h.reading));
+ for(let i=0;i<8;i++)for(const form of forms.slice(1)){
+  const hit=bins.get(form)![i];
+  if(!hit||result.length>=12)continue;
+  const key=hit.id+'/'+hit.reading;
+  if(!keys.has(key)){keys.add(key);result.push(hit)}
+ }
+ return result;
+}
