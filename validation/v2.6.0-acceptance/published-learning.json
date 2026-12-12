@@ -1,0 +1,10 @@
+{
+  "commit": "97b3e7c684ed4cda45e7823aee56c410aa1d191b",
+  "run": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/49026533024",
+  "name": "readings-public-catalog-49026533024-1",
+  "files": {
+    "adaptive-evidence.json": "4cdfc2a38c6a3020e5c36fb8ea5cfe7e50bd10859db7fc94d5e83381feb9013a",
+    "progress-courses.json": "471da9d595d51b075004d8c9b96d8aa476a273d19c7f0229def792ba1a8fcde4",
+    "reading-variants.json": "39c2982eeec0836f3e753bd01c232b34cf1e8d34d07508380634f590e86b8912"
+  }
+}

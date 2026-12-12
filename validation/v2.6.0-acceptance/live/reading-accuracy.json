@@ -1,0 +1,110 @@
+{
+  "root": "https://kai987.github.io/Comprehensive-Japanese-JLPT-Vocabulary-Database/",
+  "lessons": [
+    {
+      "level": "N5",
+      "lesson": 2,
+      "index": 1,
+      "form": "朝",
+      "answer": "あさ",
+      "options": [
+        "あさ",
+        "あそぶ",
+        "あたま",
+        "あし"
+      ]
+    },
+    {
+      "level": "N5",
+      "lesson": 6,
+      "index": 4,
+      "form": "一",
+      "answer": "いち",
+      "options": [
+        "いつか",
+        "いち",
+        "いす",
+        "いつつ"
+      ]
+    },
+    {
+      "level": "N4",
+      "lesson": 21,
+      "index": 7,
+      "form": "子",
+      "answer": "こ",
+      "options": [
+        "こうがい",
+        "げんいん",
+        "こうぎ",
+        "こ"
+      ]
+    },
+    {
+      "level": "N1",
+      "lesson": 33,
+      "index": 1,
+      "form": "乙",
+      "answer": "おつ",
+      "options": [
+        "おつ",
+        "おどす",
+        "おとめ",
+        "おとも"
+      ]
+    }
+  ],
+  "practice": [
+    {
+      "form": "来週",
+      "options": [
+        "らいしゅう",
+        "いそがしい",
+        "つまらない",
+        "れんしゅう"
+      ],
+      "answer": "らいしゅう"
+    },
+    {
+      "form": "出きる",
+      "options": [
+        "あげる",
+        "いくら",
+        "ろうか",
+        "できる"
+      ],
+      "answer": "できる"
+    },
+    {
+      "form": "大へん",
+      "options": [
+        "だいがく",
+        "たいへん",
+        "ちいさな",
+        "ちいさい"
+      ],
+      "answer": "たいへん"
+    },
+    {
+      "form": "肢",
+      "options": [
+        "つき",
+        "あく",
+        "つく",
+        "あし"
+      ],
+      "answer": "あし"
+    },
+    {
+      "form": "朱",
+      "options": [
+        "れい",
+        "たて",
+        "ある",
+        "あか"
+      ],
+      "answer": "あか"
+    }
+  ],
+  "errors": []
+}

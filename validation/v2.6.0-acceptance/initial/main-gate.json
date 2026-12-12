@@ -1,0 +1,81 @@
+{
+  "commit": "bf70e7bff603797fb651c5c91476bf3a60e64243",
+  "runs": [
+    {
+      "attempt": 1,
+      "conclusion": "success",
+      "createdAt": "2026-12-12T20:34:57Z",
+      "databaseId": 49023103699,
+      "event": "push",
+      "headBranch": "main",
+      "headSha": "bf70e7bff603797fb651c5c91476bf3a60e64243",
+      "name": "Vocabulary web CI",
+      "status": "completed",
+      "updatedAt": "2026-12-12T20:36:06Z",
+      "url": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/49023103699"
+    },
+    {
+      "attempt": 1,
+      "conclusion": "success",
+      "createdAt": "2026-12-12T20:34:57Z",
+      "databaseId": 49023103705,
+      "event": "push",
+      "headBranch": "main",
+      "headSha": "bf70e7bff603797fb651c5c91476bf3a60e64243",
+      "name": "Public vocabulary Pages",
+      "status": "completed",
+      "updatedAt": "2026-12-12T20:37:04Z",
+      "url": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/49023103705"
+    },
+    {
+      "attempt": 1,
+      "conclusion": "success",
+      "createdAt": "2026-12-12T20:34:57Z",
+      "databaseId": 49023103662,
+      "event": "push",
+      "headBranch": "main",
+      "headSha": "bf70e7bff603797fb651c5c91476bf3a60e64243",
+      "name": "Vocabulary infrastructure CI",
+      "status": "completed",
+      "updatedAt": "2026-12-12T20:37:01Z",
+      "url": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/49023103662"
+    }
+  ],
+  "checks": [
+    {
+      "name": "deploy",
+      "conclusion": "success",
+      "url": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/49023103705/job/150789463626"
+    },
+    {
+      "name": "frontend",
+      "conclusion": "success",
+      "url": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/49023103705/job/150789377055"
+    },
+    {
+      "name": "validate",
+      "conclusion": "skipped",
+      "url": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/49023103705/job/150789180284"
+    },
+    {
+      "name": "tests (3.10)",
+      "conclusion": "success",
+      "url": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/49023103662/job/150789178693"
+    },
+    {
+      "name": "catalog",
+      "conclusion": "success",
+      "url": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/49023103705/job/150789178624"
+    },
+    {
+      "name": "tests (3.12)",
+      "conclusion": "success",
+      "url": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/49023103662/job/150789178487"
+    },
+    {
+      "name": "web",
+      "conclusion": "success",
+      "url": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/49023103699/job/150789178205"
+    }
+  ]
+}

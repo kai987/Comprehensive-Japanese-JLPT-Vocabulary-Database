@@ -1,0 +1,142 @@
+{
+  "commit": "53bb01b99fe48f631bedfd63b1529cfb46137fb7",
+  "runs": [
+    {
+      "attempt": 1,
+      "conclusion": "success",
+      "createdAt": "2026-12-12T20:13:17Z",
+      "databaseId": 49020889011,
+      "event": "pull_request",
+      "headBranch": "feat/v2.6.0-jlpt-examination-practice",
+      "headSha": "53bb01b99fe48f631bedfd63b1529cfb46137fb7",
+      "name": "SDK performance and historical equivalence",
+      "status": "completed",
+      "updatedAt": "2026-12-12T20:14:27Z",
+      "url": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/49020889011"
+    },
+    {
+      "attempt": 1,
+      "conclusion": "success",
+      "createdAt": "2026-12-12T20:13:17Z",
+      "databaseId": 49020889159,
+      "event": "pull_request",
+      "headBranch": "feat/v2.6.0-jlpt-examination-practice",
+      "headSha": "53bb01b99fe48f631bedfd63b1529cfb46137fb7",
+      "name": "Vocabulary infrastructure CI",
+      "status": "completed",
+      "updatedAt": "2026-12-12T20:15:07Z",
+      "url": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/49020889159"
+    },
+    {
+      "attempt": 1,
+      "conclusion": "success",
+      "createdAt": "2026-12-12T20:13:17Z",
+      "databaseId": 49020889027,
+      "event": "pull_request",
+      "headBranch": "feat/v2.6.0-jlpt-examination-practice",
+      "headSha": "53bb01b99fe48f631bedfd63b1529cfb46137fb7",
+      "name": "Vocabulary web CI",
+      "status": "completed",
+      "updatedAt": "2026-12-12T20:14:30Z",
+      "url": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/49020889027"
+    },
+    {
+      "attempt": 1,
+      "conclusion": "success",
+      "createdAt": "2026-12-12T20:13:17Z",
+      "databaseId": 49020889067,
+      "event": "pull_request",
+      "headBranch": "feat/v2.6.0-jlpt-examination-practice",
+      "headSha": "53bb01b99fe48f631bedfd63b1529cfb46137fb7",
+      "name": "Catalog memory and browser performance",
+      "status": "completed",
+      "updatedAt": "2026-12-12T20:14:38Z",
+      "url": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/49020889067"
+    },
+    {
+      "attempt": 1,
+      "conclusion": "success",
+      "createdAt": "2026-12-12T20:13:17Z",
+      "databaseId": 49020888995,
+      "event": "pull_request",
+      "headBranch": "feat/v2.6.0-jlpt-examination-practice",
+      "headSha": "53bb01b99fe48f631bedfd63b1529cfb46137fb7",
+      "name": "Production dictionary build equivalence",
+      "status": "completed",
+      "updatedAt": "2026-12-12T20:34:16Z",
+      "url": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/49020888995"
+    }
+  ],
+  "checks": [
+    {
+      "name": "full-source",
+      "conclusion": "success",
+      "url": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/49020888995/job/150788621543"
+    },
+    {
+      "name": "json-cache (json-recovery)",
+      "conclusion": "success",
+      "url": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/49020888995/job/150785984818"
+    },
+    {
+      "name": "json-cache (json-warm)",
+      "conclusion": "success",
+      "url": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/49020888995/job/150785984768"
+    },
+    {
+      "name": "db-cache",
+      "conclusion": "success",
+      "url": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/49020888995/job/150785984758"
+    },
+    {
+      "name": "browser",
+      "conclusion": "success",
+      "url": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/49020888995/job/150783910903"
+    },
+    {
+      "name": "quality",
+      "conclusion": "success",
+      "url": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/49020888995/job/150783910878"
+    },
+    {
+      "name": "seed",
+      "conclusion": "success",
+      "url": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/49020888995/job/150782052535"
+    },
+    {
+      "name": "cold",
+      "conclusion": "success",
+      "url": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/49020888995/job/150782052491"
+    },
+    {
+      "name": "tests (3.12)",
+      "conclusion": "success",
+      "url": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/49020889159/job/150781998927"
+    },
+    {
+      "name": "tests (3.10)",
+      "conclusion": "success",
+      "url": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/49020889159/job/150781998674"
+    },
+    {
+      "name": "compare",
+      "conclusion": "success",
+      "url": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/49020889067/job/150781998506"
+    },
+    {
+      "name": "route",
+      "conclusion": "success",
+      "url": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/49020888995/job/150781998453"
+    },
+    {
+      "name": "web",
+      "conclusion": "success",
+      "url": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/49020889027/job/150781998362"
+    },
+    {
+      "name": "compare",
+      "conclusion": "success",
+      "url": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/49020889011/job/150781997876"
+    }
+  ]
+}

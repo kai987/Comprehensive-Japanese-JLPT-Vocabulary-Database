@@ -1,0 +1,11 @@
+{
+  "root": "http://127.0.0.1:18605/",
+  "script": "./assets/index-Bbkr-_7_.js",
+  "operations": [
+    "answer",
+    "flag",
+    "immediate reload"
+  ],
+  "saved": 1,
+  "flagged": 0
+}

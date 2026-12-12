@@ -1,0 +1,140 @@
+{
+  "version": "2.6.0",
+  "base": "bae97e2732f5eec684d6ce0a7cdbf5d5e6b1e662",
+  "initial": {
+    "pr": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/pull/102",
+    "base": "bae97e2732f5eec684d6ce0a7cdbf5d5e6b1e662",
+    "head": "53bb01b99fe48f631bedfd63b1529cfb46137fb7",
+    "testMerge": "bc8f418803686217bc033eb4c9d2f4c547e6a1aa",
+    "merge": "bf70e7bff603797fb651c5c91476bf3a60e64243",
+    "tree": "d504a840cde767b5001522a604d2568f960ee0cb",
+    "deployment": {
+      "id": 8501679934,
+      "sha": "bf70e7bff603797fb651c5c91476bf3a60e64243",
+      "url": "https://api.github.com/repos/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/deployments/8501679934",
+      "status": "success",
+      "environment": "github-pages",
+      "site": "https://kai987.github.io/Comprehensive-Japanese-JLPT-Vocabulary-Database/",
+      "log": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/49023103705/job/150789463626",
+      "updated": "2026-12-12T20:37:04Z"
+    },
+    "outcome": "Withheld acceptance after two rapid-input public checks failed. No actual learner records were tested.",
+    "findings": [
+      "A keyboard flag could be ignored while an answer was saving.",
+      "An immediate reload could interrupt the answer write and leave the last choice unanswered.",
+      "The first full-site regression stopped before the example comparison when a prerequisite report was absent."
+    ],
+    "correction": "Journal pending controls in session storage, replay in order with nonces and revision/index checks, and revalidate the deadline inside IndexedDB.",
+    "newChecks": [
+      "local/rapid-reloads.json",
+      "live/rapid-reloads.json",
+      "live/examination-online.json",
+      "continuity/public-after.json"
+    ]
+  },
+  "correctionBase": "bf70e7bff603797fb651c5c91476bf3a60e64243",
+  "head": "071d9e0fc5e72784475f0637e09b762bb0134030",
+  "testMerge": "5c74ddf47a9bcf11bb9d3a22bed9cdf3581434a0",
+  "merge": "97b3e7c684ed4cda45e7823aee56c410aa1d191b",
+  "tree": "5bb5e29034b7ff4cb936e694bcb84de77e341562",
+  "development": {
+    "branch": "feat/v2.6.0-jlpt-examination-practice",
+    "url": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/tree/feat/v2.6.0-jlpt-examination-practice",
+    "head": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/commit/071d9e0fc5e72784475f0637e09b762bb0134030"
+  },
+  "archive": {
+    "branch": "archive/v2.6.0-acceptance",
+    "url": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/tree/archive/v2.6.0-acceptance/validation/v2.6.0-acceptance",
+    "parent": "97b3e7c684ed4cda45e7823aee56c410aa1d191b"
+  },
+  "pullRequest": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/pull/103",
+  "baseUrl": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/commit/bae97e2732f5eec684d6ce0a7cdbf5d5e6b1e662",
+  "mergeUrl": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/commit/97b3e7c684ed4cda45e7823aee56c410aa1d191b",
+  "priorAcceptance": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/tree/a1f439fe0bae0b2c6753a45c74dc40fb7494ff1e/validation/v2.5.0-acceptance",
+  "prCI": {
+    "Vocabulary web CI": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/49024283324",
+    "SDK performance and historical equivalence": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/49024283334",
+    "Catalog memory and browser performance": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/49024283294",
+    "Production dictionary build equivalence": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/49024283355"
+  },
+  "mainCI": {
+    "Vocabulary web CI": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/49026533079",
+    "Public vocabulary Pages": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/49026533024"
+  },
+  "pages": {
+    "id": 8502105431,
+    "sha": "97b3e7c684ed4cda45e7823aee56c410aa1d191b",
+    "url": "https://api.github.com/repos/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/deployments/8502105431",
+    "status": "success",
+    "environment": "github-pages",
+    "site": "https://kai987.github.io/Comprehensive-Japanese-JLPT-Vocabulary-Database/",
+    "log": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/49026533024/job/150800546519",
+    "updated": "2026-12-12T21:10:57Z"
+  },
+  "site": "https://kai987.github.io/Comprehensive-Japanese-JLPT-Vocabulary-Database/#review/exam",
+  "liveFilesCompared": 163,
+  "catalog": "869eb6e668e38e1ab4ab",
+  "inventorySha256": "b002bde993d13bb61f13bbe0df13569e60d91ef9a93603a729804937a21fd3dd",
+  "checks": {
+    "readingItems": 100,
+    "contextItems": 0,
+    "sets": 10,
+    "verifiedOfflineSets": 10,
+    "catalogFiles": 4015,
+    "identicalCourseAndQualityReports": true,
+    "contextAndOrdinaryMatches": 19,
+    "rankingMatches": 4,
+    "allThreeDictationModes": true,
+    "packs": 5,
+    "offlineBackup": true,
+    "interruptedUpgrade": true,
+    "recovery": true
+  },
+  "localSuites": {
+    "node": 230,
+    "python": 570,
+    "skipped": 0
+  },
+  "courseEntries": 7777,
+  "lessons": 780,
+  "writtenPatterns": 10924,
+  "sourceLinkedPrompts": 25,
+  "promptsPerLevel": 5,
+  "bank": {
+    "sha256": "0a67ef384ccb36a1f22d0930c156dd6c2c0c584644966390b76af45856902187",
+    "checks": "evidence/exam-catalog.json",
+    "permissions": "evidence/permissions.json",
+    "counts": {
+      "N5": {
+        "reading": 20,
+        "context": 0
+      },
+      "N4": {
+        "reading": 20,
+        "context": 0
+      },
+      "N3": {
+        "reading": 20,
+        "context": 0
+      },
+      "N2": {
+        "reading": 20,
+        "context": 0
+      },
+      "N1": {
+        "reading": 20,
+        "context": 0
+      }
+    },
+    "review": "Automated public-catalog binding checks only. No human context approvals."
+  },
+  "sessions": {
+    "localWallTime": "local/wall-clock.json",
+    "timed": 600,
+    "unlimited": true,
+    "retries": "Missed and unanswered items only",
+    "scores": "Practice counts only"
+  },
+  "privacy": "Synthetic profiles only. No historical exam inputs, private notes, learner records, credentials or device recordings.",
+  "limitations": "Local device clock, browser storage, no real-device QA. No official score or pass prediction."
+}

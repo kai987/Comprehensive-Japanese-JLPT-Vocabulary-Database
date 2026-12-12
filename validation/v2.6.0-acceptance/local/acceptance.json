@@ -1,0 +1,26 @@
+{
+  "base": "bf70e7bff603797fb651c5c91476bf3a60e64243",
+  "tree": "5bb5e29034b7ff4cb936e694bcb84de77e341562",
+  "oldAcceptance": "a1f439fe0bae0b2c6753a45c74dc40fb7494ff1e",
+  "node": 230,
+  "python": 570,
+  "skipped": 0,
+  "shell": "./assets/index-BHE2BsqA.js",
+  "checks": {
+    "readingItems": 100,
+    "contextItems": 0,
+    "sets": 10,
+    "verifiedOfflineSets": 10,
+    "catalogFiles": 4015,
+    "identicalCourseAndQualityReports": true,
+    "contextAndOrdinaryMatches": 19,
+    "rankingMatches": 4,
+    "allThreeDictationModes": true,
+    "packs": 5,
+    "offlineBackup": true,
+    "interruptedUpgrade": true,
+    "recovery": true
+  },
+  "webLog": "691024524260bb6738e3bf493d70cc3f6723d8095f328c5687638e05073b8bb2",
+  "pythonLog": "bd095b185e676e64be01a0e11868a3ce4fe37436adf018492c0ddf3a0c699874"
+}

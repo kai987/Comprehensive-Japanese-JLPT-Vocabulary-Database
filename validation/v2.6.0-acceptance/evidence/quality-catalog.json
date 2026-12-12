@@ -1,0 +1,73 @@
+{
+  "catalog": "869eb6e668e38e1ab4ab",
+  "snapshot": "18bcfffb78a3d3d00b2d54280aa9569bceb712dd251e4cf1b0214f03c392df66",
+  "inventorySha256": "b002bde993d13bb61f13bbe0df13569e60d91ef9a93603a729804937a21fd3dd",
+  "counts": {
+    "all": {
+      "entries": 7777,
+      "readable": 16724,
+      "coreOnly": 9565,
+      "both": 30,
+      "projectOnly": 7090,
+      "missing": 39,
+      "projectExamples": 7120,
+      "exactPairs": 16633,
+      "excludedBroaderPairs": 4402
+    },
+    "N5": {
+      "entries": 692,
+      "readable": 2313,
+      "coreOnly": 1375,
+      "both": 0,
+      "projectOnly": 929,
+      "missing": 9,
+      "projectExamples": 929,
+      "exactPairs": 3396,
+      "excludedBroaderPairs": 0
+    },
+    "N4": {
+      "entries": 646,
+      "readable": 1865,
+      "coreOnly": 1125,
+      "both": 0,
+      "projectOnly": 736,
+      "missing": 4,
+      "projectExamples": 736,
+      "exactPairs": 2454,
+      "excludedBroaderPairs": 0
+    },
+    "N3": {
+      "entries": 1648,
+      "readable": 3916,
+      "coreOnly": 2286,
+      "both": 0,
+      "projectOnly": 1615,
+      "missing": 15,
+      "projectExamples": 1615,
+      "exactPairs": 4537,
+      "excludedBroaderPairs": 0
+    },
+    "N2": {
+      "entries": 1737,
+      "readable": 3240,
+      "coreOnly": 1919,
+      "both": 0,
+      "projectOnly": 1313,
+      "missing": 8,
+      "projectExamples": 1313,
+      "exactPairs": 3712,
+      "excludedBroaderPairs": 0
+    },
+    "N1": {
+      "entries": 3054,
+      "readable": 5390,
+      "coreOnly": 2860,
+      "both": 30,
+      "projectOnly": 2497,
+      "missing": 3,
+      "projectExamples": 2527,
+      "exactPairs": 2534,
+      "excludedBroaderPairs": 4402
+    }
+  }
+}

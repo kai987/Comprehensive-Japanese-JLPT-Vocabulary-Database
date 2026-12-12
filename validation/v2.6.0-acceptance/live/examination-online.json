@@ -1,0 +1,89 @@
+{
+  "root": "https://kai987.github.io/Comprehensive-Japanese-JLPT-Vocabulary-Database/",
+  "mode": "online",
+  "catalog": "869eb6e668e38e1ab4ab",
+  "completed": [
+    {
+      "set": "N5-A-v1",
+      "items": 10,
+      "correct": 10,
+      "explanations": true
+    },
+    {
+      "set": "N5-B-v1",
+      "items": 10,
+      "correct": 10,
+      "explanations": true
+    },
+    {
+      "set": "N4-A-v1",
+      "items": 10,
+      "correct": 10,
+      "explanations": true
+    },
+    {
+      "set": "N4-B-v1",
+      "items": 10,
+      "correct": 10,
+      "explanations": true
+    },
+    {
+      "set": "N3-A-v1",
+      "items": 10,
+      "correct": 10,
+      "explanations": true
+    },
+    {
+      "set": "N3-B-v1",
+      "items": 10,
+      "correct": 10,
+      "explanations": true
+    },
+    {
+      "set": "N2-A-v1",
+      "items": 10,
+      "correct": 10,
+      "explanations": true
+    },
+    {
+      "set": "N2-B-v1",
+      "items": 10,
+      "correct": 10,
+      "explanations": true
+    },
+    {
+      "set": "N1-A-v1",
+      "items": 10,
+      "correct": 10,
+      "explanations": true
+    },
+    {
+      "set": "N1-B-v1",
+      "items": 10,
+      "correct": 10,
+      "explanations": true
+    }
+  ],
+  "checks": [
+    "keyboard, flags, clear, reload, frozen page and simulated wall-clock expiry, all raw score buckets",
+    "separate untimed retry only for missed and unanswered items",
+    "same-frame answer and flag survive immediate reload, journal emptied",
+    "two tabs submit the same attempt once",
+    "unchanged backup before opt-in and one explicit unrated addition",
+    "explicit corrupt shard interception withholds the set, retry restores it"
+  ],
+  "desktop": {
+    "width": 1240,
+    "height": 900
+  },
+  "mobile": {
+    "width": 375,
+    "height": 812
+  },
+  "browser": "156.0.8078.4",
+  "errors": [],
+  "foreign": 0,
+  "writes": 0,
+  "probes": 0,
+  "backup": "d6e5e0bf61e34e2347e7995c8f01eb0bdcfac576f21d96088f18969770fdf82c"
+}

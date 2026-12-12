@@ -1,0 +1,30 @@
+# V2.6.0 JLPT vocabulary examination practice acceptance
+
+[Public practice](https://kai987.github.io/Comprehensive-Japanese-JLPT-Vocabulary-Database/#review/exam) · [PR #103](https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/pull/103) · [Development](https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/tree/feat/v2.6.0-jlpt-examination-practice) · [Evidence](https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/tree/archive/v2.6.0-acceptance/validation/v2.6.0-acceptance)
+
+| Revision | SHA |
+| --- | --- |
+| V2.5.0 release base | [bae97e2732f5eec684d6ce0a7cdbf5d5e6b1e662](https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/commit/bae97e2732f5eec684d6ce0a7cdbf5d5e6b1e662) |
+| First PR #102 head | [53bb01b99fe48f631bedfd63b1529cfb46137fb7](https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/commit/53bb01b99fe48f631bedfd63b1529cfb46137fb7) |
+| First merge and correction base | [bf70e7bff603797fb651c5c91476bf3a60e64243](https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/commit/bf70e7bff603797fb651c5c91476bf3a60e64243) |
+| Reviewed PR head | [071d9e0fc5e72784475f0637e09b762bb0134030](https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/commit/071d9e0fc5e72784475f0637e09b762bb0134030) |
+| GitHub test merge | 5c74ddf47a9bcf11bb9d3a22bed9cdf3581434a0 |
+| Main merge | [97b3e7c684ed4cda45e7823aee56c410aa1d191b](https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/commit/97b3e7c684ed4cda45e7823aee56c410aa1d191b) |
+| Shared release tree | 5bb5e29034b7ff4cb936e694bcb84de77e341562 |
+
+[PR gate](pr-gate.json) and [main gate](main-gate.json) include every run, check and job link. [Deployment](https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/49026533024/job/150800546519) succeeded for the merge above. The [site manifest](live-site.json) compares 163 deployed responses with the tested build, including the shell, all exercise shards and both pitch files.
+
+[PR #102](https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/pull/102) passed all 14 checks before the first merge. Two rapid-input tests on Pages then exposed a save race. [Initial findings](initial/findings.json), [the original PR checks](initial/pr-gate.json) and [main run links](initial/main-gate.json) preserve that result. Acceptance was held for the correction. Ten consecutive immediate reloads now recover both edits and exactly one final report. The [upgrade from the first deployment](live/correction-upgrade.json) also preserves its existing local exam history. Earlier unrecorded inputs cannot be reconstructed.
+
+All 12 correction PR checks passed before merging. All 4 applicable checks for the final main commit succeeded. The Pages validate job runs on pull requests only. The follow-up touched web files, documentation and a JavaScript benchmark. The unchanged infrastructure workflow's path filter applies to the first PR and merge only.
+
+## Results
+
+- 230 application tests and 570 Python tests passed locally with pinned source packages. See [the local checks](local/acceptance.json).
+- [100 original reading items](evidence/exam-catalog.json) in ten fixed sets pass normalized four-choice checks against 219,427 entries. Each level has two sets of ten. Reading evidence is automated. No context distractor reviews were established, so there are zero scored context choices. [Source and publication decisions](evidence/permissions.json) include the JMdict attribution, license, fingerprints and exclusions. The bank is CC BY-SA 4.0, and all screenshots of prompts retain this credit.
+- The [live online test](live/examination-online.json), [five level packs](live/examination-packs.json) and [complete saved catalog](live/examination-full.json) each exercised every item, all explanations and unchanged backups. [Local wall-clock verification](local/wall-clock.json) ran a full ten minutes, including reload and Chromium suspension. The simulated clock tests and transaction fixtures also covered delayed clicks and two tabs attempting submission. The [live reload checks](live/rapid-reloads.json) cover ten consecutive answer and flag edits, each immediately followed by reload. The timer is project-defined and relies on the device clock. Results are raw practice counts.
+- The [public upgrade](continuity/public-after.json) preserves a synthetic V2.5.0 browser's review history, lesson checkpoint, score, goal and saved N5 download. The [interruption test](continuity/public-recovery.json) checks restoring N5 during a partial N4 replacement, resumption and separate exam history across packs. The interrupted application shell test runs locally. No site data was cleared for recovery.
+- The [prior acceptance](https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/tree/a1f439fe0bae0b2c6753a45c74dc40fb7494ff1e/validation/v2.5.0-acceptance) matches the 7,777 course identities, 780 lessons, 10,924 written patterns, 25 dictations, 19 search fixtures and four example ranking comparisons. Speech checks used synthetic voices and tracks. There was no physical microphone test or listening-quality claim.
+- Browser plugin not available. Playwright checked fresh Chromium profiles at 1240×900, 1280×880 and 375×812, in Chinese, English and Japanese. The public page identity, visible content, framework overlay checks, console health, layout and interactions passed. Static localhost's missing loopback API probe is counted separately. The deliberately intercepted corrupt-shard failure uses an isolated context. All records are synthetic.
+
+Use [the release instructions](https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/blob/97b3e7c684ed4cda45e7823aee56c410aa1d191b/docs/v2.6.0.md) for the source and browser checks. The [SHA-256 inventory](SHA256SUMS) covers every evidence file except itself. Run `shasum -a 256 -c SHA256SUMS` from this directory.

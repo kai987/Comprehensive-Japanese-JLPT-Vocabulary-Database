@@ -1,0 +1,31 @@
+{
+  "pr": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/pull/102",
+  "base": "bae97e2732f5eec684d6ce0a7cdbf5d5e6b1e662",
+  "head": "53bb01b99fe48f631bedfd63b1529cfb46137fb7",
+  "testMerge": "bc8f418803686217bc033eb4c9d2f4c547e6a1aa",
+  "merge": "bf70e7bff603797fb651c5c91476bf3a60e64243",
+  "tree": "d504a840cde767b5001522a604d2568f960ee0cb",
+  "deployment": {
+    "id": 8501679934,
+    "sha": "bf70e7bff603797fb651c5c91476bf3a60e64243",
+    "url": "https://api.github.com/repos/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/deployments/8501679934",
+    "status": "success",
+    "environment": "github-pages",
+    "site": "https://kai987.github.io/Comprehensive-Japanese-JLPT-Vocabulary-Database/",
+    "log": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/49023103705/job/150789463626",
+    "updated": "2026-12-12T20:37:04Z"
+  },
+  "outcome": "Withheld acceptance after two rapid-input public checks failed. No actual learner records were tested.",
+  "findings": [
+    "A keyboard flag could be ignored while an answer was saving.",
+    "An immediate reload could interrupt the answer write and leave the last choice unanswered.",
+    "The first full-site regression stopped before the example comparison when a prerequisite report was absent."
+  ],
+  "correction": "Journal pending controls in session storage, replay in order with nonces and revision/index checks, and revalidate the deadline inside IndexedDB.",
+  "newChecks": [
+    "local/rapid-reloads.json",
+    "live/rapid-reloads.json",
+    "live/examination-online.json",
+    "continuity/public-after.json"
+  ]
+}
