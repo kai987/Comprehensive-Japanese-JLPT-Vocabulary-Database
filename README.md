@@ -4,7 +4,7 @@
 
 日本語 | [English](docs/README.en.md) | [简体中文](docs/README.zh-CN.md)
 
-[![Version](https://img.shields.io/badge/release-V1.19.0-blue)](web/package.json)
+[![Version](https://img.shields.io/badge/release-V2.0.0-blue)](web/package.json)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-blue)](requirements.txt)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![CI](https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/workflows/ci.yml/badge.svg)](https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/workflows/ci.yml)
@@ -27,11 +27,9 @@ JLPT N1〜N5・一般日本語に対応した語彙データベースです。�
 | データ連携 | バージョン固定の共有SDK、検証済み公開JSONデータ、ローカルAPI |
 | データ検証 | 出典とSHA-256による追跡、独立監査、キャッシュ復旧、実データによるブラウザ回帰テスト |
 
-## 開発中の変更
+## データの公開状況
 
 **[V2.0.0](docs/v2.0.0.md)** の「レベル別学習」では、N5～N1 の7,777語を読み順に780レッスンで学べます。例文と読み方を確認し、確認テストで間違えた語を復習に追加できます。進捗はオンライン版と保存したレベルで共有され、レベルごとにバックアップできます。
-
-## データの公開状況
 
 **[V1.19.0](docs/v1.19.0.md)** ではオフライン保存の対象を辞書全体または N5～N1 のうち1つから選べます。検証済みのファイルを更新時に再利用し、対応ブラウザでは圧縮して保存します。新しい辞書の確認が終わるまで、それまでの保存版を使えます。
 
