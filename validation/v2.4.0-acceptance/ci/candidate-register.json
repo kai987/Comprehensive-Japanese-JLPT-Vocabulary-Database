@@ -1,0 +1,1486 @@
+{
+  "format": "jlpt-quality-triage",
+  "schema": 1,
+  "inventorySha256": "b002bde993d13bb61f13bbe0df13569e60d91ef9a93603a729804937a21fd3dd",
+  "cases": [
+    {
+      "key": "example/1083590/2",
+      "level": "N5",
+      "stage": "priority",
+      "status": "pending",
+      "category": "lexical-scope",
+      "targetHash": "2345316feb702e8c99afc671980bab1b949d5562cbbd1c607bb15cea4b45e4c6",
+      "evidenceHash": "78e88f89a6ff2c08fbcf4a910b2f49384bd48fbd25cc9cc0d48179337e4210cb",
+      "reason": "デパート is marked as an abbreviation. The existing example illustrates a department store. The cited departmental sense belongs to the longer デパートメント and cannot be transferred by truncating it.",
+      "needed": "A dated Japanese attestation where bare デパート denotes one organizational unit, with rights to use or independently illustrate it.",
+      "source": {
+        "research": "validation/sense-examples-n3-n5-20261210.json",
+        "urls": [
+          "https://kotobank.jp/word/でぱーと-3160398",
+          "https://kotobank.jp/word/でぱーとめんと-3221325"
+        ]
+      }
+    },
+    {
+      "key": "example/1177800/6",
+      "level": "N5",
+      "stage": "priority",
+      "status": "pending",
+      "category": "sense-conflict",
+      "targetHash": "9339ede5aa5f7185d8c19ec24c583ba62e1ffefabfa06f6375ae263c60c7777b",
+      "evidenceHash": "c7f85af0996d7940126e541ac429ca5d8ff7ffb611502fc0420277d2c9cdbe34",
+      "reason": "The gloss says nearsighted. The cited analyses of 目が遠い describe a different viewing difficulty. The available examples for 遠い do not decide that conflict. A sentence about distance cannot resolve it.",
+      "needed": "An editorial ruling on the direction of the gloss and a source explicitly supporting that reading of the idiom.",
+      "source": {
+        "research": "validation/sense-examples-n3-n5-20261210.json",
+        "urls": [
+          "https://kotobank.jp/word/遠い-581784",
+          "https://kotobank.jp/word/目が遠い-642670"
+        ]
+      }
+    },
+    {
+      "key": "example/1195430/3",
+      "level": "N5",
+      "stage": "priority",
+      "status": "pending",
+      "category": "lexical-scope",
+      "targetHash": "cd389e1e615343760fde8d6073d098a69aa332baab5817ea0d8597738852b1e6",
+      "evidenceHash": "e6e506a07d44a050aeb8a91269cc15c5a93c1a8452d9c7e4da49548f3b619ad8",
+      "reason": "荷物 is requested as a network payload. The recorded technical lead uses baggage to explain data by analogy. The linked sentence on sense 1 illustrates the ordinary noun and supplies no technical attestation.",
+      "needed": "A Japanese technical source using 荷物 itself as the field name for a packet or cell payload.",
+      "source": {
+        "research": "validation/sense-examples-n3-n5-20261210.json",
+        "urls": [
+          "https://gunma-u.repo.nii.ac.jp/record/797/files/tcpip.pdf"
+        ]
+      }
+    },
+    {
+      "key": "example/1207590/8",
+      "level": "N5",
+      "stage": "priority",
+      "status": "pending",
+      "category": "sense-conflict",
+      "targetHash": "3f8d3869faed6f872ddc126aea5b9cfa8b3cfd82614fd8992fcbbb727e653a7b",
+      "evidenceHash": "8879032bedc45aa916d4fdf2912af4210ae01a874c9d8b36e7462504b84587b6",
+      "reason": "The target is intransitive 掛かる for overlap of information. Material covering a surface or a duration belongs to neighboring meanings. The annotated examples in this entry skip sense 8.",
+      "needed": "A manual or lexicon using かかる with overlapping information as its subject. Exclude instances of かぶる.",
+      "source": {
+        "research": "validation/sense-examples-n3-n5-20261210.json",
+        "urls": [
+          "https://kotobank.jp/word/掛る-459476",
+          "https://www2.ninjal.ac.jp/verbhandbook/headwords/掛かる・懸かる・架かる・係る.html"
+        ]
+      }
+    },
+    {
+      "key": "example/1343460/2",
+      "level": "N5",
+      "stage": "priority",
+      "status": "pending",
+      "category": "spelling",
+      "targetHash": "6ead7becfad5a79dcf9e442bad24f9873011f284d9dc6a3d4d2d05e0c75a5105",
+      "evidenceHash": "82429498f6aae9412c8e1b71ace2aacd9d225b66d4caada1955c94153137a778",
+      "reason": "The only listed kanji is 暑い. Evidence for passionate 熱い is attached to a different spelling. The shared pronunciation and the sense 1 weather example cannot establish this figurative use.",
+      "needed": "Independent support for an allowed form expressing passion under this headword, or an upstream spelling correction.",
+      "source": {
+        "research": "validation/sense-examples-n3-n5-20261210.json",
+        "urls": [
+          "https://s.jlogos.com/d001/704858770.html"
+        ]
+      }
+    },
+    {
+      "key": "example/1343460/3",
+      "level": "N5",
+      "stage": "priority",
+      "status": "pending",
+      "category": "spelling",
+      "targetHash": "0af293d8943e3bed7a8956634850e8844accd82e1f10a8a3fb39b3c5a36b715e",
+      "evidenceHash": "64c3437d9cf3a384cd3d96dad6c3706478a02a9fd410e5f5f23510dabe638359",
+      "reason": "This sense concerns a topic currently drawing attention. The available weather example illustrates temperature. The proposed topical 熱い usage cannot be imported under 暑い on pronunciation alone.",
+      "needed": "An attested topical use of a permitted form tied to this entry, with the reading confirmed separately from sense 2.",
+      "source": {
+        "research": "validation/sense-examples-n3-n5-20261210.json",
+        "urls": [
+          "https://s.jlogos.com/d001/704858770.html"
+        ]
+      }
+    },
+    {
+      "key": "example/1436570/7",
+      "level": "N5",
+      "stage": "priority",
+      "status": "pending",
+      "category": "grammar",
+      "targetHash": "4d39035fd3750525214076f3580f1cdf2beb8b8d8c7a61eee71a4e14ad2e28b2",
+      "evidenceHash": "984fd7a7f1578b5482cf9c10bd4e2aa7769fbebc063d85fca8500d0f95da7bf2",
+      "reason": "締める is marked v1 and vi here. The target concerns an action on fish or poultry. A transitive clause with an object would silently change the grammatical restriction and the source examples concern senses 1 and 2.",
+      "needed": "Confirmation of an intransitive use for this sense or a source correction of the transitivity tag.",
+      "source": {
+        "research": "validation/sense-examples-n3-n5-20261210.json",
+        "urls": [
+          "https://kotobank.jp/word/締める-524084"
+        ]
+      }
+    },
+    {
+      "key": "example/1436570/8",
+      "level": "N5",
+      "stage": "priority",
+      "status": "pending",
+      "category": "grammar",
+      "targetHash": "56161b3582d5db02da26c3210bfc6e6226dc19192e3ea68c7206853cd0782383",
+      "evidenceHash": "cbe5a45014c9c8354416a39a36da3625f1893c16a1f342946e69f3b036120c0f",
+      "reason": "The colloquial pressure sense includes the spelling シメる but carries vi. Showing the colloquial spelling cannot establish the required argument structure for putting pressure on someone.",
+      "needed": "An attestation supporting the tagged intransitive construction, or a corrected source entry and fresh sense fingerprint.",
+      "source": {
+        "research": "validation/sense-examples-n3-n5-20261210.json",
+        "urls": [
+          "https://kotobank.jp/word/締める-524084"
+        ]
+      }
+    },
+    {
+      "key": "example/1578850/12",
+      "level": "N5",
+      "stage": "priority",
+      "status": "pending",
+      "category": "register",
+      "targetHash": "c470c8d65ea20bad2ed3fd8be98a2d296363fba82487d7f93f59b5dcd1995a89",
+      "evidenceHash": "634dd881e4567d5d7601105b5113f394db07f994732903727fe335662b6a53c5",
+      "reason": "The requested 行く sense is a particular slang meaning. The linked movement examples and references to excitement do not establish that precise figurative use. Kana-only matches are especially ambiguous.",
+      "needed": "A register-specific usage citation distinguishing this sense from travel and other figurative uses, followed by language review.",
+      "source": {
+        "research": "validation/sense-examples-n3-n5-20261210.json",
+        "urls": [
+          "https://kotobank.jp/word/行く-431393"
+        ]
+      }
+    },
+    {
+      "key": "pitch/1194480",
+      "level": "N5",
+      "stage": "priority",
+      "status": "pending",
+      "category": "counter",
+      "targetHash": "fa0a9e588034cfc7f7e0da2bb5ce64c4526517c812c93731c5b7914384e89fb7",
+      "evidenceHash": "5814b6aa36dce61fb219e37f48b1fa237334cc125f99efd52de5441e9b61eed9",
+      "reason": "Seven spelling rows for 箇月 share the three-mora pronunciation カゲツ. UniDic marks a noun capable of counter use. The dedicated ctr target does not establish that the isolated noun accent applies to counted months.",
+      "needed": "A documented counter-specific mapping for the permitted forms and evidence distinguishing citation accent from numeral compounds.",
+      "source": {
+        "lexicon": "unidic-cwj-202512",
+        "lines": [
+          218375,
+          218376,
+          218377,
+          218378,
+          218379,
+          218381,
+          218382
+        ]
+      }
+    },
+    {
+      "key": "pitch/1318610",
+      "level": "N5",
+      "stage": "priority",
+      "status": "pending",
+      "category": "grammar",
+      "targetHash": "3c0057839881af39636d3a9144b75ffa9316686e126a4b177127dc7729ed1fd0",
+      "evidenceHash": "182d43b9bd7326aad44fcd2bc657cf71b87d36479ee5c863a80acb383f6683e4",
+      "reason": "The three-mora ジブン source is a common noun. The target has three pronominal senses. A flat noun record cannot certify all reflexive, first-person and second-person uses.",
+      "needed": "A permitted pronominal source or a reviewed correspondence identifying which 自分 senses are covered.",
+      "source": {
+        "lexicon": "unidic-cwj-202512",
+        "lines": [
+          439533
+        ]
+      }
+    },
+    {
+      "key": "pitch/2216120",
+      "level": "N5",
+      "stage": "priority",
+      "status": "pending",
+      "category": "homograph",
+      "targetHash": "f222310293f7112a90f42b3d75362821992282c5068d09501b3f17a9a262e925",
+      "evidenceHash": "65dea700c6dbc1da6f0a3d474670d5b4edd48256444f52d434548b0ec16a8d7f",
+      "reason": "The two-mora コレ source is the demonstrative pronoun 此れ. The target is an attention-getting interjection. The pronounced form and the flat value on the pronoun are insufficient.",
+      "needed": "An interjection-specific source record for this exact use of これ.",
+      "source": {
+        "lexicon": "unidic-cwj-202512",
+        "lines": [
+          359191
+        ]
+      }
+    },
+    {
+      "key": "pitch/2546180",
+      "level": "N5",
+      "stage": "priority",
+      "status": "pending",
+      "category": "homograph",
+      "targetHash": "8146c37a2be4c1ec4af0d861eb448858a3e5e494b9016a5e8dfbef86e2004d08",
+      "evidenceHash": "10298124870b282beda879961aa739ba8ff977d3fe095650b150e9d59acafadf",
+      "reason": "The four-mora ダンダン candidates are the adverb and noun 段々 with different patterns. The target is a regional expression of thanks tagged as an interjection. Neither row licenses a value.",
+      "needed": "A dialect-specific interjection source with a documented accent system applicable to this entry.",
+      "source": {
+        "lexicon": "unidic-cwj-202512",
+        "lines": [
+          543016,
+          543021
+        ]
+      }
+    },
+    {
+      "key": "example/1270810/2",
+      "level": "N4",
+      "stage": "priority",
+      "status": "pending",
+      "category": "lexical-scope",
+      "targetHash": "aa4e831fb284ff307d92ce240ef1c19c8bb140c6c84f8c06cb885ef2891dd105",
+      "evidenceHash": "0ab5d2ff818c06c1caed047a12cbe62c8fd14a4c7bbc61104970b5cf62cfe0ad",
+      "reason": "お礼 and 御礼 carry a politeness note. The original example is attached to gratitude. Prior references to manners under 礼 alone do not establish the polite compound in the target sense.",
+      "needed": "A usage where the permitted compound means etiquette itself, with its reading explicit.",
+      "source": {
+        "research": "validation/sense-examples-n3-n5-20261210.json",
+        "urls": [
+          "https://kotobank.jp/word/御礼-455498",
+          "https://eng.nihongodecarenavi.jp/sp/jpn/entry_7994.html",
+          "https://osumi.niye.go.jp/pdf/kankoubutu/3-007.pdf"
+        ]
+      }
+    },
+    {
+      "key": "example/1270810/3",
+      "level": "N4",
+      "stage": "priority",
+      "status": "pending",
+      "category": "sense-conflict",
+      "targetHash": "08c62b04b88e03a4419c381fe9779df88d6a5400c89fcff8ac2a5e9317530abf",
+      "evidenceHash": "cc16acbfd5021c1fb2b376ae609fad9b2bfdca9f978fae387add9eaec24830be",
+      "reason": "A bow can accompany an expression of thanks. The cited material distinguishes giving thanks from the act of bowing. The single core example is bound to another sense.",
+      "needed": "An example where 御礼 denotes the physical bow itself. Exclude 一礼 and descriptions of a gesture accompanying thanks.",
+      "source": {
+        "research": "validation/sense-examples-n3-n5-20261210.json",
+        "urls": [
+          "https://kotobank.jp/word/御礼-455498",
+          "https://eng.nihongodecarenavi.jp/sp/jpn/entry_7994.html",
+          "https://osumi.niye.go.jp/pdf/kankoubutu/3-007.pdf"
+        ]
+      }
+    },
+    {
+      "key": "example/1551530/24",
+      "level": "N4",
+      "stage": "priority",
+      "status": "pending",
+      "category": "sense-conflict",
+      "targetHash": "383101ede1a4c7b3d548b7d5e764d297a1868358f74a987548d40c015a633bf9",
+      "evidenceHash": "ce685a444c5da0bd9acbcb25953b501dfd0bea35c78c888d646f0fc15dd3483e",
+      "reason": "In the cited arithmetic material 商を立てる concerns determining or writing a quotient. It does not establish 立てる with a divisor in the requested construction. The numerous neighboring senses provide no direct link.",
+      "needed": "A mathematical usage citation identifying both the divisor and the verb construction for this exact sense.",
+      "source": {
+        "research": "validation/sense-examples-n3-n5-20261210.json",
+        "urls": [
+          "https://kotobank.jp/word/立てる-561733",
+          "https://www.rs.tottori-u.ac.jp/mathedu/mt/xue_sheng_zuo_pin_files/2008a_division.pdf#page=3",
+          "https://soroban-museum.note.jp/n/n06a424241351"
+        ]
+      }
+    },
+    {
+      "key": "example/1576250/2",
+      "level": "N4",
+      "stage": "priority",
+      "status": "pending",
+      "category": "reading",
+      "targetHash": "11eaf4189debb595d0d6d97278fb384ae6a120ef9a04725bfa95c11e31ed74e1",
+      "evidenceHash": "6d70002040079bca96d1fe3f3f2308c3e751587a61b7ac848dd063caf9e5659f",
+      "reason": "The scope explicitly restricts 一度 to ひとたび. Examples for senses 1 and 3, the alternative いちど and the separate word いったん cannot establish the required temporary meaning.",
+      "needed": "A citation with furigana or an equivalent reading annotation for ひとたび meaning for a moment.",
+      "source": {
+        "research": "validation/sense-examples-n3-n5-20261210.json",
+        "urls": [
+          "https://kotobank.jp/word/一度-433481",
+          "https://dwcla.repo.nii.ac.jp/record/1492/files/NK9_honbun.pdf"
+        ]
+      }
+    },
+    {
+      "key": "pitch/1007660",
+      "level": "N4",
+      "stage": "priority",
+      "status": "pending",
+      "category": "grammar",
+      "targetHash": "e85caeaa0e6f8faa733b9138a266aa30e2440d1dcf6ed8f1b17ba508874a91fa",
+      "evidenceHash": "a3e9359b7f4f02dd564cf7a75238b524e79a6dce3c0fa0a6021ce2ff623c8747",
+      "reason": "Both pinned ちゃん rows have two morae and agree numerically. One is an adverb and one a common noun. Neither is the familiar suffix on a name. Agreement of accent numbers is insufficient.",
+      "needed": "An exact suffix-class record with pronunciation and accent for the target suffix usage.",
+      "source": {
+        "lexicon": "unidic-cwj-202512",
+        "lines": [
+          549853,
+          549855
+        ]
+      }
+    },
+    {
+      "key": "pitch/1155090",
+      "level": "N4",
+      "stage": "priority",
+      "status": "pending",
+      "category": "grammar",
+      "targetHash": "a6f845c92a84da48ecbc53aa4ee6fc5e18f6ed0d01d052614164a631ece62ded",
+      "evidenceHash": "1dddac60af3d4125f0d193553c2d3428878f783d85ba7545ff5e6a926486989a",
+      "reason": "The three-mora イガイ row is a common noun allowing adverbial use. Both JMdict senses are noun suffixes. Surface and reading agreement leaves their syntactic status unresolved.",
+      "needed": "A source specifying the suffix uses of 以外, or an independently reviewed grammar mapping for each allowed sense.",
+      "source": {
+        "lexicon": "unidic-cwj-202512",
+        "lines": [
+          57743
+        ]
+      }
+    },
+    {
+      "key": "pitch/2524270",
+      "level": "N4",
+      "stage": "priority",
+      "status": "pending",
+      "category": "homograph",
+      "targetHash": "34a29b25dc1f7182b013f0c268c122650a79098088879ba3ac08cdab5363051b",
+      "evidenceHash": "0092975631d90755915bf208208c66787cdb321d388fe07de7f60df6f67bc3f3",
+      "reason": "The four two-mora コト candidates cover an adverb and three noun lemmas including 事 and 琴. They disagree on accent and none is the target particle. No majority vote is valid.",
+      "needed": "A こと particle record identifying the supported sentence-final or other particle senses.",
+      "source": {
+        "lexicon": "unidic-cwj-202512",
+        "lines": [
+          351528,
+          351543,
+          351562,
+          351568
+        ]
+      }
+    },
+    {
+      "key": "example/1182500/2",
+      "level": "N3",
+      "stage": "triage",
+      "status": "pending",
+      "category": "reading",
+      "targetHash": "932c915cf2418a703e69a82af7daef7f69429b7a6ee9c071e89b9c7ddd36a487",
+      "evidenceHash": "6d83c0aaec7df507ada92f57e2a1b00b9ccab7f7627e0f464466ac402f42f717",
+      "reason": "The written abbreviation 沖 for Okinawa lacks evidence for the prescribed おき reading.",
+      "needed": "An annotated occurrence of the abbreviation.",
+      "source": {
+        "research": "validation/sense-examples-n3-n5-20261210.json",
+        "urls": [
+          "https://www.pref.okinawa.jp/shin-ishigaki/kankyou/jigochosapdf/jigochosasiryou_06siryou-2-1.pdf#page=111",
+          "https://upload.wikimedia.org/wikipedia/commons/3/33/NDL953963_%E6%9B%B8%E7%BF%B0%E6%96%87%E7%B2%BE%E7%BE%A9_%E4%B8%8A%E5%B7%BB_part4.pdf#page=27"
+        ]
+      }
+    },
+    {
+      "key": "example/1220240/3",
+      "level": "N3",
+      "stage": "triage",
+      "status": "pending",
+      "category": "reading",
+      "targetHash": "4d776dc1127f54155ed5057ba8594058c5da6509694e41549e575c641f28179a",
+      "evidenceHash": "38ca191d47d4a3a0a3a6ff303b9ef19679f1c85fc8a9213f3cda76ee8986316d",
+      "reason": "The administrative unit is cited with き. The entry restricts this use of 旗 to はた.",
+      "needed": "A reading-specific citation or upstream resolution.",
+      "source": {
+        "research": "validation/sense-examples-n3-n5-20261210.json",
+        "urls": [
+          "https://kotobank.jp/word/旗-49803"
+        ]
+      }
+    },
+    {
+      "key": "example/1240530/17",
+      "level": "N3",
+      "stage": "triage",
+      "status": "pending",
+      "category": "grammar",
+      "targetHash": "ce396554f0bdb0bb8dc0b9a7b85b63e1144f0ecea5356bc710090e94da2db8e8",
+      "evidenceHash": "429dc6c9b28d474f5baa57edf8db079cbe2e1ddb7e3818e1b4e9fa6ca7e84337",
+      "reason": "The supporting ornamental 玉 construction is a prefix while the target is a noun suffix.",
+      "needed": "An attested suffix use with the same meaning.",
+      "source": {
+        "research": "validation/sense-examples-n3-n5-20261210.json",
+        "urls": [
+          "https://kotobank.jp/word/玉-53197"
+        ]
+      }
+    },
+    {
+      "key": "example/1241750/13",
+      "level": "N3",
+      "stage": "triage",
+      "status": "pending",
+      "category": "sense-conflict",
+      "targetHash": "6d4383ca02a0f033aae6cdc55ad3160374bee99d75da7dfb28581275cc5b22ac",
+      "evidenceHash": "fd47a86931175c8e879ab969afc764e005c98032903247ccc9c6cc0c7f058bce",
+      "reason": "The reference describes any shogi file. The target specifically identifies the ninth file.",
+      "needed": "A ruling on the narrower sense.",
+      "source": {
+        "research": "validation/sense-examples-n3-n5-20261210.json",
+        "urls": [
+          "https://kotobank.jp/word/筋-186214",
+          "https://www.jti.co.jp/culture/shogi/guide/01/index.html"
+        ]
+      }
+    },
+    {
+      "key": "example/1260330/2",
+      "level": "N3",
+      "stage": "triage",
+      "status": "pending",
+      "category": "lexical-scope",
+      "targetHash": "94789e67fea730298a9f386286c47ed2c8dae1359f02a5e7cadd93319022eb76",
+      "evidenceHash": "a3284941fb2930ac8d6aaac980e553dd934e5b27ee6ae1f50fbcb86ffb94eb08",
+      "reason": "Evidence for a temple passage under 庇 does not establish 軒 read のき for that architectural space.",
+      "needed": "An architectural reference matching 軒.",
+      "source": {
+        "research": "validation/sense-examples-n3-n5-20261210.json",
+        "urls": [
+          "https://kotobank.jp/word/軒-491275",
+          "https://kotobank.jp/word/庇-607562"
+        ]
+      }
+    },
+    {
+      "key": "example/1327410/3",
+      "level": "N3",
+      "stage": "triage",
+      "status": "pending",
+      "category": "lexical-scope",
+      "targetHash": "8da0753ec658cd76995223994570a88e57d73f23ba22e97a5bb3b2cceb97cc6c",
+      "evidenceHash": "01a95e4a5550c275f5fe2b7a037776094469f92c37c1b63029d934ce52de2412",
+      "reason": "Handwork and a laborious job are distinct senses. The abbreviation of 手間仕事 is unresolved here.",
+      "needed": "Evidence for bare 手間 designating the job.",
+      "source": {
+        "research": "validation/sense-examples-n3-n5-20261210.json",
+        "urls": [
+          "https://kotobank.jp/word/手間-576791",
+          "https://kotobank.jp/word/手間仕事-576815"
+        ]
+      }
+    },
+    {
+      "key": "example/1333150/4",
+      "level": "N3",
+      "stage": "triage",
+      "status": "pending",
+      "category": "sense-conflict",
+      "targetHash": "82121bbf285ac9e098e03ee779e5e0f85a05277b05a99ee01f799bbec5bdfe1b",
+      "evidenceHash": "543f18af9f8bee8cb487753724c5b7cae13f0b49f6f8fe73c6f75000947980e3",
+      "reason": "The suffix in 素人臭い and a theatrical sense do not establish standalone 臭い meaning unskilled.",
+      "needed": "An independent adjectival usage.",
+      "source": {
+        "research": "validation/sense-examples-n3-n5-20261210.json",
+        "urls": [
+          "https://kotobank.jp/word/臭い-482993",
+          "https://imidas.jp/kojiten/detail/W-08-0-183-06.html"
+        ]
+      }
+    },
+    {
+      "key": "example/1410410/4",
+      "level": "N3",
+      "stage": "triage",
+      "status": "pending",
+      "category": "reading",
+      "targetHash": "cb1575705b2d3ec5c3615ae5a1d3d4302c71d506f17f01ece8bda8987859324a",
+      "evidenceHash": "65a65993843c7018ec666ed41cfa941d4dbfc5200e0ab0d999e0764fecc8911d",
+      "reason": "The anatomical citations use たい or the compound 歯帯. The target reading is おび.",
+      "needed": "An anatomy citation for the permitted reading.",
+      "source": {
+        "research": "validation/sense-examples-n3-n5-20261210.json",
+        "urls": [
+          "https://kotobank.jp/word/帯-41029",
+          "https://funatoya.com/funatoka/anatomy/A05/A05_1.html",
+          "https://www.jpn-ava.com/terminology/term-05/page/3/?cnt=50"
+        ]
+      }
+    },
+    {
+      "key": "example/1430580/2",
+      "level": "N3",
+      "stage": "triage",
+      "status": "pending",
+      "category": "grammar",
+      "targetHash": "2c09b05a06f00158364c6fb8c57749ba81795b46b3b9a76b3a7d0f9d97bca72a",
+      "evidenceHash": "d56508a172012e6ba3e545e785d27a39c39f6a4a7ed9ef373e1af1ca8f8625d6",
+      "reason": "The cited ordinary meaning of なお is adverbial. The target is adjectival.",
+      "needed": "Evidence for the adjectival construction or a tag correction.",
+      "source": {
+        "research": "validation/sense-examples-n3-n5-20261210.json",
+        "urls": [
+          "https://kotobank.jp/word/直-25740"
+        ]
+      }
+    },
+    {
+      "key": "example/1430580/3",
+      "level": "N3",
+      "stage": "triage",
+      "status": "pending",
+      "category": "grammar",
+      "targetHash": "00214689a6986ac5f4c18992f8238d1ebfb6a8965e46a83956ac1a4a0313367c",
+      "evidenceHash": "b846016a0bd8a38198a5def7b6c57f1c520e7a383d08b04d0ae09ac65d05e092",
+      "reason": "The inactivity sense of なお lacks the required adjectival usage. A different adjective sense cannot be reused.",
+      "needed": "A matching syntactic example.",
+      "source": {
+        "research": "validation/sense-examples-n3-n5-20261210.json",
+        "urls": [
+          "https://kotobank.jp/word/直-25740"
+        ]
+      }
+    },
+    {
+      "key": "example/1478200/9",
+      "level": "N3",
+      "stage": "triage",
+      "status": "pending",
+      "category": "grammar",
+      "targetHash": "7fd6d053ab583ac7a3183fc837a3d927632897019229a1e8ef41cded991f0b5d",
+      "evidenceHash": "c9be04b3d8c186aaab27e91816c4994ff28a977b04d1645ed311c04f684c9167",
+      "reason": "The hanafuda references describe a player finishing intransitively. The target is transitive.",
+      "needed": "Evidence for the required object construction.",
+      "source": {
+        "research": "validation/sense-examples-n3-n5-20261210.json",
+        "urls": [
+          "https://kotobank.jp/word/抜ける-594159",
+          "https://marguerite.gingerbeardman.com/Nihongo/Games/しらぎく花札/はちはちの役/からす.html"
+        ]
+      }
+    },
+    {
+      "key": "example/1484330/4",
+      "level": "N3",
+      "stage": "triage",
+      "status": "pending",
+      "category": "grammar",
+      "targetHash": "ca197f64013e047bb656e0acd9151d25f17e012aa908a31fd411d2cb99fd2b20",
+      "evidenceHash": "dcd2a9cf06c225c5d46d2c67ec49d7975165eaa27d7ad1b95317c9cab0654a12",
+      "reason": "The examples of overlapping sound or color use an intransitive construction. The entry requires transitivity.",
+      "needed": "A transitive usage or correction.",
+      "source": {
+        "research": "validation/sense-examples-n3-n5-20261210.json",
+        "urls": [
+          "https://kotobank.jp/word/被る-459370"
+        ]
+      }
+    },
+    {
+      "key": "example/1484330/5",
+      "level": "N3",
+      "stage": "triage",
+      "status": "pending",
+      "category": "grammar",
+      "targetHash": "e5175f11c91ba5da053c01b057d70a67780483d524b450ffee7d9be10650ed1e",
+      "evidenceHash": "ee44e443441738332a913191bdcef5004d6beff354346176824fcc3e003f5437",
+      "reason": "The redundancy sense uses a subject construction in the recorded evidence, while the tag is transitive.",
+      "needed": "Independent support for an object in this sense.",
+      "source": {
+        "research": "validation/sense-examples-n3-n5-20261210.json",
+        "urls": [
+          "https://kotobank.jp/word/被る-459370"
+        ]
+      }
+    },
+    {
+      "key": "example/1504770/2",
+      "level": "N3",
+      "stage": "triage",
+      "status": "pending",
+      "category": "register",
+      "targetHash": "62527cf4d53d7c98c556ed7f027cd65050f6cfc31caa1b3af5118348862a5e27",
+      "evidenceHash": "d04348822710c2890fd353c3ea9ab2948593114238afc78bcd9f07a791e62802",
+      "reason": "The historical editorial lead does not independently establish the slang noun with the required こな reading.",
+      "needed": "An independently checkable register and reading citation.",
+      "source": {
+        "research": "validation/sense-examples-n3-n5-20261210.json",
+        "urls": [
+          "https://www.edrdg.org/jmwsgi/updates.py?d=17&m=6&svc=jmdict&y=2025",
+          "https://woman.mynavi.jp/article/130724-050/"
+        ]
+      }
+    },
+    {
+      "key": "example/2771700/3",
+      "level": "N3",
+      "stage": "triage",
+      "status": "pending",
+      "category": "register",
+      "targetHash": "50004aab4609183faa86d832ce5be92d112e1dbf77a312d94dd8f3e4e9a371ba",
+      "evidenceHash": "00e94bd462c4a93a78510d38337b732f8c51f828ebd9c9183b6bf313792d68ba",
+      "reason": "The Kansai rejection attestation belongs to another sense. It does not establish the disgust interjection.",
+      "needed": "A dialect example distinguishing disgust from refusal.",
+      "source": {
+        "research": "validation/sense-examples-n3-n5-20261210.json",
+        "urls": [
+          "https://ohyamanet.info/~waguben/img/8ku15.pdf",
+          "https://kotobank.jp/word/やや-649773"
+        ]
+      }
+    },
+    {
+      "key": "pitch/1046840",
+      "level": "N3",
+      "stage": "triage",
+      "status": "pending",
+      "category": "homograph",
+      "targetHash": "af7fe538f03e44b9411dcbbf949d4bbb7e4ca441659f095984e76666247e1d51",
+      "evidenceHash": "96d6e90bf7294421487917b8a51023b3bf3cb17625dfdc0264952267c11eb650",
+      "reason": "グランド has ground and grand lemmas. Even the intended loanword is a noun rather than the tagged prenominal modifier.",
+      "needed": "Confirm the grand modifier separately from ground.",
+      "source": {
+        "lexicon": "unidic-cwj-202512",
+        "lines": [
+          320736,
+          321003
+        ]
+      }
+    },
+    {
+      "key": "pitch/1605840",
+      "level": "N3",
+      "stage": "triage",
+      "status": "pending",
+      "category": "grammar",
+      "targetHash": "3f6786ebaf7ea139ad54f77f11182b2c531d4c54c2eb47dd33014ed2b32b1ac8",
+      "evidenceHash": "63bbf20253c45b42c02f3bc0d58df5002686789809998ecc019234306c151743",
+      "reason": "様 is an auxiliary stem in the excerpt. The target combines noun and noun-suffix uses.",
+      "needed": "A pattern with explicit scope for those constructions.",
+      "source": {
+        "lexicon": "unidic-cwj-202512",
+        "lines": [
+          980514
+        ]
+      }
+    },
+    {
+      "key": "pitch/2068840",
+      "level": "N3",
+      "stage": "triage",
+      "status": "pending",
+      "category": "grammar",
+      "targetHash": "6b11a197392f82a628af2f37442969bad3c8fb244dfb82685aa50fdef8d96d4e",
+      "evidenceHash": "182d6c62c74af19dc7dc0bc6eb0aa78cee90e627cf4f33b67a5dd20f9ab0144c",
+      "reason": "偶 is adverbial in the excerpt. The target is nominal or adjectival.",
+      "needed": "Confirm a nominal or adjectival reading and accent.",
+      "source": {
+        "lexicon": "unidic-cwj-202512",
+        "lines": [
+          530804
+        ]
+      }
+    },
+    {
+      "key": "pitch/2080530",
+      "level": "N3",
+      "stage": "triage",
+      "status": "pending",
+      "category": "homograph",
+      "targetHash": "d864c1c88887a13ab53606ff713dbabfcedb5e4219e4b0cf9d4bb59a19f74224",
+      "evidenceHash": "d872361d045dee22f0dd3419dddd720afb0ccfed7abe0d7bd11ffeb937b37e50",
+      "reason": "The ノー and ノウ rows mix know and no lemmas. All are nouns, leaving the negative interjection and prefix unsupported.",
+      "needed": "Separate evidence for each negative use.",
+      "source": {
+        "lexicon": "unidic-cwj-202512",
+        "lines": [
+          705550,
+          705551,
+          720596,
+          720598
+        ]
+      }
+    },
+    {
+      "key": "pitch/2252690",
+      "level": "N3",
+      "stage": "triage",
+      "status": "pending",
+      "category": "homograph",
+      "targetHash": "e4a0cdc3a3dd14e3902073d009cddf2169a9249df43d87a6308b6fc22ff53fd7",
+      "evidenceHash": "10bd39e10cee080e3483249437fd74fc798ba2105b4ea7b194da174c60dc548b",
+      "reason": "The two script forms share one UniDic line for a degree counter. This cannot attest the intensifying prefix.",
+      "needed": "A prefix-class intensifier, deduplicating the source line.",
+      "source": {
+        "lexicon": "unidic-cwj-202512",
+        "lines": [
+          643477
+        ]
+      }
+    },
+    {
+      "key": "example/1307250/2",
+      "level": "N2",
+      "stage": "triage",
+      "status": "pending",
+      "category": "sense-conflict",
+      "targetHash": "e14baab64b9b807f1bf56a2fc21a0232a9b588605528a88fc02e04246be0602f",
+      "evidenceHash": "dd2bda91293d41c60d3717f3542135e0abb9eb8a9040b53c2d05feae3a1970ea",
+      "reason": "Numerical rounding and loose approximations do not establish 四捨五入 as convergence on a shared opinion.",
+      "needed": "A direct figurative usage with opinions.",
+      "source": {
+        "research": "validation/sense-examples-n2-20261209.json",
+        "urls": [
+          "https://imidas.jp/fourchars/detail/X-01-S-12-3-0010.html"
+        ]
+      }
+    },
+    {
+      "key": "example/1309310/2",
+      "level": "N2",
+      "stage": "triage",
+      "status": "pending",
+      "category": "reading",
+      "targetHash": "bbde1135f99a980bd6ffb92d61caf514516f51b78d24515c00b03347cdaffa91",
+      "evidenceHash": "5f2efd209a8559e0e79c8ed4a5e68ef9c5aa7f0011d83a74d4ca38e3df3a2c16",
+      "reason": "The available noun reading おもいきり lacks the required gemination. The emphatic adverb does not prove the requested noun.",
+      "needed": "Evidence for the noun おもいっきり.",
+      "source": {
+        "research": "validation/sense-examples-n2-20261209.json",
+        "urls": [
+          "https://kotobank.jp/word/思切-2017957",
+          "https://www.jlogos.com/d001/704916520.html"
+        ]
+      }
+    },
+    {
+      "key": "example/1331300/2",
+      "level": "N2",
+      "stage": "triage",
+      "status": "pending",
+      "category": "lexical-scope",
+      "targetHash": "be264959bc3c2e770506cfcc0ee699e7cef5759a5158e445733da6abfd6b8af5",
+      "evidenceHash": "c003ca5a8bae053fb0ee30311d91cf65fb139b41c052d076ed5a863480aae598",
+      "reason": "The references use 周辺機器 or 周辺装置. Neither demonstrates standalone 周辺 for a peripheral.",
+      "needed": "A standalone hardware noun attestation.",
+      "source": {
+        "research": "validation/sense-examples-n2-20261209.json",
+        "urls": [
+          "https://www.ny.ics.keio.ac.jp/ipsjts1/3rd-ver/htm/jx0010c8.htm",
+          "https://www.iodata.jp/product/storage/info/base/glossary.htm"
+        ]
+      }
+    },
+    {
+      "key": "example/1438010/2",
+      "level": "N2",
+      "stage": "triage",
+      "status": "pending",
+      "category": "lexical-scope",
+      "targetHash": "32ce8ac274193374d1d828006e53b5aecbea36a61fa827d833fa0be3e9e5d7b1",
+      "evidenceHash": "bc8ef2def5ab83f5e99c5eb1a9bcf548b74d56c2c2e39550eddeb199122fd835",
+      "reason": "The sumo exercise and the practice post are separate referents. 鉄砲柱 alone does not establish the abbreviated post name.",
+      "needed": "A citation naming the post 鉄砲.",
+      "source": {
+        "research": "validation/sense-examples-n2-20261209.json",
+        "urls": [
+          "https://www.sumo.or.jp/Entertainment/quiz/134",
+          "https://kotobank.jp/word/鉄砲-176927"
+        ]
+      }
+    },
+    {
+      "key": "example/1489600/2",
+      "level": "N2",
+      "stage": "triage",
+      "status": "pending",
+      "category": "grammar",
+      "targetHash": "829da5bfd6260f103b1ed598e06b5f960eb66dad291633d133e07519115a0e96",
+      "evidenceHash": "afe8d3d02f590b283bcdf07b12f9b000f7b18c7a01bd5a2409cbc4897b4fe0ff",
+      "reason": "表紙を飾る uses a noun. It does not supply the tagged intransitive suru construction.",
+      "needed": "An attested verb or revised grammatical scope.",
+      "source": {
+        "research": "validation/sense-examples-n2-20261209.json",
+        "urls": [
+          "https://kotobank.jp/word/表紙-613249",
+          "https://japanese.stackexchange.com/questions/57964/does-the-verb-%E8%A1%A8%E7%B4%99%E3%81%99%E3%82%8B-exist"
+        ]
+      }
+    },
+    {
+      "key": "example/1524630/2",
+      "level": "N2",
+      "stage": "triage",
+      "status": "pending",
+      "category": "sense-conflict",
+      "targetHash": "e2933847dca08cb982079ef5f2471b364380ead5859e14ea52d2116315441b08",
+      "evidenceHash": "fb022ab9bec3074245e8c51a0eede657d7ca22b87d42e7fc2c0aecda4157a9df",
+      "reason": "A change of rank measured in 枚 differs from the difference between wins and losses.",
+      "needed": "A direct usage of 枚数 for the latter statistic.",
+      "source": {
+        "research": "validation/sense-examples-n2-20261209.json",
+        "urls": [
+          "https://kotobank.jp/word/枚数-632965",
+          "https://kotobank.jp/word/枚-598357",
+          "https://www.guidoor.jp/katsuragi-city/news/sumo-column-1-yokozuna-banzuke/"
+        ]
+      }
+    },
+    {
+      "key": "example/1601420/2",
+      "level": "N2",
+      "stage": "triage",
+      "status": "pending",
+      "category": "reading",
+      "targetHash": "65813430017cc633f7eefcdb4f11a2ad4c0386efdef6656f90bcd7bbe6208f2e",
+      "evidenceHash": "d668fae0c8d5cd9baa8e27704427e0eb4cf2088fb56b1499b04d72c198d90a61",
+      "reason": "一日当たり contains the spelling but does not establish ひあたり for a per-day rate.",
+      "needed": "Reading-specific evidence outside the longer construction.",
+      "source": {
+        "research": "validation/sense-examples-n2-20261209.json",
+        "urls": [
+          "https://kotobank.jp/word/日当り-607636",
+          "https://japanese.stackexchange.com/questions/101907/how-to-count-trains-per-day"
+        ]
+      }
+    },
+    {
+      "key": "example/1601520/4",
+      "level": "N2",
+      "stage": "triage",
+      "status": "pending",
+      "category": "sense-conflict",
+      "targetHash": "6c6781b54a731c9069af30ae1fd126655ac73951296e637f8f111454a5abaf2a",
+      "evidenceHash": "be84d4a62450eac17e7cc236e51f9f480224a97dd5a278e9c16f3b7c2d7233ad",
+      "reason": "Assuming responsibility for an illness differs from contracting it. The ordinary sense of 引き受ける cannot fill the gap.",
+      "needed": "An attested disease-acquisition sense.",
+      "source": {
+        "research": "validation/sense-examples-n2-20261209.json",
+        "urls": [
+          "https://kotobank.jp/word/引受ける-608987",
+          "https://learnwithsubs.uk/en/jlpt/n3/2017-07/"
+        ]
+      }
+    },
+    {
+      "key": "pitch/1001010",
+      "level": "N2",
+      "stage": "triage",
+      "status": "pending",
+      "category": "grammar",
+      "targetHash": "0048d6683b8fbc4947969eea208e0f5afb174532a2bd822772eb3c9103141691",
+      "evidenceHash": "4111d029ee5ee52a689cca2f40bb402c2fcd959944216334fc0d8602a43355f2",
+      "reason": "The two spellings of うっかり are adverb-capable nouns. Neither row proves the adverb or suru-verb mapping.",
+      "needed": "Separate mappings for adverbial and verbal use.",
+      "source": {
+        "lexicon": "unidic-cwj-202512",
+        "lines": [
+          109386,
+          109389
+        ]
+      }
+    },
+    {
+      "key": "pitch/1270530",
+      "level": "N2",
+      "stage": "triage",
+      "status": "pending",
+      "category": "grammar",
+      "targetHash": "0156a409ddcfc9a662b0342f6f7f28ff56d9187b8eaebf9bcc7b06f9d7ca101f",
+      "evidenceHash": "cba57293c5a8193f75cc89e34b3b306c9c7d3fc445ae9a53e539d17616b90c29",
+      "reason": "The source classifies 御中 as a common noun. The addressee suffix requires explicit scope.",
+      "needed": "A suffix-specific pattern for correspondence.",
+      "source": {
+        "lexicon": "unidic-cwj-202512",
+        "lines": [
+          188825
+        ]
+      }
+    },
+    {
+      "key": "pitch/1359070",
+      "level": "N2",
+      "stage": "triage",
+      "status": "pending",
+      "category": "conjugation",
+      "targetHash": "9d53f975420535aa27db52156c47f28433b99146578799e608552fbc2fa48f0f",
+      "evidenceHash": "887b0d4ec1c87e388a72da46a71fb369fd2095df02bf98250141b1c71e82b3e3",
+      "reason": "信ずる has JMdict class vz. The pinned UniDic verb uses サ行変格. The class correspondence is unapproved.",
+      "needed": "A reviewed class correspondence for this lemma and its permitted senses. Preserve the original pattern order.",
+      "source": {
+        "lexicon": "unidic-cwj-202512",
+        "lines": [
+          434975
+        ]
+      }
+    },
+    {
+      "key": "pitch/1378660",
+      "level": "N2",
+      "stage": "triage",
+      "status": "pending",
+      "category": "conjugation",
+      "targetHash": "bda9ead1e5b66b6a006fc2775b73d832fa8d16b43bb681b6e80c086429e05728",
+      "evidenceHash": "2cc28ef966731934624e7b181873a212161f74a7242e984507972a4ce4baa030",
+      "reason": "生ずる has JMdict class vz. The pinned UniDic verb uses サ行変格. The class correspondence is unapproved.",
+      "needed": "A reviewed class correspondence for this lemma and its permitted senses. Preserve the original pattern order.",
+      "source": {
+        "lexicon": "unidic-cwj-202512",
+        "lines": [
+          426716
+        ]
+      }
+    },
+    {
+      "key": "pitch/1531970",
+      "level": "N2",
+      "stage": "triage",
+      "status": "pending",
+      "category": "conjugation",
+      "targetHash": "0b0b786892a8fa02d67a781d0b5b47916eb71ca5f45de3b0b0aaeab3ac74c3f1",
+      "evidenceHash": "d7db3b4d6026bff5e0f72f328ebe711e9f2cf4a4485edb0447dc4f3cc69d84a1",
+      "reason": "命ずる has JMdict class vz. The pinned UniDic verb uses サ行変格. The class correspondence is unapproved.",
+      "needed": "A reviewed class correspondence for this lemma and its permitted senses. Preserve the original pattern order.",
+      "source": {
+        "lexicon": "unidic-cwj-202512",
+        "lines": [
+          927291
+        ]
+      }
+    },
+    {
+      "key": "pitch/1561640",
+      "level": "N2",
+      "stage": "triage",
+      "status": "pending",
+      "category": "conjugation",
+      "targetHash": "5fff5a162efb5345e92e0d8eb2fdceefe93b6cc6b493dbc82f09b883a7bb3903",
+      "evidenceHash": "ff350567ef4ef89692f44697fc230acb3d1ea98aed53dccfd32e0038b5be4a45",
+      "reason": "論ずる has JMdict class vz. The pinned UniDic verb uses サ行変格. The class correspondence is unapproved.",
+      "needed": "A reviewed class correspondence for this lemma and its permitted senses. Preserve the original pattern order.",
+      "source": {
+        "lexicon": "unidic-cwj-202512",
+        "lines": [
+          1014384
+        ]
+      }
+    },
+    {
+      "key": "pitch/1609380",
+      "level": "N2",
+      "stage": "triage",
+      "status": "pending",
+      "category": "conjugation",
+      "targetHash": "bf7cfeebbd53947490fe058a03803d6382bc51ee72d8691a3e9fcd92fbc4d150",
+      "evidenceHash": "bc8608d86879bb801011bd9f237b015cc70d38c493bb31e20da443b3f7b28fa0",
+      "reason": "応ずる has JMdict class vz. The pinned UniDic verb uses サ行変格. The class correspondence is unapproved.",
+      "needed": "A reviewed class correspondence for this lemma and its permitted senses. Preserve the original pattern order.",
+      "source": {
+        "lexicon": "unidic-cwj-202512",
+        "lines": [
+          142624
+        ]
+      }
+    },
+    {
+      "key": "pitch/1609650",
+      "level": "N2",
+      "stage": "triage",
+      "status": "pending",
+      "category": "conjugation",
+      "targetHash": "67946dec7fcada4be6ede69e0909ecc97c1f97ce3fe4b514fe8f1ab574ae00b7",
+      "evidenceHash": "09087a7d5a6c0516da599a730f5a9ac623245f1984e9ddeecca67b61626d0043",
+      "reason": "感ずる has JMdict class vz. The pinned UniDic verb uses サ行変格. The class correspondence is unapproved.",
+      "needed": "A reviewed class correspondence for this lemma and its permitted senses. Preserve the original pattern order.",
+      "source": {
+        "lexicon": "unidic-cwj-202512",
+        "lines": [
+          253212
+        ]
+      }
+    },
+    {
+      "key": "pitch/1625780",
+      "level": "N2",
+      "stage": "triage",
+      "status": "pending",
+      "category": "grammar",
+      "targetHash": "0adb88a03ef9e87f29492822287a8e342b00001c1070d86d0dd32f9cdb36e36b",
+      "evidenceHash": "0c7f34e242d8248137640da2e74ac4e19be2597dea7d895c734f89ef1505f7fc",
+      "reason": "初めまして is an interjection in UniDic and a fixed expression in JMdict. The current mapping cannot confirm equivalence.",
+      "needed": "Review the greeting expression and its exact spelling.",
+      "source": {
+        "lexicon": "unidic-cwj-202512",
+        "lines": [
+          737197
+        ]
+      }
+    },
+    {
+      "key": "pitch/1983710",
+      "level": "N2",
+      "stage": "triage",
+      "status": "pending",
+      "category": "conjugation",
+      "targetHash": "bb76e5996e112d226d34dd6bb7565ae807e0b89a953fb3bae9c79d768402c91c",
+      "evidenceHash": "623d91fd30fb9ed7ac6f8852882cbee37201816ab0c54ab25c704df3feb8f6aa",
+      "reason": "存ずる has JMdict class vz. The pinned UniDic verb uses サ行変格. The class correspondence is unapproved.",
+      "needed": "A reviewed class correspondence for this lemma and its permitted senses. Preserve the original pattern order.",
+      "source": {
+        "lexicon": "unidic-cwj-202512",
+        "lines": [
+          499838
+        ]
+      }
+    },
+    {
+      "key": "pitch/1983740",
+      "level": "N2",
+      "stage": "triage",
+      "status": "pending",
+      "category": "conjugation",
+      "targetHash": "ddcda0664f627c6b3c46a66dbbc32c5f3428e51c833d09349d5f70407012145e",
+      "evidenceHash": "dec7bfeeb288c7de4c7f199586b2a373298bc394bc4b29ecf97c0d1cea079225",
+      "reason": "通ずる has JMdict class vz. The pinned UniDic verb uses サ行変格. The class correspondence is unapproved.",
+      "needed": "A reviewed class correspondence for this lemma and its permitted senses. Preserve the original pattern order.",
+      "source": {
+        "lexicon": "unidic-cwj-202512",
+        "lines": [
+          556637
+        ]
+      }
+    },
+    {
+      "key": "example/1239000/2",
+      "level": "N1",
+      "stage": "triage",
+      "status": "pending",
+      "category": "reading",
+      "targetHash": "77ee59b01b7e9270c6bce59e28f00d2fe6ccc173aeac116bd55d4df39883b27c",
+      "evidenceHash": "711bbcc7b51276d8519456af5c10a16f0b04174492af156a7552b94d7e342a9b",
+      "reason": "The concentration sense has only こごらす here. The prior citation uses こらす.",
+      "needed": "Resolve the reading before accepting an example.",
+      "source": {
+        "research": "validation/sense-examples-n1-20261209.json",
+        "urls": [
+          "https://kotobank.jp/word/凝らす-500443"
+        ]
+      }
+    },
+    {
+      "key": "example/1471250/2",
+      "level": "N1",
+      "stage": "triage",
+      "status": "pending",
+      "category": "lexical-scope",
+      "targetHash": "d194d3e0f1df4262845b846ddd50b18fc69b5ae9796d9d66b47e7e9508dba3c3",
+      "evidenceHash": "fc59b3d888fbde0d0fe7ecc9723c938d6f6d0b97dbe47a18a664a093375d2ae9",
+      "reason": "The technical references concern damage or クラッシュ. They do not show 破壊 meaning a single application exiting unexpectedly.",
+      "needed": "A direct software usage or source correction.",
+      "source": {
+        "research": "validation/sense-examples-n1-20261209.json",
+        "urls": [
+          "https://developer.android.com/topic/performance/issues/crash?hl=ja",
+          "https://www.ipa.go.jp/jinzai/ics/core_human_resource/final_project/2022/ngi93u0000002jso-att/000099578.pdf",
+          "https://www.jnsa.org/ikusei/glossary/index.html"
+        ]
+      }
+    },
+    {
+      "key": "example/1583630/7",
+      "level": "N1",
+      "stage": "triage",
+      "status": "pending",
+      "category": "lexical-scope",
+      "targetHash": "6ce05ad5ed4b0de0a58d46e31012b32909b9286f118271331b80af58c29f8c17",
+      "evidenceHash": "63c415cac03b3fcb885e28778326d79b1e327eaa777a8746b57b5f042e2c4448",
+      "reason": "The soup-base sense lacks support for 付き by itself. 付き出し and つけ汁 are different lexical items.",
+      "needed": "An exact culinary term citation.",
+      "source": {
+        "research": "validation/sense-examples-n1-20261209.json",
+        "urls": [
+          "https://kotobank.jp/word/付き-540948",
+          "https://oisiiryouri.com/tsu-ryouriyougo-dictionary/",
+          "https://kotobank.jp/word/日本料理おもな調理用語-1614552"
+        ]
+      }
+    },
+    {
+      "key": "pitch/1005340",
+      "level": "N1",
+      "stage": "triage",
+      "status": "pending",
+      "category": "homograph",
+      "targetHash": "8c9acad0267fcee93ab8225cab8c8f5e7ee8a1b8140c9ae7315b461995e2d6a9",
+      "evidenceHash": "66b0679ef744059eae11639a8b6a8de1c2a97079b724209fad5f358bd16b8449",
+      "reason": "The UniDic lemma is the numeral 三, not the polite suffix さん.",
+      "needed": "A suffix-class honorific record.",
+      "source": {
+        "lexicon": "unidic-cwj-202512",
+        "lines": [
+          392159
+        ]
+      }
+    },
+    {
+      "key": "pitch/1058250",
+      "level": "N1",
+      "stage": "triage",
+      "status": "pending",
+      "category": "grammar",
+      "targetHash": "1490a9a82fd745896d6a31d7ccac6c581eefb201eb45076389688afe4323efd8",
+      "evidenceHash": "10e703a22d504e13ed66d3a3555dc61025650e12405419508814f5fb778038fb",
+      "reason": "Both thank-you spellings point to a common noun. The target is an interjection.",
+      "needed": "Evidence for the greeting as an interjection.",
+      "source": {
+        "lexicon": "unidic-cwj-202512",
+        "lines": [
+          392362,
+          392363
+        ]
+      }
+    },
+    {
+      "key": "pitch/1091340",
+      "level": "N1",
+      "stage": "triage",
+      "status": "pending",
+      "category": "grammar",
+      "targetHash": "d86cd9646fc84c9a82d67f40340941b5a2e6c162f1b082dfaf4ef785c9b2afb7",
+      "evidenceHash": "42bd51351aaec7f2fe757a9b94f4776e7ebe6e56843a5ee66c26b79ead167bd8",
+      "reason": "The ニュー loanword is classified as a common noun. The target requires prenominal use.",
+      "needed": "A supported mapping to adj-f.",
+      "source": {
+        "lexicon": "unidic-cwj-202512",
+        "lines": [
+          686418
+        ]
+      }
+    },
+    {
+      "key": "pitch/1154340",
+      "level": "N1",
+      "stage": "triage",
+      "status": "pending",
+      "category": "grammar",
+      "targetHash": "5d04352fe117846040bd7f2537b6480b815c41748ab21d586aea84d2ed3d7e41",
+      "evidenceHash": "6e3c82496e389e8dc3e775e2224f9773b8195ec3bdc494c0debc932dd92a61bf",
+      "reason": "The adverb-capable noun 位 does not establish the approximation suffix or particle senses.",
+      "needed": "Separate particle or suffix evidence for each use.",
+      "source": {
+        "lexicon": "unidic-cwj-202512",
+        "lines": [
+          309933
+        ]
+      }
+    },
+    {
+      "key": "pitch/1176790",
+      "level": "N1",
+      "stage": "triage",
+      "status": "pending",
+      "category": "conjugation",
+      "targetHash": "014d29228d31bbcf81c8bbbc8a66ad5b8124ef2d89ce909080c4d9dbcfd46648",
+      "evidenceHash": "6cd999688cc702b790eac86b2c648caf8b3e9213759680f08b601fc84ce4f6d2",
+      "reason": "演ずる has JMdict class vz. The pinned UniDic verb uses サ行変格. The class correspondence is unapproved.",
+      "needed": "A reviewed class correspondence for this lemma and its permitted senses. Preserve the original pattern order.",
+      "source": {
+        "lexicon": "unidic-cwj-202512",
+        "lines": [
+          136258
+        ]
+      }
+    },
+    {
+      "key": "pitch/1241480",
+      "level": "N1",
+      "stage": "triage",
+      "status": "pending",
+      "category": "conjugation",
+      "targetHash": "009199fec199b09b18fcd53f486d3b2e2c69e4648bef84400acba3801d209099",
+      "evidenceHash": "7eef74c1e4a3d064dea64088d635a36d4f031d946370f9636ef9fff2f9b9c542",
+      "reason": "禁ずる has JMdict class vz. The pinned UniDic verb uses サ行変格. The class correspondence is unapproved.",
+      "needed": "A reviewed class correspondence for this lemma and its permitted senses. Preserve the original pattern order.",
+      "source": {
+        "lexicon": "unidic-cwj-202512",
+        "lines": [
+          288813
+        ]
+      }
+    },
+    {
+      "key": "pitch/1261130",
+      "level": "N1",
+      "stage": "triage",
+      "status": "pending",
+      "category": "grammar",
+      "targetHash": "8bda30fd98d8704d795ab0094aed99449df3ac2c163bd9d80ce8e97b3d3a2802",
+      "evidenceHash": "b7755fa57068d86d039d163cb26300e86937eaaaa2f7e23441952c92780f143d",
+      "reason": "The source noun 原 does not certify the prefix meaning original.",
+      "needed": "A prefix entry with the same reading.",
+      "source": {
+        "lexicon": "unidic-cwj-202512",
+        "lines": [
+          333419
+        ]
+      }
+    },
+    {
+      "key": "pitch/1270190",
+      "level": "N1",
+      "stage": "triage",
+      "status": "pending",
+      "category": "grammar",
+      "targetHash": "3fb0c24c7e5b23a4b4843887545fce3dddbc0190958ac431988687d3a660a2fe",
+      "evidenceHash": "ed644a78b5d2cc14aad86a1746a873438963219913cb323a142d115158ce406c",
+      "reason": "The common noun 御 does not distinguish the honorific prefix from the suffix.",
+      "needed": "Evidence for each affix role independently.",
+      "source": {
+        "lexicon": "unidic-cwj-202512",
+        "lines": [
+          363589
+        ]
+      }
+    },
+    {
+      "key": "pitch/1277090",
+      "level": "N1",
+      "stage": "triage",
+      "status": "pending",
+      "category": "grammar",
+      "targetHash": "b525acce1f1f78e0f8b7b33f83676b04e22d56d3ed91a20a4f40ec06aa582f86",
+      "evidenceHash": "d046a0529b9c27d463ded9f7d34f843667e9a2c9944fa49034ab839af5c9ec30",
+      "reason": "向け is a standalone noun in the source and a bound nominal suffix in the target.",
+      "needed": "An intended-for suffix record.",
+      "source": {
+        "lexicon": "unidic-cwj-202512",
+        "lines": [
+          919950
+        ]
+      }
+    },
+    {
+      "key": "pitch/1294940",
+      "level": "N1",
+      "stage": "triage",
+      "status": "pending",
+      "category": "counter",
+      "targetHash": "a8548ee93be838d51bf8588961735aac1fa703ab1a785ea27a0cddd35acdad73",
+      "evidenceHash": "dd3f6860dd55416f40e05d89f9ad96f0585eac1e79e7b700ce227840a4532c50",
+      "reason": "The noun 才 does not establish the age counter. A second spelling 歳 cannot inherit its accent.",
+      "needed": "An exact age-counter pattern per spelling.",
+      "source": {
+        "lexicon": "unidic-cwj-202512",
+        "lines": [
+          366707
+        ]
+      }
+    },
+    {
+      "key": "pitch/1335950",
+      "level": "N1",
+      "stage": "triage",
+      "status": "pending",
+      "category": "conjugation",
+      "targetHash": "1d63e382b88deb32b30b52df1ff62eea7493cef7b8259316cc5b345a3d892e96",
+      "evidenceHash": "b364da8dc1713ccc56648b725b55dab26a7ccf43e163b9aac2c3910a019b7542",
+      "reason": "重んずる has JMdict class vz. The pinned UniDic verb uses サ行変格. The class correspondence is unapproved.",
+      "needed": "A reviewed class correspondence for this lemma and its permitted senses. Preserve the original pattern order.",
+      "source": {
+        "lexicon": "unidic-cwj-202512",
+        "lines": [
+          182481
+        ]
+      }
+    },
+    {
+      "key": "pitch/1341520",
+      "level": "N1",
+      "stage": "triage",
+      "status": "pending",
+      "category": "conjugation",
+      "targetHash": "dfc69cc1f9b4c35047a9dab0a18dafa936df0b26a0640f70244209ab8e072e2f",
+      "evidenceHash": "8a8ae63582e9717563d8e8097a0c4e25d6e64dd96e50626cb00256f32f23581f",
+      "reason": "準ずる / 准ずる / 順ずる has JMdict class vz. The pinned UniDic verb uses サ行変格. The class correspondence is unapproved. 順ずる also has a distinct lemma and a different accent list.",
+      "needed": "A reviewed class correspondence for this lemma and its permitted senses. Preserve the original pattern order.",
+      "source": {
+        "lexicon": "unidic-cwj-202512",
+        "lines": [
+          442846,
+          442847,
+          442943
+        ]
+      }
+    },
+    {
+      "key": "pitch/1356740",
+      "level": "N1",
+      "stage": "triage",
+      "status": "pending",
+      "category": "counter",
+      "targetHash": "eda941a8b79020199cd4b3ce632f6edac0cff0b9c44f0f250ad68ce646445a87",
+      "evidenceHash": "d00816635a0f17a896fe6ef69ecadd08e2d1b2138a54d3275f7e0e28e54e6c8d",
+      "reason": "The noun 畳 allows counting use but does not resolve the accent in the tatami counter role.",
+      "needed": "A counter-class mapping or direct counter evidence.",
+      "source": {
+        "lexicon": "unidic-cwj-202512",
+        "lines": [
+          443311
+        ]
+      }
+    },
+    {
+      "key": "pitch/1400800",
+      "level": "N1",
+      "stage": "triage",
+      "status": "pending",
+      "category": "grammar",
+      "targetHash": "cdca844ab5fc1e2102d4fc643063044ce2ac9161faf8ad453b064bda48d65e9b",
+      "evidenceHash": "d4c03a67d47bf3b043907549609822ba6cc284a3d1350bc4adbedebcf687b326",
+      "reason": "A general noun 相 does not verify the two prefix uses of あい.",
+      "needed": "A prefix record scoped to each meaning.",
+      "source": {
+        "lexicon": "unidic-cwj-202512",
+        "lines": [
+          3140
+        ]
+      }
+    },
+    {
+      "key": "pitch/1415260",
+      "level": "N1",
+      "stage": "triage",
+      "status": "pending",
+      "category": "grammar",
+      "targetHash": "453508b1d5d7dbf2ffe94709c408c9ce29ca7883fa0064d5ad7dffa6051ed176",
+      "evidenceHash": "05ad5a863fc45239fc6d39bbabdd4d57289143147d127ae9566e0e09816679e1",
+      "reason": "The noun 第 is insufficient evidence for an ordinal prefix.",
+      "needed": "A documented ordinal-prefix mapping.",
+      "source": {
+        "lexicon": "unidic-cwj-202512",
+        "lines": [
+          536843
+        ]
+      }
+    },
+    {
+      "key": "pitch/1427420",
+      "level": "N1",
+      "stage": "triage",
+      "status": "pending",
+      "category": "counter",
+      "targetHash": "0599839d78b316fc94023bac97bc958db0050f3330da6e7900dff83caaca8f19",
+      "evidenceHash": "de047a97cf6a6b60b8a56d692e56df5bcdf15b0494854880401ab2de56dfaecd",
+      "reason": "A counter-capable noun 丁目 does not resolve the address suffix. Two source patterns remain candidates only.",
+      "needed": "A source specific to the district suffix.",
+      "source": {
+        "lexicon": "unidic-cwj-202512",
+        "lines": [
+          552561
+        ]
+      }
+    },
+    {
+      "key": "pitch/1451730",
+      "level": "N1",
+      "stage": "triage",
+      "status": "pending",
+      "category": "grammar",
+      "targetHash": "f50dce9abbc9dbc711fd1c3f27139637d30816c3ae30b6d062430c646aab6d5e",
+      "evidenceHash": "35f351b1ab37f7174132891626c068e5109d8324fa7405b4ffd1fd0649295600",
+      "reason": "The common noun 同 cannot be transferred to the prefix or the unclassified likewise use.",
+      "needed": "A separate scope decision for each sense.",
+      "source": {
+        "lexicon": "unidic-cwj-202512",
+        "lines": [
+          643735
+        ]
+      }
+    },
+    {
+      "key": "pitch/1515660",
+      "level": "N1",
+      "stage": "triage",
+      "status": "pending",
+      "category": "conjugation",
+      "targetHash": "19447014d50c2d9e533fdf79b918547a5c6bfc41c447727799e46d3ab6cf7075",
+      "evidenceHash": "cfe955b726f3a88969f8a98562d5b34db53ca57465e2e7f21df4c0f43cf3423e",
+      "reason": "報ずる has JMdict class vz. The pinned UniDic verb uses サ行変格. The class correspondence is unapproved.",
+      "needed": "A reviewed class correspondence for this lemma and its permitted senses. Preserve the original pattern order.",
+      "source": {
+        "lexicon": "unidic-cwj-202512",
+        "lines": [
+          853445
+        ]
+      }
+    },
+    {
+      "key": "pitch/1552090",
+      "level": "N1",
+      "stage": "triage",
+      "status": "pending",
+      "category": "grammar",
+      "targetHash": "be449f70b22332fcc3126e73723f32fb8d2aeab6dd70b1d0160476040498b0f9",
+      "evidenceHash": "4a4514e3488aacbef5a76d97feab0ee15f8e677234e1983388a1cc4864706f0f",
+      "reason": "The noun 流 does not establish the bound style, school, class or flow uses.",
+      "needed": "A suffix-specific citation covering the applicable senses.",
+      "source": {
+        "lexicon": "unidic-cwj-202512",
+        "lines": [
+          1005124
+        ]
+      }
+    },
+    {
+      "key": "pitch/1597470",
+      "level": "N1",
+      "stage": "triage",
+      "status": "pending",
+      "category": "counter",
+      "targetHash": "2b989c4ec137953b29888f087829270995725770b86230cff3dfdb282dcc785a",
+      "evidenceHash": "7f7919876e00802ade2110c2a2ec374f7f465a27307b27f1093a9aa38212b85d",
+      "reason": "The counter-capable noun 着 cannot distinguish arrival from the item, place and move counters.",
+      "needed": "Separate evidence for the suffix and individual counters.",
+      "source": {
+        "lexicon": "unidic-cwj-202512",
+        "lines": [
+          549062
+        ]
+      }
+    },
+    {
+      "key": "pitch/1634040",
+      "level": "N1",
+      "stage": "triage",
+      "status": "pending",
+      "category": "counter",
+      "targetHash": "2399b55aaafb6107a9a968029baccd73769a9bfba2b08f492bece96fa37b6e31",
+      "evidenceHash": "e3c4e5f1e1ea29355ba4a974a0d2eebdef6ae2ecae2283682e2c6b1a45a65af2",
+      "reason": "The source allows counter use of the noun 問 but does not confirm the question-counting suffix.",
+      "needed": "An exact counter or suffix alignment.",
+      "source": {
+        "lexicon": "unidic-cwj-202512",
+        "lines": [
+          955308
+        ]
+      }
+    },
+    {
+      "key": "pitch/1659920",
+      "level": "N1",
+      "stage": "triage",
+      "status": "pending",
+      "category": "counter",
+      "targetHash": "bebe9a9c7f141c9ca3111b662501399e654f1112609bc1a5a82bfc6ef5dd907b",
+      "evidenceHash": "5ef7a0122d8428b95e6062378af0bdf9d5595646a4ca473cc605ffb15742a890",
+      "reason": "戸 is a counter-capable noun in the excerpt. The isolated pattern cannot certify counting households.",
+      "needed": "A household counter source or approved correspondence.",
+      "source": {
+        "lexicon": "unidic-cwj-202512",
+        "lines": [
+          334714
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "id": 8500202206,
+  "sha": "6293ca99230b988a78aaedeadb64a2ae38ec3eba",
+  "url": "https://api.github.com/repos/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/deployments/8500202206",
+  "status": "success",
+  "environment": "github-pages",
+  "site": "https://kai987.github.io/Comprehensive-Japanese-JLPT-Vocabulary-Database/",
+  "log": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/49011334983/job/150751388932",
+  "updated": "2026-12-12T18:41:51Z"
+}

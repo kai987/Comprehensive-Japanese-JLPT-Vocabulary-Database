@@ -1,0 +1,241 @@
+{
+  "root": "http://127.0.0.1:18827/",
+  "mode": "full",
+  "rankings": [
+    {
+      "name": "both",
+      "status": "open",
+      "rows": [
+        {
+          "id": 1271260,
+          "reading": "語彙 ごい",
+          "senses": [
+            1
+          ],
+          "clues": []
+        }
+      ]
+    },
+    {
+      "name": "hedging",
+      "status": "open",
+      "rows": [
+        {
+          "id": 1251900,
+          "reading": "繋ぐ つなぐ",
+          "senses": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "clues": []
+        },
+        {
+          "id": 1685830,
+          "reading": "綱具 つなぐ",
+          "senses": [
+            1
+          ],
+          "clues": []
+        }
+      ]
+    },
+    {
+      "name": "homographs",
+      "status": "open",
+      "rows": [
+        {
+          "id": 1353320,
+          "reading": "上手 じょうしゅ",
+          "senses": [
+            1,
+            2
+          ],
+          "clues": []
+        },
+        {
+          "id": 1353320,
+          "reading": "上手 じょうず",
+          "senses": [
+            1,
+            2
+          ],
+          "clues": []
+        },
+        {
+          "id": 1353320,
+          "reading": "上手 じょうて",
+          "senses": [
+            1,
+            2
+          ],
+          "clues": []
+        },
+        {
+          "id": 1580400,
+          "reading": "上手 うわて",
+          "senses": [
+            1,
+            4,
+            5
+          ],
+          "clues": []
+        },
+        {
+          "id": 1580400,
+          "reading": "上手 かみて",
+          "senses": [
+            1,
+            2,
+            3
+          ],
+          "clues": []
+        }
+      ]
+    },
+    {
+      "name": "glasses",
+      "status": "likely",
+      "rows": [
+        {
+          "id": 1207610,
+          "reading": "掛ける かける",
+          "senses": [
+            3,
+            1,
+            2,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25
+          ],
+          "clues": [
+            "pattern"
+          ]
+        },
+        {
+          "id": 1244720,
+          "reading": "駆ける かける",
+          "senses": [
+            1,
+            2,
+            3
+          ],
+          "clues": []
+        },
+        {
+          "id": 1253920,
+          "reading": "欠ける かける",
+          "senses": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "clues": []
+        },
+        {
+          "id": 1444840,
+          "reading": "賭ける かける",
+          "senses": [
+            1
+          ],
+          "clues": []
+        },
+        {
+          "id": 1570710,
+          "reading": "翔る かける",
+          "senses": [
+            1,
+            2
+          ],
+          "clues": []
+        },
+        {
+          "id": 1205510,
+          "reading": "核 かく",
+          "senses": [
+            3
+          ],
+          "clues": []
+        },
+        {
+          "id": 2208960,
+          "reading": "架ける かける",
+          "senses": [
+            1
+          ],
+          "clues": []
+        }
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "id": 1271260,
+      "sense": 1,
+      "source": "6ac543edd2c1b8cf62bac2c3dfa04c5fbd2f6b80ab5ebdbaca2ae7827996db23",
+      "note": "1080db6d56da4bcdc6be47b0d750587d448099c22b7b7cb4659e2b092bf28ff5"
+    },
+    {
+      "id": 1251900,
+      "sense": 5,
+      "source": "1ee7420c3ec069969a05f2e7d769a4372a974f475ccde7709698596ffaf697d1",
+      "note": "4f0236aa02cbc66cf0c2ac163fdb0f7e58551bde6f46ee5f7381cfcc365366b0"
+    },
+    {
+      "id": 1251900,
+      "sense": 6,
+      "source": "689ff09dbeebb7b898c68b9021357d44e3170ba3a50e472663d3bf56be2188f6",
+      "note": "3c5e6b5e0ea92256ccfddb447e3afc72252947ccee6280d670a782278f5119b7"
+    },
+    {
+      "id": 1580400,
+      "sense": 5,
+      "source": "229b447cee9f5396c7193993542ee8bd2d9570065ac24d59950e5cd41eaac402",
+      "note": "f340c428a8b49c266bcd0464d4c7248359b46be597ab2de2573997733171e278"
+    },
+    {
+      "id": 1580400,
+      "sense": 1,
+      "source": "a6b0d9306f287cbc7b67ba84bb966a66cbabdd199f4e4942fae23217b3b846e6",
+      "note": "da582ea933ab7a47272068b37ab8f8898943dfc8e160354e4d4b2e719b0e0851"
+    },
+    {
+      "id": 1207610,
+      "sense": 13,
+      "source": "fd45372934f5380ffc6773a8c3d47fbba5a985a7bd2ac9c3f1a7da569d177dd7",
+      "note": "09d039cf77138dd9c9a95d2af2e6b1a73859e04e6258436f585a835e5aee5b6d"
+    },
+    {
+      "id": 1271260,
+      "sense": 1,
+      "source": "6ac543edd2c1b8cf62bac2c3dfa04c5fbd2f6b80ab5ebdbaca2ae7827996db23",
+      "note": "1080db6d56da4bcdc6be47b0d750587d448099c22b7b7cb4659e2b092bf28ff5"
+    }
+  ],
+  "packs": [],
+  "leaked": false,
+  "errors": []
+}

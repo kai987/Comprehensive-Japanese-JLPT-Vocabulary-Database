@@ -1,0 +1,198 @@
+{
+  "root": "http://127.0.0.1:18825/",
+  "mode": "baseline",
+  "rankings": [
+    {
+      "name": "both",
+      "status": "open",
+      "rows": [
+        {
+          "id": 1271260,
+          "reading": "語彙 ごい",
+          "senses": [
+            1
+          ],
+          "clues": []
+        }
+      ]
+    },
+    {
+      "name": "hedging",
+      "status": "open",
+      "rows": [
+        {
+          "id": 1251900,
+          "reading": "繋ぐ つなぐ",
+          "senses": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "clues": []
+        },
+        {
+          "id": 1685830,
+          "reading": "綱具 つなぐ",
+          "senses": [
+            1
+          ],
+          "clues": []
+        }
+      ]
+    },
+    {
+      "name": "homographs",
+      "status": "open",
+      "rows": [
+        {
+          "id": 1353320,
+          "reading": "上手 じょうしゅ",
+          "senses": [
+            1,
+            2
+          ],
+          "clues": []
+        },
+        {
+          "id": 1353320,
+          "reading": "上手 じょうず",
+          "senses": [
+            1,
+            2
+          ],
+          "clues": []
+        },
+        {
+          "id": 1353320,
+          "reading": "上手 じょうて",
+          "senses": [
+            1,
+            2
+          ],
+          "clues": []
+        },
+        {
+          "id": 1580400,
+          "reading": "上手 うわて",
+          "senses": [
+            1,
+            4,
+            5
+          ],
+          "clues": []
+        },
+        {
+          "id": 1580400,
+          "reading": "上手 かみて",
+          "senses": [
+            1,
+            2,
+            3
+          ],
+          "clues": []
+        }
+      ]
+    },
+    {
+      "name": "glasses",
+      "status": "likely",
+      "rows": [
+        {
+          "id": 1207610,
+          "reading": "掛ける かける",
+          "senses": [
+            3,
+            1,
+            2,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25
+          ],
+          "clues": [
+            "pattern"
+          ]
+        },
+        {
+          "id": 1244720,
+          "reading": "駆ける かける",
+          "senses": [
+            1,
+            2,
+            3
+          ],
+          "clues": []
+        },
+        {
+          "id": 1253920,
+          "reading": "欠ける かける",
+          "senses": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "clues": []
+        },
+        {
+          "id": 1444840,
+          "reading": "賭ける かける",
+          "senses": [
+            1
+          ],
+          "clues": []
+        },
+        {
+          "id": 1570710,
+          "reading": "翔る かける",
+          "senses": [
+            1,
+            2
+          ],
+          "clues": []
+        },
+        {
+          "id": 1205510,
+          "reading": "核 かく",
+          "senses": [
+            3
+          ],
+          "clues": []
+        },
+        {
+          "id": 2208960,
+          "reading": "架ける かける",
+          "senses": [
+            1
+          ],
+          "clues": []
+        }
+      ]
+    }
+  ],
+  "examples": [],
+  "packs": [],
+  "leaked": false,
+  "errors": []
+}

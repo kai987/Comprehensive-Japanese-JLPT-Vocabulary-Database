@@ -1,0 +1,1806 @@
+{
+  "version": "9db8161e03fce9f11220",
+  "snapshot": "18bcfffb78a3d3d00b2d54280aa9569bceb712dd251e4cf1b0214f03c392df66",
+  "sourceDate": "2026-12-07",
+  "producer": "0538e1069190d34939685e3cf4cbe59bd96a050c6b3f40b90b2b06cd7dd450bc",
+  "inventorySha256": "1200028165f1d60c46b46f4c19f2d10c6be580200ce17453c1be85b42183ebcf",
+  "frozenLockSha256": "0574eb4e06c55eb3090f97e6f36165893cb89cf0de23858bdea755b8a7077606",
+  "manifestSourceExampleEntries": 28944,
+  "counts": {
+    "all": {
+      "entries": 7777,
+      "readable": 16724,
+      "examples": 16685,
+      "missingExamples": 39,
+      "pitch": 7152,
+      "missingPitch": 625,
+      "notes": 7120,
+      "coreOnly": 9565,
+      "boundOnly": 7090,
+      "both": 30,
+      "unreviewedSupplementSenses": 7120,
+      "reviewedDefinitionSenses": 0,
+      "pitchNoPair": 580,
+      "pitchScope": 45
+    },
+    "N1": {
+      "entries": 3054,
+      "readable": 5390,
+      "examples": 5387,
+      "missingExamples": 3,
+      "pitch": 2864,
+      "missingPitch": 190,
+      "notes": 2527,
+      "coreOnly": 2860,
+      "boundOnly": 2497,
+      "both": 30,
+      "unreviewedSupplementSenses": 2527,
+      "reviewedDefinitionSenses": 0,
+      "pitchNoPair": 168,
+      "pitchScope": 22
+    },
+    "N2": {
+      "entries": 1737,
+      "readable": 3240,
+      "examples": 3232,
+      "missingExamples": 8,
+      "pitch": 1578,
+      "missingPitch": 159,
+      "notes": 1313,
+      "coreOnly": 1919,
+      "boundOnly": 1313,
+      "both": 0,
+      "unreviewedSupplementSenses": 1313,
+      "reviewedDefinitionSenses": 0,
+      "pitchNoPair": 148,
+      "pitchScope": 11
+    },
+    "N3": {
+      "entries": 1648,
+      "readable": 3916,
+      "examples": 3901,
+      "missingExamples": 15,
+      "pitch": 1547,
+      "missingPitch": 101,
+      "notes": 1615,
+      "coreOnly": 2286,
+      "boundOnly": 1615,
+      "both": 0,
+      "unreviewedSupplementSenses": 1615,
+      "reviewedDefinitionSenses": 0,
+      "pitchNoPair": 96,
+      "pitchScope": 5
+    },
+    "N4": {
+      "entries": 646,
+      "readable": 1865,
+      "examples": 1861,
+      "missingExamples": 4,
+      "pitch": 572,
+      "missingPitch": 74,
+      "notes": 736,
+      "coreOnly": 1125,
+      "boundOnly": 736,
+      "both": 0,
+      "unreviewedSupplementSenses": 736,
+      "reviewedDefinitionSenses": 0,
+      "pitchNoPair": 71,
+      "pitchScope": 3
+    },
+    "N5": {
+      "entries": 692,
+      "readable": 2313,
+      "examples": 2304,
+      "missingExamples": 9,
+      "pitch": 591,
+      "missingPitch": 101,
+      "notes": 929,
+      "coreOnly": 1375,
+      "boundOnly": 929,
+      "both": 0,
+      "unreviewedSupplementSenses": 929,
+      "reviewedDefinitionSenses": 0,
+      "pitchNoPair": 97,
+      "pitchScope": 4
+    }
+  },
+  "tasks": 7784,
+  "questionsWithHistory": 39,
+  "pitchReasons": {
+    "noPair": 580,
+    "scope": 45
+  },
+  "untaggedNotes": 3,
+  "publishedReviewedNotes": 0,
+  "triage": {
+    "registerSha256": "df82051151d871e1f06e1a6efeb36c40ffcb37f8e20cf4e31a04a85f7206c826",
+    "levels": {
+      "all": {
+        "pending": 84,
+        "priority": 20,
+        "example": 39,
+        "example/lexical-scope": 9,
+        "example/sense-conflict": 9,
+        "example/spelling": 2,
+        "example/grammar": 9,
+        "example/register": 3,
+        "pitch": 45,
+        "pitch/counter": 7,
+        "pitch/grammar": 18,
+        "pitch/homograph": 7,
+        "example/reading": 7,
+        "triage": 64,
+        "pitch/conjugation": 13
+      },
+      "N1": {
+        "pending": 25,
+        "triage": 25,
+        "example": 3,
+        "example/reading": 1,
+        "example/lexical-scope": 2,
+        "pitch": 22,
+        "pitch/homograph": 1,
+        "pitch/grammar": 10,
+        "pitch/conjugation": 5,
+        "pitch/counter": 6
+      },
+      "N2": {
+        "pending": 19,
+        "triage": 19,
+        "example": 8,
+        "example/sense-conflict": 3,
+        "example/reading": 2,
+        "example/lexical-scope": 2,
+        "example/grammar": 1,
+        "pitch": 11,
+        "pitch/grammar": 3,
+        "pitch/conjugation": 8
+      },
+      "N3": {
+        "pending": 20,
+        "triage": 20,
+        "example": 15,
+        "example/reading": 3,
+        "example/grammar": 6,
+        "example/sense-conflict": 2,
+        "example/lexical-scope": 2,
+        "example/register": 2,
+        "pitch": 5,
+        "pitch/homograph": 3,
+        "pitch/grammar": 2
+      },
+      "N4": {
+        "pending": 7,
+        "priority": 7,
+        "example": 4,
+        "example/lexical-scope": 1,
+        "example/sense-conflict": 2,
+        "example/reading": 1,
+        "pitch": 3,
+        "pitch/grammar": 2,
+        "pitch/homograph": 1
+      },
+      "N5": {
+        "pending": 13,
+        "priority": 13,
+        "example": 9,
+        "example/lexical-scope": 2,
+        "example/sense-conflict": 2,
+        "example/spelling": 2,
+        "example/grammar": 2,
+        "example/register": 1,
+        "pitch": 4,
+        "pitch/counter": 1,
+        "pitch/grammar": 1,
+        "pitch/homograph": 2
+      }
+    },
+    "pitchChecks": {
+      "pitch/1194480": [
+        {
+          "line": 218375,
+          "rowSha256": "cc19b18b40dabdd8cbceed8540938b9d315ddc9ff4dbb7d5554893fe259ea6b9",
+          "form": "か月",
+          "reading": "かげつ",
+          "pronunciation": "カゲツ",
+          "moraCount": 3,
+          "sourceAccents": [
+            1
+          ],
+          "sourcePOS": [
+            "名詞",
+            "普通名詞",
+            "助数詞可能",
+            "*"
+          ],
+          "conjugationType": "*",
+          "permittedSenses": [
+            1
+          ],
+          "compatibleSenses": []
+        },
+        {
+          "line": 218376,
+          "rowSha256": "e3c045edf69fdb0c64290979c10df86cb6630ad35160dbbe4a8a424340f806be",
+          "form": "カ月",
+          "reading": "かげつ",
+          "pronunciation": "カゲツ",
+          "moraCount": 3,
+          "sourceAccents": [
+            1
+          ],
+          "sourcePOS": [
+            "名詞",
+            "普通名詞",
+            "助数詞可能",
+            "*"
+          ],
+          "conjugationType": "*",
+          "permittedSenses": [
+            1
+          ],
+          "compatibleSenses": []
+        },
+        {
+          "line": 218377,
+          "rowSha256": "082e0f6f0f1ca5d58d48c30c4ca20e92bf8543f33c6685935b649ffc93f0e3a6",
+          "form": "ケ月",
+          "reading": "かげつ",
+          "pronunciation": "カゲツ",
+          "moraCount": 3,
+          "sourceAccents": [
+            1
+          ],
+          "sourcePOS": [
+            "名詞",
+            "普通名詞",
+            "助数詞可能",
+            "*"
+          ],
+          "conjugationType": "*",
+          "permittedSenses": [
+            1
+          ],
+          "compatibleSenses": []
+        },
+        {
+          "line": 218378,
+          "rowSha256": "dcb196ca49cf81d4997fa21e9966d610f994e0fdf99c124474342c8ab28837d9",
+          "form": "ヵ月",
+          "reading": "かげつ",
+          "pronunciation": "カゲツ",
+          "moraCount": 3,
+          "sourceAccents": [
+            1
+          ],
+          "sourcePOS": [
+            "名詞",
+            "普通名詞",
+            "助数詞可能",
+            "*"
+          ],
+          "conjugationType": "*",
+          "permittedSenses": [
+            1
+          ],
+          "compatibleSenses": []
+        },
+        {
+          "line": 218379,
+          "rowSha256": "73dd52ac664a658b743b9d16121ff0f1726212642f8d0dcf491b9f76d9e5fd40",
+          "form": "ヶ月",
+          "reading": "かげつ",
+          "pronunciation": "カゲツ",
+          "moraCount": 3,
+          "sourceAccents": [
+            1
+          ],
+          "sourcePOS": [
+            "名詞",
+            "普通名詞",
+            "助数詞可能",
+            "*"
+          ],
+          "conjugationType": "*",
+          "permittedSenses": [
+            1
+          ],
+          "compatibleSenses": []
+        },
+        {
+          "line": 218381,
+          "rowSha256": "9bcec0f8564a2e7ae5baed1d431ae533696db7a449a4e9cb764bdea3f0e439e6",
+          "form": "個月",
+          "reading": "かげつ",
+          "pronunciation": "カゲツ",
+          "moraCount": 3,
+          "sourceAccents": [
+            1
+          ],
+          "sourcePOS": [
+            "名詞",
+            "普通名詞",
+            "助数詞可能",
+            "*"
+          ],
+          "conjugationType": "*",
+          "permittedSenses": [
+            1
+          ],
+          "compatibleSenses": []
+        },
+        {
+          "line": 218382,
+          "rowSha256": "75140277b076ac6a3d7cb83aeedcee5cfb61be88385a1e8773910bab8451d68d",
+          "form": "箇月",
+          "reading": "かげつ",
+          "pronunciation": "カゲツ",
+          "moraCount": 3,
+          "sourceAccents": [
+            1
+          ],
+          "sourcePOS": [
+            "名詞",
+            "普通名詞",
+            "助数詞可能",
+            "*"
+          ],
+          "conjugationType": "*",
+          "permittedSenses": [
+            1
+          ],
+          "compatibleSenses": []
+        }
+      ],
+      "pitch/1318610": [
+        {
+          "line": 439533,
+          "rowSha256": "fc841dce1c6a0531e33d4afd320fe913d9e2aeb0d1a9aa428d9cbf65c4d4f955",
+          "form": "自分",
+          "reading": "じぶん",
+          "pronunciation": "ジブン",
+          "moraCount": 3,
+          "sourceAccents": [
+            0
+          ],
+          "sourcePOS": [
+            "名詞",
+            "普通名詞",
+            "一般",
+            "*"
+          ],
+          "conjugationType": "*",
+          "permittedSenses": [
+            1,
+            2,
+            3
+          ],
+          "compatibleSenses": []
+        }
+      ],
+      "pitch/2216120": [
+        {
+          "line": 359191,
+          "rowSha256": "ac0bc7466d783db0f8ef7fdccfef9ee5d3c7f3d76aaf7965458e6299ac94b715",
+          "form": "これ",
+          "reading": "これ",
+          "pronunciation": "コレ",
+          "moraCount": 2,
+          "sourceAccents": [
+            0
+          ],
+          "sourcePOS": [
+            "代名詞",
+            "*",
+            "*",
+            "*"
+          ],
+          "conjugationType": "*",
+          "permittedSenses": [
+            1
+          ],
+          "compatibleSenses": []
+        }
+      ],
+      "pitch/2546180": [
+        {
+          "line": 543016,
+          "rowSha256": "e478c9d4811ad0f0f0cac8e723d86fe2af11fcca06f39f9839bedf3cc08f23c3",
+          "form": "だんだん",
+          "reading": "だんだん",
+          "pronunciation": "ダンダン",
+          "moraCount": 4,
+          "sourceAccents": [
+            0,
+            3
+          ],
+          "sourcePOS": [
+            "副詞",
+            "*",
+            "*",
+            "*"
+          ],
+          "conjugationType": "*",
+          "permittedSenses": [
+            1
+          ],
+          "compatibleSenses": []
+        },
+        {
+          "line": 543021,
+          "rowSha256": "8dcd5221f84ce29bde95cc898eb4b7bdc482501cb8a6e09d81cbe3a9bc521e37",
+          "form": "だんだん",
+          "reading": "だんだん",
+          "pronunciation": "ダンダン",
+          "moraCount": 4,
+          "sourceAccents": [
+            1
+          ],
+          "sourcePOS": [
+            "名詞",
+            "普通名詞",
+            "一般",
+            "*"
+          ],
+          "conjugationType": "*",
+          "permittedSenses": [
+            1
+          ],
+          "compatibleSenses": []
+        }
+      ],
+      "pitch/1007660": [
+        {
+          "line": 549853,
+          "rowSha256": "a69ce6eba2b1425562d7011c74588811b5d746314790a4121f69360ba339fcaf",
+          "form": "ちゃん",
+          "reading": "ちゃん",
+          "pronunciation": "チャン",
+          "moraCount": 2,
+          "sourceAccents": [
+            1
+          ],
+          "sourcePOS": [
+            "副詞",
+            "*",
+            "*",
+            "*"
+          ],
+          "conjugationType": "*",
+          "permittedSenses": [
+            1
+          ],
+          "compatibleSenses": []
+        },
+        {
+          "line": 549855,
+          "rowSha256": "4f142857853e54f79276bfcafefac78fe9374ea90fe779599d1b72fb30137b7a",
+          "form": "ちゃん",
+          "reading": "ちゃん",
+          "pronunciation": "チャン",
+          "moraCount": 2,
+          "sourceAccents": [
+            1
+          ],
+          "sourcePOS": [
+            "名詞",
+            "普通名詞",
+            "一般",
+            "*"
+          ],
+          "conjugationType": "*",
+          "permittedSenses": [
+            1
+          ],
+          "compatibleSenses": []
+        }
+      ],
+      "pitch/1155090": [
+        {
+          "line": 57743,
+          "rowSha256": "7aa8822ddf14a2bd53d192c144b4f6f0d156179d92d59451a417a28717d8a218",
+          "form": "以外",
+          "reading": "いがい",
+          "pronunciation": "イガイ",
+          "moraCount": 3,
+          "sourceAccents": [
+            1
+          ],
+          "sourcePOS": [
+            "名詞",
+            "普通名詞",
+            "副詞可能",
+            "*"
+          ],
+          "conjugationType": "*",
+          "permittedSenses": [
+            1,
+            2
+          ],
+          "compatibleSenses": []
+        }
+      ],
+      "pitch/2524270": [
+        {
+          "line": 351528,
+          "rowSha256": "ccf0f4c727530da2fc97da0f2f943e9786a309c7a06a77259180996381d72143",
+          "form": "こと",
+          "reading": "こと",
+          "pronunciation": "コト",
+          "moraCount": 2,
+          "sourceAccents": [
+            1
+          ],
+          "sourcePOS": [
+            "副詞",
+            "*",
+            "*",
+            "*"
+          ],
+          "conjugationType": "*",
+          "permittedSenses": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "compatibleSenses": []
+        },
+        {
+          "line": 351543,
+          "rowSha256": "b56266d5181f734a86308d567845474f2193ec8026984cc022a7a1bdf860f27c",
+          "form": "こと",
+          "reading": "こと",
+          "pronunciation": "コト",
+          "moraCount": 2,
+          "sourceAccents": [
+            2
+          ],
+          "sourcePOS": [
+            "名詞",
+            "普通名詞",
+            "一般",
+            "*"
+          ],
+          "conjugationType": "*",
+          "permittedSenses": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "compatibleSenses": []
+        },
+        {
+          "line": 351562,
+          "rowSha256": "7c96dae34d57a73b4b09c68aa3ebff3287f95d492e75e03d6fd68e0665719448",
+          "form": "こと",
+          "reading": "こと",
+          "pronunciation": "コト",
+          "moraCount": 2,
+          "sourceAccents": [
+            1
+          ],
+          "sourcePOS": [
+            "名詞",
+            "普通名詞",
+            "一般",
+            "*"
+          ],
+          "conjugationType": "*",
+          "permittedSenses": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "compatibleSenses": []
+        },
+        {
+          "line": 351568,
+          "rowSha256": "2d70c19c83b16c96ce553152c9a4bb9e80a1948e97b89255b09dfc1365c56267",
+          "form": "こと",
+          "reading": "こと",
+          "pronunciation": "コト",
+          "moraCount": 2,
+          "sourceAccents": [
+            1
+          ],
+          "sourcePOS": [
+            "名詞",
+            "普通名詞",
+            "一般",
+            "*"
+          ],
+          "conjugationType": "*",
+          "permittedSenses": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "compatibleSenses": []
+        }
+      ],
+      "pitch/1046840": [
+        {
+          "line": 320736,
+          "rowSha256": "ef37848c8bf34589c5c9e871226dffa194c17b77fe76948aa1d8b3d73ba4a80a",
+          "form": "グランド",
+          "reading": "グランド",
+          "pronunciation": "グランド",
+          "moraCount": 4,
+          "sourceAccents": [
+            0
+          ],
+          "sourcePOS": [
+            "名詞",
+            "普通名詞",
+            "一般",
+            "*"
+          ],
+          "conjugationType": "*",
+          "permittedSenses": [
+            1
+          ],
+          "compatibleSenses": []
+        },
+        {
+          "line": 321003,
+          "rowSha256": "4257714e9707972933d7302a508b42783658c3fb6a456543afc1f821620756b5",
+          "form": "グランド",
+          "reading": "グランド",
+          "pronunciation": "グランド",
+          "moraCount": 4,
+          "sourceAccents": [
+            0
+          ],
+          "sourcePOS": [
+            "名詞",
+            "普通名詞",
+            "一般",
+            "*"
+          ],
+          "conjugationType": "*",
+          "permittedSenses": [
+            1
+          ],
+          "compatibleSenses": []
+        }
+      ],
+      "pitch/1605840": [
+        {
+          "line": 980514,
+          "rowSha256": "615b86822df783b986e713f4ccbbff462f8f54b959a12f58729ad2f47e86f218",
+          "form": "様",
+          "reading": "よう",
+          "pronunciation": "ヨー",
+          "moraCount": 2,
+          "sourceAccents": [
+            1
+          ],
+          "sourcePOS": [
+            "形状詞",
+            "助動詞語幹",
+            "*",
+            "*"
+          ],
+          "conjugationType": "*",
+          "permittedSenses": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "compatibleSenses": []
+        }
+      ],
+      "pitch/2068840": [
+        {
+          "line": 530804,
+          "rowSha256": "04b7acffedcf5ad5051ec679939d255e1f237c068924b93e92398a6e954f00cd",
+          "form": "偶",
+          "reading": "たま",
+          "pronunciation": "タマ",
+          "moraCount": 2,
+          "sourceAccents": [
+            0
+          ],
+          "sourcePOS": [
+            "副詞",
+            "*",
+            "*",
+            "*"
+          ],
+          "conjugationType": "*",
+          "permittedSenses": [
+            1
+          ],
+          "compatibleSenses": []
+        }
+      ],
+      "pitch/2080530": [
+        {
+          "line": 705550,
+          "rowSha256": "eb212b8b8e6c7dace4870470b9f438f5f3681baedbfa7f7338c916f13c541ec8",
+          "form": "ノウ",
+          "reading": "ノウ",
+          "pronunciation": "ノー",
+          "moraCount": 2,
+          "sourceAccents": [
+            1
+          ],
+          "sourcePOS": [
+            "名詞",
+            "普通名詞",
+            "一般",
+            "*"
+          ],
+          "conjugationType": "*",
+          "permittedSenses": [
+            1,
+            2
+          ],
+          "compatibleSenses": []
+        },
+        {
+          "line": 720596,
+          "rowSha256": "0a7a117f9d51a886af7819c9cc4f1c4f0366b058390f7360b3605dc3f98d23b7",
+          "form": "ノウ",
+          "reading": "ノウ",
+          "pronunciation": "ノー",
+          "moraCount": 2,
+          "sourceAccents": [
+            1
+          ],
+          "sourcePOS": [
+            "名詞",
+            "普通名詞",
+            "一般",
+            "*"
+          ],
+          "conjugationType": "*",
+          "permittedSenses": [
+            1,
+            2
+          ],
+          "compatibleSenses": []
+        },
+        {
+          "line": 705551,
+          "rowSha256": "d27e32b0204063139feb00e21c15c1c22a531d2e5dbc37cb4a000001f6ff4f72",
+          "form": "ノー",
+          "reading": "ノー",
+          "pronunciation": "ノー",
+          "moraCount": 2,
+          "sourceAccents": [
+            1
+          ],
+          "sourcePOS": [
+            "名詞",
+            "普通名詞",
+            "一般",
+            "*"
+          ],
+          "conjugationType": "*",
+          "permittedSenses": [
+            1,
+            2
+          ],
+          "compatibleSenses": []
+        },
+        {
+          "line": 720598,
+          "rowSha256": "31635ff9a755a8f84ecc6a1388a214e275a0797cfe051af1c89077c6918db093",
+          "form": "ノー",
+          "reading": "ノー",
+          "pronunciation": "ノー",
+          "moraCount": 2,
+          "sourceAccents": [
+            1
+          ],
+          "sourcePOS": [
+            "名詞",
+            "普通名詞",
+            "一般",
+            "*"
+          ],
+          "conjugationType": "*",
+          "permittedSenses": [
+            1,
+            2
+          ],
+          "compatibleSenses": []
+        }
+      ],
+      "pitch/2252690": [
+        {
+          "line": 643477,
+          "rowSha256": "6f31f4b6999ee39a63fb2bdf02d315e000816895a140ebd399ddfa7f72d5dc32",
+          "form": "度",
+          "reading": "ど",
+          "pronunciation": "ド",
+          "moraCount": 1,
+          "sourceAccents": [
+            0
+          ],
+          "sourcePOS": [
+            "名詞",
+            "普通名詞",
+            "助数詞可能",
+            "*"
+          ],
+          "conjugationType": "*",
+          "permittedSenses": [
+            1,
+            2
+          ],
+          "compatibleSenses": []
+        },
+        {
+          "line": 643477,
+          "rowSha256": "6f31f4b6999ee39a63fb2bdf02d315e000816895a140ebd399ddfa7f72d5dc32",
+          "form": "度",
+          "reading": "ド",
+          "pronunciation": "ド",
+          "moraCount": 1,
+          "sourceAccents": [
+            0
+          ],
+          "sourcePOS": [
+            "名詞",
+            "普通名詞",
+            "助数詞可能",
+            "*"
+          ],
+          "conjugationType": "*",
+          "permittedSenses": [
+            1,
+            2
+          ],
+          "compatibleSenses": []
+        }
+      ],
+      "pitch/1001010": [
+        {
+          "line": 109386,
+          "rowSha256": "878b7b1d1b00322cc95f59946bb5e878e8ba16b72515d84a317157190fc4b00f",
+          "form": "うっかり",
+          "reading": "うっかり",
+          "pronunciation": "ウッカリ",
+          "moraCount": 4,
+          "sourceAccents": [
+            3
+          ],
+          "sourcePOS": [
+            "名詞",
+            "普通名詞",
+            "副詞可能",
+            "*"
+          ],
+          "conjugationType": "*",
+          "permittedSenses": [
+            1
+          ],
+          "compatibleSenses": []
+        },
+        {
+          "line": 109389,
+          "rowSha256": "e229f32de1d0131eb3402bd5290f5162bb1be6a16180140af6942b7e4b7c6688",
+          "form": "ウッカリ",
+          "reading": "ウッカリ",
+          "pronunciation": "ウッカリ",
+          "moraCount": 4,
+          "sourceAccents": [
+            3
+          ],
+          "sourcePOS": [
+            "名詞",
+            "普通名詞",
+            "副詞可能",
+            "*"
+          ],
+          "conjugationType": "*",
+          "permittedSenses": [
+            1
+          ],
+          "compatibleSenses": []
+        }
+      ],
+      "pitch/1270530": [
+        {
+          "line": 188825,
+          "rowSha256": "723e688d2cc92ebf18bd33f0caf16ecaec94f5b7db5aa7c365ccf9e17c7b7efc",
+          "form": "御中",
+          "reading": "おんちゅう",
+          "pronunciation": "オンチュー",
+          "moraCount": 4,
+          "sourceAccents": [
+            1,
+            0
+          ],
+          "sourcePOS": [
+            "名詞",
+            "普通名詞",
+            "一般",
+            "*"
+          ],
+          "conjugationType": "*",
+          "permittedSenses": [
+            1
+          ],
+          "compatibleSenses": []
+        }
+      ],
+      "pitch/1359070": [
+        {
+          "line": 434975,
+          "rowSha256": "a9d8ac4c077805e83404785063ed9d31479df45309325587fccfd0516eaba140",
+          "form": "信ずる",
+          "reading": "しんずる",
+          "pronunciation": "シンズル",
+          "moraCount": 4,
+          "sourceAccents": [
+            3
+          ],
+          "sourcePOS": [
+            "動詞",
+            "一般",
+            "*",
+            "*"
+          ],
+          "conjugationType": "サ行変格",
+          "permittedSenses": [
+            1
+          ],
+          "compatibleSenses": []
+        }
+      ],
+      "pitch/1378660": [
+        {
+          "line": 426716,
+          "rowSha256": "f9aa4247d67a5d996d29ee4eb2d850141f75007180a319212defadff0ffdff73",
+          "form": "生ずる",
+          "reading": "しょうずる",
+          "pronunciation": "ショーズル",
+          "moraCount": 4,
+          "sourceAccents": [
+            0,
+            3
+          ],
+          "sourcePOS": [
+            "動詞",
+            "一般",
+            "*",
+            "*"
+          ],
+          "conjugationType": "サ行変格",
+          "permittedSenses": [
+            1,
+            2
+          ],
+          "compatibleSenses": []
+        }
+      ],
+      "pitch/1531970": [
+        {
+          "line": 927291,
+          "rowSha256": "cfac2b021b8f2eeb7a9683ac2fc8ab963dd59ed454ef4ed6dd6a94106b282e17",
+          "form": "命ずる",
+          "reading": "めいずる",
+          "pronunciation": "メーズル",
+          "moraCount": 4,
+          "sourceAccents": [
+            0,
+            3
+          ],
+          "sourcePOS": [
+            "動詞",
+            "一般",
+            "*",
+            "*"
+          ],
+          "conjugationType": "サ行変格",
+          "permittedSenses": [
+            1,
+            2
+          ],
+          "compatibleSenses": []
+        }
+      ],
+      "pitch/1561640": [
+        {
+          "line": 1014384,
+          "rowSha256": "4818c271e1f0a996a74d213ddccff4e3bb82a880e73531f8f47509ad8f08026f",
+          "form": "論ずる",
+          "reading": "ろんずる",
+          "pronunciation": "ロンズル",
+          "moraCount": 4,
+          "sourceAccents": [
+            0,
+            3
+          ],
+          "sourcePOS": [
+            "動詞",
+            "一般",
+            "*",
+            "*"
+          ],
+          "conjugationType": "サ行変格",
+          "permittedSenses": [
+            1,
+            2,
+            3
+          ],
+          "compatibleSenses": []
+        }
+      ],
+      "pitch/1609380": [
+        {
+          "line": 142624,
+          "rowSha256": "c27f8cc77043088434d48fb18d39b6377583547da0292a1a4a383813675ee6a0",
+          "form": "応ずる",
+          "reading": "おうずる",
+          "pronunciation": "オーズル",
+          "moraCount": 4,
+          "sourceAccents": [
+            0,
+            3
+          ],
+          "sourcePOS": [
+            "動詞",
+            "一般",
+            "*",
+            "*"
+          ],
+          "conjugationType": "サ行変格",
+          "permittedSenses": [
+            1,
+            2
+          ],
+          "compatibleSenses": []
+        }
+      ],
+      "pitch/1609650": [
+        {
+          "line": 253212,
+          "rowSha256": "b58ea0dfb139d521b672f1345f792c4cf9440b2c280e63b9bb3ed2d4fc2df8a3",
+          "form": "感ずる",
+          "reading": "かんずる",
+          "pronunciation": "カンズル",
+          "moraCount": 4,
+          "sourceAccents": [
+            0
+          ],
+          "sourcePOS": [
+            "動詞",
+            "一般",
+            "*",
+            "*"
+          ],
+          "conjugationType": "サ行変格",
+          "permittedSenses": [
+            1,
+            2,
+            3
+          ],
+          "compatibleSenses": []
+        }
+      ],
+      "pitch/1625780": [
+        {
+          "line": 737197,
+          "rowSha256": "6432047c83394c3b98fa3bf7a1849f75e8189921fc7c34889ee236ec5be829cf",
+          "form": "初めまして",
+          "reading": "はじめまして",
+          "pronunciation": "ハジメマシテ",
+          "moraCount": 6,
+          "sourceAccents": [
+            4
+          ],
+          "sourcePOS": [
+            "感動詞",
+            "一般",
+            "*",
+            "*"
+          ],
+          "conjugationType": "*",
+          "permittedSenses": [
+            1
+          ],
+          "compatibleSenses": []
+        }
+      ],
+      "pitch/1983710": [
+        {
+          "line": 499838,
+          "rowSha256": "14d001c22826522d0475591c76e58fe216eee597fdd44e0623d5ee53fd76fd00",
+          "form": "存ずる",
+          "reading": "ぞんずる",
+          "pronunciation": "ゾンズル",
+          "moraCount": 4,
+          "sourceAccents": [
+            0,
+            3
+          ],
+          "sourcePOS": [
+            "動詞",
+            "一般",
+            "*",
+            "*"
+          ],
+          "conjugationType": "サ行変格",
+          "permittedSenses": [
+            1,
+            2
+          ],
+          "compatibleSenses": []
+        }
+      ],
+      "pitch/1983740": [
+        {
+          "line": 556637,
+          "rowSha256": "4fed7c853842c860c22c4ded1e40795b2a872f938c758f4da6b20ab34a966c13",
+          "form": "通ずる",
+          "reading": "つうずる",
+          "pronunciation": "ツーズル",
+          "moraCount": 4,
+          "sourceAccents": [
+            0
+          ],
+          "sourcePOS": [
+            "動詞",
+            "一般",
+            "*",
+            "*"
+          ],
+          "conjugationType": "サ行変格",
+          "permittedSenses": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14
+          ],
+          "compatibleSenses": []
+        }
+      ],
+      "pitch/1005340": [
+        {
+          "line": 392159,
+          "rowSha256": "f5307ea9e4b493f1a30ac34e140a741a01b96326c7cbbba9470f54d7755b81fe",
+          "form": "さん",
+          "reading": "さん",
+          "pronunciation": "サン",
+          "moraCount": 2,
+          "sourceAccents": [
+            0
+          ],
+          "sourcePOS": [
+            "名詞",
+            "数詞",
+            "*",
+            "*"
+          ],
+          "conjugationType": "*",
+          "permittedSenses": [
+            1,
+            2
+          ],
+          "compatibleSenses": []
+        }
+      ],
+      "pitch/1058250": [
+        {
+          "line": 392362,
+          "rowSha256": "11cf1750bf94552a026f0acff423b738a7fea1497d019509a0be14d79ea669c0",
+          "form": "サンキュ",
+          "reading": "サンキュ",
+          "pronunciation": "サンキュ",
+          "moraCount": 3,
+          "sourceAccents": [
+            1
+          ],
+          "sourcePOS": [
+            "名詞",
+            "普通名詞",
+            "一般",
+            "*"
+          ],
+          "conjugationType": "*",
+          "permittedSenses": [
+            1
+          ],
+          "compatibleSenses": []
+        },
+        {
+          "line": 392363,
+          "rowSha256": "d83878033d52d51cbbf94485802db187f87704ce1b3450a15e4ddb4c242e4cb3",
+          "form": "サンキュー",
+          "reading": "サンキュー",
+          "pronunciation": "サンキュー",
+          "moraCount": 4,
+          "sourceAccents": [
+            1
+          ],
+          "sourcePOS": [
+            "名詞",
+            "普通名詞",
+            "一般",
+            "*"
+          ],
+          "conjugationType": "*",
+          "permittedSenses": [
+            1
+          ],
+          "compatibleSenses": []
+        }
+      ],
+      "pitch/1091340": [
+        {
+          "line": 686418,
+          "rowSha256": "2f9250b81aea3ba971df10124be6eea7eccfa224db813a4c4237602a57727211",
+          "form": "ニュー",
+          "reading": "ニュー",
+          "pronunciation": "ニュー",
+          "moraCount": 2,
+          "sourceAccents": [
+            1
+          ],
+          "sourcePOS": [
+            "名詞",
+            "普通名詞",
+            "一般",
+            "*"
+          ],
+          "conjugationType": "*",
+          "permittedSenses": [
+            1
+          ],
+          "compatibleSenses": []
+        }
+      ],
+      "pitch/1154340": [
+        {
+          "line": 309933,
+          "rowSha256": "7e0351b894be5466128f0299d6b7fef529711548559a9e69cc4d5ab754d9d943",
+          "form": "位",
+          "reading": "くらい",
+          "pronunciation": "クライ",
+          "moraCount": 3,
+          "sourceAccents": [
+            0
+          ],
+          "sourcePOS": [
+            "名詞",
+            "普通名詞",
+            "副詞可能",
+            "*"
+          ],
+          "conjugationType": "*",
+          "permittedSenses": [
+            1,
+            2,
+            3
+          ],
+          "compatibleSenses": []
+        }
+      ],
+      "pitch/1176790": [
+        {
+          "line": 136258,
+          "rowSha256": "09cb668bfee292d808d4816b04f10cd6a86fa483048fbba716949cd6324ea9b7",
+          "form": "演ずる",
+          "reading": "えんずる",
+          "pronunciation": "エンズル",
+          "moraCount": 4,
+          "sourceAccents": [
+            0,
+            3
+          ],
+          "sourcePOS": [
+            "動詞",
+            "一般",
+            "*",
+            "*"
+          ],
+          "conjugationType": "サ行変格",
+          "permittedSenses": [
+            1,
+            2,
+            3
+          ],
+          "compatibleSenses": []
+        }
+      ],
+      "pitch/1241480": [
+        {
+          "line": 288813,
+          "rowSha256": "cb5107e2559e14e4d510aa3423e550abe485dfce8a59a921c1865d6dca08862a",
+          "form": "禁ずる",
+          "reading": "きんずる",
+          "pronunciation": "キンズル",
+          "moraCount": 4,
+          "sourceAccents": [
+            0,
+            3
+          ],
+          "sourcePOS": [
+            "動詞",
+            "一般",
+            "*",
+            "*"
+          ],
+          "conjugationType": "サ行変格",
+          "permittedSenses": [
+            1,
+            2
+          ],
+          "compatibleSenses": []
+        }
+      ],
+      "pitch/1261130": [
+        {
+          "line": 333419,
+          "rowSha256": "dfa477466e22df8cee45497a552e44281deaeb408f99988816d5c83ff9a11a9f",
+          "form": "原",
+          "reading": "げん",
+          "pronunciation": "ゲン",
+          "moraCount": 2,
+          "sourceAccents": [
+            1
+          ],
+          "sourcePOS": [
+            "名詞",
+            "普通名詞",
+            "一般",
+            "*"
+          ],
+          "conjugationType": "*",
+          "permittedSenses": [
+            1
+          ],
+          "compatibleSenses": []
+        }
+      ],
+      "pitch/1270190": [
+        {
+          "line": 363589,
+          "rowSha256": "197362fdbf97300968696f12ddecf28677c620a90211e78b53a163914a5f9ff7",
+          "form": "御",
+          "reading": "ご",
+          "pronunciation": "ゴ",
+          "moraCount": 1,
+          "sourceAccents": [
+            1
+          ],
+          "sourcePOS": [
+            "名詞",
+            "普通名詞",
+            "一般",
+            "*"
+          ],
+          "conjugationType": "*",
+          "permittedSenses": [
+            1,
+            2
+          ],
+          "compatibleSenses": []
+        }
+      ],
+      "pitch/1277090": [
+        {
+          "line": 919950,
+          "rowSha256": "daae1ce1463b8d408b96b7b5b1aea874c5c2b2ccdfa7b2a0dd169da19db9df3a",
+          "form": "向け",
+          "reading": "むけ",
+          "pronunciation": "ムケ",
+          "moraCount": 2,
+          "sourceAccents": [
+            0
+          ],
+          "sourcePOS": [
+            "名詞",
+            "普通名詞",
+            "一般",
+            "*"
+          ],
+          "conjugationType": "*",
+          "permittedSenses": [
+            1
+          ],
+          "compatibleSenses": []
+        }
+      ],
+      "pitch/1294940": [
+        {
+          "line": 366707,
+          "rowSha256": "1d91c0df229ca95720bfa32d6c72b1054b3e9c613d7a0675dc8dd19526803c3b",
+          "form": "才",
+          "reading": "さい",
+          "pronunciation": "サイ",
+          "moraCount": 2,
+          "sourceAccents": [
+            1
+          ],
+          "sourcePOS": [
+            "名詞",
+            "普通名詞",
+            "一般",
+            "*"
+          ],
+          "conjugationType": "*",
+          "permittedSenses": [
+            1
+          ],
+          "compatibleSenses": []
+        }
+      ],
+      "pitch/1335950": [
+        {
+          "line": 182481,
+          "rowSha256": "87fd2ad6fd7c00d322a6fb7dc48f88bccd15f00ccc7aa8b9c8669d799f4f5913",
+          "form": "重んずる",
+          "reading": "おもんずる",
+          "pronunciation": "オモンズル",
+          "moraCount": 5,
+          "sourceAccents": [
+            4,
+            0
+          ],
+          "sourcePOS": [
+            "動詞",
+            "一般",
+            "*",
+            "*"
+          ],
+          "conjugationType": "サ行変格",
+          "permittedSenses": [
+            1
+          ],
+          "compatibleSenses": []
+        }
+      ],
+      "pitch/1341520": [
+        {
+          "line": 442846,
+          "rowSha256": "92127999646264e9388bdaa57abd961a76d2a120a8124a6ec9dd915682cf210e",
+          "form": "准ずる",
+          "reading": "じゅんずる",
+          "pronunciation": "ジュンズル",
+          "moraCount": 4,
+          "sourceAccents": [
+            0,
+            4,
+            3
+          ],
+          "sourcePOS": [
+            "動詞",
+            "一般",
+            "*",
+            "*"
+          ],
+          "conjugationType": "サ行変格",
+          "permittedSenses": [
+            1,
+            2,
+            3
+          ],
+          "compatibleSenses": []
+        },
+        {
+          "line": 442847,
+          "rowSha256": "0535aebdab00cf6d80b140fe7dff8e2859fa062d297a181a9f910e8e6cf69fe7",
+          "form": "準ずる",
+          "reading": "じゅんずる",
+          "pronunciation": "ジュンズル",
+          "moraCount": 4,
+          "sourceAccents": [
+            0,
+            4,
+            3
+          ],
+          "sourcePOS": [
+            "動詞",
+            "一般",
+            "*",
+            "*"
+          ],
+          "conjugationType": "サ行変格",
+          "permittedSenses": [
+            1,
+            2,
+            3
+          ],
+          "compatibleSenses": []
+        },
+        {
+          "line": 442943,
+          "rowSha256": "ddd9db491701b686adaf7d229452726a900aec7d7dfdf2c1bf72a18dcfcfa37b",
+          "form": "順ずる",
+          "reading": "じゅんずる",
+          "pronunciation": "ジュンズル",
+          "moraCount": 4,
+          "sourceAccents": [
+            3
+          ],
+          "sourcePOS": [
+            "動詞",
+            "一般",
+            "*",
+            "*"
+          ],
+          "conjugationType": "サ行変格",
+          "permittedSenses": [
+            1,
+            2,
+            3
+          ],
+          "compatibleSenses": []
+        }
+      ],
+      "pitch/1356740": [
+        {
+          "line": 443311,
+          "rowSha256": "1e6f153c3747a964578cf9b996dd24e124f4355d37947484be07677384d78cfb",
+          "form": "畳",
+          "reading": "じょう",
+          "pronunciation": "ジョー",
+          "moraCount": 2,
+          "sourceAccents": [
+            1
+          ],
+          "sourcePOS": [
+            "名詞",
+            "普通名詞",
+            "助数詞可能",
+            "*"
+          ],
+          "conjugationType": "*",
+          "permittedSenses": [
+            1
+          ],
+          "compatibleSenses": []
+        }
+      ],
+      "pitch/1400800": [
+        {
+          "line": 3140,
+          "rowSha256": "966632e80fa3099a685a8fc77fa214083888bec61be139cc7ffeb795797dcb65",
+          "form": "相",
+          "reading": "あい",
+          "pronunciation": "アイ",
+          "moraCount": 2,
+          "sourceAccents": [
+            1
+          ],
+          "sourcePOS": [
+            "名詞",
+            "普通名詞",
+            "一般",
+            "*"
+          ],
+          "conjugationType": "*",
+          "permittedSenses": [
+            1,
+            2
+          ],
+          "compatibleSenses": []
+        }
+      ],
+      "pitch/1415260": [
+        {
+          "line": 536843,
+          "rowSha256": "0146427286ca8f8ab8e82721b606d2be7080418edfc49850fc003a1acfe90e46",
+          "form": "第",
+          "reading": "だい",
+          "pronunciation": "ダイ",
+          "moraCount": 2,
+          "sourceAccents": [
+            1
+          ],
+          "sourcePOS": [
+            "名詞",
+            "普通名詞",
+            "一般",
+            "*"
+          ],
+          "conjugationType": "*",
+          "permittedSenses": [
+            1
+          ],
+          "compatibleSenses": []
+        }
+      ],
+      "pitch/1427420": [
+        {
+          "line": 552561,
+          "rowSha256": "1c2e7de4153338efa6a2f2c2f0136947f34499a9ee5fcba05e287734da16496c",
+          "form": "丁目",
+          "reading": "ちょうめ",
+          "pronunciation": "チョーメ",
+          "moraCount": 3,
+          "sourceAccents": [
+            3,
+            0
+          ],
+          "sourcePOS": [
+            "名詞",
+            "普通名詞",
+            "助数詞可能",
+            "*"
+          ],
+          "conjugationType": "*",
+          "permittedSenses": [
+            1
+          ],
+          "compatibleSenses": []
+        }
+      ],
+      "pitch/1451730": [
+        {
+          "line": 643735,
+          "rowSha256": "c8d0cb950f90dd5329c2a03a24ed23accdd0f88f572c5a62101d7fbad36f142d",
+          "form": "同",
+          "reading": "どう",
+          "pronunciation": "ドー",
+          "moraCount": 2,
+          "sourceAccents": [
+            1
+          ],
+          "sourcePOS": [
+            "名詞",
+            "普通名詞",
+            "一般",
+            "*"
+          ],
+          "conjugationType": "*",
+          "permittedSenses": [
+            1,
+            2
+          ],
+          "compatibleSenses": []
+        }
+      ],
+      "pitch/1515660": [
+        {
+          "line": 853445,
+          "rowSha256": "ea758402aec14363ed2b4017adc06cdd9b7f7a843253da021f032b6552048052",
+          "form": "報ずる",
+          "reading": "ほうずる",
+          "pronunciation": "ホーズル",
+          "moraCount": 4,
+          "sourceAccents": [
+            0,
+            3
+          ],
+          "sourcePOS": [
+            "動詞",
+            "一般",
+            "*",
+            "*"
+          ],
+          "conjugationType": "サ行変格",
+          "permittedSenses": [
+            1,
+            2
+          ],
+          "compatibleSenses": []
+        }
+      ],
+      "pitch/1552090": [
+        {
+          "line": 1005124,
+          "rowSha256": "d94baf5449a2c3f5b4bbbc0753a8059d2c58d12d626478a6168d8e1c8fe6909c",
+          "form": "流",
+          "reading": "りゅう",
+          "pronunciation": "リュー",
+          "moraCount": 2,
+          "sourceAccents": [
+            1
+          ],
+          "sourcePOS": [
+            "名詞",
+            "普通名詞",
+            "一般",
+            "*"
+          ],
+          "conjugationType": "*",
+          "permittedSenses": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "compatibleSenses": []
+        }
+      ],
+      "pitch/1597470": [
+        {
+          "line": 549062,
+          "rowSha256": "6872ca2e6a78340681a2487bfac9fcc5fffe24f444168265c6e445ce10360ada",
+          "form": "着",
+          "reading": "ちゃく",
+          "pronunciation": "チャク",
+          "moraCount": 2,
+          "sourceAccents": [
+            1
+          ],
+          "sourcePOS": [
+            "名詞",
+            "普通名詞",
+            "助数詞可能",
+            "*"
+          ],
+          "conjugationType": "*",
+          "permittedSenses": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "compatibleSenses": []
+        }
+      ],
+      "pitch/1634040": [
+        {
+          "line": 955308,
+          "rowSha256": "ca49597400df39a8fc9f339874513f3e4f1ea37005339444afbd344c75d8af8e",
+          "form": "問",
+          "reading": "もん",
+          "pronunciation": "モン",
+          "moraCount": 2,
+          "sourceAccents": [
+            1
+          ],
+          "sourcePOS": [
+            "名詞",
+            "普通名詞",
+            "助数詞可能",
+            "*"
+          ],
+          "conjugationType": "*",
+          "permittedSenses": [
+            1
+          ],
+          "compatibleSenses": []
+        }
+      ],
+      "pitch/1659920": [
+        {
+          "line": 334714,
+          "rowSha256": "d8a4892daa103acf9fc57b6824ff5537eeeb4bc7fce3323035a900aeb517c3e0",
+          "form": "戸",
+          "reading": "こ",
+          "pronunciation": "コ",
+          "moraCount": 1,
+          "sourceAccents": [
+            1
+          ],
+          "sourcePOS": [
+            "名詞",
+            "普通名詞",
+            "助数詞可能",
+            "*"
+          ],
+          "conjugationType": "*",
+          "permittedSenses": [
+            1
+          ],
+          "compatibleSenses": []
+        }
+      ]
+    },
+    "publicationChanges": 0
+  }
+}

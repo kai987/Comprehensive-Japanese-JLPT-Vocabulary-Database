@@ -1,0 +1,9 @@
+{
+  "previous": "9db8161e03fce9f11220",
+  "candidate": "869eb6e668e38e1ab4ab",
+  "snapshot": "18bcfffb78a3d3d00b2d54280aa9569bceb712dd251e4cf1b0214f03c392df66",
+  "logicalShards": 4014,
+  "changedShardNamesExcludingVersion": [],
+  "manifestContentExceptVersionMatches": true,
+  "priorInventorySha256": "1200028165f1d60c46b46f4c19f2d10c6be580200ce17453c1be85b42183ebcf"
+}

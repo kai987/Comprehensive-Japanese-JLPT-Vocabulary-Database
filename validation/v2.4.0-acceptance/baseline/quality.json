@@ -1,0 +1,77 @@
+{
+  "identity": {
+    "version": "9db8161e03fce9f11220",
+    "snapshot": "18bcfffb78a3d3d00b2d54280aa9569bceb712dd251e4cf1b0214f03c392df66",
+    "sourceDate": "2026-12-07",
+    "producer": "0538e1069190d34939685e3cf4cbe59bd96a050c6b3f40b90b2b06cd7dd450bc",
+    "inventorySha256": "1200028165f1d60c46b46f4c19f2d10c6be580200ce17453c1be85b42183ebcf",
+    "frozenLockSha256": "0574eb4e06c55eb3090f97e6f36165893cb89cf0de23858bdea755b8a7077606",
+    "manifestSourceExampleEntries": 28944
+  },
+  "summary": {
+    "counts": {
+      "all": {
+        "entries": 7777,
+        "readable": 16724,
+        "examples": 16685,
+        "missingExamples": 39,
+        "pitch": 7152,
+        "missingPitch": 625,
+        "notes": 7120
+      },
+      "N1": {
+        "entries": 3054,
+        "readable": 5390,
+        "examples": 5387,
+        "missingExamples": 3,
+        "pitch": 2864,
+        "missingPitch": 190,
+        "notes": 2527
+      },
+      "N2": {
+        "entries": 1737,
+        "readable": 3240,
+        "examples": 3232,
+        "missingExamples": 8,
+        "pitch": 1578,
+        "missingPitch": 159,
+        "notes": 1313
+      },
+      "N3": {
+        "entries": 1648,
+        "readable": 3916,
+        "examples": 3901,
+        "missingExamples": 15,
+        "pitch": 1547,
+        "missingPitch": 101,
+        "notes": 1615
+      },
+      "N4": {
+        "entries": 646,
+        "readable": 1865,
+        "examples": 1861,
+        "missingExamples": 4,
+        "pitch": 572,
+        "missingPitch": 74,
+        "notes": 736
+      },
+      "N5": {
+        "entries": 692,
+        "readable": 2313,
+        "examples": 2304,
+        "missingExamples": 9,
+        "pitch": 591,
+        "missingPitch": 101,
+        "notes": 929
+      }
+    },
+    "tasks": 7784,
+    "questionsWithHistory": 39,
+    "pitchReasons": {
+      "noPair": 580,
+      "scope": 45
+    },
+    "untaggedNotes": 3,
+    "publishedReviewedNotes": 0
+  }
+}

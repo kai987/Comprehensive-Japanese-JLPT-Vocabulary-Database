@@ -1,0 +1,312 @@
+{
+  "version": "2.4.0",
+  "base": "d41c53174c1b6436456b835f6335d51c903cfe51",
+  "head": "a8ce35ddca558cd4c397d9e01a57f2dfcc431cb9",
+  "testMerge": "1dc21e38d6f08d1e8217cd12a1c386987c21e2bf",
+  "merge": "6293ca99230b988a78aaedeadb64a2ae38ec3eba",
+  "tree": "f65e5a8f1628f508c727f1f2322c9042b21acda5",
+  "branches": [
+    "feat/v2.4.0-vocabulary-quality",
+    "archive/v2.4.0-acceptance"
+  ],
+  "links": {
+    "pr": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/pull/100",
+    "development": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/tree/feat/v2.4.0-vocabulary-quality",
+    "archive": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/tree/archive/v2.4.0-acceptance/validation/v2.4.0-acceptance",
+    "base": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/commit/d41c53174c1b6436456b835f6335d51c903cfe51",
+    "head": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/commit/a8ce35ddca558cd4c397d9e01a57f2dfcc431cb9",
+    "merge": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/commit/6293ca99230b988a78aaedeadb64a2ae38ec3eba",
+    "deployment": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/49011334983/job/150751388932",
+    "prCI": [
+      "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/49008977327",
+      "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/49008977399",
+      "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/49008977329",
+      "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/49008977265",
+      "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/49008977332"
+    ],
+    "mainCI": [
+      "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/49011334806",
+      "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/49011334829",
+      "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/49011334983"
+    ],
+    "site": "https://kai987.github.io/Comprehensive-Japanese-JLPT-Vocabulary-Database/"
+  },
+  "baseline": {
+    "version": "9db8161e03fce9f11220",
+    "snapshot": "18bcfffb78a3d3d00b2d54280aa9569bceb712dd251e4cf1b0214f03c392df66",
+    "sourceDate": "2026-12-07",
+    "producer": "0538e1069190d34939685e3cf4cbe59bd96a050c6b3f40b90b2b06cd7dd450bc",
+    "inventorySha256": "1200028165f1d60c46b46f4c19f2d10c6be580200ce17453c1be85b42183ebcf",
+    "frozenLockSha256": "0574eb4e06c55eb3090f97e6f36165893cb89cf0de23858bdea755b8a7077606",
+    "manifestSourceExampleEntries": 28944
+  },
+  "release": {
+    "created": "2026-12-07",
+    "inventory_sha256": "b002bde993d13bb61f13bbe0df13569e60d91ef9a93603a729804937a21fd3dd",
+    "kind": "catalog",
+    "producer": "9e769f6eefad1f3ccabe891f4a5871c65a872b73010f8007d11fc0325ba1eee6",
+    "schema": 1,
+    "snapshot": "18bcfffb78a3d3d00b2d54280aa9569bceb712dd251e4cf1b0214f03c392df66",
+    "version": "869eb6e668e38e1ab4ab"
+  },
+  "countsBefore": {
+    "all": {
+      "entries": 7777,
+      "readable": 16724,
+      "examples": 16685,
+      "missingExamples": 39,
+      "pitch": 7152,
+      "missingPitch": 625,
+      "notes": 7120
+    },
+    "N1": {
+      "entries": 3054,
+      "readable": 5390,
+      "examples": 5387,
+      "missingExamples": 3,
+      "pitch": 2864,
+      "missingPitch": 190,
+      "notes": 2527
+    },
+    "N2": {
+      "entries": 1737,
+      "readable": 3240,
+      "examples": 3232,
+      "missingExamples": 8,
+      "pitch": 1578,
+      "missingPitch": 159,
+      "notes": 1313
+    },
+    "N3": {
+      "entries": 1648,
+      "readable": 3916,
+      "examples": 3901,
+      "missingExamples": 15,
+      "pitch": 1547,
+      "missingPitch": 101,
+      "notes": 1615
+    },
+    "N4": {
+      "entries": 646,
+      "readable": 1865,
+      "examples": 1861,
+      "missingExamples": 4,
+      "pitch": 572,
+      "missingPitch": 74,
+      "notes": 736
+    },
+    "N5": {
+      "entries": 692,
+      "readable": 2313,
+      "examples": 2304,
+      "missingExamples": 9,
+      "pitch": 591,
+      "missingPitch": 101,
+      "notes": 929
+    }
+  },
+  "countsAfter": {
+    "all": {
+      "entries": 7777,
+      "readable": 16724,
+      "examples": 16685,
+      "missingExamples": 39,
+      "pitch": 7152,
+      "missingPitch": 625,
+      "notes": 7120,
+      "coreOnly": 9565,
+      "boundOnly": 7090,
+      "both": 30,
+      "unreviewedSupplementSenses": 7120,
+      "reviewedDefinitionSenses": 0,
+      "pitchNoPair": 580,
+      "pitchScope": 45
+    },
+    "N1": {
+      "entries": 3054,
+      "readable": 5390,
+      "examples": 5387,
+      "missingExamples": 3,
+      "pitch": 2864,
+      "missingPitch": 190,
+      "notes": 2527,
+      "coreOnly": 2860,
+      "boundOnly": 2497,
+      "both": 30,
+      "unreviewedSupplementSenses": 2527,
+      "reviewedDefinitionSenses": 0,
+      "pitchNoPair": 168,
+      "pitchScope": 22
+    },
+    "N2": {
+      "entries": 1737,
+      "readable": 3240,
+      "examples": 3232,
+      "missingExamples": 8,
+      "pitch": 1578,
+      "missingPitch": 159,
+      "notes": 1313,
+      "coreOnly": 1919,
+      "boundOnly": 1313,
+      "both": 0,
+      "unreviewedSupplementSenses": 1313,
+      "reviewedDefinitionSenses": 0,
+      "pitchNoPair": 148,
+      "pitchScope": 11
+    },
+    "N3": {
+      "entries": 1648,
+      "readable": 3916,
+      "examples": 3901,
+      "missingExamples": 15,
+      "pitch": 1547,
+      "missingPitch": 101,
+      "notes": 1615,
+      "coreOnly": 2286,
+      "boundOnly": 1615,
+      "both": 0,
+      "unreviewedSupplementSenses": 1615,
+      "reviewedDefinitionSenses": 0,
+      "pitchNoPair": 96,
+      "pitchScope": 5
+    },
+    "N4": {
+      "entries": 646,
+      "readable": 1865,
+      "examples": 1861,
+      "missingExamples": 4,
+      "pitch": 572,
+      "missingPitch": 74,
+      "notes": 736,
+      "coreOnly": 1125,
+      "boundOnly": 736,
+      "both": 0,
+      "unreviewedSupplementSenses": 736,
+      "reviewedDefinitionSenses": 0,
+      "pitchNoPair": 71,
+      "pitchScope": 3
+    },
+    "N5": {
+      "entries": 692,
+      "readable": 2313,
+      "examples": 2304,
+      "missingExamples": 9,
+      "pitch": 591,
+      "missingPitch": 101,
+      "notes": 929,
+      "coreOnly": 1375,
+      "boundOnly": 929,
+      "both": 0,
+      "unreviewedSupplementSenses": 929,
+      "reviewedDefinitionSenses": 0,
+      "pitchNoPair": 97,
+      "pitchScope": 4
+    }
+  },
+  "caseSummary": {
+    "all": {
+      "pending": 84,
+      "priority": 20,
+      "example": 39,
+      "example/lexical-scope": 9,
+      "example/sense-conflict": 9,
+      "example/spelling": 2,
+      "example/grammar": 9,
+      "example/register": 3,
+      "pitch": 45,
+      "pitch/counter": 7,
+      "pitch/grammar": 18,
+      "pitch/homograph": 7,
+      "example/reading": 7,
+      "triage": 64,
+      "pitch/conjugation": 13
+    },
+    "N1": {
+      "pending": 25,
+      "triage": 25,
+      "example": 3,
+      "example/reading": 1,
+      "example/lexical-scope": 2,
+      "pitch": 22,
+      "pitch/homograph": 1,
+      "pitch/grammar": 10,
+      "pitch/conjugation": 5,
+      "pitch/counter": 6
+    },
+    "N2": {
+      "pending": 19,
+      "triage": 19,
+      "example": 8,
+      "example/sense-conflict": 3,
+      "example/reading": 2,
+      "example/lexical-scope": 2,
+      "example/grammar": 1,
+      "pitch": 11,
+      "pitch/grammar": 3,
+      "pitch/conjugation": 8
+    },
+    "N3": {
+      "pending": 20,
+      "triage": 20,
+      "example": 15,
+      "example/reading": 3,
+      "example/grammar": 6,
+      "example/sense-conflict": 2,
+      "example/lexical-scope": 2,
+      "example/register": 2,
+      "pitch": 5,
+      "pitch/homograph": 3,
+      "pitch/grammar": 2
+    },
+    "N4": {
+      "pending": 7,
+      "priority": 7,
+      "example": 4,
+      "example/lexical-scope": 1,
+      "example/sense-conflict": 2,
+      "example/reading": 1,
+      "pitch": 3,
+      "pitch/grammar": 2,
+      "pitch/homograph": 1
+    },
+    "N5": {
+      "pending": 13,
+      "priority": 13,
+      "example": 9,
+      "example/lexical-scope": 2,
+      "example/sense-conflict": 2,
+      "example/spelling": 2,
+      "example/grammar": 2,
+      "example/register": 1,
+      "pitch": 4,
+      "pitch/counter": 1,
+      "pitch/grammar": 1,
+      "pitch/homograph": 2
+    }
+  },
+  "recordsPublished": 0,
+  "grantedApprovals": 0,
+  "rankingsIdentical": true,
+  "sourceShardsUnchanged": 4014,
+  "liveFiles": 51,
+  "generatedSHA256": {
+    "adaptive-evidence.json": "4cdfc2a38c6a3020e5c36fb8ea5cfe7e50bd10859db7fc94d5e83381feb9013a",
+    "progress-courses.json": "471da9d595d51b075004d8c9b96d8aa476a273d19c7f0229def792ba1a8fcde4",
+    "reading-variants.json": "39c2982eeec0836f3e753bd01c232b34cf1e8d34d07508380634f590e86b8912"
+  },
+  "syntheticProfilesOnly": true,
+  "liveFullOffline": {
+    "hash": "b002bde993d13bb61f13bbe0df13569e60d91ef9a93603a729804937a21fd3dd",
+    "files": 4016,
+    "compressed": true
+  },
+  "liveFullSearchChecks": 19,
+  "webPassed": 212,
+  "integrationPassed": 10,
+  "pythonPassed": 568,
+  "pythonSkipped": 0,
+  "strictTypeScript": true,
+  "build": true,
+  "editorialBrowser": "Passed review import, conflicts, export validation, offline use, language counts and sense navigation.",
+  "sourceLock": "cd693f10d6acca230b6a76009342f9156c9934701b5999dbaaf8b0c9431ef338"
+}
