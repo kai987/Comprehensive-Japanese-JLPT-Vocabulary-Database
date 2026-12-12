@@ -1,0 +1,17 @@
+{
+  "root": "http://127.0.0.1:18706/",
+  "version": "2.7.0",
+  "entry": "./assets/index-CqiPF8Bv.js",
+  "mode": "partial",
+  "previous": "./assets/index-BHE2BsqA.js",
+  "previousHash": "92f86e3e026faea8dca4a62b7e44181f15b9720fd90282525fc1b1b422cc22d7",
+  "fullRecheck": true,
+  "previousFiles": 4,
+  "reused": 4,
+  "originalRetained": true,
+  "selectiveRemoval": true,
+  "identicalProgress": true,
+  "examFlagAndAnswer": true,
+  "historyCount": 1,
+  "errors": []
+}

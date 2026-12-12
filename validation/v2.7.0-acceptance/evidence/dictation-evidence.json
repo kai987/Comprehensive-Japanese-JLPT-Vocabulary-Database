@@ -1,0 +1,444 @@
+{
+  "version": "869eb6e668e38e1ab4ab",
+  "snapshot": "18bcfffb78a3d3d00b2d54280aa9569bceb712dd251e4cf1b0214f03c392df66",
+  "inventorySha256": "b002bde993d13bb61f13bbe0df13569e60d91ef9a93603a729804937a21fd3dd",
+  "promptsSha256": "b1df5d7aca1fa7cb7b4f5f1fba7bb12f1fb5535e4085ddfc07157b0019de5996",
+  "credits": {
+    "dictionary": "JMdict © EDRDG — https://www.edrdg.org/ ; CC BY-SA 4.0",
+    "examples": "Tanaka Corpus / Tatoeba — https://tatoeba.org/ ; CC BY (source IDs retained)",
+    "levels": "Community estimates: Jonathan Waller / tanos.co.uk lineage, yomitan-jlpt-vocab via Tomoshi; CC BY-SA 4.0; not official JLPT lists"
+  },
+  "textTerms": "https://www.edrdg.org/wiki/Tanaka_Corpus.html",
+  "writtenPitch": "UniDic 2025.12, BSD-3-Clause. See licenses/unidic-2025.12.",
+  "derivation": "Japanese source text unchanged. Project kana cues and temporary masked targets.",
+  "recordings": [],
+  "audioRights": "No audio imported or redistributed. Text rights are separate.",
+  "verification": "Automated binding checks only. No human approval or listening claim.",
+  "records": [
+    {
+      "level": "N5",
+      "id": 1514320,
+      "form": "歩く",
+      "reading": "あるく",
+      "sense": 1,
+      "source": "https://tatoeba.org/en/sentences/show/100083",
+      "shard": "869eb6e668e38e1ab4ab/entries/848.json",
+      "shardSha256": "3e8da7433d2222e3c5b8fa191b97245d628a3d1a87e402ca3a9c2a70ce27b14f",
+      "transcriptSha256": "5a448e6472f352b7c93fc1d6f2859ce23d88667db38a5b2c509f20f4f00b27b9",
+      "kanaSha256": "364b4652c9ddf2462147473505cde12acc476fc088c2ed7cf19d96b3e9b67e61",
+      "writtenPitchSourceRows": [
+        [
+          "65977a5d787c8526fbeffd0f76db8ea810d6b3479df7dafa57098d711727379f"
+        ]
+      ]
+    },
+    {
+      "level": "N5",
+      "id": 1337270,
+      "form": "宿題",
+      "reading": "しゅくだい",
+      "sense": 1,
+      "source": "https://tatoeba.org/en/sentences/show/171597",
+      "shard": "869eb6e668e38e1ab4ab/entries/950.json",
+      "shardSha256": "fda6020718ac9402364ad2c71b6a3f59c8a1e28e685ece9ec1d856a92ed60140",
+      "transcriptSha256": "98757584f806d6773a3f7eb1ab573493855fa31347daa348a4428fcb80d4d3ae",
+      "kanaSha256": "ba5c2eab4791d46b1428b0cfeb0bed773d5d5ca058da6a670178125a6dd05f05",
+      "writtenPitchSourceRows": [
+        [
+          "e02fa06ffd64bc033f16b93ba2372e1565d942e5412bf84fe0305e25a254542c"
+        ]
+      ]
+    },
+    {
+      "level": "N5",
+      "id": 1376470,
+      "form": "晴れる",
+      "reading": "はれる",
+      "sense": 1,
+      "source": "https://tatoeba.org/en/sentences/show/234451",
+      "shard": "869eb6e668e38e1ab4ab/entries/214.json",
+      "shardSha256": "fa981fdfddefe6ed19900d0234b706510a4674656eecda938b5099011801cfae",
+      "transcriptSha256": "243ba5aa55cc9679f021379e77b5c2b557a99739bb2161f302fa8acc234c14c3",
+      "kanaSha256": "3684ccbb5ca4e7ea81c06e22fa9692482dafb0fe3af59f707e120320bdf5e123",
+      "writtenPitchSourceRows": [
+        [
+          "14d91cebbbf443e92feedf5bb9db0add09e28f7834c663c04c99d6af91c9476f"
+        ]
+      ]
+    },
+    {
+      "level": "N5",
+      "id": 1600430,
+      "form": "飲み物",
+      "reading": "のみもの",
+      "sense": 1,
+      "source": "https://tatoeba.org/en/sentences/show/188051",
+      "shard": "869eb6e668e38e1ab4ab/entries/942.json",
+      "shardSha256": "db619ea3e368f4226c9da66acc5ae7bd466fe015c1ab2649b0fb5017ff66a664",
+      "transcriptSha256": "9eac032b9871fa7a3162356a68e90194aa0c70e1136670edc4c3b09d8a011d74",
+      "kanaSha256": "02334a55c0f6ece3aac7fba6b0a49bd0a797049c01b89769f93169043328cb5d",
+      "writtenPitchSourceRows": [
+        [
+          "f3dff54a4c69ef10037992511ad6209dcbb536c6358aef1a90ff2d871655b646"
+        ]
+      ]
+    },
+    {
+      "level": "N5",
+      "id": 1299400,
+      "form": "雑誌",
+      "reading": "ざっし",
+      "sense": 1,
+      "source": "https://tatoeba.org/en/sentences/show/210481",
+      "shard": "869eb6e668e38e1ab4ab/entries/968.json",
+      "shardSha256": "ffb5af32cc4b29b7f92753808d281a66b191fb6ed6c324b2d2b07d51ee47a39e",
+      "transcriptSha256": "69c8b4fa9cf1653d53a33a560c1c4eda875f62bbccfdda88d4b171ce80909e26",
+      "kanaSha256": "f357877a33599902e118240ce524e0c2e501bb5a71ec6153f072a965368b512e",
+      "writtenPitchSourceRows": [
+        [
+          "c8d46f310b067e67c4ad10a42a66279209705a8f7300c765c1f474d58b55e0ee"
+        ]
+      ]
+    },
+    {
+      "level": "N4",
+      "id": 1589350,
+      "form": "思う",
+      "reading": "おもう",
+      "sense": 1,
+      "source": "https://tatoeba.org/en/sentences/show/143025",
+      "shard": "869eb6e668e38e1ab4ab/entries/102.json",
+      "shardSha256": "345cbea1666434d8625510df02776e551e4c7d23417a23ca72dbbfc3ccfaeda9",
+      "transcriptSha256": "bd4a778ccd6cf2e1f66bb1664ec9fdfeeacd8dc6085252698a9ee547f6fa1d03",
+      "kanaSha256": "0d4719ff6d37fc70774594d5544aac906a3eaf9ca950228cf5ad00b336592174",
+      "writtenPitchSourceRows": [
+        [
+          "ba4b6ea7eef20f27a9a89db646cff0af87f67d211a149b5a6eeb041293139828"
+        ]
+      ]
+    },
+    {
+      "level": "N4",
+      "id": 1222590,
+      "form": "気分",
+      "reading": "きぶん",
+      "sense": 1,
+      "source": "https://tatoeba.org/en/sentences/show/169351",
+      "shard": "869eb6e668e38e1ab4ab/entries/958.json",
+      "shardSha256": "69a33eaa6b52811c9c9693a193651d1c59777a1276de1770a4bcc03c03d2818f",
+      "transcriptSha256": "466190d41ec36d3b30be6488626a3f78344a34563c89e46300d8a4a84c404f1c",
+      "kanaSha256": "e4be23857e33ed19c74b4ada2b3c71cb6480a2cad2faa8eb09fd445f634d391f",
+      "writtenPitchSourceRows": [
+        [
+          "21f1892296bc00f425ff6aefa5c986b38e2ce5e109bf114253517372a32d1580"
+        ]
+      ]
+    },
+    {
+      "level": "N4",
+      "id": 1222840,
+      "form": "季節",
+      "reading": "きせつ",
+      "sense": 1,
+      "source": "https://tatoeba.org/en/sentences/show/222446",
+      "shard": "869eb6e668e38e1ab4ab/entries/184.json",
+      "shardSha256": "35db89d191718876ee2a11f71901ddba43a5ce9fc99fe2b578f168fc2cf3479d",
+      "transcriptSha256": "a90db4dfa3d765c2b0d126001ab4d2f8cc017e575f02cac525458e81d0f1249d",
+      "kanaSha256": "0747acbfe23343ef9ce5ce748cc703021bc7742fde02745817ae99e57bcefea3",
+      "writtenPitchSourceRows": [
+        [
+          "71c03e712c6c67bb03422930b646bf862cc608770edb696072ab16d3070e190c"
+        ]
+      ]
+    },
+    {
+      "level": "N4",
+      "id": 1596780,
+      "form": "台風",
+      "reading": "たいふう",
+      "sense": 1,
+      "source": "https://tatoeba.org/en/sentences/show/137812",
+      "shard": "869eb6e668e38e1ab4ab/entries/364.json",
+      "shardSha256": "243c5d8cc83243f4b57f4fb438e907c200aee5141d426bcb599857801e62b8ff",
+      "transcriptSha256": "1f15e995a19484dd093d0a96f9eb57d765e0b0d60fede8a5282b56fabad29bdf",
+      "kanaSha256": "f60c4e18dd547fd4830fb1bdaedbf62832427cb56c721f9015cfce2f9b7a1f7b",
+      "writtenPitchSourceRows": [
+        [
+          "4c97fce7ac1fc3fdf704c8590df0c41bc0e6533ae2337ebd0786f7a8bdec302b"
+        ]
+      ]
+    },
+    {
+      "level": "N4",
+      "id": 1472270,
+      "form": "拝見",
+      "reading": "はいけん",
+      "sense": 1,
+      "source": "https://tatoeba.org/en/sentences/show/198077",
+      "shard": "869eb6e668e38e1ab4ab/entries/782.json",
+      "shardSha256": "a59086eeb0aa064a5b8b85bf27c16d3d1f7322e858a7ad68a03a8e910e4f8902",
+      "transcriptSha256": "4ce0f1237fc9a8095a6b0c304cfae0669ee067b43bcbe370726e52b6687b08ac",
+      "kanaSha256": "30c5154025a6c8311cfe9e921a23e973cf0ec2092ced7acf9f38facb7a7765f8",
+      "writtenPitchSourceRows": [
+        [
+          "9bd3f884fe17ff589d2d7807d7f393d51e76d73144bd643f5b69705ed663460d"
+        ]
+      ]
+    },
+    {
+      "level": "N3",
+      "id": 1437700,
+      "form": "徹夜",
+      "reading": "てつや",
+      "sense": 1,
+      "source": "https://tatoeba.org/en/sentences/show/162306",
+      "shard": "869eb6e668e38e1ab4ab/entries/4.json",
+      "shardSha256": "2dbcc0e0a421253394bbd655558eea551ead1551366355d6b7b406826fcd04c7",
+      "transcriptSha256": "5c6a44cc8a70364c54d61bec49332877cc03369ffdb69a70ba4c085edf29f788",
+      "kanaSha256": "62a90345b01d651c170c888ac04af7fb2d5699db17cc2958ebc484831a18d9b8",
+      "writtenPitchSourceRows": [
+        [
+          "7c8114195c8930f75577d6e3593815e63431504156bfd3fb27d9c84df7a38022"
+        ]
+      ]
+    },
+    {
+      "level": "N3",
+      "id": 1320970,
+      "form": "実験",
+      "reading": "じっけん",
+      "sense": 1,
+      "source": "https://tatoeba.org/en/sentences/show/149359",
+      "shard": "869eb6e668e38e1ab4ab/entries/10.json",
+      "shardSha256": "9306aed3df05b5f9b3f71ce6bcd8f34610e5cdd1d54f5eafbbf0641b8dbb9b5d",
+      "transcriptSha256": "1cdd2c63bd462935209982f95a26224742d41c2046a9ec8e381b32416358188f",
+      "kanaSha256": "069a67cba293a167541180eb2239fbfd353f34244067966be1c3ab034a4155cb",
+      "writtenPitchSourceRows": [
+        [
+          "22b15d35e1a64a5147afda2f111c3ca38d5f603b9775d63523568fc3601d2ed0"
+        ]
+      ]
+    },
+    {
+      "level": "N3",
+      "id": 1335570,
+      "form": "渋滞",
+      "reading": "じゅうたい",
+      "sense": 1,
+      "source": "https://tatoeba.org/en/sentences/show/147991",
+      "shard": "869eb6e668e38e1ab4ab/entries/274.json",
+      "shardSha256": "c84d4572cc3bc41b3505288ef2cae0f38c2bd31b9104cb5c8ce8ce70b70c3629",
+      "transcriptSha256": "54bacef95088b4150a6ff34d1f15e7c145003a138a7287821288757c1f7a60ca",
+      "kanaSha256": "dabf3a10d0d9296ab844b5cfc191f111b1e467a63ebf5e3edad3af159b1a790a",
+      "writtenPitchSourceRows": [
+        [
+          "c5a248615a930fa49def5bd6aa5d583b9e8d8e80fb2133dd50139b0c0c785574"
+        ]
+      ]
+    },
+    {
+      "level": "N3",
+      "id": 1508070,
+      "form": "平和",
+      "reading": "へいわ",
+      "sense": 1,
+      "source": "https://tatoeba.org/en/sentences/show/197942",
+      "shard": "869eb6e668e38e1ab4ab/entries/742.json",
+      "shardSha256": "62a96e1c988da155b8322a0dbb482a69be432249e8b9547ab459d9a190e5948b",
+      "transcriptSha256": "343c8b5b5764d155174a76e235f3c3e0f894087a2f366df98e35421d975201d7",
+      "kanaSha256": "ff3978a178dd102df724b39a270aedd397b6461b7c5fc4702c2caa1f658868c5",
+      "writtenPitchSourceRows": [
+        [
+          "8dd79f6969f5fcae50201b838ece30cedea1be3280a375043609cb473c484236"
+        ]
+      ]
+    },
+    {
+      "level": "N3",
+      "id": 1602330,
+      "form": "昼食",
+      "reading": "ちゅうしょく",
+      "sense": 1,
+      "source": "https://tatoeba.org/en/sentences/show/171543",
+      "shard": "869eb6e668e38e1ab4ab/entries/794.json",
+      "shardSha256": "e8311393024e2bb93970d4d7a39c0b83d0166c91412a44060071b97ace1c9411",
+      "transcriptSha256": "b950bd7d04404e3e1d62cf1fb305c2353cccbd71d09845e69f6318f1dd6135d1",
+      "kanaSha256": "f0f4084bc9532ae59f649f5399a1ca6650b3a1eb9dd535415758c3e86757ee5d",
+      "writtenPitchSourceRows": [
+        [
+          "971b6a57ae36582e06684852c5664a9a1cd2235be764ba3b61dd9277ac8feec6"
+        ]
+      ]
+    },
+    {
+      "level": "N2",
+      "id": 1584380,
+      "form": "末っ子",
+      "reading": "すえっこ",
+      "sense": 1,
+      "source": "https://tatoeba.org/en/sentences/show/152679",
+      "shard": "869eb6e668e38e1ab4ab/entries/252.json",
+      "shardSha256": "239b0e7dce6596027e7fda3d7bed57d5ed1986ec8edb5c1ef91356fb2fa06c08",
+      "transcriptSha256": "0c2af6b76de3cc9b78889616c21e53f415a2a68f96877abd5093f62bae020545",
+      "kanaSha256": "56da53efe52f66e23272e4fbee2c54742cd9827fca28424adcdc5a2eb8e11013",
+      "writtenPitchSourceRows": [
+        [
+          "123626e47f28f9669974002daff814d8d1a6e189ed33b6e241c0c7261651e46f"
+        ]
+      ]
+    },
+    {
+      "level": "N2",
+      "id": 1586700,
+      "form": "怪しい",
+      "reading": "あやしい",
+      "sense": 5,
+      "source": "https://tatoeba.org/en/sentences/show/179286",
+      "shard": "869eb6e668e38e1ab4ab/entries/524.json",
+      "shardSha256": "411b2192fd95c97e59f99238a2d62c18917c868036c3dabf78dbcdd42968a17b",
+      "transcriptSha256": "767f6eba5bd353bd876fbafc441e0d415517243e07cd4ea6991bfb3ab75e7d97",
+      "kanaSha256": "cd92444447249a128bf2063f3b4af9d8f02028f98939d337e880b4a80a712165",
+      "writtenPitchSourceRows": [
+        [
+          "7ec21b0be13777cdff1eb3a12d08c28aa16ac2aa8b4f4c15db62910ea6c02466"
+        ]
+      ]
+    },
+    {
+      "level": "N2",
+      "id": 1426000,
+      "form": "仲直り",
+      "reading": "なかなおり",
+      "sense": 1,
+      "source": "https://tatoeba.org/en/sentences/show/119174",
+      "shard": "869eb6e668e38e1ab4ab/entries/592.json",
+      "shardSha256": "932eacb36e968214cf4313e06eb2ecc78d44c5bde67616a8f612dc0d9929f33d",
+      "transcriptSha256": "8ea6225b497e584457b3d66177c9326c377f690062c2f2e700542b6608c983e6",
+      "kanaSha256": "cfab4cf6de538f1023ff754b342884a2db4c0a13a17585314238335c20a15095",
+      "writtenPitchSourceRows": [
+        [
+          "fd9207871d9735cebafa02970f4fd86f69e5f8d5a12f5b3ecc7023d1e342079e"
+        ]
+      ]
+    },
+    {
+      "level": "N2",
+      "id": 1600460,
+      "form": "乗り換え",
+      "reading": "のりかえ",
+      "sense": 1,
+      "source": "https://tatoeba.org/en/sentences/show/124574",
+      "shard": "869eb6e668e38e1ab4ab/entries/972.json",
+      "shardSha256": "595c08aee91ed6e9185deb804f0fd5ac79307d92fb4aedc645bf0b0947ec272f",
+      "transcriptSha256": "046c4c149b57844ec8684ec0f442444d436085a14fe30ffdd0073fd4e9f27c35",
+      "kanaSha256": "89b4118e480836a29bd14a67ca0de448f088054e8b6af67bb45d2a07e92d9679",
+      "writtenPitchSourceRows": [
+        [
+          "675fea24414d478fdba85e313bd7dbd30474372484a44c7b24286a5d8fb5c0b3"
+        ]
+      ]
+    },
+    {
+      "level": "N2",
+      "id": 1503210,
+      "form": "分解",
+      "reading": "ぶんかい",
+      "sense": 2,
+      "source": "https://tatoeba.org/en/sentences/show/143762",
+      "shard": "869eb6e668e38e1ab4ab/entries/1002.json",
+      "shardSha256": "0f93e6409918879530fe9c8c826865cb28c3e0bb5897882838c797b46e24e780",
+      "transcriptSha256": "013a2ab6793d24a7ee89bbb6a7232ec1de12fe31c015bc8adbedb1a6810d7d1f",
+      "kanaSha256": "720fe9a6ab9803f57b1855abbba2fe4498e6e60ef0fdc7698050c08a968f9220",
+      "writtenPitchSourceRows": [
+        [
+          "ef617482bfe085ba55bb97df64c1127ddb7976f0c163b06bac433442982d53da"
+        ]
+      ]
+    },
+    {
+      "level": "N1",
+      "id": 1158150,
+      "form": "異論",
+      "reading": "いろん",
+      "sense": 1,
+      "source": "https://tatoeba.org/en/sentences/show/191010",
+      "shard": "869eb6e668e38e1ab4ab/entries/6.json",
+      "shardSha256": "b9afc9b95983aaa745936c4b93ff07f38748327f7d3260f08d28f4e7fa2a07a7",
+      "transcriptSha256": "c6210d90916f1518f2bf9772dd8826e64926e1d4dd287b451fb3d135df68e5db",
+      "kanaSha256": "16501b8b3cab73b82b2e17bf7d04558165d9ae9ba71bbae6b6f58e006464ff23",
+      "writtenPitchSourceRows": [
+        [
+          "d2e8cd060b16a4873add2820e0dd1ba0edf3d54bd6094a70d0498d302a1f8926"
+        ]
+      ]
+    },
+    {
+      "level": "N1",
+      "id": 1227170,
+      "form": "逆転",
+      "reading": "ぎゃくてん",
+      "sense": 1,
+      "source": "https://tatoeba.org/en/sentences/show/176543",
+      "shard": "869eb6e668e38e1ab4ab/entries/418.json",
+      "shardSha256": "6a114123cf3abc01d30ad53e041eee63c0f496f950c640aaa443648bdffd1cab",
+      "transcriptSha256": "8be083e24f7625b8e421ba50a7da2e0cff9b29293d0499832035bffca06c5875",
+      "kanaSha256": "8d1efd21c3d491a30d917ee8b06c490e8152c47dacb37b1d0b965d0ded3dd9bf",
+      "writtenPitchSourceRows": [
+        [
+          "dfa053f26af6eca30ff7975bf48e64a1b90511ac9edd47d792374b1d8e61c6c1"
+        ]
+      ]
+    },
+    {
+      "level": "N1",
+      "id": 1254370,
+      "form": "決断",
+      "reading": "けつだん",
+      "sense": 1,
+      "source": "https://tatoeba.org/en/sentences/show/175904",
+      "shard": "869eb6e668e38e1ab4ab/entries/994.json",
+      "shardSha256": "e169882f23c3b668cfa5c851da99ab1115fbddaca092132a5d74e56694d638a2",
+      "transcriptSha256": "8347c18f9397b541bd0512adfaa9bdad22edf440f8449534f12bd6ee08fca747",
+      "kanaSha256": "cf5c4c091fa6255842c3731db7520bc1fc86095e1748573ea9f94fbf3359ae98",
+      "writtenPitchSourceRows": [
+        [
+          "484f78a6772adc846f70166fd894549f2a828040896eee4510b10f664117cf67"
+        ]
+      ]
+    },
+    {
+      "level": "N1",
+      "id": 1491070,
+      "form": "敏感",
+      "reading": "びんかん",
+      "sense": 1,
+      "source": "https://tatoeba.org/en/sentences/show/157816",
+      "shard": "869eb6e668e38e1ab4ab/entries/126.json",
+      "shardSha256": "43bc01f2bc158023682101c0b1d4a2b63f5000d300e47aab97b23843493cdff2",
+      "transcriptSha256": "299f9a37fe882cadd60fe59b339b15536e9684403e576af4857f04898ef52d62",
+      "kanaSha256": "8d11c66de7bb1d41c86b8790635680b4965fec2daa86796a5d3480b5e4989422",
+      "writtenPitchSourceRows": [
+        [
+          "e556b6510263ad44707a33da018d7ec8653e620347d91f9037f415092c32f922"
+        ]
+      ]
+    },
+    {
+      "level": "N1",
+      "id": 1226130,
+      "form": "議題",
+      "reading": "ぎだい",
+      "sense": 1,
+      "source": "https://tatoeba.org/en/sentences/show/182893",
+      "shard": "869eb6e668e38e1ab4ab/entries/402.json",
+      "shardSha256": "dd8066a5ed73f2fdcd2f661bf6a6cc53709fc889cf516e428042dbcf29f1081d",
+      "transcriptSha256": "bcfd06cf741136579d72a44c11c31e7958ede783d5141db8ce7d77796cf31655",
+      "kanaSha256": "9831d716a46abc36a324d8e4169ddf8a8a9f6525c61dddcc94f8f2c60b8d1666",
+      "writtenPitchSourceRows": [
+        [
+          "54bdc3c97056ea28048c8f43a65785224556269b4adaa268cdf4fe68170f0ed1"
+        ]
+      ]
+    }
+  ]
+}

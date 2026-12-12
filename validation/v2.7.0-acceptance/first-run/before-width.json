@@ -1,0 +1,140 @@
+{
+  "font": "DejaVu Sans regular and bold (test-only, injected from local fonts)",
+  "results": {
+    "library": [
+      {
+        "width": 320,
+        "excess": 14,
+        "tabs": 321.703125,
+        "overflow": [
+          [
+            "NAV",
+            "tabs",
+            333.703125,
+            321.703125
+          ],
+          [
+            "BUTTON",
+            "",
+            328.703125,
+            96.6875
+          ]
+        ]
+      },
+      {
+        "width": 375,
+        "excess": 0,
+        "tabs": 321.703125,
+        "overflow": []
+      },
+      {
+        "width": 390,
+        "excess": 0,
+        "tabs": 321.703125,
+        "overflow": []
+      },
+      {
+        "width": 430,
+        "excess": 0,
+        "tabs": 321.703125,
+        "overflow": []
+      },
+      {
+        "width": 768,
+        "excess": 0,
+        "tabs": 321.703125,
+        "overflow": []
+      }
+    ],
+    "exam": [
+      {
+        "width": 320,
+        "excess": 14,
+        "tabs": 321.703125,
+        "overflow": [
+          [
+            "NAV",
+            "tabs",
+            333.703125,
+            321.703125
+          ],
+          [
+            "BUTTON",
+            "",
+            328.703125,
+            96.6875
+          ]
+        ]
+      },
+      {
+        "width": 375,
+        "excess": 0,
+        "tabs": 321.703125,
+        "overflow": []
+      },
+      {
+        "width": 390,
+        "excess": 0,
+        "tabs": 321.703125,
+        "overflow": []
+      },
+      {
+        "width": 430,
+        "excess": 0,
+        "tabs": 321.703125,
+        "overflow": []
+      },
+      {
+        "width": 768,
+        "excess": 0,
+        "tabs": 321.703125,
+        "overflow": []
+      }
+    ],
+    "dictation": [
+      {
+        "width": 320,
+        "excess": 14,
+        "tabs": 321.703125,
+        "overflow": [
+          [
+            "NAV",
+            "tabs",
+            333.703125,
+            321.703125
+          ],
+          [
+            "BUTTON",
+            "",
+            328.703125,
+            96.6875
+          ]
+        ]
+      },
+      {
+        "width": 375,
+        "excess": 0,
+        "tabs": 321.703125,
+        "overflow": []
+      },
+      {
+        "width": 390,
+        "excess": 0,
+        "tabs": 321.703125,
+        "overflow": []
+      },
+      {
+        "width": 430,
+        "excess": 0,
+        "tabs": 321.703125,
+        "overflow": []
+      },
+      {
+        "width": 768,
+        "excess": 0,
+        "tabs": 321.703125,
+        "overflow": []
+      }
+    ]
+  }
+}

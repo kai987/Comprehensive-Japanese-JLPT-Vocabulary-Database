@@ -1,0 +1,27 @@
+{
+  "entry": "./assets/index-CqiPF8Bv.js",
+  "checks": [
+    {
+      "condition": "unavailable",
+      "ms": 57,
+      "within3000": true,
+      "navigatorOnline": true
+    },
+    {
+      "condition": "timeout",
+      "ms": 2422,
+      "within3000": true,
+      "navigatorOnline": true
+    },
+    {
+      "condition": "split",
+      "ms": 52,
+      "within3000": true,
+      "navigatorOnline": true
+    }
+  ],
+  "reconnected": true,
+  "priorShellAfterMismatchedCss": true,
+  "retryPassed": true,
+  "errors": []
+}

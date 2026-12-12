@@ -1,0 +1,59 @@
+{
+  "root": "http://127.0.0.1:18706/",
+  "entry": "./assets/index-CqiPF8Bv.js",
+  "engine": "Chromium",
+  "browser": "156.0.8078.4",
+  "inventory": [
+    {
+      "level": "full",
+      "hash": "b002bde993d13bb61f13bbe0df13569e60d91ef9a93603a729804937a21fd3dd",
+      "bytes": 197231687
+    },
+    {
+      "level": "N5",
+      "hash": "92f86e3e026faea8dca4a62b7e44181f15b9720fd90282525fc1b1b422cc22d7",
+      "bytes": 3453960
+    },
+    {
+      "level": "N4",
+      "hash": "6b5d5655b7d9f6f0145cb7aaf6133ece75b6277fc3f5deaad8a8b45ebb1834eb",
+      "bytes": 3195610
+    },
+    {
+      "level": "N3",
+      "hash": "0d1ce0a5cd6333507ba7634c534a8b9761f4d2adef0c5ff4302b9c6b4dda2f21",
+      "bytes": 7335342
+    },
+    {
+      "level": "N2",
+      "hash": "378b16d0049e04c18a43d6efef227d517e58fe6b2b8dbb7270d4669f3b05b705",
+      "bytes": 5726514
+    },
+    {
+      "level": "N1",
+      "hash": "bc87af71bf366b601804370605faf5ec192634eeb11542cff31f7e3c2695e39f",
+      "bytes": 9853824
+    }
+  ],
+  "measurements": [
+    {
+      "expect": "N1",
+      "ms": 351,
+      "within3000": true
+    },
+    {
+      "expect": "full",
+      "ms": 1010,
+      "within3000": true
+    },
+    {
+      "expect": "N5",
+      "ms": 326,
+      "within3000": true
+    }
+  ],
+  "conditions": "Offline persistent synthetic profile. Fresh headless Chromium process launch to first visible hit. 390x844 CSS touch emulation, unthrottled host. Browser process cold, OS caches not flushed. One run per scope.",
+  "fullRemovedAlone": true,
+  "historyAfterRemoval": 1,
+  "errors": []
+}

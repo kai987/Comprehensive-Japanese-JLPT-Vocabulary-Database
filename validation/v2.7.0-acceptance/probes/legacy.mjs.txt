@@ -1,0 +1,69 @@
+import {writeFileSync,readFileSync,cpSync,mkdtempSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+import assert from 'node:assert/strict';
+const {W,LIVE,PLAYWRIGHT_MODULE}=process.env,{chromium}=await import(PLAYWRIGHT_MODULE);
+const [kind,mode]=process.argv.slice(2),root=kind==='public'?LIVE:'http://127.0.0.1:18706/';
+const prefix=W+'/'+kind+'-'+mode;
+const prior=JSON.parse(readFileSync(prefix+'-before.json')),single=JSON.parse(readFileSync(W+'/'+kind+'-before.json'));
+const profile=mkdtempSync(prefix+'-test-');
+cpSync(prefix+'-original',profile,{recursive:true});
+const ctx=await chromium.launchPersistentContext(profile,{headless:true}),p=ctx.pages()[0]??await ctx.newPage();
+const at=s=>p.locator(s),btn=(name,base=p)=>base.getByRole('button',{name,exact:true});
+const marker=()=>p.evaluate(async()=> (await caches.match(new URL('./offline-version',location.href))).json());
+const src=()=>at('script[type=module]').getAttribute('src');
+const hash=data=>createHash('sha256').update(JSON.stringify(data)).digest('hex');
+const errors=[];p.on('pageerror',e=>errors.push(e.name));
+p.setDefaultTimeout(60000);
+const intact=async()=>{
+ await btn('Remove flag').waitFor();assert.equal(await at('.answer-grid [aria-pressed=true]').count(),1);
+ assert.equal(await p.evaluate(()=>sessionStorage.getItem('jlpt-pending-exam-edits-v1')),null);
+};
+try{
+ await ctx.setOffline(true);await p.goto(root+'#review/exam');await intact();
+ assert.equal(await src(),single.entry);assert.equal((await marker()).hash,prior.hash);
+ await ctx.setOffline(false);await p.reload();
+ if(await src()===single.entry)await p.reload();
+ await intact();
+ if(await at('.update-notice').count()){
+  await Promise.all([p.waitForEvent('framenavigated'),btn('Refresh app').click()]);await intact();
+ }
+ const entry=await src();assert.notEqual(entry,single.entry);
+ await p.waitForFunction(async entry=>{
+  const shells=(await caches.keys()).filter(k=>k.includes(':shell:'));
+  const html=shells.length===1&&await caches.match(new URL('./index.html',location.href),{cacheName:shells[0]});
+  return html&&(await html.text()).includes(entry)
+ },entry);
+ assert.equal((await marker()).hash,prior.hash);
+ await at('.offline-panel summary').click();
+ const main=at('[data-pack='+(mode==='partial'?'N5':'full')+']');
+ await btn('Verify',main).click();
+ await main.locator('[data-inspection]').filter({hasText:'Files verified'}).waitFor({timeout:160000});
+ const next=mode==='partial'?'N4':'N5';
+ if(prior.partial)assert.equal(await at('[data-partial]').getAttribute('data-partial'),prior.partial.key);
+ await at('.offline-choice select').selectOption(next);
+ await btn(prior.partial?'Resume download':'Download dictionary').click();
+ await at('.offline-current strong').filter({hasText:next}).waitFor({timeout:160000});
+ const newPack=await marker();
+ if(prior.partial)assert.ok(newPack.reused>=prior.partial.files);
+ assert.equal(newPack.packs.length,2);assert.equal(newPack.packs[0].hash,prior.hash);
+ await ctx.setOffline(true);
+ await Promise.all([p.waitForEvent('framenavigated'),btn('Open offline',main).click()]);
+ await intact();assert.equal((await marker()).hash,prior.hash);
+ await at('.offline-panel summary').click();
+ const extra=at('[data-pack='+next+']');
+ await btn('Remove offline data',extra).click();await btn('Confirm removal',extra).click();
+ await extra.waitFor({state:'detached'});assert.equal((await marker()).packs.length,1);
+ await p.reload();await intact();assert.equal(await src(),entry);
+ await btn('Submit set').click();await btn('Confirm submission').click();await at('[data-exam-result]').waitFor();
+ assert.equal(await at('[data-count=correct]').innerText(),'1');assert.equal(await at('[data-count=unanswered]').innerText(),'9');
+ await p.reload();await at('.exam-history button').first().waitFor();assert.equal(await at('.exam-history button').count(),1);
+ await btn('Due cards').click();
+ const [d]=await Promise.all([p.waitForEvent('download'),at('[data-export-all]').click()]);
+ const data=JSON.parse(readFileSync(await d.path())).data;
+ assert.equal(hash(data.review.cards),single.review);assert.equal(hash(data.lessons),single.lessons);assert.equal(data.settings.goal,single.goal);
+ assert.deepEqual(errors,[]);
+ const result={root,version:'2.7.0',entry,mode,previous:single.entry,previousHash:prior.hash,
+  fullRecheck:true,previousFiles:prior.partial?.files,reused:newPack.reused,
+  originalRetained:true,selectiveRemoval:true,identicalProgress:true,examFlagAndAnswer:true,historyCount:1,errors};
+ writeFileSync(prefix+'-after.json',JSON.stringify(result,null,2)+'\n');console.log(result)
+}catch(e){console.error((await at('body').innerText()).slice(0,680));throw e}finally{await ctx.close()}

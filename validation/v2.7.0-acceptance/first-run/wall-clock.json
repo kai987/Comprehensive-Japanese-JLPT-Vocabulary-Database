@@ -1,0 +1,14 @@
+{
+  "script": "./assets/index--Fo6lgz7.js",
+  "browser": "156.0.8078.4",
+  "realElapsedMs": 602209,
+  "afterReload": "Time left 9:30",
+  "frozenAtDeadline": true,
+  "networkDisconnectedDuringSuspension": true,
+  "timerCappedSeconds": 600,
+  "correct": 1,
+  "unanswered": 9,
+  "records": 1,
+  "clockOverrides": false,
+  "errors": []
+}

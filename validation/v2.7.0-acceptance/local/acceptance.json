@@ -1,0 +1,58 @@
+{
+  "release": "2.7.0",
+  "base": "97b3e7c684ed4cda45e7823aee56c410aa1d191b",
+  "tree": "d0ccd695abc69483e0131c0f08fdad0fdcbd2dde",
+  "shell": "./assets/index-CqiPF8Bv.js",
+  "assets": {
+    "index.html": "ea86a44f1ae94778d75f654867d7876b22731e4cc92e97159e8b32e89ca27093",
+    "favicon.ico": "83d35fc7b65c1c6d4dedf63272640d7a2f210c95794e61736a818629f91be050",
+    "favicon.svg": "0930c8d835e1861ca09cca0cc6c0d3b4c8f92b14456ffd2a6d6dd3a758558abb",
+    "opencc-notices.txt": "f6b5a1eb1b7fd4c4458dc4a7d6817f8e7e3acb9bedf0e0f07979434952ad085b",
+    "assets/Examination-CRuvHUSn.js": "edbbc1e8688f63786bf0e3619a6f1b56ba930717030327a3340a3c171313e4ba",
+    "assets/Examination-CwFGsxqy.css": "d93595c6df269222452b80faf5a8a9d787ce0fe7072f12c454068b6ac5f04a47",
+    "assets/Learn-Bi7LcUgW.css": "5a7360a658e58b8eb7b7ebb8925d70579076193d2b78b490ba7e203271c915bc",
+    "assets/Learn-bU338NCO.js": "30664b8f9f5331a2e03164b39a36a299945e3dc9dce8767f252fe37fbe6fe7ab",
+    "assets/Study-BJXOk6mM.js": "7a51ad5c066c6ab7e83a846a8ccceff84d7f7ff9347690277ca2e263f4f8d71c",
+    "assets/catalog.worker-BKwBjJdw.js": "d62c887001880eb6899c5a5420d1aaf1658ffeb39fff59cbaadf5ff6e6a4e4af",
+    "assets/cn2t-or2N4dp6.js": "f21bd85c594c519f93351cc2796ce09519cfa826a6fb0e0ab9db8b92e21c2fd8",
+    "assets/index-CqiPF8Bv.js": "7ed6b8ee50574c07c0602925fa1469021c6a0f16e60fb90de80f95e0b81968e0",
+    "assets/index-TuTBUJzt.css": "186fce969f4478710a1d3040698347c1df335d208f6a87f7267e2dcf4231de18",
+    "assets/progress-courses--3set8_c.js": "d352e5109c7f13c98aa07c46c43fd7f668ca8fe2a89b94195214db987d6aa7d2",
+    "assets/review-Bjxi-l9Y.js": "ff81488e456d4063ef420ad63b3db8499df0041c403aeae8ff3d83797228627c",
+    "assets/study-CFZVMl6i.js": "16ae93650d543c9ef674d5411232fec7823dbde41532c99c8b4ec9ba7889efdd",
+    "assets/study-z6KgGB_v.css": "345141f40a81980062754d30b3b1a15b689f9c480450363126f23a32bb6d6e63",
+    "assets/t2cn-BMbku1E4.js": "00344bd284fa5a2267c5d840849c9a61847d5a90f9b5652d93f380a6a28a3a44",
+    "assets/t2cn-CgUxUGm1.js": "5b1501d2f7826a570dbb9f4ed503fbdd917952705d0e56bfa393abdb6f5df213",
+    "offline.js": "8f17a29dac2209a34bbc3bfab316ee897a7db375416d8e0d355331db5ec37377"
+  },
+  "node": {
+    "passed": 236,
+    "failed": 0,
+    "skipped": 0,
+    "version": "v24.18.0"
+  },
+  "python": {
+    "passed": 570,
+    "failed": 0,
+    "skipped": 0,
+    "version": "3.13.16"
+  },
+  "checks": [
+    "tsc --noEmit --noUnusedLocals --noUnusedParameters",
+    "npm test",
+    "npm run build twice, shell hashes matched",
+    "python -m unittest discover -s tests -v",
+    "ruff check --select F821,F822,F823 scripts ci tests",
+    "git diff --cached --check"
+  ],
+  "fixtureType": "Synthetic disposable Playwright profiles with no user records. No physical devices, audible speech, or microphone access.",
+  "baselineSHA256": {
+    "adaptive-evidence": "4cdfc2a38c6a3020e5c36fb8ea5cfe7e50bd10859db7fc94d5e83381feb9013a",
+    "progress-courses": "471da9d595d51b075004d8c9b96d8aa476a273d19c7f0229def792ba1a8fcde4",
+    "reading-variants": "39c2982eeec0836f3e753bd01c232b34cf1e8d34d07508380634f590e86b8912",
+    "exam-bank": "0a67ef384ccb36a1f22d0930c156dd6c2c0c584644966390b76af45856902187",
+    "dictation": "b1df5d7aca1fa7cb7b4f5f1fba7bb12f1fb5535e4085ddfc07157b0019de5996"
+  },
+  "recovery": "Worker read of staged inventory, manifest and draft before pointer commit. A page-only read had left the final pack unreadable on navigation in temporary WebKit contexts.",
+  "oldAcceptance": "9aa1e7a9fd9c758b3c4bcdd8f080ce487f1020cb"
+}

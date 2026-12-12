@@ -1,0 +1,110 @@
+{
+  "root": "https://kai987.github.io/Comprehensive-Japanese-JLPT-Vocabulary-Database/",
+  "lessons": [
+    {
+      "level": "N5",
+      "lesson": 2,
+      "index": 1,
+      "form": "朝",
+      "answer": "あさ",
+      "options": [
+        "あし",
+        "あさ",
+        "あたま",
+        "あそぶ"
+      ]
+    },
+    {
+      "level": "N5",
+      "lesson": 6,
+      "index": 4,
+      "form": "一",
+      "answer": "いち",
+      "options": [
+        "いす",
+        "いつか",
+        "いつつ",
+        "いち"
+      ]
+    },
+    {
+      "level": "N4",
+      "lesson": 21,
+      "index": 7,
+      "form": "子",
+      "answer": "こ",
+      "options": [
+        "げんいん",
+        "こうがい",
+        "こ",
+        "こうぎ"
+      ]
+    },
+    {
+      "level": "N1",
+      "lesson": 33,
+      "index": 1,
+      "form": "乙",
+      "answer": "おつ",
+      "options": [
+        "おとめ",
+        "おとも",
+        "おつ",
+        "おどす"
+      ]
+    }
+  ],
+  "practice": [
+    {
+      "form": "体",
+      "options": [
+        "みっか",
+        "おっこ",
+        "めがね",
+        "からだ"
+      ],
+      "answer": "からだ"
+    },
+    {
+      "form": "地下鉄",
+      "options": [
+        "やさしい",
+        "ちかてつ",
+        "ちゃいろ",
+        "もいちど"
+      ],
+      "answer": "ちかてつ"
+    },
+    {
+      "form": "耳",
+      "options": [
+        "よく",
+        "つぎ",
+        "みず",
+        "みみ"
+      ],
+      "answer": "みみ"
+    },
+    {
+      "form": "作る",
+      "options": [
+        "おなじ",
+        "もっと",
+        "おりる",
+        "つくる"
+      ],
+      "answer": "つくる"
+    },
+    {
+      "form": "野菜",
+      "options": [
+        "かける",
+        "やさい",
+        "おふろ",
+        "つくる"
+      ],
+      "answer": "やさい"
+    }
+  ],
+  "errors": []
+}

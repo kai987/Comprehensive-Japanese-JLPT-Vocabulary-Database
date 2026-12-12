@@ -1,0 +1,147 @@
+import {createHash} from 'node:crypto';
+import {readFileSync,writeFileSync,renameSync,symlinkSync} from 'node:fs';
+import assert from 'node:assert/strict';
+const {W,PLAYWRIGHT_MODULE,ROOT,LIVE}=process.env;
+const {chromium}=await import(PLAYWRIGHT_MODULE);
+const [mode,kind]=process.argv.slice(2);
+const root=kind==='public'?LIVE:kind==='earlier'?'http://127.0.0.1:18826/':'http://127.0.0.1:18706/';
+const name=W+'/'+kind;
+const ctx=await chromium.launchPersistentContext(name+'-synthetic',{headless:true});
+const page=ctx.pages()[0]??await ctx.newPage();
+const at=s=>page.locator(s),button=name=>page.getByRole('button',{name,exact:true});
+const fixture=JSON.parse(readFileSync(ROOT+'/web/tests/fixtures/progress-v201.json'));
+const hash=data=>createHash('sha256').update(JSON.stringify(data)).digest('hex');
+const marker=()=>page.evaluate(async()=> (await (await caches.match(new URL('./offline-version',location.href).href)).json()).hash);
+page.setDefaultTimeout(50000);
+const download=async btn=>{
+ await btn.waitFor();const [d]=await Promise.all([page.waitForEvent('download'),btn.click()]);
+ return JSON.parse(readFileSync(await d.path()));
+};
+const src=()=>at('script[type=module]').getAttribute('src');
+const input=async value=>{
+ await at('.backup input').setInputFiles({name:'synthetic.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(value))});
+ if(kind!=='earlier')await at('[data-confirm]').click();
+ await at('[role=status]').filter({hasText:'Backup merged'}).waitFor();
+};
+try{
+ if(mode==='seed'){
+  await page.goto(root+'#review');await at('.metrics').waitFor();
+  await at('.ui-switch select').selectOption('en');
+  assert.equal(await at('[data-export-all]').count(),kind==='earlier'?0:1);
+  await input(fixture.review);
+  await button('Edit goal').click();await at('.daily-goal input').fill('16');await button('Save goal').click();
+  const review=await download(button('Export backup'));
+  assert.deepEqual(review,fixture.review);
+  await page.goto(root+'#learn/N5');await at('.lesson-backup summary').click();
+  await at('.lesson-backup input').setInputFiles({name:'lessons.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(fixture.lessons))});
+  if(kind!=='earlier')await at('[data-confirm]').click();
+  await at('[data-lesson="2"]').filter({hasText:'9/10'}).waitFor();
+  const lessons=await download(button('Export lessons'));
+  assert.equal(lessons.lessons[0].best,9);
+  await at('.offline-panel summary').click();await at('.offline-choice select').selectOption('N5');
+  await button('Download dictionary').click();
+  await at('.offline-current strong').filter({hasText:'N5'}).waitFor();
+  await at('.offline-actions .secondary').waitFor();
+  await ctx.setOffline(true);await page.reload();
+  await at('[data-lesson="2"]').filter({hasText:'9/10'}).waitFor();
+  const state={root,version:kind==='earlier'?'2.0.1':'2.6.0',entry:await src(),review:hash(review.cards),lessons:hash(lessons.lessons),goal:'16',download:await marker()};
+  writeFileSync(name+'-before.json',JSON.stringify(state,null,2)+'\n');console.log(state);
+ }else{
+  const prior=JSON.parse(readFileSync(name+'-before.json'));
+  await ctx.setOffline(true);await page.goto(root+'#learn/N5');
+  assert.equal(await src(),prior.entry);
+  await at('[data-lesson="2"]').filter({hasText:'9/10'}).waitFor();
+  assert.equal(await marker(),prior.download);
+  await ctx.setOffline(false);
+  await page.reload();
+  if(await src()===prior.entry)await page.reload();
+  if(kind==='previous'&&mode==='interrupted'){
+   const alert=at('.update-notice');
+   await alert.waitFor();
+   await at('[data-lesson="2"]').filter({hasText:'9/10'}).waitFor();
+   await ctx.setOffline(true);
+   await alert.filter({hasText:'Reconnect and refresh'}).waitFor();
+   assert.ok(await alert.locator('button').isDisabled());
+   await page.reload();
+   await at('[data-lesson="2"]').filter({hasText:'9/10'}).waitFor();
+   assert.equal(await src(),prior.entry);
+   assert.equal(await marker(),prior.download);
+   await at('.lesson-backup summary').click();
+   const saved=(await download(at('[data-export-all]'))).data;
+   assert.equal(hash(saved.review.cards),prior.review);assert.equal(hash(saved.lessons),prior.lessons);
+   assert.equal(saved.settings.goal,prior.goal);
+   await ctx.setOffline(false);await page.reload();await alert.waitFor();
+   renameSync(W+'/from-260',W+'/interrupted-link');
+   symlinkSync(W+'/site',W+'/from-260');
+   await Promise.all([page.waitForEvent('framenavigated'),alert.getByRole('button',{name:'Refresh app'}).click()]);
+   await page.waitForLoadState('load');
+   writeFileSync(W+'/interrupted-upgrade.json',JSON.stringify({original:prior.entry,previousCacheReopened:true,backupAndGoalUnchanged:true,marker:prior.download,refreshDisabledOffline:true},null,2)+'\n');
+  }
+  if(kind==='earlier'&&mode==='blocked'){
+   const alert=at('.update-notice');
+   await alert.waitFor();
+   const versions=await page.evaluate(async()=>Object.fromEntries((await indexedDB.databases()).map(d=>[d.name,d.version])));
+   assert.equal(versions['comprehensive-japanese-jlpt-study-v1'],1);
+   assert.equal(versions['jlpt-learning-path-v1'],1);
+   assert.equal(await marker(),prior.download);
+   await ctx.setOffline(true);
+   await alert.filter({hasText:'Reconnect and refresh'}).waitFor();
+   assert.ok(await alert.locator('button').isDisabled());
+   await alert.screenshot({path:W+'/reconnect.png'});
+   const prompt=await alert.innerText();
+   renameSync(W+'/from-201',W+'/delayed-link');
+   symlinkSync(W+'/site',W+'/from-201');
+   await ctx.setOffline(false);
+   await Promise.all([page.waitForEvent('framenavigated'),alert.getByRole('button',{name:'Refresh app'}).click()]);
+   await page.waitForLoadState('load');
+   writeFileSync(W+'/blocked-upgrade.json',JSON.stringify({versions,prompt,integrity:prior.download},null,2)+'\n');
+  }
+  await at('[data-daily-plan]').waitFor();
+  if(await at('.update-notice').count()){
+   await Promise.all([page.waitForEvent('framenavigated'),at('.update-notice button').click()]);await page.waitForLoadState('load');await at('[data-daily-plan]').waitFor();
+  }
+  const entry=await src();
+  assert.notEqual(entry,prior.entry);
+  await page.waitForFunction(async key=>{
+   const shells=(await caches.keys()).filter(k=>k.includes(':shell:'));
+   const reg=await navigator.serviceWorker.ready;
+   const response=shells.length===1&&await caches.match(new URL('./index.html',location.href),{cacheName:shells[0]});
+   return !reg.installing&&!reg.waiting&&reg.active?.state==='activated'&&response&&(await response.text()).includes(key)
+  },entry);
+  await at('.lesson-backup summary').click();
+  const data=(await download(at('[data-export-all]'))).data;
+  assert.equal(hash(data.review.cards),prior.review);assert.equal(hash(data.lessons),prior.lessons);
+  assert.equal(data.settings.goal,prior.goal);
+  await page.waitForLoadState('networkidle');await ctx.setOffline(true);await page.reload();
+  await at('[data-daily-plan]').waitFor();assert.equal(await src(),entry);
+  await at('[data-lesson="2"]').filter({hasText:'9/10'}).waitFor();
+  await at('.lesson-backup summary').click();
+  assert.deepEqual((await download(at('[data-export-all]'))).data,data);
+  assert.equal(await marker(),prior.download);
+  await page.goto(root);await at('[data-context-toggle]').click();
+  await at('#sentence-text').fill('眼鏡をかけた。');await at('.context-chunks button').filter({hasText:/^かけた$/}).click();
+  await at('[data-context-status=likely]').waitFor();
+  assert.equal(await at('.sense-evidence').first().getAttribute('data-meaning'),'3');
+  assert.equal(await marker(),prior.download);
+  await at('#sentence-text').fill('バス');
+  await at('[data-selected-lookup]').click();
+  const sup=at('[data-definition="jmdict_ja_supplement:1098390:1"]');
+  await sup.waitFor();
+  assert.equal(await sup.getAttribute('data-review'),'unreviewed');
+  assert.match(await sup.innerText(),/no human review/);
+  await page.goto(root+'#review/exam');await at('.exam-config').waitFor();
+  assert.equal(await at('.exam-config select').first().inputValue(),'N5');
+  await button('Start set').click();await button('Flag question').click();
+  await at('.exam-question .answer-grid button').first().click();
+  await page.reload();await button('Remove flag').waitFor();
+  await button('Submit set').click();await button('Confirm submission').click();
+  await at('[data-exam-result]').waitFor();
+  assert.equal(await at('[data-count=correct]').innerText(),'1');
+  assert.equal(await at('[data-count=unanswered]').innerText(),'9');
+  await button('Due cards').click();
+  assert.deepEqual((await download(at('[data-export-all]'))).data,data);
+  const info={...prior,entry,examAfterUpgrade:true,examBackupEqual:true,offlineSupplement:true,offlineContext:true,version:'2.7.0',offlineBefore:true,offlineAfter:true,identicalProgress:true};
+  writeFileSync(name+'-after.json',JSON.stringify(info,null,2)+'\n');console.log(info)
+ }
+} catch(e){console.log(page.url(),(await at('body').innerText()).slice(0,950));throw e}
+finally{await ctx.close()}

@@ -1,0 +1,13 @@
+{
+  "root": "http://127.0.0.1:18706/",
+  "mode": "partial",
+  "hash": "92f86e3e026faea8dca4a62b7e44181f15b9720fd90282525fc1b1b422cc22d7",
+  "bytes": 3453960,
+  "partial": {
+    "files": 4,
+    "key": "6b5d5655b7d9f6f0145cb7aaf6133ece75b6277fc3f5deaad8a8b45ebb1834eb:gz"
+  },
+  "version": "2.6.0",
+  "syntheticOnly": true,
+  "openExam": true
+}

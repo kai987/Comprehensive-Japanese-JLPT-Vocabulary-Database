@@ -1,0 +1,9 @@
+{
+  "id": 16642357626,
+  "name": "ci-browser-diagnostics-49034119174-1",
+  "digest": "sha256:0fde72142904800db874f3e9b0d263c0face57a3e3b7c75f726b392ba3f97229",
+  "size_in_bytes": 17299510,
+  "run": 49034119174,
+  "head": "d6e17eef6ab3cad1550561cd9009e09e209968d1",
+  "runUrl": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/49034119174"
+}

@@ -1,0 +1,94 @@
+import {readFileSync,writeFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+import assert from 'node:assert/strict';
+const {W,LIVE,PLAYWRIGHT_MODULE}=process.env;
+const {chromium}=await import(PLAYWRIGHT_MODULE);
+const kind=process.argv[2],web=kind==='public',root=web?LIVE:'http://127.0.0.1:18706/';
+const prior=JSON.parse(readFileSync(W+'/'+kind+'-before.json'));
+const levels=JSON.parse(readFileSync(W+'/candidate-levels.json')),n4=levels.find(n=>n.level==='N4');
+assert.notEqual(prior.download,n4.inventory);
+const ctx=await chromium.launchPersistentContext(W+'/'+kind+'-recovery',{headless:true});
+const page=ctx.pages()[0]??await ctx.newPage(),at=s=>page.locator(s);
+const button=name=>page.getByRole('button',{name,exact:true});
+const marker=()=>page.evaluate(async()=> (await (await caches.match(new URL('./offline-version',location.href).href)).json()));
+const hash=data=>createHash('sha256').update(JSON.stringify(data)).digest('hex');
+page.setDefaultTimeout(55000);
+let phase='startup';
+async function saved(){
+ if(phase==='reopen'){
+  await page.goto(root+'#review');await page.reload();
+  await at('.metrics').waitFor();
+ }else{
+ await page.goto(root+'#learn/N5');await page.reload();
+ await at('[data-daily-plan]').waitFor();
+ await at('[data-lesson="2"]').filter({hasText:'9/10'}).waitFor();
+ assert.equal(await at('.path-header button:enabled').count(),1);
+ await at('.lesson-backup summary').click();
+ }
+ const [d]=await Promise.all([page.waitForEvent('download'),at('[data-export-all]').click()]);
+ const data=JSON.parse(readFileSync(await d.path())).data;
+ assert.equal(hash(data.review.cards),prior.review);assert.equal(hash(data.lessons),prior.lessons);
+ assert.equal(data.settings.goal,prior.goal);
+ return hash(data)
+}
+async function online(){
+ await ctx.setOffline(false);await page.goto(root);await page.reload();
+ await at('[data-context-toggle]').waitFor();
+ await at('.offline-panel summary').click();
+ await at('.offline-current strong').filter({hasText:'N5'}).waitFor();
+ await at('.offline-choice select').selectOption('N4');
+}
+try{
+ await ctx.setOffline(true);const initial=await saved();
+ assert.equal((await marker()).hash,prior.download);
+ await online();
+ phase='interrupt';
+ // Use the built UI and cancel once a partial generation exists.
+ await button('Download dictionary').click();
+ const progress=await page.evaluate(async token=>{
+  const end=Date.now()+35000;
+  while(Date.now()<end){
+   const name=(await caches.keys()).find(k=>k.endsWith(':catalog:'+token+':gz'));
+   const ready=name?(await (await caches.open(name)).keys()).length:0;
+   const cancel=document.querySelector('.offline-actions button');
+   if(ready>0&&cancel?.innerText==='Cancel'){
+    cancel.click();return ready;
+   }
+   await new Promise(resolve=>setTimeout(resolve,4));
+  }
+  throw Error('No partial replacement was observed');
+ },n4.inventory);
+ console.log('Interrupted after',progress);
+ await at('.offline-body [role=status]').filter({hasText:'Download paused'}).waitFor();
+ console.log('Partial retained',await page.evaluate(()=>caches.keys()));
+ await button('Resume download').waitFor();
+ assert.equal((await marker()).hash,prior.download);
+ phase='interrupted offline reopen';
+ await ctx.setOffline(true);assert.equal(await saved(),initial);
+ assert.equal((await marker()).hash,prior.download);
+ phase='resume';
+ await online();await button('Resume download').click();
+ await page.waitForFunction(async token=>(await (await caches.match(new URL('./offline-version',location.href).href)).json()).hash===token,n4.inventory);
+ await at('.offline-actions .secondary').waitFor();
+ const changed=await marker();assert.equal(changed.hash,n4.inventory);
+ assert.deepEqual(changed.packs.map(p=>p.level),['N5','N4']);assert.ok(changed.reused>=progress);
+ phase='reopen';
+ await ctx.setOffline(true);assert.equal(await saved(),initial);
+ await button('Practice').click();
+ await at('.practice-modes button').filter({hasText:'Dictation and shadowing'}).click();
+ assert.equal(await at('.practice-setup select').inputValue(),'N4');
+ await button('Start practice').click();await button('Reveal transcript and repeat').click();
+ await at('[data-transcript]').filter({hasText:'思う'}).waitFor();
+ await button('Exam practice').click();
+ await at('.exam-history button').filter({hasText:'N5-A-v1'}).click();
+ await at('[data-exam-missing]').waitFor();
+ assert.equal(await at('[data-count=correct]').innerText(),'1');
+ assert.equal(await at('[data-item-id]').count(),0);
+ await button('Back to sets').click();
+ assert.equal(await at('.exam-config select').first().inputValue(),'N4');
+ await button('Start set').click();await at('.exam-question').waitFor();
+ const info={root,examHistoryAcrossPacks:true,foreignExplanationsHidden:true,offlineN4Exam:true,interruptedAfterFiles:progress,prior:prior.download,partialKeptPreviousActive:true,priorReopenedOffline:true,resumeCompleted:true,
+   current:changed.hash,fullProgressHash:initial,backupIdentical:true,offlineN4Dictation:true,filesReused:changed.reused};
+ writeFileSync(W+'/'+kind+'-recovery.json',JSON.stringify(info,null,2)+'\n');console.log(info);
+}catch(e){console.log('Failed at',phase,(await at('.offline-body').innerText().catch(()=>'' )).slice(-430));throw e}
+finally{await ctx.close()}

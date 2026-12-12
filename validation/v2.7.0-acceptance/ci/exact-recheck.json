@@ -1,0 +1,15 @@
+{
+  "head": "d6e17eef6ab3cad1550561cd9009e09e209968d1",
+  "matchedAll": true,
+  "files": {
+    "candidate": {
+      "count": 4016,
+      "inventorySha256": "131773e243be3a874a0c42fd38be3c895772fa94d3634d2ebf7ae9281ea4250e"
+    },
+    "candidate-packs": {
+      "count": 331,
+      "inventorySha256": "16b063a509b176feabb2da6d63cae7856c49f069ec645051f0f6b0c4310aa22b"
+    }
+  },
+  "digest": "SHA-256 of sorted compact JSON map, relative path to file SHA-256"
+}

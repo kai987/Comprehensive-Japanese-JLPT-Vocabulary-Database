@@ -1,0 +1,60 @@
+{
+  "scope": "Built Chromium UI with real SHA-verified full-catalog accents; one explicit HTTP failure interception.",
+  "catalog": {
+    "version": "869eb6e668e38e1ab4ab",
+    "snapshot": "18bcfffb78a3d3d00b2d54280aa9569bceb712dd251e4cf1b0214f03c392df66",
+    "entries": 219427,
+    "pitchAccentEntryCount": 7152,
+    "pitchAccentPatternCount": 10924,
+    "pitchAccentTargetCount": 7777
+  },
+  "examples": [
+    {
+      "level": "N1",
+      "id": 1000520
+    },
+    {
+      "level": "N2",
+      "id": 1005970
+    },
+    {
+      "level": "N3",
+      "id": 1001560
+    },
+    {
+      "level": "N4",
+      "id": 1004310
+    },
+    {
+      "level": "N5",
+      "id": 1012480
+    }
+  ],
+  "pairSwitch": {
+    "id": 1000225,
+    "missing": {
+      "form": "偸閑",
+      "reading": "あからさま"
+    }
+  },
+  "missingId": 1001010,
+  "browser": "156.0.8078.4",
+  "pageErrors": [],
+  "checks": [
+    "N1 real multiple accents",
+    "N2 real multiple accents",
+    "N3 real multiple accents",
+    "N4 real multiple accents",
+    "N5 real multiple accents",
+    "source order and exact pair selection",
+    "English mode preserves pronunciation data",
+    "visible source and BSD attribution",
+    "missing pair is not replaced by another reading",
+    "pair switching makes no new requests",
+    "390px responsive overflow check",
+    "missing entry preserves senses",
+    "accent failure preserves senses",
+    "no framework error overlay",
+    "no page runtime errors"
+  ]
+}

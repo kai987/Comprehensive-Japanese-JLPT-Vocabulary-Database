@@ -1,0 +1,37 @@
+[
+  {
+    "level": "N5",
+    "entries": 692,
+    "blocks": 41,
+    "inventory": "92f86e3e026faea8dca4a62b7e44181f15b9720fd90282525fc1b1b422cc22d7",
+    "bytes": 3455137
+  },
+  {
+    "level": "N4",
+    "entries": 646,
+    "blocks": 40,
+    "inventory": "6b5d5655b7d9f6f0145cb7aaf6133ece75b6277fc3f5deaad8a8b45ebb1834eb",
+    "bytes": 3196777
+  },
+  {
+    "level": "N3",
+    "entries": 1648,
+    "blocks": 80,
+    "inventory": "0d1ce0a5cd6333507ba7634c534a8b9761f4d2adef0c5ff4302b9c6b4dda2f21",
+    "bytes": 7336521
+  },
+  {
+    "level": "N2",
+    "entries": 1737,
+    "blocks": 60,
+    "inventory": "378b16d0049e04c18a43d6efef227d517e58fe6b2b8dbb7270d4669f3b05b705",
+    "bytes": 5727693
+  },
+  {
+    "level": "N1",
+    "entries": 3054,
+    "blocks": 100,
+    "inventory": "bc87af71bf366b601804370605faf5ec192634eeb11542cff31f7e3c2695e39f",
+    "bytes": 9855011
+  }
+]

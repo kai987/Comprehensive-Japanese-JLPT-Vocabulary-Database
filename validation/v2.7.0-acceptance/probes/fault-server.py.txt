@@ -1,0 +1,20 @@
+from pathlib import Path
+import http.server,functools,os,time,urllib.parse
+w=Path(os.environ['W'])
+class Faults(http.server.SimpleHTTPRequestHandler):
+ def do_GET(self):
+  mode=(w/'fault-mode').read_text().strip()
+  path=urllib.parse.urlparse(self.path).path
+  if mode=='timeout' and (path=='/' or path.startswith('/data/')):time.sleep(4)
+  if mode=='unavailable' or (mode=='split' and path=='/data/catalog-integrity.json'):
+   self.send_error(503);return
+  if mode=='asset' and path=='/offline.js':
+   raw=(w/'site/offline.js').read_bytes()
+   rev=raw.split(b'"')[1]
+   raw=raw.replace(rev,b'1234567890abcdef1234',1)
+   self.send_response(200);self.send_header('Content-Type','application/javascript');self.end_headers();self.wfile.write(raw);return
+  if mode=='asset' and path.startswith('/assets/') and path.endswith('.css'):
+   self.send_response(200);self.send_header('Content-Type','text/css');self.end_headers();self.wfile.write(b'/* old CDN body */');return
+  return super().do_GET()
+(w/'fault-mode').write_text('ok')
+http.server.ThreadingHTTPServer(('127.0.0.1',18707),functools.partial(Faults,directory=str(w/'site'))).serve_forever()
