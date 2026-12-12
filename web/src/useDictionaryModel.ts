@@ -14,7 +14,7 @@ import {createLatestRequest} from './request-queue.ts';
 import {createDictionaryNavigation} from './dictionary-route.ts';
 import type {DictionaryRoute,LearnRoute,ReviewRoute} from './dictionary-route.ts';
 type NavigationAction='push'|'replace'|'none';
-type StudyView=ComponentType<{meta:Manifest;destination?:ReviewRoute}>;
+type StudyView=ComponentType<{meta:Manifest;destination?:ReviewRoute;navigate:(route:ReviewRoute)=>void}>;
 let studyModule:Promise<StudyView>|undefined;
 function loadStudy(){
  if(!studyModule)studyModule=import('./Study.tsx').then(m=>m.StudyPanel).catch(e=>{studyModule=undefined;throw e});
