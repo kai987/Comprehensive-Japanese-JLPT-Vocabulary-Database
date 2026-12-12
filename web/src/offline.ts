@@ -33,8 +33,13 @@ export async function saveOffline(m:Manifest,signal:AbortSignal,progress:(n:numb
  const hash=m.integrityHash!;
  return navigator.locks.request(settings,{ifAvailable:true},async lock=>{
   if(!lock)throw Error('busy');
-  const registration=await navigator.serviceWorker.register(new URL('offline.js',scope),{scope});
-  const worker=registration.installing??registration.waiting;
+  // Re-registering an unchanged URL can immediately return the previous
+  // active worker. Pin the URL to the public inventory so a catalog upgrade
+  // also installs the new search UI before we switch the offline pointer.
+  const script=new URL('offline.js',scope);
+  script.searchParams.set('catalog',hash);
+  const registration=await navigator.serviceWorker.register(script,{scope,updateViaCache:'none'});
+  const worker=registration.installing??registration.waiting??registration.active;
   if(worker)await new Promise<void>((resolve,reject)=>{
    const check=()=>{
     if(signal.aborted||worker.state==='redundant'||worker.state==='activated'){
@@ -47,7 +52,7 @@ export async function saveOffline(m:Manifest,signal:AbortSignal,progress:(n:numb
    worker.addEventListener('statechange',check);check();
   });
   signal.throwIfAborted();
-  if(!registration.active)throw Error('installation');
+  if(registration.active?.scriptURL!==script.href)throw Error('installation');
   const key=catalog+hash,resume=await caches.has(key),cache=await caches.open(key);
   const headers={'Content-Type':'application/json'};
   let cursor=0,done=0;

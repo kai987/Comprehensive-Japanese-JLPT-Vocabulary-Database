@@ -4,7 +4,7 @@
 
 日本語 | [English](docs/README.en.md) | [简体中文](docs/README.zh-CN.md)
 
-[![Version](https://img.shields.io/badge/dev-V1.14.0-blue)](web/package.json)
+[![Version](https://img.shields.io/badge/release-V1.15.0-blue)](web/package.json)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-blue)](requirements.txt)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![CI](https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/workflows/ci.yml/badge.svg)](https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/workflows/ci.yml)
@@ -19,7 +19,7 @@ JLPT N1〜N5・一般日本語に対応した語彙データベースです。�
 
 | 機能 | 概要 |
 | --- | --- |
-| 語彙検索 | 表記・読み・IDによる検索、五十音順・JLPTレベル・品詞による分類 |
+| 語彙検索 | 表記・読み・IDおよび[中国語の語義](docs/chinese-search.md)による検索、五十音順・JLPTレベル・品詞による分類 |
 | 多言語の語義 | 日本語を優先表示し、中国語・英語に切り替え可能。語義ごとに出典と対応関係を管理 |
 | 例文・学習解説 | 語義に対応する例文、日中対訳、用法・類似表現・コロケーション |
 | アクセント | UniDic 2025.12 の辞書形アクセント、型番号、拍ごとの高低表示、表記・読みとの対応 |
@@ -29,7 +29,7 @@ JLPT N1〜N5・一般日本語に対応した語彙データベースです。�
 
 ## データの公開状況
 
-開発版 **[V1.14.0](docs/v1.14.0.md)** では、日本語・中国語・英語の表示切り替え、辞書形と表記の候補、オフライン辞書を利用できます。公開版は [V1.13.0](docs/v1.13.0.md) です。以下は2026年12月10日の語彙データ公開記録に基づく数値です（データスナップショットの更新により変動します）。
+公開版 **[V1.15.0](docs/v1.15.0.md)** では、中国語の意味から日本語の単語を検索できます。表示言語ごとの例文付き語義数と、編集者向けのオフライン点検ツールも追加しました。以下は2026年12月12日に確認した数値です。データの更新により変動します。
 
 | レベル | 対象語彙数 | 例文のある語義 / 読解可能な語義 | 語義カバー率 |
 | --- | ---: | ---: | ---: |

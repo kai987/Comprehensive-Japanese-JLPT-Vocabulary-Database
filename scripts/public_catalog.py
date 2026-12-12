@@ -97,6 +97,9 @@ def manifest(root,today=None,*,frozen=None):
         require(JAPANESE_FIELDS<=m.keys() and type(m['japaneseIndex']) is int and m['japaneseIndex']==1 and type(m['japaneseBucketCount']) is int and m['japaneseBucketCount']==256,'invalid Japanese bucket capability')
         require(all(natural(m[k]) for k in JAPANESE_COUNTS),'invalid Japanese counts')
         require(m['japaneseEntryCount']<=min(m['entries'],m['japaneseDefinitionCount']) and m['japaneseCandidateCount']+m['japaneseSupplementCount']<=m['japaneseDefinitionCount'] and m['japaneseReviewedCount']<=m['japaneseDefinitionCount'],'inconsistent Japanese counts')
+    try:from .chinese_search import validate_capability as validate_search
+    except ImportError:from chinese_search import validate_capability as validate_search
+    validate_search(m)
     validate_learning_capability(m)
     validate_pitch_capability(m)
     lookup_indexes.validate_capabilities(m)
@@ -128,6 +131,10 @@ def file_inventory(root,m,*,workers=1):
     japanese_files={f'{version}/{name}' for name in JAPANESE_FILES} if m.get('japaneseIndex')==1 else set()
     learning_files={f'{version}/{LEARNING_FILE}'} if m.get('japaneseLearning')==1 else set()
     pitch_files={f'{version}/{name}' for name in PITCH_FILES} if m.get('pitchAccent')==1 else set()
+    try:from .chinese_search import FILES as SEARCH_FILES,validate_capability as validate_search
+    except ImportError:from chinese_search import FILES as SEARCH_FILES,validate_capability as validate_search
+    search_files={f'{version}/{name}' for name in SEARCH_FILES} if validate_search(m) else set()
+    if search_files:dirs.update(version+'/'+name for name in ('zh-search','zh-search/terms','zh-search/entries'))
     if m.get('posMembershipIndex') == 1:
         dirs.add(version + '/pos-ids')
         pos_files.update(f'{version}/{name}' for name in lookup_indexes.POS_FILES)
@@ -145,7 +152,7 @@ def file_inventory(root,m,*,workers=1):
         require(p.is_file(),f'not a regular file: {rel}')
         if rel==INVENTORY:continue
         allowed=(rel=='manifest.json' or rel in kana_files or rel in pos_files or rel in reference_files or
-                 rel in chinese_bucket_files or rel in japanese_files or rel in learning_files or rel in pitch_files or
+                 rel in chinese_bucket_files or rel in japanese_files or rel in learning_files or rel in pitch_files or rel in search_files or
                  re.fullmatch(re.escape(version)+r'/levels/N[1-5]\.json',rel) is not None)
         if browse_required and rel.startswith(version+'/browse/'):
             allowed=browse_file(rel.removeprefix(version+'/browse/'),m['entries'])
@@ -165,7 +172,7 @@ def file_inventory(root,m,*,workers=1):
     else:
         files=dict(hash_chunk(paths))
     total=sum(info['bytes'] for info in files.values())
-    require('manifest.json' in files and (kana_files|pos_files|reference_files|browse_required|chinese_bucket_files|japanese_files|learning_files|pitch_files)<=files.keys(),'missing required catalog files')
+    require('manifest.json' in files and (kana_files|pos_files|reference_files|browse_required|chinese_bucket_files|japanese_files|learning_files|pitch_files|search_files)<=files.keys(),'missing required catalog files')
     require(any(k.startswith(version+'/entries/') for k in files),'missing entries')
     require(any(k.startswith(version+'/search/') for k in files),'missing search index')
     require(all(f'{version}/levels/N{i}.json' in files for i in range(1,6)),'missing level index')
@@ -256,6 +263,10 @@ def validate_rows(root,m,files,*,workers=1):
     if m.get('learningIndex') == 1:
         lookup_indexes.validate_learning_buckets(root/version, m)
     if m.get('pitchAccent')==1:validate_pitch_layer(root/version,m)
+    if m.get('chineseSearch')==1:
+        try:from .chinese_search_validate import verify as verify_search
+        except ImportError:from chinese_search_validate import verify as verify_search
+        verify_search(root,m,files)
 
 def producer_valid(producer):
     require(re.fullmatch(r'[0-9a-f]{64}',producer) is not None,'invalid producer fingerprint')

@@ -55,7 +55,13 @@ test('a failed update keeps the prior generation and retry publishes only comple
  };
  mock('caches',cacheStorage);
  mock('document',{baseURI:'https://example.invalid/dictionary/?q=私'});
- mock('navigator',{serviceWorker:{register:async()=>({active:true})},locks:{request:async(_k:string,_opts:unknown,run:Function)=>run(true)}});
+ const scripts:string[]=[];
+ let stale=false;
+ mock('navigator',{serviceWorker:{register:async(url:URL)=>{
+  scripts.push(url.href);
+  const scriptURL=stale?scripts[0]:url.href;
+  return {active:Object.assign(new EventTarget(),{state:'activated',scriptURL})};
+ }},locks:{request:async(_k:string,_opts:unknown,run:Function)=>run(true)}});
  const v1='1'.repeat(20),v2='2'.repeat(20);
  let data=snapshot(v1);
  mock('fetch',async(url:string)=>new Response(data[url.slice(base.length)]));
@@ -64,6 +70,13 @@ test('a failed update keeps the prior generation and retry publishes only comple
  await save();
  assert.equal((await offlineState()).active?.version,v1);
  data=snapshot(v2);
+ stale=true;
+ await assert.rejects(save(),/installation/);
+ assert.notEqual(scripts[0],scripts[1]);
+ assert.equal(new URL(scripts[1]).pathname,'/dictionary/offline.js');
+ assert.deepEqual([...new URL(scripts[1]).searchParams.keys()],['catalog']);
+ assert.equal((await offlineState()).active?.version,v1);
+ stale=false;
  data[v2+'/search/0.json']='[9]';
  await assert.rejects(save(),/校验/);
  assert.equal((await offlineState()).active?.version,v1);

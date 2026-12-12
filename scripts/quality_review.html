@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>JLPT · Vocabulary review</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#18332e;--teal:#126557;--paper:#f2f5f2;--line:#d6e2dc;--gray:#526963;--active:#e3f3eb}
+body{margin:0 auto;padding:32px 4vw;max-width:1280px;background:var(--paper);color:var(--ink);font:15px/1.55 system-ui,sans-serif;overflow-wrap:anywhere}
+header,nav,.row,.foot{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+header,.foot{justify-content:space-between}
+h1,h2,h3,p{margin:0} h1{font-size:clamp(24px,3vw,32px);letter-spacing:-.04em}
+h2{font:600 36px/1.4 "Hiragino Mincho ProN","Yu Mincho",serif}
+h3{font-size:17px;margin:20px 0 8px}
+small,.muted{color:var(--gray);font-size:13px}
+.eyebrow{font-size:11px;letter-spacing:.12em;color:var(--teal);font-weight:750;text-transform:uppercase}
+button,input,select,textarea{min-height:40px;border:1px solid #bdcfc7;border-radius:8px;color:inherit;background:white;font:inherit;padding:7px 11px;max-width:100%}
+input,select,textarea{width:100%;display:block;margin-top:4px;font-size:16px}
+textarea{resize:vertical} button,summary{cursor:pointer} button{font-weight:600}
+button:disabled{opacity:.5;cursor:default} button:hover:enabled{border-color:var(--teal);background:var(--active)}
+:focus-visible{outline:3px solid #c67811;outline-offset:2px}
+.primary,.primary:hover:enabled{background:var(--teal);color:white;border-color:var(--teal)}
+nav{margin:22px 0 16px} nav button{flex:1;display:flex;align-items:center;justify-content:space-between;gap:4px;padding:14px 18px;border-radius:12px;font-size:16px;text-align:left}
+nav strong{font:600 23px system-ui;font-variant-numeric:tabular-nums}
+nav [aria-pressed=true],nav [aria-pressed=true]:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+#status{margin:12px 0;font-size:14px} #status.error{color:#932e20;font-weight:bold}
+main{display:grid;grid-template-columns:minmax(310px,34%) minmax(0,1fr);gap:20px;align-items:start}
+aside,article{background:white;border:1px solid var(--line);border-radius:14px;min-width:0}
+aside{padding:16px;position:sticky;top:12px}article{padding:24px 28px}
+#list{overflow:auto;max-height:max(220px,calc(100vh - 290px));margin:12px -5px;padding:5px}
+#list button{display:block;width:100%;text-align:left;border-color:transparent;border-radius:6px;padding:10px 12px}
+#list button[aria-current=true]{background:var(--active);box-shadow:inset 3px 0 var(--teal)}
+#list b{font-size:18px;margin-right:10px}#list small{display:block;font-weight:400}
+header .row button{flex:auto;white-space:nowrap}
+.row>*{flex:1;min-width:0}label{display:block;font-size:14px;font-weight:550;margin:10px 0 0}
+label>*{font-weight:400} a{color:var(--teal)}
+p+p,details{margin-top:8px}#info p{white-space:pre-line}
+.issue{margin:16px 0;padding:16px;background:#fff5e1;color:#624512;border-radius:8px}
+.issue h3{margin:0 0 6px;font-size:15px}.issue a{display:inline-block;margin:8px 14px 0 0}
+form{border-top:1px solid var(--line);margin-top:20px}form .foot{margin-top:16px}
+footer{margin-top:20px;font-size:13px;color:var(--gray);white-space:pre-wrap}
+[hidden]{display:none!important}
+@media(max-width:780px){
+body{padding:16px}main{display:block}aside{position:static;margin-bottom:14px;padding:12px}
+article{padding:18px}#list{max-height:164px;margin:6px -5px}
+nav{gap:6px;margin:16px 0 10px}nav button{flex-direction:column-reverse;align-items:start;padding:10px 8px;font-size:13px;align-self:stretch}
+nav strong{font-size:20px}.row{gap:8px}h2{font-size:30px}
+}
+@media(max-width:450px){form .row{display:block}nav button{font-size:12px}}
+</style>
+<header>
+ <div><div class="eyebrow">JLPT · Editorial tools &nbsp; / &nbsp; V1.15.0</div><h1>Vocabulary review</h1></div>
+ <div class="row"><input type="file" id="file" accept=".json" hidden><button id="import">Import</button><button id="export" class="primary">Export JSON</button></div>
+</header>
+<nav aria-label="Review queues"></nav>
+<p id="status" role="status"></p>
+<main>
+ <aside aria-label="Find a review item">
+  <input type="search" id="query" aria-label="Search by spelling, reading or ID" placeholder="Spelling, reading or ID">
+  <div class="row">
+   <select id="level" aria-label="JLPT level"><option value="">All levels</option><option>N1</option><option>N2</option><option>N3</option><option>N4</option><option>N5</option></select>
+   <select id="state" aria-label="Decision status"><option value="">All items</option><option value="open">Pending</option><option value="saved">Recorded</option><option value="defer">Deferred</option></select>
+  </div>
+  <div id="list"></div>
+  <div class="foot"><button id="prev" aria-label="Previous page">←</button><small id="range"></small><button id="next" aria-label="Next page">→</button></div>
+ </aside>
+ <article>
+  <div id="info"></div>
+  <form id="review" autocomplete="off">
+   <h3>Record a decision</h3>
+   <p class="muted">Private editorial record only. Export before closing to keep your work.</p>
+   <div class="row">
+    <label>Reviewer<input id="reviewer" required maxlength="100" placeholder="Your name or ID"></label>
+    <label>Review date<input id="date" type="date" required></label>
+    <label>Decision<select id="action" required></select></label>
+   </div>
+   <div id="proposal" hidden>
+    <label>Permitted spelling and reading<select id="pair"></select></label>
+    <div class="row" id="example">
+     <label>Japanese sentence<input id="ja" lang="ja" maxlength="1000"></label>
+     <label>Chinese translation<input id="zh" lang="zh" maxlength="1000"></label>
+    </div>
+    <div class="row" id="pitch">
+     <label>Pronunciation in kana (omit ・)<input id="pronunciation" lang="ja" maxlength="80"></label>
+     <label>Accent numbers<input id="accents" placeholder="Comma-separated numbers"></label>
+    </div>
+   </div>
+   <label id="citation">Source or evidence<input id="source" maxlength="1000" placeholder="Citation, source ID or authorship"></label>
+   <label>Reason or suggested correction<textarea id="reason" rows="2" maxlength="2000" required></textarea></label>
+   <div class="foot"><button type="submit" class="primary">Record and continue</button><button type="reset">Reset form</button></div>
+   <p id="error" role="alert"></p>
+  </form>
+ </article>
+</main>
+<footer><div id="edition"></div><details><summary>Sources and licenses</summary><div id="credits"></div></details></footer>
+<script type="application/json" id="dataset">@@WORKSPACE@@</script>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const data = JSON.parse($('dataset').textContent);
+const byKey = new Map(data.items.map(i => [i.key, i]));
+const journal = new Map();
+const queues = {example:'Example gaps', pitch:'Pitch gaps', note:'Learning notes'};
+const actions = {propose:'Propose', defer:'Defer', accept:'Accept note', revise:'Request revision'};
+const envelope = {format:data.format, schema:1, inventorySha256:data.identity.inventorySha256};
+const pageSize = 25;
+let kind = 'example', current, matches, offset = 0, edited = false, unexported = false;
+const today = () => {
+  const now = new Date();
+  return new Date(now - now.getTimezoneOffset()*60000).toISOString().slice(0,10);
+};
+function add(parent, tag, text, css = '') {
+  const element = document.createElement(tag);
+  element.textContent = text;
+  element.className = css;
+  parent.append(element);
+  return element;
+}
+const pairName = p => p.form === p.reading ? p.form : p.form+'（'+p.reading+'）';
+function headword(i) {
+  return i.pairs.find(pair => i.forms.includes(pair.form)) || i.pairs[0] ||
+    {form:i.forms[0] || i.readings[0],reading:i.readings[0]};
+}
+const idLabel = i => i.levels.join(' / ')+' · JMdict #'+i.id+(i.sense ? ' · Sense '+i.sense : '');
+function status(message = '', error = false) {
+  $('status').className = error ? 'error' : '';
+  $('status').textContent = message || journal.size+' of '+data.items.length.toLocaleString('en-US')+
+    ' decisions recorded · '+(unexported ? 'Export to keep changes.' : 'Local session only. Import a JSON file to resume.');
+}
+function context(parent, sense) {
+  add(parent, 'h3', 'Sense '+sense.sense+' · '+sense.pos.join(', '));
+  add(parent, 'p', sense.glosses.map(g => g.text).join(' · '));
+  if (sense.translations.length) add(parent, 'p', sense.translations.join('；')).lang = 'zh';
+  for (const r of sense.restrictions) add(parent, 'p', (r.type === 'stagr' ? 'Reading' : 'Spelling')+' restricted to '+r.value);
+  if (sense.notes.length) add(parent, 'p', sense.notes.join(' · '), 'muted');
+}
+function details(i) {
+  const box = $('info');
+  box.replaceChildren();
+  if (!i) {add(box, 'p', 'No matching items. Change a filter or clear the search.'); return;}
+  add(box, 'div', idLabel(i), 'eyebrow');
+  const heading = add(box, 'h2', headword(i).form);
+  heading.lang = 'ja';
+  heading.tabIndex = -1;
+  add(box, 'p', i.pairs.map(pairName).join(' · ') || 'No permitted pairs').lang = 'ja';
+  if (i.kind === 'pitch') {
+    const issue = add(box,'div','','issue');
+    add(issue,'h3',i.reason === 'scope' ? 'Pair found, alignment unresolved' : 'No matching pair in the UniDic excerpt');
+    add(issue,'p','Check pronunciation and grammatical scope. Zero means an explicitly verified flat accent.');
+    for (const row of i.sourceRows) add(issue,'p',pairName(row)+' · '+row.pos+' · UniDic line '+row.line);
+    for (const s of i.senses) context(box,s);
+  } else {
+    context(box,i);
+    if (i.kind === 'example') {
+      const issue = add(box,'div','','issue');
+      add(issue,'h3','Missing example · '+(i.question ? 'Prior source check' : 'Needs investigation'));
+      if (i.question) {
+        add(issue,'p',i.question.reason).lang = 'zh';
+        for (const url of i.question.urls) {
+          const link = add(issue,'a',new URL(url).hostname+' ↗');
+          link.href = url;
+          link.target = '_blank';
+          link.rel = 'noreferrer';
+        }
+      }
+    } else {
+      add(box,'h3','Learning note · AI-assisted, unreviewed');
+      add(box,'p',i.definition).lang = 'ja';
+      const note = i.learning;
+      for (const text of [note.explanationZh,note.usageZh,note.distinctionZh]) if (text) add(box,'p',text).lang = 'zh';
+      for (const [label,pairs] of [['Collocations',note.collocations],['Examples',note.exampleTranslations]]) {
+        if (pairs.length) add(box,'h3',label);
+        for (const pair of pairs) {
+          const line = add(box,'p','');
+          add(line,'span',pair.ja+'  ').lang = 'ja';
+          add(line,'span',pair.zh).lang = 'zh';
+        }
+      }
+    }
+  }
+}
+function toggleProposal() {
+  const show = $('action').value === 'propose';
+  $('proposal').hidden = !show;
+  $('source').required = $('action').value !== 'defer';
+  $('source').placeholder = $('source').required ? 'Citation, source ID or authorship' : 'Optional for deferral';
+  for (const name of ['pitch','example']) $(name).hidden = current.kind !== name;
+  for (const el of $('proposal').querySelectorAll('input,select')) {
+    el.required = show && !el.closest('[hidden]');
+    el.disabled = !el.required;
+  }
+}
+function showForm() {
+  const record = journal.get(current?.key);
+  const proposal = record?.proposal;
+  $('review').hidden = !current;
+  edited = false;
+  $('error').textContent = '';
+  if (!current) return;
+  $('action').replaceChildren(new Option('Choose…',''),...data.actions[current.kind]
+    .filter(a => a !== 'propose' || current.pairs.length)
+    .map(a => new Option(actions[a],a)));
+  $('pair').replaceChildren(new Option('Choose…',''),...current.pairs.map((p,n) => new Option(pairName(p),String(n))));
+  for (const key of ['reviewer','source','reason','action']) $(key).value = record?.[key] || '';
+  $('date').max = today();
+  $('date').value = record?.date || today();
+  for (const key of ['ja','zh','pronunciation','accents']) $(key).value = proposal?.[key] ?? '';
+  if (proposal) $('pair').value = String(current.pairs.findIndex(p => samePair(p,proposal.pair)));
+  toggleProposal();
+}
+const discard = () => !edited || confirm('Discard unrecorded form edits?');
+function select(i, focus = false) {
+  current = i;
+  $('list').replaceChildren();
+  for (const item of matches.slice(offset,offset+pageSize)) {
+    const button = add($('list'),'button','');
+    button.setAttribute('aria-current',String(i === item));
+    const {form,reading} = headword(item);
+    add(button,'b',form).lang = 'ja';
+    if (form !== reading) add(button,'span',reading).lang = 'ja';
+    const decision = journal.get(item.key);
+    add(button,'small',idLabel(item)+(decision ? ' · '+actions[decision.action] : ''));
+    button.onclick = () => {if (discard()) select(item,true);};
+  }
+  const active = $('list').querySelector('[aria-current=true]');
+  if (active) $('list').scrollTop = active.offsetTop - $('list').offsetTop - 65;
+  $('range').textContent = matches.length ? (offset+1)+'–'+Math.min(offset+pageSize,matches.length)+' of '+matches.length : '0 items';
+  $('prev').disabled = !offset;
+  $('next').disabled = offset+pageSize >= matches.length;
+  details(i);
+  showForm();
+  if (focus && i) {
+    $('info').querySelector('h2').focus({preventScroll:true});
+    $('info').scrollIntoView({block:'start'});
+  }
+}
+const normalize = value => value.normalize('NFKC').toLowerCase().replace(/[ァ-ヶ]/g,c => String.fromCharCode(c.charCodeAt(0)-96));
+let filters = {};
+function filter(preferred) {
+  for (const id of ['query','level','state']) filters[id] = $(id).value;
+  const query = normalize(filters.query.trim());
+  matches = data.items.filter(i => {
+    if (i.kind !== kind || (filters.level && !i.levels.includes(filters.level))) return false;
+    const record = journal.get(i.key);
+    if (filters.state === 'open' && record || filters.state === 'saved' && !record ||
+        filters.state === 'defer' && record?.action !== 'defer') return false;
+    return !query || [i.key,...i.forms,...i.readings].some(v => normalize(v).includes(query));
+  });
+  offset = Math.floor(Math.max(matches.indexOf(preferred),0) / pageSize)*pageSize;
+  select(matches.includes(preferred) ? preferred : matches[0]);
+}
+function requireValid(condition, message = 'Invalid decision fields.') {
+  if (!condition) throw new Error(message);
+}
+function exact(obj, fields) {
+  requireValid(obj && typeof obj === 'object' && !Array.isArray(obj) && Object.keys(obj).length === fields.length &&
+    fields.every(k => Object.hasOwn(obj,k)));
+}
+function validText(value, max, optional = false) {
+  return typeof value === 'string' && (optional || value.length) && value.trim() === value && [...value].length <= max;
+}
+function samePair(a,b) {return a.form === b.form && a.reading === b.reading;}
+function moraCount(value) {
+  const syllables = [];
+  for (const c of value.normalize('NFC').replace(/[ぁ-ゖ]/g,k => String.fromCharCode(k.charCodeAt(0)+96))) {
+    requireValid(/[ァ-ヺー]/.test(c), 'Use kana for the pronunciation.');
+    if ('ァィゥェォャュョヮ'.includes(c)) {
+      const prev = syllables.at(-1);
+      requireValid(prev?.length === 1 && !'ッンー'.includes(prev), 'Check contracted kana.');
+      syllables[syllables.length-1] += c;
+    } else syllables.push(c);
+  }
+  requireValid(syllables.length > 0 && syllables.length <= 40, 'Use 1 to 40 morae.');
+  return syllables.length;
+}
+function validate(d) {
+  exact(d,['key','evidenceHash','action','reviewer','date','reason','source','proposal']);
+  const item = byKey.get(d.key);
+  requireValid(item && d.evidenceHash === item.evidenceHash, 'Unknown target or stale evidence.');
+  requireValid(data.actions[item.kind].includes(d.action), 'Invalid decision for this item.');
+  requireValid(validText(d.reviewer,100) && validText(d.reason,2000) && validText(d.source,1000,d.action === 'defer'),
+    'Check the reviewer, reason and source.');
+  requireValid(typeof d.date === 'string' && /^\d{4}-\d\d-\d\d$/.test(d.date) && !d.date.startsWith('0000') &&
+    d.date <= today() && isFinite(Date.parse(d.date)) && new Date(d.date).toISOString().startsWith(d.date),'Invalid review date.');
+  const p = d.proposal;
+  if (d.action !== 'propose') return requireValid(p === null);
+  exact(p,item.kind === 'pitch' ? ['pair','pronunciation','accents'] : ['pair','ja','zh']);
+  exact(p.pair,['form','reading']);
+  requireValid(item.pairs.some(pair => samePair(pair,p.pair)),'Invalid spelling or reading.');
+  if (item.kind === 'example') {
+    requireValid(validText(p.ja,1000) && validText(p.zh,1000),'Both sentences are required.');
+  } else {
+    requireValid(validText(p.pronunciation,80));
+    const count = moraCount(p.pronunciation);
+    requireValid(moraCount(p.pair.reading.replaceAll('・','')) === count,'The mora count must match the permitted reading.');
+    requireValid(Array.isArray(p.accents) && p.accents.length && new Set(p.accents).size === p.accents.length &&
+      p.accents.every(n => Number.isInteger(n) && n >= 0 && n <= count),'Enter distinct numbers from 0 to '+count+'.');
+  }
+}
+function journalFile(records) {
+  const file = new Blob([JSON.stringify({...envelope,decisions:[...records.values()]})],{type:'application/json'});
+  requireValid(file.size <= 32*1024*1024,'File exceeds 32 MiB. Export this batch and start a new session.');
+  return file;
+}
+function save(event) {
+  event.preventDefault();
+  const d = {key:current.key,evidenceHash:current.evidenceHash,proposal:null};
+  for (const field of ['reviewer','date','action','source','reason']) d[field] = $(field).value.trim();
+  try {
+    if (d.action === 'propose') {
+      const pair = current.pairs[$('pair').value];
+      if (current.kind === 'example') d.proposal = {pair,ja:$('ja').value.trim(),zh:$('zh').value.trim()};
+      else {
+        const numbers = $('accents').value.split(',').map(n => n.trim());
+        requireValid(numbers.every(n => /^\d+$/.test(n)), 'Enter each number explicitly, separated by commas.');
+        d.proposal = {pair,pronunciation:$('pronunciation').value.trim(),accents:numbers.map(Number)};
+      }
+    }
+    validate(d);
+    journalFile(new Map(journal).set(d.key,d));
+  } catch (error) { $('error').textContent = error.message; return; }
+  journal.set(d.key,d);
+  unexported = true;
+  const index = matches.indexOf(current);
+  const next = matches.slice(index+1).find(i => !journal.has(i.key)) || matches.find(i => !journal.has(i.key));
+  filter(next || current);
+  status();
+  $('status').scrollIntoView({block:'start'});
+}
+function parseJournal(text) {
+  // Compare the count of JSON member names with the parsed tree to reject duplicate fields.
+  let names = 0;
+  const file = JSON.parse(text, (key,value) => {
+    if (value && typeof value === 'object' && !Array.isArray(value)) names += Object.keys(value).length;
+    return value;
+  });
+  for (const token of text.matchAll(/"(?:[^"\\]|\\.)*"(\s*:)?/g)) if (token[1]) names--;
+  requireValid(names === 0, 'Duplicate JSON field.');
+  exact(file,[...Object.keys(envelope),'decisions']);
+  requireValid(Object.keys(envelope).every(k => file[k] === envelope[k]), 'Wrong file or catalog inventory.');
+  requireValid(Array.isArray(file.decisions) && file.decisions.length <= byKey.size);
+  const keys = new Set();
+  for (const d of file.decisions) {
+    validate(d);
+    requireValid(!keys.has(d.key),'Duplicate decision.');
+    keys.add(d.key);
+    requireValid(!journal.has(d.key) || JSON.stringify(journal.get(d.key)) === JSON.stringify(d),
+      'Conflicting decision for '+d.key+'. No changes imported.');
+  }
+  const combined = new Map(journal);
+  for (const d of file.decisions) combined.set(d.key,d);
+  journalFile(combined);
+  return file.decisions;
+}
+$('file').onchange = async event => {
+  const file = event.target.files[0];
+  event.target.value = '';
+  if (!file) return;
+  try {
+    requireValid(file.size <= 32*1024*1024,'Decision file exceeds 32 MiB.');
+    const previousSize = journal.size;
+    const rows = parseJournal(await file.text());
+    if (!discard()) return;
+    for (const d of rows) journal.set(d.key,d);
+    if (journal.size > previousSize && journal.size > rows.length) unexported = true;
+    filter(current);
+    status('Imported '+rows.length+' decisions · '+journal.size+' in this session. Export to keep a combined copy.');
+  } catch (error) { status('Import failed. '+error.message,true); }
+};
+$('export').onclick = () => {
+  const url = URL.createObjectURL(journalFile(journal));
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'jlpt-review-'+data.identity.version+'.json';
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url),30000);
+  unexported = false;
+  status('Export requested for '+journal.size+' decisions. Check the download before closing.'+
+    (edited ? ' Unrecorded form edits were excluded.' : ''));
+};
+$('import').onclick = () => $('file').click();
+$('review').onsubmit = save;
+$('review').onreset = event => {event.preventDefault(); if (discard()) showForm();};
+$('review').oninput = () => {edited = true; $('error').textContent = '';};
+$('action').onchange = toggleProposal;
+for (const id of ['query','level','state']) $(id).oninput = () => {
+  if (discard()) filter();
+  else $(id).value = filters[id];
+};
+for (const [id,step] of [['prev',-1],['next',1]]) $(id).onclick = () => {
+  if (!discard()) return;
+  offset += step*pageSize;
+  select(matches[offset]);
+};
+for (const [key,label] of Object.entries(queues)) {
+  const button = add(document.querySelector('nav'),'button',label);
+  add(button,'strong',data.items.filter(i => i.kind === key).length.toLocaleString('en-US'));
+  button.setAttribute('aria-pressed',String(kind === key));
+  button.onclick = () => {
+    if (kind === key || !discard()) return;
+    document.querySelector('[aria-pressed=true]').setAttribute('aria-pressed','false');
+    button.setAttribute('aria-pressed','true');
+    kind = key;
+    filter();
+  };
+}
+window.addEventListener('beforeunload',event => {
+  if (edited || unexported) {event.preventDefault();event.returnValue = true;}
+});
+$('edition').textContent = 'Catalog '+data.identity.version+' · Source snapshot '+data.identity.sourceDate+
+  ' · JLPT N1–N5 · '+data.summary.untaggedNotes+' untagged notes excluded';
+for (const text of [...Object.values(data.credits),data.license,data.modifications,
+  'Selected JMdict senses, original learning materials and UniDic evidence grouped for editorial review.']) add($('credits'),'p',text);
+for (const source of [...data.sources,data.pitchSource]) {
+  add($('credits'),'h3',source.name+' '+source.version);
+  for (const key of ['attribution','url','modifications','license','licenseUrl','licenseText'])
+    if (source[key]) add($('credits'),'p',source[key]);
+}
+filter();
+status();
+</script>
+</html>

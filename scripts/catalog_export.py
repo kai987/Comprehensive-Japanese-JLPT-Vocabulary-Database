@@ -122,6 +122,10 @@ def _export(master,output,examples=None,tomoshi=None,*,prepared_chinese=None,ind
             try:from .pitch_accent import write_layer as write_pitch
             except ImportError:from pitch_accent import write_layer as write_pitch
             manifest.update(write_pitch(root))
+            if z is not None:
+                try:from .chinese_search import write_index
+                except ImportError:from chinese_search import write_index
+                manifest.update(write_index(root))
             manifest.update(lookup_indexes.write_indexes(root, manifest))
             (tmp/'manifest.json').write_text(js(manifest),encoding='utf-8')
         (tmp/'chinese.sqlite').unlink(missing_ok=True)

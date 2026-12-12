@@ -10,7 +10,7 @@ A Japanese vocabulary database for JLPT N1–N5 and general Japanese learning, w
 
 | Feature | Description |
 | --- | --- |
-| Vocabulary search | Search by spelling, reading, or entry ID; browse by kana, JLPT level, and part of speech. |
+| Vocabulary search | Search by spelling, reading, entry ID, or [Chinese meaning](chinese-search.md); browse by kana, JLPT level, and part of speech. |
 | Multilingual definitions | Japanese-first presentation with Chinese and English alternatives; source-traceable sense alignment. |
 | Examples and learning notes | Sense-linked Japanese–Chinese examples, usage notes, comparisons, and collocations. |
 | Pitch accent | UniDic 2025.12 dictionary-form accents, numeric patterns and mora-level pitch visualization. |
@@ -20,7 +20,7 @@ A Japanese vocabulary database for JLPT N1–N5 and general Japanese learning, w
 
 ## Published data
 
-Development version **[V1.14.0](v1.14.0.md)** adds interface language switching, Japanese search suggestions and an optional offline dictionary. The published version is [V1.13.0](v1.13.0.md). The following counts are from the verified December 10, 2026 vocabulary release, not a live counter.
+**[V1.15.0](v1.15.0.md)** adds Chinese meaning search, example coverage by definition language and an offline editorial workspace. The counts below were verified on December 12, 2026 and may change with later snapshots.
 
 | Level | Target entries | Readable senses with examples / total | Coverage |
 | --- | ---: | ---: | ---: |

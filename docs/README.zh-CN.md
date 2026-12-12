@@ -4,7 +4,7 @@
 
 [日本語（主 README）](../README.md) | [English](README.en.md) | 简体中文
 
-[![Version](https://img.shields.io/badge/dev-V1.14.0-blue)](../web/package.json)
+[![Version](https://img.shields.io/badge/release-V1.15.0-blue)](../web/package.json)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-blue)](../requirements.txt)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](../LICENSE)
 [![CI](https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/workflows/ci.yml/badge.svg)](https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/workflows/ci.yml)
@@ -19,7 +19,7 @@
 
 | 功能 | 说明 |
 | --- | --- |
-| 词汇检索 | 按表记、读音或词条 ID 查询，支持五十音顺序、JLPT 等级及词性分类 |
+| 词汇检索 | 按表记、读音、词条 ID 或[中文释义](chinese-search.md)查询，支持五十音顺序、JLPT 等级及词性分类 |
 | 多语言释义 | 默认优先显示日文，可切换中文和英文；逐义项管理来源与对应关系 |
 | 例句与学习说明 | 义项关联例句、日中对照翻译、用法、近义表达辨析和常用搭配 |
 | 日语音调 | UniDic 2025.12 辞书形音调、音调编号、逐拍高低图及表记／读音对应关系 |
@@ -29,7 +29,7 @@
 
 ## 数据发布情况
 
-当前开发版 **[V1.14.0](v1.14.0.md)** 新增中日英界面切换、日语原形和近似拼写提示，以及可选的离线词典。已发布版本为 [V1.13.0](v1.13.0.md)。以下数据基于 2026 年 12 月 10 日经过验证的词汇数据发布记录，并非实时计数；数据快照更新后可能变化。
+已发布 **[V1.15.0](v1.15.0.md)**，支持按中文释义检索日语词条、按释义语言查看带例句的义项数，并提供离线审校工具。以下数据于 2026 年 12 月 12 日核验，后续可能随数据快照更新而变化。
 
 | 等级 | 目标词条数 | 有例句的可读义项 / 全部可读义项 | 义项例句覆盖率 |
 | --- | ---: | ---: | ---: |

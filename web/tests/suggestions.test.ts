@@ -31,7 +31,7 @@ test('direct prefix matches take precedence, suggestions reuse the original shar
  globalThis.fetch=async()=>{requests++;return Response.json([['食べる',1,'食べる','たべる','たべる','N5']])};
  try{
   assert.deepEqual(await search(meta,'食べました','',''),[]);
-  const enabled=(q:string,level='')=>search(meta,q,'',level,'',undefined,true);
+  const enabled=(q:string,level='')=>search(meta,q,'',level,'',undefined,{hints:true});
   assert.equal((await enabled('食べました'))[0]?.suggestion,'base');
   assert.equal((await enabled('食べ'))[0]?.suggestion,undefined);
   assert.deepEqual(await enabled('食べました','N2'),[]);
@@ -45,7 +45,7 @@ test('loopback suggestions request candidates only for a miss with hints enabled
   return Response.json(url.includes('nearby')?[['飲む',4,'飲む','のむ','のむ','N5']]:[]);
  };
  try{
-  const a=await search({mode:'local'} as Manifest,'飲んだ','','N5','',undefined,true);
+  const a=await search({mode:'local'} as Manifest,'飲んだ','','N5','',undefined,{hints:true});
   assert.equal(a[0].id,4);assert.equal(a[0].suggestion,'base');assert.equal(calls.length,2);
   assert.equal(new URL(calls[1],'http://localhost').searchParams.get('level'),'N5');
  }finally{globalThis.fetch=prior}

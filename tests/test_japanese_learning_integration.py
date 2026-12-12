@@ -9,6 +9,7 @@ from unittest.mock import patch
 from benchmarks import japanese_learning_audit
 from scripts import japanese_layer as japanese, japanese_learning as learning, public_catalog as public
 from scripts.catalog_local import Catalog
+from scripts.chinese_search_validate import verify as verify_chinese_search, FILES as CHINESE_SEARCH_FILES
 from tests import test_production_build as production_fixture
 from tests import test_japanese_integration as japanese_fixture
 from tests.test_japanese_learning import fingerprint, learning_row, reseal, target_hash
@@ -51,13 +52,36 @@ class JapaneseLearningProductionTests(unittest.TestCase):
             old, old_inventory = self.build('ja-only')
         new, inventory = self.build('with-learning')
 
-        def without_learning(report, files):
+        # The reverse index intentionally projects Chinese learning explanations.
+        # Prove BOTH complete derived indices from their own source rows, then
+        # compare every other legacy byte. Do not ignore arbitrary new files.
+        def verified_search(label, report, files):
+            root = self.fixture.root / label
+            version = report['manifest']['version']
+            proof = verify_chinese_search(root, report['manifest'], files['files'])
+            self.assertEqual(set(proof), {version + '/' + name for name in CHINESE_SEARCH_FILES})
+            self.assertEqual(proof, {name: public.hash_file(root / name) for name in proof})
+            return {name.removeprefix(version + '/'): value for name, value in proof.items()}
+
+        old_search = verified_search('ja-only', old, old_inventory)
+        new_search = verified_search('with-learning', new, inventory)
+        self.assertNotEqual(old_search, new_search)
+
+        def without_learning(report, files, search_proof):
             version = report['manifest']['version']
             return {name.removeprefix(version + '/'): proof for name, proof in files['files'].items()
                     if name not in ('manifest.json', version + '/japanese-learning.json')
+                    and name.removeprefix(version + '/') not in search_proof
                     and not name.startswith(version + '/learning/')}
 
-        self.assertEqual(without_learning(old, old_inventory), without_learning(new, inventory))
+        self.assertEqual(without_learning(old, old_inventory, old_search),
+                         without_learning(new, inventory, new_search))
+        term_path = 'zh-search/terms/' + str(ord(self.note['explanationZh'][0]) % 128) + '.json'
+        for label, report, expected in (('ja-only', old, False), ('with-learning', new, True)):
+            rows = json.loads((self.fixture.root / label / report['manifest']['version'] /
+                               term_path).read_text())
+            self.assertEqual(any(text == self.note['explanationZh'] and [1, 1, 3] in postings
+                                 for text, postings in rows), expected)
         self.assertNotIn('japaneseLearning', old['manifest'])
         self.assertEqual(new['manifest']['japaneseLearning'], 1)
         self.assertEqual(new['manifest']['japaneseLearningEntryCount'], 1)
@@ -86,7 +110,10 @@ class JapaneseLearningProductionTests(unittest.TestCase):
         self.assertEqual(seed['export_cache_key'], warm['export_cache_key'])
         self.assertEqual(original, observed)
         self.assertFalse(list(cache.rglob('japanese-learning.json')))
+        self.assertFalse(list(cache.rglob('zh-search')))
         self.assertIn(warm['manifest']['version'] + '/japanese-learning.json', observed['files'])
+        self.assertTrue({warm['manifest']['version'] + '/' + name for name in CHINESE_SEARCH_FILES}
+                        <= observed['files'].keys())
 
     def test_public_inventory_rejects_missing_extra_undeclared_and_symlink_learning(self):
         report, _ = self.build('allowlist')

@@ -35,7 +35,7 @@ MAX_ZIP_BYTES = transport.MAX_ARCHIVE_BYTES + MAX_RECORD_BYTES + 1024 * 1024
 SHA = re.compile(r'[0-9a-f]{40}')
 DIGEST = re.compile(r'[0-9a-f]{64}')
 REPOSITORY = re.compile(r'[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+')
-CAPABILITIES = ('browseIndex', 'chineseIndex', 'japaneseIndex', 'japaneseLearning', 'pitchAccent', 'posMembershipIndex', 'learningIndex')
+CAPABILITIES = ('browseIndex', 'chineseIndex', 'japaneseIndex', 'japaneseLearning', 'pitchAccent', 'posMembershipIndex', 'learningIndex', 'chineseSearch')
 FULL_SOURCE_JOBS = {'route', 'cold', 'seed', 'quality', 'db-cache',
                     'json-cache (json-warm)', 'json-cache (json-recovery)',
                     'browser', 'full-source'}

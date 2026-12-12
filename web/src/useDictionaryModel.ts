@@ -21,12 +21,13 @@ function loadStudy(){
 }
 export function preloadStudy(){void loadStudy().catch(()=>{})}
 export function useDictionaryModel(){
+ const [meaning,setMeaning]=useState(false);
  const [hints,showHints]=useState(()=>{try{return localStorage.getItem('jlpt-search-hints')!=='off'}catch{return true}});
  const hintPreference=useRef(hints);
  function setHints(value:boolean){
   hintPreference.current=value;showHints(value);
   try{localStorage.setItem('jlpt-search-hints',value?'on':'off')}catch{}
-  if(meta&&view==='search'&&dictionaryRoute.current?.kind==='search'){
+  if(meta&&!meaning&&view==='search'&&dictionaryRoute.current?.kind==='search'){
    const {query,reading}=draft.get();
    if(query.trim())void run(meta,query,reading,level,pos);
   }
@@ -76,16 +77,16 @@ export function useDictionaryModel(){
   // A new ticket also handles reopening the same cached Entry object.
   setDetailReveal({isCurrent:()=>current()&&selected===selection.current});
  }
- async function run(m:Manifest,q:string,r:string,l:string,p:string,ranking=false,action:NavigationAction='push'){
+ async function run(m:Manifest,q:string,r:string,l:string,p:string,ranking=false,action:NavigationAction='push',meaningOnly=false){
   const {token,signal}=begin();setView(ranking?'ranked':'search');
-  draft.set(q,r);setLevel(l);setPos(p);
-  remember(ranking?{kind:'ranked'}:q.trim()||r.trim()?{kind:'search',word:q,reading:r,level:l,pos:p}:{kind:'browse',kana:'all',level:l,pos:p,page:1},action);
-  setHeading(ranking?'考试学习优先级':('检索：'+(q.trim()||r.trim()||'全部')));
-  try{const list=ranking?await ranked(signal):await search(m,q,r,l,p,signal,hintPreference.current);if(token!==request.current)return;setHits(list);resultsRef.current?.scrollTo({top:0})}
+  setMeaning(meaningOnly&&m.mode==='public'&&m.chineseSearch===1);draft.set(q,r);setLevel(l);setPos(p);
+  remember(ranking?{kind:'ranked'}:q.trim()||r.trim()?{kind:'search',word:q,reading:r,level:l,pos:p,...(meaningOnly?{meaning:true as const}:{})}:{kind:'browse',kana:'all',level:l,pos:p,page:1},action);
+  setHeading(ranking?'考试学习优先级':((meaningOnly?'中文释义：':'检索：')+(q.trim()||r.trim()||'全部')));
+  try{const list=ranking?await ranked(signal):await search(m,q,r,l,p,signal,{hints:hintPreference.current,meaning:meaningOnly});if(token!==request.current)return;setHits(list);resultsRef.current?.scrollTo({top:0})}
   catch(e){if(token===request.current)setError(String(e))}finally{if(token===request.current)setBusy(false)}
  }
- async function loadBrowse(m:Manifest,g:string,l:string,p:string,page=1,action:NavigationAction='push'){
-  const {token,signal}=begin();setView('browse');setKana(g);draft.set('','');
+ async function loadBrowse(m:Manifest,g:string,l:string,p:string,page=1,action:NavigationAction='push',keepMeaning=false){
+  const {token,signal}=begin();setView('browse');setKana(g);draft.set('','');setMeaning(keepMeaning);
   setLevel(l);setPos(p);remember({kind:'browse',kana:g,level:l,pos:p,page},action);
   setHeading(g==='all'?(p?posLabel(p):'全部词汇'):g==='other'?'其他读音':'「'+g+'」行词汇');
   try{
@@ -101,7 +102,7 @@ export function useDictionaryModel(){
   catch(e){if(token===request.current)setError(String(e))}finally{if(token===request.current)setBusy(false)}
  }
  async function openIncoming(m:Manifest,id:number,target?:ReviewTarget){
-  const {token,signal}=begin();setView('search');setLevel('');setPos('');setKana(m.posIndex?'all':'あ');setHeading(target?'共通词库 · 复习确认':'词条详情');
+  const {token,signal}=begin();setView('search');setMeaning(false);setLevel('');setPos('');setKana(m.posIndex?'all':'あ');setHeading(target?'共通词库 · 复习确认':'词条详情');
   remember(target?{kind:'add',target}:{kind:'entry',id},'none');
   if(target){draft.set(target.form,target.reading)}
   try{
@@ -128,7 +129,7 @@ export function useDictionaryModel(){
   if(route.kind==='review'){updateMode('review');return}
   if(route.kind==='add'){void openIncoming(m,route.target.ent_seq,route.target);return}
   if(route.kind==='entry'){void openIncoming(m,route.id);return}
-  if(route.kind==='search'){void run(m,route.word,route.reading,route.level,route.pos,false,'none');return}
+  if(route.kind==='search'){void run(m,route.word,route.reading,route.level,route.pos,false,'none',route.meaning===true);return}
   if(route.kind==='browse'){
    if(m.kanaIndex)void loadBrowse(m,route.kana,route.level,route.pos,route.page,'none');
    else void run(m,'','',route.level,route.pos,false,'none');
@@ -136,7 +137,7 @@ export function useDictionaryModel(){
   }
   if(route.kind==='ranked'&&m.mode==='local'&&m.sources.includes('priority')){void run(m,'','','','',true,'none');return}
   if(route.kind==='invalid'||route.kind==='ranked'){
-   begin();dictionaryRoute.current=undefined;setBusy(false);setLevel('');setPos('');draft.set('','');setHeading('词汇浏览');setError('共享链接或筛选条件无效，请直接检索词汇。');return;
+   begin();dictionaryRoute.current=undefined;setBusy(false);setLevel('');setPos('');draft.set('','');setMeaning(false);setHeading('词汇浏览');setError('共享链接或筛选条件无效，请直接检索词汇。');return;
   }
   const l=m.sources.includes('levels')||m.sources.includes('priority')?'N1':'';setLevel(l);
   if(m.kanaIndex)void loadBrowse(m,'あ',l,'',1,'replace');else if(l)void run(m,'','',l,'',false,'replace');
@@ -168,19 +169,31 @@ export function useDictionaryModel(){
    if(ticket===learningRequest.current)setEntry(previous=>previous===current?{...previous,japaneseLearningNotes:[],japaneseLearningStatus:'error'}:previous);
   }finally{if(ticket===learningRequest.current)setLearningBusy(false)}
  }
+ function chooseMeaning(next:boolean){
+  if(next===meaning)return;
+  setMeaning(next);
+  const {query,reading}=draft.get();
+  if(meta&&query.trim()&&dictionaryRoute.current?.kind==='search')void run(meta,query,reading,level,pos,false,'push',next);
+ }
  function applyFilters(l:string,p:string){
   setLevel(l);setPos(p);
   if(!meta)return;
   const {query,reading}=draft.get();
-  if(view==='search'&&(query.trim()||reading.trim()))void run(meta,query,reading,l,p);
+  if(meaning&&!query.trim()){
+   if(meta.kanaIndex&&!reading.trim())void loadBrowse(meta,kana,l,p,1,'push',true);
+   return;
+  }
+  if(meaning)void run(meta,query,reading,l,p,false,'push',true);
+  else if(view==='search'&&(query.trim()||reading.trim()))void run(meta,query,reading,l,p);
   else if(meta.kanaIndex)void loadBrowse(meta,view==='ranked'?(meta.posIndex?'all':'あ'):kana,l,p);
   else void run(meta,query,reading,l,p);
  }
  function submit(e:FormEvent){
   e.preventDefault();if(!meta)return;
   const {query,reading}=draft.get();
+  if(meaning&&!query.trim())return;
   if(!query.trim()&&!reading.trim()&&meta.kanaIndex)void loadBrowse(meta,kana,level,pos);
-  else void run(meta,query,reading,level,pos);
+  else void run(meta,query,reading,level,pos,false,'push',meaning);
  }
  function reset(){
   if(!meta)return;
@@ -193,6 +206,6 @@ export function useDictionaryModel(){
   else if(meta){navigation.current?.write({kind:'default'});applyRoute(meta,{kind:'default'})}
   else updateMode('dictionary');
  }
- return {meta,draft,hints,setHints,level,hits,entry,error,busy,detailBusy,learningBusy,retryLearning,heading,mode,view,StudyView,studyError,kana,pos,pageInfo,theme,incoming,resultsRef,detailRef,setTheme,setMode,run,loadBrowse,open,applyFilters,submit,reset};
+ return {meta,draft,hints,setHints,meaning,chooseMeaning,level,hits,entry,error,busy,detailBusy,learningBusy,retryLearning,heading,mode,view,StudyView,studyError,kana,pos,pageInfo,theme,incoming,resultsRef,detailRef,setTheme,setMode,run,loadBrowse,open,applyFilters,submit,reset};
 }
 export type DictionaryModel=ReturnType<typeof useDictionaryModel>;
