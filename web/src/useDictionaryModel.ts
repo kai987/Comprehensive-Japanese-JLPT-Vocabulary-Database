@@ -11,9 +11,9 @@ import type {ReviewTarget,Pair} from './handoff.mjs';
 import {signature} from './entry-signature.ts';
 import {createLatestRequest} from './request-queue.ts';
 import {createDictionaryNavigation} from './dictionary-route.ts';
-import type {DictionaryRoute} from './dictionary-route.ts';
+import type {DictionaryRoute,LearnRoute,ReviewRoute} from './dictionary-route.ts';
 type NavigationAction='push'|'replace'|'none';
-type StudyView=ComponentType<{meta:Manifest}>;
+type StudyView=ComponentType<{meta:Manifest;destination?:ReviewRoute}>;
 let studyModule:Promise<StudyView>|undefined;
 function loadStudy(){
  if(!studyModule)studyModule=import('./Study.tsx').then(m=>m.StudyPanel).catch(e=>{studyModule=undefined;throw e});
@@ -35,7 +35,9 @@ export function useDictionaryModel(){
  const [meta,setMeta]=useState<Manifest>(),[draft]=useState(createSearchDraft),[level,setLevel]=useState('N1');
  const [hits,setHits]=useState<Hit[]>([]),[entry,setEntry]=useState<Entry>(),[error,setError]=useState(''),[busy,setBusy]=useState(false),[detailBusy,setDetailBusy]=useState(false),[heading,setHeading]=useState('词汇浏览');
  const [learningBusy,setLearningBusy]=useState(false);
- const [mode,updateMode]=useState<'dictionary'|'review'>('dictionary'),[view,setView]=useState<'browse'|'search'|'ranked'>('browse');
+ const [mode,updateMode]=useState<'dictionary'|'review'|'learn'>('dictionary'),[view,setView]=useState<'browse'|'search'|'ranked'>('browse');
+ const [learnRoute,setLearnRoute]=useState<LearnRoute>({kind:'learn'});
+ const [reviewRoute,setReviewRoute]=useState<ReviewRoute>({kind:'review'});
  const [StudyView,setStudyView]=useState<StudyView>(),[studyError,setStudyError]=useState('');
  const [kana,setKana]=useState('あ'),[pos,setPos]=useState(''),[pageInfo,setPageInfo]=useState<BrowsePage>();
  const [theme,setTheme]=useState<Theme>(readTheme);
@@ -69,7 +71,7 @@ export function useDictionaryModel(){
   const token=++request.current;++selection.current;selections.current.cancel();const signal=requests.current.start();updateMode('dictionary');setBusy(true);setError('');setIncoming(undefined);setEntry(undefined);setDetailReveal(undefined);setDetailBusy(false);setHits([]);setPageInfo(undefined);return {token,signal};
  }
  function remember(route:DictionaryRoute,action:NavigationAction){
-  if(route.kind!=='review'&&route.kind!=='invalid')dictionaryRoute.current=route;
+  if(route.kind!=='review'&&route.kind!=='learn'&&route.kind!=='invalid')dictionaryRoute.current=route;
   if(action!=='none')navigation.current?.write(route,action==='replace');
  }
  function revealDetail(current:()=>boolean){
@@ -130,7 +132,8 @@ export function useDictionaryModel(){
   finally{if(token===request.current)setBusy(false)}
  }
  function applyRoute(m:Manifest,route:DictionaryRoute){
-  if(route.kind==='review'){updateMode('review');return}
+  if(route.kind==='learn'){setLearnRoute(route);updateMode('learn');return}
+  if(route.kind==='review'){setReviewRoute(route);updateMode('review');return}
   if(route.kind==='add'){void openIncoming(m,route.target.ent_seq,route.target);return}
   if(route.kind==='entry'){void openIncoming(m,route.id);return}
   if(route.kind==='search'){void run(m,route.word,route.reading,route.level,route.pos,false,'none',route.meaning==='en'?'en':route.meaning?'zh':'auto');return}
@@ -203,13 +206,19 @@ export function useDictionaryModel(){
   if(!meta)return;
   if(meta.kanaIndex)void loadBrowse(meta,meta.posIndex?'all':'あ','','');else void run(meta,'','','','');
  }
- function setMode(next:'dictionary'|'review'){
+ function navigate(route:LearnRoute|ReviewRoute|{kind:'entry';id:number}){
+  if(!meta)return;
+  navigation.current?.write(route);
+  applyRoute(meta,route);
+ }
+ function setMode(next:'dictionary'|'review'|'learn'){
   if(next===mode)return;
-  if(next==='review'){navigation.current?.write({kind:'review'});updateMode('review');return}
+  if(next==='learn'){navigate(learnRoute);return}
+  if(next==='review'){navigate({kind:'review'});return}
   if(dictionaryRoute.current){navigation.current?.write(dictionaryRoute.current);updateMode('dictionary')}
   else if(meta){navigation.current?.write({kind:'default'});applyRoute(meta,{kind:'default'})}
   else updateMode('dictionary');
  }
- return {meta,draft,hints,setHints,searchMode,chooseMode,level,hits,entry,error,busy,detailBusy,learningBusy,retryLearning,heading,mode,view,StudyView,studyError,kana,pos,pageInfo,theme,incoming,resultsRef,detailRef,setTheme,setMode,run,loadBrowse,open,applyFilters,submit,reset};
+ return {meta,draft,hints,setHints,searchMode,chooseMode,level,hits,entry,error,busy,detailBusy,learningBusy,retryLearning,heading,mode,view,StudyView,studyError,kana,pos,pageInfo,theme,incoming,resultsRef,detailRef,setTheme,setMode,run,loadBrowse,open,applyFilters,submit,reset,navigate,learnRoute,reviewRoute};
 }
 export type DictionaryModel=ReturnType<typeof useDictionaryModel>;

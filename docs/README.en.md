@@ -18,6 +18,10 @@ A Japanese vocabulary database for JLPT N1–N5 and general Japanese learning, w
 | Integration | Version-pinned shared SDK, verified public JSON shards and a local API. |
 | Data quality | Source provenance, SHA-256 integrity checks, independent audits, cache recovery and real-data browser regression tests. |
 
+## In development
+
+**[V2.0.0](v2.0.0.md)** adds **Learn**, with 780 guided lessons covering all 7,777 N5–N1 entries. Study examples, check recall and send missed words to review. Resume on the same device with a saved level or transfer a level's progress using a separate lesson backup.
+
 ## Published data
 
 **[V1.19.0](v1.19.0.md)** lets you save the full dictionary or one JLPT level. Updates reuse verified files, and compatible browsers compress saved data. The previous copy stays available until the replacement passes verification.

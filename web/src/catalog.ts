@@ -307,7 +307,7 @@ function studyFields(entry:Entry):Entry{
  const {id,forms,readings,pairs,senses,translations,chineseReferences,chineseSupplements,japaneseDefinitions,japaneseStatus}=entry;
  return {id,forms,readings,pairs,senses,translations,chineseReferences,chineseSupplements,japaneseDefinitions,japaneseStatus};
 }
-export type DetailView='dictionary'|'study'|'practice';
+export type DetailView='dictionary'|'study'|'practice'|'lesson';
 export async function detail(m:Manifest,id:number,signal?:AbortSignal,view:DetailView='dictionary'):Promise<Entry>{
  if(!Number.isSafeInteger(id)||id<=0)throw new Error('无效的词条编号');
  if(m.mode==='local'){
@@ -326,7 +326,7 @@ export async function detail(m:Manifest,id:number,signal?:AbortSignal,view:Detai
   return entry;
  }
  const learningRows=view==='study'?undefined:loadJapaneseLearning(m,id,path=>shardJson(m,path),root(m)).catch(failure);
- const pitch=view==='study'?undefined:core.then(rows=>{const e=rows.find(r=>r.id===id);return e&&pitchInScope(e)?loadPitchAccent(m,id,path=>shardJson(m,path),root(m)):undefined}).catch(failure);
+ const pitch=view==='study'||view==='lesson'?undefined:core.then(rows=>{const e=rows.find(r=>r.id===id);return e&&pitchInScope(e)?loadPitchAccent(m,id,path=>shardJson(m,path),root(m)):undefined}).catch(failure);
  const [rows,[refs,supplements],japanese,learning,accent]=await Promise.all([core,chineseDetails(m,id),loadJapaneseDetails(m,id,path=>shardJson(m,path),root(m)).catch(failure),learningRows,pitch]);
  const x=rows.find(r=>r.id===id);
  if(!x)throw new Error('当前词典快照没有此词条');
@@ -335,7 +335,7 @@ export async function detail(m:Manifest,id:number,signal?:AbortSignal,view:Detai
  const enriched=hasJapaneseMetadata(m)?await attachJapanese(merged,japanese):merged;
  if(view==='study')return studyFields(enriched);
  const withLearning=hasJapaneseLearningMetadata(m)?await attachJapaneseLearning(enriched,learning):enriched;
- return hasPitchMetadata(m)?attachPitchAccent(withLearning,accent):withLearning;
+ return view!=='lesson'&&hasPitchMetadata(m)?attachPitchAccent(withLearning,accent):withLearning;
 }
 export async function ranked(signal?:AbortSignal):Promise<Hit[]>{return json<Hit[]>('/api/ranked',false,signal)}
 

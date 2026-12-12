@@ -23,6 +23,7 @@ type Props={
  language:DefinitionLanguage;
  weak:WeakWord[];
  initialWeak:boolean;
+ initialLevel?:string;
  onSaved:()=>void;
 };
 type Round={questions:Question[];answers:string[];index:number};
@@ -46,7 +47,7 @@ function SaveWord({q,meta,onSaved}:{q:Question}&Pick<Props,'meta'|'onSaved'>){
 function Explanation({q,language}:{q:Question;language:DefinitionLanguage}){
  const {t}=useUi();
  const {example,entry,pair}=q;
- const meaning=studyMeaning(example?{...entry,senses:entry.senses.filter(s=>s.id===example.sense)}:entry,pair,language,t);
+ const meaning=studyMeaning(example?{...entry,senses:entry.senses.filter(s=>s.id===example.sense),chineseReferences:[]}:entry,pair,language,t);
  return <div className="answer-copy">
   <div lang="ja"><strong>{pair.form}</strong>{pair.form!==pair.reading&&'　'+pair.reading}</div>
   {example&&<><p lang="ja">{example.ja}</p><p lang="en">{example.en}</p>
@@ -56,7 +57,7 @@ function Explanation({q,language}:{q:Question;language:DefinitionLanguage}){
  </div>;
 }
 
-function Prompt({q,exam,answer,onAnswer,language,meta,onSaved,onNext,last}:{
+export function Prompt({q,exam,answer,onAnswer,language,meta,onSaved,onNext,last}:{
  q:Question;exam:boolean;answer?:string;onAnswer:(value:string)=>void;onNext:()=>void;last:boolean;
 }&Pick<Props,'language'|'meta'|'onSaved'>){
  const {t}=useUi();
@@ -93,9 +94,9 @@ function Prompt({q,exam,answer,onAnswer,language,meta,onSaved,onNext,last}:{
  </div>;
 }
 
-export function Practice({meta,language,weak,initialWeak,onSaved}:Props){
+export function Practice({meta,language,weak,initialWeak,initialLevel,onSaved}:Props){
  const {t}=useUi();
- const [options,setOptions]=useState<Options>({mode:initialWeak?'weak':'reading',level:meta.offlineLevel??'N5'});
+ const [options,setOptions]=useState<Options>({mode:initialWeak?'weak':'reading',level:meta.offlineLevel??initialLevel??'N5'});
  const {mode,level}=options;
  const [round,setRound]=useState<Round>();
  const [loading,setLoading]=useState(false),[error,setError]=useState('');

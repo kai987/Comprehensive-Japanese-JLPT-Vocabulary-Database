@@ -71,6 +71,12 @@ try{
    await page.goto(new URL('?q='+encodeURIComponent('即使')+'&meaning=zh',root).href);
    await at('.hit strong').filter({hasText:'仮令'}).first().waitFor();
   }
+  await page.goto(new URL('#learn',root).href);
+  await at('.course-feature').waitFor();
+  assert.equal(await at('.path-header button:enabled').count(),1);
+  assert.equal(await at('.path-header button:enabled').innerText(),level);
+  await at('.course-feature button').click();
+  await at('.word-card .word-title').waitFor();await fit();
   await page.goto(new URL('#review',root).href);
   await at('.study-nav button').nth(1).click();
   assert.equal(await at('.practice-setup select').inputValue(),level);
