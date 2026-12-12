@@ -1,0 +1,158 @@
+{
+  "root": "http://127.0.0.1:18804/",
+  "catalog": "9db8161e03fce9f11220",
+  "inventory": {
+    "hash": "1200028165f1d60c46b46f4c19f2d10c6be580200ce17453c1be85b42183ebcf",
+    "files": 4016,
+    "compressed": true
+  },
+  "cases": [
+    {
+      "name": "meal",
+      "entry": 1358280,
+      "sense": 1,
+      "evidence": "pattern",
+      "source": "https://tatoeba.org/en/sentences/show/193344"
+    },
+    {
+      "name": "glasses",
+      "entry": 1207610,
+      "sense": 3,
+      "evidence": "pattern",
+      "source": "https://tatoeba.org/en/sentences/show/103969"
+    },
+    {
+      "name": "call",
+      "entry": 1207610,
+      "sense": 4,
+      "evidence": "example",
+      "source": "https://tatoeba.org/en/sentences/show/173049"
+    },
+    {
+      "name": "duration",
+      "entry": 1207610,
+      "sense": 5,
+      "evidence": "pattern",
+      "source": "https://tatoeba.org/en/sentences/show/215068"
+    },
+    {
+      "name": "seat",
+      "entry": 1207610,
+      "sense": 11,
+      "evidence": "pattern",
+      "source": "https://tatoeba.org/en/sentences/show/236991"
+    },
+    {
+      "name": "second-occurrence",
+      "entry": 1207610,
+      "sense": 3,
+      "evidence": "example",
+      "source": "https://tatoeba.org/en/sentences/show/103969"
+    },
+    {
+      "name": "line",
+      "entry": 1169250,
+      "sense": 5,
+      "evidence": "example",
+      "source": "https://tatoeba.org/en/sentences/show/234881"
+    },
+    {
+      "name": "cold",
+      "entry": 1169250,
+      "sense": 6,
+      "evidence": "example",
+      "source": "https://tatoeba.org/en/sentences/show/191457"
+    },
+    {
+      "name": "dictionary",
+      "entry": 1169250,
+      "sense": 8,
+      "evidence": "example",
+      "source": "https://tatoeba.org/en/sentences/show/147555"
+    },
+    {
+      "name": "homophones",
+      "uncertain": true,
+      "alternatives": [
+        1237410,
+        1476410,
+        1565560,
+        1581610,
+        2543170,
+        2575170,
+        2757660,
+        2869636
+      ]
+    },
+    {
+      "name": "weak-context",
+      "uncertain": true,
+      "alternatives": [
+        1207610,
+        1244720,
+        1253920,
+        1444840,
+        1570710,
+        2208960,
+        2872558,
+        2873522
+      ]
+    },
+    {
+      "name": "other-clause",
+      "uncertain": true,
+      "alternatives": [
+        1207610,
+        1244720,
+        1253920,
+        1444840,
+        1570710,
+        2208960,
+        2872558,
+        2873522
+      ]
+    }
+  ],
+  "words": [
+    {
+      "name": "initial-voicing",
+      "id": 1358340,
+      "position": 1
+    },
+    {
+      "name": "real-verb",
+      "id": 1409090,
+      "position": 1
+    },
+    {
+      "name": "chinese-n1",
+      "id": 1597125,
+      "position": 1
+    },
+    {
+      "name": "chinese-all",
+      "id": 2264460,
+      "position": 8
+    },
+    {
+      "name": "traditional",
+      "id": 1206820,
+      "position": 3
+    },
+    {
+      "name": "english",
+      "id": 1597125,
+      "position": 1
+    },
+    {
+      "name": "voice",
+      "id": 1343950,
+      "position": 1
+    }
+  ],
+  "allOffline": true,
+  "historyMatches": true,
+  "leaks": 0,
+  "unexpected": 0,
+  "errors": []
+}

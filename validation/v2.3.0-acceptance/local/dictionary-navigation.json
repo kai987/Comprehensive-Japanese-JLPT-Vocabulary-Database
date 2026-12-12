@@ -1,0 +1,159 @@
+{
+  "scope": "Actual Chromium against the built UI with a local API fixture; no production learning records.",
+  "checks": {
+    "selected_entry_url_and_reload": true,
+    "ui_language_independent_of_definitions_and_persistent": true,
+    "back_forward_restores_view": true,
+    "draft_survives_review_and_filter_then_resets": true,
+    "filters_and_page_round_trip": true,
+    "same_document_handoff_verified": true,
+    "changed_handoff_rejected": true,
+    "same_document_review_home": true,
+    "mobile_direct_entry_revealed": true,
+    "empty_senses_and_standalone_examples": true,
+    "source_groups_expand_all_without_requests": true,
+    "learning_notes_keep_multiple_senses": true,
+    "learning_examples_are_bound_to_the_parent": true,
+    "learning_disclosure_keeps_ai_status_visible": true,
+    "learning_expansion_reveals_explanation_usage_and_license": true,
+    "learning_disclosure_resets_on_language_change": true,
+    "learning_only_chinese_meaning_and_examples_remain_visible": true,
+    "learning_keyboard_enter_reveals_content": true,
+    "learning_desktop_mobile_dark_no_overflow": true,
+    "learning_meaning_has_visual_priority": true,
+    "learning_language_switch_has_no_requests": true,
+    "learning_tamper_preserves_core_and_japanese_then_retries": true
+  },
+  "mobileScrolls": [
+    {
+      "hasEntry": true,
+      "top": 1798.46875,
+      "height": 563,
+      "scrollY": 0,
+      "visibility": "visible"
+    }
+  ],
+  "learningVisuals": [
+    {
+      "screenshot": "learning-desktop-light.png",
+      "theme": "light",
+      "viewport": {
+        "width": 1200,
+        "height": 900
+      },
+      "documentWidth": 1200,
+      "detailWidth": 546,
+      "detailScrollWidth": 546,
+      "firstSenseBottom": 812.4375,
+      "colorScheme": "light",
+      "meaning": {
+        "size": 20,
+        "weight": 620
+      },
+      "example": {
+        "size": 18,
+        "weight": 400
+      },
+      "translation": {
+        "size": 16,
+        "weight": 400
+      },
+      "clip": {
+        "x": 622,
+        "y": 0,
+        "width": 548,
+        "height": 825
+      },
+      "expandedLearning": {
+        "bodySizes": [
+          16,
+          16,
+          16,
+          16
+        ],
+        "documentWidth": 1200
+      }
+    },
+    {
+      "screenshot": "learning-mobile-light.png",
+      "theme": "light",
+      "viewport": {
+        "width": 360,
+        "height": 900
+      },
+      "documentWidth": 360,
+      "detailWidth": 334,
+      "detailScrollWidth": 334,
+      "firstSenseBottom": 875.65625,
+      "colorScheme": "light",
+      "meaning": {
+        "size": 20,
+        "weight": 620
+      },
+      "example": {
+        "size": 18,
+        "weight": 400
+      },
+      "translation": {
+        "size": 16,
+        "weight": 400
+      },
+      "clip": {
+        "x": 12,
+        "y": 0,
+        "width": 336,
+        "height": 888
+      },
+      "expandedLearning": {
+        "bodySizes": [
+          16,
+          16,
+          16,
+          16
+        ],
+        "documentWidth": 360
+      }
+    },
+    {
+      "screenshot": "learning-mobile-dark.png",
+      "theme": "dark",
+      "viewport": {
+        "width": 360,
+        "height": 900
+      },
+      "documentWidth": 360,
+      "detailWidth": 334,
+      "detailScrollWidth": 334,
+      "firstSenseBottom": 875.65625,
+      "colorScheme": "dark",
+      "meaning": {
+        "size": 20,
+        "weight": 620
+      },
+      "example": {
+        "size": 18,
+        "weight": 400
+      },
+      "translation": {
+        "size": 16,
+        "weight": 400
+      },
+      "clip": {
+        "x": 12,
+        "y": 0,
+        "width": 336,
+        "height": 888
+      },
+      "expandedLearning": {
+        "bodySizes": [
+          16,
+          16,
+          16,
+          16
+        ],
+        "documentWidth": 360
+      }
+    }
+  ],
+  "pageErrors": []
+}

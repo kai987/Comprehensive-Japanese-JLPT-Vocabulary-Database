@@ -1,0 +1,51 @@
+{
+  "root": "https://kai987.github.io/Comprehensive-Japanese-JLPT-Vocabulary-Database/",
+  "exportedFrom": "https://kai987.github.io/Comprehensive-Japanese-JLPT-Vocabulary-Database/",
+  "exporter": "2.1.0",
+  "exportEntry": "./assets/index-DVFWNgVX.js",
+  "importer": "2.3.0",
+  "importEntry": "./assets/index-CuDjHoeD.js",
+  "backupChecksum": "98346b364a0813bf4265ac72edf71a7567634f8d8e8d2d6a36d000f5f4da2685",
+  "levels": [
+    "N5",
+    "N4",
+    "N1",
+    "N2",
+    "N3"
+  ],
+  "checkpoints": 11,
+  "history": 2,
+  "preferences": [
+    "goal",
+    "level",
+    "definitions",
+    "language",
+    "theme",
+    "hints"
+  ],
+  "results": [
+    {
+      "offline": false,
+      "restoreRequests": 0,
+      "previewUnchanged": true,
+      "repeatUnchanged": true,
+      "checkpointsAndScoresMatch": true,
+      "reviewHistoryAndScheduleMatch": true,
+      "preferencesMatch": true,
+      "masteryReadOnly": true,
+      "levelKeysMatch": true
+    },
+    {
+      "offline": true,
+      "restoreRequests": 0,
+      "previewUnchanged": true,
+      "repeatUnchanged": true,
+      "checkpointsAndScoresMatch": true,
+      "reviewHistoryAndScheduleMatch": true,
+      "preferencesMatch": true,
+      "masteryReadOnly": true,
+      "levelKeysMatch": true
+    }
+  ],
+  "errors": []
+}

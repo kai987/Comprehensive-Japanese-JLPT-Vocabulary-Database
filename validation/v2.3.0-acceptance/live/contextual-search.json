@@ -1,0 +1,206 @@
+{
+  "root": "https://kai987.github.io/Comprehensive-Japanese-JLPT-Vocabulary-Database/",
+  "catalog": "9db8161e03fce9f11220",
+  "fixtureSHA256": "d4ffc33db3dc2eb2a7f07de42b6d5205f63ad409fac60c502edca50f8920f128",
+  "cases": [
+    {
+      "name": "meal",
+      "entry": 1358280,
+      "sense": 1,
+      "evidence": "pattern",
+      "source": "https://tatoeba.org/en/sentences/show/193344"
+    },
+    {
+      "name": "glasses",
+      "entry": 1207610,
+      "sense": 3,
+      "evidence": "pattern",
+      "source": "https://tatoeba.org/en/sentences/show/103969"
+    },
+    {
+      "name": "call",
+      "entry": 1207610,
+      "sense": 4,
+      "evidence": "example",
+      "source": "https://tatoeba.org/en/sentences/show/173049"
+    },
+    {
+      "name": "duration",
+      "entry": 1207610,
+      "sense": 5,
+      "evidence": "pattern",
+      "source": "https://tatoeba.org/en/sentences/show/215068"
+    },
+    {
+      "name": "seat",
+      "entry": 1207610,
+      "sense": 11,
+      "evidence": "pattern",
+      "source": "https://tatoeba.org/en/sentences/show/236991"
+    },
+    {
+      "name": "second-occurrence",
+      "entry": 1207610,
+      "sense": 3,
+      "evidence": "example",
+      "source": "https://tatoeba.org/en/sentences/show/103969"
+    },
+    {
+      "name": "line",
+      "entry": 1169250,
+      "sense": 5,
+      "evidence": "example",
+      "source": "https://tatoeba.org/en/sentences/show/234881"
+    },
+    {
+      "name": "cold",
+      "entry": 1169250,
+      "sense": 6,
+      "evidence": "example",
+      "source": "https://tatoeba.org/en/sentences/show/191457"
+    },
+    {
+      "name": "dictionary",
+      "entry": 1169250,
+      "sense": 8,
+      "evidence": "example",
+      "source": "https://tatoeba.org/en/sentences/show/147555"
+    },
+    {
+      "name": "homophones",
+      "uncertain": true,
+      "alternatives": [
+        1237410,
+        1476410,
+        1565560,
+        1581610,
+        2543170,
+        2575170,
+        2757660,
+        2869636
+      ]
+    },
+    {
+      "name": "weak-context",
+      "uncertain": true,
+      "alternatives": [
+        1207610,
+        1244720,
+        1253920,
+        1444840,
+        1570710,
+        2208960,
+        2872558,
+        2873522
+      ]
+    },
+    {
+      "name": "other-clause",
+      "uncertain": true,
+      "alternatives": [
+        1207610,
+        1244720,
+        1253920,
+        1444840,
+        1570710,
+        2208960,
+        2872558,
+        2873522
+      ]
+    }
+  ],
+  "words": [
+    {
+      "name": "initial-voicing",
+      "id": 1358340,
+      "position": 1
+    },
+    {
+      "name": "real-verb",
+      "id": 1409090,
+      "position": 1
+    },
+    {
+      "name": "chinese-n1",
+      "id": 1597125,
+      "position": 1
+    },
+    {
+      "name": "chinese-all",
+      "id": 2264460,
+      "position": 8
+    },
+    {
+      "name": "traditional",
+      "id": 1206820,
+      "position": 3
+    },
+    {
+      "name": "english",
+      "id": 1597125,
+      "position": 1
+    },
+    {
+      "name": "voice",
+      "id": 1343950,
+      "position": 1
+    }
+  ],
+  "offline": [
+    {
+      "level": "N5",
+      "id": 1358280,
+      "scopeLimited": true,
+      "offlineReload": true,
+      "historyUnchanged": true
+    },
+    {
+      "level": "N4",
+      "id": 1000590,
+      "scopeLimited": true,
+      "offlineReload": true,
+      "historyUnchanged": true
+    },
+    {
+      "level": "N3",
+      "id": 1002290,
+      "scopeLimited": true,
+      "offlineReload": true,
+      "historyUnchanged": true
+    },
+    {
+      "level": "N2",
+      "id": 1001010,
+      "scopeLimited": true,
+      "offlineReload": true,
+      "historyUnchanged": true
+    },
+    {
+      "level": "N1",
+      "id": 1000260,
+      "scopeLimited": true,
+      "offlineReload": true,
+      "historyUnchanged": true
+    }
+  ],
+  "comparison": {
+    "related": [
+      1597125,
+      2264460
+    ],
+    "homophones": [
+      1237410,
+      1476410
+    ],
+    "missingExampleMarked": true,
+    "readingRestrictions": true
+  },
+  "privateInput": {
+    "leaks": 0,
+    "unexpectedRequests": 0,
+    "historyUnchanged": true,
+    "storageUnchanged": true,
+    "backupUnchanged": true
+  },
+  "errors": []
+}

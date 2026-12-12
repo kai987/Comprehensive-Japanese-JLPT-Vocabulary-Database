@@ -1,0 +1,110 @@
+{
+  "root": "https://kai987.github.io/Comprehensive-Japanese-JLPT-Vocabulary-Database/",
+  "lessons": [
+    {
+      "level": "N5",
+      "lesson": 2,
+      "index": 1,
+      "form": "朝",
+      "answer": "あさ",
+      "options": [
+        "あそこ",
+        "あし",
+        "あたま",
+        "あさ"
+      ]
+    },
+    {
+      "level": "N5",
+      "lesson": 6,
+      "index": 4,
+      "form": "一",
+      "answer": "いち",
+      "options": [
+        "いつか",
+        "いす",
+        "いたい",
+        "いち"
+      ]
+    },
+    {
+      "level": "N4",
+      "lesson": 21,
+      "index": 7,
+      "form": "子",
+      "answer": "こ",
+      "options": [
+        "げんいん",
+        "こ",
+        "こうぎ",
+        "げしゅく"
+      ]
+    },
+    {
+      "level": "N1",
+      "lesson": 33,
+      "index": 1,
+      "form": "乙",
+      "answer": "おつ",
+      "options": [
+        "おどす",
+        "おとも",
+        "おとめ",
+        "おつ"
+      ]
+    }
+  ],
+  "practice": [
+    {
+      "form": "駅",
+      "options": [
+        "おく",
+        "えき",
+        "なん",
+        "いろ"
+      ],
+      "answer": "えき"
+    },
+    {
+      "form": "どう致しまして",
+      "options": [
+        "いっさくじつ",
+        "どういたしまして",
+        "いっさくねん",
+        "りゅうがくせい"
+      ],
+      "answer": "どういたしまして"
+    },
+    {
+      "form": "習う",
+      "options": [
+        "おきる",
+        "おさけ",
+        "わかい",
+        "ならう"
+      ],
+      "answer": "ならう"
+    },
+    {
+      "form": "時々",
+      "options": [
+        "らいねん",
+        "ときどき",
+        "いっしょ",
+        "いもうと"
+      ],
+      "answer": "ときどき"
+    },
+    {
+      "form": "悪い",
+      "options": [
+        "なまえ",
+        "わたし",
+        "わるい",
+        "おおい"
+      ],
+      "answer": "わるい"
+    }
+  ],
+  "errors": []
+}

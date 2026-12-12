@@ -1,0 +1,26 @@
+{
+  "fixture": "d4ffc33db3dc2eb2a7f07de42b6d5205f63ad409fac60c502edca50f8920f128",
+  "base": "dc18f29f7f6f1c277a3f0c623369ecbd6cd1ae63",
+  "head": "b3f269b37f5494d99e054060fa63f82a90ab561e",
+  "merge": "d41c53174c1b6436456b835f6335d51c903cfe51",
+  "ordinarySpans": {
+    "v2.2.0": 9,
+    "v2.3.0": 9,
+    "total": 12
+  },
+  "ordinaryWords": {
+    "v2.2.0": 6,
+    "v2.3.0": 7,
+    "total": 7
+  },
+  "sentenceLookup": {
+    "v2.2.0": null,
+    "v2.3.0": {
+      "contextPredictions": 9,
+      "sourceClues": 5,
+      "ruleClues": 4,
+      "retainedAlternatives": 3
+    }
+  },
+  "interpretation": "The previous release had no sentence mode. Ordinary selected spans measure candidate presence, not sense accuracy. These curated cases cannot measure accuracy on arbitrary input."
+}

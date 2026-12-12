@@ -1,0 +1,30 @@
+{
+  "version": "2.3.0",
+  "base": "dc18f29f7f6f1c277a3f0c623369ecbd6cd1ae63",
+  "head": "b3f269b37f5494d99e054060fa63f82a90ab561e",
+  "testMerge": "fa07f33d9e1dae51d8d402c14c93c3779d156b90",
+  "merge": "d41c53174c1b6436456b835f6335d51c903cfe51",
+  "tree": "0ff5f8c3c021bdf26bebeafa78d9cbcddac8aff7",
+  "branches": [
+    "feat/v2.3.0-contextual-search",
+    "archive/v2.3.0-acceptance"
+  ],
+  "pr": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/pull/99",
+  "generatedAssetsSHA256": {
+    "adaptive-evidence.json": "4cdfc2a38c6a3020e5c36fb8ea5cfe7e50bd10859db7fc94d5e83381feb9013a",
+    "progress-courses.json": "471da9d595d51b075004d8c9b96d8aa476a273d19c7f0229def792ba1a8fcde4",
+    "reading-variants.json": "39c2982eeec0836f3e753bd01c232b34cf1e8d34d07508380634f590e86b8912"
+  },
+  "sourceInventorySHA256": "1200028165f1d60c46b46f4c19f2d10c6be580200ce17453c1be85b42183ebcf",
+  "verifiedCatalogFiles": 4015,
+  "liveFiles": 39,
+  "legacyFixtureSHA256": "cf52b06571a54b5bae76b642c61e7793339fa6ddca54ed1bdce72edc1c82cc6c",
+  "webPassed": 208,
+  "integrationPassed": 10,
+  "pythonPassed": 562,
+  "pythonSkipped": 0,
+  "pythonSourceLockSHA256": "cd693f10d6acca230b6a76009342f9156c9934701b5999dbaaf8b0c9431ef338",
+  "strictTypeScript": true,
+  "build": true,
+  "syntheticProfilesOnly": true
+}
