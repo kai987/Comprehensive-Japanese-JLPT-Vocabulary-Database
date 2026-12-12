@@ -3,7 +3,7 @@ import type {Paper} from './exam-content.ts';
 
 export const duration=600000;
 export type Attempt={
- id:string;set:string;digest:string;kind:'first'|'repeat'|'retry';parent?:string;
+ lastEdit?:string;id:string;set:string;digest:string;kind:'first'|'repeat'|'retry';parent?:string;
  timed:boolean;started:number;updated:number;revision:number;
  items:number[];answers:(number|null)[];flags:boolean[];index:number;
 };
@@ -14,9 +14,9 @@ export type Session={active?:Attempt;history:Report[]};
 export type Command=
  | {type:'read'}
  | {type:'start';id:string;set:string;digest:string;timed:boolean;parent?:string}
- | {id:string;revision:number;type:'answer';choice:number|null}
- | {id:string;revision:number;type:'move';index:number}
- | {id:string;revision:number;type:'flag'|'submit'};
+ | {id:string;revision:number;nonce?:string;atIndex?:number;type:'answer';choice:number|null}
+ | {id:string;revision:number;nonce?:string;atIndex?:number;type:'move';index:number}
+ | {id:string;revision:number;nonce?:string;atIndex?:number;type:'flag'|'submit'};
 export type Change={active?:Attempt;report?:Report;stale?:boolean};
 
 const inRange=(v:number,length:number)=>Number.isInteger(v)&&v>=0&&v<length;
@@ -78,9 +78,14 @@ export function transition(state:Session,command:Command,now:number):Change{
  const time=Math.max(row.updated,now);
  if(time>=deadline(row))return finish(row,set,time);
  if(command.type==='read')return {active:row};
+ // The previous document may have committed immediately before reload,
+ // without getting a chance to remove the pending edit.
+ if('nonce' in command&&command.nonce&&command.nonce===row.lastEdit&&command.id===row.id&&
+    command.revision+1===row.revision)return {active:row};
  if(command.type==='start'||command.id!==row.id||command.revision!==row.revision)return {active:row,stale:true};
+ if(command.atIndex!==undefined&&command.atIndex!==row.index)return {active:row,stale:true};
  if(command.type==='submit')return finish(row,set,time);
- const next={...row,updated:time,revision:row.revision+1};
+ const next={...row,updated:time,revision:row.revision+1,lastEdit:command.nonce};
  if(command.type==='move')next.index=command.index;
  if(command.type==='answer')next.answers=row.answers.map((a,n)=>n===row.index?command.choice:a);
  if(command.type==='flag')next.flags=row.flags.map((v,n)=>n===row.index?!v:v);
