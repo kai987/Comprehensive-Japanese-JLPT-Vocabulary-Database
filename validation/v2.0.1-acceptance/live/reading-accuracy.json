@@ -1,0 +1,110 @@
+{
+  "root": "https://kai987.github.io/Comprehensive-Japanese-JLPT-Vocabulary-Database/",
+  "lessons": [
+    {
+      "level": "N5",
+      "lesson": 2,
+      "index": 1,
+      "form": "朝",
+      "answer": "あさ",
+      "options": [
+        "あたま",
+        "あそこ",
+        "あさ",
+        "あし"
+      ]
+    },
+    {
+      "level": "N5",
+      "lesson": 6,
+      "index": 4,
+      "form": "一",
+      "answer": "いち",
+      "options": [
+        "いち",
+        "いす",
+        "いたい",
+        "いつか"
+      ]
+    },
+    {
+      "level": "N4",
+      "lesson": 21,
+      "index": 7,
+      "form": "子",
+      "answer": "こ",
+      "options": [
+        "げんいん",
+        "こうぎ",
+        "こ",
+        "こうがい"
+      ]
+    },
+    {
+      "level": "N1",
+      "lesson": 33,
+      "index": 1,
+      "form": "乙",
+      "answer": "おつ",
+      "options": [
+        "おとめ",
+        "おどす",
+        "おつ",
+        "おとも"
+      ]
+    }
+  ],
+  "practice": [
+    {
+      "form": "禽",
+      "options": [
+        "なに",
+        "はし",
+        "にし",
+        "とり"
+      ],
+      "answer": "とり"
+    },
+    {
+      "form": "吞む",
+      "options": [
+        "のる",
+        "どれ",
+        "つき",
+        "のむ"
+      ],
+      "answer": "のむ"
+    },
+    {
+      "form": "脱ぐ",
+      "options": [
+        "はん",
+        "ねこ",
+        "ぬぐ",
+        "など"
+      ],
+      "answer": "ぬぐ"
+    },
+    {
+      "form": "賑やか",
+      "options": [
+        "にぎやか",
+        "ちゃわん",
+        "たいせち",
+        "たのしい"
+      ],
+      "answer": "にぎやか"
+    },
+    {
+      "form": "近い",
+      "options": [
+        "ちかい",
+        "ににん",
+        "ながい",
+        "はなし"
+      ],
+      "answer": "ちかい"
+    }
+  ],
+  "errors": []
+}

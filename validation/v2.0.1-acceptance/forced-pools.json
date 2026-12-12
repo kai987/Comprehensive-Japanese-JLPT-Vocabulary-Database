@@ -1,0 +1,100 @@
+{
+  "catalog": "9db8161e03fce9f11220",
+  "inventorySha256": "1200028165f1d60c46b46f4c19f2d10c6be580200ce17453c1be85b42183ebcf",
+  "method": "For each potentially ambiguous reading option supplied by a different spelling in the same lesson or level, force it into a three-alternative pool with two safe options. Confirm the previous generator offers the alternative as a wrong answer, the patch declines the sparse pool, and a third safe option restores the question. These are constructed pools, not observed frequencies.",
+  "levels": [
+    {
+      "level": "N5",
+      "guided": [
+        {
+          "lesson": 2,
+          "form": "朝",
+          "answer": "あさ",
+          "alternative": "あした",
+          "source": "明日"
+        },
+        {
+          "lesson": 6,
+          "form": "一",
+          "answer": "いち",
+          "alternative": "いつ",
+          "source": "何時"
+        }
+      ],
+      "practiceChallenges": 32
+    },
+    {
+      "level": "N4",
+      "guided": [
+        {
+          "lesson": 6,
+          "form": "裏",
+          "answer": "うら",
+          "alternative": "うち",
+          "source": "内"
+        },
+        {
+          "lesson": 21,
+          "form": "子",
+          "answer": "こ",
+          "alternative": "こう",
+          "source": "斯う"
+        }
+      ],
+      "practiceChallenges": 18
+    },
+    {
+      "level": "N3",
+      "guided": [
+        {
+          "lesson": 98,
+          "form": "偶",
+          "answer": "たま",
+          "alternative": "たまたま",
+          "source": "偶々"
+        }
+      ],
+      "practiceChallenges": 112
+    },
+    {
+      "level": "N2",
+      "guided": [
+        {
+          "lesson": 7,
+          "form": "一段",
+          "answer": "いちだん",
+          "alternative": "いったん",
+          "source": "一旦"
+        }
+      ],
+      "practiceChallenges": 14
+    },
+    {
+      "level": "N1",
+      "guided": [
+        {
+          "lesson": 33,
+          "form": "乙",
+          "answer": "おつ",
+          "alternative": "おと",
+          "source": "弟"
+        },
+        {
+          "lesson": 36,
+          "form": "疎か",
+          "answer": "おろそか",
+          "alternative": "おろか",
+          "source": "愚か"
+        },
+        {
+          "lesson": 278,
+          "form": "無口",
+          "answer": "むくち",
+          "alternative": "むこう",
+          "source": "無効"
+        }
+      ],
+      "practiceChallenges": 103
+    }
+  ]
+}

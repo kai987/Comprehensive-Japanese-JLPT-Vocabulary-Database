@@ -1,0 +1,21 @@
+{
+  "version": "2.0.1",
+  "base": "c90303307d6b749fc1654530638b5868ce1fb764",
+  "head": "176db61e5682a5284ac658af2cea2593cf7044b7",
+  "merge": "79f1f04981f1a13312ad99a7585547f7240cb3c7",
+  "testMerge": "a4ebb8ab00e901b4ab8f700d57eafce35992e72f",
+  "tree": "4bf84c3cd580e36baaad00129e0226042df4b0eb",
+  "branches": [
+    "feat/v2.0.1-learning-accuracy",
+    "archive/v2.0.1-acceptance"
+  ],
+  "pr": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/pull/96",
+  "generatedIndexSha256": "39c2982eeec0836f3e753bd01c232b34cf1e8d34d07508380634f590e86b8912",
+  "verifiedCatalogFiles": 4015,
+  "webPassed": 181,
+  "pythonRun": 562,
+  "pythonSkipped": 2,
+  "integrationPassed": 10,
+  "practiceReadingPrompts": 6478,
+  "forcedCases": 288
+}

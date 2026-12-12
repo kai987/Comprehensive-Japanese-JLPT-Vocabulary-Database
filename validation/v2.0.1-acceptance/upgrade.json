@@ -1,0 +1,49 @@
+{
+  "before": {
+    "app": "./assets/index-DzMDQ3xW.js",
+    "level": "N5",
+    "lesson": 2,
+    "step": 3,
+    "word": "足",
+    "course": "4c88c0e83e493f59740da302facc16cfdb2a576420cf7ee20d3959b9b67c179b",
+    "checkpointHash": "4b5cc88dd9ca51d048366ef8dd0491e81a8fa0ab31633644682eee01271b219a",
+    "cardHash": "fbaf6e363285407eacf678814b165572084176ef179830896ef0b006ac2b6c8c"
+  },
+  "after": {
+    "app": "./assets/index-CB46Dwok.js",
+    "level": "N5",
+    "lesson": 2,
+    "step": 3,
+    "word": "足",
+    "course": "4c88c0e83e493f59740da302facc16cfdb2a576420cf7ee20d3959b9b67c179b",
+    "checkpointHash": "4b5cc88dd9ca51d048366ef8dd0491e81a8fa0ab31633644682eee01271b219a",
+    "cardHash": "fbaf6e363285407eacf678814b165572084176ef179830896ef0b006ac2b6c8c"
+  },
+  "backupSha256": "721db9b71f25b447b6c70a5c9ac18b8f47d3bf9844674e36489c248cb0f45727",
+  "backupBytesMatch": true,
+  "offlineBefore": {
+    "src": "./assets/index-DzMDQ3xW.js",
+    "download": "0074d0f9d39de84196d7b11a780cecfc14ee6b15a10f3e1764859aa71cc76d8d",
+    "level": "N5",
+    "step": 3,
+    "form": "足",
+    "offline": true
+  },
+  "offlineAfter": {
+    "src": "./assets/index-CB46Dwok.js",
+    "download": "0074d0f9d39de84196d7b11a780cecfc14ee6b15a10f3e1764859aa71cc76d8d",
+    "level": "N5",
+    "step": 3,
+    "form": "足",
+    "offline": true,
+    "quiz": {
+      "form": "朝",
+      "choices": [
+        "あそこ",
+        "あさ",
+        "あし",
+        "あそぶ"
+      ]
+    }
+  }
+}
