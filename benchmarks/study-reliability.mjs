@@ -73,7 +73,7 @@ async function study(tab){
 }
 async function stored(tab){
  return tab.evaluate(()=>new Promise((resolve,reject)=>{
-  const request=indexedDB.open('comprehensive-japanese-jlpt-study-v1',1);
+  const request=indexedDB.open('comprehensive-japanese-jlpt-study-v1');
   request.onerror=()=>reject(request.error);
   request.onsuccess=()=>{
    const db=request.result,transaction=db.transaction('cards','readonly'),rows=transaction.objectStore('cards').getAll();
@@ -179,6 +179,7 @@ try{
  assert.equal(exported.format,'jlpt-study');assert.equal(exported.schema,1);assert.equal(exported.cards.length,2);assert.ok(raw.byteLength<=25*1024*1024);
  assert.deepEqual(exported.cards,original);
  await idle(page);await page.locator('.backup input[type="file"]').setInputFiles(file);
+ await page.locator('[data-confirm]').click();
  await page.locator('.study [role="status"]').filter({hasText:'备份合并成功'}).waitFor();await idle(page);
  assert.deepEqual(await stored(page),original);await metric(page,'卡片总数',2);await metric(page,'复习次数',2);
  checks.push({backup_schema:exported.schema,backup_bytes:raw.byteLength,export_import_exact_roundtrip:true,duplicate_cards_added:0});

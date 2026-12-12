@@ -1,3 +1,4 @@
+import {settingsChanged} from './progress-settings.ts';
 import {useEffect,useRef,useState} from 'react';
 import type {FormEvent,ComponentType} from 'react';
 import {createSearchDraft} from './search-draft.ts';
@@ -48,6 +49,14 @@ export function useDictionaryModel(){
  const learningRequest=useRef(0);
  const navigation=useRef<ReturnType<typeof createDictionaryNavigation>>(undefined),dictionaryRoute=useRef<DictionaryRoute>(undefined);
  useEffect(()=>applyTheme(theme),[theme]);
+ useEffect(()=>{
+  const update=()=>{
+   setTheme(readTheme());
+   try{hintPreference.current=localStorage.getItem('jlpt-search-hints')!=='off';showHints(hintPreference.current)}catch{}
+  };
+  window.addEventListener(settingsChanged,update);
+  return ()=>window.removeEventListener(settingsChanged,update);
+ },[]);
  // Load asynchronously without a Suspense reveal delay; hover/focus may start it
  // earlier, but normal dictionary visits do not fetch FSRS.
  useEffect(()=>{

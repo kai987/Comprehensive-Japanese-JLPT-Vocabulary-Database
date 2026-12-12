@@ -52,6 +52,7 @@ async function measure(root,variant,round){
   });
   await page.goto(new URL('#review',root).href);
   await page.locator('.backup input').setInputFiles({name:'deck.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(input))});
+  if(await page.locator('.progress-backup').count())await page.locator('[data-confirm]').click();
   await page.locator('.study [role=status]').filter({hasText:'备份合并成功'}).waitFor();
   const metrics=()=>page.locator('.metrics strong').allTextContents();
   assert.deepEqual(await metrics(),[String(count),'1',String(count-1)]);

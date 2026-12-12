@@ -78,7 +78,7 @@ try{
  const cards=page=>page.evaluate(async()=>{
   const name='comprehensive-japanese-jlpt-study-v1';
   if(!(await indexedDB.databases()).some(x=>x.name===name))return [];
-  return await new Promise((resolve,reject)=>{const open=indexedDB.open(name,1);open.onerror=()=>reject(open.error);open.onsuccess=()=>{const db=open.result;try{const tx=db.transaction('cards','readonly'),req=tx.objectStore('cards').getAll();req.onerror=()=>reject(req.error);req.onsuccess=()=>resolve(req.result);tx.oncomplete=()=>db.close()}catch(error){db.close();reject(error)}}});
+  return await new Promise((resolve,reject)=>{const open=indexedDB.open(name);open.onerror=()=>reject(open.error);open.onsuccess=()=>{const db=open.result;try{const tx=db.transaction('cards','readonly'),req=tx.objectStore('cards').getAll();req.onerror=()=>reject(req.error);req.onsuccess=()=>resolve(req.result);tx.oncomplete=()=>db.close()}catch(error){db.close();reject(error)}}});
  });
  stage='IT live dictionary handoff';
  await load(it,selected.it.url);

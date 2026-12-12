@@ -4,7 +4,7 @@
 
 [日本語（主 README）](../README.md) | [English](README.en.md) | 简体中文
 
-[![Version](https://img.shields.io/badge/release-V2.0.1-blue)](../web/package.json)
+[![Version](https://img.shields.io/badge/release-V2.1.0-blue)](../web/package.json)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-blue)](../requirements.txt)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](../LICENSE)
 [![CI](https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/workflows/ci.yml/badge.svg)](https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/workflows/ci.yml)
@@ -28,6 +28,8 @@
 | 数据质量验证 | 来源追踪与 SHA-256 完整性检查、独立审计、缓存恢复及真实数据浏览器回归测试 |
 
 ## 数据发布情况
+
+**[V2.1.0](v2.1.0.md)** 支持一次备份五个等级的课程进度、复习卡片和偏好设置。恢复前可预览更改，逐项处理冲突。词典更新后仅迁移词条和顺序均通过核对的课程。
 
 **[V2.0.1](v2.0.1.md)** 修正了课程和练习中的读音选项，避免把同一写法的其他正确读音列为错误答案。离线学习同样适用，原有课程进度保持不变。
 

@@ -11,6 +11,6 @@ export function applyTheme(theme:Theme){
   document.querySelector('meta[name="theme-color"]')?.setAttribute('content',dark?'#10191d':'#f2f5f3');
  };
  update();query.addEventListener?.('change',update);
- try{localStorage.setItem(THEME_KEY,theme)}catch{}
+ try{if(theme!=='system'||localStorage.getItem(THEME_KEY)!==null)localStorage.setItem(THEME_KEY,theme)}catch{}
  return ()=>query.removeEventListener?.('change',update);
 }

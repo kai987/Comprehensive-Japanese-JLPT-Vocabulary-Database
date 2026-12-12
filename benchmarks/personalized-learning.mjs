@@ -25,7 +25,7 @@ const shot=async name=>{
 };
 async function history(){
  return page.evaluate(()=>new Promise((ok,fail)=>{
-  const req=indexedDB.open('comprehensive-japanese-jlpt-study-v1',1);
+  const req=indexedDB.open('comprehensive-japanese-jlpt-study-v1');
   req.onerror=()=>fail(req.error);
   req.onsuccess=()=>{
    const db=req.result,rows=db.transaction('cards').objectStore('cards').getAll();
@@ -60,6 +60,7 @@ try{
  await at('.study-nav').waitFor();
  await at('.ui-switch select').selectOption('en');
  await at('.backup input').setInputFiles({name:'synthetic.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(backup(cards)))});
+ await page.locator('[data-confirm]').click();
  await at('.study [role=status]').filter({hasText:'Backup merged'}).waitFor();
  const original=await history();
  assert.equal(original.length,ids.length);

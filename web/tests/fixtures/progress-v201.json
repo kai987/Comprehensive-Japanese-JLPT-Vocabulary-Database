@@ -1,0 +1,63 @@
+{
+  "base": "79f1f04981f1a13312ad99a7585547f7240cb3c7",
+  "lessons": {
+    "format": "jlpt-course-progress",
+    "schema": 1,
+    "level": "N5",
+    "key": "4c88c0e83e493f59740da302facc16cfdb2a576420cf7ee20d3959b9b67c179b",
+    "lessons": [
+      {
+        "key": "4c88c0e83e493f59740da302facc16cfdb2a576420cf7ee20d3959b9b67c179b",
+        "lesson": 2,
+        "step": 20,
+        "answers": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          true,
+          true,
+          true,
+          true
+        ],
+        "best": 9,
+        "revision": 20,
+        "updated": 1767416400020
+      }
+    ]
+  },
+  "review": {
+    "format": "jlpt-study",
+    "schema": 1,
+    "engine": "ts-fsrs@5.4.2/FSRS-6/0.9/no-fuzz",
+    "cards": [
+      {
+        "key": "[1428280,\"朝\",\"あさ\"]",
+        "entryId": 1428280,
+        "form": "朝",
+        "reading": "あさ",
+        "createdAt": 1767416400000,
+        "bindings": [
+          {
+            "snapshot": "18bcfffb78a3d3d00b2d54280aa9569bceb712dd251e4cf1b0214f03c392df66",
+            "signature": "3a156fbbd41cc6eb0678eca64fe3b99923678b320b84211483621621770848fd",
+            "at": 1767416400000,
+            "reason": "created"
+          }
+        ],
+        "reviews": [
+          {
+            "at": 1767416401000,
+            "grade": 3
+          },
+          {
+            "at": 1768712400000,
+            "grade": 4
+          }
+        ]
+      }
+    ]
+  }
+}

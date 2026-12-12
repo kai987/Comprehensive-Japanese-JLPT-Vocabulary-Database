@@ -23,7 +23,7 @@ const word=async n=>at('.step-head h2').filter({hasText:'Study words · '+n+' / 
 const step=async()=>at('.lesson-view .round-nav button').last().click();
 async function cards(){
  return page.evaluate(()=>new Promise((resolve,reject)=>{
-  const open=indexedDB.open('comprehensive-japanese-jlpt-study-v1',1);
+  const open=indexedDB.open('comprehensive-japanese-jlpt-study-v1');
   open.onerror=()=>reject(open.error);
   open.onsuccess=()=>{
    const db=open.result,req=db.transaction('cards').objectStore('cards').getAll();
@@ -115,6 +115,7 @@ try{
  await fresh.locator('.ui-switch select').selectOption('en');
  await fresh.locator('.lesson-backup summary').click();
  await fresh.locator('.lesson-backup input').setInputFiles({name:'lesson.json',mimeType:'application/json',buffer:bytes});
+ await fresh.locator('[data-confirm]').click();
  await fresh.locator('[data-lesson="1"]').filter({hasText:'Best'}).waitFor();
  await fresh.locator('.learn-today button').last().click();
  await fresh.locator('.practice-setup').waitFor();

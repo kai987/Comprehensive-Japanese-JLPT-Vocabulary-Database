@@ -20,6 +20,8 @@ A Japanese vocabulary database for JLPT N1–N5 and general Japanese learning, w
 
 ## Published data
 
+**[V2.1.0](v2.1.0.md)** saves lessons across all five levels, scheduled cards and preferences in one local file. Preview changes and choose which conflicts to replace. After a dictionary update, only verified lesson matches can transfer.
+
 **[V2.0.1](v2.0.1.md)** excludes other valid readings of the same spelling from wrong answers in lessons and practice, including offline. Existing course progress carries over.
 
 **[V2.0.0](v2.0.0.md)** adds **Learn**, with 780 guided lessons covering all 7,777 N5–N1 entries. Study examples, check recall and send missed words to review. Resume on the same device with a saved level or transfer a level's progress using a separate lesson backup.

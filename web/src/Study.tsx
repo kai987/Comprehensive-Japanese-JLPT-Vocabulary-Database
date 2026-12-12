@@ -1,3 +1,4 @@
+import {ProgressBackup} from './ProgressBackup.tsx';
 import {DailyGoal,StudyProgress} from './StudyProgress.tsx';
 import {studyProgress} from './study-progress.ts';
 import {Practice} from './Practice.tsx';
@@ -10,11 +11,11 @@ import {detail} from './catalog-client.ts';
 import type {Entry,Manifest} from './catalog.ts';
 import type {ReviewRoute} from './dictionary-route.ts';
 import {studyMeaning} from './study-meaning.ts';
-import {loadCards,createStudySession,dueCount,nextDueCard,preview,appendReview,bindingStatus,rebind,signature,importCards} from './review.ts';
+import {loadCards,createStudySession,dueCount,nextDueCard,preview,appendReview,bindingStatus,rebind,signature} from './review.ts';
 import type {StudyCard,StudySnapshot} from './review.ts';
 import {observeStudyWrites} from './study-notifications.ts';
 import {createLatestRequest} from './request-queue.ts';
-import {createBackupVolumes,readBackupFile} from './study-backup.ts';
+import {createBackupVolumes} from './study-backup.ts';
 import {definitionLanguage,rememberDefinitionLanguage} from './japanese-definitions.ts';
 
 const grades:Record<number,string>={[Rating.Again]:'忘记',[Rating.Hard]:'困难',[Rating.Good]:'记得',[Rating.Easy]:'容易'};
@@ -110,11 +111,6 @@ export function StudyPanel({meta,destination}:{meta:Manifest;destination?:Review
    else setMessage(t("备份已分为 ")+files.length+t(" 卷。请保存下方全部文件；恢复时逐卷导入，每卷都会安全合并。"));
   }catch(e){setMessage(String(e))}finally{release()}
  }
- async function restore(file?:File){
-  if(!file||lock.current)return;lock.current=true;setBusy(true);let imported=false;
-  try{const n=await importCards(await readBackupFile(file));imported=true;await refresh();setActive(undefined);setMessage(t("备份合并成功，共 ")+n+t(" 张卡片；如有其他分卷，请继续导入。"))}
-  catch(e){setMessage((imported?t("备份已合并，但列表刷新失败，请重新加载："):t("未修改原记录："))+String(e))}finally{release()}
- }
  const current=active?.card,e=active?.entry;
  const showMeaning=reveal||active?.status==='changed';
  const meaning=useMemo(()=>showMeaning?studyMeaning(e,current,language,t):'',[showMeaning,e,current,language,t]);
@@ -134,7 +130,12 @@ export function StudyPanel({meta,destination}:{meta:Manifest;destination?:Review
  {active&&current&&<article className="flash"><small>JMdict #{current.entryId} {t("· 已复习")} {current.reviews.length} {t("次")}</small><h2 lang="ja">{current.form}</h2>
  {active.status==='changed'?<><p>{t("该词条的表记、读音或义项已变化，请核对后再复习。历史不会自动覆盖。")}</p><p>{current.reading} · {e?.forms.join('・')} · {e?.readings.join('・')}</p><p>{meaning}</p><button disabled={busy} onClick={()=>void approve()}>{t("确认仍为同一学习词条，保留历史")}</button></>:active.status==='unavailable'?<p>{t("原表记与读音无法安全绑定到当前词典，保留旧卡片与备份。")}</p>:reveal?<><p lang="ja">{current.reading}</p><p className="zh">{meaning}</p><div className="ratings">{preview(current,Date.now()).map(x=><button key={x.grade} disabled={busy} onClick={()=>void rate(x.grade as Grade)}>{t(grades[x.grade])}<small>{date(x.due,lang)}</small></button>)}</div></>:<button disabled={busy} onClick={()=>setReveal(true)}>{t("显示读音与释义")}</button>}
  <button className="secondary" disabled={busy} onClick={()=>{skipped.current.add(current.key);void next(snapshot)}}>{t("本轮跳过（不记分）")}</button></article>}
- <div className="backup"><button className="secondary" disabled={busy} onClick={()=>void download()}>{t("导出学习备份")}</button><label>{t("导入并安全合并")}<input type="file" accept=".json,application/json" disabled={busy} onChange={ev=>{void restore(ev.target.files?.[0]);ev.target.value=''}}/></label></div>
+ <ProgressBackup meta={meta} disabled={busy} onChange={async()=>{
+  await refresh();setLanguage(definitionLanguage());setActive(undefined);setMessage('');setDownloads([]);
+ }}>
+  <button className="secondary" disabled={busy} onClick={()=>void download()}>{t("导出学习备份")}</button>
+  <span>{t('仅复习卡片')}</span>
+ </ProgressBackup>
  {downloads.length>0&&<div aria-label={t("学习备份下载")}><p>{downloads.length>1?t("请保存全部分卷，恢复时逐卷导入："):t("备份下载：")}</p><ul>{downloads.map(file=><li key={file.url}><a href={file.url} download={file.filename}>{file.filename}</a></li>)}</ul></div>}
  <CardList cards={cards}/>
  </>}
