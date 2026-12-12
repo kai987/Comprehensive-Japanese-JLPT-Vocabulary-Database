@@ -485,6 +485,7 @@ jobs:
           mkdir -p "$RUNNER_TEMP/build-report"
           python ci/verified_catalog_transfer.py restore "$RUNNER_TEMP/catalog-input" "$RUNNER_TEMP/verified-candidate" "$PRODUCER" --bundle-sha256 "$BUNDLE_SHA256" --lock-sha256 "$LOCK_SHA256" > "$RUNNER_TEMP/build-report/browser-catalog.json"
           ln -s "$RUNNER_TEMP/verified-candidate" web/dist/data
+          python3 ci/offline_levels.py web/dist/data web/dist/offline-levels > "$RUNNER_TEMP/build-report/levels.json"
       - name: Verify Chinese reference and original translation positions on real data
         run: |
           set -euo pipefail
@@ -496,6 +497,7 @@ jobs:
           node benchmarks/dictionary-navigation.mjs http://127.0.0.1:8765/ "$RUNNER_TEMP/build-report/dictionary-navigation.json" || browser_status=1
           node benchmarks/study-reliability.mjs http://127.0.0.1:8765/ "$RUNNER_TEMP/build-report" || browser_status=1
           node --experimental-strip-types benchmarks/personalized-learning.mjs http://127.0.0.1:8765/ "$RUNNER_TEMP/build-report" || browser_status=1
+          node benchmarks/offline-levels.mjs http://127.0.0.1:8765/ "$RUNNER_TEMP/build-report" || browser_status=1
           node benchmarks/paged-browser-performance.mjs http://127.0.0.1:8765/ "$RUNNER_TEMP/build-report" || browser_status=1
           node benchmarks/japanese-definitions.mjs http://127.0.0.1:8765/ "$RUNNER_TEMP/build-report" || browser_status=1
           node benchmarks/pitch-accent-browser.mjs http://127.0.0.1:8765/ "$RUNNER_TEMP/build-report" || browser_status=1

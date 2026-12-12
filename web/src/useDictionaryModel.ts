@@ -78,6 +78,7 @@ export function useDictionaryModel(){
   setDetailReveal({isCurrent:()=>current()&&selected===selection.current});
  }
  async function run(m:Manifest,q:string,r:string,l:string,p:string,ranking=false,action:NavigationAction='push',searchBy:SearchMode='auto'){
+  l=m.offlineLevel??l;
   const {token,signal}=begin();setView(ranking?'ranked':'search');
   const meaningOnly=searchBy==='en'?'en':searchBy==='zh';
   const supported=m.mode==='public'&&(searchBy==='en'?m.englishSearch:m.chineseSearch)===1;
@@ -88,6 +89,7 @@ export function useDictionaryModel(){
   catch(e){if(token===request.current)setError(String(e))}finally{if(token===request.current)setBusy(false)}
  }
  async function loadBrowse(m:Manifest,g:string,l:string,p:string,page=1,action:NavigationAction='push',keepMode:SearchMode='auto'){
+  l=m.offlineLevel??l;
   const {token,signal}=begin();setView('browse');setKana(g);draft.set('','');setSearchMode(keepMode);
   setLevel(l);setPos(p);remember({kind:'browse',kana:g,level:l,pos:p,page},action);
   setHeading(g==='all'?(p?posLabel(p):'全部词汇'):g==='other'?'其他读音':'「'+g+'」行词汇');
@@ -141,7 +143,7 @@ export function useDictionaryModel(){
   if(route.kind==='invalid'||route.kind==='ranked'){
    begin();dictionaryRoute.current=undefined;setBusy(false);setLevel('');setPos('');draft.set('','');setSearchMode('auto');setHeading('词汇浏览');setError('共享链接或筛选条件无效，请直接检索词汇。');return;
   }
-  const l=m.sources.includes('levels')||m.sources.includes('priority')?'N1':'';setLevel(l);
+  const l=m.offlineLevel??(m.sources.includes('levels')||m.sources.includes('priority')?'N1':'');setLevel(l);
   if(m.kanaIndex)void loadBrowse(m,'あ',l,'',1,'replace');else if(l)void run(m,'','',l,'',false,'replace');
  }
  useEffect(()=>{

@@ -2,7 +2,7 @@ name: Public vocabulary Pages
 on:
   push:
     branches: [main]
-    paths: ['web/**', 'scripts/**', 'ci/catalog_transport.py', 'ci/catalog_reuse.py', 'ci/frozen-source-pair.json', 'requirements*.txt','requirements*.lock','pyproject.toml','uv.lock','poetry.lock', '.github/workflows/pages.yml']
+    paths: ['web/**', 'scripts/**', 'ci/catalog_transport.py', 'ci/catalog_reuse.py', 'ci/offline_levels.py', 'ci/frozen-source-pair.json', 'requirements*.txt','requirements*.lock','pyproject.toml','uv.lock','poetry.lock', '.github/workflows/pages.yml']
   pull_request:
     branches: [main]
     paths: ['ci/catalog_transport.py', 'ci/catalog_reuse.py', '.github/workflows/pages.yml']
@@ -325,6 +325,7 @@ jobs:
           test -f site/index.html
           test -n "$BUNDLE_SHA256"
           python3 ci/catalog_transport.py restore "$RUNNER_TEMP/catalog-transfer" site/data "$PRODUCER" --sha256 "$BUNDLE_SHA256"
+          python3 ci/offline_levels.py site/data site/offline-levels
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

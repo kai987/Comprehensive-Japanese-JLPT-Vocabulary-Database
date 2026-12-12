@@ -1,5 +1,5 @@
 /** Reverse Chinese definition lookup over integrity-verified, lazy shards. */
-import {createAsyncLru} from './cache.ts';
+import {createAsyncLru,createSearchCache} from './cache.ts';
 import {chineseQueries} from './chinese-query.ts';
 import {compareRank,loadRanks} from './search-rank.ts';
 import type {Manifest,Hit} from './catalog.ts';
@@ -12,8 +12,8 @@ function han(c:string){const n=c.codePointAt(0)??0;return n>=0x3400&&n<=0x4dbf||
 function normalized(value:string){return value.normalize('NFKC').trim()}
 export function hasHan(value:string){return [...normalized(value)].some(han)}
 const kana=(s:string)=>normalized(s).replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-96));
-const terms=createAsyncLru<Term[]>(2,{maxWeight:160000,weight:rows=>rows.reduce((n,r)=>n+1+r[1].length,0)});
-const metadata=createAsyncLru<Map<number,Meta>>(24,{maxWeight:30000,weight:rows=>rows.size});
+const terms=createSearchCache<Term[]>(2,{maxWeight:160000,weight:rows=>rows.reduce((n,r)=>n+1+r[1].length,0)});
+const metadata=createSearchCache<Map<number,Meta>>(24,{maxWeight:30000,weight:rows=>rows.size});
 const positive=(v:unknown):v is number=>Number.isSafeInteger(v)&&Number(v)>0;
 const natural=(v:unknown):v is number=>Number.isSafeInteger(v)&&Number(v)>=0;
 const revisions=createAsyncLru<Set<string>>(2);

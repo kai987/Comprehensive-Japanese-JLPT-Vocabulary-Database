@@ -1,4 +1,4 @@
-import {createAsyncLru} from './cache.ts';
+import {createSearchCache} from './cache.ts';
 import type {Hit,Manifest} from './catalog.ts';
 import {compareRank,loadRanks} from './search-rank.ts';
 import type {Reader} from './search-rank.ts';
@@ -7,8 +7,8 @@ type Term=[number,number,number,string];
 type Pair=[string,string];
 type Scope=[number,Pair[]];
 type Group=[number,Scope[]];
-const terms=createAsyncLru<Term[]>(4,{maxWeight:140000,weight:rows=>rows.length});
-const pairs=createAsyncLru<Map<number,Scope[]>>(32,{maxWeight:44000,weight:m=>m.size});
+const terms=createSearchCache<Term[]>(4,{maxWeight:140000,weight:rows=>rows.length});
+const pairs=createSearchCache<Map<number,Scope[]>>(32,{maxWeight:44000,weight:m=>m.size});
 const normalize=(text:string)=>text.normalize('NFKC').toLowerCase().trim().replace(/\s+/g,' ');
 const kana=(text:string)=>text.normalize('NFKC').trim().replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-96));
 const id=(n:unknown)=>Number.isSafeInteger(n)&&Number(n)>0;

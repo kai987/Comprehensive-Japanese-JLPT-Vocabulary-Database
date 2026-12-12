@@ -2,7 +2,7 @@ import {suggest,possibleForms} from './suggestions.ts';
 import {attachPitchAccent,hasPitchMetadata,loadPitchAccent} from './pitch-accent.ts';
 import {pitchInScope} from '../public/sdk/v1/client.mjs';
 import type {PitchPattern,PitchSource,PitchStatus} from './pitch-accent.ts';
-import {createAsyncLru} from './cache.ts';
+import {createAsyncLru,createSearchCache} from './cache.ts';
 import {openPublicManifest,readVerifiedShard} from './public-integrity.ts';
 import {isChineseGlossPairs} from './chinese-gloss-variants.ts';
 import {pagedBrowse} from './paged-browse.ts';
@@ -17,6 +17,8 @@ import {compareRank,loadRanks} from './search-rank.ts';
 export type SearchMode='auto'|'zh'|'en';
 export type SearchOptions={hints?:boolean;meaning?:boolean|'zh'|'en';preview?:boolean;relatedTo?:number};
 export type Manifest={
+ offlineLevel?:string;
+ sourceInventory?:string;
  chineseSearch?:1;
  chineseSearchRevisions?:1;
  chineseSearchTermBuckets?:number;
@@ -132,8 +134,8 @@ let publicDataBase='./data/';
 /** Only the dedicated worker supplies an absolute page-relative base. */
 export function setPublicDataBase(base:string){publicDataBase=base}
 function root(m:Manifest){return publicDataBase+m.version+'/'}
-const searchCache=createAsyncLru<SearchShard>(8,{maxWeight:100000,weight:s=>s.rows.length});
-const detailCache=createAsyncLru<Entry[]>(8,{maxWeight:2500,weight:rows=>rows.length});
+const searchCache=createSearchCache<SearchShard>(8,{maxWeight:100000,weight:s=>s.rows.length});
+const detailCache=createSearchCache<Entry[]>(8,{maxWeight:2500,weight:rows=>rows.length});
 const referenceCache=createAsyncLru<Map<number,ChineseReference[]>>(2);
 function parseReferences(rows:{id:number;references:ChineseReference[]}[],expected:number,bucket?:number){
   const refs=new Map<number,ChineseReference[]>();
@@ -197,7 +199,7 @@ async function chineseDetails(m:Manifest,id:number){
   supplements?supplementBucketCache.get(shardKey(m,suppPath),async()=>parseSupplements(await shardJson(m,suppPath),supplements,entries,bucket)):undefined,
  ]);
 }
-const browseCache=createAsyncLru<KanaRow[]>(5,{maxWeight:260000,weight:rows=>rows.length});
+const browseCache=createSearchCache<KanaRow[]>(5,{maxWeight:260000,weight:rows=>rows.length});
 function shardKey(m:Manifest,path:string){return root(m)+path+'|'+(m.integrityHash??'unchecked')}
 function shardJson<T>(m:Manifest,path:string,missing=false){
  // Direct, non-UI fixture/legacy callers can supply an unsealed manifest.
@@ -208,7 +210,7 @@ function searchRows(m:Manifest,path:string){return searchCache.get(shardKey(m,pa
 function detailRows(m:Manifest,path:string){return detailCache.get(shardKey(m,path),()=>shardJson<Entry[]>(m,path))}
 function cachedRows(m:Manifest,path:string){return browseCache.get(shardKey(m,path),()=>shardJson<KanaRow[]>(m,path))}
 const memberships=new WeakMap<KanaRow[],ReadonlySet<number>>();
-const compactMemberships=createAsyncLru<ReadonlySet<number>>(5,{maxWeight:260000,weight:ids=>ids.size});
+const compactMemberships=createSearchCache<ReadonlySet<number>>(5,{maxWeight:260000,weight:ids=>ids.size});
 async function posMembership(m:Manifest,pos:string){
  if(Object.hasOwn(m,'posMembershipIndex')){
   const expected=m.posCounts?.[pos];

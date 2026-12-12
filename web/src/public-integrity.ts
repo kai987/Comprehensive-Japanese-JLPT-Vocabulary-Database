@@ -4,8 +4,8 @@
  */
 import type {Manifest} from './catalog.ts';
 import {createAsyncLru} from './cache.ts';
-type Proof={bytes:number;sha256:string};
-type Inventory={schema:1;producer:string;files:Record<string,Proof>};
+export type Proof={bytes:number;sha256:string;packedBytes?:number};
+type Inventory={schema:1;producer:string;files:Record<string,Proof>;groups?:Record<string,number>};
 type VerifiedInventory={raw:Uint8Array;value:Inventory};
 export type PublicInventoryTransfer={base:string;version:string;integrityHash:string;bytes:Uint8Array};
 const HASH=/^[a-f0-9]{64}$/,VERSION=/^[a-f0-9]{20}$/;
@@ -35,7 +35,7 @@ function proof(inv:Inventory,key:string):Proof|undefined{
  require(validObject(p)&&Number.isSafeInteger(p.bytes)&&p.bytes>=0&&p.bytes<=MAX_SHARD&&typeof p.sha256==='string'&&HASH.test(p.sha256),'词库分片校验信息无效');
  return p;
 }
-async function checked(raw:Uint8Array,p:Proof|undefined){
+export async function checked(raw:Uint8Array,p:Proof|undefined){
  require(p&&raw.byteLength===p.bytes&&await sha(raw)===p.sha256,'词库快照或文件校验不一致，请刷新后重试');
 }
 function canonicalBase(base:string){
@@ -93,13 +93,45 @@ export async function openPublicManifest(base:string):Promise<Manifest>{
   require(value.englishSearch===1&&value.englishTermBuckets===251&&value.englishPairBuckets===193,'Invalid English search capability');
  // Optional Japanese capability/schema errors are handled by its loader.
  // They must not hide an otherwise verified legacy dictionary entry.
+ if('offlineLevel' in value||'sourceInventory' in value||inv.groups!==undefined){
+  require(typeof value.offlineLevel==='string'&&/^N[1-5]$/.test(value.offlineLevel)&&typeof value.sourceInventory==='string'&&HASH.test(value.sourceInventory)&&validObject(inv.groups),'Invalid offline level');
+  const names=Object.keys(inv.files);
+  require(names.length>1&&names.length<=1024&&names.every(name=>{
+   if(name==='manifest.json')return true;
+   const p=proof(inv,name);
+   return name.startsWith(value.version+'/')&&/^[a-f0-9]{20}\/blocks\/(0|[1-9]\d*)\.json$/.test(name)&&
+    !!p&&p.bytes<=8*1024*1024&&typeof p.packedBytes==='number'&&Number.isSafeInteger(p.packedBytes)&&p.packedBytes>0&&p.packedBytes<=8*1024*1024;
+  }),'Invalid offline block');
+  require(Object.values(inv.groups).every(i=>Number.isSafeInteger(i)&&i>=0&&i<names.length-1&&
+    Object.hasOwn(inv.files,value.version+'/blocks/'+i+'.json')),'Invalid offline block index');
+ }
  const integrityHash=await sha(rawInventory);
  const opened={...value,integrityHash} as unknown as Manifest;
  await inventoryCache.get(publicInventoryKey(base,opened),async()=>({raw:rawInventory,value:inv}));
  return opened;
 }
+// A single level combines many small logical shards. Verify the block before
+// selecting a row. Bound retained decoded blocks separately from search LRUs.
+const blocks=createAsyncLru<Record<string,unknown>>(2);
 export async function readVerifiedShard<T>(base:string,m:Manifest,path:string,missing=false):Promise<T>{
  const {value:inv}=await verifiedInventory(base,m);
+ if(m.offlineLevel){
+  const id=inv.groups?.[path];
+  if(id===undefined&&missing)return [] as T;
+  require(typeof id==='number'&&Number.isSafeInteger(id)&&id>=0,'Missing level data');
+  const block=m.version+'/blocks/'+id+'.json';
+  const rows=await blocks.get(publicInventoryKey(base,m)+'/'+id,async()=>{
+   const p=proof(inv,block);
+   require(p&&p.bytes<=8*1024*1024,'Invalid offline block');
+   const raw=await bytes(base+block,p.bytes);
+   await checked(raw,p);
+   const value=parse(raw);
+   require(validObject(value),'Invalid block contents');
+   return value;
+  });
+  require(Object.hasOwn(rows,path)&&Array.isArray(rows[path]),'Invalid level data');
+  return rows[path] as T;
+ }
  const key=m.version+'/'+path,p=proof(inv,key);
  if(!p&&missing)return [] as T;
  require(p,'词库清单缺少分片：'+path);
@@ -118,8 +150,10 @@ export async function offlinePlan(base:string,m:Manifest){
   const p=proof(value,path)!;
   return {path,...p};
  });
- const total=files.reduce((n,p)=>n+p.bytes,raw.length);
- require(files.length<=4096&&files.some(p=>p.path==='manifest.json')&&total<=752*1024*1024,'Invalid offline catalog');
+ const total=files.reduce((n,p)=>n+(p.packedBytes??p.bytes),raw.length);
+ require(files.length<=4096&&files.some(p=>p.path==='manifest.json')&&
+  files.every(p=>(p.path==='manifest.json'||!m.offlineLevel)?p.packedBytes===undefined:/^[a-f0-9]{20}\/blocks\/\d+\.json$/.test(p.path))&&
+  files.reduce((n,p)=>n+p.bytes,raw.length)<=752*1024*1024&&total<=752*1024*1024,'Invalid offline catalog');
  return {files,total,inventory:raw.slice()};
 }
 export async function offlineBytes(url:string,expected:Proof,signal:AbortSignal,existing?:Response){
