@@ -9,3 +9,5 @@ export function displayNote(value:string):string{
  return match?(labels[match[1]!]??('JMdict 用法标记：'+match[1])):value;
 }
 export const referenceReason={unmatched:'义项内容未完全匹配',ambiguous:'存在多个可能义项',restricted_review:'表记或读音适用范围待核对'} as const;
+
+export const partLabels:Record<string,string>={n:'名词','n-adv':'副词性名词','n-pr':'专有名词','n-t':'时间名词','n-pref':'名词性接头辞','n-suf':'名词性接尾辞','adj-i':'イ形容词','adj-ix':'イ形容词（特殊活用）','adj-na':'ナ形容词','adj-no':'ノ形容词','adj-pn':'连体词','adj-t':'タル形容词','adj-f':'连体修饰','adj-nari':'ナリ形容词',adv:'副词','adv-to':'副词（と）',v1:'一段动词','v1-s':'一段动词（特殊）',vs:'サ变动词','vs-i':'サ变动词（不规则）','vs-s':'サ变动词（特殊）',vt:'他动词',vi:'自动词',vk:'カ变动词',vz:'ザ变动词',exp:'惯用表达',prt:'助词',conj:'接续词',pn:'代词',int:'感叹词',aux:'助动词','aux-v':'辅助动词','aux-adj':'辅助形容词',pref:'接头辞',suf:'接尾辞',num:'数词',ctr:'量词',unc:'未分类'};

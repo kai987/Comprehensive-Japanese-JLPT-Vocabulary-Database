@@ -8,17 +8,19 @@ import {search} from './catalog-client.ts';
 import {convertQuery} from './chinese-query.ts';
 import {recentSearches,rememberSearch,saveSearches} from './search-history.ts';
 import type {RecentSearch} from './search-history.ts';
+import {sentencePaste} from './context-search.ts';
 import {SearchHit} from './SearchHit.tsx';
 
-type Props=Pick<DictionaryModel,'meta'|'draft'|'busy'|'submit'|'hints'|'setHints'|'searchMode'|'chooseMode'|'level'|'pos'|'run'|'open'>;
+type Props=Pick<DictionaryModel,'meta'|'draft'|'busy'|'submit'|'hints'|'setHints'|'searchMode'|'chooseMode'|'level'|'pos'|'run'|'open'>&{sentence:(text:string)=>void};
 const modes={auto:'自动（日文优先）',zh:'中文释义',en:'英文释义'};
-export function SearchPanel({meta,draft,busy,submit,hints,setHints,searchMode,chooseMode,level,pos,run,open}:Props){
+export function SearchPanel({meta,draft,busy,submit,hints,setHints,searchMode,chooseMode,level,pos,run,open,sentence}:Props){
  const {t}=useUi();
  const {query,reading}=useSyncExternalStore(draft.subscribe,draft.get);
  const [history,setHistory]=useState(recentSearches);
  const [typing,setTyping]=useState(false),[composing,setComposing]=useState(false);
  const [cursor,setCursor]=useState(-1);
  const [preview,setPreview]=useState<{key:string;hits:Hit[]}>();
+ const [privateNotice,setPrivateNotice]=useState(false);
  const [conversionError,setConversionError]=useState(false);
  const input=useRef<HTMLInputElement>(null),recent=useRef<HTMLDetailsElement>(null);
  const id=useId();
@@ -95,6 +97,8 @@ export function SearchPanel({meta,draft,busy,submit,hints,setHints,searchMode,ch
       onClick={()=>{close();setConversionError(false);chooseMode(mode)}}>{t(modes[mode])}</button>)}
    </div>
    {searchMode==='zh'&&<button type="button" className="text-button convert-query" disabled={!query.trim()} onClick={()=>void convert()}>{t('简繁转换')}</button>}
+   <button type="button" className="text-button sentence-toggle" data-context-toggle
+    onClick={()=>{close();sentence('')}}>{t('句子查词')} →</button>
    <details className="search-history" ref={recent} onKeyDown={e=>{if(e.key==='Escape')e.currentTarget.open=false}}
     onBlur={e=>{if(!e.currentTarget.contains(e.relatedTarget))e.currentTarget.open=false}}>
     <summary>{t('最近搜索')}</summary>
@@ -109,10 +113,18 @@ export function SearchPanel({meta,draft,busy,submit,hints,setHints,searchMode,ch
    </details>
   </div>}
   {conversionError&&<p role="alert">{t('简繁转换暂不可用')}</p>}
-  <form onSubmit={e=>{if(composing){e.preventDefault();return}close();record();submit(e)}}>
+  {privateNotice&&<p role="alert">{t('请在开放学习版中使用句子查词。')}</p>}
+  <form onPaste={event=>{
+   const value=event.clipboardData.getData('text/plain');
+   if(!sentencePaste(value))return;
+   event.preventDefault();close();
+   if(meta?.mode==='public')sentence(value.slice(0,1000));
+   else setPrivateNotice(true);
+  }} onSubmit={e=>{if(composing){e.preventDefault();return}close();record();submit(e)}}>
    <div className="query-field">
     <label htmlFor={id+'-input'}>{label}</label>
     <input ref={input} id={id+'-input'} value={query} autoComplete="off" placeholder={example} maxLength={100}
+     spellCheck={false} autoCorrect="off"
      role="combobox" aria-autocomplete="list" aria-expanded={expanded} aria-controls={expanded?id:undefined}
      aria-activedescendant={expanded&&cursor>=0?id+'-'+cursor:undefined}
      onChange={e=>{setCursor(-1);setTyping(true);draft.set(e.target.value,reading)}}

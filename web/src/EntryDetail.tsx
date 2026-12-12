@@ -1,3 +1,4 @@
+import {partLabels as labels} from './jmdict-labels.ts';
 import {RelatedWords} from './RelatedWords.tsx';
 import {useUi} from './ui-language.tsx';
 import {PitchAccent} from './PitchAccent.tsx';
@@ -14,7 +15,6 @@ import {japaneseLearningForSense} from './japanese-learning.ts';
 import {exampleCoverage,readableSenses} from './readable-senses.ts';
 type Props=Pick<DictionaryModel,'meta'|'open'|'hits'|'entry'|'detailBusy'|'incoming'|'detailRef'|'resultsRef'|'retryLearning'|'learningBusy'>;
 const noteNames:Record<string,string>={zh_variant_note:'异写辨析',word_relations_analysis:'近义词与语体',verb_pairs_note:'自他动词',cn_contrast:'中日词汇辨析'};
-const labels:Record<string,string>={n:'名词','n-adv':'副词性名词','n-pr':'专有名词','n-t':'时间名词','n-pref':'名词性接头辞','n-suf':'名词性接尾辞','adj-i':'イ形容词','adj-ix':'イ形容词（特殊活用）','adj-na':'ナ形容词','adj-no':'ノ形容词','adj-pn':'连体词','adj-t':'タル形容词','adj-f':'连体修饰','adj-nari':'ナリ形容词',adv:'副词','adv-to':'副词（と）',v1:'一段动词','v1-s':'一段动词（特殊）',vs:'サ变动词','vs-i':'サ变动词（不规则）','vs-s':'サ变动词（特殊）',vt:'他动词',vi:'自动词',vk:'カ变动词',vz:'ザ变动词',exp:'惯用表达',prt:'助词',conj:'接续词',pn:'代词',int:'感叹词',aux:'助动词','aux-v':'辅助动词','aux-adj':'辅助形容词',pref:'接头辞',suf:'接尾辞',num:'数词',ctr:'量词',unc:'未分类'};
 function noteText(v:unknown):string[]{
  if(!v||typeof v!=='object')return [];
  if(Array.isArray(v))return v.flatMap(noteText);
@@ -82,7 +82,7 @@ export function EntryDetail({meta,open,hits,entry,detailBusy,incoming,detailRef,
    {original&&(language==='en'||(!hasChinese&&(language!=='ja'||(!japanese.length&&!nativeJapanese.length)))?original:<details className="original-definition reading-disclosure"><summary>{t("JMdict 原始释义")}</summary>{original}</details>)}
    {s.notes.length>0&&<small>{s.notes.map(note=>note.startsWith('&')?t(displayNote(note)):note).join('；')}</small>}
    {coreExamples.length>0&&<section className="sense-examples core-examples" aria-label={t("词库原始例句")}><h4 className="content-label">{language==='en'?t("例句"):t("词库例句")}</h4>{coreExamples.map((e,i)=><div className="example" key={i}><div lang="ja">{e.ja}</div>{language==='en'?<small>{e.en}</small>:e.en&&<details className="reading-disclosure"><summary>{t("英文译文")}</summary><small>{e.en}</small></details>}<p className="source">{e.source_type==='tat'&&/^\d+$/.test(e.source_id)?<a href={'https://tatoeba.org/en/sentences/show/'+e.source_id} target="_blank" rel="noreferrer">Tatoeba #{e.source_id}</a>:e.source_type+' '+e.source_id}</p></div>)}</section>}
-   {meta?.mode==='public'&&meta.englishSearch===1&&<RelatedWords key={entry.id} entryId={entry.id} sense={s} meta={meta} open={open}/>}
+   {meta?.mode==='public'&&meta.englishSearch===1&&<RelatedWords key={entry.id} entry={entry} sense={s} meta={meta} open={open}/>}
   </article>;
  })}
  {presentation.emptyIds.length>0&&<details data-empty-senses><summary>{presentation.emptyIds.length===1?t("1 个义项在当前语言中暂无可读内容"):<>{presentation.emptyIds.length} {t("个义项在当前语言中暂无可读内容")}</>}</summary><p>{t("原始义项编号：")}{presentation.emptyIds.join('、')}{t("。这些记录保留在词库中；切换语言可能显示其他已有释义。")}</p></details>}

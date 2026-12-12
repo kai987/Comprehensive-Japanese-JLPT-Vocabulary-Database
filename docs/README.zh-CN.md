@@ -4,7 +4,7 @@
 
 [日本語（主 README）](../README.md) | [English](README.en.md) | 简体中文
 
-[![Version](https://img.shields.io/badge/release-V2.2.0-blue)](../web/package.json)
+[![Version](https://img.shields.io/badge/release-V2.3.0-blue)](../web/package.json)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-blue)](../requirements.txt)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](../LICENSE)
 [![CI](https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/workflows/ci.yml/badge.svg)](https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/workflows/ci.yml)
@@ -28,6 +28,8 @@
 | 数据质量验证 | 来源追踪与 SHA-256 完整性检查、独立审计、缓存恢复及真实数据浏览器回归测试 |
 
 ## 数据发布情况
+
+**[V2.3.0](v2.3.0.md)** 新增本机「句子查词」。选中日语词语即可查看原形、候选义项和推荐依据，还可并排对比相关词条的用法限制和来源例句。离线可查询已下载等级。
 
 **[V2.2.0](v2.2.0.md)** 在分级学习中新增可跳过的读音自测、今日计划和掌握情况。计划优先安排到期复习、薄弱词和未完成的课程，再根据每日目标和近期回忆率调整新词量。自测答案不保存，推荐在本机生成。
 

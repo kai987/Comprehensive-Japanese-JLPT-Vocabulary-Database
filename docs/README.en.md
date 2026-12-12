@@ -20,6 +20,8 @@ A Japanese vocabulary database for JLPT N1–N5 and general Japanese learning, w
 
 ## Published data
 
+**[V2.3.0](v2.3.0.md)** adds private **Sentence lookup**. Select a Japanese word to check its possible base forms and meanings. Compare related entries, usage restrictions and linked examples. A saved level works offline.
+
 **[V2.2.0](v2.2.0.md)** adds an optional level check, a daily plan and a mastery dashboard in **Learn**. Due reviews, weak words and unfinished lessons come first. Your goal and recent recall set the new vocabulary allowance. Recommendations stay on your device.
 
 **[V2.1.0](v2.1.0.md)** saves lessons across all five levels, scheduled cards and preferences in one local file. Preview changes and choose which conflicts to replace. After a dictionary update, only verified lesson matches can transfer.

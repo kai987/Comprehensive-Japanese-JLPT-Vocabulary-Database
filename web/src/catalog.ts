@@ -1,4 +1,4 @@
-import {suggest,possibleForms} from './suggestions.ts';
+import {suggest,possibleForms,spanMatches,voicingVariant} from './suggestions.ts';
 import {attachPitchAccent,hasPitchMetadata,loadPitchAccent} from './pitch-accent.ts';
 import {pitchInScope} from '../public/sdk/v1/client.mjs';
 import type {PitchPattern,PitchSource,PitchStatus} from './pitch-accent.ts';
@@ -15,7 +15,7 @@ import {searchChinese,hasHan} from './chinese-search.ts';
 import {searchEnglish,englishBucket} from './english-search.ts';
 import {compareRank,loadRanks} from './search-rank.ts';
 export type SearchMode='auto'|'zh'|'en';
-export type SearchOptions={hints?:boolean;meaning?:boolean|'zh'|'en';preview?:boolean;relatedTo?:number};
+export type SearchOptions={span?:boolean;hints?:boolean;meaning?:boolean|'zh'|'en';preview?:boolean;relatedTo?:number};
 export type Manifest={
  offlineLevel?:string;
  sourceInventory?:string;
@@ -30,7 +30,7 @@ export type Manifest={
  learningIndex?:1;
  learningCounts?:[number,number][];
  pitchAccent?:1;pitchAccentEntryCount?:number;pitchAccentPatternCount?:number;pitchAccentTargetCount?:number;mode:'local'|'public';kanaIndex?:boolean;kanaCounts?:Record<string,number>;posIndex?:boolean;posCounts?:Record<string,number>;browseIndex?:1;browseBlockSize?:number;chineseIndex?:1;chineseBucketCount?:number;japaneseIndex?:1;japaneseBucketCount?:number;japaneseEntryCount?:number;japaneseDefinitionCount?:number;japaneseCandidateCount?:number;japaneseSupplementCount?:number;japaneseReviewedCount?:number;japaneseLearning?:1;japaneseLearningEntryCount?:number;japaneseLearningNoteCount?:number;snapshot:string;created:string;version?:string;integrityHash?:string;entries:number;levelCount?:number;chineseCount?:number;chineseReferenceCount?:number;chineseReferenceOnlyCount?:number;chineseCandidateCount?:number;chineseSupplementCount?:number;chineseSupplementEntryCount?:number;exampleCount?:number;sources:string[];credits:Record<string,string>;license:string;modifications?:string};
-export type Hit={id:number;form:string;reading:string;tier?:string;score?:number;suggestion?:'base'|'spelling';matchedMeaning?:string;meaningSource?:number;meaningSense?:number;meaningRevised?:boolean;matchedQuery?:string;meaningLanguage?:'en'|'zh';level?:string};
+export type Hit={id:number;form:string;reading:string;tier?:string;score?:number;suggestion?:'base'|'spelling';voicing?:true;matchedMeaning?:string;meaningSource?:number;meaningSense?:number;meaningRevised?:boolean;matchedQuery?:string;meaningLanguage?:'en'|'zh';level?:string};
 export type IndexRow=[string,number,string,string,string,string];
 export type Sense={id:number;glosses:{lang:string;text:string;kind:string|null}[];pos:string[];restrictions:{type:string;value:string}[];notes:string[]};
 export type ChineseRestriction={type:'stagk'|'stagr';value:string};
@@ -234,7 +234,9 @@ async function posMembership(m:Manifest,pos:string){
  if(!ids){ids=new Set(rows.map(r=>r[0]));memberships.set(rows,ids)}
  return ids
 }
-export async function search(m:Manifest,q:string,reading:string,level:string,pos='',signal?:AbortSignal,{hints=false,meaning=false,preview=false,relatedTo}:SearchOptions={}):Promise<Hit[]>{
+export async function search(m:Manifest,q:string,reading:string,level:string,pos='',signal?:AbortSignal,{span=false,hints=false,meaning=false,preview=false,relatedTo}:SearchOptions={}):Promise<Hit[]>{
+ // A sentence selection never reaches the loopback API or reverse search.
+ if(span&&(m.mode!=='public'||meaning||reading||pos||q.length>64))return [];
  const term=q.trim()||reading.trim(),key=norm(term);if(!key&&!level&&!pos)return [];
  if(pos&&(!m.posIndex||!POS_OPTIONS.some(x=>x.id===pos)))throw new Error('无效或不可用的词性索引');
  const limit=preview?5:60;
@@ -273,7 +275,7 @@ export async function search(m:Manifest,q:string,reading:string,level:string,pos
   return rows.slice(0,60).map(r=>({id:r[0],form:r[1],reading:r[2]}));
  }
  const [rows,allowed]=await Promise.all([searchRows(m,'search/'+((key.codePointAt(0)??0)%256)+'.json'),pos?posMembership(m,pos):Promise.resolve(undefined)]);
- const hits=chooseIndexed(rows,term,reading,level,60,allowed);
+ const hits=span?[]:chooseIndexed(rows,term,reading,level,60,allowed);
  if(hits.length){
   if(preview&&m.englishSearch===1&&hits.length>1){
    const ranks=await loadRanks(path=>shardJson(m,path),path=>shardKey(m,path));
@@ -285,13 +287,27 @@ export async function search(m:Manifest,q:string,reading:string,level:string,pos
  // A Japanese conjugation should not need Chinese shards. For Han-only
  // queries prefer a matching Chinese definition to a guessed spelling.
  let guesses:Hit[]=[];
- if(canSuggest){
+ if(canSuggest||span){
   // Kana-only irregular verbs can change their initial (きました → くる).
   // Fetch only the extra buckets required by those specific candidates.
   const first=key.codePointAt(0)!%256;
   const others=new Set([...possibleForms(key)].map(form=>form.codePointAt(0)!%256).filter(n=>n!==first));
   const extra=await Promise.all([...others].map(n=>searchRows(m,'search/'+n+'.json')));
-  guesses=suggest(extra.length?rows.rows.concat(...extra.map(shard=>shard.rows)):rows.rows,key,norm(reading),level,allowed);
+  const pool=extra.length?rows.rows.concat(...extra.map(shard=>shard.rows)):rows.rows;
+  if(span){
+   const matches=spanMatches(pool,key,level);
+   if(matches.length||!canSuggest||!/^[ぁ-ゖー]{3,32}$/u.test(key))return matches;
+  }
+  guesses=suggest(pool,key,norm(reading),level,allowed);
+  const alternate=voicingVariant(key);
+  if(alternate&&!guesses.some(g=>g.suggestion==='base')&&!rows.rows.some(r=>r[0]===key)){
+   signal?.throwIfAborted();
+   const other=await searchRows(m,'search/'+(alternate.codePointAt(0)!%256)+'.json');
+   const exact=chooseIndexed(other,alternate,reading,level,8,allowed).filter(h=>norm(h.form)===alternate||norm(h.reading)===alternate);
+   const ids=new Set(exact.map(h=>h.id));
+   guesses=[...exact.map(h=>({...h,suggestion:'spelling' as const,voicing:true as const})),...guesses.filter(g=>!ids.has(g.id))].slice(0,8);
+  }
+  if(span)return guesses;
  }
  if(guesses.length&&/[\p{Script=Hiragana}\p{Script=Katakana}]/u.test(q))return guesses.slice(0,limit);
  const byEnglish=m.englishSearch===1&&!hasHan(q)&&englishBucket(q)!==undefined;
