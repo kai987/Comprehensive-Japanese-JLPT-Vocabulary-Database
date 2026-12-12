@@ -9,7 +9,7 @@ import type {PublicInventoryTransfer} from './public-integrity.ts';
 const requests=createRequestQueue(3,32);
 
 export type CatalogRequest=
- | {kind:'search';meta:Manifest;q:string;reading:string;level:string;pos:string}
+ | {kind:'search';meta:Manifest;q:string;reading:string;level:string;pos:string;hints?:boolean}
  | {kind:'detail';meta:Manifest;id:number;view?:DetailView}
  | {kind:'browse';meta:Manifest;group:string;level:string;page:number;pos:string};
 export type WorkerRequest={id:number;base:string;request:CatalogRequest;inventory?:PublicInventoryTransfer};
@@ -62,8 +62,8 @@ function request<T>(r:CatalogRequest,fallback:()=>Promise<T>):Promise<T>{
   });
  });
 }
-export function search(meta:Manifest,q:string,reading:string,level:string,pos='',signal?:AbortSignal){
- return requests.run(()=>request<Hit[]>({kind:'search',meta,q,reading,level,pos},()=>directSearch(meta,q,reading,level,pos,signal)),signal);
+export function search(meta:Manifest,q:string,reading:string,level:string,pos='',signal?:AbortSignal,hints=false){
+ return requests.run(()=>request<Hit[]>({kind:'search',meta,q,reading,level,pos,hints},()=>directSearch(meta,q,reading,level,pos,signal,hints)),signal);
 }
 export function detail(meta:Manifest,id:number,signal?:AbortSignal,view:DetailView='dictionary'){
  return requests.run(()=>request<Entry>({kind:'detail',meta,id,view},()=>directDetail(meta,id,signal,view)),signal);

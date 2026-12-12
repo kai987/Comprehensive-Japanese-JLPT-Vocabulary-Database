@@ -20,7 +20,7 @@ A Japanese vocabulary database for JLPT N1–N5 and general Japanese learning, w
 
 ## Published data
 
-Development version **[V1.13.0](v1.13.0.md)** improves flashcard loading and rating updates. The published version is [V1.12.0](v1.12.0.md). The following counts are from the verified December 10, 2026 vocabulary release, not a live counter.
+Development version **[V1.14.0](v1.14.0.md)** adds interface language switching, Japanese search suggestions and an optional offline dictionary. The published version is [V1.13.0](v1.13.0.md). The following counts are from the verified December 10, 2026 vocabulary release, not a live counter.
 
 | Level | Target entries | Readable senses with examples / total | Coverage |
 | --- | ---: | ---: | ---: |

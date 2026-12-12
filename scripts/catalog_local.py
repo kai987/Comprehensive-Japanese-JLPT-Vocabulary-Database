@@ -128,6 +128,28 @@ class Catalog:
                 seen.add(eid); result.append(dict(id=eid,form=form,reading=kana))
                 if len(result)>=limit: break
             return result
+    def nearby(self, q, reading='', level='', pos=''):
+        """Bounded candidates for the same display-only matcher used by public search."""
+        word, read = norm(q), norm(reading)
+        if not 2 <= len(word) <= 64 or len(read) > 100:
+            return []
+        allowed = self.pos_membership(pos) if pos else None
+        levels = self.level_membership(level) if level else None
+        first = word[0]
+        rows = []
+        with closing(ro(self.master)) as db:
+            matches = db.execute(
+                "SELECT form_key,ent_seq,form,reading,reading_key FROM search_pairs "
+                "WHERE form_key>=? AND form_key<? AND (?='' OR reading_key=?) "
+                "AND length(form_key) BETWEEN ? AND ? "
+                "ORDER BY form_key,ent_seq,reading_key,rowid LIMIT 30000",
+                (first, first+chr(0x10ffff), read, read, max(1,len(word)-7), len(word)+1))
+            for key, eid, form, kana, rk in matches:
+                if (allowed is not None and eid not in allowed) or (levels is not None and eid not in levels):
+                    continue
+                rows.append([key, eid, form, kana, rk, level])
+        return rows
+
     def kana_rows(self):
         with self._index_lock:
             if self._kana is None:
@@ -223,6 +245,7 @@ def handler(catalog,dist):
                 try:
                     if u.path=='/api/manifest': value=catalog.manifest()
                     elif u.path=='/api/search': value=catalog.search(get('q'),get('reading'),get('limit','60'),get('level'),get('pos'))
+                    elif u.path=='/api/nearby': value=catalog.nearby(get('q'),get('reading'),get('level'),get('pos'))
                     elif u.path=='/api/kana': value=catalog.browse(get('group'),get('level'),get('page','1'),get('pos'))
                     elif u.path=='/api/ranked': value=catalog.ranked(get('limit','100'))
                     elif re.fullmatch(r'/api/entry/[0-9]+',u.path): value=catalog.detail(int(u.path.rsplit('/',1)[1]),study=get('view')=='study')
