@@ -4,7 +4,7 @@
 
 日本語 | [English](docs/README.en.md) | [简体中文](docs/README.zh-CN.md)
 
-[![Version](https://img.shields.io/badge/release-V2.4.0-blue)](web/package.json)
+[![Version](https://img.shields.io/badge/release-V2.5.0-blue)](web/package.json)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-blue)](requirements.txt)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![CI](https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/workflows/ci.yml/badge.svg)](https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/workflows/ci.yml)
@@ -28,6 +28,8 @@ JLPT N1〜N5・一般日本語に対応した語彙データベースです。�
 | データ検証 | 出典とSHA-256による追跡、独立監査、キャッシュ復旧、実データによるブラウザ回帰テスト |
 
 ## データの公開状況
+
+**[V2.5.0](docs/v2.5.0.md)** では「復習 → 練習」で、N5〜N1の各5文を使ったディクテーションとシャドーイングができます。端末の日本語合成音声で再生し、音声が使えないときは原文と仮名、辞書形のアクセントを確認できます。
 
 **[V2.4.0](docs/v2.4.0.md)** では「文から調べる」と項目比較に、語義と表記・読みに対応する補足例文を表示します。辞書の原例文と未審査の補足を区別し、補足例文は語義の順位付けに使いません。
 

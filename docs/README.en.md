@@ -20,6 +20,8 @@ A Japanese vocabulary database for JLPT N1–N5 and general Japanese learning, w
 
 ## Published data
 
+**[V2.5.0](v2.5.0.md)** adds 25 sentence dictation and shadowing exercises in **Review → Practice**, five per level. Use on-device Japanese synthesis or read the transcript and follow the written UniDic accent pattern. Recording is optional and temporary.
+
 **[V2.4.0](v2.4.0.md)** distinguishes original dictionary examples from project examples in sentence lookup and comparison. Supplements match the selected sense, spelling and reading. They stay out of context ranking. The editorial report accounts for 84 unresolved cases.
 
 **[V2.3.0](v2.3.0.md)** adds private **Sentence lookup**. Select a Japanese word to check its possible base forms and meanings. Compare related entries, usage restrictions and linked examples. A saved level works offline.

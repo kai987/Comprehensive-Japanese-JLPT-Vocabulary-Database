@@ -1,3 +1,4 @@
+import {bindExercise,dictationSet} from './dictation.ts';
 import {browse,detail} from './catalog-client.ts';
 import type {Hit,Manifest} from './catalog.ts';
 import {bindingStatus,signature} from './review.ts';
@@ -56,4 +57,14 @@ export async function createQuestions(meta:Manifest,mode:QuizMode,level:string,w
   }
  }
  return [];
+}
+
+export async function loadDictation(meta:Manifest,level:string,signal:AbortSignal){
+ const set=dictationSet(level,meta.offlineLevel);
+ const items=await Promise.allSettled(set.map(async text=>{
+  const entry=await detail(meta,text.id,signal,'dictation');
+  return bindExercise(text,entry);
+ }));
+ signal.throwIfAborted();
+ return items.flatMap(item=>item.status==='fulfilled'&&item.value?[item.value]:[]);
 }

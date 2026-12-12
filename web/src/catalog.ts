@@ -323,7 +323,7 @@ function studyFields(entry:Entry):Entry{
  const {id,forms,readings,pairs,senses,translations,chineseReferences,chineseSupplements,japaneseDefinitions,japaneseStatus}=entry;
  return {id,forms,readings,pairs,senses,translations,chineseReferences,chineseSupplements,japaneseDefinitions,japaneseStatus};
 }
-export type DetailView='dictionary'|'study'|'practice'|'lesson'|'examples';
+export type DetailView='dictionary'|'study'|'practice'|'lesson'|'examples'|'dictation';
 export async function detail(m:Manifest,id:number,signal?:AbortSignal,view:DetailView='dictionary'):Promise<Entry>{
  if(!Number.isSafeInteger(id)||id<=0)throw new Error('无效的词条编号');
  if(m.mode==='local'){
@@ -336,9 +336,13 @@ export async function detail(m:Manifest,id:number,signal?:AbortSignal,view:Detai
  const core=detailRows(m,'entries/'+(id%1024)+'.json');
  // A level quiz needs the exact pairs, senses and aligned source examples.
  // Avoid fetching pitch, learning and reference layers for every candidate.
- if(view==='practice'){
+ if(view==='practice'||view==='dictation'){
   const entry=(await core).find(row=>row.id===id);
   if(!entry)throw Error('当前词典快照没有此词条');
+  if(view==='dictation'&&hasPitchMetadata(m)){
+   const accent=await loadPitchAccent(m,id,path=>shardJson(m,path),root(m)).catch(failure);
+   return attachPitchAccent(entry,accent);
+  }
   return entry;
  }
  // Contextual display is a separate, optional projection. Both parent
