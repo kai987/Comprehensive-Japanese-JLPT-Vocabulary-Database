@@ -4,7 +4,7 @@ import {studyProgress} from './study-progress.ts';
 import {Practice} from './Practice.tsx';
 import './study.css';
 import {useUi} from './ui-language.tsx';
-import {memo,useEffect,useMemo,useRef,useState} from 'react';
+import {lazy,Suspense,memo,useEffect,useMemo,useRef,useState} from 'react';
 import {Rating} from 'ts-fsrs';
 import type {Grade} from 'ts-fsrs';
 import {detail} from './catalog-client.ts';
@@ -18,6 +18,7 @@ import {createLatestRequest} from './request-queue.ts';
 import {createBackupVolumes} from './study-backup.ts';
 import {definitionLanguage,rememberDefinitionLanguage} from './japanese-definitions.ts';
 
+const Examination=lazy(()=>import('./Examination.tsx'));
 const grades:Record<number,string>={[Rating.Again]:'忘记',[Rating.Hard]:'困难',[Rating.Good]:'记得',[Rating.Easy]:'容易'};
 const date=(n:number,lang:string)=>new Date(n).toLocaleString(lang,{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'});
 type Active={card:StudyCard;entry?:Entry;sig?:string;status:'ready'|'changed'|'unavailable'};
@@ -30,10 +31,10 @@ const CardList=memo(function CardList({cards}:{cards:StudySnapshot['cards']}){
  </details>;
 });
 
-export function StudyPanel({meta,destination}:{meta:Manifest;destination?:ReviewRoute}){
+export function StudyPanel({meta,destination,navigate}:{meta:Manifest;destination?:ReviewRoute;navigate:(route:ReviewRoute)=>void}){
  const {t,lang}=useUi();
  const [language,setLanguage]=useState(definitionLanguage);
- const [panel,setPanel]=useState<'review'|'practice'|'progress'>(destination?.panel??'review');
+ const [panel,setPanel]=useState<'review'|'practice'|'exam'|'progress'>(destination?.panel??'review');
  const [initialWeak,setInitialWeak]=useState(false);
  const [session]=useState(createStudySession),[snapshot,setSnapshot]=useState<StudySnapshot>({cards:[],schedule:[]});
  const [active,setActive]=useState<Active>(),[reveal,setReveal]=useState(false),[busy,setBusy]=useState(false),[message,setMessage]=useState(''),[now,setNow]=useState(Date.now());
@@ -115,13 +116,20 @@ export function StudyPanel({meta,destination}:{meta:Manifest;destination?:Review
  const showMeaning=reveal||active?.status==='changed';
  const meaning=useMemo(()=>showMeaning?studyMeaning(e,current,language,t):'',[showMeaning,e,current,language,t]);
  return <section className="study">
- <div className="studyhead"><div><h2>{t("智能复习 · FSRS-6")}</h2><p className="muted">{t("学习记录仅保存在当前浏览器，不上传服务器。可导出备份。")}</p></div>{panel==='review'&&<button className="secondary" disabled={busy} onClick={()=>{skipped.current.clear();void next()}}>{t("开始 / 刷新复习")}</button>}</div>
+ {panel!=='exam'&&<div className="studyhead"><div><h2>{t("智能复习 · FSRS-6")}</h2><p className="muted">{t("学习记录仅保存在当前浏览器，不上传服务器。可导出备份。")}</p></div>{panel==='review'&&<button className="secondary" disabled={busy} onClick={()=>{skipped.current.clear();void next()}}>{t("开始 / 刷新复习")}</button>}</div>}
  <nav className="study-nav" aria-label={t('学习模式')}>
-  {(['review','practice','progress'] as const).map((value,i)=><button key={value} type="button" aria-pressed={panel===value}
-   disabled={busy} onClick={()=>{if(value!==panel){setPanel(value);setInitialWeak(false)}}}>{t(['到期复习','词汇练习','学习进度'][i])}</button>)}
+  {(['review','practice','exam','progress'] as const).map((value,i)=><button key={value} type="button" aria-pressed={panel===value}
+   disabled={busy} onClick={()=>{
+    if(value===panel)return;
+    if(value==='exam'||panel==='exam'){
+     navigate({kind:'review',panel:value==='review'?undefined:value,level:value==='practice'?meta.offlineLevel??'N5':undefined});
+    }else{setPanel(value);setInitialWeak(false)}
+   }}>{t(['到期复习','词汇练习','考试练习','学习进度'][i])}</button>)}
  </nav>
- <div hidden={panel==='practice'}><DailyGoal count={stats.today.cards}/></div>
- {panel==='progress'?<StudyProgress stats={stats} onPractice={()=>{setInitialWeak(true);setPanel('practice')}}/>:
+ <div hidden={panel==='practice'||panel==='exam'}><DailyGoal count={stats.today.cards}/></div>
+ {panel==='exam'?<Suspense fallback={<p role="status">{t('正在准备题目…')}</p>}>
+  <Examination meta={meta} onSaved={()=>void refresh().catch(e=>setMessage(String(e)))}/>
+ </Suspense>:panel==='progress'?<StudyProgress stats={stats} onPractice={()=>{setInitialWeak(true);setPanel('practice')}}/>:
  panel==='practice'?<Practice weak={stats.weak} initialWeak={initialWeak} initialLevel={destination?.level} meta={meta} language={language}
   onSaved={()=>void refresh().catch(e=>setMessage(String(e)))}/>:<>
  <div className="metrics"><div><small>{t("卡片总数")}</small><strong>{cards.length}</strong></div><div><small>{t("已到期")}</small><strong>{due}</strong></div><div><small>{t("复习次数")}</small><strong>{stats.attempts}</strong></div></div>

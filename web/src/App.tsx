@@ -32,7 +32,7 @@ export default function App(){
    <Suspense fallback={<section className="study" role="status">{t('正在加载课程…')}</section>}>
     <Learn meta={meta} route={model.learnRoute} navigate={model.navigate}/>
    </Suspense>
-  </ReviewBoundary>:mode==='review'&&meta?<ReviewBoundary key="review">{StudyView?<StudyView key={JSON.stringify(model.reviewRoute)} meta={meta} destination={model.reviewRoute}/>:studyError?<section className="study" role="alert"><p>{t("智能复习加载失败，学习记录未被清除。")}</p><button type="button" onClick={()=>location.reload()}>{t("刷新页面")}</button></section>:<section className="study" role="status">{t("正在加载智能复习…")}</section>}</ReviewBoundary>:sentence!==undefined&&meta?.mode==='public'?
+  </ReviewBoundary>:mode==='review'&&meta?<ReviewBoundary key="review">{StudyView?<StudyView key={JSON.stringify(model.reviewRoute)} meta={meta} destination={model.reviewRoute} navigate={model.navigate}/>:studyError?<section className="study" role="alert"><p>{t("智能复习加载失败，学习记录未被清除。")}</p><button type="button" onClick={()=>location.reload()}>{t("刷新页面")}</button></section>:<section className="study" role="status">{t("正在加载智能复习…")}</section>}</ReviewBoundary>:sentence!==undefined&&meta?.mode==='public'?
    <SentenceLookup key={meta.version} initial={sentence} meta={meta} hints={model.hints}
     close={()=>setSentence(undefined)} open={id=>{setSentence(undefined);void model.open(id)}}/>:<>
    <SearchPanel {...model} sentence={setSentence}/>

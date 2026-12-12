@@ -513,6 +513,8 @@ jobs:
           node benchmarks/example-evidence.mjs http://127.0.0.1:8765/ "$RUNNER_TEMP/build-report" || browser_status=1
           python benchmarks/dictation-evidence.py web/dist/data "$RUNNER_TEMP/build-report/dictation-evidence.json" || browser_status=1
           node benchmarks/listening-pronunciation.mjs http://127.0.0.1:8765/ "$RUNNER_TEMP/build-report" || browser_status=1
+          node benchmarks/exam-catalog.mjs web/dist/data "$RUNNER_TEMP/build-report/exam-catalog.json" || browser_status=1
+          node benchmarks/examination.mjs http://127.0.0.1:8765/ "$RUNNER_TEMP/build-report" || browser_status=1
           node benchmarks/quality-catalog.mjs web/dist/data "$RUNNER_TEMP/build-report/quality-catalog.json" || browser_status=1
           node --experimental-strip-types benchmarks/study-scheduling.mjs "$RUNNER_TEMP/build-report/study-scheduling.json" || browser_status=1
           exit "$browser_status"

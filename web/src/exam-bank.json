@@ -1,0 +1,198 @@
+{
+ "snapshot": "18bcfffb78a3d3d00b2d54280aa9569bceb712dd251e4cf1b0214f03c392df66",
+ "credit": "JMdict © EDRDG",
+ "license": "CC BY-SA 4.0",
+ "source": "https://www.edrdg.org/",
+ "sets": [
+  {
+   "id": "N5-A-v1",
+   "level": "N5",
+   "category": "reading",
+   "review": "catalog-checked",
+   "questions": [
+    {"id":"N5-A-v1-01","entryId":1192150,"form":"家族","reading":"かぞく","sense":1,"choices":["かぞく","かそく","がぞく","かぞう"],"sourceHash":"7b3c311c1ceaf1ed9866a21cfc70cbb2748c4d3ccd6eb075861c41b50e45bb44"},
+    {"id":"N5-A-v1-02","entryId":1243490,"form":"銀行","reading":"ぎんこう","sense":1,"choices":["ぎんごう","きんこう","ぎんこ","ぎんこう"],"sourceHash":"05e9b39b16cf1f5bf86f93a90113b20e444c0c11099154f4cebf262d0458a820"},
+    {"id":"N5-A-v1-03","entryId":1362360,"form":"新聞","reading":"しんぶん","sense":1,"choices":["しんもん","しんぷん","しんぶん","しんぶ"],"sourceHash":"7ec7d2b038b2088de242cf732c34350c6276e897d6fa8a444a7b376fed90260d"},
+    {"id":"N5-A-v1-04","entryId":1443530,"form":"電車","reading":"でんしゃ","sense":1,"choices":["でんじゃ","でんしゃ","てんしゃ","でんさ"],"sourceHash":"dc9836a030bcb4a203c50e3bc0769fc3e17e53468b8ab3227f8912bec1ced5c6"},
+    {"id":"N5-A-v1-05","entryId":1291600,"form":"砂糖","reading":"さとう","sense":1,"choices":["さどう","さとう","しゃとう","さと"],"sourceHash":"18401510250834696369d5b6f231668c09230bb9687774684fbdbad25d372858"},
+    {"id":"N5-A-v1-06","entryId":1320760,"form":"質問","reading":"しつもん","sense":1,"choices":["しつぶん","しちもん","しっもん","しつもん"],"sourceHash":"b372c315a8430093974997b04dae8a6b9f98ff578633703aa0109d7b12e91ba2"},
+    {"id":"N5-A-v1-07","entryId":1327720,"form":"手紙","reading":"てがみ","sense":1,"choices":["てかぎ","てがみ","でがみ","てぐみ"],"sourceHash":"13f9f6843ca7e4b56c0d57bc5681404739e03446aaad252fb9de9a37db9b89f1"},
+    {"id":"N5-A-v1-08","entryId":1419110,"form":"誕生日","reading":"たんじょうび","sense":1,"choices":["たんしょうび","だんじょうび","たんじょうび","たんじょび"],"sourceHash":"b330cfb951f524811e2487cd650de276bfe9c3ec60785c71243e92a25d1c5972"},
+    {"id":"N5-A-v1-09","entryId":1420900,"form":"地下鉄","reading":"ちかてつ","sense":1,"choices":["ちかてつ","じかてつ","ちがてつ","ちかてい"],"sourceHash":"54f4d3e4dcad4734239d02559880bd0561c4f518995f11ff760624ce81d80c0c"},
+    {"id":"N5-A-v1-10","entryId":1553170,"form":"旅行","reading":"りょこう","sense":1,"choices":["りょこう","りょうこう","りょごう","りょこ"],"sourceHash":"44ba33799db2423973b773e746de6cc3e63989dfd18d3af5d68c9b93d416a917"}
+   ],
+   "digest": "5502bcc1c04c941fd896e2ef33ef79bbb17f42a3019d6a8b19143b4a8a53b19f"
+  },
+  {
+   "id": "N5-B-v1",
+   "level": "N5",
+   "category": "reading",
+   "review": "catalog-checked",
+   "questions": [
+    {"id":"N5-B-v1-01","entryId":1174420,"form":"英語","reading":"えいご","sense":1,"choices":["えいこ","えんご","えいご","えいぎょ"],"sourceHash":"5f2d6683458c77dcd9e8168e7e464dd9cb04fd39601529f33911236410521faa"},
+    {"id":"N5-B-v1-02","entryId":1203090,"form":"階段","reading":"かいだん","sense":1,"choices":["がいだん","かいたん","かいだん","かいでん"],"sourceHash":"3ca10cfb2760a55a2b8202fbb34e36ec06e142d996999ab85ec4d7404e2b9096"},
+    {"id":"N5-B-v1-03","entryId":1231590,"form":"牛乳","reading":"ぎゅうにゅう","sense":1,"choices":["ぎゅにゅう","ぎゅうにゅう","ぎゅうにゅ","きゅうにゅう"],"sourceHash":"cd2be2457e739cb136e2927305a2867761456ea757fccf6c513e3f8f2fa99df8"},
+    {"id":"N5-B-v1-04","entryId":1280770,"form":"紅茶","reading":"こうちゃ","sense":1,"choices":["こうしゃ","ごうちゃ","こちゃ","こうちゃ"],"sourceHash":"1d2cb1de8a23df17474be4cf68e4fb65aedb5a221cd308d57758db41ca657bdd"},
+    {"id":"N5-B-v1-05","entryId":1399790,"form":"掃除","reading":"そうじ","sense":1,"choices":["そうし","そじ","そうち","そうじ"],"sourceHash":"7ab4a8312da3c02401fe33784356ee2fa8fc7654fca99a4f81281d9c6fc91a0b"},
+    {"id":"N5-B-v1-06","entryId":1485470,"form":"飛行機","reading":"ひこうき","sense":1,"choices":["ひごうき","ひこうき","ひこうぎ","ひこき"],"sourceHash":"a14f58a06eed79fce17d0bd5ca6963f92c9fb048ba65cb9106d8ed999a413388"},
+    {"id":"N5-B-v1-07","entryId":1490220,"form":"病院","reading":"びょういん","sense":1,"choices":["びょういん","びょいん","びょうえん","ひょういん"],"sourceHash":"c566cca116b77cfe2b9d833b8cfddbbe6239b3659a278a0c80eaebced54118c6"},
+    {"id":"N5-B-v1-08","entryId":1542430,"form":"郵便局","reading":"ゆうびんきょく","sense":1,"choices":["ゆうびんきょく","ゆうべんきょく","ゆびんきょく","ゆうびんぎょく"],"sourceHash":"b503e39387138f9c2b358e7aa60a925e01857a8dfbddbea2c0e980c5b8e8c7de"},
+    {"id":"N5-B-v1-09","entryId":1318400,"form":"自動車","reading":"じどうしゃ","sense":1,"choices":["じどうじゃ","じどうしゃ","じどしゃ","しどうしゃ"],"sourceHash":"624faaa64570bab821eebb9bd242494ef9418f674775a0ac2d3c6262654b22d7"},
+    {"id":"N5-B-v1-10","entryId":1559160,"form":"練習","reading":"れんしゅう","sense":1,"choices":["れんしょう","ねんしゅう","れんしゅう","れんじゅう"],"sourceHash":"192abd185ddfa1a7531409cca9a84dc78139b22664bd97bc47aee1e3c93a51ce"}
+   ],
+   "digest": "023033dea3d0a9c3525bbe1fdcde0d0bf0f4022eaa92522cde64919109f21cad"
+  },
+  {
+   "id": "N4-A-v1",
+   "level": "N4",
+   "category": "reading",
+   "review": "catalog-checked",
+   "questions": [
+    {"id":"N4-A-v1-01","entryId":1198360,"form":"会議","reading":"かいぎ","sense":1,"choices":["かいき","かいげ","かいぎ","けいぎ"],"sourceHash":"d737d6a1077f7fa37295a31a926abb853f861e5aefc043d991824b7c08097d5d"},
+    {"id":"N4-A-v1-02","entryId":1222840,"form":"季節","reading":"きせつ","sense":1,"choices":["きぜつ","きせつ","きせい","ぎせつ"],"sourceHash":"e6bb5df388f3a93fa9071d360b9b28cbe7b1cd7d684fb511384af131a8ed7772"},
+    {"id":"N4-A-v1-03","entryId":1245570,"form":"空港","reading":"くうこう","sense":1,"choices":["くこう","こうくう","くうこう","くうごう"],"sourceHash":"c6e8ea17c4bab79ebb4d5ffba200195d701aa5c901016fcd813ec607aff2bf29"},
+    {"id":"N4-A-v1-04","entryId":1251270,"form":"経験","reading":"けいけん","sense":1,"choices":["けいげん","けいけん","きょうけん","けんけい"],"sourceHash":"d237d4498baf4b3aeac5662b37305a38615e7dbfffa6e5cecc4bbe11d0677836"},
+    {"id":"N4-A-v1-05","entryId":1320140,"form":"失敗","reading":"しっぱい","sense":1,"choices":["しっぱい","しつぱい","しっばい","しっぱつ"],"sourceHash":"935269a27ece1c16e65ca46d96af0f817c98f36c291f5b21a9e82a044986fb28"},
+    {"id":"N4-A-v1-06","entryId":1341670,"form":"準備","reading":"じゅんび","sense":1,"choices":["じゅんぴ","しゅんび","じゅび","じゅんび"],"sourceHash":"ab37f5613477b2a6e809130fc51ab2e4bd4402fac00873aeda2f22fbd39f7b5c"},
+    {"id":"N4-A-v1-07","entryId":1372980,"form":"数学","reading":"すうがく","sense":1,"choices":["すがく","すうかく","そがく","すうがく"],"sourceHash":"ba4ab0902b2298496c7b0f5b4a39f807bfc200d0b98b21061a9cfca2c7e5c414"},
+    {"id":"N4-A-v1-08","entryId":1388410,"form":"先輩","reading":"せんぱい","sense":1,"choices":["せんぱい","せんばい","ぜんぱい","せんぺい"],"sourceHash":"2e51d392d35338e91fc470377b30740f5893d1624d337f9bd3fcd87d1cbc9973"},
+    {"id":"N4-A-v1-09","entryId":1451490,"form":"動物園","reading":"どうぶつえん","sense":1,"choices":["どうもつえん","とうぶつえん","どうぶついん","どうぶつえん"],"sourceHash":"20a5f000363c8045f07b6fdd0c01766008edfb44067b5dbf88d50359beb94c98"},
+    {"id":"N4-A-v1-10","entryId":1517480,"form":"法律","reading":"ほうりつ","sense":1,"choices":["ほりつ","ほうれつ","ほうりつ","ほうりょく"],"sourceHash":"5bf87c81394e60fe87e2cda2bdb3777e3cb100cd9b5a74fd7a9ea77432d6d156"}
+   ],
+   "digest": "e8cc74ce4cb339806baca8b63f553ba88b1eceeed9cf50562ed6406b53f4a4be"
+  },
+  {
+   "id": "N4-B-v1",
+   "level": "N4",
+   "category": "reading",
+   "review": "catalog-checked",
+   "questions": [
+    {"id":"N4-B-v1-01","entryId":1242350,"form":"近所","reading":"きんじょ","sense":1,"choices":["きんじょ","きんしょ","きんじょう","こんじょ"],"sourceHash":"2d9319eec6545d06047c7c93a6750ed4eb7d616569c0c4e37015c83a01fe19d4"},
+    {"id":"N4-B-v1-02","entryId":1238410,"form":"興味","reading":"きょうみ","sense":1,"choices":["こうみ","きょみ","きょうび","きょうみ"],"sourceHash":"62fe0595e02988ccd25d9e2f8dcbca4ba580d66eedcbb8aa2e05081a067a0e66"},
+    {"id":"N4-B-v1-03","entryId":1252090,"form":"計画","reading":"けいかく","sense":1,"choices":["けいがく","けいが","げいかく","けいかく"],"sourceHash":"15bd99d2cfc8f89daaa2aed79f98f40888ca239d740b940bf78d28d75271363d"},
+    {"id":"N4-B-v1-04","entryId":1340000,"form":"出発","reading":"しゅっぱつ","sense":1,"choices":["しゅつぱつ","しゅっばつ","しゅっぱつ","しゅっぱん"],"sourceHash":"6106ad9b7c1fe6c37b2b53419fd957ebe0202ba4ac0fa112ea4870dbdc99b5a0"},
+    {"id":"N4-B-v1-05","entryId":1371320,"form":"水泳","reading":"すいえい","sense":1,"choices":["すいけい","すいえい","ずいえい","すいえん"],"sourceHash":"23e12f9d5ec041c39fae9930c2785db44cf5dd250c01a45fa443f5c7ac1a924a"},
+    {"id":"N4-B-v1-06","entryId":1351430,"form":"紹介","reading":"しょうかい","sense":1,"choices":["しょうかい","しょうがい","しょかい","しょうけい"],"sourceHash":"45f0f3a3952815cfe41fbad215dfc5641159c4d9101ef59c1193249491d8fda5"},
+    {"id":"N4-B-v1-07","entryId":1401210,"form":"相談","reading":"そうだん","sense":1,"choices":["そうたん","そだん","そうだん","しょうだん"],"sourceHash":"b4c6e022d2ac1f684c8b275849072457466e679dbcbd474fdd2c5161c786dbce"},
+    {"id":"N4-B-v1-08","entryId":1455280,"form":"特別","reading":"とくべつ","sense":1,"choices":["とくべい","とくべつ","どくべつ","とくへつ"],"sourceHash":"8d17c79c2486faf72150054268677442fce996439b1557ff8d702471d8c0467e"},
+    {"id":"N4-B-v1-09","entryId":1486460,"form":"美術館","reading":"びじゅつかん","sense":1,"choices":["びじゅつかん","びしゅつかん","びじゅつがん","びじゅっかい"],"sourceHash":"083059ed4bbb986fa4ec0c2811250e4c5978e11854ee1b87957cd4e9fd1e919d"},
+    {"id":"N4-B-v1-10","entryId":1505600,"form":"文法","reading":"ぶんぽう","sense":1,"choices":["ぶんほう","ぶんぼう","もんぽう","ぶんぽう"],"sourceHash":"e9e43bb08652af9aa938002ab616f464da1e535eba1290d3efbcc9b09e243a42"}
+   ],
+   "digest": "4634930781a5468c8517a6e4509937c279b03cc1557a3e92a44e50664c3bb94e"
+  },
+  {
+   "id": "N3-A-v1",
+   "level": "N3",
+   "category": "reading",
+   "review": "catalog-checked",
+   "questions": [
+    {"id":"N3-A-v1-01","entryId":1168390,"form":"印象","reading":"いんしょう","sense":1,"choices":["いんじょう","いんしょ","いんしょう","いんそう"],"sourceHash":"07be442e4669fbedbb80ab4e8934a217184d40bf8a447c83095bcf70e13d6121"},
+    {"id":"N3-A-v1-02","entryId":1173660,"form":"影響","reading":"えいきょう","sense":1,"choices":["えいきょう","えいこう","えいきょ","えんきょう"],"sourceHash":"05e303e962ab2912ca9a45885e4578eb6f03eabcdb2096fb1c3af476265bafe9"},
+    {"id":"N3-A-v1-03","entryId":1192270,"form":"家賃","reading":"やちん","sense":1,"choices":["かちん","やじん","やちん","やち"],"sourceHash":"f2cfa11843b41374947be44e17ba533f4cb9b63566e6584dbb32e019824ce12c"},
+    {"id":"N3-A-v1-04","entryId":1198960,"form":"解決","reading":"かいけつ","sense":1,"choices":["かいけつ","かいげつ","げけつ","かいけい"],"sourceHash":"a0091238554a457b1f6dd3e33bfdfe1bd20713d6f4183ff0fa759b1824886784"},
+    {"id":"N3-A-v1-05","entryId":1205900,"form":"確認","reading":"かくにん","sense":1,"choices":["かくじん","かくにん","かつにん","がくにん"],"sourceHash":"1f3d2d60c051eb83012bef41037b830965bc019011c8ac80937597a1592330ae"},
+    {"id":"N3-A-v1-06","entryId":1227610,"form":"休暇","reading":"きゅうか","sense":1,"choices":["きゅうか","きゅうけ","きゅうが","きゅか"],"sourceHash":"ba699730690934389c7c71572af605220c8ede715a74cdf33b0e38328ee6b5dd"},
+    {"id":"N3-A-v1-07","entryId":1288640,"form":"骨折","reading":"こっせつ","sense":1,"choices":["こつせつ","こっせい","こっぜつ","こっせつ"],"sourceHash":"1c42da88dd945a580d688f13727bcf44ccc7876bf54b109f6ff0b1301fa3f501"},
+    {"id":"N3-A-v1-08","entryId":1331670,"form":"就職","reading":"しゅうしょく","sense":1,"choices":["しゅうしき","しゅうしょく","しゅしょく","じゅうしょく"],"sourceHash":"20d5282743f15ebdf013eaca791bdb499650816fecd503af9bd2db4a48a54494"},
+    {"id":"N3-A-v1-09","entryId":1362730,"form":"深刻","reading":"しんこく","sense":1,"choices":["しんごく","しんこく","しんかく","しんきょく"],"sourceHash":"e06e476a6c27dfdf97bcef71f82d385b445b8eef25bf2ef8e80e5f136725eb25"},
+    {"id":"N3-A-v1-10","entryId":1403060,"form":"騒音","reading":"そうおん","sense":1,"choices":["そういん","ぞうおん","そおん","そうおん"],"sourceHash":"16b32537cfc4c5ec454c6b393af73a93afa6fe31d993022b280c1b7a0bee3868"}
+   ],
+   "digest": "e231a7cf2ebd20d0b2328e3cca758a128b019db2222924946b8512ec0931a024"
+  },
+  {
+   "id": "N3-B-v1",
+   "level": "N3",
+   "category": "reading",
+   "review": "catalog-checked",
+   "questions": [
+    {"id":"N3-B-v1-01","entryId":1189500,"form":"価格","reading":"かかく","sense":1,"choices":["かがく","かこう","がかく","かかく"],"sourceHash":"2db592c283179decdb39b4276820f449a6c8f6dddb253cc72fbd7c29ee0c7b11"},
+    {"id":"N3-B-v1-02","entryId":1250190,"form":"契約","reading":"けいやく","sense":1,"choices":["けいや","けいやく","けんやく","かいやく"],"sourceHash":"7c5e4221ca4d6997a1e30a7f0ddf6daf5fcf422fa814ad9ec4f941bccaca695b"},
+    {"id":"N3-B-v1-03","entryId":1281890,"form":"行儀","reading":"ぎょうぎ","sense":1,"choices":["こうぎ","ぎょうき","ぎょぎ","ぎょうぎ"],"sourceHash":"be62c632097d515a9e2425c749c72e569e0344da9b555f11fc65b3c8710c017a"},
+    {"id":"N3-B-v1-04","entryId":1302090,"form":"参加","reading":"さんか","sense":1,"choices":["さんが","さんけ","さんか","ざんか"],"sourceHash":"3daa3da0f9941457655f575bdd8230aa9bc3256df8cd7217f9235f707516965b"},
+    {"id":"N3-B-v1-05","entryId":1351680,"form":"証明","reading":"しょうめい","sense":1,"choices":["しょうみん","しょうめい","しょめい","しょうまい"],"sourceHash":"d1821342b9d8fd4f00ab4111c9a18b522cba4a989e3e626cd7e7cb9d97a6d8d9"},
+    {"id":"N3-B-v1-06","entryId":1374700,"form":"制限","reading":"せいげん","sense":1,"choices":["せいげん","せいけん","さいげん","ぜいげん"],"sourceHash":"ca2d000f7e30ccf817d43300571b58669521987f22dd1a1b4e29922ece094dd2"},
+    {"id":"N3-B-v1-07","entryId":1422050,"form":"遅刻","reading":"ちこく","sense":1,"choices":["ちかく","じこく","ちこく","ちごく"],"sourceHash":"fb8b630bbab9f594135bdd9ae8e05707a9f3156c0871f9ba13a3295c75962bd2"},
+    {"id":"N3-B-v1-08","entryId":1442260,"form":"伝統","reading":"でんとう","sense":1,"choices":["てんとう","でんとう","でんどう","でんと"],"sourceHash":"d0824098765db12b96faaa5aa6aff7077c2d01efce18c9ae18aabcdb989bdbfb"},
+    {"id":"N3-B-v1-09","entryId":1477840,"form":"発表","reading":"はっぴょう","sense":1,"choices":["はつひょう","はっびょう","はっぴょう","はっぴょ"],"sourceHash":"931398481545ac0e758575c170a92dd1fa91b294104685f2f11577c5761b6e09"},
+    {"id":"N3-B-v1-10","entryId":1518180,"form":"豊富","reading":"ほうふ","sense":1,"choices":["ほうふ","ほうぶ","ほうぷ","ほふ"],"sourceHash":"579cbef33e05af70027faf671b5cabfcf3b7dfc9b95c07d4df53bb3b74f1b49c"}
+   ],
+   "digest": "8c9c153aa4b5e0f098678e1a783bde5816fee7c89ae2878cabc94a74e984358c"
+  },
+  {
+   "id": "N2-A-v1",
+   "level": "N2",
+   "category": "reading",
+   "review": "catalog-checked",
+   "questions": [
+    {"id":"N2-A-v1-01","entryId":1176260,"form":"園芸","reading":"えんげい","sense":1,"choices":["えんけい","えんげん","おんげい","えんげい"],"sourceHash":"297334aa68ccc7a8fc080f479badca16c5b8375279d0797123a0946126ea6115"},
+    {"id":"N2-A-v1-02","entryId":1196170,"form":"過剰","reading":"かじょう","sense":1,"choices":["かじょう","かしょう","かじょ","かそう"],"sourceHash":"67e6bc3a105b3ad13552d600a1618d17bcb79e924b1e72fa144d79016796ab14"},
+    {"id":"N2-A-v1-03","entryId":1205950,"form":"確率","reading":"かくりつ","sense":1,"choices":["かくれつ","がくりつ","かくそつ","かくりつ"],"sourceHash":"0783d3f76f6407b91ac358442d0a58e99f2c1c31641b2fb48798b73a992d8c5e"},
+    {"id":"N2-A-v1-04","entryId":1207340,"form":"楽器","reading":"がっき","sense":1,"choices":["がくき","がっき","がっぎ","らっき"],"sourceHash":"36d9177632dfca8eef63ad07b18d9d54ca028a33540140e514d4bcb5360d57d6"},
+    {"id":"N2-A-v1-05","entryId":1215200,"form":"鑑賞","reading":"かんしょう","sense":1,"choices":["かんじょう","けんしょう","かんしょう","かんそう"],"sourceHash":"f1ed01de5a9f72b87c701b012256743e59005b3635c454bcad40edd126242c92"},
+    {"id":"N2-A-v1-06","entryId":1255110,"form":"血圧","reading":"けつあつ","sense":1,"choices":["けつおつ","けちあつ","けつあつ","けつあく"],"sourceHash":"990e88dde558f5e1dd862d038e6351b9fc3ecd8074e761b5208ddbf093b46ace"},
+    {"id":"N2-A-v1-07","entryId":1298800,"form":"撮影","reading":"さつえい","sense":1,"choices":["さつえん","さつえい","ざつえい","さってい"],"sourceHash":"fb37431746ede160a5c81916daf37f9c2d68e7ce30b93839d80aa4536489eb1b"},
+    {"id":"N2-A-v1-08","entryId":1363130,"form":"申請","reading":"しんせい","sense":1,"choices":["しんしょう","しんぜい","しんせい","しんけい"],"sourceHash":"ca1629d8753f02618f41fa34c9864a38e41c91baac8f10f4937e042c100d1d7e"},
+    {"id":"N2-A-v1-09","entryId":1427980,"form":"彫刻","reading":"ちょうこく","sense":1,"choices":["ちょうごく","ちょこく","ちょうかく","ちょうこく"],"sourceHash":"5c64ec68e0bf39c5154712f4652d0ed6708dc91a8d6019cc2bb212d6b8fbad4f"},
+    {"id":"N2-A-v1-10","entryId":1505330,"form":"文献","reading":"ぶんけん","sense":1,"choices":["ぶんけん","ぶんげん","ぶんこん","もんけん"],"sourceHash":"381e1472838353fc894d801994cac016ecb422f4897f079e17ad23cd83a65d33"}
+   ],
+   "digest": "70df9766fb9f2256b6925d86a77cd6340a067a17e63bf7ea45eb3fb8edbd99d2"
+  },
+  {
+   "id": "N2-B-v1",
+   "level": "N2",
+   "category": "reading",
+   "review": "catalog-checked",
+   "questions": [
+    {"id":"N2-B-v1-01","entryId":1183390,"form":"温室","reading":"おんしつ","sense":1,"choices":["おんしち","おんじつ","うんしつ","おんしつ"],"sourceHash":"665686c7357535b771ceca143dc6b0843b6f058e94314de73e6d2c7edd0402ed"},
+    {"id":"N2-B-v1-02","entryId":1195790,"form":"課税","reading":"かぜい","sense":1,"choices":["かせい","がぜい","かざい","かぜい"],"sourceHash":"b4ea32e38d74a778159649b10aaa58ca50ac6eebbc83d0045ad963659b7b9a67"},
+    {"id":"N2-B-v1-03","entryId":1210100,"form":"乾電池","reading":"かんでんち","sense":1,"choices":["かんてんち","かんでんち","がんでんち","かんでんじ"],"sourceHash":"dfe5d5b300f9b5fc3312d67376f73109f4645c7a88ff062854cd313d7781c1ba"},
+    {"id":"N2-B-v1-04","entryId":1232990,"form":"漁業","reading":"ぎょぎょう","sense":1,"choices":["ぎょきょう","ぎょうぎょう","りょぎょう","ぎょぎょう"],"sourceHash":"b4c22dd1126711dbf82bccd7d28478516100d446e3868dc3f7d603fe771b5ba0"},
+    {"id":"N2-B-v1-05","entryId":1251810,"form":"継続","reading":"けいぞく","sense":1,"choices":["けいそく","けいぞう","けいぞく","きょうぞく"],"sourceHash":"4c721324d718a912f1a2eee4901624f8100c16ecf2f0bea07824d6c68ac92d7b"},
+    {"id":"N2-B-v1-06","entryId":1260660,"form":"顕微鏡","reading":"けんびきょう","sense":1,"choices":["けんびきょう","けんひきょう","けんびけい","げんびきょう"],"sourceHash":"5204640ea26db3d1555c2349200315395ae6634c936950651607cf7ea8f60ef2"},
+    {"id":"N2-B-v1-07","entryId":1258660,"form":"研修","reading":"けんしゅう","sense":1,"choices":["けんしゅう","けんじゅう","けんしょう","げんしゅう"],"sourceHash":"88bc3da1ab9e3d07e3c73341e7bedbef8f06ffd0a88d7c5f08a3292ec51b05c0"},
+    {"id":"N2-B-v1-08","entryId":1341930,"form":"純粋","reading":"じゅんすい","sense":1,"choices":["しゅんすい","じゅんせい","じゅんすい","じゅんずい"],"sourceHash":"2f4af75686766b5ecbb10a2ef17b40a46eb5ac537f937de6b9429571571db356"},
+    {"id":"N2-B-v1-09","entryId":1449710,"form":"統計","reading":"とうけい","sense":1,"choices":["とうげい","とうけい","どうけい","とうかい"],"sourceHash":"dec63f94d1f4f02a729daa53322298644e878c5dc20fa253acbc67381ed9f5d5"},
+    {"id":"N2-B-v1-10","entryId":1533510,"form":"面接","reading":"めんせつ","sense":1,"choices":["めんせつ","めんぜつ","めんせい","めいせつ"],"sourceHash":"e5a725dc1ef22f33f1f25eebc78417fe0a665f87dba203d5bf35d220ddf7337d"}
+   ],
+   "digest": "7fd28b1d9576e511a1b8c93a6657f87c79ac4fb5de09ed2e5290684f221b8d71"
+  },
+  {
+   "id": "N1-A-v1",
+   "level": "N1",
+   "category": "reading",
+   "review": "catalog-checked",
+   "questions": [
+    {"id":"N1-A-v1-01","entryId":1154540,"form":"暗算","reading":"あんざん","sense":1,"choices":["あんざん","あんさん","おんざん","あんだん"],"sourceHash":"9d023f5684831f558e2c7a34b044be590070b9c76a5ba5575ccf6408219c522d"},
+    {"id":"N1-A-v1-02","entryId":1157970,"form":"異動","reading":"いどう","sense":1,"choices":["いとう","いど","えどう","いどう"],"sourceHash":"9468b0f020019108b64f8abd25073f54bbc0d75afcd0750a8af2b7ba6f3ac55d"},
+    {"id":"N1-A-v1-03","entryId":1161470,"form":"一括","reading":"いっかつ","sense":1,"choices":["いちかつ","いっかつ","いっかく","いっけつ"],"sourceHash":"32519eaa3e6c8cfd34591be305cff036c1a6a700b466f85d19e1ee975c07762c"},
+    {"id":"N1-A-v1-04","entryId":1168120,"form":"印鑑","reading":"いんかん","sense":1,"choices":["いんがん","いんけん","いんかん","いんかく"],"sourceHash":"8c07debcfdb894ec72c913eb138c5240c28e0e8bd4f17f1cc099a5d1331b2c98"},
+    {"id":"N1-A-v1-05","entryId":1173010,"form":"運搬","reading":"うんぱん","sense":1,"choices":["うんぱん","うんはん","うんばん","うんぺん"],"sourceHash":"85dd6f12b6d53e67db7c14d6e574124f5ead1ccbbec13a61b780def004a6d4a1"},
+    {"id":"N1-A-v1-06","entryId":1204480,"form":"概念","reading":"がいねん","sense":1,"choices":["がいねん","かいねん","がいれん","がいなん"],"sourceHash":"0afc62d5ace7e8716639b7d6d98bcf52504b0a8cf4ba4da408da9f315b858ef7"},
+    {"id":"N1-A-v1-07","entryId":1205750,"form":"獲得","reading":"かくとく","sense":1,"choices":["かくどく","かくとく","かっとく","がくとく"],"sourceHash":"1c1f8549cabcc56ce435c4151e7099f4880e137a0b656d2f7dc0f58693309eda"},
+    {"id":"N1-A-v1-08","entryId":1211120,"form":"勧誘","reading":"かんゆう","sense":1,"choices":["かんゆ","けんゆう","かんゆう","かんよう"],"sourceHash":"5d05e573bcde6e6a524a513e6032a1fd877bbd00a757acf6cf43d5b52339be18"},
+    {"id":"N1-A-v1-09","entryId":1220670,"form":"棄権","reading":"きけん","sense":1,"choices":["きげん","きこん","きかん","きけん"],"sourceHash":"64f307a953f770caafae19e92cbb1f1b2e3ff148197789df1945aa7404e069af"},
+    {"id":"N1-A-v1-10","entryId":1262830,"form":"厳密","reading":"げんみつ","sense":1,"choices":["げんみち","げんみつ","けんみつ","ごんみつ"],"sourceHash":"ca92ecaf4d9357fcb6362e4148a8d72b29fe17ad0b1cc65cc1d2299cafc67f3e"}
+   ],
+   "digest": "8c898a7f0c36ed4b9033cb87db0184e5285286c30822cb25dfa611750ecff8e0"
+  },
+  {
+   "id": "N1-B-v1",
+   "level": "N1",
+   "category": "reading",
+   "review": "catalog-checked",
+   "questions": [
+    {"id":"N1-B-v1-01","entryId":1158280,"form":"移住","reading":"いじゅう","sense":1,"choices":["いしゅう","いじゅ","いじゅう","いじょう"],"sourceHash":"1338d77aeac37214bd712bfcfde6382d7ad8fde35ab0909328d832795d377a0a"},
+    {"id":"N1-B-v1-02","entryId":1180030,"form":"応募","reading":"おうぼ","sense":1,"choices":["おうほ","おぼ","おうも","おうぼ"],"sourceHash":"9e4ebb8afd1d3ca14925ce5e8e30de7fac89a7ecaf81076a57065985f5b9ba49"},
+    {"id":"N1-B-v1-03","entryId":1198060,"form":"介護","reading":"かいご","sense":1,"choices":["かいご","かいこ","けいご","かんご"],"sourceHash":"ebe0e8aa5efb691ac84d20a46f0e0d9ae922e34ff436821d8def9320ae345093"},
+    {"id":"N1-B-v1-04","entryId":1201060,"form":"改訂","reading":"かいてい","sense":1,"choices":["かいじょう","かいてい","かいてん","かいだい"],"sourceHash":"3d6219b30bd465033e4ce907a1a21c97163dd98c63bdbe883884757d942558aa"},
+    {"id":"N1-B-v1-05","entryId":1203080,"form":"階層","reading":"かいそう","sense":1,"choices":["がいそう","かいそう","かいぞう","かいしょう"],"sourceHash":"50c4a4fa7487cdbbd85ceafa6ca0deb6983495deda11703665dc12c52ede9061"},
+    {"id":"N1-B-v1-06","entryId":1211860,"form":"官僚","reading":"かんりょう","sense":1,"choices":["かんりょ","かんりょう","かんりゅう","かんそう"],"sourceHash":"7cc1bca65ba14749467d9094b955ddd0956f556031ce2d97ca41e4cea50f3a7d"},
+    {"id":"N1-B-v1-07","entryId":1260320,"form":"賢明","reading":"けんめい","sense":1,"choices":["けんみょう","げんめい","けんめい","けんめん"],"sourceHash":"fd090599619d937c172ebdf5ee69eb515a96fcecacbad32f5b14034a029c8947"},
+    {"id":"N1-B-v1-08","entryId":1296810,"form":"財源","reading":"ざいげん","sense":1,"choices":["ざいげん","さいげん","ざいけん","ざいがん"],"sourceHash":"b9869046f687d5ea08715766e6ecc7f21ca7383875b183190ff66c90c0313a12"},
+    {"id":"N1-B-v1-09","entryId":1318980,"form":"辞職","reading":"じしょく","sense":1,"choices":["じしき","ししょく","じそく","じしょく"],"sourceHash":"28de1d854db925dcc7c2bdf5c708c32f0cb0023f1af3afb9fe01b903170d6dfa"},
+    {"id":"N1-B-v1-10","entryId":1366160,"form":"進展","reading":"しんてん","sense":1,"choices":["しんでん","しんてい","しんてん","じんてん"],"sourceHash":"0f0bd3512f9c04e1477cf59fa7b475310b09792162a9c3ab0e7f2777e6073b72"}
+   ],
+   "digest": "a75833f2ad450372ce44778affe1b4a44b83773ceff810fd60fd281b29f49cc2"
+  }
+ ]
+}

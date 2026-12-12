@@ -16,7 +16,7 @@ const modes:Record<QuizMode,[string,string]>={
  reading:['读音选择','看日文表记，选出正确读音。'],
  sentence:['例句填空','选择原句中缺少的词形。'],
  listening:['听力与跟读','听日语读音，选择假名并跟读。'],
- exam:['JLPT 模拟练习','十道读音与例句题，交卷后查看答案。'],
+ exam:['混合回忆练习','回忆读音和例句原词。其他措辞也可能成立。'],
  weak:['薄弱词专项','先回想读音和释义，再自行核对。']
 };
 const exercises={...modes,dictation:['听写与跟读','听五个例句，补全假名并跟读。']};
@@ -31,7 +31,7 @@ type Props={
 };
 type Round={questions:Question[];answers:string[];index:number};
 
-function SaveWord({q,meta,onSaved}:{q:Question}&Pick<Props,'meta'|'onSaved'>){
+export function SaveWord({q,meta,onSaved}:{q:Pick<Question,'entry'|'pair'>}&Pick<Props,'meta'|'onSaved'>){
  const {t}=useUi();
  const [status,setStatus]=useState<'idle'|'saving'|'saved'|'exists'|'error'>('idle');
  async function save(){

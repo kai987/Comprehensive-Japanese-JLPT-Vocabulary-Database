@@ -4,7 +4,7 @@
 
 日本語 | [English](docs/README.en.md) | [简体中文](docs/README.zh-CN.md)
 
-[![Version](https://img.shields.io/badge/release-V2.5.0-blue)](web/package.json)
+[![Version](https://img.shields.io/badge/release-V2.6.0-blue)](web/package.json)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-blue)](requirements.txt)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![CI](https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/workflows/ci.yml/badge.svg)](https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/workflows/ci.yml)
@@ -28,6 +28,8 @@ JLPT N1〜N5・一般日本語に対応した語彙データベースです。�
 | データ検証 | 出典とSHA-256による追跡、独立監査、キャッシュ復旧、実データによるブラウザ回帰テスト |
 
 ## データの公開状況
+
+**[V2.6.0](docs/v2.6.0.md)** では[試験練習](https://kai987.github.io/Comprehensive-Japanese-JLPT-Vocabulary-Database/#review/exam)で各レベル2セット、合計100問の漢字の読みに挑戦できます。10分の制限時間または時間制限なしを選び、見直しのマーク、解き直し、端末内の履歴を利用できます。結果は練習の正解数です。文脈問題は選択肢の人手による確認がないため、採点対象外です。
 
 **[V2.5.0](docs/v2.5.0.md)** では「復習 → 練習」で、N5〜N1の各5文を使ったディクテーションとシャドーイングができます。端末の日本語合成音声で再生し、音声が使えないときは原文と仮名、辞書形のアクセントを確認できます。
 
