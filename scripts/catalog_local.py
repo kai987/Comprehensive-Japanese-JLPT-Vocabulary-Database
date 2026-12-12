@@ -9,13 +9,13 @@ from http.server import SimpleHTTPRequestHandler
 from urllib.parse import urlsplit,parse_qs
 try:
     from .frequencies import ro,norm,dictionary_lookup
-    from .chinese import lookup as chinese_lookup
+    from .chinese import lookup as chinese_lookup,lookup_translations
     from .kana_index import GROUPS,collect_kana,paginate
     from .pos_index import POS_GROUPS,groups_for,collect_pos
     from .catalog_common import LICENSE,CREDITS,meta,js,qrows,base_entry,example_rows
 except ImportError:
     from frequencies import ro,norm,dictionary_lookup
-    from chinese import lookup as chinese_lookup
+    from chinese import lookup as chinese_lookup,lookup_translations
     from kana_index import GROUPS,collect_kana,paginate
     from pos_index import POS_GROUPS,groups_for,collect_pos
     from catalog_common import LICENSE,CREDITS,meta,js,qrows,base_entry,example_rows
@@ -69,7 +69,7 @@ class Catalog:
         if self._japanese:result.update({k:v for k,v in self._japanese[1].items() if k.startswith('japanese')})
         if self._pitch:result.update({k:v for k,v in self._japanese[1].items() if k.startswith('pitchAccent')})
         return result
-    def japanese_detail(self,eid):
+    def japanese_detail(self,eid,*,study=False):
         if self._japanese is None:return {}
         version,_,sources=self._japanese;bucket=eid%256
         with self._index_lock:
@@ -80,6 +80,8 @@ class Catalog:
             self._japanese_buckets.move_to_end(bucket)
             definitions=self._japanese_buckets[bucket].get(eid,[])
         result=dict(japaneseDefinitions=definitions,japaneseSources=sources,japaneseStatus='available' if definitions else 'missing')
+        if study:
+            return {'japaneseDefinitions': definitions, 'japaneseStatus': result['japaneseStatus']}
         if self._japanese_learning is not None:
             notes=self._japanese_learning.get(eid,[])
             result.update(japaneseLearningNotes=deepcopy(notes),japaneseLearningStatus='available' if notes else 'missing')
@@ -171,11 +173,18 @@ class Catalog:
                 # Keep only one filtered combination; no unbounded cross-product.
                 self._last_browse=(key,rows)
         return paginate(rows,page)
-    def detail(self,eid):
+    def detail(self,eid,*,study=False):
         with ExitStack() as stack:
             m=stack.enter_context(closing(ro(self.master)))
             if not m.execute('SELECT 1 FROM entries WHERE ent_seq=?',(eid,)).fetchone(): return None
             result=base_entry(m,eid)
+            if study:
+                # Preserve every field in the card signature and all answer languages.
+                if 'chinese' in self.paths:
+                    db=stack.enter_context(closing(ro(self.paths['chinese'])))
+                    result['translations']=lookup_translations(db,eid)
+                result.update(self.japanese_detail(eid,study=True))
+                return result
             for key,path in self.paths.items():
                 db=stack.enter_context(closing(ro(path)))
                 if key=='examples': result['examples']=example_rows(db,eid)
@@ -216,7 +225,7 @@ def handler(catalog,dist):
                     elif u.path=='/api/search': value=catalog.search(get('q'),get('reading'),get('limit','60'),get('level'),get('pos'))
                     elif u.path=='/api/kana': value=catalog.browse(get('group'),get('level'),get('page','1'),get('pos'))
                     elif u.path=='/api/ranked': value=catalog.ranked(get('limit','100'))
-                    elif re.fullmatch(r'/api/entry/[0-9]+',u.path): value=catalog.detail(int(u.path.rsplit('/',1)[1]))
+                    elif re.fullmatch(r'/api/entry/[0-9]+',u.path): value=catalog.detail(int(u.path.rsplit('/',1)[1]),study=get('view')=='study')
                     else: self.send_error(404); return
                     if value is None: self.send_error(404); return
                     payload=js(value).encode(); self.send_response(200); self.send_header('Content-Type','application/json; charset=utf-8'); self.send_header('Cache-Control','no-store'); self.send_header('Content-Length',str(len(payload))); self.end_headers(); self.wfile.write(payload)
