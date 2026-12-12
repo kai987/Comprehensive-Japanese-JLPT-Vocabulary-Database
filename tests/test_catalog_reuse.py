@@ -41,6 +41,7 @@ class CatalogReuseTests(unittest.TestCase):
                              pitchAccentTargetCount=0)
         for name in pc.JAPANESE_FILES | {'japanese-learning.json', *pc.PITCH_FILES}:
             self.fixture.write(self.fixture.version + '/' + name, [])
+        self.manifest.update(pc.lookup_indexes.write_indexes(self.root / self.fixture.version, self.manifest))
         self.fixture.write('manifest.json', self.manifest)
         # This transport fixture has every capability/file and exact checksums.
         # Existing public/layer seal suites separately test content semantics.

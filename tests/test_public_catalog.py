@@ -61,6 +61,18 @@ class PublicCatalogTests(unittest.TestCase):
         self.write(self.version+'/kana/'+shard_name('き'),[[2,'切る','きる','N2']])
         self.write(self.version+'/pos/all.json',[[1,'紙','かみ','N1'],[2,'切る','きる','N2']])
         self.write(self.version+'/pos/verb.json',[[2,'切る','きる','N2']])
+    def test_compact_pos_requires_exact_legacy_members_and_integer_deltas(self):
+        self.add_second_entry()
+        self.m.update(pc.lookup_indexes.write_indexes(self.root/self.version, self.m))
+        self.write('manifest.json',self.m)
+        relative = self.version+'/pos-ids/verb.json'
+        for invalid in ([1], [True], [2.0], [0, 2], []):
+            self.write(relative,invalid)
+            with self.assertRaisesRegex(ValueError,'POS membership differs'):
+                self.seal()
+        self.write(relative,[2])
+        self.assertEqual(self.seal(),self.check())
+
     def test_parallel_seal_and_check_match_serial_inventory(self):
         self.add_second_entry()
         a=pc.seal(self.root,self.producer,self.today,workers=1)

@@ -20,7 +20,7 @@ A Japanese vocabulary database for JLPT N1–N5 and general Japanese learning, w
 
 ## Published data
 
-Application version: **V1.11.0**. The following counts are from the verified December 10, 2026 vocabulary release, not a live counter.
+Development version **[V1.12.0](v1.12.0.md)** improves dictionary lookup performance. The following counts are from the verified December 10, 2026 vocabulary release, not a live counter.
 
 | Level | Target entries | Readable senses with examples / total | Coverage |
 | --- | ---: | ---: | ---: |

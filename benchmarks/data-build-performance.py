@@ -334,7 +334,7 @@ def comparison_pair(reference,candidate):
         result['public_files']={k.removeprefix(version+'/'):v for k,v in result['public_files'].items() if k not in ('manifest.json',version+'/chinese-references.json',version+'/chinese-supplements.json') and k not in proved_extensions}
         for k in ('version','bytes','chineseReferenceCount','chineseReferenceOnlyCount','chineseCandidateCount','chineseSupplementCount','chineseSupplementEntryCount'):manifest.pop(k,None)
         if paging_proof:
-            for key in ('browseIndex','browseBlockSize','chineseIndex','chineseBucketCount'):manifest.pop(key,None)
+            for key in ('browseIndex','browseBlockSize','chineseIndex','chineseBucketCount','posMembershipIndex','learningIndex','learningCounts'):manifest.pop(key,None)
         result['public_manifest']=manifest
         result.pop('chinese_references',None)
         result.pop('chinese_candidates',None)

@@ -16,6 +16,7 @@ async function source(path){const key=m.version+'/'+path,bytes=await get(key);as
 const id=1279700,bucket=id%256,rows=await source('japanese/entries/'+bucket+'.json'),kamaeru=rows.find(row=>row.id===id);
 assert.equal(kamaeru.definitions.length,7);assert.ok(kamaeru.definitions.every(d=>d.status==='supplement'&&d.method==='ai_assisted'&&d.reviewStatus==='unreviewed'));
 assert.equal(m.japaneseLearning,1);
+const learningPath=m.learningIndex===1?'learning/'+id%127+'.json':'japanese-learning.json';
 const learningRows=await source('japanese-learning.json'),learning=learningRows.filter(row=>row.id===id);
 assert.equal(learningRows.length,m.japaneseLearningNoteCount);assert.equal(new Set(learningRows.map(row=>row.id)).size,m.japaneseLearningEntryCount);
 assert.ok(learning.length>0,'the selected project example must have learning supplements');
@@ -86,22 +87,30 @@ try{
  const fault=await browser.newContext(),faultPage=await fault.newPage();
  await fault.route('**/japanese/entries/*.json',route=>route.fulfill({status:503,body:'unavailable'}));
  await open(faultPage,id);assert.ok((await faultPage.locator('.detail > p.info[role="status"]').innerText()).includes('日文资料加载失败'));assert.ok(await faultPage.locator('.sense .zh').count()>0);assert.equal(await faultPage.locator('[data-japanese-definition]').count(),0);await fault.close();
+ const original=await get(m.version+'/'+learningPath);
+ assert.deepEqual(proof(original),inventory.files[m.version+'/'+learningPath]);
+ const tampered=Buffer.from(original);
+ // Change a single hash character without changing the body length or JSON type.
+ const marker=Buffer.from('"contentHash":"'),offset=tampered.indexOf(marker);
+ assert.ok(offset>=0);
+ const at=offset+marker.length;
+ tampered[at]=tampered[at]===48?49:48;
  for(const mode of ['http','checksum']){
   const learningFault=await browser.newContext(),learningPage=await learningFault.newPage(),learningRequests=[];
   learningPage.on('pageerror',error=>errors.push(String(error)));
   learningPage.on('request',request=>{if(request.url().includes('/data/'))learningRequests.push(request.url())});
-  await learningFault.route('**/japanese-learning.json',route=>route.fulfill(mode==='http'?{status:503,body:'unavailable'}:{status:200,contentType:'application/json',body:JSON.stringify(learningRows.map((row,i)=>i?row:{...row,explanationZh:'tampered browser probe'}))}));
+  await learningFault.route('**/'+learningPath,route=>route.fulfill(mode==='http'?{status:503,body:'unavailable'}:{status:200,contentType:'application/json',body:tampered}));
   await open(learningPage,id);await learningPage.locator('[data-japanese-learning-error]').waitFor();
   assert.equal(await learningPage.locator('[data-japanese-definition]').count(),7);
   assert.ok(await learningPage.locator('[data-original-gloss]').count()>0);
   assert.equal(await learningPage.locator('[data-japanese-learning]').count(),0);
   const beforeRetry=learningRequests.length;
-  await learningFault.unroute('**/japanese-learning.json');
+  await learningFault.unroute('**/'+learningPath);
   await learningPage.getByRole('button',{name:'重试学习补充',exact:true}).click();
   await learningPage.locator('[data-japanese-learning]').first().waitFor();
   assert.equal(await learningPage.locator('[data-japanese-definition]').count(),7);
   assert.equal(await learningPage.locator('[data-japanese-learning-error]').count(),0);
-  assert.equal(learningRequests.slice(beforeRetry).filter(url=>url.endsWith('/japanese-learning.json')).length,1);
+  assert.equal(learningRequests.slice(beforeRetry).filter(url=>url.endsWith('/'+learningPath)).length,1);
   assert.equal(learningRequests.slice(beforeRetry).some(url=>/\/japanese\//.test(url)),false,'learning retry must preserve cached successful Japanese');
   await learningFault.close();
  }

@@ -98,7 +98,37 @@ def audit(root, manifest, inventory):
         proof['chinese_buckets'] = 64
     else:
         require('chineseBucketCount' not in manifest, 'orphan Chinese bucket capability')
-    actual_files = {path for path in inventory if path.startswith((version + '/browse/', version + '/chinese/'))}
+    if 'posMembershipIndex' in manifest:
+        require(same_json(manifest['posMembershipIndex'], 1) and manifest.get('posIndex') is True,
+                'unsupported POS membership extension')
+        for pos, total in manifest['posCounts'].items():
+            if pos == 'all':
+                continue
+            ids = sorted(row[0] for row in read(base / 'pos' / (pos + '.json')))
+            relative = f'{version}/pos-ids/{pos}.json'
+            expected_files.add(relative)
+            require(len(ids) == total and same_json(read(root / relative),
+                    [current - previous for previous, current in zip([0] + ids, ids)]),
+                    'POS membership differs from legacy IDs: ' + pos)
+    if 'learningIndex' in manifest or 'learningCounts' in manifest:
+        require(same_json(manifest.get('learningIndex'), 1) and same_json(manifest.get('japaneseLearning'), 1),
+                'unsupported learning extension')
+        counts, combined = [], []
+        for bucket in range(127):
+            relative = f'{version}/learning/{bucket}.json'
+            expected_files.add(relative)
+            part = read(root / relative)
+            require(isinstance(part, list) and all(row['id'] % 127 == bucket for row in part),
+                    'wrong learning bucket')
+            require(part == sorted(part, key=lambda row: (row['id'], row['sense'])), 'unordered learning bucket')
+            combined.extend(part)
+            counts.append([len({row['id'] for row in part}), len(part)])
+        combined.sort(key=lambda row: (row['id'], row['sense']))
+        require(same_json(counts, manifest.get('learningCounts')) and
+                same_json(combined, read(base / 'japanese-learning.json')),
+                'sharded learning notes differ from complete legacy records')
+    prefixes = tuple(version + '/' + name + '/' for name in ('browse', 'chinese', 'pos-ids', 'learning'))
+    actual_files = {path for path in inventory if path.startswith(prefixes)}
     require(actual_files == expected_files, 'unregistered, missing or extra paging files')
     files = {}
     for relative in sorted(expected_files):
