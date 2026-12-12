@@ -142,3 +142,9 @@ details.offline-panel{margin:0;padding:0;border:0;background:none}
 details.offline-panel summary{font-size:12px;padding:4px 6px}
 .header-controls select{line-height:1.45}
 @media(max-width:760px){details.offline-panel summary{padding:9px 4px 9px 0}}
+
+.example-coverage{display:flex;align-items:center;gap:6px 10px;flex-wrap:wrap;margin:12px 0;color:var(--muted);font-size:.86rem}
+.example-coverage strong{color:var(--text);font-variant-numeric:tabular-nums}
+.example-coverage button{padding:6px 10px;min-height:36px;background:var(--surface-subtle);color:var(--accent);border:1px solid var(--line);border-radius:8px;overflow-wrap:anywhere}
+.example-coverage button:hover{border-color:var(--accent)}
+.sense[tabindex]:focus{outline:2px solid var(--accent);outline-offset:3px}

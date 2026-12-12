@@ -1,5 +1,8 @@
 // Interface copy only. Chinese source strings index the Japanese and English variants.
 export const messages:Record<string,readonly [string,string]>={
+ "当前显示例句的义项":["例文を表示中の語義","Senses showing examples"],
+ "切换到日文优先查看例句":["日本語優先で例文を見る","Show Japanese examples"],
+ "暂无例句":["例文なし","No examples yet"],
  "没有可验证的表记读音":["表記と読みの組み合わせを確認できません", "No verified spelling and reading"],
  "已加入复习":["復習に追加しました", "Added to review"],
  "此卡片已存在，历史已保留":["登録済みです。履歴はそのままです", "Already saved. Your history is unchanged."],
@@ -111,6 +114,7 @@ export const messages:Record<string,readonly [string,string]>={
  "例句":["例文", "Examples"],
  "词库例句":["辞書の例文", "Dictionary examples"],
  "英文译文":["英訳", "English translation"],
+ "1 个义项在当前语言中暂无可读内容":["1件の語義はこの言語で表示できません", "1 sense unavailable in this language"],
  "个义项在当前语言中暂无可读内容":["件の語義はこの言語で表示できません", "senses unavailable in this language"],
  "原始义项编号：":["元の語義番号", "Original sense numbers"],
  "。这些记录保留在词库中；切换语言可能显示其他已有释义。":["。データは保存されています。言語を切り替えると表示される場合があります。", ". Try another language to see more of the original entry."],
