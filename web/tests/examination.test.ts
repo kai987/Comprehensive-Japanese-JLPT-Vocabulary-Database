@@ -11,6 +11,7 @@ import type {Entry,Manifest} from '../src/catalog.ts';
 import bank from '../src/exam-bank.json' with {type:'json'};
 import {papers,verifyPaper,allowed,approvedInventory,bindReading,bindPaper} from '../src/exam-content.ts';
 import {deadline,secondsLeft,transition,clock,missed} from '../src/exam-session.ts';
+import {createExamWriter} from '../src/exam-edits.ts';
 import {examTransaction} from '../src/exam-store.ts';
 import type {Command,Attempt} from '../src/exam-session.ts';
 
@@ -154,4 +155,79 @@ test('malformed records and unrecognized retry IDs cannot get a score',()=>{
   assert.throws(()=>transition({...state,active:{...active,...changed}},{type:'read'},start+800000));
  }
  assert.throws(()=>transition(state,{...begin,parent:'unknown'},start));
+});
+
+
+function tab(){
+ const data=new Map<string,string>();
+ return {data,getItem:(key:string)=>data.get(key)??null,
+  setItem:(key:string,value:string)=>{data.set(key,value)},removeItem:(key:string)=>{data.delete(key)}};
+}
+test('a blocked open followed by immediate reload recovers fast edits exactly once',async()=>{
+ const active=(await run(begin)).active!,storage=tab();
+ const wait=new Promise<never>(()=>{});
+ const write=createExamWriter(storage,()=>wait);
+ void write({...token(active),type:'answer',choice:key},()=>start);
+ void write({...token(active),type:'flag'},()=>start);
+ assert.equal(storage.data.size,1);
+ const snapshot=[...storage.data.values()][0];
+ assert.ok(!snapshot.includes(q.form)&&!snapshot.includes(q.reading));
+ const reload=createExamWriter(storage);
+ const result=await reload({type:'read'},()=>start+100);
+ assert.equal(result.active!.answers[0],key);
+ assert.equal(result.active!.flags[0],true);
+ assert.equal(result.active!.revision,2);
+ assert.equal(storage.data.size,0);
+ assert.deepEqual(await reload({type:'read'},()=>start+200),result);
+});
+test('a commit before journal cleanup cannot toggle a flag twice',async()=>{
+ const active=(await run(begin)).active!,storage=tab();
+ const interrupted=createExamWriter(storage,async(cmd,clock)=>{
+  await examTransaction(cmd,clock);
+  throw Error('Interrupted before confirmation');
+ });
+ await assert.rejects(interrupted({...token(active),type:'flag'},()=>start));
+ const recovered=await createExamWriter(storage)({type:'read'},()=>start+1);
+ assert.equal(recovered.active!.flags[0],true);
+ assert.equal(recovered.active!.revision,1);
+ assert.equal(storage.data.size,0);
+});
+test('pending controls cannot override expiry or replace a competing tab’s edit',async()=>{
+ const a=(await run(begin)).active!,storage=tab();
+ const write=createExamWriter(storage,()=>new Promise<never>(()=>{}));
+ void write({...token(a),type:'answer',choice:key},()=>start);
+ void write({...token(a),type:'flag'},()=>start);
+ const other=await run({...token(a),type:'move',index:2});
+ const stale=await createExamWriter(storage)({type:'read'},()=>start+1);
+ assert.ok(stale.stale);assert.deepEqual(stale.active,other.active);
+ assert.equal(storage.data.size,0);
+ void write({...token(other.active!),type:'answer',choice:0},()=>start+1);
+ const late=await createExamWriter(storage)({type:'read'},()=>deadline(a)+1);
+ assert.equal(late.report!.unanswered,10);
+ assert.equal(late.history.length,1);
+ assert.equal(storage.data.size,0);
+});
+test('a rapid answer cannot attach to a different question after navigation',async()=>{
+ const active=(await run(begin)).active!,storage=tab(),write=createExamWriter(storage);
+ const moving=write({...token(active),atIndex:0,type:'move',index:1},()=>start);
+ const response=write({...token(active),atIndex:0,type:'answer',choice:key},()=>start);
+ await moving;
+ const result=await response;
+ assert.ok(result.stale);assert.equal(result.active!.index,1);
+ assert.ok(result.active!.answers.every(a=>a===null));
+});
+
+test('empty and malformed tab journals never issue uncontrolled writes',async()=>{
+ const active=(await run(begin)).active!,storage=tab();
+ const key='jlpt-pending-exam-edits-v1';
+ let operations=0;
+ const write=createExamWriter(storage,async(cmd,clock)=>{
+  assert.equal(++operations,1);
+  return examTransaction(cmd,clock);
+ });
+ storage.setItem(key,'[]');
+ assert.deepEqual((await write({type:'read'},()=>start)).active,active);
+ storage.setItem(key,'[{"type":"flag"}]');
+ await assert.rejects(write({type:'read'},()=>start));
+ assert.deepEqual((await run({type:'read'})).active,active);
 });

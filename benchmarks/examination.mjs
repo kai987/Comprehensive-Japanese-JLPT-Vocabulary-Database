@@ -129,9 +129,24 @@ async function timed(){
  assert.equal((await history()).history.length,2);
  await page.reload();await at('.exam-config').waitFor();
  checks.push('separate untimed retry only for missed and unanswered items');
- stage='competing submissions';
+ stage='immediate reload';
  await page.getByRole('radio',{name:'Untimed'}).check();
  await btn('Start set').click();await problem.waitFor();
+ // Do not wait for a database acknowledgement between controls or before reload.
+ await Promise.all([page.waitForEvent('framenavigated'),page.evaluate(()=>{
+  document.querySelector('.answer-grid button').click();
+  document.querySelector('.exam-tools button').click();
+  location.reload();
+ })]);
+ await btn('Remove flag').waitFor();
+ assert.equal(await at('.answer-grid button[aria-pressed=true]').count(),1);
+ const restored=(await history()).active;
+ assert.equal(restored.answers[0],0);assert.equal(restored.flags[0],true);
+ assert.equal(await page.evaluate(()=>sessionStorage.getItem('jlpt-pending-exam-edits-v1')),null);
+ await btn('Clear answer').click();
+ await page.waitForFunction(()=>!document.querySelector('.answer-grid [aria-pressed=true]'));
+ checks.push('same-frame answer and flag survive immediate reload, journal emptied');
+ stage='competing submissions';
  const repeat=(await history()).active;assert.equal(repeat.kind,'repeat');
  const peer=await ctx.newPage();await peer.goto(route);await peer.locator('.exam-question').waitFor();
  const submit=p=>p.getByRole('button',{name:'Submit set',exact:true}).click();

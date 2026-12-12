@@ -5,7 +5,7 @@ import {bindPaper} from './exam-content.ts';
 import type {Bound,Paper} from './exam-content.ts';
 import {deadline} from './exam-session.ts';
 import type {Session,Command} from './exam-session.ts';
-import {examTransaction} from './exam-store.ts';
+import {writeExam} from './exam-edits.ts';
 
 // Observe elapsed foreground time as a floor if the system clock moves back.
 // Absolute timestamps, including the original deadline, survive a reload.
@@ -25,19 +25,20 @@ export function useExam(){
  const [session,setSession]=useState<Session>();
  const [selected,show]=useState<string>();
  const [busy,setBusy]=useState(false),[failed,setFailed]=useState(false),[stale,setStale]=useState(false);
- const lock=useRef(false);
+ const latest=useRef(0);
  const run=useCallback(async(command:Command)=>{
-  if(lock.current)return;
-  lock.current=true;setBusy(true);
+  const sequence=++latest.current;
+  setBusy(true);
   try{
-   const result=await examTransaction(command,now);
+   const result=await writeExam(command,now);
+   if(sequence!==latest.current)return;
    setSession(result);
    setTime(now());
    setFailed(false);setStale(!!result.stale);
    if(result.report)show(result.report.id);
    else if(result.active)show(undefined);
   }catch{setFailed(true)}
-  finally{setBusy(false);lock.current=false}
+  finally{if(sequence===latest.current)setBusy(false)}
  },[now]);
  const active=session?.active;
  useEffect(()=>{

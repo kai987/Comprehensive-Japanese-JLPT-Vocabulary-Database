@@ -39,8 +39,8 @@ function Running({row,rows,time,run,busy}:{row:Attempt;rows?:Bound[];time:number
  const [confirm,setConfirm]=useState(false);
  const {index,answers,flags,items}=row;
  const current=rows?.[items[index]];
- const disabled=busy||time>=deadline(row);
- const token={id:row.id,revision:row.revision};
+ const disabled=time>=deadline(row);
+ const token={id:row.id,revision:row.revision,atIndex:index};
  const go=(n:number)=>void run({...token,type:'move',index:n});
  const answer=(choice:number|null)=>void run({...token,type:'answer',choice});
  const empty=answers.filter(a=>a===null).length;
@@ -65,7 +65,7 @@ function Running({row,rows,time,run,busy}:{row:Attempt;rows?:Bound[];time:number
    <h3 ref={title} tabIndex={-1}>{t('确认交卷？')}</h3>
    <p>{t('未答题将单独列出，提交后不能再修改。')}</p>
    <button className="secondary" onClick={()=>setConfirm(false)}>{t('继续作答')}</button>
-   <button disabled={disabled} onClick={()=>void run({...token,type:'submit'})}>{t('确认提交')}</button>
+   <button disabled={disabled||busy} onClick={()=>void run({...token,type:'submit'})}>{t('确认提交')}</button>
   </div>:<>
    {current&&<div className="exam-question">
     <h3 ref={title} tabIndex={-1}>{index+1} / {items.length} · {t('请选择正确的读音。')}</h3>
