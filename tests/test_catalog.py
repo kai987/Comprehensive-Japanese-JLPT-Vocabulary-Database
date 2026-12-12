@@ -50,6 +50,18 @@ class CatalogTests(unittest.TestCase):
         self.assertEqual(catalog.search('か',pos='noun')[0]['form'],'カミ')
         self.assertEqual(catalog.search('か',pos='verb'),[])
 
+    def test_study_detail_skips_extra_databases_and_preserves_translations(self):
+        catalog = Catalog(self.master)
+        full = catalog.detail(1)
+        sidecar = self.root / 'translations.sqlite'
+        with closing(sqlite3.connect(sidecar)) as db:
+            db.executescript(chinese.DDL)
+            db.executescript('''INSERT INTO entry_links VALUES('a',1,'id');
+              INSERT INTO translations VALUES('a',0,1,'aligned_candidate','[]','[{"text":"一"}]','{}','source_unreviewed');''')
+            expected = chinese.lookup(db,1)['translations']
+        catalog.paths = {'chinese':sidecar, 'examples':self.root/'nonexistent.sqlite'}
+        self.assertEqual(catalog.detail(1,study=True), {**full,'translations':expected})
+
     def test_immutable_local_indices_reuse_and_thread_safety(self):
         pr=self.root/'priority.sqlite'
         with closing(sqlite3.connect(pr)) as db:
@@ -153,6 +165,8 @@ class CatalogTests(unittest.TestCase):
             t=threading.Thread(target=s.serve_forever,daemon=True); t.start(); base=f'http://127.0.0.1:{s.server_port}'
             try:
                 with urlopen(base+'/api/entry/1') as r: self.assertEqual(json.load(r)['id'],1); self.assertIsNone(r.headers.get('Access-Control-Allow-Origin'))
+                with urlopen(base+'/api/entry/1?view=study') as r:
+                    self.assertEqual(json.load(r),Catalog(self.master).detail(1,study=True))
                 for path,host,status in [('/api/entry/1','evil.example',403),('/leak',None,404),('/api/entry/9',None,404)]:
                     req=Request(base+path,headers={'Host':host} if host else {})
                     with self.assertRaises(HTTPError) as cm: urlopen(req)

@@ -20,6 +20,12 @@ context.on('page',tab=>tab.on('pageerror',error=>errors.push(String(error))));
 page.on('pageerror',error=>errors.push(String(error)));
 const url=id=>{const target=new URL(root);target.searchParams.set('entry',String(id));target.hash='';return target.href};
 await context.addInitScript(()=>{
+ const getAll=IDBObjectStore.prototype.getAll;
+ window.__deckReads=0;
+ IDBObjectStore.prototype.getAll=function(...args){
+  if(this.name==='cards')window.__deckReads++;
+  return getAll.apply(this,args);
+ };
  const state=window.__studyLifecycle={counts:{focus:0,blur:0,visibilitychange:0},events:[],injection:null};
  const record=event=>{
   ++state.counts[event.type];
@@ -120,7 +126,23 @@ try{
  await page.locator('.addcard [role="status"]').filter({hasText:'已加入复习'}).waitFor();
  assert.equal((await stored(page)).length,2);
  await study(page);await metric(page,'卡片总数',2);await metric(page,'已到期',2);
+ // Reload the bookmarked review route. Dictionary loads above must not warm
+ // the worker or mask unnecessary requests on a cold study session.
+ const reviewPaths=[];
+ const capture=request=>{
+  const path=new URL(request.url()).pathname;
+  if(path.includes('/data/')||path.includes('/api/entry/'))reviewPaths.push(request.url());
+ };
+ context.on('request',capture);
+ await page.reload({waitUntil:'domcontentloaded'});await metric(page,'卡片总数',2);
+ const listed=page.locator('.study details');
+ assert.equal(await listed.locator('p').count(),0);
+ await listed.locator('summary').click();await listed.locator('p').nth(1).waitFor();
+ await listed.locator('summary').click();await listed.locator('p').first().waitFor({state:'detached'});
  await page.getByRole('button',{name:'开始 / 刷新复习',exact:true}).click();
+ // Start performs its own deliberate full refresh. Count only subsequent ratings.
+ await page.getByRole('button',{name:'显示读音与释义',exact:true}).waitFor();
+ const ratingsStart=await page.evaluate(()=>window.__deckReads);
  const readings=new Set();
  for(let i=0;i<2;i++){
   const {reading,meaning}=await reveal(page);assert.ok(!readings.has(reading));readings.add(reading);
@@ -137,8 +159,19 @@ try{
   const start=performance.now();await page.locator('.ratings button').filter({hasText:'记得'}).click();
   await metric(page,'复习次数',i+1);await idle(page);ratingTimes.push(Math.round((performance.now()-start)*100)/100);
  }
+ context.off('request',capture);
+ if(fixturePath){
+  assert.ok(reviewPaths.some(url=>url.endsWith('/api/entry/1580400?view=study')));
+ }else{
+  assert.ok(reviewPaths.some(url=>url.includes('/entries/')));
+  assert.ok(!reviewPaths.some(url=>/\/(?:learning\/|japanese-learning\.json|pitch-accent)/.test(url)),'review fetched an unused layer');
+ }
+ checks.push({coldStudyRequests:reviewPaths.map(url=>new URL(url).pathname),lazyList:true});
  assert.deepEqual([...readings].sort(),['うわて','かみて']);
  await metric(page,'已到期',0);assert.equal(await page.locator('.flash').count(),0);
+ const ratingScans=await page.evaluate(()=>window.__deckReads)-ratingsStart;
+ assert.equal(ratingScans,0,'ratings must not scan the whole deck');
+ checks.push({ratingDeckScans:ratingScans});
  const original=await stored(page);assert.ok(original.every(card=>card.reviews.length===1));
  const downloadReady=page.waitForEvent('download');await page.getByRole('button',{name:'导出学习备份',exact:true}).click();
  const download=await downloadReady,file=join(temporary,'backup.json');await download.saveAs(file);
@@ -154,15 +187,18 @@ try{
  // must cause the first tab to reread before a user manually starts a queue.
  const other=await context.newPage();await other.bringToFront();await add(other,1143850);
  assert.equal((await stored(other)).length,3);
+ await metric(page,'卡片总数',3); // write notification, before any injected focus
  await foreground(page,'focus','after-other-tab-addition');await metric(page,'卡片总数',3);await metric(page,'已到期',1);
  await page.getByRole('button',{name:'开始 / 刷新复习',exact:true}).click();
  await reveal(page);assert.ok((await page.locator('.flash small').first().innerText()).includes('1143850'));
  await other.bringToFront();await study(other);await other.getByRole('button',{name:'开始 / 刷新复习',exact:true}).click();
  await reveal(other);await other.locator('.ratings button').filter({hasText:'记得'}).click();await metric(other,'复习次数',3);await idle(other);
+ await metric(page,'复习次数',3);
+ assert.equal(await page.locator('.flash').count(),0,'cross-tab update must clear the stale card before focus');
  await foreground(page,'visibilitychange','after-other-tab-rating');await metric(page,'复习次数',3);await metric(page,'已到期',0);
  assert.equal(await page.locator('.flash').count(),0);
  assert.ok((await stored(page)).every(card=>card.reviews.length===1));
- checks.push({foreground_detected_other_tab_addition:true,foreground_detected_other_tab_rating:true,stale_active_card_cleared:true,total_cards:3,total_reviews:3});
+ checks.push({cross_tab_addition_before_focus:true,cross_tab_rating_before_visibilitychange:true,stale_active_card_cleared:true,total_cards:3,total_reviews:3});
  assert.deepEqual(errors,[]);
  const report={checks,pageErrors:errors,ratingClickToNextMs:ratingTimes,foregroundEvents,tabs:await tabDiagnostics(),dataScope,
   lifecycleScope:'Synthetic lifecycle only: explicitly dispatched window focus after another tab adds a card, and document visibilitychange after another tab rates it. Both documents remain visible under Playwright focus emulation. Event counters, application DOM, and real shared IndexedDB writes are checked; native OS/browser tab activation is not measured.',

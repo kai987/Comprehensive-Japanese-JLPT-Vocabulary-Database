@@ -1,11 +1,12 @@
-import {useEffect,useMemo,useRef,useState} from 'react';
+import {memo,useEffect,useMemo,useRef,useState} from 'react';
 import {Rating} from 'ts-fsrs';
 import type {Grade} from 'ts-fsrs';
 import {detail} from './catalog-client.ts';
 import type {Entry,Manifest} from './catalog.ts';
 import {studyMeaning} from './study-meaning.ts';
-import {loadCards,createStudySession,dueFromSchedule,preview,appendReview,bindingStatus,rebind,signature,updateCard,importCards} from './review.ts';
+import {loadCards,createStudySession,dueCount,nextDueCard,preview,appendReview,bindingStatus,rebind,signature,importCards} from './review.ts';
 import type {StudyCard,StudySnapshot} from './review.ts';
+import {observeStudyWrites} from './study-notifications.ts';
 import {createLatestRequest} from './request-queue.ts';
 import {createBackupVolumes,readBackupFile} from './study-backup.ts';
 import {definitionLanguage,rememberDefinitionLanguage} from './japanese-definitions.ts';
@@ -13,6 +14,14 @@ import {definitionLanguage,rememberDefinitionLanguage} from './japanese-definiti
 const grades:Record<number,string>={[Rating.Again]:'忘记',[Rating.Hard]:'困难',[Rating.Good]:'记得',[Rating.Easy]:'容易'};
 const date=(n:number)=>new Date(n).toLocaleString('zh-CN',{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'});
 type Active={card:StudyCard;entry?:Entry;sig?:string;status:'ready'|'changed'|'unavailable'};
+const CardList=memo(function CardList({cards}:{cards:StudySnapshot['cards']}){
+ const [expanded,setExpanded]=useState(false);
+ return <details onToggle={event=>setExpanded(event.currentTarget.open)}>
+  <summary>已加入的卡片（显示前 100 张）</summary>
+  {expanded&&cards.slice(0,100).map(c=><p key={c.key}>{c.form}（{c.reading}） · {c.reviews.length} 次复习</p>)}
+ </details>;
+});
+
 export function StudyPanel({meta}:{meta:Manifest}){
  const [language,setLanguage]=useState(definitionLanguage);
  const [session]=useState(createStudySession),[snapshot,setSnapshot]=useState<StudySnapshot>({cards:[],schedule:[]});
@@ -22,8 +31,16 @@ export function StudyPanel({meta}:{meta:Manifest}){
  const skipped=useRef(new Set<string>()),token=useRef(0),lock=useRef(false),foregroundPending=useRef(false),requests=useRef(createLatestRequest());
  async function refresh(){
   const current=await session.read();setSnapshot(current);setNow(Date.now());
-  setActive(previous=>previous&&!current.cards.some(card=>card.key===previous.card.key&&JSON.stringify(card)===JSON.stringify(previous.card))?undefined:previous);
+  // Reconciliation preserves the object identity of unchanged validated cards.
+  setActive(previous=>previous&&!current.cards.includes(previous.card)?undefined:previous);
   return current;
+ }
+ async function commit(expected:StudyCard,changed:StudyCard){
+  const rows=await session.update(expected,changed);
+  setSnapshot(rows);setNow(Date.now());
+  const saved=rows.cards.find(card=>card.key===expected.key);
+  if(!saved||JSON.stringify(saved)!==JSON.stringify(changed))throw new Error('另一页面已修改记录，请重新加载');
+  return {rows,saved};
  }
  function release(){
   lock.current=false;setBusy(false);
@@ -35,41 +52,42 @@ export function StudyPanel({meta}:{meta:Manifest}){
    if(lock.current)foregroundPending.current=true;
    else void refresh().catch(e=>setMessage(String(e)));
   };
+  const unsubscribe=observeStudyWrites(foreground);
   void refresh().catch(e=>setMessage(String(e)));const timer=window.setInterval(()=>setNow(Date.now()),30000);
   window.addEventListener('focus',foreground);document.addEventListener('visibilitychange',foreground);
-  return()=>{window.clearInterval(timer);window.removeEventListener('focus',foreground);document.removeEventListener('visibilitychange',foreground);++token.current;requests.current.cancel()};
+  return()=>{unsubscribe();window.clearInterval(timer);window.removeEventListener('focus',foreground);document.removeEventListener('visibilitychange',foreground);++token.current;requests.current.cancel()};
  },[]);
  useEffect(()=>()=>{for(const file of downloads)URL.revokeObjectURL(file.url)},[downloads]);
- const queue=useMemo(()=>dueFromSchedule(schedule,now),[schedule,now]);
+ const due=dueCount(schedule,now);
  const reviewCount=useMemo(()=>cards.reduce((n,c)=>n+c.reviews.length,0),[cards]);
  async function next(current?:StudySnapshot){
   if(lock.current)return;lock.current=true;const id=++token.current;const signal=requests.current.start();setBusy(true);setReveal(false);setMessage('');setActive(undefined);
   try{
-   const loaded=current??await refresh(),c=dueFromSchedule(loaded.schedule).find(x=>!skipped.current.has(x.key));
+   const loaded=current??await refresh(),c=nextDueCard(loaded.schedule,skipped.current);
    if(!c){if(id===token.current)setMessage('当前复习队列已完成，稍后可刷新到期卡片。');return}
-   let e:Entry;try{e=await detail(meta,c.entryId,signal)}catch(err){if(id===token.current){setActive({card:c,status:'unavailable'});setMessage('无法获取当前词条（可能已移除或网络错误），原卡片不变：'+String(err))}return}
+   let e:Entry;try{e=await detail(meta,c.entryId,signal,'study')}catch(err){if(id===token.current){setActive({card:c,status:'unavailable'});setMessage('无法获取当前词条（可能已移除或网络错误），原卡片不变：'+String(err))}return}
    if(id!==token.current)return;
    const sig=await signature(e),status=bindingStatus(c,e,meta.snapshot,sig);
    if(id!==token.current)return;
    if(status==='unavailable'){if(id===token.current)setActive({card:c,entry:e,sig,status:'unavailable'});return}
    if(status==='changed'){if(id===token.current)setActive({card:c,entry:e,sig,status:'changed'});return}
    const bound=rebind(c,e,meta.snapshot,sig);
-   if(bound!==c){await updateCard(c,bound);await refresh()}
-   if(id===token.current)setActive({card:bound,entry:e,sig,status:'ready'});
+   const saved=bound===c?c:(await commit(c,bound)).saved;
+   if(id===token.current)setActive({card:saved,entry:e,sig,status:'ready'});
   }catch(e){if(id===token.current)setMessage(String(e))}
   finally{if(id===token.current)release();else lock.current=false}
  }
  async function rate(grade:Grade){
   if(!active||active.status!=='ready'||!reveal||lock.current)return;
   lock.current=true;setBusy(true);
-  try{await updateCard(active.card,appendReview(active.card,grade));const rows=await refresh();lock.current=false;await next(rows)}
+  try{const {rows}=await commit(active.card,appendReview(active.card,grade));lock.current=false;await next(rows)}
   catch(e){setMessage(String(e));setActive(undefined)}
   finally{release()}
  }
  async function approve(){
   if(!active?.entry||!active.sig||active.status!=='changed'||lock.current)return;
   lock.current=true;setBusy(true);
-  try{const c=await updateCard(active.card,rebind(active.card,active.entry,meta.snapshot,active.sig,true));await refresh();setActive({...active,card:c,status:'ready'});setReveal(false);setMessage('已确认同一学习词条，历史保留')}
+  try{const {saved}=await commit(active.card,rebind(active.card,active.entry,meta.snapshot,active.sig,true));setActive({...active,card:saved,status:'ready'});setReveal(false);setMessage('已确认同一学习词条，历史保留')}
   catch(e){setMessage(String(e))}finally{release()}
  }
  async function download(){
@@ -88,17 +106,18 @@ export function StudyPanel({meta}:{meta:Manifest}){
   catch(e){setMessage((imported?'备份已合并，但列表刷新失败，请重新加载：':'未修改原记录：')+String(e))}finally{release()}
  }
  const current=active?.card,e=active?.entry;
- const meaning=studyMeaning(e,current,language);
+ const showMeaning=reveal||active?.status==='changed';
+ const meaning=useMemo(()=>showMeaning?studyMeaning(e,current,language):'',[showMeaning,e,current,language]);
  return <section className="study">
  <div className="studyhead"><div><h2>智能复习 · FSRS-6</h2><p className="muted">学习记录仅保存在当前浏览器，不上传服务器。可导出备份。</p></div><button className="secondary" disabled={busy} onClick={()=>{skipped.current.clear();void next()}}>开始 / 刷新复习</button></div>
- <div className="metrics"><div><small>卡片总数</small><strong>{cards.length}</strong></div><div><small>已到期</small><strong>{queue.length}</strong></div><div><small>复习次数</small><strong>{reviewCount}</strong></div></div>
+ <div className="metrics"><div><small>卡片总数</small><strong>{cards.length}</strong></div><div><small>已到期</small><strong>{due}</strong></div><div><small>复习次数</small><strong>{reviewCount}</strong></div></div>
  <div className="definition-toolbar" aria-label="复习释义语言"><span>释义语言</span><div className="language-buttons">{([['ja','日文优先'],['zh','中文'],['en','英文']] as const).map(([value,label])=><button type="button" key={value} aria-pressed={language===value} onClick={()=>{setLanguage(value);rememberDefinitionLanguage(value)}}>{label}</button>)}</div></div>
  {message&&<p role="status" className="info">{message}</p>}
  {active&&current&&<article className="flash"><small>JMdict #{current.entryId} · 已复习 {current.reviews.length} 次</small><h2 lang="ja">{current.form}</h2>
  {active.status==='changed'?<><p>该词条的表记、读音或义项已变化，请核对后再复习。历史不会自动覆盖。</p><p>{current.reading} · {e?.forms.join('・')} · {e?.readings.join('・')}</p><p>{meaning}</p><button disabled={busy} onClick={()=>void approve()}>确认仍为同一学习词条，保留历史</button></>:active.status==='unavailable'?<p>原表记与读音无法安全绑定到当前词典，保留旧卡片与备份。</p>:reveal?<><p lang="ja">{current.reading}</p><p className="zh">{meaning}</p><div className="ratings">{preview(current,Date.now()).map(x=><button key={x.grade} disabled={busy} onClick={()=>void rate(x.grade as Grade)}>{grades[x.grade]}<small>{date(x.due)}</small></button>)}</div></>:<button disabled={busy} onClick={()=>setReveal(true)}>显示读音与释义</button>}
- <button className="secondary" disabled={busy} onClick={()=>{skipped.current.add(current.key);void next()}}>本轮跳过（不记分）</button></article>}
+ <button className="secondary" disabled={busy} onClick={()=>{skipped.current.add(current.key);void next(snapshot)}}>本轮跳过（不记分）</button></article>}
  <div className="backup"><button className="secondary" disabled={busy} onClick={()=>void download()}>导出学习备份</button><label>导入并安全合并<input type="file" accept=".json,application/json" disabled={busy} onChange={ev=>{void restore(ev.target.files?.[0]);ev.target.value=''}}/></label></div>
  {downloads.length>0&&<div aria-label="学习备份下载"><p>{downloads.length>1?'请保存全部分卷，恢复时逐卷导入：':'备份下载：'}</p><ul>{downloads.map(file=><li key={file.url}><a href={file.url} download={file.filename}>{file.filename}</a></li>)}</ul></div>}
- <details><summary>已加入的卡片（显示前 100 张）</summary>{cards.slice(0,100).map(c=><p key={c.key}>{c.form}（{c.reading}） · {c.reviews.length} 次复习</p>)}</details>
+ <CardList cards={cards}/>
  </section>
 }

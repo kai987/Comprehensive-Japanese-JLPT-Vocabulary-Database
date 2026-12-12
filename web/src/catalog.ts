@@ -231,22 +231,32 @@ export async function search(m:Manifest,q:string,reading:string,level:string,pos
  const [rows,allowed]=await Promise.all([searchRows(m,'search/'+((key.codePointAt(0)??0)%256)+'.json'),pos?posMembership(m,pos):Promise.resolve(undefined)]);
  return chooseIndexed(rows,term,reading,level,60,allowed);
 }
-export async function detail(m:Manifest,id:number,signal?:AbortSignal):Promise<Entry>{
+// Keep every field in signature() and studyMeaning(). Project after verification
+// so dictionary cache entries stay complete and never cross the worker by mistake.
+function studyFields(entry:Entry):Entry{
+ const {id,forms,readings,pairs,senses,translations,chineseReferences,chineseSupplements,japaneseDefinitions,japaneseStatus}=entry;
+ return {id,forms,readings,pairs,senses,translations,chineseReferences,chineseSupplements,japaneseDefinitions,japaneseStatus};
+}
+export type DetailView='dictionary'|'study';
+export async function detail(m:Manifest,id:number,signal?:AbortSignal,view:DetailView='dictionary'):Promise<Entry>{
  if(!Number.isSafeInteger(id)||id<=0)throw new Error('无效的词条编号');
  if(m.mode==='local'){
-  const entry=await json<Entry>('/api/entry/'+id,false,signal);
+  const entry=await json<Entry>('/api/entry/'+id+(view==='study'?'?view=study':''),false,signal);
+  if(view==='study')return studyFields(entry);
   if(entry.japaneseLearningStatus==='error'||entry.japaneseLearningStatus==='unsupported')return {...entry,japaneseLearningNotes:[]};
   return entry.japaneseLearningNotes!==undefined?attachJapaneseLearning(entry,entry.japaneseLearningNotes):entry;
  }
  const failure=(error:unknown)=>error instanceof Error?error:new Error(String(error));
  const core=detailRows(m,'entries/'+(id%1024)+'.json');
- const pitch=core.then(rows=>{const e=rows.find(r=>r.id===id);return e&&pitchInScope(e)?loadPitchAccent(m,id,path=>shardJson(m,path),root(m)):undefined}).catch(failure);
- const [rows,[refs,supplements],japanese,learning,accent]=await Promise.all([core,chineseDetails(m,id),loadJapaneseDetails(m,id,path=>shardJson(m,path),root(m)).catch(failure),loadJapaneseLearning(m,id,path=>shardJson(m,path),root(m)).catch(failure),pitch]);
+ const learningRows=view==='study'?undefined:loadJapaneseLearning(m,id,path=>shardJson(m,path),root(m)).catch(failure);
+ const pitch=view==='study'?undefined:core.then(rows=>{const e=rows.find(r=>r.id===id);return e&&pitchInScope(e)?loadPitchAccent(m,id,path=>shardJson(m,path),root(m)):undefined}).catch(failure);
+ const [rows,[refs,supplements],japanese,learning,accent]=await Promise.all([core,chineseDetails(m,id),loadJapaneseDetails(m,id,path=>shardJson(m,path),root(m)).catch(failure),learningRows,pitch]);
  const x=rows.find(r=>r.id===id);
  if(!x)throw new Error('当前词典快照没有此词条');
  const found=refs?.get(id),supplement=supplements?.get(id);
  const merged=found?.length||supplement?.length?{...x,...(found?.length?{chineseReferences:found}:{}),...(supplement?.length?{chineseSupplements:supplement}:{})}:x;
  const enriched=hasJapaneseMetadata(m)?await attachJapanese(merged,japanese):merged;
+ if(view==='study')return studyFields(enriched);
  const withLearning=hasJapaneseLearningMetadata(m)?await attachJapaneseLearning(enriched,learning):enriched;
  return hasPitchMetadata(m)?attachPitchAccent(withLearning,accent):withLearning;
 }
