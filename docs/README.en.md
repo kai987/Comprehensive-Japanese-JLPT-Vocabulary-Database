@@ -18,11 +18,9 @@ A Japanese vocabulary database for JLPT N1–N5 and general Japanese learning, w
 | Integration | Version-pinned shared SDK, verified public JSON shards and a local API. |
 | Data quality | Source provenance, SHA-256 integrity checks, independent audits, cache recovery and real-data browser regression tests. |
 
-## In development
+## Published data
 
 **[V1.18.0](v1.18.0.md)** adds daily goals, weekly recall trends and targeted practice for difficult cards. Open **Review → Practice** for reading, sentence gaps, listening and pronunciation, or a ten-question JLPT vocabulary drill. Practice scores leave your scheduled reviews unchanged.
-
-## Published data
 
 **[V1.17.0](v1.17.0.md)** revises 30 Chinese translations and identifies unreviewed AI revisions in search suggestions and results. It adds a Japanese–Chinese example for the financial sense of つなぐ and lets editors filter pitch gaps by the availability of matching UniDic records.
 

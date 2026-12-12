@@ -4,7 +4,7 @@
 
 日本語 | [English](docs/README.en.md) | [简体中文](docs/README.zh-CN.md)
 
-[![Version](https://img.shields.io/badge/release-V1.17.0-blue)](web/package.json)
+[![Version](https://img.shields.io/badge/release-V1.18.0-blue)](web/package.json)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-blue)](requirements.txt)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![CI](https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/workflows/ci.yml/badge.svg)](https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/workflows/ci.yml)
@@ -27,11 +27,9 @@ JLPT N1〜N5・一般日本語に対応した語彙データベースです。�
 | データ連携 | バージョン固定の共有SDK、検証済み公開JSONデータ、ローカルAPI |
 | データ検証 | 出典とSHA-256による追跡、独立監査、キャッシュ復旧、実データによるブラウザ回帰テスト |
 
-## 開発中の変更
+## データの公開状況
 
 **[V1.18.0](docs/v1.18.0.md)** では、復習画面から毎日の目標を設定し、直近7日間の想起率と苦手な語を確認できます。N5～N1の読み方・例文・聞き取り・発音練習と、全10問のJLPT対策を追加しました。練習の結果は復習予定に影響しません。
-
-## データの公開状況
 
 **[V1.17.0](docs/v1.17.0.md)** では中国語訳を30件修正し、検索候補と結果に AI 修正・人手未確認の表示を追加しました。「つなぐ」の金融用語としての用例を日中対訳で補い、アクセントの確認画面では表記と読みが一致する資料の有無で絞り込めます。
 
