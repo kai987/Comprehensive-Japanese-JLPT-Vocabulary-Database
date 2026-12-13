@@ -13,12 +13,14 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 try:
+    from . import expression_examples
     from . import japanese_layer as ja, japanese_learning as learning, public_catalog
     from .chinese_references import candidate_fits_entry, validate as validate_references
     from .chinese_supplements import validate as validate_supplements
     from .frozen_validation import load_lock
     from .japanese_review_priority import LEVELS, PrioritySelection
 except ImportError:
+    import expression_examples
     import japanese_layer as ja
     import japanese_learning as learning
     import public_catalog
@@ -30,6 +32,7 @@ except ImportError:
 
 LANGUAGES = ('ja', 'zh', 'en')
 COUNT_FIELDS = (
+    'expressionExampleSenses', 'expressionExamplePairs',
     'entries', 'structuralSenses', 'readableSenses', 'hiddenSenses',
     'entriesWithCoreExamples', 'entriesWithBoundJapaneseExamples',
     'entriesWithAnySenseExamples', 'entriesWithBilingualLearningExamples',
@@ -83,7 +86,7 @@ def sense_state(entry, definitions=(), notes=(), supplements=(), references=(), 
     """Presentation for a validated, complete entry (not a selected pair).
 
     Available examples and examples displayed in the selected language are
-    deliberately separate: English mode currently displays core examples only.
+    deliberately separate: the bilingual expression layer is visible in every mode.
     """
     ja.require(language in LANGUAGES, 'invalid example coverage language')
     senses = {sense['id'] for sense in entry['senses']}
@@ -102,10 +105,16 @@ def sense_state(entry, definitions=(), notes=(), supplements=(), references=(), 
                      or any(ja.nonempty(text) for text in row['examples'])}
     if language != 'en':
         readable |= visible_chinese(entry, supplements, references) | {row['sense'] for row in notes}
-    available = core | bound_senses
-    displayed = core | (bound_senses if language == 'ja' else bilingual if language == 'zh' else set())
+    pairs = entry.get('expressionExamples', [])
+    expressions = {r['sense'] for r in pairs}
+    ja.require(len(expressions) == len(pairs) and expressions <= readable and
+               all(r['id'] == entry['id'] and ja.nonempty(r['ja']) and ja.nonempty(r['zh'])
+                   for r in pairs), 'invalid expression example coverage')
+    available = core | bound_senses | expressions
+    displayed = core | expressions | (bound_senses if language == 'ja' else bilingual if language == 'zh' else set())
     counts = dict.fromkeys(COUNT_FIELDS, 0)
     counts.update(
+        expressionExampleSenses=len(expressions), expressionExamplePairs=len(pairs),
         entries=1, structuralSenses=len(senses), readableSenses=len(readable), hiddenSenses=len(senses - readable),
         entriesWithCoreExamples=int(bool(core)), entriesWithBoundJapaneseExamples=int(bool(bound_senses)),
         entriesWithAnySenseExamples=int(bool(available)), entriesWithBilingualLearningExamples=int(bool(bilingual)),
@@ -156,6 +165,8 @@ def catalog_rows(catalog, *, frozen_lock=None):
     validate_supplements(supplement_rows)
     supplements = _group(supplement_rows)
 
+    expressions = expression_examples.read_layer(root, manifest)
+
     def rows():
         seen = set()
         for bucket in range(256):
@@ -170,6 +181,8 @@ def catalog_rows(catalog, *, frozen_lock=None):
                     ja.require(ja.positive(eid) and eid % 1024 == core_bucket and eid not in seen,
                                'invalid or duplicate coverage entry')
                     seen.add(eid)
+                    if eid in expressions:
+                        entry['expressionExamples'] = expressions[eid]
                     yield entry, definitions.get(eid, []), notes.get(eid, []), supplements.get(eid, []), references.get(eid, [])
         ja.require(len(seen) == manifest['entries'], 'coverage entry count differs from manifest')
 
@@ -230,9 +243,9 @@ def measure(rows, *, language='ja', queue_limit=0, levels=(), priority=None,
         'selection': public_selection,
         'notes': [
             'Readable senses follow web/src/readable-senses.ts, including Chinese side layers and Japanese learning notes.',
-            'Available examples require a nonempty Japanese core example or an exact-sense supplement/reviewed Japanese definition. Reference/candidate source examples are excluded.',
-            'Displayed examples reflect the chosen language: ja uses core and bound Japanese examples; zh uses core and bilingual learning examples; en uses core examples only.',
-            'Bilingual counts mean original Japanese-Chinese learning pairs. Core Japanese-English examples do not count as Chinese translations.',
+            'Available examples include original examples, bound Japanese supplements and verified links to unreviewed expression pairs. Reference/candidate source examples are excluded.',
+            'Displayed examples reflect the chosen language: ja uses core and bound Japanese examples; zh uses core and bilingual learning examples; en uses core examples. Every mode also displays the separate Japanese-Chinese expression pairs.',
+            'Bilingual learning counts cover the existing learning notes. Expression pairs have their own counts. Core Japanese-English examples do not count as Chinese translations.',
             'Record counts retain source associations; sense counts deduplicate by entry ID and sense ID. Shared sentences are not globally deduplicated.',
             'Community N1-N5 labels are entry tags, not official JLPT lists or verified examination-sense assignments. An entry with several tags is counted once in each relevant group.',
             'manifest.exampleCount counts source-example entries, not covered senses. Hidden structural senses remain separate from readable missing senses.',

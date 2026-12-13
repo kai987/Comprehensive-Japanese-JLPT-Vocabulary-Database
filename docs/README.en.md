@@ -22,6 +22,8 @@ A Japanese vocabulary database for JLPT N1–N5 and general Japanese learning, w
 
 [Review Japanese expressions](https://kai987.github.io/Comprehensive-Japanese-JLPT-Vocabulary-Database/expression-review.html) with 12,019 draft sentence pairs in Japanese and Simplified Chinese. These AI-assisted drafts await human review. Export feedback locally before closing the page.
 
+**[V3.0.2](v3.0.2.md)** adds 12,019 Japanese–Chinese example pairs under their dictionary senses. These AI-assisted supplements await human review. Compare the two meanings of [耳に入る](https://kai987.github.io/Comprehensive-Japanese-JLPT-Vocabulary-Database/?entry=2399890).
+
 **[V3.0.1](v3.0.1.md)** speeds up large notebook backups and encrypted file imports. Restore previews keep selections across pages and filters and format full conflict details only when you expand them. Existing backups and learning records remain compatible.
 
 **[V3.0.0](v3.0.0.md)** adds **Encrypted manual transfer**. Move selected progress between browsers using a passphrase-protected file. Bookmarks and personal notes require separate choices. Preview conflicts before importing. No account, upload or automatic sync.

@@ -9,7 +9,7 @@ import {signature} from '../src/entry-signature.ts';
 import {norm} from '../src/catalog.ts';
 import type {Entry,Manifest} from '../src/catalog.ts';
 import bank from '../src/exam-bank.json' with {type:'json'};
-import {papers,verifyPaper,allowed,approvedInventory,bindReading,bindPaper} from '../src/exam-content.ts';
+import {papers,verifyPaper,allowed,approvedInventory,expressionInventory,bindReading,bindPaper} from '../src/exam-content.ts';
 import {deadline,secondsLeft,transition,clock,missed} from '../src/exam-session.ts';
 import {createExamWriter} from '../src/exam-edits.ts';
 import {examTransaction} from '../src/exam-store.ts';
@@ -45,6 +45,10 @@ test('published digest, category, parent inventory and available level fail clos
  assert.ok(allowed(meta,paper));
  const pack={...meta,integrityHash:'pack',offlineLevel:'N5',sourceInventory:approvedInventory};
  assert.ok(allowed(pack,paper));
+ assert.ok(allowed({...meta,integrityHash:expressionInventory},paper));
+ assert.ok(allowed({...pack,sourceInventory:expressionInventory},paper));
+ assert.ok(!allowed({...pack,sourceInventory:expressionInventory,offlineLevel:'N4'},paper));
+ assert.ok(!allowed({...meta,integrityHash:expressionInventory,snapshot:'other'},paper));
  for(const bad of [{...pack,offlineLevel:'N2'},{...pack,sourceInventory:'stale'},{...meta,integrityHash:'other'},{...meta,snapshot:'changed'}]){
   let calls=0;
   await assert.rejects(bindPaper(bad,paper,async()=>{calls++;throw Error('unexpected request')}));

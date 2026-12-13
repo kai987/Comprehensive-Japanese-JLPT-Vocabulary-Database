@@ -4,7 +4,7 @@
 
 日本語 | [English](docs/README.en.md) | [简体中文](docs/README.zh-CN.md)
 
-[![Version](https://img.shields.io/badge/release-V2.6.0-blue)](web/package.json)
+[![Version](https://img.shields.io/badge/release-V3.0.2-blue)](web/package.json)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-blue)](requirements.txt)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![CI](https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/workflows/ci.yml/badge.svg)](https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/workflows/ci.yml)
@@ -30,6 +30,8 @@ JLPT N1〜N5・一般日本語に対応した語彙データベースです。�
 ## データの公開状況
 
 [慣用表現の例文レビュー](https://kai987.github.io/Comprehensive-Japanese-JLPT-Vocabulary-Database/expression-review.html)で、12,019 組の日本語例文と中国語訳の草稿を確認できます。AI 支援による未校閲の資料です。コメントは手元のファイルに保存できます。
+
+**[V3.0.2](docs/v3.0.2.md)** 辞書の該当する語義に、日本語例文と中国語訳を 12,019 組追加しました。AI 支援による未校閲の補足です。[耳に入る](https://kai987.github.io/Comprehensive-Japanese-JLPT-Vocabulary-Database/?entry=2399890) の二つの意味を比べられます。
 
 **[V3.0.1](docs/v3.0.1.md)** では、大きな単語帳のバックアップと暗号化ファイルの読み込みを高速化しました。復元プレビューでは、競合する記録の詳細を開いたときにだけ表示用のデータを作成します。既存のファイル形式と学習記録はそのまま使えます。
 

@@ -8,12 +8,14 @@ from threading import RLock
 from http.server import SimpleHTTPRequestHandler
 from urllib.parse import urlsplit,parse_qs
 try:
+    from . import expression_examples
     from .frequencies import ro,norm,dictionary_lookup
     from .chinese import lookup as chinese_lookup,lookup_translations
     from .kana_index import GROUPS,collect_kana,paginate
     from .pos_index import POS_GROUPS,groups_for,collect_pos
     from .catalog_common import LICENSE,CREDITS,meta,js,qrows,base_entry,example_rows
 except ImportError:
+    import expression_examples
     from frequencies import ro,norm,dictionary_lookup
     from chinese import lookup as chinese_lookup,lookup_translations
     from kana_index import GROUPS,collect_kana,paginate
@@ -219,6 +221,9 @@ class Catalog:
                 elif key=='exams':
                     result['examEvidence']=qrows(db,"SELECT w.word_id,w.lemma,e.session,e.role,e.evidence_class,coalesce(r.status,'unreviewed') AS review_status,(SELECT count(*) FROM candidates WHERE word_id=w.word_id) AS candidates FROM candidates c JOIN words w USING(word_id) JOIN events e USING(word_id) LEFT JOIN event_reviews r ON r.event_id=e.id WHERE c.ent_seq=? ORDER BY e.session DESC",(eid,))
             result.update(self.japanese_detail(eid))
+            if 'expression' in groups_for(code for sense in result['senses'] for code in sense['pos']):
+                examples=expression_examples.matching(result,expression_examples.registry().get(eid))
+                if examples:result['expressionExamples']=deepcopy(examples)
             if self._pitch is not None and not any(row['level'] in self._pitch[1][0]['scope'] for row in result.get('levels',[])):
                 result.update(pitchAccents=[],pitchAccentSources=[],pitchAccentStatus='out_of_scope')
             return result

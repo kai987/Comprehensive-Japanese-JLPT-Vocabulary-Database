@@ -36,6 +36,40 @@ class BuildComparisonTests(unittest.TestCase):
         candidate['paging_verification'] = {'files': ['new/browse/all-N1.json']}
         return baseline, candidate
 
+    def test_expression_extension_requires_exact_release_bytes_and_counts(self):
+        old, new = self.pair()
+        old['public_manifest']['snapshot'] = comparison.SOURCE_SHA
+        new['public_manifest'].update(snapshot=comparison.SOURCE_SHA, expressionExamples=1,
+                                      expressionExampleCount=12019)
+        grouped = [[] for _ in range(32)]
+        from scripts.expression_examples import registry
+        for eid, examples in sorted(registry().items(), key=lambda x: (x[0] % 1024, x[0])):
+            grouped[eid % 32].extend(examples)
+        for i, rows in enumerate(grouped):
+            raw = json.dumps(rows, ensure_ascii=False, separators=(',', ':'), sort_keys=True).encode()
+            new['public_files'][f'new/expression-examples/{i}.json'] = {
+                'bytes':len(raw), 'sha256':hashlib.sha256(raw).hexdigest()}
+        new['public_files_normalized'] = copy.deepcopy(new['public_files'])
+        left, right, _ = comparison.comparison_pair(old, new)
+        self.assertEqual(left, right)
+        for layer in ['public_files','public_files_normalized']:
+            for change in ['missing','altered','extra','count']:
+                bad = copy.deepcopy(new)
+                name = 'new/expression-examples/0.json'
+                if change == 'missing':
+                    del bad[layer][name]
+                elif change == 'altered':
+                    bad[layer][name]['sha256'] = '0' * 64
+                elif change == 'extra':
+                    bad[layer]['new/expression-examples/32.json'] = bad[layer][name]
+                else:
+                    bad['public_manifest']['expressionExampleCount'] = 12018
+                with self.assertRaisesRegex(ValueError, 'expression example'):
+                    comparison.comparison_pair(old, bad)
+        new['public_files_normalized']['new/entries/1.json']['bytes'] += 1
+        left, right, _ = comparison.comparison_pair(old, new)
+        self.assertNotEqual(left, right)
+
     def test_paging_only_preserves_existing_data_and_allows_proved_new_files(self):
         old, new = self.pair()
         left, right, scope = comparison.comparison_pair(old, new)

@@ -53,7 +53,7 @@ def project(name, rows, memberships):
             for level, matches in grouped.items():
                 output[level].append([text, matches])
     else:
-        field = 'id' if name in SIDECARS or name.startswith(('entries/', 'japanese/entries/')) else (
+        field = 'id' if name in SIDECARS or name.startswith(('entries/', 'japanese/entries/', 'expression-examples/')) else (
             1 if name.startswith('search/') else 0)
         for row in rows:
             for level in memberships.get(row[field], ()):
@@ -73,6 +73,15 @@ def metadata(source, level, source_hash, shards):
             for r in entries.values()), 'incomplete level entries')
     require({r[0] for r in read('pos/all.json')} == ids, 'level listing differs from entries')
     m['entries'] = m['levelCount'] = m['pitchAccentTargetCount'] = len(entries)
+    if 'expressionExamples' in source:
+        paths = [key for key in shards if key.startswith('expression-examples/')]
+        count = sum(len(read(key)) for key in paths)
+        if count:
+            m['expressionExampleCount'] = count
+        else:
+            del m['expressionExamples'], m['expressionExampleCount']
+            for key in paths:
+                del shards[key]
     m['exampleCount'] = sum(bool(r.get('examples')) for r in entries.values())
     translated = {k for k, r in entries.items() if r.get('translations')}
     m['chineseCount'] = len(translated)
@@ -179,7 +188,7 @@ def build(root, destination):
             for shards in output.values():
                 shards[key] = data
         elif key in SIDECARS or re.fullmatch(
-                r'(?:(?:entries|japanese/entries|search|zh-search/terms|zh-search/entries|en-search/terms|en-search/pairs)/[0-9]+|'
+                r'(?:(?:entries|japanese/entries|expression-examples|search|zh-search/terms|zh-search/entries|en-search/terms|en-search/pairs)/[0-9]+|'
                 r'(?:pos|kana)/[a-z0-9-]+|zh-search/revisions|en-search/rank)\.json', key):
             for level, rows in project(key, json.loads(read(path)), memberships).items():
                 output[level][key] = encode(rows)

@@ -14,6 +14,12 @@ const ambiguous=new Set(variants.map(([form])=>norm(form)));
 // A changed inventory may introduce a reading under a different entry.
 // Single-level downloads carry the same parent inventory as the online catalog.
 export const approvedInventory='b002bde993d13bb61f13bbe0df13569e60d91ef9a93603a729804937a21fd3dd';
+// Exact checked builds only. Keep existing downloaded catalogs eligible.
+export const expressionInventory='e81c5a1a67fe5712f217eb3463a6ca130ed85275dcab1e312373ac96bcb637d7';
+const inventories=new Set([approvedInventory,expressionInventory,
+ // Reproducible source build used by the local release audit.
+ '64882d30c00944c3d46a1b52a3f14b45c2c35a10f8ba0bdd5c03838b7e9545da',
+]);
 const source='https://www.edrdg.org/';
 export const licenseUrl='https://creativecommons.org/licenses/by-sa/4.0/';
 export const sourceUrl=source;
@@ -24,7 +30,8 @@ export function paperById(id:string){
 
 export function allowed(meta:Manifest,set:Paper){
  return meta.mode==='public'&&meta.snapshot===bank.snapshot&&
-  (meta.offlineLevel?meta.offlineLevel===set.level&&meta.sourceInventory===approvedInventory:meta.integrityHash===approvedInventory);
+  (!meta.offlineLevel||meta.offlineLevel===set.level)&&
+  inventories.has((meta.offlineLevel?meta.sourceInventory:meta.integrityHash)??'');
 }
 
 // Only the checked reading format is publishable. A review label alone

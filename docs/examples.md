@@ -30,8 +30,7 @@ python -m scripts.example_coverage data/public --output validation/sense-example
 
 日文来源的 `reference` / `candidate` 例句没有确认到具体 JMdict 义项，不计入
 已覆盖义项。已有可用例句和当前语言真正显示的例句也分别计数：日文优先模式
-显示原始及绑定日文例句；中文模式显示原始例句及双语学习例句；英文模式目前
-只显示原始词库例句。可用 `--language ja|zh|en` 指定显示口径。
+显示原始及绑定日文例句；中文模式显示原始例句及双语学习例句；英文模式显示原始词库例句。三种模式均额外显示已绑定的惯用表达日中例句。可用 `--language ja|zh|en` 指定显示口径。
 
 需要下一批起草上下文时，显式输出到本地私有目录：
 
@@ -58,8 +57,8 @@ python -m scripts.example_coverage data/public \
 疑点保留在分母中；其他等级的覆盖计数未改变。
 内容边界与逐项原因见[N1 补充记录](sense-example-n1-20261209.md)。
 
-## 惯用表达的本地例句审阅
+## 惯用表达的日中对照例句
 
 [审阅指南与重建方法](../review/expressions/README.md)涵盖「惯用表达」筛选下的
 15,137 个可见义项，含未分级词条。已有例句的 3,118 个义项沿用原文，其余
-12,019 个义项各有一条待审日文例句和对应的简体中文整句译文。[独立审阅页](https://kai987.github.io/Comprehensive-Japanese-JLPT-Vocabulary-Database/expression-review.html)展示新稿。它们不计入正式词典的例句覆盖率。
+12,019 个义项各有一条待审日文例句和对应的简体中文整句译文。[独立审阅页](https://kai987.github.io/Comprehensive-Japanese-JLPT-Vocabulary-Database/expression-review.html)保留意见导入和导出。[V3.0.2](v3.0.2.md) 起，主词典在对应义项下展示这些补充例句，保留待核对提示。覆盖统计单独记录 expressionExampleSenses 与 expressionExamplePairs。原例句计数、语境排名和学习记录不变。

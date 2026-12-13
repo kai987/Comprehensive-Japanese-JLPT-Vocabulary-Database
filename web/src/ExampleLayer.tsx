@@ -1,3 +1,4 @@
+import {ExpressionExample} from './ExpressionExample.tsx';
 import {createContext,useContext,useEffect,useRef,useState} from 'react';
 import type {ReactNode} from 'react';
 import type {Entry,Manifest} from './catalog.ts';
@@ -41,10 +42,11 @@ export function ExampleLayer({meta,entry,comparison=false,children}:{
   return ()=>{controller.abort();observer?.disconnect()};
  },[entry,meta,available,attempt,comparison]);
  const current=available&&loaded?.core===entry?loaded:undefined;
+ const failed=current&&(!current.data||current.data.expressionError);
  return <div ref={box} className={comparison?'comparison-entry':'context-result'}
-  data-context-id={comparison?undefined:entry.id} data-example-layer={!available?'unsupported':!current?'pending':current.data?'ready':'error'}>
+  data-context-id={comparison?undefined:entry.id} data-example-layer={!available?'unsupported':!current?'pending':failed?'error':'ready'}>
   <Layer.Provider value={current?.data}>{children}</Layer.Provider>
-  {current&&!current.data&&<p className="example-unavailable" role="status">
+  {failed&&<p className="example-unavailable" role="status">
    {t('暂时无法核验补充例句。')} <button className="text-button" onClick={()=>{setLoaded(undefined);retry(n=>n+1)}}>{t('重试')}</button>
   </p>}
  </div>;
@@ -55,7 +57,7 @@ export function ExtraExamples({value}:{value:Finding}){
  const data=useContext(Layer);
  if(!data||data.id!==value.entry.id)return null;
  const groups=displayExamples(data,value.sense,value.pair);
- return <>{groups.map(({source,definition:d,reviewed,examples,noteHash})=>
+ return <><ExpressionExample entry={data} sense={value.sense} pair={value.pair}/>{groups.map(({source,definition:d,reviewed,examples,noteHash})=>
   <section className="supplement-examples" key={d.key} data-definition={d.key}
    data-review={reviewed?'reviewed':'unreviewed'} data-source-hash={d.sourceHash} data-note-hash={noteHash}>
    <div className="example-badges">

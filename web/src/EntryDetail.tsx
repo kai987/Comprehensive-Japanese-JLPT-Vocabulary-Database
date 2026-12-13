@@ -1,3 +1,4 @@
+import {ExpressionExample} from './ExpressionExample.tsx';
 import {partLabels as labels} from './jmdict-labels.ts';
 import {RelatedWords} from './RelatedWords.tsx';
 import {useUi} from './ui-language.tsx';
@@ -55,6 +56,7 @@ export function EntryDetail({meta,open,hits,entry,detailBusy,incoming,detailRef,
   <JapaneseReferences key={entry.id} entry={entry}/>
  </>}
  {language!=='en'&&entry.japaneseLearningStatus==='error'&&<div className="info" role="status" data-japanese-learning-error><p>{t("中文学习补充暂时加载失败，")}{entry.japaneseStatus==='available'?t("日文释义与原始词条"):t("原始词条")}{t("仍可阅读。")}</p><button type="button" className="secondary" disabled={learningBusy} onClick={()=>void retryLearning()}>{learningBusy?t("正在重试…"):t("重试学习补充")}</button></div>}
+ {entry.expressionError&&<p className="info" role="status">{t('暂时无法核验补充例句。')} <button className="text-button" disabled={learningBusy} onClick={()=>void retryLearning()}>{t('重试')}</button></p>}
  {!entry.translations?.length&&!entry.chineseReferences?.length&&!supplements.size&&!entry.japaneseLearningNotes?.length&&!entry.senses.some(s=>s.glosses.some(g=>g.lang==='zho'))&&<p className="muted">{t("暂无中文释义，以下保留 JMdict 原始释义。")}</p>}
  {!presentation.readable.length&&<p className="muted" data-no-readable-senses>{t("当前语言暂无可显示的释义或例句。")}</p>}
  {presentation.readable.map(s=>{
@@ -82,6 +84,7 @@ export function EntryDetail({meta,open,hits,entry,detailBusy,incoming,detailRef,
    {original&&(language==='en'||(!hasChinese&&(language!=='ja'||(!japanese.length&&!nativeJapanese.length)))?original:<details className="original-definition reading-disclosure"><summary>{t("JMdict 原始释义")}</summary>{original}</details>)}
    {s.notes.length>0&&<small>{s.notes.map(note=>note.startsWith('&')?t(displayNote(note)):note).join('；')}</small>}
    {coreExamples.length>0&&<section className="sense-examples core-examples" aria-label={t("词库原始例句")}><h4 className="content-label">{language==='en'?t("例句"):t("词库例句")}</h4>{coreExamples.map((e,i)=><div className="example" key={i}><div lang="ja">{e.ja}</div>{language==='en'?<small>{e.en}</small>:e.en&&<details className="reading-disclosure"><summary>{t("英文译文")}</summary><small>{e.en}</small></details>}<p className="source">{e.source_type==='tat'&&/^\d+$/.test(e.source_id)?<a href={'https://tatoeba.org/en/sentences/show/'+e.source_id} target="_blank" rel="noreferrer">Tatoeba #{e.source_id}</a>:e.source_type+' '+e.source_id}</p></div>)}</section>}
+   <ExpressionExample entry={entry} sense={s}/>
    {meta?.mode==='public'&&meta.englishSearch===1&&<RelatedWords key={entry.id} entry={entry} sense={s} meta={meta} open={open}/>}
   </article>;
  })}

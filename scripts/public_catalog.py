@@ -9,6 +9,7 @@ from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 from datetime import date
 from pathlib import Path
 try:
+    from . import expression_examples
     from . import lookup_indexes, english_search
     from .kana_index import GROUPS, group_for, shard_name
     from .pos_index import POS_KEYS,entry_groups
@@ -20,6 +21,7 @@ try:
     from .japanese_learning import FILENAME as LEARNING_FILE,validate_capability as validate_learning_capability,validate_layer as validate_learning_layer
     from .pitch_accent import FILES as PITCH_FILES,validate_capability as validate_pitch_capability,validate_layer as validate_pitch_layer
 except ImportError:
+    import expression_examples
     import lookup_indexes, english_search
     from kana_index import GROUPS, group_for, shard_name
     from pos_index import POS_KEYS,entry_groups
@@ -101,6 +103,7 @@ def manifest(root,today=None,*,frozen=None):
     except ImportError:from chinese_search import validate_capability as validate_search
     validate_search(m)
     english_search.validate_capability(m)
+    expression_examples.validate_capability(m)
     validate_learning_capability(m)
     validate_pitch_capability(m)
     lookup_indexes.validate_capabilities(m)
@@ -146,6 +149,9 @@ def file_inventory(root,m,*,workers=1):
     if m.get('learningIndex') == 1:
         dirs.add(version + '/learning')
         learning_files.update(f'{version}/{name}' for name in lookup_indexes.LEARNING_FILES)
+    if m.get('expressionExamples')==1:
+        dirs.add(version+'/expression-examples')
+        reference_files.update(f'{version}/{name}' for name in expression_examples.FILES)
     if browse_required:dirs.add(version+'/browse')
     if chinese_bucket_files:dirs.update(version+'/'+name for name in ('chinese','chinese/references','chinese/supplements'))
     if japanese_files:dirs.update(version+'/'+name for name in ('japanese','japanese/entries'))
@@ -264,6 +270,7 @@ def validate_rows(root,m,files,*,workers=1):
         try:from .japanese_layer import validate_layer
         except ImportError:from japanese_layer import validate_layer
         validate_layer(root/version,m)
+    if m.get('expressionExamples')==1:expression_examples.validate_layer(root/version,m)
     if m.get('japaneseLearning')==1:validate_learning_layer(root/version,m)
     if m.get('learningIndex') == 1:
         lookup_indexes.validate_learning_buckets(root/version, m)

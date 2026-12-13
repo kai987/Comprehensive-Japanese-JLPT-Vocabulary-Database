@@ -180,7 +180,7 @@ export function useDictionaryModel(){
   const current=entry,ticket=++learningRequest.current;setLearningBusy(true);
   try{
    const updated=await detail(meta,current.id);
-   if(ticket===learningRequest.current)setEntry(previous=>previous===current?{...previous,japaneseLearningNotes:updated.japaneseLearningNotes??[],japaneseLearningStatus:updated.japaneseLearningStatus??'unsupported'}:previous);
+   if(ticket===learningRequest.current)setEntry(previous=>previous===current?{...previous,expressionExamples:updated.expressionExamples,expressionError:updated.expressionError,japaneseLearningNotes:updated.japaneseLearningNotes??[],japaneseLearningStatus:updated.japaneseLearningStatus??'unsupported'}:previous);
   }catch{
    if(ticket===learningRequest.current)setEntry(previous=>previous===current?{...previous,japaneseLearningNotes:[],japaneseLearningStatus:'error'}:previous);
   }finally{if(ticket===learningRequest.current)setLearningBusy(false)}

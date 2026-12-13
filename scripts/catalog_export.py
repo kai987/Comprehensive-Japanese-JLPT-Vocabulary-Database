@@ -4,6 +4,7 @@ from contextlib import closing, ExitStack
 from itertools import islice
 from pathlib import Path
 try:
+    from . import expression_examples
     from . import lookup_indexes, english_search
     from .frequencies import ro, digest
     from .chinese import lookup_many as chinese_lookup_many
@@ -16,6 +17,7 @@ try:
     from .catalog_core import write_core,write_public_indices,prepare_public_indices
     from .chinese_buckets import write_chinese_buckets,SCHEMA as CHINESE_BUCKET_SCHEMA,BUCKET_COUNT as CHINESE_BUCKET_COUNT
 except ImportError:
+    import expression_examples
     import lookup_indexes, english_search
     from frequencies import ro, digest
     from chinese import lookup_many as chinese_lookup_many
@@ -126,6 +128,7 @@ def _export(master,output,examples=None,tomoshi=None,*,prepared_chinese=None,ind
                 try:from .chinese_search import write_index
                 except ImportError:from chinese_search import write_index
                 manifest.update(write_index(root))
+            manifest.update(expression_examples.write_layer(root, manifest))
             manifest.update(lookup_indexes.write_indexes(root, manifest))
             manifest.update(english_search.write_index(root))
             (tmp/'manifest.json').write_text(js(manifest),encoding='utf-8')

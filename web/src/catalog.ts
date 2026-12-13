@@ -1,3 +1,5 @@
+import {attachExpressions} from './expression-examples.ts';
+import type {ExpressionExample} from './expression-examples.ts';
 import {suggest,possibleForms,spanMatches,voicingVariant} from './suggestions.ts';
 import {attachPitchAccent,hasPitchMetadata,loadPitchAccent} from './pitch-accent.ts';
 import {pitchInScope} from '../public/sdk/v1/client.mjs';
@@ -18,6 +20,7 @@ import {compareRank,loadRanks} from './search-rank.ts';
 export type SearchMode='auto'|'zh'|'en';
 export type SearchOptions={span?:boolean;hints?:boolean;meaning?:boolean|'zh'|'en';preview?:boolean;relatedTo?:number};
 export type Manifest={
+ expressionExamples?:1;expressionExampleCount?:number;
  offlineLevel?:string;
  sourceInventory?:string;
  chineseSearch?:1;
@@ -43,7 +46,7 @@ export type ChineseCandidate={sense:number;sharedGlosses:string[]}&(
 );
 export type ChineseReference={sourceSense:number;status:'unmatched'|'ambiguous'|'restricted_review';glosses:string[];reviewStatus?:'ai_revised_unreviewed';candidate?:ChineseCandidate};
 export type ChineseSupplement={id:number;sense:number;sourceHash:string;glosses:string[];source:'JMdict';method:'ai_assisted'|'human';reviewStatus:'unreviewed'|'reviewed'};
-export type Entry={pitchAccents?:PitchPattern[];pitchAccentSources?:PitchSource[];pitchAccentStatus?:PitchStatus;japaneseDefinitions?:JapaneseDefinition[];japaneseSources?:JapaneseSource[];japaneseStatus?:JapaneseStatus;japaneseLearningNotes?:JapaneseLearningNote[];japaneseLearningStatus?:JapaneseStatus;chineseSupplements?:ChineseSupplement[];chineseReferences?:ChineseReference[];id:number;forms:string[];readings:string[];pairs?:{form:string;reading:string}[];senses:Sense[];levels?:{source:string;level:string}[];translations?:{master_sense:number;glosses:{text:string}[];review_status:string}[];examples?:{sense:number;source_type:string;source_id:string;ja:string;en:string;target:string}[];notes?:{id:number;source_table:string;source_key:string;locale:string;data:unknown;review_status:string}[];frequencies?:Record<string,{lemma:string;reading:string;pos:string;rank:number;frequency:number;pmw:number}[]>;priority?:{tier:string;score:number;features:unknown};examEvidence?:{word_id:string;lemma:string;session:string;role:string;evidence_class:string;review_status:string;candidates:number}[]};
+export type Entry={expressionExamples?:ExpressionExample[];expressionError?:boolean;pitchAccents?:PitchPattern[];pitchAccentSources?:PitchSource[];pitchAccentStatus?:PitchStatus;japaneseDefinitions?:JapaneseDefinition[];japaneseSources?:JapaneseSource[];japaneseStatus?:JapaneseStatus;japaneseLearningNotes?:JapaneseLearningNote[];japaneseLearningStatus?:JapaneseStatus;chineseSupplements?:ChineseSupplement[];chineseReferences?:ChineseReference[];id:number;forms:string[];readings:string[];pairs?:{form:string;reading:string}[];senses:Sense[];levels?:{source:string;level:string}[];translations?:{master_sense:number;glosses:{text:string}[];review_status:string}[];examples?:{sense:number;source_type:string;source_id:string;ja:string;en:string;target:string}[];notes?:{id:number;source_table:string;source_key:string;locale:string;data:unknown;review_status:string}[];frequencies?:Record<string,{lemma:string;reading:string;pos:string;rank:number;frequency:number;pmw:number}[]>;priority?:{tier:string;score:number;features:unknown};examEvidence?:{word_id:string;lemma:string;session:string;role:string;evidence_class:string;review_status:string;candidates:number}[]};
 export function norm(s:string){return s.trim().normalize('NFKC').replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-96))}
 /** SQLite sorts UTF-8 text by Unicode code point, not JavaScript UTF-16 units. */
 function compareKeys(a:string,b:string):number{
@@ -340,8 +343,9 @@ export type DetailView='dictionary'|'study'|'practice'|'lesson'|'examples'|'dict
 export async function detail(m:Manifest,id:number,signal?:AbortSignal,view:DetailView='dictionary'):Promise<Entry>{
  if(!Number.isSafeInteger(id)||id<=0)throw new Error('无效的词条编号');
  if(m.mode==='local'){
-  const entry=await json<Entry>('/api/entry/'+id+(view==='study'?'?view=study':''),false,signal);
+  let entry=await json<Entry>('/api/entry/'+id+(view==='study'?'?view=study':''),false,signal);
   if(view==='study')return studyFields(entry);
+  if(view==='dictionary'||view==='examples')entry=await attachExpressions(m,entry,'',async()=>[]);
   if(entry.japaneseLearningStatus==='error'||entry.japaneseLearningStatus==='unsupported')return {...entry,japaneseLearningNotes:[]};
   return entry.japaneseLearningNotes!==undefined?attachJapaneseLearning(entry,entry.japaneseLearningNotes):entry;
  }
@@ -369,7 +373,8 @@ export async function detail(m:Manifest,id:number,signal?:AbortSignal,view:Detai
    loadJapaneseLearning(m,id,path=>shardJson(m,path),root(m))
   ]);
   const verified=await attachJapanese(entry,definitions);
-  return notes===undefined?verified:attachJapaneseLearning(verified,notes);
+  const data=notes===undefined?verified:await attachJapaneseLearning(verified,notes);
+  return attachExpressions(m,data,root(m),path=>shardJson(m,path));
  }
  const learningRows=view==='study'?undefined:loadJapaneseLearning(m,id,path=>shardJson(m,path),root(m)).catch(failure);
  const pitch=view==='study'||view==='lesson'?undefined:core.then(rows=>{const e=rows.find(r=>r.id===id);return e&&pitchInScope(e)?loadPitchAccent(m,id,path=>shardJson(m,path),root(m)):undefined}).catch(failure);
@@ -381,7 +386,9 @@ export async function detail(m:Manifest,id:number,signal?:AbortSignal,view:Detai
  const enriched=hasJapaneseMetadata(m)?await attachJapanese(merged,japanese):merged;
  if(view==='study')return studyFields(enriched);
  const withLearning=hasJapaneseLearningMetadata(m)?await attachJapaneseLearning(enriched,learning):enriched;
- return view!=='lesson'&&hasPitchMetadata(m)?attachPitchAccent(withLearning,accent):withLearning;
+ if(view==='lesson')return withLearning;
+ const complete=hasPitchMetadata(m)?await attachPitchAccent(withLearning,accent):withLearning;
+ return attachExpressions(m,complete,root(m),path=>shardJson(m,path));
 }
 export async function ranked(signal?:AbortSignal):Promise<Hit[]>{return json<Hit[]>('/api/ranked',false,signal)}
 

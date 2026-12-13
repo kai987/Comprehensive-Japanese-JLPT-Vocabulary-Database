@@ -512,6 +512,8 @@ jobs:
           node benchmarks/japanese-definitions.mjs http://127.0.0.1:8765/ "$RUNNER_TEMP/build-report" || browser_status=1
           node benchmarks/pitch-accent-browser.mjs http://127.0.0.1:8765/ "$RUNNER_TEMP/build-report" || browser_status=1
           node benchmarks/jlpt-examples-browser.mjs http://127.0.0.1:8765/ "$RUNNER_TEMP/build-report" || browser_status=1
+          node benchmarks/expression-examples.mjs web/dist/data "$RUNNER_TEMP/build-report/expression-examples.json" || browser_status=1
+          node benchmarks/expression-browser.mjs http://127.0.0.1:8765/ chromium retry || browser_status=1
           node benchmarks/chinese-search-browser.mjs http://127.0.0.1:8765/ "$RUNNER_TEMP/build-report" || browser_status=1
           node benchmarks/multilingual-search.mjs http://127.0.0.1:8765/ "$RUNNER_TEMP/build-report" || browser_status=1
           node benchmarks/contextual-search.mjs http://127.0.0.1:8765/ "$RUNNER_TEMP/build-report" || browser_status=1
