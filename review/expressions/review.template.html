@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>惯用表达 · 义项例句审阅</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f4ef;color:#1d3434;font:16px/1.65 system-ui,sans-serif}
+main{max-width:1160px;margin:auto;padding:32px 4vw}header,.row,nav,footer,.actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between}
+h1,h2,p{margin:0}h1{font-size:clamp(26px,4vw,36px);letter-spacing:.02em}h2{font-size:23px}
+.kicker{color:#125c54;letter-spacing:.11em;font-size:13px;font-weight:700}small,.muted,footer{font-size:14px;color:#505f60}em{font-style:normal;color:#0b695d;font-weight:650}
+button,select,input,textarea,.upload{max-width:100%;background:white;border:1px solid #b2c4bf;color:inherit;font:inherit;border-radius:7px;min-height:44px;padding:7px 12px}
+button,.upload,summary,select{cursor:pointer}button:hover,.upload:hover{background:#e6f4ef}button:disabled{opacity:.4;cursor:default}
+.primary,.primary:hover{background:#126559;color:white;border:1px solid #126559}.actions{justify-content:start}
+input:focus,button:focus-visible,select:focus,summary:focus-visible,textarea:focus,.upload:focus-within{outline:3px solid #ad5606;outline-offset:3px}
+.intro{margin:12px 0 20px}.tools{display:grid;grid-template-columns:minmax(160px,2fr) repeat(3,minmax(134px,1fr));gap:10px}
+.tools label,.editor label{display:grid;font-size:14px;gap:3px;min-width:0}.tools select,.tools input{width:100%;font-size:16px}
+nav{margin:16px 0}nav input{width:76px;text-align:center}.result{margin:14px 0}
+article{background:white;border:1px solid #dce4e0;padding:19px 22px;margin:14px 0;border-radius:12px;overflow-wrap:anywhere}
+article[data-kind=draft]{border-left:4px solid #bb722b}article[data-kind=core]{border-left:4px solid #2d7974}
+h2 small{font-size:15px;margin-left:10px;font-weight:400}.tag{font-size:14px;background:#e6f2ef;padding:3px 9px;border-radius:5px;color:#17554c}
+article[data-kind=draft] .tag{background:#fff0da;color:#814000}.sense{font-size:16px;font-weight:600;margin-top:8px}
+blockquote{border-top:1px solid #e4e8e6;padding-top:12px;margin:12px 0 0}.jp{font:500 21px/1.8 'Hiragino Mincho ProN','Yu Mincho',serif}
+.translation{display:flex;align-items:baseline;gap:10px;margin:4px 0;color:#264945}.translation small{flex:none;color:#15665c;font-weight:600}
+.warn{font-size:15px;color:#8e4200;background:#fff6e6;padding:8px 12px;margin-top:6px}
+details{margin-top:8px}summary{padding:8px 0;min-height:44px;color:#135950}
+.editor{display:grid;gap:8px;padding-top:10px}.editor textarea{width:100%;min-height:72px;font-size:16px;resize:vertical}
+#msg{min-height:1.6em;font-weight:600}.upload{position:relative;overflow:hidden}
+.upload input{position:absolute;inset:0;opacity:0;width:100%;height:100%;min-width:0;min-height:0;padding:0;border:0;cursor:pointer}
+footer{border-top:1px solid #bccdc7;padding-top:16px;overflow-wrap:anywhere}
+@media(max-width:780px){.tools{grid-template-columns:1fr 1fr}.tools label:first-child,.tools label:last-child{grid-column:1/-1}article{padding:13px}.jp{font-size:19px}main{padding:20px 3vw}nav{gap:6px}nav .actions{gap:6px}nav button{padding:6px 9px}}
+</style></head>
+<body><main>
+<header><div><p class="kicker">日本語　/　日中对照审阅</p><h1>惯用表达 · 义项例句</h1></div>
+<div class="actions"><label class="upload">导入意见<input id="load" type="file" accept=".json"></label><button id="save" class="primary">导出意见</button></div></header>
+<p id="totals" class="intro"></p>
+<p class="muted">按词条归入「惯用表达」，保留同一词条的其他可读义项。新拟日文例句与简体中文译文均为 AI 辅助草稿，未经人工审校。请对照义项、原句和译文审阅。建议先筛选「优先核对」，其中包含误写纠正示例和有待查证的用法。</p>
+<p class="muted">意见仅暂存于当前页面。关闭前请导出本地明文文件，重开后可导入。不会上传、自动发布或改动学习记录。</p>
+<div role="status" id="msg"></div>
+<section class="tools" aria-label="筛选">
+<label>查找<input id="q" type="search" placeholder="词条、读音、释义、例句、译文或编号" autocomplete="off" spellcheck="false"></label>
+<label>来源<select id="origin"><option value="">全部例句</option><option value="draft">新拟草稿</option><option value="core">词库原例</option><option value="project">既有项目补充</option></select></label>
+<label>范围<select id="level"><option value="">全部等级</option><option value="-">未分级</option><option>N5</option><option>N4</option><option>N3</option><option>N2</option><option>N1</option></select></label>
+<label>审阅重点<select id="scope"><option value="">全部义项</option><option value="exp">仅惯用表达义项</option><option value="other">同词条其他义项</option><option value="check">优先核对</option><option value="multiple">多义词条</option><option value="restricted">限定表记或读音</option><option value="historical">古语或罕见用法</option><option value="surface">活用或异写待核</option><option value="register">特殊语体</option><option value="pending">尚未记录意见</option><option value="marked">已有意见</option></select></label>
+</section>
+<nav aria-label="上方翻页"></nav>
+<div id="items"></div>
+<nav aria-label="下方翻页"></nav>
+<footer><span id="source"></span><span>JMdict © EDRDG (www.edrdg.org) · Tomoshi (Y1Z) · CC BY-SA 4.0<br>词库原例 · Tanaka Corpus / Tatoeba (tatoeba.org) · CC BY · 保留句子 ID<br>项目补充与新稿 · 基于 JMdict 编写 · CC BY-SA 4.0<br>社区等级估计 · Jonathan Waller / tanos.co.uk · yomitan-jlpt-vocab via Tomoshi · CC BY-SA 4.0<br>https://creativecommons.org/licenses/by-sa/4.0/</span></footer>
+</main>
+<script id="data" type="application/json">@@DATA@@</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const {info,items}=JSON.parse($('data').textContent);
+$('data').remove();
+const total=info.counts.all;
+const key=r=>r.id+'/'+r.sense;
+const byKey=new Map(items.map(r=>[key(r),r]));
+const normalized=s=>s.normalize('NFKC').trim().toLowerCase().replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-96));
+const search=items.map(r=>normalized([key(r),r.form,r.reading,...r.en,...r.zh,...r.examples.flatMap(x=>[x.ja,x.zh,x.en,...(x.pairs||[]).flatMap(z=>[z.form,z.reading])])].join(' ')));
+const labels={core:'词库原例',project:'既有补充 · 未审校',draft:'新拟草稿 · 未审校'};
+const states={'':'未标记',keep:'建议保留',revise:'需要修改',defer:'待查证'};
+const flags={restricted:'限定用法',historical:'古语或罕见用法',surface:'核对活用或异写',register:'注意语体',multiple:'多义',check:'优先核对'};
+const edits=new Map();
+let dirty=false,filtered=items,page=0;
+const size=20;
+function el(name,text,cls){
+ const node=document.createElement(name);
+ if(text!==undefined)node.textContent=text;
+ if(cls)node.className=cls;
+ return node;
+}
+$('totals').textContent=total.entries.toLocaleString()+' 个词条 · '+total.senses.toLocaleString()+' 个义项 · '+total.translatedDrafts.toLocaleString()+' 组日中对照新稿 · '+(total.core+total.project).toLocaleString()+' 个义项沿用既有例句';
+$('source').textContent='词典版本 '+info.catalog.version+' · '+info.catalog.sourceDate;
+function status(text=''){$('msg').textContent=(text?text+'　':'')+'已记录 '+edits.size+' 项'+(dirty?' · 尚未导出':'')}
+function button(label,fn,disabled=false){const b=el('button',label);b.type='button';b.disabled=disabled;b.onclick=fn;return b}
+function editor(r){
+ const d=el('details'),k=key(r),current=edits.get(k);
+ const title=el('summary',current?'意见 · '+(current.action?states[current.action]:'已备注'):'记录意见');
+ d.append(title);
+ d.ontoggle=()=>{
+  if(!d.open||d.children.length>1)return;
+  const wrap=el('div',undefined,'editor'),select=el('select');
+  for(const [v,text] of Object.entries(states)){const opt=el('option',text);opt.value=v;select.append(opt)}
+  select.value=current?.action||'';
+  const choice=el('label','处理建议');choice.append(select);wrap.append(choice);
+  function field(label,value,lang){
+   const l=el('label',label),t=el('textarea');t.lang=lang;t.maxLength=1000;t.spellcheck=false;t.autocomplete='off';t.value=value||'';l.append(t);wrap.append(l);return t
+  }
+  const ja=field('建议日文例句',current?.ja,'ja'),zh=field('建议中文译文',current?.zh,'zh'),note=field('核对依据或备注',current?.note,'zh');
+  function update(){
+   const record={key:k,fingerprint:r.fingerprint,action:select.value,ja:ja.value,zh:zh.value,note:note.value};
+   if(select.value||ja.value||zh.value||note.value)edits.set(k,record);else edits.delete(k);
+   dirty=true;status();title.textContent=edits.has(k)?'意见 · '+(select.value?states[select.value]:'已备注'):'记录意见';
+  }
+  select.onchange=update;ja.oninput=zh.oninput=note.oninput=update;
+  wrap.append(button('清除此项意见',()=>{select.value=ja.value=zh.value=note.value='';update()}));
+  d.append(wrap);
+ };
+ return d;
+}
+function card(r){
+ const a=el('article'),ex=r.examples[0],pair=ex.pairs?.find(p=>p.form===r.form&&p.reading===r.reading)||ex.pairs?.[0];
+ a.dataset.kind=ex.origin;a.dataset.key=key(r);
+ const top=el('div',undefined,'row'),heading=el('h2',pair?.form||r.form);heading.lang='ja';
+ heading.append(el('small',pair?.reading||r.reading));top.append(heading,el('span',labels[ex.origin],'tag'));
+ a.append(top,el('p','义项 '+r.sense+'　·　'+(r.level||'未分级')+'　·　'+(r.isExpression?'惯用表达':'同词条其他义项')+'　·　#'+key(r),'muted'));
+ if(r.zh.length)a.append(el('p',r.zh.join('；'),'sense'));
+ if(r.en.length)a.append(el('p',r.en.join(' · '),r.zh.length?'muted':'sense'));
+ if(r.check)a.append(el('p',r.check,'warn'));
+ for(const x of r.examples){
+  const q=el('blockquote'),jp=el('p',x.ja,'jp');jp.lang='ja';q.append(jp);
+  if(x.zh){
+   const line=el('p',undefined,'translation');line.lang='zh-CN';
+   line.append(el('small','中译'),el('span',x.zh));q.append(line);
+  }
+  if(x.en)q.append(el('p',x.en,'muted'));
+  if(x.origin==='core')q.append(el('small','Tatoeba #'+x.source+' · '+x.target));
+  a.append(q)
+ }
+ const meta=el('details');meta.append(el('summary','用法与来源'+(r.flags.length?' · '+r.flags.map(x=>flags[x]).join(' / '):'')));
+ const lines=['词性　'+r.pos.join(' / '),...r.notes,...r.restrictions.map(x=>x.type+' '+x.value)];
+ if(ex.pairs)lines.push('适用表记与读音　'+ex.pairs.map(p=>p.form+'（'+p.reading+'）').join('、'));
+ lines.push('JMdict　'+key(r),'目标指纹　'+r.targetHash);
+ for(const x of r.examples)lines.push(x.origin==='core'?'https://tatoeba.org/ja/sentences/show/'+x.source:x.source);
+ for(const line of lines)meta.append(el('p',line,'muted'));
+ a.append(meta,editor(r));return a;
+}
+function render(){
+ const pages=Math.max(1,Math.ceil(filtered.length/size));
+ const jump=n=>{page=n;render();document.querySelector('nav').scrollIntoView()};
+ for(const nav of document.querySelectorAll('nav')){
+  const controls=el('div',undefined,'actions'),n=el('input');n.type='number';n.min='1';n.max=String(pages);n.value=String(page+1);n.setAttribute('aria-label','页码');
+  n.onchange=()=>jump(Math.min(pages,Math.max(1,Math.trunc(Number(n.value)||1)))-1);
+  controls.append(button('上一页',()=>jump(page-1),!page),n,el('span','/ '+pages),button('下一页',()=>jump(page+1),page>=pages-1));
+  nav.replaceChildren(el('b',filtered.length.toLocaleString()+' 项'),controls);
+ }
+ $('items').replaceChildren(...filtered.slice(page*size,(page+1)*size).map(card));
+ if(!filtered.length)$('items').append(el('p','没有匹配的义项。可调整筛选条件。','result'));
+}
+function filter(){
+ const q=normalized($('q').value),o=$('origin').value,l=$('level').value,s=$('scope').value;
+ const exact=q.match(/^#?(\d+)(?:\/(\d+))?$/);
+ filtered=items.filter((r,i)=>(exact?String(r.id)===exact[1]&&(!exact[2]||String(r.sense)===exact[2]):!q||search[i].includes(q))&&(!o||r.examples[0].origin===o)&&(!l||(r.level||'-')===l)&&
+  (!s||s==='exp'&&r.isExpression||s==='other'&&!r.isExpression||s==='marked'&&edits.has(key(r))||s==='pending'&&!edits.has(key(r))||r.flags.includes(s)));
+ page=0;render()
+}
+$('q').oninput=filter;for(const i of ['origin','level','scope'])$(i).onchange=filter;
+const format='jlpt-expression-review-notes-v1';
+$('save').onclick=()=>{
+ const value={format,contentHash:info.contentHash,edits:[...edits.values()]};
+ const a=el('a');a.download='expression-review-notes.json';
+ const url=URL.createObjectURL(new Blob([JSON.stringify(value,null,2)],{type:'application/json'}));a.href=url;a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);
+ dirty=false;status('已生成意见文件，请确认下载成功');
+};
+$('load').onchange=async e=>{
+ const f=e.target.files[0];e.target.value='';if(!f)return;
+ try{
+  if(f.size>160*1024*1024)throw Error();
+  const obj=JSON.parse(await f.text());
+  const earlier=obj.contentHash===info.japaneseContentHash&&obj.contentHash!==info.contentHash;
+  if(obj.format!==format||(!earlier&&obj.contentHash!==info.contentHash)||!Array.isArray(obj.edits)||obj.edits.length>items.length)throw Error();
+  const incoming=new Map();
+  for(const x of obj.edits){
+   const row=byKey.get(x?.key);
+   if(!row||Object.keys(x).sort().join(',')!=='action,fingerprint,ja,key,note,zh'||x.fingerprint!==(earlier&&row.japaneseFingerprint||row.fingerprint)||!(x.action||x.ja||x.zh||x.note)||
+    !Object.hasOwn(states,x.action)||typeof x.action!=='string'||[x.ja,x.zh,x.note].some(s=>typeof s!=='string'||s.length>1000)||incoming.has(x.key))throw Error();
+   const old=edits.get(x.key);if(old&&['action','ja','zh','note'].some(k=>old[k]!==x[k]))throw Error();
+   incoming.set(x.key,{...x,fingerprint:row.fingerprint})
+  }
+  for(const [k,v] of incoming)edits.set(k,v);
+  if(earlier&&incoming.size)dirty=true;
+  filter();status('已导入 '+incoming.size+' 项'+(earlier?'原日文版意见，请另行核对新增译文。':''))
+ }catch{status('文件无效、版本不符或与当前意见冲突。原意见未变。')}
+};
+window.onbeforeunload=e=>{if(dirty){e.preventDefault();e.returnValue=true}};
+filter();status();
+</script></body></html>
