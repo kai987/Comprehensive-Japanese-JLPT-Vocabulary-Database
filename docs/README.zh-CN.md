@@ -4,7 +4,7 @@
 
 [日本語（主 README）](../README.md) | [English](README.en.md) | 简体中文
 
-[![Version](https://img.shields.io/badge/release-V3.0.2-blue)](../web/package.json)
+[![Version](https://img.shields.io/badge/release-V3.0.3-blue)](../web/package.json)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-blue)](../requirements.txt)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](../LICENSE)
 [![CI](https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/workflows/ci.yml/badge.svg)](https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/workflows/ci.yml)
@@ -31,6 +31,8 @@
 
 [惯用表达例句审阅](https://kai987.github.io/Comprehensive-Japanese-JLPT-Vocabulary-Database/expression-review.html)提供 12,019 组日文例句和简体中文译文，均为未经人工审校的 AI 辅助草稿。意见可导出到本地文件。
 
+**[V3.0.3](v3.0.3.md)** 将词典、课程、听力和听写的朗读统一为 AivisSpeech 的 **morioki**。打开「设置本地语音」即可下载播放助手并查看用法。没有语音时仍可查看读音和原句。
+
 **[V3.0.2](v3.0.2.md)** 在主词典对应义项下新增 12,019 组日中对照例句，均标明 AI 辅助、未经人工审校。可对照查看[耳に入る](https://kai987.github.io/Comprehensive-Japanese-JLPT-Vocabulary-Database/?entry=2399890)的两个义项。
 
 **[V3.0.1](v3.0.1.md)** 加快了大型单词本的备份和加密文件的读取。恢复预览按需显示冲突记录的完整内容，切换筛选条件或翻页时会保留已选项。现有文件格式和学习记录继续可用。
@@ -43,7 +45,7 @@
 
 **[V2.6.0](v2.6.0.md)** 新增[考试练习](https://kai987.github.io/Comprehensive-Japanese-JLPT-Vocabulary-Database/#review/exam)，各级两卷，共 100 道读音题。可选十分钟计时或不限时，支持标记、错题重练及本机历史。仅显示练习答对题数。因缺少干扰项人工审核记录，暂不提供计分语境题。
 
-**[V2.5.0](v2.5.0.md)** 在「复习 → 词汇练习」中提供 25 道听写与跟读题，每级 5 道。可用设备上的日语合成语音播放，或查看原句、假名及辞书形音调。录音为可选功能，仅在当前题目中临时保留。
+**[V2.5.0](v2.5.0.md)** 在「复习 → 词汇练习」中提供 25 道听写与跟读题，每级 5 道。可用本地 morioki 语音播放，或查看原句、假名及辞书形音调。录音为可选功能，仅在当前题目中临时保留。
 
 **[V2.4.0](v2.4.0.md)** 在句子查词和词条对比中，分别展示词库原始例句与匹配义项、表记和读音的项目补充例句。补充例句不参与语境排序。本版逐条记录了84项仍待核实的问题。
 

@@ -9,7 +9,8 @@ import {createQuestions,loadDictation} from './practice-loader.ts';
 import type {WeakWord} from './study-progress.ts';
 import {studyMeaning} from './study-meaning.ts';
 import {makeCard,saveNew} from './review.ts';
-import {Listen,Pronunciation,useJapaneseVoice} from './Pronunciation.tsx';
+import {supportsPlayback} from './morioki.ts';
+import {Listen,Pronunciation} from './Pronunciation.tsx';
 import {useUi} from './ui-language.tsx';
 
 const modes:Record<QuizMode,[string,string]>={
@@ -107,7 +108,7 @@ export function Practice({meta,language,weak,initialWeak,initialLevel,onSaved}:P
  const [items,setItems]=useState<Exercise[]>();
  const [loading,setLoading]=useState(false),[error,setError]=useState('');
  const request=useRef<AbortController|undefined>(undefined);
- const voice=useJapaneseVoice();
+ const voice=supportsPlayback();
  useEffect(()=>()=>request.current?.abort(),[]);
  function reset(){
   request.current?.abort();setLoading(false);setRound(undefined);setItems(undefined);setError('');
@@ -149,7 +150,7 @@ export function Practice({meta,language,weak,initialWeak,initialLevel,onSaved}:P
    </button>)}
   </div>
   {mode==='weak'&&!weak.length&&<p>{t('暂无薄弱词汇。完成复习后可在这里查看。')}</p>}
-  {(mode==='listening'||mode==='dictation')&&!voice&&<p>{t('未检测到设备上的日语语音。可安装日语语音后重试。')} {mode==='listening'&&<button className="secondary" onClick={()=>setOptions({level,mode:'reading'})}>{t('改做读音选择')}</button>}</p>}
+  {(mode==='listening'||mode==='dictation')&&!voice&&<p>{t('此浏览器无法播放音频。可直接查看读音或原句。')} {mode==='listening'&&<button className="secondary" onClick={()=>setOptions({level,mode:'reading'})}>{t('改做读音选择')}</button>}</p>}
   {mode!=='weak'&&<p className="muted">{t('社区分级词汇练习，非官方试题。')}</p>}
   <p className="muted">{t('练习不改变复习计划，也不计入每日目标。')}</p>
   {error&&<p className="error" role="alert">{t(error)}</p>}

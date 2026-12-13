@@ -1,48 +1,39 @@
 import {useCallback,useEffect,useRef,useState} from 'react';
 import './pronunciation.css';
 import {useUi} from './ui-language.tsx';
+import {requestAudio,supportsPlayback,type Rate} from './morioki.ts';
 
-function localVoice(){
- try{
-  const synth=window.speechSynthesis;
-  if(!synth||!window.SpeechSynthesisUtterance)return;
-  const voices=synth.getVoices().filter(v=>v.localService===true&&/^ja(?:-|_|$)/i.test(v.lang));
-  return voices.find(v=>v.default)??voices[0];
- }catch{return undefined}
-}
-export function useJapaneseVoice(){
- const [available,setAvailable]=useState(()=>!!localVoice());
- useEffect(()=>{
-  const synth=window.speechSynthesis;
-  if(!synth?.addEventListener)return;
-  const refresh=()=>setAvailable(!!localVoice());
-  synth.addEventListener('voiceschanged',refresh);
-  refresh();
-  return ()=>synth.removeEventListener('voiceschanged',refresh);
- },[]);
- return available;
+function Setup(){
+ const {t}=useUi();
+ const origin=location.origin;
+ const local=/^http:\/\/(localhost|127\.0\.0\.1):\d+$/.test(origin);
+ return <details className="voice-setup">
+  <summary>{t('设置本地语音')}</summary>
+  <ol>
+   <li>{t('在此设备上启动 AivisSpeech，并安装以下语音模型。')} <a href="https://hub.aivis-project.com/aivm-models/baaae3c0-7b22-4605-8ba5-80c959b41a48" target="_blank" rel="noreferrer">morioki</a></li>
+   <li><a href="./morioki.py" download="morioki.py">{t('下载本地播放助手')}</a> {t('在下载目录中运行以下命令（Python 3.10 以上）。')}
+    <code dir="ltr">python3 morioki.py{local?' --origin '+origin:''}</code></li>
+   <li>{t('保持终端开启，点击播放。若浏览器询问，请允许访问本地网络。按 Ctrl+C 可关闭助手。')}</li>
+  </ol>
+  <small>{t('仅在点击播放时将词典读音或练习例句发送至本机。没有语音时可直接查看读音或原句。')}</small>
+ </details>;
 }
 
 type Playback={reading:string;onPlayed?:()=>void;onAttempt?:()=>void;shadow?:boolean;record?:boolean};
 export function Listen({reading,onPlayed,onAttempt,shadow,record}:Playback){
  const {t}=useUi();
- const available=useJapaneseVoice();
- const current=useRef<SpeechSynthesisUtterance|undefined>(undefined);
- const timer=useRef<number|undefined>(undefined);
- const [state,setState]=useState<'idle'|'playing'|'pause'|'failed'>('idle');
+ const available=supportsPlayback();
+ const current=useRef<AbortController|undefined>(undefined);
+ const [state,setState]=useState<'idle'|'loading'|'playing'|'pause'>('idle');
+ const [error,setError]=useState('');
  const [mic,setMic]=useState(false);
  const [repeat,setRepeat]=useState(1),[pause,setPause]=useState(3);
- const busy=state==='playing'||state==='pause';
+ const busy=state!=='idle';
 
- // A cancelled utterance may still deliver an end event. Invalidate it before
- // cancelling so it cannot unlock an answer or start another repetition.
  const stop=useCallback(()=>{
-  window.clearTimeout(timer.current);
-  if(current.current){
-   current.current=undefined;
-   try{window.speechSynthesis.cancel()}catch{/* The engine may have disappeared. */}
-  }
-  setState('idle');
+  current.current?.abort();
+  current.current=undefined;
+  setState('idle');setError('');
  },[]);
  useEffect(()=>{
   stop();
@@ -54,39 +45,63 @@ export function Listen({reading,onPlayed,onAttempt,shadow,record}:Playback){
    window.removeEventListener('pagehide',stop);
    stop();
   };
- },[reading,available,stop]);
+ },[reading,stop]);
 
- function play(rate:number,left:number){
+ async function play(rate:Rate){
   stop();
   onAttempt?.();
-  function fail(){stop();setState('failed')}
+  const controller=current.current=new AbortController();
+  const {signal}=controller;
+  function fail(reason?:unknown){
+   if(signal.aborted)return;
+   stop();
+   const code=reason instanceof Error?reason.message:'';
+   setError(code==='missing-model'?'请在 AivisSpeech 中安装 morioki 后重试。':
+    code==='engine-offline'?'请启动 AivisSpeech 后重试。':'无法播放。请检查本地语音设置，或查看读音或原句。');
+  }
+  setState('loading');
+  let timer=window.setTimeout(fail,30000);
+  signal.addEventListener('abort',()=>window.clearTimeout(timer),{once:true});
   try{
-   const voice=localVoice();
-   if(!voice||document.hidden){fail();return}
-   const sound=new SpeechSynthesisUtterance(reading);
-   sound.lang=voice.lang;sound.voice=voice;sound.rate=rate;
-   current.current=sound;
-   sound.onend=()=>{
-    if(current.current!==sound)return;
-    current.current=undefined;
-    window.clearTimeout(timer.current);
-    if(left>1){
-     setState('pause');
-     timer.current=window.setTimeout(()=>play(rate,left-1),pause*1000);
-    }else{setState('idle');onPlayed?.()}
-   };
-   sound.onerror=()=>{if(current.current===sound)fail()};
-   setState('playing');
-   timer.current=window.setTimeout(()=>{if(current.current===sound)fail()},30000);
-   window.speechSynthesis.speak(sound);
-  }catch{fail()}
+   if(document.hidden){fail();return}
+   // Unlock audio on the tap. Reuse one decoded clip for the whole repeat cycle.
+   const audio=new AudioContext();
+   signal.addEventListener('abort',()=>{void audio.close().catch(()=>{})},{once:true});
+   const [,bytes]=await Promise.all([audio.resume(),requestAudio(reading,rate,signal)]);
+   if(signal.aborted)return;
+   const clip=await audio.decodeAudioData(bytes);
+   if(signal.aborted)return;
+   window.clearTimeout(timer);
+   function start(left:number){
+    if(signal.aborted)return;
+    try{
+     const source=audio.createBufferSource();
+     source.buffer=clip;
+     source.connect(audio.destination);
+     source.onended=()=>{
+      // A stopped source can still fire ended. Never unlock an answer then.
+      if(signal.aborted)return;
+      window.clearTimeout(timer);
+      if(left>1){
+       setState('pause');
+       timer=window.setTimeout(()=>start(left-1),pause*1000);
+      }else{stop();onPlayed?.()}
+     };
+     source.start();
+     setState('playing');
+     timer=window.setTimeout(fail,clip.duration*1000+5000);
+    }catch{fail()}
+   }
+   start(repeat);
+  }catch(reason){fail(reason)}
  }
- return <div className="playback" data-audio-source={available?'device-tts':'unavailable'}>
+ return <div className="playback" data-audio-source={available?'morioki':'unavailable'}>
   {available?<div className="listen">
-   <small className="speech-label">{t('设备合成语音')}</small>
-   <button type="button" disabled={mic} className="secondary" onClick={()=>play(1,repeat)}>{t(shadow?'播放整句':'播放读音')}</button>
-   <button type="button" disabled={mic} className="secondary" onClick={()=>play(.65,repeat)}>{t('慢速播放')}</button>
+   <small className="speech-label">morioki · {t('AivisSpeech 本地合成')}</small>
+   <button type="button" disabled={mic} className="secondary" onClick={()=>void play(1)}>{t(shadow?'播放整句':'播放读音')}</button>
+   <button type="button" disabled={mic} className="secondary" onClick={()=>void play(.65)}>{t('慢速播放')}</button>
    {busy&&<button type="button" className="secondary" onClick={stop}>{t('停止播放')}</button>}
+   <Setup/>
    {shadow&&<div className="repeat-controls">
     <label>{t('播放次数')} <select value={repeat} onChange={e=>{stop();setRepeat(Number(e.target.value))}}>
      {[1,2,3].map(n=><option key={n} value={n}>{n}×</option>)}
@@ -95,9 +110,9 @@ export function Listen({reading,onPlayed,onAttempt,shadow,record}:Playback){
      {[1,2,3,5,8].map(n=><option key={n}>{n}</option>)}
     </select></label>
    </div>}
-   <span role="status">{state==='pause'?t('请跟读'):state==='playing'?t('正在播放'):''}</span>
-   {state==='failed'&&<span role="alert">{t('播放失败，请重试或改用朗读练习。')}</span>}
-  </div>:<small>{t('未检测到设备上的日语语音。可安装日语语音后重试。')}</small>}
+   <span role="status">{state==='loading'?t('正在合成…'):state==='pause'?t('请跟读'):state==='playing'?t('正在播放'):''}</span>
+   {error&&<span role="alert">{t(error)}</span>}
+  </div>:<small>{t('此浏览器无法播放音频。可直接查看读音或原句。')}</small>}
   {record&&<Recorder key={reading} onMic={value=>{if(value)stop();setMic(value)}}/>}
  </div>;
 }

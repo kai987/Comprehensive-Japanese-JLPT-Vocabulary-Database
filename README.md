@@ -4,7 +4,7 @@
 
 日本語 | [English](docs/README.en.md) | [简体中文](docs/README.zh-CN.md)
 
-[![Version](https://img.shields.io/badge/release-V3.0.2-blue)](web/package.json)
+[![Version](https://img.shields.io/badge/release-V3.0.3-blue)](web/package.json)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-blue)](requirements.txt)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![CI](https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/workflows/ci.yml/badge.svg)](https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/workflows/ci.yml)
@@ -31,6 +31,8 @@ JLPT N1〜N5・一般日本語に対応した語彙データベースです。�
 
 [慣用表現の例文レビュー](https://kai987.github.io/Comprehensive-Japanese-JLPT-Vocabulary-Database/expression-review.html)で、12,019 組の日本語例文と中国語訳の草稿を確認できます。AI 支援による未校閲の資料です。コメントは手元のファイルに保存できます。
 
+**[V3.0.3](docs/v3.0.3.md)** では辞書、レッスン、聞き取り、ディクテーションの音声を AivisSpeech の **morioki** に統一しました。「音声の設定」からこの端末用の再生ヘルパーを入手できます。音声なしでも読みと原文を確認できます。
+
 **[V3.0.2](docs/v3.0.2.md)** 辞書の該当する語義に、日本語例文と中国語訳を 12,019 組追加しました。AI 支援による未校閲の補足です。[耳に入る](https://kai987.github.io/Comprehensive-Japanese-JLPT-Vocabulary-Database/?entry=2399890) の二つの意味を比べられます。
 
 **[V3.0.1](docs/v3.0.1.md)** では、大きな単語帳のバックアップと暗号化ファイルの読み込みを高速化しました。復元プレビューでは、競合する記録の詳細を開いたときにだけ表示用のデータを作成します。既存のファイル形式と学習記録はそのまま使えます。
@@ -43,7 +45,7 @@ JLPT N1〜N5・一般日本語に対応した語彙データベースです。�
 
 **[V2.6.0](docs/v2.6.0.md)** では[試験練習](https://kai987.github.io/Comprehensive-Japanese-JLPT-Vocabulary-Database/#review/exam)で各レベル2セット、合計100問の漢字の読みに挑戦できます。10分の制限時間または時間制限なしを選び、見直しのマーク、解き直し、端末内の履歴を利用できます。結果は練習の正解数です。文脈問題は選択肢の人手による確認がないため、採点対象外です。
 
-**[V2.5.0](docs/v2.5.0.md)** では「復習 → 練習」で、N5〜N1の各5文を使ったディクテーションとシャドーイングができます。端末の日本語合成音声で再生し、音声が使えないときは原文と仮名、辞書形のアクセントを確認できます。
+**[V2.5.0](docs/v2.5.0.md)** では「復習 → 練習」で、N5〜N1の各5文を使ったディクテーションとシャドーイングができます。ローカルの morioki で再生し、音声が使えないときは原文と仮名、辞書形のアクセントを確認できます。
 
 **[V2.4.0](docs/v2.4.0.md)** では「文から調べる」と項目比較に、語義と表記・読みに対応する補足例文を表示します。辞書の原例文と未審査の補足を区別し、補足例文は語義の順位付けに使いません。
 
