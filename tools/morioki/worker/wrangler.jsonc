@@ -1,0 +1,9 @@
+{
+  "name": "jlpt-morioki-audio",
+  "main": "index.mjs",
+  "compatibility_date": "2026-06-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "observability": { "enabled": false },
+  "r2_buckets": [{ "binding": "AUDIO", "bucket_name": "jlpt-morioki-audio" }]
+}

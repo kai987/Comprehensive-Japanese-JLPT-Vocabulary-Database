@@ -4,7 +4,7 @@
 
 日本語 | [English](docs/README.en.md) | [简体中文](docs/README.zh-CN.md)
 
-[![Version](https://img.shields.io/badge/release-V3.0.3-blue)](web/package.json)
+[![Version](https://img.shields.io/badge/release-V3.1.0-blue)](web/package.json)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-blue)](requirements.txt)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![CI](https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/workflows/ci.yml/badge.svg)](https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/workflows/ci.yml)
@@ -30,6 +30,8 @@ JLPT N1〜N5・一般日本語に対応した語彙データベースです。�
 ## データの公開状況
 
 [慣用表現の例文レビュー](https://kai987.github.io/Comprehensive-Japanese-JLPT-Vocabulary-Database/expression-review.html)で、12,019 組の日本語例文と中国語訳の草稿を確認できます。AI 支援による未校閲の資料です。コメントは手元のファイルに保存できます。
+
+**[V3.1.0](docs/v3.1.0.md)** では、JLPT 語彙、慣用表現、12,019 件の日本語例文と 25 問のディクテーションを **morioki** の合成音声で再生できます。対象の音声はブラウザーだけで聞けます。
 
 **[V3.0.3](docs/v3.0.3.md)** では辞書、レッスン、聞き取り、ディクテーションの音声を AivisSpeech の **morioki** に統一しました。「音声の設定」からこの端末用の再生ヘルパーを入手できます。音声なしでも読みと原文を確認できます。
 
