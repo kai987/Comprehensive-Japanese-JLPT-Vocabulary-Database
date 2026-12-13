@@ -1,3 +1,4 @@
+import {NotebookAccess} from './NotebookAccess.tsx';
 import {UpdateNotice} from './UpdateNotice.tsx';
 import {lazy,Suspense,useEffect,useState} from 'react';
 import {useUi} from './ui-language.tsx';
@@ -25,7 +26,7 @@ export default function App(){
   return ()=>{window.removeEventListener('popstate',clear);window.removeEventListener('pagehide',clear)};
  },[]);
  useEffect(()=>{if(mode!=='dictionary')setSentence(undefined)},[mode]);
- return <main>
+ return <main><NotebookAccess meta={meta} current={model.entry}>
   <DictionaryHeader {...model} setMode={next=>{setSentence(undefined);model.setMode(next)}}/>
   <UpdateNotice/>
   {mode==='learn'&&meta?<ReviewBoundary key="learn">
@@ -44,5 +45,5 @@ export default function App(){
    </div>
   </>}
   <DictionaryFooter meta={meta}/>
- </main>
+ </NotebookAccess></main>
 }

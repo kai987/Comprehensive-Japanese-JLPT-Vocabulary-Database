@@ -1,3 +1,7 @@
+import {norm} from './catalog.ts';
+import {emptyBook,portable,wordKey} from './notebook.ts';
+import type {Collection,Word} from './notebook.ts';
+import {readBookIn,writeBookIn,notifyBook} from './notebook-store.ts';
 import {progressTransaction,request,stores} from './progress-db.ts';
 import {finishPreferences,pendingKey,readSettings,settingNames,settingsChanged} from './progress-settings.ts';
 import type {Setting,Settings} from './progress-settings.ts';
@@ -10,6 +14,8 @@ import {lessonKey,verifiedCourses} from './progress-format.ts';
 import type {LocalData,Incoming,SavedLesson} from './progress-format.ts';
 
 type Change=
+ |{kind:'list';next:Collection;old?:Collection;originalName?:string}
+ |{kind:'word';next:Word;old?:Word}
  |{kind:'card';next:StudyCard;old?:StudyCard}
  |{kind:'lesson';next:Checkpoint;old?:Checkpoint;level:string;source:SavedLesson}
  |{kind:'held';next:SavedLesson;old?:SavedLesson;reason:'unverified'|'changed'|'ambiguous'}
@@ -23,22 +29,22 @@ function checkpoint(r:Checkpoint):Checkpoint{
  return {key,lesson,step,answers,best,revision,updated};
 }
 
-async function snapshot(t:IDBTransaction):Promise<LocalData>{
- const [cards,lessons,held,courses,pending]=await Promise.all([
+async function snapshot(t:IDBTransaction,includeNotebook:boolean):Promise<LocalData>{
+ const [cards,lessons,held,courses,pending,notebook]=await Promise.all([
   request(t.objectStore('cards').getAll()),request(t.objectStore('lessons').getAll()),
   request(t.objectStore('held').getAll()),request(t.objectStore('courses').getAll()),
-  request(t.objectStore('settings').get('preferences'))
+  request(t.objectStore('settings').get('preferences')),includeNotebook?readBookIn(t):undefined
  ]);
  if(pending)throw Error('请重试应用偏好设置');
- return {cards:parseBackup(backup(cards)),lessons,held,courses,settings:readSettings()};
+ return {cards:parseBackup(backup(cards)),lessons,held,courses,settings:readSettings(),...(notebook?{notebook}:{})};
 }
 // Complete the existing learner's upgrade on entering Review, independently
 // of file selection. The import preview itself only reads stored records.
 export function prepareProgress(){
  return progressTransaction(['lessons'],'readonly',async()=>{});
 }
-export function readLocal(){
- return progressTransaction(stores,'readonly',snapshot);
+export function readLocal(includeNotebook=false){
+ return progressTransaction(stores,'readonly',t=>snapshot(t,includeNotebook));
 }
 
 function item(change:Change):Item{
@@ -106,6 +112,32 @@ export async function previewProgress(before:LocalData,input:Incoming,active:Cou
   const next=input.settings[name];
   if(next!==undefined)items.push(item({kind:'setting',name,next,old:before.settings[name]}));
  }
+ if(input.notebook){
+  if(!before.notebook)throw Error('备份格式无效');
+  const lists=new Map(before.notebook.lists.map(l=>[l.id,l]));
+  const words=new Map(before.notebook.words.map(w=>[w.id,w]));
+  const pairs=new Map(before.notebook.words.map(w=>[wordKey(w),w]));
+  const claimed=new Set<string>();
+  // Same display name on two devices does not prove a shared collection.
+  // Keep both IDs, preview a distinct title, and reuse it on repeat import.
+  const names=new Map(before.notebook.lists.map(l=>[norm(l.name).toLowerCase(),l.id]));
+  for(const value of input.notebook.lists){
+   const old=lists.get(value.id);
+   let name=value.name;
+   for(let n=2;names.has(norm(name).toLowerCase())&&names.get(norm(name).toLowerCase())!==value.id;n++){
+    name=Array.from(value.name).slice(0,35).join('')+' ('+n+')';
+   }
+   names.set(norm(name).toLowerCase(),value.id);
+   items.push(item({kind:'list',next:{id:value.id,name},old,...(name===value.name?{}:{originalName:value.name})}));
+  }
+  for(const value of input.notebook.words){
+   const prior=words.get(value.id)??pairs.get(wordKey(value));
+   const id=prior?.id??value.id;
+   if(claimed.has(id))throw Error('备份格式无效');
+   claimed.add(id);
+   items.push(item({kind:'word',next:{...portable(value),id},old:prior&&portable(prior)}));
+  }
+ }
  return {before,items,courses:[...sources.values()]};
 }
 
@@ -121,8 +153,17 @@ export async function applyProgress(plan:Plan,replacements:ReadonlySet<number>){
  await progressTransaction(stores,'readwrite',async t=>{
   // Recheck under the same write lock. A card rating or lesson step in
   // another tab between preview and confirmation invalidates this plan.
-  const actual=await snapshot(t);
+  const actual=await snapshot(t,!!plan.before.notebook);
   if(!equal(actual,plan.before))throw Error('预览后记录已更改，请重新预览');
+  if(changes.some(row=>row.kind==='word'||row.kind==='list')){
+   const book=actual.notebook??emptyBook();
+   const lists=new Map(book.lists.map(l=>[l.id,l])),words=new Map(book.words.map(w=>[w.id,w]));
+   for(const row of changes){
+    if(row.kind==='list')lists.set(row.next.id,row.next);
+    if(row.kind==='word')words.set(row.next.id,portable(row.next));
+   }
+   await writeBookIn(t,{lists:[...lists.values()],words:[...words.values()]});
+  }
   const keys=new Set<string>();
   for(const row of changes){
    if(row.kind==='card')t.objectStore('cards').put(row.next);
@@ -141,6 +182,7 @@ export async function applyProgress(plan:Plan,replacements:ReadonlySet<number>){
   }
  });
  if(changes.some(row=>row.kind==='card'))announceStudyWrite();
+ if(changes.some(row=>row.kind==='word'||row.kind==='list'))notifyBook();
  if(settings){
   try{await finishPreferences()}catch{return {count:changes.length,pending:true}}
   if(typeof window!=='undefined')window.dispatchEvent(new Event(settingsChanged));

@@ -20,6 +20,8 @@ A Japanese vocabulary database for JLPT N1–N5 and general Japanese learning, w
 
 ## Published data
 
+**[V2.8.0](v2.8.0.md)** adds **My vocabulary**. Save words from dictionary or sentence lookup, annotate individual meanings and organize bookmarks into collections. Review is optional. An explicit private export includes notes.
+
 **[V2.7.0](v2.7.0.md)** lets you keep all five JLPT levels and the full dictionary on one device. Switch offline, resume interrupted downloads and verify, repair, update or remove individual packs.
 
 **[V2.6.0](v2.6.0.md)** adds [Exam practice](https://kai987.github.io/Comprehensive-Japanese-JLPT-Vocabulary-Database/#review/exam) with 100 reading questions in two fixed sets per level. Pick ten minutes or untimed, mark questions for review, retry misses and track raw results locally. Context choices lack documented human review and are excluded.

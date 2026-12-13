@@ -1,10 +1,11 @@
+import {CardList} from './ReviewCardList.tsx';
 import {ProgressBackup} from './ProgressBackup.tsx';
 import {DailyGoal,StudyProgress} from './StudyProgress.tsx';
 import {studyProgress} from './study-progress.ts';
 import {Practice} from './Practice.tsx';
 import './study.css';
 import {useUi} from './ui-language.tsx';
-import {lazy,Suspense,memo,useEffect,useMemo,useRef,useState} from 'react';
+import {lazy,Suspense,useEffect,useMemo,useRef,useState} from 'react';
 import {Rating} from 'ts-fsrs';
 import type {Grade} from 'ts-fsrs';
 import {detail} from './catalog-client.ts';
@@ -22,15 +23,6 @@ const Examination=lazy(()=>import('./Examination.tsx'));
 const grades:Record<number,string>={[Rating.Again]:'忘记',[Rating.Hard]:'困难',[Rating.Good]:'记得',[Rating.Easy]:'容易'};
 const date=(n:number,lang:string)=>new Date(n).toLocaleString(lang,{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'});
 type Active={card:StudyCard;entry?:Entry;sig?:string;status:'ready'|'changed'|'unavailable'};
-const CardList=memo(function CardList({cards}:{cards:StudySnapshot['cards']}){
- const {t}=useUi();
- const [expanded,setExpanded]=useState(false);
- return <details onToggle={event=>setExpanded(event.currentTarget.open)}>
-  <summary>{t("已加入的卡片（显示前 100 张）")}</summary>
-  {expanded&&cards.slice(0,100).map(c=><p key={c.key}>{c.form}（{c.reading}） · {c.reviews.length} {t("次复习")}</p>)}
- </details>;
-});
-
 export function StudyPanel({meta,destination,navigate}:{meta:Manifest;destination?:ReviewRoute;navigate:(route:ReviewRoute)=>void}){
  const {t,lang}=useUi();
  const [language,setLanguage]=useState(definitionLanguage);
@@ -66,8 +58,9 @@ export function StudyPanel({meta,destination,navigate}:{meta:Manifest;destinatio
   };
   const unsubscribe=observeStudyWrites(foreground);
   void refresh().catch(e=>setMessage(String(e)));const timer=window.setInterval(()=>setNow(Date.now()),30000);
+  window.addEventListener('jlpt-local-review-refresh',foreground);
   window.addEventListener('focus',foreground);document.addEventListener('visibilitychange',foreground);
-  return()=>{unsubscribe();window.clearInterval(timer);window.removeEventListener('focus',foreground);document.removeEventListener('visibilitychange',foreground);++token.current;requests.current.cancel()};
+  return()=>{unsubscribe();window.removeEventListener('jlpt-local-review-refresh',foreground);window.clearInterval(timer);window.removeEventListener('focus',foreground);document.removeEventListener('visibilitychange',foreground);++token.current;requests.current.cancel()};
  },[]);
  useEffect(()=>()=>{for(const file of downloads)URL.revokeObjectURL(file.url)},[downloads]);
  const due=dueCount(schedule,now);
