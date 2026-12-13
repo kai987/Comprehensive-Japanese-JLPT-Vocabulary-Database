@@ -10,9 +10,9 @@ import {advance,courseFor,courseProof,initialCheckpoint} from '../src/learning-p
 import type {Course} from '../src/learning-path.ts';
 import {loadLessons,recordStep} from '../src/lesson-store.ts';
 import {appendReview,parseBackup,loadCards,saveNew,updateCard,scheduleCards} from '../src/review.ts';
-import {checksum,decodeProgress,encodeProgress,readProgressFile,maxProgressBytes} from '../src/progress-format.ts';
+import {checkedExport,checksum,decodeProgress,encodeProgress,readProgressFile,maxProgressBytes} from '../src/progress-format.ts';
 import type {LocalData} from '../src/progress-format.ts';
-import {applyProgress,previewProgress,readLocal,selected} from '../src/progress-restore.ts';
+import {applyProgress,indexPreview,previewProgress,readLocal,selected} from '../src/progress-restore.ts';
 import {preferences,recoverPreferences,readSettings} from '../src/progress-settings.ts';
 import {request} from '../src/progress-db.ts';
 
@@ -222,4 +222,32 @@ test('the field order used by the legacy restore path does not trigger a false c
  const row={...fields,revision};
  const plan=await previewProgress({...empty(),lessons:[row]},await input({lessons:[row]}),active);
  assert.equal(plan.items[0].status,'same');
+});
+
+test('recheck uses the exact validated export with all levels and original FSRS history',async()=>{
+ const local={...empty(),cards:[card],lessons:active.flatMap(c=>c.lessons.map(l=>step(c,l.number))),courses:profiles};
+ const {text,records}=await checkedExport(local,active);
+ assert.deepEqual(records,await decodeProgress(text));
+ assert.deepEqual(records.courses.map(c=>c.key),profiles.map(p=>p.key));
+ assert.equal(records.lessons.length,780);
+ assert.deepEqual(records.cards,[card]);
+ assert.ok(!Object.hasOwn(records,'notebook'));
+ await assert.rejects(checkedExport({...local,cards:[card,card]},active));
+});
+
+test('filtered preview positions and counts agree with the commit selection across pages',async()=>{
+ const rows=level.lessons.slice(0,40).map(l=>step(level,l.number));
+ const local={...empty(),lessons:rows.filter((_,i)=>i%3!==0),cards:[card]};
+ const lessons=rows.map((row,i)=>i%3===1?advance(level,row,'next',now+1):row);
+ const held={...step(level),key:'e'.repeat(64)};
+ const data=await input({lessons,held:[held],cards:[card],settings:{goal:'10'}});
+ const plan=await previewProgress(local,data,active);
+ const {counts,positions,defaultCount}=indexPreview(plan.items);
+ assert.deepEqual(counts,{lesson:40,held:1,card:1,setting:1,list:0,word:0});
+ assert.deepEqual(positions.conflict,Array.from({length:13},(_,i)=>1+3*i));
+ assert.equal(positions.hold.length,1);
+ const choices=new Set([positions.conflict[0],positions.conflict[10]]);
+ assert.equal(defaultCount,selected(plan,new Set()).length);
+ assert.equal(defaultCount+choices.size,selected(plan,choices).length);
+ assert.equal(indexPreview([]).defaultCount,0);
 });

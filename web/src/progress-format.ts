@@ -33,7 +33,14 @@ export async function verifiedCourses(proofs:unknown){
   check(course.key===proof.key);
   // Bind answer positions to the original ordered list, never to a sorted
   // reinterpretation of a malformed backup.
-  check(JSON.stringify(proof.rows)===JSON.stringify(courseProof(course).rows));
+  let i=0;
+  for(const lesson of course.lessons){
+   for(const word of lesson.words){
+    const [id,form,reading]=proof.rows[i++];
+    check(id===word.id&&form===word.form&&reading===word.reading);
+   }
+  }
+  check(i===proof.rows.length);
   courses.push(course);
  }
  return courses;
@@ -75,7 +82,8 @@ export async function decodeProgress(text:string):Promise<Incoming>{
  if(size>maxProgressBytes)throw Error('进度备份超过64 MiB');
  const input:unknown=JSON.parse(text);
  check(object(input));
- if(input.schema!==1&&!(input.format==='jlpt-progress'&&input.schema===2))throw Error('不兼容的备份版本或算法');
+ if(input.format==='jlpt-progress')return decodeUnifiedProgress(input);
+ if(input.schema!==1)throw Error('不兼容的备份版本或算法');
  if(input.format==='jlpt-study'){
   check(size<=BACKUP_MAX_BYTES);
   return {cards:parseBackup(input),lessons:[],courses:[],settings:{}};
@@ -84,7 +92,14 @@ export async function decodeProgress(text:string):Promise<Incoming>{
   check(size<=1024*1024&&validLevel(input.level)&&hash(input.key));
   return {lessons:lessons(input.lessons,{level:input.level,key:input.key}),cards:[],courses:[],settings:{}};
  }
- if(input.format!=='jlpt-progress')throw Error('不兼容的备份版本或算法');
+ throw Error('不兼容的备份版本或算法');
+}
+
+// Both callers have checked the byte limit of the enclosing file. An
+// authenticated transfer already has a parsed object, so validate it directly.
+export async function decodeUnifiedProgress(input:unknown):Promise<Incoming>{
+ check(object(input));
+ if(input.format!=='jlpt-progress'||(input.schema!==1&&input.schema!==2))throw Error('不兼容的备份版本或算法');
  const data=input.data;
  check(object(data)&&hash(input.sha256)&&input.sha256===await checksum(data));
  check(input.schema===2||!Object.hasOwn(data,'notebook'));
@@ -105,7 +120,7 @@ export async function readProgressFile(file:Pick<File,'size'|'text'>){
  return decodeProgress(await file.text());
 }
 
-export async function encodeProgress(local:LocalData,active:Course[],includeNotebook=false){
+export async function checkedExport(local:LocalData,active:Course[],includeNotebook=false){
  const available=new Map([...await verifiedCourses(local.courses),...active].map(c=>[c.key,c]));
  const rows=[...local.lessons,...local.held];
  const keys=new Set(rows.map(r=>r.key));
@@ -114,7 +129,11 @@ export async function encodeProgress(local:LocalData,active:Course[],includeNote
  const data={review:backup(local.cards),lessons:rows,courses,settings:local.settings,
   ...(book?{notebook:{lists:book.lists,words:book.words.map(portable)}}:{})};
  const text=JSON.stringify({format:'jlpt-progress',schema:includeNotebook?2:1,data,sha256:await checksum(data)});
- // Never offer a file which cannot be read back.
- await decodeProgress(text);
- return text;
+ // Read the exact serialized file back once. Transfer and recheck need
+ // these validated records, while the JSON download needs the original text.
+ return {text,records:await decodeProgress(text)};
+}
+
+export async function encodeProgress(local:LocalData,active:Course[],includeNotebook=false){
+ return (await checkedExport(local,active,includeNotebook)).text;
 }

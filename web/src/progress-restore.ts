@@ -145,6 +145,19 @@ export function selected(plan:Plan,replacements:ReadonlySet<number>){
  return plan.items.filter((row,i)=>row.status!=='same'&&(row.status!=='conflict'||replacements.has(i)));
 }
 
+// Make a single pass over a finished plan. Filtered pages keep the original
+// positions so that a choice applies to the same item after changing filters.
+export function indexPreview(items:readonly Item[]){
+ const positions:Record<Item['status'],number[]>={new:[],migrate:[],same:[],conflict:[],hold:[]};
+ const counts:Record<Item['kind'],number>={lesson:0,held:0,card:0,setting:0,list:0,word:0};
+ items.forEach(({kind,status},i)=>{
+  counts[kind]++;
+  positions[status].push(i);
+ });
+ const defaultCount=items.length-positions.same.length-positions.conflict.length;
+ return {positions,counts,defaultCount};
+}
+
 export async function applyProgress(plan:Plan,replacements:ReadonlySet<number>){
  const changes=selected(plan,replacements);
  const next:Settings={};

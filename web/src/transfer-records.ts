@@ -2,7 +2,7 @@ import {courseProof,validLevel} from './learning-path.ts';
 import type {Course} from './learning-path.ts';
 import {emptyBook,portable,wordKey} from './notebook.ts';
 import {backup} from './review.ts';
-import {checksum,decodeProgress,encodeProgress} from './progress-format.ts';
+import {checkedExport,checksum,decodeUnifiedProgress} from './progress-format.ts';
 import type {LocalData,Incoming,SavedLesson} from './progress-format.ts';
 import {previewProgress} from './progress-restore.ts';
 import {maxTransferBytes,sealTransfer,unsealTransfer} from './transfer-file.ts';
@@ -37,7 +37,7 @@ async function collect(local:LocalData,active:Course[],scope:Selection):Promise<
   lessons:local.lessons.filter(take),held:local.held.filter(take),courses:local.courses,
   ...(notebook?{notebook:{lists:notebook.lists,words:notebook.words.map(w=>scope.notes?w:{...w,note:'',senses:[]})}}:{})
  };
- return decodeProgress(await encodeProgress(selected,active,scope.notebook));
+ return (await checkedExport(selected,active,scope.notebook)).records;
 }
 
 // Use a deterministic allowlisted projection on both ends. Re-encoding a
@@ -77,7 +77,7 @@ export async function openTransfer(file:Blob,password:string):Promise<Transfer>{
   const raw=JSON.parse(text);
   const selection=selectionOf(raw.selection);
   check(raw.progress?.format==='jlpt-progress'&&raw.progress.schema===(selection.notebook?2:1));
-  const records=await decodeProgress(JSON.stringify(raw.progress));
+  const records=await decodeUnifiedProgress(raw.progress);
   const transfer={selection,records};
   check(text===await serialize(transfer));
   return transfer;
