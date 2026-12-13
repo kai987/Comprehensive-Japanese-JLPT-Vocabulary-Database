@@ -1,0 +1,9 @@
+{
+  "id": 16647871658,
+  "name": "ci-cold-result-49046802048-1",
+  "digest": "sha256:c23e89c244ba0a0f6140518842851b2a8614188da8e4ecb0527148c8445cf778",
+  "size_in_bytes": 615292,
+  "run": 49046802048,
+  "head": "56b006c89f5a95ed8141e13a0f8c33f116dc4aa8",
+  "runUrl": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/49046802048"
+}

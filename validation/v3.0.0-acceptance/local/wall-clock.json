@@ -1,0 +1,11 @@
+{
+  "script": "./assets/index-CPRAl-GC.js",
+  "realElapsedMs": 602893,
+  "frozenAtDeadline": true,
+  "networkDisconnectedDuringSuspension": true,
+  "timerCappedSeconds": 600,
+  "correct": 1,
+  "unanswered": 9,
+  "records": 1,
+  "clockOverrides": false
+}

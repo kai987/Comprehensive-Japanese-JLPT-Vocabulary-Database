@@ -1,0 +1,38 @@
+{
+  "entry": "./assets/index-CPRAl-GC.js",
+  "cases": [
+    {
+      "engine": "chromium",
+      "version": "156.0.8078.4",
+      "emulatedWidth": 390,
+      "scope": "N1",
+      "firstEntry": 1597125,
+      "matchedMeaning": true,
+      "matchedReading": true,
+      "falsePositives": 0,
+      "errors": 0
+    },
+    {
+      "engine": "firefox",
+      "version": "157.0",
+      "emulatedWidth": 390,
+      "scope": "N1",
+      "firstEntry": 1597125,
+      "matchedMeaning": true,
+      "matchedReading": true,
+      "falsePositives": 0,
+      "errors": 0
+    },
+    {
+      "engine": "webkit",
+      "version": "27.2",
+      "emulatedWidth": 390,
+      "scope": "N1",
+      "firstEntry": 1597125,
+      "matchedMeaning": true,
+      "matchedReading": true,
+      "falsePositives": 0,
+      "errors": 0
+    }
+  ]
+}

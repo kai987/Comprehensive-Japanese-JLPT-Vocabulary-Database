@@ -1,0 +1,25 @@
+{
+  "entry": "./assets/index-CPRAl-GC.js",
+  "browser": "153.0.8010.12",
+  "checks": [
+    "Canceled manual verification",
+    "Concurrent writer rejected",
+    "Canceled during installation",
+    "Canceled during transfer",
+    "Canceled during readback",
+    "Canceled during worker",
+    "Separate partial removal",
+    "disconnect",
+    "short",
+    "write",
+    "quota",
+    "lost",
+    "commit",
+    "Reopened after failed commit, all verified blocks reused",
+    "Missing, truncated and same-size altered blocks repaired independently",
+    "Offline selection after active removal, exam edits preserved"
+  ],
+  "staged": 4,
+  "reused": 41,
+  "downloaded": 3
+}

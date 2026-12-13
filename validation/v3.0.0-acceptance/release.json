@@ -1,0 +1,31 @@
+{
+  "release": "3.0.0",
+  "base": "d78a9713ddb5281bbc0492ff504c7434eab43eb2",
+  "development": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/tree/feat/v3.0.0-private-manual-transfer",
+  "head": "56b006c89f5a95ed8141e13a0f8c33f116dc4aa8",
+  "testedTree": "2e88634f9a2acbb6e6659cd51963a09197a4c4b7",
+  "pr": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/pull/106",
+  "prTestMerge": "9dfcde1adc7de82445c3d43bdea3fe25c30c9e64",
+  "merge": "f94e9fd3b9facdc99782e591868478174eb1810c",
+  "archiveBranch": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/tree/archive/v3.0.0-acceptance",
+  "archiveParent": "f94e9fd3b9facdc99782e591868478174eb1810c",
+  "runs": {
+    "Production dictionary build equivalence": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/49046802048",
+    "Vocabulary web CI": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/49049022086",
+    "SDK performance and historical equivalence": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/49046799344",
+    "Catalog memory and browser performance": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/49046799304",
+    "Public vocabulary Pages": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/49049022090"
+  },
+  "deployment": {
+    "id": 8504909521,
+    "sha": "f94e9fd3b9facdc99782e591868478174eb1810c",
+    "url": "https://api.github.com/repos/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/deployments/8504909521",
+    "status": "success",
+    "environment": "github-pages",
+    "site": "https://kai987.github.io/Comprehensive-Japanese-JLPT-Vocabulary-Database/",
+    "log": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/49049022090/job/150873617913",
+    "updated": "2026-12-13T01:05:38Z"
+  },
+  "site": "https://kai987.github.io/Comprehensive-Japanese-JLPT-Vocabulary-Database/",
+  "syntheticOnly": true
+}

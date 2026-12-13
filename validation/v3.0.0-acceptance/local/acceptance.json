@@ -1,0 +1,66 @@
+{
+  "release": "3.0.0",
+  "base": "d78a9713ddb5281bbc0492ff504c7434eab43eb2",
+  "tree": "2e88634f9a2acbb6e6659cd51963a09197a4c4b7",
+  "shell": "./assets/index-CPRAl-GC.js",
+  "assets": {
+    "index.html": "3c5630b8bafd9b68886f6f21e786fdbf8308d081362dac27d095f3c8c68257a3",
+    "favicon.ico": "83d35fc7b65c1c6d4dedf63272640d7a2f210c95794e61736a818629f91be050",
+    "favicon.svg": "0930c8d835e1861ca09cca0cc6c0d3b4c8f92b14456ffd2a6d6dd3a758558abb",
+    "opencc-notices.txt": "f6b5a1eb1b7fd4c4458dc4a7d6817f8e7e3acb9bedf0e0f07979434952ad085b",
+    "assets/EncryptedTransfer-BoLye5fZ.js": "0cbbc2e439bf40da94568c53b26f712e3c9e43d8cda7d530db7e07a6e3e8225d",
+    "assets/EncryptedTransfer-DsydTfW1.css": "147c263696f540706c31fcea8a21a97eb79acb4c290d2eb962389b450daeb260",
+    "assets/Examination-CVViFMvt.js": "24b09eb5f43b4a59cbc3db10373e95b134c23d8b8c523ed2c3c720621c713276",
+    "assets/Examination-CwFGsxqy.css": "d93595c6df269222452b80faf5a8a9d787ce0fe7072f12c454068b6ac5f04a47",
+    "assets/Learn-Bi7LcUgW.css": "5a7360a658e58b8eb7b7ebb8925d70579076193d2b78b490ba7e203271c915bc",
+    "assets/Learn-CLQf29ZL.js": "3b4a1152022c78f17625eece0f4f9010503eecc19cc1a5f2e5873e7d16545aa2",
+    "assets/Notebook-BW4Ekyik.js": "58dbed056b9ca8554824efc1961b4a088cb0f4e167de20e0d82184213dce8726",
+    "assets/Notebook-DenS_YGF.css": "116f54dd9c23cb10cb6838a5f32e6e9ed720944a2c70d67bd333f18a285d5576",
+    "assets/ProgressBackup-BqgWay6u.js": "65c3d251a9b42e5c1f1072ec8f40793965449f37c7d3b7034e3d9b0587ca1d9a",
+    "assets/ProgressBackup-CoMPhQbt.css": "6b085c2b3833f937cd41ea1d8b276fa7f50e4a4a6978c7d5cfcb1ee1d646907a",
+    "assets/ReviewCardList-BYNkY70t.js": "b376c1fdd3da840aa19b6b6bf3cb8efbb43c3989e5afc3b9655bb99a345a99e7",
+    "assets/Study-CWf91Tnk.js": "4eea14441f7e265c0caedde2a73e075246d6e748ea84b94c58b5744374a558d6",
+    "assets/catalog.worker-BKwBjJdw.js": "d62c887001880eb6899c5a5420d1aaf1658ffeb39fff59cbaadf5ff6e6a4e4af",
+    "assets/cn2t-or2N4dp6.js": "f21bd85c594c519f93351cc2796ce09519cfa826a6fb0e0ab9db8b92e21c2fd8",
+    "assets/index-CPRAl-GC.js": "330e0f7048adab212f01681a28fede22dee562a0b98dbe4fecc396a41af859f7",
+    "assets/index-k6lroS8C.css": "28c5a530bd286b724c47895950f25bf4251e904f2e5bfdf7f90610e05da46ddb",
+    "assets/notebook-store-RUD3qAHm.js": "3882f301e1bdce4cbcf1595e74e75e3283c5bca8f082e177c33fcd9c808ef1fe",
+    "assets/progress-courses-D7rY_8NV.js": "4ea5bc4e2754b5886134a5068ed274a2802f96aae49654821dfdf02fd9e714e5",
+    "assets/review-BNR5YWuo.js": "1b64e600ba319a75759600a2b5e29c390ea874ccf6976a7563dee3897019ac1d",
+    "assets/study-BvCFWRiJ.js": "133523c7a9a5e25801ad35570efd40300682a0237d1160c692753cb6ff550b71",
+    "assets/study-CmFwJh9G.css": "a928372d0c9857596c67090f58e6413de28891ca540a5669bc197e74f5269b95",
+    "assets/t2cn-BMbku1E4.js": "00344bd284fa5a2267c5d840849c9a61847d5a90f9b5652d93f380a6a28a3a44",
+    "assets/t2cn-CgUxUGm1.js": "5b1501d2f7826a570dbb9f4ed503fbdd917952705d0e56bfa393abdb6f5df213",
+    "offline.js": "8f85015b7672915cba7cc79d8c68311b4b2646735c3c52435f67cc13256ea709"
+  },
+  "node": {
+    "passed": 252,
+    "failed": 0,
+    "skipped": 0,
+    "version": "v24.18.0"
+  },
+  "python": {
+    "passed": 570,
+    "failed": 0,
+    "skipped": 0,
+    "version": "3.13.16"
+  },
+  "checks": [
+    "tsc --noEmit --noUnusedLocals --noUnusedParameters",
+    "npm test",
+    "npm run build twice, shell hashes matched",
+    "python -m unittest discover -s tests -v",
+    "ruff check --select F821,F822,F823 scripts ci tests",
+    "git diff --cached --check"
+  ],
+  "fixtureType": "Synthetic disposable Playwright profiles with no user records. No physical devices, audible speech, or microphone access.",
+  "baselineSHA256": {
+    "adaptive-evidence": "4cdfc2a38c6a3020e5c36fb8ea5cfe7e50bd10859db7fc94d5e83381feb9013a",
+    "progress-courses": "471da9d595d51b075004d8c9b96d8aa476a273d19c7f0229def792ba1a8fcde4",
+    "reading-variants": "39c2982eeec0836f3e753bd01c232b34cf1e8d34d07508380634f590e86b8912",
+    "exam-bank": "0a67ef384ccb36a1f22d0930c156dd6c2c0c584644966390b76af45856902187",
+    "dictation": "b1df5d7aca1fa7cb7b4f5f1fba7bb12f1fb5535e4085ddfc07157b0019de5996"
+  },
+  "recovery": "Authenticated file validation, unchanged legacy import and restore paths, stale-preview check and atomic commit. Local study database and exam journal formats stay unchanged.",
+  "oldAcceptance": "95b071eb4300c83e9b25ec0d9fb7627b2065ffaf"
+}

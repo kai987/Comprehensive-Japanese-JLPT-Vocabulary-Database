@@ -1,0 +1,74 @@
+[
+  {
+    "link": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/49046802048/job/150872959382",
+    "name": "full-source",
+    "state": "SUCCESS",
+    "workflow": "Production dictionary build equivalence"
+  },
+  {
+    "link": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/49046802048/job/150869674418",
+    "name": "json-cache (json-warm)",
+    "state": "SUCCESS",
+    "workflow": "Production dictionary build equivalence"
+  },
+  {
+    "link": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/49046802048/job/150869674392",
+    "name": "json-cache (json-recovery)",
+    "state": "SUCCESS",
+    "workflow": "Production dictionary build equivalence"
+  },
+  {
+    "link": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/49046802048/job/150869674398",
+    "name": "db-cache",
+    "state": "SUCCESS",
+    "workflow": "Production dictionary build equivalence"
+  },
+  {
+    "link": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/49046802048/job/150868128544",
+    "name": "quality",
+    "state": "SUCCESS",
+    "workflow": "Production dictionary build equivalence"
+  },
+  {
+    "link": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/49046802048/job/150868128637",
+    "name": "browser",
+    "state": "SUCCESS",
+    "workflow": "Production dictionary build equivalence"
+  },
+  {
+    "link": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/49046802048/job/150866121552",
+    "name": "cold",
+    "state": "SUCCESS",
+    "workflow": "Production dictionary build equivalence"
+  },
+  {
+    "link": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/49046802048/job/150866121551",
+    "name": "seed",
+    "state": "SUCCESS",
+    "workflow": "Production dictionary build equivalence"
+  },
+  {
+    "link": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/49046802048/job/150866071803",
+    "name": "route",
+    "state": "SUCCESS",
+    "workflow": "Production dictionary build equivalence"
+  },
+  {
+    "link": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/49046799304/job/150866063400",
+    "name": "compare",
+    "state": "SUCCESS",
+    "workflow": "Catalog memory and browser performance"
+  },
+  {
+    "link": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/49046799344/job/150866063057",
+    "name": "compare",
+    "state": "SUCCESS",
+    "workflow": "SDK performance and historical equivalence"
+  },
+  {
+    "link": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/49046799336/job/150866063869",
+    "name": "web",
+    "state": "SUCCESS",
+    "workflow": "Vocabulary web CI"
+  }
+]

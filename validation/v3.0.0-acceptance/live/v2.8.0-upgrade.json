@@ -1,0 +1,63 @@
+{
+  "before": {
+    "version": "2.8.0",
+    "entry": "./assets/index-D5LXWeMP.js",
+    "review": "38ed67d4417c9224fcfa9c8ad5cf17b02147d85d26fdf284f68d7abe5686993b",
+    "lessons": "997c65efbb322a651a7431eaecdd24232e6d6890674a297f905d77666cbd2e0b",
+    "download": "92f86e3e026faea8dca4a62b7e44181f15b9720fd90282525fc1b1b422cc22d7"
+  },
+  "after": {
+    "version": "3.0.0",
+    "entry": "./assets/index-CPRAl-GC.js",
+    "review": "38ed67d4417c9224fcfa9c8ad5cf17b02147d85d26fdf284f68d7abe5686993b",
+    "lessons": "997c65efbb322a651a7431eaecdd24232e6d6890674a297f905d77666cbd2e0b",
+    "download": "92f86e3e026faea8dca4a62b7e44181f15b9720fd90282525fc1b1b422cc22d7",
+    "examAfterUpgrade": true,
+    "examBackupEqual": true,
+    "offlineSupplement": true,
+    "offlineContext": true,
+    "offlineBefore": true,
+    "offlineAfter": true,
+    "identicalProgress": true
+  },
+  "samePreference": true,
+  "sameNotebook": true,
+  "beforeNotebookSHA256": "2295ab91d43335f5a42cdb6a95f0942dbc1a398986800ac2f1f44eb4292d8986",
+  "afterNotebookSHA256": "2295ab91d43335f5a42cdb6a95f0942dbc1a398986800ac2f1f44eb4292d8986",
+  "noteSenses": 4,
+  "recovery": {
+    "examHistoryAcrossPacks": true,
+    "foreignExplanationsHidden": true,
+    "offlineN4Exam": true,
+    "interruptedAfterFiles": 1,
+    "prior": "92f86e3e026faea8dca4a62b7e44181f15b9720fd90282525fc1b1b422cc22d7",
+    "partialKeptPreviousActive": true,
+    "priorReopenedOffline": true,
+    "resumeCompleted": true,
+    "current": "6b5d5655b7d9f6f0145cb7aaf6133ece75b6277fc3f5deaad8a8b45ebb1834eb",
+    "backupIdentical": true,
+    "offlineN4Dictation": true,
+    "filesReused": 2
+  },
+  "partial": {
+    "previousHash": "92f86e3e026faea8dca4a62b7e44181f15b9720fd90282525fc1b1b422cc22d7",
+    "fullRecheck": true,
+    "reused": 3,
+    "originalRetained": true,
+    "selectiveRemoval": true,
+    "identicalProgress": true,
+    "examFlagAndAnswer": true,
+    "historyCount": 1,
+    "previousFiles": 3
+  },
+  "full": {
+    "previousHash": "b002bde993d13bb61f13bbe0df13569e60d91ef9a93603a729804937a21fd3dd",
+    "fullRecheck": true,
+    "reused": 0,
+    "originalRetained": true,
+    "selectiveRemoval": true,
+    "identicalProgress": true,
+    "examFlagAndAnswer": true,
+    "historyCount": 1
+  }
+}
