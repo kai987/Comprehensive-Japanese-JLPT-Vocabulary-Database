@@ -1,0 +1,40 @@
+import {writeFileSync} from 'node:fs';
+import assert from 'node:assert/strict';
+const {W,PLAYWRIGHT_MODULE}=process.env,{chromium}=await import(PLAYWRIGHT_MODULE);
+const root='http://127.0.0.1:18807/';
+const b=await chromium.launch(),ctx=await b.newContext(),p=await ctx.newPage();
+const at=s=>p.locator(s),btn=name=>p.getByRole('button',{name,exact:true});
+const fault=key=>writeFileSync(W+'/fault-mode',key);
+const marker=()=>p.evaluate(async()=> (await caches.match(new URL('./offline-version',location.href))).json());
+const checks=[],errors=[];p.on('pageerror',e=>errors.push(e.name));
+p.setDefaultTimeout(14000);
+try{
+ await p.goto(root);await at('.ui-switch select').selectOption('en');
+ await at('.offline-panel summary').click();await at('.offline-choice select').selectOption('N5');
+ await btn('Download dictionary').click();await at('[data-pack=N5]').waitFor();
+ const prior=await marker(),entry=await at('script[type=module]').getAttribute('src');
+ const script=await p.evaluate(()=>navigator.serviceWorker.controller.scriptURL);
+ for(const condition of ['unavailable','timeout','split']){
+  fault(condition);
+  const start=performance.now();
+  await p.goto(root,{waitUntil:'domcontentloaded'});await at('.hit').first().waitFor();
+  const ms=Math.round(performance.now()-start);
+  assert.equal(await p.evaluate(()=>navigator.onLine),true);
+  assert.equal(await at('.level-grid button').innerText(),'N5');
+  checks.push({condition,ms,within3000:ms<=3000,navigatorOnline:true});
+  assert.deepEqual(await marker(),prior);
+  fault('ok');await p.reload();await at('.hit').first().waitFor();assert.equal(await at('.level-grid button').count(),6);
+ }
+ fault('asset');
+ await at('.offline-panel summary').click();await at('.offline-choice select').selectOption('N4');
+ await btn('Download dictionary').click();await at('.offline-body [role=status]').filter({hasText:'App update incomplete'}).waitFor();
+ assert.deepEqual(await marker(),prior);assert.equal(await p.evaluate(()=>navigator.serviceWorker.controller.scriptURL),script);
+ await ctx.setOffline(true);await p.reload();await at('.hit').first().waitFor();assert.equal(await at('.level-grid button').innerText(),'N5');
+ fault('ok');await ctx.setOffline(false);await p.reload();await at('.hit').first().waitFor();
+ await at('.offline-panel summary').click();await at('.offline-choice select').selectOption('N4');
+ await btn('Download dictionary').click();await at('[data-pack=N4]').waitFor();
+ assert.equal((await marker()).packs.length,2);assert.deepEqual(errors,[]);
+ const report={entry,checks,reconnected:true,priorShellAfterMismatchedCss:true,retryPassed:true,errors};
+ writeFileSync(W+'/results/connectivity.json',JSON.stringify(report,null,2)+'\n');console.log(report);
+}catch(e){console.log((await at('body').innerText()).slice(0,420));throw e}
+finally{fault('ok');await b.close()}

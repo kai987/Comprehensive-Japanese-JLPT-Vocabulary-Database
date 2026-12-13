@@ -1,0 +1,64 @@
+{
+  "release": "2.8.0",
+  "base": "4637808762b77017f637f490032040340be866b1",
+  "tree": "f20ef25a0b30bff088bd1ce663719ee32853c82e",
+  "shell": "./assets/index-D5LXWeMP.js",
+  "assets": {
+    "index.html": "219dc2bd63d61430030e76ecccc5ed82745837bc2153b642408af2ca36990e7c",
+    "favicon.ico": "83d35fc7b65c1c6d4dedf63272640d7a2f210c95794e61736a818629f91be050",
+    "favicon.svg": "0930c8d835e1861ca09cca0cc6c0d3b4c8f92b14456ffd2a6d6dd3a758558abb",
+    "opencc-notices.txt": "f6b5a1eb1b7fd4c4458dc4a7d6817f8e7e3acb9bedf0e0f07979434952ad085b",
+    "assets/Examination-CwFGsxqy.css": "d93595c6df269222452b80faf5a8a9d787ce0fe7072f12c454068b6ac5f04a47",
+    "assets/Examination-D6rlCZKf.js": "89b1948b6da220458d2eb116f9b444f1b3e1b03028d1f18f6fd9384e41aba91e",
+    "assets/Learn-B9vwpXlp.js": "2734d635edff6c83e90cd2538485a394b954b332c4ab5aba78f65cb377c07917",
+    "assets/Learn-Bi7LcUgW.css": "5a7360a658e58b8eb7b7ebb8925d70579076193d2b78b490ba7e203271c915bc",
+    "assets/Notebook-BwYWdVpa.js": "601479131768c5bc674a7c8064af1998248a1a48af7ee5705aa97be752699a24",
+    "assets/Notebook-DenS_YGF.css": "116f54dd9c23cb10cb6838a5f32e6e9ed720944a2c70d67bd333f18a285d5576",
+    "assets/ProgressBackup-CoMPhQbt.css": "6b085c2b3833f937cd41ea1d8b276fa7f50e4a4a6978c7d5cfcb1ee1d646907a",
+    "assets/ProgressBackup-CsxABHMC.js": "818724ecea5c6557dcc9245357008031ec4c5938bf712baedf8889f31d53c3f0",
+    "assets/ReviewCardList-Cg5NqSVr.js": "d5946d2a06b09d1782323191ec02ce3efb491166e6c9b79b503712204e9bc957",
+    "assets/Study-D3o2xsch.js": "68452bc99968eea6e1254c99bc592230af45940397caab0da59af4651bcebf01",
+    "assets/catalog.worker-BKwBjJdw.js": "d62c887001880eb6899c5a5420d1aaf1658ffeb39fff59cbaadf5ff6e6a4e4af",
+    "assets/cn2t-or2N4dp6.js": "f21bd85c594c519f93351cc2796ce09519cfa826a6fb0e0ab9db8b92e21c2fd8",
+    "assets/index-D5LXWeMP.js": "7210b8173ca42905007b8e13e353596b6f96ae5d4e7ba37d3393fd1650859000",
+    "assets/index-k6lroS8C.css": "28c5a530bd286b724c47895950f25bf4251e904f2e5bfdf7f90610e05da46ddb",
+    "assets/notebook-store-DVSLAmYM.js": "cee118ae719e07a5950d7d059e329657e4a276fe816489e9779f6a4774f9de1e",
+    "assets/progress-courses-DZMk4AvC.js": "eaa620102dc417a330cb53e2e2309ac8135f475327d6442b20e8ea4f3ff21c3b",
+    "assets/review-B1lwmEvz.js": "f5770f2f530911b394da53dd1953a882b1a6e48402364d40fb8b22efac462f52",
+    "assets/study-CZyrfn03.js": "979fbe5153f460de2ed3f7345f05c04cccb027aff1c2b510e894f85242437209",
+    "assets/study-CmFwJh9G.css": "a928372d0c9857596c67090f58e6413de28891ca540a5669bc197e74f5269b95",
+    "assets/t2cn-BMbku1E4.js": "00344bd284fa5a2267c5d840849c9a61847d5a90f9b5652d93f380a6a28a3a44",
+    "assets/t2cn-CgUxUGm1.js": "5b1501d2f7826a570dbb9f4ed503fbdd917952705d0e56bfa393abdb6f5df213",
+    "offline.js": "7c694d8f259ba5952b237f6f622c4084954dc4476990d7e9887cca4c4cf9e776"
+  },
+  "node": {
+    "passed": 245,
+    "failed": 0,
+    "skipped": 0,
+    "version": "v24.18.0"
+  },
+  "python": {
+    "passed": 570,
+    "failed": 0,
+    "skipped": 0,
+    "version": "3.13.16"
+  },
+  "checks": [
+    "tsc --noEmit --noUnusedLocals --noUnusedParameters",
+    "npm test",
+    "npm run build twice, shell hashes matched",
+    "python -m unittest discover -s tests -v",
+    "ruff check --select F821,F822,F823 scripts ci tests",
+    "git diff --cached --check"
+  ],
+  "fixtureType": "Synthetic disposable Playwright profiles with no user records. No physical devices, audible speech, or microphone access.",
+  "baselineSHA256": {
+    "adaptive-evidence": "4cdfc2a38c6a3020e5c36fb8ea5cfe7e50bd10859db7fc94d5e83381feb9013a",
+    "progress-courses": "471da9d595d51b075004d8c9b96d8aa476a273d19c7f0229def792ba1a8fcde4",
+    "reading-variants": "39c2982eeec0836f3e753bd01c232b34cf1e8d34d07508380634f590e86b8912",
+    "exam-bank": "0a67ef384ccb36a1f22d0930c156dd6c2c0c584644966390b76af45856902187",
+    "dictation": "b1df5d7aca1fa7cb7b4f5f1fba7bb12f1fb5535e4085ddfc07157b0019de5996"
+  },
+  "recovery": "Check the selected pack against the saved manifest before treating a retained header as available offline. Bookmarks and unencrypted exports remain accessible without a usable pack.",
+  "oldAcceptance": "dca319e8ed6ca3bd7b3e3d3a15e141f145d09f87"
+}

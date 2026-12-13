@@ -1,0 +1,55 @@
+{
+  "bank": "web/src/exam-bank.json",
+  "sha256": "0a67ef384ccb36a1f22d0930c156dd6c2c0c584644966390b76af45856902187",
+  "exercises": "exam-catalog.json",
+  "source": {
+    "name": "JMdict",
+    "credit": "JMdict © EDRDG — https://www.edrdg.org/ ; CC BY-SA 4.0",
+    "url": "https://www.edrdg.org/jmdict/j_jmdict.html",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "levelCredit": "Community estimates: Jonathan Waller / tanos.co.uk lineage, yomitan-jlpt-vocab via Tomoshi; CC BY-SA 4.0; not official JLPT lists",
+    "manifestSha256": "139c9502967c32b093268cf8c931885e3d6de6c16b9a154623d407f919c66db1",
+    "snapshot": "18bcfffb78a3d3d00b2d54280aa9569bceb712dd251e4cf1b0214f03c392df66",
+    "inventory": "b002bde993d13bb61f13bbe0df13569e60d91ef9a93603a729804937a21fd3dd"
+  },
+  "derivation": "Original project prompts and distractors built around spellings, readings and glosses in the authorized public catalog. The reading bank is distributed under CC BY-SA 4.0.",
+  "scope": "Automated evidence from the pinned catalog only. Each target has one eligible reading including other entries and one permitted glossed sense.",
+  "decision": {
+    "published": 100,
+    "levels": {
+      "N5": {
+        "reading": 20,
+        "context": 0
+      },
+      "N4": {
+        "reading": 20,
+        "context": 0
+      },
+      "N3": {
+        "reading": 20,
+        "context": 0
+      },
+      "N2": {
+        "reading": 20,
+        "context": 0
+      },
+      "N1": {
+        "reading": 20,
+        "context": 0
+      }
+    },
+    "officialQuestions": 0,
+    "privateExamRecords": 0,
+    "humanApprovals": 0,
+    "context": {
+      "published": 0,
+      "basis": "No documented human review covering context distractors. The format admits reading choices only."
+    }
+  },
+  "sourceHashDefinition": "SHA-256 of JSON.stringify over ordered id, forms, readings, pairs and senses. Full source shard and option hashes retained per item.",
+  "scoring": "Raw practice counts. Ten minutes is the project limit. No official score, official timing or pass prediction.",
+  "reviewStatus": "catalog-checked",
+  "auditCommand": "node benchmarks/exam-catalog.mjs PUBLIC_CATALOG OUTPUT_JSON",
+  "publicFormatCheck": "tests/test_public_reading_items.py",
+  "policy": "No private input, records or copyrighted exam material transferred into this release."
+}

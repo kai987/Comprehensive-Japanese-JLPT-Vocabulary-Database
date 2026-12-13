@@ -1,0 +1,186 @@
+{
+  "a": {
+    "entry": "./assets/index-D5LXWeMP.js",
+    "browser": "27.2",
+    "checks": [
+      "Five independent packs",
+      "Offline verification and selective removal",
+      "Offline exam answer and flag after reload",
+      "Offline transcript route with synthesis unavailable and no scored response"
+    ],
+    "switches": [
+      "N5",
+      "N4",
+      "N3",
+      "N2",
+      "N1",
+      "N5"
+    ],
+    "startup": [
+      {
+        "from": "N1",
+        "ms": 116,
+        "within3000": true
+      },
+      {
+        "from": "N5",
+        "ms": 59,
+        "within3000": true
+      },
+      {
+        "from": "N4",
+        "ms": 64,
+        "within3000": true
+      },
+      {
+        "from": "N3",
+        "ms": 64,
+        "within3000": true
+      },
+      {
+        "from": "N2",
+        "ms": 65,
+        "within3000": true
+      }
+    ],
+    "errors": []
+  },
+  "b": {
+    "entry": "./assets/index-D5LXWeMP.js",
+    "browser": "27.2",
+    "checks": [
+      "Five independent packs",
+      "Offline verification and selective removal",
+      "Offline exam answer and flag after reload",
+      "Offline transcript route with synthesis unavailable and no scored response"
+    ],
+    "switches": [
+      "N5",
+      "N4",
+      "N3",
+      "N2",
+      "N1",
+      "N5"
+    ],
+    "startup": [
+      {
+        "from": "N1",
+        "ms": 118,
+        "within3000": true
+      },
+      {
+        "from": "N5",
+        "ms": 59,
+        "within3000": true
+      },
+      {
+        "from": "N4",
+        "ms": 122,
+        "within3000": true
+      },
+      {
+        "from": "N3",
+        "ms": 113,
+        "within3000": true
+      },
+      {
+        "from": "N2",
+        "ms": 118,
+        "within3000": true
+      }
+    ],
+    "errors": []
+  },
+  "c": {
+    "entry": "./assets/index-D5LXWeMP.js",
+    "browser": "27.2",
+    "checks": [
+      "Five independent packs",
+      "Offline verification and selective removal",
+      "Offline exam answer and flag after reload",
+      "Offline transcript route with synthesis unavailable and no scored response"
+    ],
+    "switches": [
+      "N5",
+      "N4",
+      "N3",
+      "N2",
+      "N1",
+      "N5"
+    ],
+    "startup": [
+      {
+        "from": "N1",
+        "ms": 126,
+        "within3000": true
+      },
+      {
+        "from": "N5",
+        "ms": 62,
+        "within3000": true
+      },
+      {
+        "from": "N4",
+        "ms": 120,
+        "within3000": true
+      },
+      {
+        "from": "N3",
+        "ms": 58,
+        "within3000": true
+      },
+      {
+        "from": "N2",
+        "ms": 116,
+        "within3000": true
+      }
+    ],
+    "errors": []
+  },
+  "persistent": {
+    "entry": "./assets/index-D5LXWeMP.js",
+    "browser": "27.2",
+    "checks": [
+      "Five independent packs",
+      "Offline verification and selective removal",
+      "Offline exam answer and flag after reload",
+      "Offline transcript route with synthesis unavailable and no scored response"
+    ],
+    "switches": [
+      "N5",
+      "N4",
+      "N3",
+      "N2",
+      "N1",
+      "N5"
+    ],
+    "startup": [
+      {
+        "from": "N1",
+        "ms": 129,
+        "within3000": true
+      },
+      {
+        "from": "N5",
+        "ms": 122,
+        "within3000": true
+      },
+      {
+        "from": "N4",
+        "ms": 113,
+        "within3000": true
+      },
+      {
+        "from": "N3",
+        "ms": 121,
+        "within3000": true
+      },
+      {
+        "from": "N2",
+        "ms": 115,
+        "within3000": true
+      }
+    ],
+    "errors": []
+  }
+}

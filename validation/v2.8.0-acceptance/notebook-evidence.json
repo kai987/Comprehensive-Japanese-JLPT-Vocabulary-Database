@@ -1,0 +1,153 @@
+{
+  "baseline": "4637808762b77017f637f490032040340be866b1",
+  "merge": "d78a9713ddb5281bbc0492ff504c7434eab43eb2",
+  "sourceSHA256": {
+    "web/src/progress-db.ts": {
+      "before": "a098682eddcfec9ab87132ce982d721a4ec75872dd00d6b8690c1349428a5cda",
+      "after": "a098682eddcfec9ab87132ce982d721a4ec75872dd00d6b8690c1349428a5cda"
+    },
+    "web/src/review.ts": {
+      "before": "7202127658122fd0e15bbc07e8f6c538366f1494263eea023fd6d98c01e8f4ae",
+      "after": "7202127658122fd0e15bbc07e8f6c538366f1494263eea023fd6d98c01e8f4ae"
+    },
+    "web/src/progress-settings.ts": {
+      "before": "cf219b467dbbf4b7f1ee2d1c2e0cd98c7119b5cd0e41498e406bebf06254f454",
+      "after": "cf219b467dbbf4b7f1ee2d1c2e0cd98c7119b5cd0e41498e406bebf06254f454"
+    },
+    "web/src/entry-signature.ts": {
+      "before": "256e71686bb4d84dc78b1f4f95c02b544b9ac4c7039928c34ccdbf3ebc3e2e38",
+      "after": "256e71686bb4d84dc78b1f4f95c02b544b9ac4c7039928c34ccdbf3ebc3e2e38"
+    },
+    "web/src/learning-path.ts": {
+      "before": "ffbf59e19b0c4799e6c7294ef9a03c8b1d5888943023be1979dbdb708d853e18",
+      "after": "ffbf59e19b0c4799e6c7294ef9a03c8b1d5888943023be1979dbdb708d853e18"
+    },
+    "web/src/exam-store.ts": {
+      "before": "d0fe695a582417878f4e3e2656397530e2b0161ecae5cdc7fd768bd919995fce",
+      "after": "d0fe695a582417878f4e3e2656397530e2b0161ecae5cdc7fd768bd919995fce"
+    },
+    "web/src/progress-format.ts": {
+      "before": "dae9582fabb7616abacdb1ede96fbfc7f778190ce68ed416fce00517b10f3e78",
+      "after": "fc1f68515a5efef04c114633da28c5ef0ea775295d9c6c9b0363ea9b74ce93aa"
+    },
+    "web/src/progress-restore.ts": {
+      "before": "2e4703e271d073d62a983424d72dbf0eb432ec6bf4b961f610ff84dad37b8b08",
+      "after": "675631438c737db5420c7732239f1482a1d69f89c322f865b75608bbb045b777"
+    },
+    "web/src/AddCard.tsx": {
+      "before": "c1f769d1262c981682bdce04253833597cd7af2134bbc61934cbe83d07e1d39c",
+      "after": "9540b1813bf3ad8a55918256c140ee0f310cc15bb6756712ee413c2941f21405"
+    },
+    "web/src/Study.tsx": {
+      "before": "20d94bf5d916f1cb1f50c589ba71ec810382b2e6287e85c6d0bb3f8f841ba9cd",
+      "after": "a8ba2ab0c0ba7580ba3a91c9c691772ea376b233f916d5e8d4a294109e5092a5"
+    },
+    "web/src/notebook.ts": {
+      "before": null,
+      "after": "a84ee2b154979e427feb76c6ba34de991decff65aa2181fad86b71464eea3055"
+    },
+    "web/src/notebook-store.ts": {
+      "before": null,
+      "after": "0fec6221c7213c10220d784fa25338372ae8f789ed97642667a5fc679d46de95"
+    },
+    "web/src/notebook-source.ts": {
+      "before": null,
+      "after": "22afcae2f3d9e97830b8db101e4d149ea1cfe987237878d3a14736b19cdd0b18"
+    },
+    "web/src/Notebook.tsx": {
+      "before": null,
+      "after": "dc96ac599f790f03538a83f802e68baae86d3d2a022e5b81aa4b09bfc297ae6b"
+    },
+    "web/src/NotebookEditor.tsx": {
+      "before": null,
+      "after": "d8a41891dd23baa999a4bd0880887b17f13b246121c17df4bf4cfb268335595e"
+    },
+    "web/src/ReviewCardList.tsx": {
+      "before": null,
+      "after": "154aa0d898b74fb8c60b362aa00aa96a8ca325c1f2e84fc5881d137c5b34d585"
+    }
+  },
+  "before": {
+    "cardListLimit": 100,
+    "personalNotebook": false,
+    "progressSchema": 1,
+    "entry": "./assets/index-CqiPF8Bv.js"
+  },
+  "after": {
+    "pageSize": 20,
+    "existingCardsChecked": 150,
+    "personalNotebook": true,
+    "ordinaryProgressSchema": 1,
+    "privateProgressSchema": 2,
+    "entry": "./assets/index-D5LXWeMP.js"
+  },
+  "syntheticTests": {
+    "generator": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/blob/d78a9713ddb5281bbc0492ff504c7434eab43eb2/benchmarks/notebook-scale.mjs",
+    "bookmarkCount": 5000,
+    "sampledSenseIds": [
+      3,
+      4,
+      5,
+      11
+    ],
+    "publicEntryId": 1207610,
+    "trials": {
+      "local": {
+        "chromium": {
+          "browser": "156.0.8078.4",
+          "worstLookupMs": 10,
+          "importMs": 486,
+          "requestsWhileFiltering": 0,
+          "leaks": 0
+        },
+        "webkit": {
+          "browser": "27.2",
+          "worstLookupMs": 10,
+          "importMs": 297,
+          "requestsWhileFiltering": 0,
+          "leaks": 0
+        },
+        "firefox": {
+          "browser": "157.0",
+          "worstLookupMs": 17,
+          "importMs": 470,
+          "requestsWhileFiltering": 0,
+          "leaks": 0
+        }
+      },
+      "pages": {
+        "chromium": {
+          "browser": "156.0.8078.4",
+          "worstLookupMs": 8,
+          "importMs": 485,
+          "requestsWhileFiltering": 0,
+          "leaks": 0
+        },
+        "webkit": {
+          "browser": "27.2",
+          "worstLookupMs": 11,
+          "importMs": 292,
+          "requestsWhileFiltering": 0,
+          "leaks": 0
+        },
+        "firefox": {
+          "browser": "157.0",
+          "worstLookupMs": 13,
+          "importMs": 458,
+          "requestsWhileFiltering": 0,
+          "leaks": 0
+        }
+      }
+    },
+    "scope": "Counts and timing only. Synthetic test text is generated at runtime. No notebook, notes, collection names or private exports archived."
+  },
+  "offlineObservation": "An earlier build could label bookmarks available when the last pack was removed and a public header remained visible offline. The final build checks installed scope before enabling review.",
+  "verification": [
+    "local/notebook-offline.json",
+    "live/notebook-offline.json",
+    "live/notebook-chromium.json",
+    "live/notebook-firefox.json",
+    "live/notebook-webkit.json",
+    "ci/browser/notebook-chromium.json"
+  ]
+}

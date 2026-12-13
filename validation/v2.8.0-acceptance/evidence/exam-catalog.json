@@ -1,0 +1,1346 @@
+{
+  "catalog": "869eb6e668e38e1ab4ab",
+  "snapshot": "18bcfffb78a3d3d00b2d54280aa9569bceb712dd251e4cf1b0214f03c392df66",
+  "inventorySha256": "b002bde993d13bb61f13bbe0df13569e60d91ef9a93603a729804937a21fd3dd",
+  "scanned": 219427,
+  "bankSha256": "0a67ef384ccb36a1f22d0930c156dd6c2c0c584644966390b76af45856902187",
+  "credits": {
+    "sourceUrl": "https://www.edrdg.org/",
+    "credit": "JMdict © EDRDG",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "dictionary": "JMdict © EDRDG — https://www.edrdg.org/ ; CC BY-SA 4.0",
+    "levels": "Community estimates: Jonathan Waller / tanos.co.uk lineage, yomitan-jlpt-vocab via Tomoshi; CC BY-SA 4.0; not official JLPT lists"
+  },
+  "scope": "Original reading items. Automated public dictionary checks, no human approvals. Context choices excluded.",
+  "counts": {
+    "N5": {
+      "reading": 20,
+      "context": 0
+    },
+    "N4": {
+      "reading": 20,
+      "context": 0
+    },
+    "N3": {
+      "reading": 20,
+      "context": 0
+    },
+    "N2": {
+      "reading": 20,
+      "context": 0
+    },
+    "N1": {
+      "reading": 20,
+      "context": 0
+    }
+  },
+  "rejected": [
+    {
+      "entryId": 1160790,
+      "form": "一",
+      "level": "N5",
+      "otherReadings": 7
+    },
+    {
+      "entryId": 1428280,
+      "form": "朝",
+      "level": "N5",
+      "otherReadings": 2
+    },
+    {
+      "entryId": 1307770,
+      "form": "子",
+      "level": "N4",
+      "otherReadings": 5
+    },
+    {
+      "entryId": 1182940,
+      "form": "乙",
+      "level": "N1",
+      "otherReadings": 2
+    }
+  ],
+  "sets": [
+    {
+      "id": "N5-A-v1",
+      "category": "reading",
+      "digest": "5502bcc1c04c941fd896e2ef33ef79bbb17f42a3019d6a8b19143b4a8a53b19f",
+      "review": "catalog-checked",
+      "evidence": [
+        {
+          "question": "N5-A-v1-01",
+          "entryId": 1192150,
+          "form": "家族",
+          "reading": "かぞく",
+          "sense": 1,
+          "sourceHash": "7b3c311c1ceaf1ed9866a21cfc70cbb2748c4d3ccd6eb075861c41b50e45bb44",
+          "optionsHash": "0f3349bcf486cff968a5638540f78dc933db34d6c66c6b85f4ae8f622341f32c",
+          "shard": "869eb6e668e38e1ab4ab/entries/214.json",
+          "shardHash": "fa981fdfddefe6ed19900d0234b706510a4674656eecda938b5099011801cfae",
+          "acceptedOptions": 1
+        },
+        {
+          "question": "N5-A-v1-02",
+          "entryId": 1243490,
+          "form": "銀行",
+          "reading": "ぎんこう",
+          "sense": 1,
+          "sourceHash": "05e9b39b16cf1f5bf86f93a90113b20e444c0c11099154f4cebf262d0458a820",
+          "optionsHash": "5065b24ae7a5852f8dc2c19fe1cefdf946ce7db4990f2351795702e7bcc28b1d",
+          "shard": "869eb6e668e38e1ab4ab/entries/354.json",
+          "shardHash": "e6ab17f4f7264edf42daf5123a95a706109428e60431d2fe033a98c6168b9f2f",
+          "acceptedOptions": 1
+        },
+        {
+          "question": "N5-A-v1-03",
+          "entryId": 1362360,
+          "form": "新聞",
+          "reading": "しんぶん",
+          "sense": 1,
+          "sourceHash": "7ec7d2b038b2088de242cf732c34350c6276e897d6fa8a444a7b376fed90260d",
+          "optionsHash": "c2ad0aad42fb8a2f4444e0b760d58be6684c4a7e702a720c15c72e4a8f14002f",
+          "shard": "869eb6e668e38e1ab4ab/entries/440.json",
+          "shardHash": "13590647eca881f69dab5931c7d41d5288da0e1c2cbd521b39a45d2e1eaf2fdb",
+          "acceptedOptions": 1
+        },
+        {
+          "question": "N5-A-v1-04",
+          "entryId": 1443530,
+          "form": "電車",
+          "reading": "でんしゃ",
+          "sense": 1,
+          "sourceHash": "dc9836a030bcb4a203c50e3bc0769fc3e17e53468b8ab3227f8912bec1ced5c6",
+          "optionsHash": "d2c44603e2ebde315c818bad880397873d534f990fb69fd989ba47a25f65f0a8",
+          "shard": "869eb6e668e38e1ab4ab/entries/714.json",
+          "shardHash": "07627fcf8b55c108270e4b007fba0a89e1b3adb2a6cfa025552a8e5a2627013b",
+          "acceptedOptions": 1
+        },
+        {
+          "question": "N5-A-v1-05",
+          "entryId": 1291600,
+          "form": "砂糖",
+          "reading": "さとう",
+          "sense": 1,
+          "sourceHash": "18401510250834696369d5b6f231668c09230bb9687774684fbdbad25d372858",
+          "optionsHash": "251e529c40b789b4ab8481e2fe9dc4b4c795cd7c6eddbbfc0ac8493e15c150b7",
+          "shard": "869eb6e668e38e1ab4ab/entries/336.json",
+          "shardHash": "4a92d7881777aab2763f65b9c9f7d1e85b8ac88861d5e23f2cb64400f332d832",
+          "acceptedOptions": 1
+        },
+        {
+          "question": "N5-A-v1-06",
+          "entryId": 1320760,
+          "form": "質問",
+          "reading": "しつもん",
+          "sense": 1,
+          "sourceHash": "b372c315a8430093974997b04dae8a6b9f98ff578633703aa0109d7b12e91ba2",
+          "optionsHash": "35478eb8c85eb9e75106ae3a68fcee5adf47045ac35f6950933c78e176b6fefc",
+          "shard": "869eb6e668e38e1ab4ab/entries/824.json",
+          "shardHash": "994e4fa7be14d87fd3898a39ae04ac337fe407b259be79e26e9f393d840ef3e7",
+          "acceptedOptions": 1
+        },
+        {
+          "question": "N5-A-v1-07",
+          "entryId": 1327720,
+          "form": "手紙",
+          "reading": "てがみ",
+          "sense": 1,
+          "sourceHash": "13f9f6843ca7e4b56c0d57bc5681404739e03446aaad252fb9de9a37db9b89f1",
+          "optionsHash": "0f1abc1c96a266b3b1e378eb5d4662f3f603cd2cc581226294e4c953f1d1043a",
+          "shard": "869eb6e668e38e1ab4ab/entries/616.json",
+          "shardHash": "62ad06a49355c70250e21732491e5c5dac7bf58946e763e91db23a7db027709a",
+          "acceptedOptions": 1
+        },
+        {
+          "question": "N5-A-v1-08",
+          "entryId": 1419110,
+          "form": "誕生日",
+          "reading": "たんじょうび",
+          "sense": 1,
+          "sourceHash": "b330cfb951f524811e2487cd650de276bfe9c3ec60785c71243e92a25d1c5972",
+          "optionsHash": "13ecbbbc2cc2d0e79841bc6d56eaf53ef4c00e836971d3ecdd7baa23888cec89",
+          "shard": "869eb6e668e38e1ab4ab/entries/870.json",
+          "shardHash": "35ea3b96c299fb7fe83333ae159e17100b4ed2060ca3c8bec594c3cdd1cccaa8",
+          "acceptedOptions": 1
+        },
+        {
+          "question": "N5-A-v1-09",
+          "entryId": 1420900,
+          "form": "地下鉄",
+          "reading": "ちかてつ",
+          "sense": 1,
+          "sourceHash": "54f4d3e4dcad4734239d02559880bd0561c4f518995f11ff760624ce81d80c0c",
+          "optionsHash": "f340327d3d66f22463928277ee8f140137f05b958ee92d05917cab90f37eada4",
+          "shard": "869eb6e668e38e1ab4ab/entries/612.json",
+          "shardHash": "158d2f234fd4a8798916c7eb5444ed9e68a9e22a7f9815eba5f1efeb27689dd2",
+          "acceptedOptions": 1
+        },
+        {
+          "question": "N5-A-v1-10",
+          "entryId": 1553170,
+          "form": "旅行",
+          "reading": "りょこう",
+          "sense": 1,
+          "sourceHash": "44ba33799db2423973b773e746de6cc3e63989dfd18d3af5d68c9b93d416a917",
+          "optionsHash": "5592e68db22351a23ab10323be7164539f6d201e3f469c0af6456bb1f964b1ca",
+          "shard": "869eb6e668e38e1ab4ab/entries/786.json",
+          "shardHash": "8ec0564138451a14cc590063c0c57aac28a78d44762a3608468dab170ce79784",
+          "acceptedOptions": 1
+        }
+      ]
+    },
+    {
+      "id": "N5-B-v1",
+      "category": "reading",
+      "digest": "023033dea3d0a9c3525bbe1fdcde0d0bf0f4022eaa92522cde64919109f21cad",
+      "review": "catalog-checked",
+      "evidence": [
+        {
+          "question": "N5-B-v1-01",
+          "entryId": 1174420,
+          "form": "英語",
+          "reading": "えいご",
+          "sense": 1,
+          "sourceHash": "5f2d6683458c77dcd9e8168e7e464dd9cb04fd39601529f33911236410521faa",
+          "optionsHash": "73ef3ae7d54471a9fa3894f7b7eaa47ad6ff5bba6839f1d978e232864adae435",
+          "shard": "869eb6e668e38e1ab4ab/entries/916.json",
+          "shardHash": "640fd944238c9bcabec24dfae7cb8a4ee4c8f5c33452344ed3940a568bbaf9f0",
+          "acceptedOptions": 1
+        },
+        {
+          "question": "N5-B-v1-02",
+          "entryId": 1203090,
+          "form": "階段",
+          "reading": "かいだん",
+          "sense": 1,
+          "sourceHash": "3ca10cfb2760a55a2b8202fbb34e36ec06e142d996999ab85ec4d7404e2b9096",
+          "optionsHash": "11997ce1ac91a954aea2167434c3669915b9a6e69166c5fb26f4766df011a500",
+          "shard": "869eb6e668e38e1ab4ab/entries/914.json",
+          "shardHash": "99751bde7e64b859eaa1c30e475d68d27a2e335c72c4e595c4f2934688b21df3",
+          "acceptedOptions": 1
+        },
+        {
+          "question": "N5-B-v1-03",
+          "entryId": 1231590,
+          "form": "牛乳",
+          "reading": "ぎゅうにゅう",
+          "sense": 1,
+          "sourceHash": "cd2be2457e739cb136e2927305a2867761456ea757fccf6c513e3f8f2fa99df8",
+          "optionsHash": "c87085b8853b97aeae3820b817ffd8141a637162279df56f32e39a6bb9ee3018",
+          "shard": "869eb6e668e38e1ab4ab/entries/742.json",
+          "shardHash": "62a96e1c988da155b8322a0dbb482a69be432249e8b9547ab459d9a190e5948b",
+          "acceptedOptions": 1
+        },
+        {
+          "question": "N5-B-v1-04",
+          "entryId": 1280770,
+          "form": "紅茶",
+          "reading": "こうちゃ",
+          "sense": 1,
+          "sourceHash": "1d2cb1de8a23df17474be4cf68e4fb65aedb5a221cd308d57758db41ca657bdd",
+          "optionsHash": "531490a7ed22e9d65fe30c9a51da34f2e97d3b3a8c7fd57934b3f22d18c64a1b",
+          "shard": "869eb6e668e38e1ab4ab/entries/770.json",
+          "shardHash": "401564bf66ac31d654f7ae06179e569c4bf92400edc46d6d96cb9bbaccad5947",
+          "acceptedOptions": 1
+        },
+        {
+          "question": "N5-B-v1-05",
+          "entryId": 1399790,
+          "form": "掃除",
+          "reading": "そうじ",
+          "sense": 1,
+          "sourceHash": "7ab4a8312da3c02401fe33784356ee2fa8fc7654fca99a4f81281d9c6fc91a0b",
+          "optionsHash": "23f5aa265ff26bb81b0d71d9862336c87a75444c2401a8cee9684a9ccc5a37e7",
+          "shard": "869eb6e668e38e1ab4ab/entries/1006.json",
+          "shardHash": "0cf39e8ad9176043df050f88407be62a7685508d58d9850cb268b6ee59c827d0",
+          "acceptedOptions": 1
+        },
+        {
+          "question": "N5-B-v1-06",
+          "entryId": 1485470,
+          "form": "飛行機",
+          "reading": "ひこうき",
+          "sense": 1,
+          "sourceHash": "a14f58a06eed79fce17d0bd5ca6963f92c9fb048ba65cb9106d8ed999a413388",
+          "optionsHash": "b66c0fe8707a44c185f8af530861c8e7b4fabaffd66c7ca5047da33b0ea1edda",
+          "shard": "869eb6e668e38e1ab4ab/entries/670.json",
+          "shardHash": "9d414d363a1b60e348f1d4c3747d73062f09fcdc2043445bd7bc6307f245b3ac",
+          "acceptedOptions": 1
+        },
+        {
+          "question": "N5-B-v1-07",
+          "entryId": 1490220,
+          "form": "病院",
+          "reading": "びょういん",
+          "sense": 1,
+          "sourceHash": "c566cca116b77cfe2b9d833b8cfddbbe6239b3659a278a0c80eaebced54118c6",
+          "optionsHash": "143c825cc7fb614973b7619b3c5c5d0e59b43aca75fb41c9f2e9ca42f38926a5",
+          "shard": "869eb6e668e38e1ab4ab/entries/300.json",
+          "shardHash": "970a71d2b8e95c2aa25484a6645e00a9dd9df39cd0e292f20eb911163189d593",
+          "acceptedOptions": 1
+        },
+        {
+          "question": "N5-B-v1-08",
+          "entryId": 1542430,
+          "form": "郵便局",
+          "reading": "ゆうびんきょく",
+          "sense": 1,
+          "sourceHash": "b503e39387138f9c2b358e7aa60a925e01857a8dfbddbea2c0e980c5b8e8c7de",
+          "optionsHash": "3856de57908d4522a60590e723a3d1868130d70bd65c795f50634ec5390994ca",
+          "shard": "869eb6e668e38e1ab4ab/entries/286.json",
+          "shardHash": "1b094dee463953ec3ed09c202e086ba0b5d0bd774c6ad02342e16af488a42b6c",
+          "acceptedOptions": 1
+        },
+        {
+          "question": "N5-B-v1-09",
+          "entryId": 1318400,
+          "form": "自動車",
+          "reading": "じどうしゃ",
+          "sense": 1,
+          "sourceHash": "624faaa64570bab821eebb9bd242494ef9418f674775a0ac2d3c6262654b22d7",
+          "optionsHash": "9538b50d0e2d653ba64669c30c1d491355d7ed4c6ccbababe47547edab49b212",
+          "shard": "869eb6e668e38e1ab4ab/entries/512.json",
+          "shardHash": "af782582c683491a32d4f4b7de6702b24499b0cc3d5ebdabc1aeb7097f257078",
+          "acceptedOptions": 1
+        },
+        {
+          "question": "N5-B-v1-10",
+          "entryId": 1559160,
+          "form": "練習",
+          "reading": "れんしゅう",
+          "sense": 1,
+          "sourceHash": "192abd185ddfa1a7531409cca9a84dc78139b22664bd97bc47aee1e3c93a51ce",
+          "optionsHash": "603a2ba183b5b0f26aca083feeef22ce311bbe2f07863cddf5ec9bd9a9a3a879",
+          "shard": "869eb6e668e38e1ab4ab/entries/632.json",
+          "shardHash": "ef437fd5040371fd5934417e65d4c205ad6cae5f5547a87ec3e8e16d90be079b",
+          "acceptedOptions": 1
+        }
+      ]
+    },
+    {
+      "id": "N4-A-v1",
+      "category": "reading",
+      "digest": "e8cc74ce4cb339806baca8b63f553ba88b1eceeed9cf50562ed6406b53f4a4be",
+      "review": "catalog-checked",
+      "evidence": [
+        {
+          "question": "N4-A-v1-01",
+          "entryId": 1198360,
+          "form": "会議",
+          "reading": "かいぎ",
+          "sense": 1,
+          "sourceHash": "d737d6a1077f7fa37295a31a926abb853f861e5aefc043d991824b7c08097d5d",
+          "optionsHash": "57771208a70a67b20542902dcdbd5d7953cae05bf3710851f08f23842223f3e0",
+          "shard": "869eb6e668e38e1ab4ab/entries/280.json",
+          "shardHash": "a33b9fd9e6eeafab6f221ff85c95b05d02d21b770f0b78f534602d97fe912e3b",
+          "acceptedOptions": 1
+        },
+        {
+          "question": "N4-A-v1-02",
+          "entryId": 1222840,
+          "form": "季節",
+          "reading": "きせつ",
+          "sense": 1,
+          "sourceHash": "e6bb5df388f3a93fa9071d360b9b28cbe7b1cd7d684fb511384af131a8ed7772",
+          "optionsHash": "742001e3871e8523af3bc549c195b1ed90ed64b6ebbe62285bc5c020873c561a",
+          "shard": "869eb6e668e38e1ab4ab/entries/184.json",
+          "shardHash": "35db89d191718876ee2a11f71901ddba43a5ce9fc99fe2b578f168fc2cf3479d",
+          "acceptedOptions": 1
+        },
+        {
+          "question": "N4-A-v1-03",
+          "entryId": 1245570,
+          "form": "空港",
+          "reading": "くうこう",
+          "sense": 1,
+          "sourceHash": "c6e8ea17c4bab79ebb4d5ffba200195d701aa5c901016fcd813ec607aff2bf29",
+          "optionsHash": "ebf48104a08d496d4a4c9333fc822edac7d6e326c4c64cea5777062a57af7189",
+          "shard": "869eb6e668e38e1ab4ab/entries/386.json",
+          "shardHash": "516eb4fba1b0f4ad24ba32aa3e1df76109e2dee040be62041459fc6882d8da36",
+          "acceptedOptions": 1
+        },
+        {
+          "question": "N4-A-v1-04",
+          "entryId": 1251270,
+          "form": "経験",
+          "reading": "けいけん",
+          "sense": 1,
+          "sourceHash": "d237d4498baf4b3aeac5662b37305a38615e7dbfffa6e5cecc4bbe11d0677836",
+          "optionsHash": "cc5e363a5e72495ef5d9579126abaefae8213d914aa3db3b57f66ab403ffe8a3",
+          "shard": "869eb6e668e38e1ab4ab/entries/966.json",
+          "shardHash": "7b145bb2beaf10514a2edb8bfee8ec1a495567b37bd80d379a87bb158fb514e3",
+          "acceptedOptions": 1
+        },
+        {
+          "question": "N4-A-v1-05",
+          "entryId": 1320140,
+          "form": "失敗",
+          "reading": "しっぱい",
+          "sense": 1,
+          "sourceHash": "935269a27ece1c16e65ca46d96af0f817c98f36c291f5b21a9e82a044986fb28",
+          "optionsHash": "4b73977503e2ca605f765f52feb249febb6e4e1b65c2415fc4f21d491694326b",
+          "shard": "869eb6e668e38e1ab4ab/entries/204.json",
+          "shardHash": "800a41fac70bd2307a1f14acb4a80229cd0b26d0b380996e06ec53533a2bc8f2",
+          "acceptedOptions": 1
+        },
+        {
+          "question": "N4-A-v1-06",
+          "entryId": 1341670,
+          "form": "準備",
+          "reading": "じゅんび",
+          "sense": 1,
+          "sourceHash": "ab37f5613477b2a6e809130fc51ab2e4bd4402fac00873aeda2f22fbd39f7b5c",
+          "optionsHash": "1f09866a7492501d1d7d2f259ba65ec822299b7f49a665d5012b4b0a651f7257",
+          "shard": "869eb6e668e38e1ab4ab/entries/230.json",
+          "shardHash": "82ec8094c780b52c8055207e02b29cbd3be0b148476874b124faf377abbd3acc",
+          "acceptedOptions": 1
+        },
+        {
+          "question": "N4-A-v1-07",
+          "entryId": 1372980,
+          "form": "数学",
+          "reading": "すうがく",
+          "sense": 1,
+          "sourceHash": "ba4ab0902b2298496c7b0f5b4a39f807bfc200d0b98b21061a9cfca2c7e5c414",
+          "optionsHash": "5494766e4d6af9af6a11c3c63a8902b4108471ce83425c9897f17843f1e1b90f",
+          "shard": "869eb6e668e38e1ab4ab/entries/820.json",
+          "shardHash": "cab32284f248fa7e795efe1bd59f0aacdaef86f1d9859e546461f50d4c81f26a",
+          "acceptedOptions": 1
+        },
+        {
+          "question": "N4-A-v1-08",
+          "entryId": 1388410,
+          "form": "先輩",
+          "reading": "せんぱい",
+          "sense": 1,
+          "sourceHash": "2e51d392d35338e91fc470377b30740f5893d1624d337f9bd3fcd87d1cbc9973",
+          "optionsHash": "5be271c6dbcb7d74f8f605baba937714b4d6b35aad357d9a3ff653e49da3d75b",
+          "shard": "869eb6e668e38e1ab4ab/entries/890.json",
+          "shardHash": "a496748307cddbfc12f3247229931695b7471b1f4bf956e6edc3b1e0a5aacb6e",
+          "acceptedOptions": 1
+        },
+        {
+          "question": "N4-A-v1-09",
+          "entryId": 1451490,
+          "form": "動物園",
+          "reading": "どうぶつえん",
+          "sense": 1,
+          "sourceHash": "20a5f000363c8045f07b6fdd0c01766008edfb44067b5dbf88d50359beb94c98",
+          "optionsHash": "40c47abfd628c0a6d3c3fe196e1dc1812cf6151390901c05053a53cc7bb368a7",
+          "shard": "869eb6e668e38e1ab4ab/entries/482.json",
+          "shardHash": "0524e83f28c7a321658dc1dbfe9755d0e3c6ec45b03d9e7038e9f41541753e0e",
+          "acceptedOptions": 1
+        },
+        {
+          "question": "N4-A-v1-10",
+          "entryId": 1517480,
+          "form": "法律",
+          "reading": "ほうりつ",
+          "sense": 1,
+          "sourceHash": "5bf87c81394e60fe87e2cda2bdb3777e3cb100cd9b5a74fd7a9ea77432d6d156",
+          "optionsHash": "1a2dab6be22f3f18e5b10eeb9ff2b202742158f8abfeeb3ae5ea79edfdd70ccf",
+          "shard": "869eb6e668e38e1ab4ab/entries/936.json",
+          "shardHash": "b64b71a17b2bbf7b1065e27993623bab1ab57a5beafde8e97e6b81ae18a54db6",
+          "acceptedOptions": 1
+        }
+      ]
+    },
+    {
+      "id": "N4-B-v1",
+      "category": "reading",
+      "digest": "4634930781a5468c8517a6e4509937c279b03cc1557a3e92a44e50664c3bb94e",
+      "review": "catalog-checked",
+      "evidence": [
+        {
+          "question": "N4-B-v1-01",
+          "entryId": 1242350,
+          "form": "近所",
+          "reading": "きんじょ",
+          "sense": 1,
+          "sourceHash": "2d9319eec6545d06047c7c93a6750ed4eb7d616569c0c4e37015c83a01fe19d4",
+          "optionsHash": "fa0f665ac0adb65bff1cc8e06b525a2812934478ae4b76338e2a310db6cee6ba",
+          "shard": "869eb6e668e38e1ab4ab/entries/238.json",
+          "shardHash": "559cd708e78b0064c2878cd9ecf9e3684f9f9930728e877838eb29555f4b45e2",
+          "acceptedOptions": 1
+        },
+        {
+          "question": "N4-B-v1-02",
+          "entryId": 1238410,
+          "form": "興味",
+          "reading": "きょうみ",
+          "sense": 1,
+          "sourceHash": "62fe0595e02988ccd25d9e2f8dcbca4ba580d66eedcbb8aa2e05081a067a0e66",
+          "optionsHash": "0c1c80b89fb2514d07d3f6fdde7a53a19caeb795e52b5670ef88c485be8f803b",
+          "shard": "869eb6e668e38e1ab4ab/entries/394.json",
+          "shardHash": "63c9cc4afac5529820aba4de036fff609d94391526062af25cca70bf069bbb5c",
+          "acceptedOptions": 1
+        },
+        {
+          "question": "N4-B-v1-03",
+          "entryId": 1252090,
+          "form": "計画",
+          "reading": "けいかく",
+          "sense": 1,
+          "sourceHash": "15bd99d2cfc8f89daaa2aed79f98f40888ca239d740b940bf78d28d75271363d",
+          "optionsHash": "6c36c7362acfea7b45087af30fcf86702667d3d67e940eac344b18e108b5ad2b",
+          "shard": "869eb6e668e38e1ab4ab/entries/762.json",
+          "shardHash": "5e0573dba6698cee79474c0174a8cab425ed10f60c67f3d6b183d9598dda4b1a",
+          "acceptedOptions": 1
+        },
+        {
+          "question": "N4-B-v1-04",
+          "entryId": 1340000,
+          "form": "出発",
+          "reading": "しゅっぱつ",
+          "sense": 1,
+          "sourceHash": "6106ad9b7c1fe6c37b2b53419fd957ebe0202ba4ac0fa112ea4870dbdc99b5a0",
+          "optionsHash": "08f4a2eaf1c4d57f05f9c705c9fb375e2a664d8df42f429176ede7c7fe3eadb7",
+          "shard": "869eb6e668e38e1ab4ab/entries/608.json",
+          "shardHash": "8bb1c00ed8c107c847487ca1246c6d31d573e0bad32bf2dcf5c80ac8da0ff626",
+          "acceptedOptions": 1
+        },
+        {
+          "question": "N4-B-v1-05",
+          "entryId": 1371320,
+          "form": "水泳",
+          "reading": "すいえい",
+          "sense": 1,
+          "sourceHash": "23e12f9d5ec041c39fae9930c2785db44cf5dd250c01a45fa443f5c7ac1a924a",
+          "optionsHash": "b84724eaa2b73d98cda558be255e91f8b185e388350c1cc936ae4c534488f38f",
+          "shard": "869eb6e668e38e1ab4ab/entries/184.json",
+          "shardHash": "35db89d191718876ee2a11f71901ddba43a5ce9fc99fe2b578f168fc2cf3479d",
+          "acceptedOptions": 1
+        },
+        {
+          "question": "N4-B-v1-06",
+          "entryId": 1351430,
+          "form": "紹介",
+          "reading": "しょうかい",
+          "sense": 1,
+          "sourceHash": "45f0f3a3952815cfe41fbad215dfc5641159c4d9101ef59c1193249491d8fda5",
+          "optionsHash": "b1a08ec739b1f982ed7aed4d6e0ec58fa918d438936bc02cadc7b9dae1cc148a",
+          "shard": "869eb6e668e38e1ab4ab/entries/774.json",
+          "shardHash": "fd8a641104022291fc5ee8c781e2d947b559c09a91dff965c6d5e6a7bb08fea3",
+          "acceptedOptions": 1
+        },
+        {
+          "question": "N4-B-v1-07",
+          "entryId": 1401210,
+          "form": "相談",
+          "reading": "そうだん",
+          "sense": 1,
+          "sourceHash": "b4c6e022d2ac1f684c8b275849072457466e679dbcbd474fdd2c5161c786dbce",
+          "optionsHash": "3c8eb4ef9ab824904ce3b489d05a12dffb22a1dce6d485d9d9bfe0ff19d5e5bb",
+          "shard": "869eb6e668e38e1ab4ab/entries/378.json",
+          "shardHash": "23ad2e5a1e72aca591a8d2fbdb4f813a358bbcc2fb57c8ace3453f34192894c4",
+          "acceptedOptions": 1
+        },
+        {
+          "question": "N4-B-v1-08",
+          "entryId": 1455280,
+          "form": "特別",
+          "reading": "とくべつ",
+          "sense": 1,
+          "sourceHash": "8d17c79c2486faf72150054268677442fce996439b1557ff8d702471d8c0467e",
+          "optionsHash": "98477a0bc72f75a9b5592f08f0ebf995ec2c2e668c202f4e74ba2a823717ced0",
+          "shard": "869eb6e668e38e1ab4ab/entries/176.json",
+          "shardHash": "05993997eac4ff4dd84afea4a8bc73797f9936df784f00ce09f9648cd11134f9",
+          "acceptedOptions": 1
+        },
+        {
+          "question": "N4-B-v1-09",
+          "entryId": 1486460,
+          "form": "美術館",
+          "reading": "びじゅつかん",
+          "sense": 1,
+          "sourceHash": "083059ed4bbb986fa4ec0c2811250e4c5978e11854ee1b87957cd4e9fd1e919d",
+          "optionsHash": "24ee236fd3a6b8df2ef09365e3593f5ab2408561328ad628dd2205947a6dbda7",
+          "shard": "869eb6e668e38e1ab4ab/entries/636.json",
+          "shardHash": "e60f549ea6f04fd856ac2e6e72aeb1c6b93f5ff0905a2a240de694d0247d1599",
+          "acceptedOptions": 1
+        },
+        {
+          "question": "N4-B-v1-10",
+          "entryId": 1505600,
+          "form": "文法",
+          "reading": "ぶんぽう",
+          "sense": 1,
+          "sourceHash": "e9e43bb08652af9aa938002ab616f464da1e535eba1290d3efbcc9b09e243a42",
+          "optionsHash": "606383e106d44875095d2384964474d599525161ab2b7d3bd5fc7da78a37d7bc",
+          "shard": "869eb6e668e38e1ab4ab/entries/320.json",
+          "shardHash": "94c7a7c1e1539c4cc20dc3e60909ba463fe268c04d5b77d2e22ef4426346b4d9",
+          "acceptedOptions": 1
+        }
+      ]
+    },
+    {
+      "id": "N3-A-v1",
+      "category": "reading",
+      "digest": "e231a7cf2ebd20d0b2328e3cca758a128b019db2222924946b8512ec0931a024",
+      "review": "catalog-checked",
+      "evidence": [
+        {
+          "question": "N3-A-v1-01",
+          "entryId": 1168390,
+          "form": "印象",
+          "reading": "いんしょう",
+          "sense": 1,
+          "sourceHash": "07be442e4669fbedbb80ab4e8934a217184d40bf8a447c83095bcf70e13d6121",
+          "optionsHash": "038cba82710f51c4ff20ace2d258b613bf419c626ddfde347e464c91312c7651",
+          "shard": "869eb6e668e38e1ab4ab/entries/6.json",
+          "shardHash": "b9afc9b95983aaa745936c4b93ff07f38748327f7d3260f08d28f4e7fa2a07a7",
+          "acceptedOptions": 1
+        },
+        {
+          "question": "N3-A-v1-02",
+          "entryId": 1173660,
+          "form": "影響",
+          "reading": "えいきょう",
+          "sense": 1,
+          "sourceHash": "05e303e962ab2912ca9a45885e4578eb6f03eabcdb2096fb1c3af476265bafe9",
+          "optionsHash": "553587e120b2f04ebcbbd2d06e09f4d650b357b84920e98822939698bffd3e49",
+          "shard": "869eb6e668e38e1ab4ab/entries/156.json",
+          "shardHash": "7d4658c3155c9cd228044f755b1de9407e3aa6b1fa6bed392737f9991d65b68e",
+          "acceptedOptions": 1
+        },
+        {
+          "question": "N3-A-v1-03",
+          "entryId": 1192270,
+          "form": "家賃",
+          "reading": "やちん",
+          "sense": 1,
+          "sourceHash": "f2cfa11843b41374947be44e17ba533f4cb9b63566e6584dbb32e019824ce12c",
+          "optionsHash": "187ddd4c0815ae070530bbfa389863623554c2258a6d1576650da1908e8e8ab3",
+          "shard": "869eb6e668e38e1ab4ab/entries/334.json",
+          "shardHash": "d54419b4efe1907913ce20b4913bf91a08814aed184b1a5a5464b77a2a77e978",
+          "acceptedOptions": 1
+        },
+        {
+          "question": "N3-A-v1-04",
+          "entryId": 1198960,
+          "form": "解決",
+          "reading": "かいけつ",
+          "sense": 1,
+          "sourceHash": "a0091238554a457b1f6dd3e33bfdfe1bd20713d6f4183ff0fa759b1824886784",
+          "optionsHash": "95c39029163234a4a5a7f0d25dd1b0fe5c952edafbf9c1c38e6a56f24ecb831e",
+          "shard": "869eb6e668e38e1ab4ab/entries/880.json",
+          "shardHash": "596b8ca673dbe91c6de97969f09f5f3be6343c58696b810430e19aadcf55ffe6",
+          "acceptedOptions": 1
+        },
+        {
+          "question": "N3-A-v1-05",
+          "entryId": 1205900,
+          "form": "確認",
+          "reading": "かくにん",
+          "sense": 1,
+          "sourceHash": "1f3d2d60c051eb83012bef41037b830965bc019011c8ac80937597a1592330ae",
+          "optionsHash": "19e50971ccee2ff550fb32b60248322ea1b16e92723ed2a34b9d5a34deab611c",
+          "shard": "869eb6e668e38e1ab4ab/entries/652.json",
+          "shardHash": "2f009dda355833600cca242cf8b561c76cf3ff699e78e6857bab0ceef1815880",
+          "acceptedOptions": 1
+        },
+        {
+          "question": "N3-A-v1-06",
+          "entryId": 1227610,
+          "form": "休暇",
+          "reading": "きゅうか",
+          "sense": 1,
+          "sourceHash": "ba699730690934389c7c71572af605220c8ede715a74cdf33b0e38328ee6b5dd",
+          "optionsHash": "8c1a4875fa664f498bf42a7f71081a14f14e578c18ed0c193c3733eca4384648",
+          "shard": "869eb6e668e38e1ab4ab/entries/858.json",
+          "shardHash": "2dfbcc0159ee776baff13d8b3688d1b9b9fe97b99fae86dd75449c9b212d26ab",
+          "acceptedOptions": 1
+        },
+        {
+          "question": "N3-A-v1-07",
+          "entryId": 1288640,
+          "form": "骨折",
+          "reading": "こっせつ",
+          "sense": 1,
+          "sourceHash": "1c42da88dd945a580d688f13727bcf44ccc7876bf54b109f6ff0b1301fa3f501",
+          "optionsHash": "08f6d5d982d7a09fed8621fe80d0d5978cbd11de15b88ac9aec65102dbae2062",
+          "shard": "869eb6e668e38e1ab4ab/entries/448.json",
+          "shardHash": "214d81f6fea8c7f9fd2db30dce707d4034440fc19bfb19890a2cc0dd9d71644b",
+          "acceptedOptions": 1
+        },
+        {
+          "question": "N3-A-v1-08",
+          "entryId": 1331670,
+          "form": "就職",
+          "reading": "しゅうしょく",
+          "sense": 1,
+          "sourceHash": "20d5282743f15ebdf013eaca791bdb499650816fecd503af9bd2db4a48a54494",
+          "optionsHash": "bd91171e15832ae3ebd3e4ae42f6aaa28794de8c8d002197a0c5ab01ec482cd6",
+          "shard": "869eb6e668e38e1ab4ab/entries/470.json",
+          "shardHash": "cf36f0347ca1d5f882b81b53983ee00048af371c6d33ea350e028911f30cf280",
+          "acceptedOptions": 1
+        },
+        {
+          "question": "N3-A-v1-09",
+          "entryId": 1362730,
+          "form": "深刻",
+          "reading": "しんこく",
+          "sense": 1,
+          "sourceHash": "e06e476a6c27dfdf97bcef71f82d385b445b8eef25bf2ef8e80e5f136725eb25",
+          "optionsHash": "a140160bb8be0587fd67b918792d22ed8c7ffef8b8b0b8f50c978695d827f04c",
+          "shard": "869eb6e668e38e1ab4ab/entries/810.json",
+          "shardHash": "cdf6d50015c4d1dfe7b5531c5af805f286c1ef594f49f6941edf0ad6dcdb7c87",
+          "acceptedOptions": 1
+        },
+        {
+          "question": "N3-A-v1-10",
+          "entryId": 1403060,
+          "form": "騒音",
+          "reading": "そうおん",
+          "sense": 1,
+          "sourceHash": "16b32537cfc4c5ec454c6b393af73a93afa6fe31d993022b280c1b7a0bee3868",
+          "optionsHash": "fdc987d21469a5a93e454be0fba03590ecf320d12fbbe09d722b7e3f996c7040",
+          "shard": "869eb6e668e38e1ab4ab/entries/180.json",
+          "shardHash": "daa0514dac3577fc9fa0554e55b6fa17f08f57924229a38134cfa4a77753559e",
+          "acceptedOptions": 1
+        }
+      ]
+    },
+    {
+      "id": "N3-B-v1",
+      "category": "reading",
+      "digest": "8c9c153aa4b5e0f098678e1a783bde5816fee7c89ae2878cabc94a74e984358c",
+      "review": "catalog-checked",
+      "evidence": [
+        {
+          "question": "N3-B-v1-01",
+          "entryId": 1189500,
+          "form": "価格",
+          "reading": "かかく",
+          "sense": 1,
+          "sourceHash": "2db592c283179decdb39b4276820f449a6c8f6dddb253cc72fbd7c29ee0c7b11",
+          "optionsHash": "ac73bea0d1455a35bbc51c40b4aa7cd786575b38681fddfe91943da225d0ab63",
+          "shard": "869eb6e668e38e1ab4ab/entries/636.json",
+          "shardHash": "e60f549ea6f04fd856ac2e6e72aeb1c6b93f5ff0905a2a240de694d0247d1599",
+          "acceptedOptions": 1
+        },
+        {
+          "question": "N3-B-v1-02",
+          "entryId": 1250190,
+          "form": "契約",
+          "reading": "けいやく",
+          "sense": 1,
+          "sourceHash": "7c5e4221ca4d6997a1e30a7f0ddf6daf5fcf422fa814ad9ec4f941bccaca695b",
+          "optionsHash": "255cfa3ddfbbaefc6e77efad6a9b50ae79b32a14579d60b7f17bc9d8e6815e46",
+          "shard": "869eb6e668e38e1ab4ab/entries/910.json",
+          "shardHash": "b45ce6f5954ceebaee813cbae6305a1df4af5922f1f7caeda6827b72a84caeb8",
+          "acceptedOptions": 1
+        },
+        {
+          "question": "N3-B-v1-03",
+          "entryId": 1281890,
+          "form": "行儀",
+          "reading": "ぎょうぎ",
+          "sense": 1,
+          "sourceHash": "be62c632097d515a9e2425c749c72e569e0344da9b555f11fc65b3c8710c017a",
+          "optionsHash": "9d8b9952ba87cfc9555857ec55d7fb471a02fc46f257ad4c07383cfcea992f76",
+          "shard": "869eb6e668e38e1ab4ab/entries/866.json",
+          "shardHash": "530a556aa1e29d253dca70d76f7101890a11b6e9cd34b70ef1adafac34f84594",
+          "acceptedOptions": 1
+        },
+        {
+          "question": "N3-B-v1-04",
+          "entryId": 1302090,
+          "form": "参加",
+          "reading": "さんか",
+          "sense": 1,
+          "sourceHash": "3daa3da0f9941457655f575bdd8230aa9bc3256df8cd7217f9235f707516965b",
+          "optionsHash": "b0fe30bab9053fd5f2ea3ae73a81053ba0f829893be6bcb5211a01c617e22ea0",
+          "shard": "869eb6e668e38e1ab4ab/entries/586.json",
+          "shardHash": "ac4dd596a411f493c91b8eccd931ffb2b086dbd043b9682d33145a7d312f3450",
+          "acceptedOptions": 1
+        },
+        {
+          "question": "N3-B-v1-05",
+          "entryId": 1351680,
+          "form": "証明",
+          "reading": "しょうめい",
+          "sense": 1,
+          "sourceHash": "d1821342b9d8fd4f00ab4111c9a18b522cba4a989e3e626cd7e7cb9d97a6d8d9",
+          "optionsHash": "7acc8b85281a9802b662129d0efd607fdb4f1baee7f5ba72fb0d8157ae101368",
+          "shard": "869eb6e668e38e1ab4ab/entries/0.json",
+          "shardHash": "da4a80810a3792bb7dab91b6154628c071a92034ebd8edf5ea5d532d409bc19a",
+          "acceptedOptions": 1
+        },
+        {
+          "question": "N3-B-v1-06",
+          "entryId": 1374700,
+          "form": "制限",
+          "reading": "せいげん",
+          "sense": 1,
+          "sourceHash": "ca2d000f7e30ccf817d43300571b58669521987f22dd1a1b4e29922ece094dd2",
+          "optionsHash": "45d1bd8b6a9692adaf0856b25c4d2408a21d4edec39d81960d61af7ccd25e7a2",
+          "shard": "869eb6e668e38e1ab4ab/entries/492.json",
+          "shardHash": "d6a684e931356b19be67635f008d0d2a540ba76cf660246e5793f915f0dc6059",
+          "acceptedOptions": 1
+        },
+        {
+          "question": "N3-B-v1-07",
+          "entryId": 1422050,
+          "form": "遅刻",
+          "reading": "ちこく",
+          "sense": 1,
+          "sourceHash": "fb8b630bbab9f594135bdd9ae8e05707a9f3156c0871f9ba13a3295c75962bd2",
+          "optionsHash": "de32cca6b4aaaf73b1905413a8b1fea9eee2f712b8073a614db47dbab6e23a4c",
+          "shard": "869eb6e668e38e1ab4ab/entries/738.json",
+          "shardHash": "3ca5901b5d00b920e4d789a8e0babe1518acd435a55f7f44e15b8968925b8f9f",
+          "acceptedOptions": 1
+        },
+        {
+          "question": "N3-B-v1-08",
+          "entryId": 1442260,
+          "form": "伝統",
+          "reading": "でんとう",
+          "sense": 1,
+          "sourceHash": "d0824098765db12b96faaa5aa6aff7077c2d01efce18c9ae18aabcdb989bdbfb",
+          "optionsHash": "9e8c786c01d6ed9bebe9c5067fd86ee9fa067dd5765067fea8ee62268dbaff66",
+          "shard": "869eb6e668e38e1ab4ab/entries/468.json",
+          "shardHash": "adac03d2d19159fd089d30333e2ff5cf2e8736eca04df2499f91a5a213be92d4",
+          "acceptedOptions": 1
+        },
+        {
+          "question": "N3-B-v1-09",
+          "entryId": 1477840,
+          "form": "発表",
+          "reading": "はっぴょう",
+          "sense": 1,
+          "sourceHash": "931398481545ac0e758575c170a92dd1fa91b294104685f2f11577c5761b6e09",
+          "optionsHash": "32b23ed0223d59279f6e8e13db48bf99493aa0aead53f68bea6dacf83bcee526",
+          "shard": "869eb6e668e38e1ab4ab/entries/208.json",
+          "shardHash": "4e2837db7b755e2b18268d83c719a1e69d952bf9b3866df3dd5ba58d0d00d5c6",
+          "acceptedOptions": 1
+        },
+        {
+          "question": "N3-B-v1-10",
+          "entryId": 1518180,
+          "form": "豊富",
+          "reading": "ほうふ",
+          "sense": 1,
+          "sourceHash": "579cbef33e05af70027faf671b5cabfcf3b7dfc9b95c07d4df53bb3b74f1b49c",
+          "optionsHash": "d13dfeda235e5fa15d3a06924b7f73aabd701cf66aaad9fdb757118777f8beee",
+          "shard": "869eb6e668e38e1ab4ab/entries/612.json",
+          "shardHash": "158d2f234fd4a8798916c7eb5444ed9e68a9e22a7f9815eba5f1efeb27689dd2",
+          "acceptedOptions": 1
+        }
+      ]
+    },
+    {
+      "id": "N2-A-v1",
+      "category": "reading",
+      "digest": "70df9766fb9f2256b6925d86a77cd6340a067a17e63bf7ea45eb3fb8edbd99d2",
+      "review": "catalog-checked",
+      "evidence": [
+        {
+          "question": "N2-A-v1-01",
+          "entryId": 1176260,
+          "form": "園芸",
+          "reading": "えんげい",
+          "sense": 1,
+          "sourceHash": "297334aa68ccc7a8fc080f479badca16c5b8375279d0797123a0946126ea6115",
+          "optionsHash": "34e6f79c3bb44d4d9ef2e06b64569beec8586ba3ee156116bddc9d10f5d4a26c",
+          "shard": "869eb6e668e38e1ab4ab/entries/708.json",
+          "shardHash": "c06b927c8348775c6733e7c630a8c3fa7b58f568e072c8cada77abfd2d6c5b04",
+          "acceptedOptions": 1
+        },
+        {
+          "question": "N2-A-v1-02",
+          "entryId": 1196170,
+          "form": "過剰",
+          "reading": "かじょう",
+          "sense": 1,
+          "sourceHash": "67e6bc3a105b3ad13552d600a1618d17bcb79e924b1e72fa144d79016796ab14",
+          "optionsHash": "a5612aa5aa2a5e1895fc6d15dc218c9f94cac9d33cb04ca143d5a1dfbc50c36a",
+          "shard": "869eb6e668e38e1ab4ab/entries/138.json",
+          "shardHash": "9f89374d62b3b7c023514fc74a7af499f5e9ec639d7cd135429196108a66be39",
+          "acceptedOptions": 1
+        },
+        {
+          "question": "N2-A-v1-03",
+          "entryId": 1205950,
+          "form": "確率",
+          "reading": "かくりつ",
+          "sense": 1,
+          "sourceHash": "0783d3f76f6407b91ac358442d0a58e99f2c1c31641b2fb48798b73a992d8c5e",
+          "optionsHash": "adaf46b84ea2abdc85e0d8104ced61da9a51caf4672039df51533cfcdca714fc",
+          "shard": "869eb6e668e38e1ab4ab/entries/702.json",
+          "shardHash": "089c2d5cfea005e12bed2695cb799eab72de4b33be579e6b05195cffe55538ef",
+          "acceptedOptions": 1
+        },
+        {
+          "question": "N2-A-v1-04",
+          "entryId": 1207340,
+          "form": "楽器",
+          "reading": "がっき",
+          "sense": 1,
+          "sourceHash": "36d9177632dfca8eef63ad07b18d9d54ca028a33540140e514d4bcb5360d57d6",
+          "optionsHash": "5cc210affdebce0da9366a022c815702a422e1c2b2b67c2dc0976f41dc7d56cd",
+          "shard": "869eb6e668e38e1ab4ab/entries/44.json",
+          "shardHash": "d6f0946ea258fa483db85bbdcb7114a79af07d5b887e02ce17adcb3964bab919",
+          "acceptedOptions": 1
+        },
+        {
+          "question": "N2-A-v1-05",
+          "entryId": 1215200,
+          "form": "鑑賞",
+          "reading": "かんしょう",
+          "sense": 1,
+          "sourceHash": "f1ed01de5a9f72b87c701b012256743e59005b3635c454bcad40edd126242c92",
+          "optionsHash": "d3fbb657a0bb1a23b0b8c83af7ddc47cfd9fa2b08cab646b94bdbe33a265405c",
+          "shard": "869eb6e668e38e1ab4ab/entries/736.json",
+          "shardHash": "59a444ec997ad64579fa8451d3b32a0556e582c9a5d04a02f8403ffb9aefb664",
+          "acceptedOptions": 1
+        },
+        {
+          "question": "N2-A-v1-06",
+          "entryId": 1255110,
+          "form": "血圧",
+          "reading": "けつあつ",
+          "sense": 1,
+          "sourceHash": "990e88dde558f5e1dd862d038e6351b9fc3ecd8074e761b5208ddbf093b46ace",
+          "optionsHash": "ec199f8265a1d0f5cf3123cb6ae7d7564e8a94d925b3d6d90ddf2f80a38c3411",
+          "shard": "869eb6e668e38e1ab4ab/entries/710.json",
+          "shardHash": "e54cda0d9fbc57cee77b46967138304279520b9c0d86ba7575fd3d61ba388324",
+          "acceptedOptions": 1
+        },
+        {
+          "question": "N2-A-v1-07",
+          "entryId": 1298800,
+          "form": "撮影",
+          "reading": "さつえい",
+          "sense": 1,
+          "sourceHash": "fb37431746ede160a5c81916daf37f9c2d68e7ce30b93839d80aa4536489eb1b",
+          "optionsHash": "21b9537a91eee371bc529b50d998c8b53cd9c2e58395f2844792f8bc1b858d32",
+          "shard": "869eb6e668e38e1ab4ab/entries/368.json",
+          "shardHash": "ad8bd57a8d450ad0539151611b04160417e584017380e30638818183e94d9d0d",
+          "acceptedOptions": 1
+        },
+        {
+          "question": "N2-A-v1-08",
+          "entryId": 1363130,
+          "form": "申請",
+          "reading": "しんせい",
+          "sense": 1,
+          "sourceHash": "ca1629d8753f02618f41fa34c9864a38e41c91baac8f10f4937e042c100d1d7e",
+          "optionsHash": "f6f52cf1e1d323de334eb0a278cbc480f8f7984f3f90a09a8096c1c172e36f6e",
+          "shard": "869eb6e668e38e1ab4ab/entries/186.json",
+          "shardHash": "8aaf0fde1017f96a7c3397ac6db369b03f90cabcd79769857aefd679d4783378",
+          "acceptedOptions": 1
+        },
+        {
+          "question": "N2-A-v1-09",
+          "entryId": 1427980,
+          "form": "彫刻",
+          "reading": "ちょうこく",
+          "sense": 1,
+          "sourceHash": "5c64ec68e0bf39c5154712f4652d0ed6708dc91a8d6019cc2bb212d6b8fbad4f",
+          "optionsHash": "7b87b6f2045d3a0798c843a838a15ae8d31d5322b4cabd6fc346651a5e795494",
+          "shard": "869eb6e668e38e1ab4ab/entries/524.json",
+          "shardHash": "411b2192fd95c97e59f99238a2d62c18917c868036c3dabf78dbcdd42968a17b",
+          "acceptedOptions": 1
+        },
+        {
+          "question": "N2-A-v1-10",
+          "entryId": 1505330,
+          "form": "文献",
+          "reading": "ぶんけん",
+          "sense": 1,
+          "sourceHash": "381e1472838353fc894d801994cac016ecb422f4897f079e17ad23cd83a65d33",
+          "optionsHash": "343ae62b90c439901f76291946ae1c52b93c9feeb68a57c84047e3e80ce5dcc1",
+          "shard": "869eb6e668e38e1ab4ab/entries/50.json",
+          "shardHash": "8fe3c457f92c3d461688fe8ed3e5554f2317e03161bcc355051bd283e854eb72",
+          "acceptedOptions": 1
+        }
+      ]
+    },
+    {
+      "id": "N2-B-v1",
+      "category": "reading",
+      "digest": "7fd28b1d9576e511a1b8c93a6657f87c79ac4fb5de09ed2e5290684f221b8d71",
+      "review": "catalog-checked",
+      "evidence": [
+        {
+          "question": "N2-B-v1-01",
+          "entryId": 1183390,
+          "form": "温室",
+          "reading": "おんしつ",
+          "sense": 1,
+          "sourceHash": "665686c7357535b771ceca143dc6b0843b6f058e94314de73e6d2c7edd0402ed",
+          "optionsHash": "29d801f8f0e6eef300128d766ad569a33b6b1f6e9228642415e11e32fb0180fd",
+          "shard": "869eb6e668e38e1ab4ab/entries/670.json",
+          "shardHash": "9d414d363a1b60e348f1d4c3747d73062f09fcdc2043445bd7bc6307f245b3ac",
+          "acceptedOptions": 1
+        },
+        {
+          "question": "N2-B-v1-02",
+          "entryId": 1195790,
+          "form": "課税",
+          "reading": "かぜい",
+          "sense": 1,
+          "sourceHash": "b4ea32e38d74a778159649b10aaa58ca50ac6eebbc83d0045ad963659b7b9a67",
+          "optionsHash": "5cf14ff3fb229dc88ce8bf8a20738caefd28fe37247aae2c96dd03beb9ebdae0",
+          "shard": "869eb6e668e38e1ab4ab/entries/782.json",
+          "shardHash": "a59086eeb0aa064a5b8b85bf27c16d3d1f7322e858a7ad68a03a8e910e4f8902",
+          "acceptedOptions": 1
+        },
+        {
+          "question": "N2-B-v1-03",
+          "entryId": 1210100,
+          "form": "乾電池",
+          "reading": "かんでんち",
+          "sense": 1,
+          "sourceHash": "dfe5d5b300f9b5fc3312d67376f73109f4645c7a88ff062854cd313d7781c1ba",
+          "optionsHash": "628dd94da1c7bd25b14697127ca066863113c39be13401928a09725f5cacdc54",
+          "shard": "869eb6e668e38e1ab4ab/entries/756.json",
+          "shardHash": "3b9ca179ca896c3852a15281bd1bf72ccb137afe111d4852ffd5964480729264",
+          "acceptedOptions": 1
+        },
+        {
+          "question": "N2-B-v1-04",
+          "entryId": 1232990,
+          "form": "漁業",
+          "reading": "ぎょぎょう",
+          "sense": 1,
+          "sourceHash": "b4c22dd1126711dbf82bccd7d28478516100d446e3868dc3f7d603fe771b5ba0",
+          "optionsHash": "a502a3617848cf4dd05b5b88c0bff656a767c5c665100ac0c851ef888ebbe4cc",
+          "shard": "869eb6e668e38e1ab4ab/entries/94.json",
+          "shardHash": "68a2c477a1e7f8f2bb97d5ecdceec1990b6e27aba8737a04b82372d8b1c3ca0f",
+          "acceptedOptions": 1
+        },
+        {
+          "question": "N2-B-v1-05",
+          "entryId": 1251810,
+          "form": "継続",
+          "reading": "けいぞく",
+          "sense": 1,
+          "sourceHash": "4c721324d718a912f1a2eee4901624f8100c16ecf2f0bea07824d6c68ac92d7b",
+          "optionsHash": "3d4c62774cfdb726fba6057f9a8a52318d0df5eae6a3a41278226148760daf80",
+          "shard": "869eb6e668e38e1ab4ab/entries/482.json",
+          "shardHash": "0524e83f28c7a321658dc1dbfe9755d0e3c6ec45b03d9e7038e9f41541753e0e",
+          "acceptedOptions": 1
+        },
+        {
+          "question": "N2-B-v1-06",
+          "entryId": 1260660,
+          "form": "顕微鏡",
+          "reading": "けんびきょう",
+          "sense": 1,
+          "sourceHash": "5204640ea26db3d1555c2349200315395ae6634c936950651607cf7ea8f60ef2",
+          "optionsHash": "9a2382967755cd46406165de892ed1f6dbef8f70fddec4c5733e8eefb097341f",
+          "shard": "869eb6e668e38e1ab4ab/entries/116.json",
+          "shardHash": "b590fb7ef6fdc5570724f5cbaee6d6e0d63cd4acf0d400b0c2c9cec69e54f8bb",
+          "acceptedOptions": 1
+        },
+        {
+          "question": "N2-B-v1-07",
+          "entryId": 1258660,
+          "form": "研修",
+          "reading": "けんしゅう",
+          "sense": 1,
+          "sourceHash": "88bc3da1ab9e3d07e3c73341e7bedbef8f06ffd0a88d7c5f08a3292ec51b05c0",
+          "optionsHash": "11576bc0ce42457ebcd3ad85f23c4301ee943c6addb174f5c27bcacbf44acc1c",
+          "shard": "869eb6e668e38e1ab4ab/entries/164.json",
+          "shardHash": "8c9a4176df209d5e7971858e50c993954b613985a2ada79526d132fc5f58a7e2",
+          "acceptedOptions": 1
+        },
+        {
+          "question": "N2-B-v1-08",
+          "entryId": 1341930,
+          "form": "純粋",
+          "reading": "じゅんすい",
+          "sense": 1,
+          "sourceHash": "2f4af75686766b5ecbb10a2ef17b40a46eb5ac537f937de6b9429571571db356",
+          "optionsHash": "6e7bc669cd8334aa2cbfcd7f606ecb1576f53f8af2632d92d30a5c527cfe2e36",
+          "shard": "869eb6e668e38e1ab4ab/entries/490.json",
+          "shardHash": "d565deeaa8d0b790c8d967d96b9f65bafd1f4bbeecfb1c7f6627680c67d06de6",
+          "acceptedOptions": 1
+        },
+        {
+          "question": "N2-B-v1-09",
+          "entryId": 1449710,
+          "form": "統計",
+          "reading": "とうけい",
+          "sense": 1,
+          "sourceHash": "dec63f94d1f4f02a729daa53322298644e878c5dc20fa253acbc67381ed9f5d5",
+          "optionsHash": "416e0cd492f90e1dda9bb1867da1214818487bcf4dbcb301018ee2ae54e6dbb2",
+          "shard": "869eb6e668e38e1ab4ab/entries/750.json",
+          "shardHash": "e1a027eabed471b61fed3721c792e7aceb3c178ef251d2115f8ea52b54207c9b",
+          "acceptedOptions": 1
+        },
+        {
+          "question": "N2-B-v1-10",
+          "entryId": 1533510,
+          "form": "面接",
+          "reading": "めんせつ",
+          "sense": 1,
+          "sourceHash": "e5a725dc1ef22f33f1f25eebc78417fe0a665f87dba203d5bf35d220ddf7337d",
+          "optionsHash": "e718e8b6bad1c9ed896769f5cd2f9470613eaf9209e5ea19e9fbea3b0b42bc52",
+          "shard": "869eb6e668e38e1ab4ab/entries/582.json",
+          "shardHash": "df96abc4ab874a9e277dee53383e6ffc573d29a751ad6c8cdaf0d36e1e0953de",
+          "acceptedOptions": 1
+        }
+      ]
+    },
+    {
+      "id": "N1-A-v1",
+      "category": "reading",
+      "digest": "8c898a7f0c36ed4b9033cb87db0184e5285286c30822cb25dfa611750ecff8e0",
+      "review": "catalog-checked",
+      "evidence": [
+        {
+          "question": "N1-A-v1-01",
+          "entryId": 1154540,
+          "form": "暗算",
+          "reading": "あんざん",
+          "sense": 1,
+          "sourceHash": "9d023f5684831f558e2c7a34b044be590070b9c76a5ba5575ccf6408219c522d",
+          "optionsHash": "0b60a9c4bd032adef26f86fb1cc81f6699aed5606642021adf95c67c83386ab2",
+          "shard": "869eb6e668e38e1ab4ab/entries/492.json",
+          "shardHash": "d6a684e931356b19be67635f008d0d2a540ba76cf660246e5793f915f0dc6059",
+          "acceptedOptions": 1
+        },
+        {
+          "question": "N1-A-v1-02",
+          "entryId": 1157970,
+          "form": "異動",
+          "reading": "いどう",
+          "sense": 1,
+          "sourceHash": "9468b0f020019108b64f8abd25073f54bbc0d75afcd0750a8af2b7ba6f3ac55d",
+          "optionsHash": "298d674e2dcb44b905e61e04799286763e397e839e7f43fb340eecf34ede0814",
+          "shard": "869eb6e668e38e1ab4ab/entries/850.json",
+          "shardHash": "7829a14978526f000f09f42c485086481d6120788a0c020e252ee01011f362e8",
+          "acceptedOptions": 1
+        },
+        {
+          "question": "N1-A-v1-03",
+          "entryId": 1161470,
+          "form": "一括",
+          "reading": "いっかつ",
+          "sense": 1,
+          "sourceHash": "32519eaa3e6c8cfd34591be305cff036c1a6a700b466f85d19e1ee975c07762c",
+          "optionsHash": "e5bff219913f49c979312bb846a077f517a7f3f260fb22f207800e0045ac952d",
+          "shard": "869eb6e668e38e1ab4ab/entries/254.json",
+          "shardHash": "e9b20c011ed4a4ce13d0fe17cd6f988938262e3a40be4875322118be3a487d99",
+          "acceptedOptions": 1
+        },
+        {
+          "question": "N1-A-v1-04",
+          "entryId": 1168120,
+          "form": "印鑑",
+          "reading": "いんかん",
+          "sense": 1,
+          "sourceHash": "8c07debcfdb894ec72c913eb138c5240c28e0e8bd4f17f1cc099a5d1331b2c98",
+          "optionsHash": "a17d5102a5ad845bfbb25e7d15d70dc963eef7ebd2e09efdc24ac6926a3f13f2",
+          "shard": "869eb6e668e38e1ab4ab/entries/760.json",
+          "shardHash": "f4549c913e7b4d85836441817177e6650a95ae40f337718791d0dad0564e6089",
+          "acceptedOptions": 1
+        },
+        {
+          "question": "N1-A-v1-05",
+          "entryId": 1173010,
+          "form": "運搬",
+          "reading": "うんぱん",
+          "sense": 1,
+          "sourceHash": "85dd6f12b6d53e67db7c14d6e574124f5ead1ccbbec13a61b780def004a6d4a1",
+          "optionsHash": "f5b3dbc9dd051671a9b1ecc6b8cd79c81360c45742a73e730526d1d9a9a51037",
+          "shard": "869eb6e668e38e1ab4ab/entries/530.json",
+          "shardHash": "c9e8107b320787caae7f6a9b453c710c2a15ad6ea4a8b8a1dc7b9a237f18a096",
+          "acceptedOptions": 1
+        },
+        {
+          "question": "N1-A-v1-06",
+          "entryId": 1204480,
+          "form": "概念",
+          "reading": "がいねん",
+          "sense": 1,
+          "sourceHash": "0afc62d5ace7e8716639b7d6d98bcf52504b0a8cf4ba4da408da9f315b858ef7",
+          "optionsHash": "dedb4569e08177dc163b24c3d0709d1c65e598ec7ff8a4b573e3251aad36f574",
+          "shard": "869eb6e668e38e1ab4ab/entries/256.json",
+          "shardHash": "5fa26d589a9c3a140eacdbe27464cd5a35a160f55f58287690319a4f2f84b122",
+          "acceptedOptions": 1
+        },
+        {
+          "question": "N1-A-v1-07",
+          "entryId": 1205750,
+          "form": "獲得",
+          "reading": "かくとく",
+          "sense": 1,
+          "sourceHash": "1c1f8549cabcc56ce435c4151e7099f4880e137a0b656d2f7dc0f58693309eda",
+          "optionsHash": "52bc3fe84c08f3623ab53bb5ef4662ff1b358d81a944c9453c2851fc2fa84448",
+          "shard": "869eb6e668e38e1ab4ab/entries/502.json",
+          "shardHash": "46231a4f1031adc2c55ed203b96b999cdcb89093f3ab02d4672f2b4121896e53",
+          "acceptedOptions": 1
+        },
+        {
+          "question": "N1-A-v1-08",
+          "entryId": 1211120,
+          "form": "勧誘",
+          "reading": "かんゆう",
+          "sense": 1,
+          "sourceHash": "5d05e573bcde6e6a524a513e6032a1fd877bbd00a757acf6cf43d5b52339be18",
+          "optionsHash": "a21979f50c66a96f7ac50e2aa3b35a10d87df9a7ee23d89e629d41e2e1962db9",
+          "shard": "869eb6e668e38e1ab4ab/entries/752.json",
+          "shardHash": "fffe66e6575a417dd3fdfcba7f35edc12baf42c66f5bee5431ae1b38fec3c0ab",
+          "acceptedOptions": 1
+        },
+        {
+          "question": "N1-A-v1-09",
+          "entryId": 1220670,
+          "form": "棄権",
+          "reading": "きけん",
+          "sense": 1,
+          "sourceHash": "64f307a953f770caafae19e92cbb1f1b2e3ff148197789df1945aa7404e069af",
+          "optionsHash": "2c2c56fc56b755391f4a8f234e4d90a53648fc41e1ccbf3fda4252634465b69c",
+          "shard": "869eb6e668e38e1ab4ab/entries/62.json",
+          "shardHash": "ac38e3c7eb4db21e75e59775101d4ef1bae9e76e7351ca95c32c9c6d92ef913b",
+          "acceptedOptions": 1
+        },
+        {
+          "question": "N1-A-v1-10",
+          "entryId": 1262830,
+          "form": "厳密",
+          "reading": "げんみつ",
+          "sense": 1,
+          "sourceHash": "ca92ecaf4d9357fcb6362e4148a8d72b29fe17ad0b1cc65cc1d2299cafc67f3e",
+          "optionsHash": "09303c4a62d9530bd57219d291d1d98e7db357ab35c005998c06ebf1b2df6520",
+          "shard": "869eb6e668e38e1ab4ab/entries/238.json",
+          "shardHash": "559cd708e78b0064c2878cd9ecf9e3684f9f9930728e877838eb29555f4b45e2",
+          "acceptedOptions": 1
+        }
+      ]
+    },
+    {
+      "id": "N1-B-v1",
+      "category": "reading",
+      "digest": "a75833f2ad450372ce44778affe1b4a44b83773ceff810fd60fd281b29f49cc2",
+      "review": "catalog-checked",
+      "evidence": [
+        {
+          "question": "N1-B-v1-01",
+          "entryId": 1158280,
+          "form": "移住",
+          "reading": "いじゅう",
+          "sense": 1,
+          "sourceHash": "1338d77aeac37214bd712bfcfde6382d7ad8fde35ab0909328d832795d377a0a",
+          "optionsHash": "8c4766944f79189133d96555b1b5e5c737761d37e02cc46985b33cb0b9d2d0cd",
+          "shard": "869eb6e668e38e1ab4ab/entries/136.json",
+          "shardHash": "4a07f5a7b2bee27b09fd3cc8685e5b2e1b4d54d5c0cc86f4634b6611afb95f7b",
+          "acceptedOptions": 1
+        },
+        {
+          "question": "N1-B-v1-02",
+          "entryId": 1180030,
+          "form": "応募",
+          "reading": "おうぼ",
+          "sense": 1,
+          "sourceHash": "9e4ebb8afd1d3ca14925ce5e8e30de7fac89a7ecaf81076a57065985f5b9ba49",
+          "optionsHash": "77b0ecb6b8f5de80df0c006f0ebab87983acd7a9f91eab45ec8310baa7ec4d78",
+          "shard": "869eb6e668e38e1ab4ab/entries/382.json",
+          "shardHash": "56eb729b2a162cc3ca25f85ba388555468a5d2348e8b2f6ce8628f279ea7e0e8",
+          "acceptedOptions": 1
+        },
+        {
+          "question": "N1-B-v1-03",
+          "entryId": 1198060,
+          "form": "介護",
+          "reading": "かいご",
+          "sense": 1,
+          "sourceHash": "ebe0e8aa5efb691ac84d20a46f0e0d9ae922e34ff436821d8def9320ae345093",
+          "optionsHash": "44c25e057e941be17168d3202740d045163d166f668dbb06570a48c0380016d1",
+          "shard": "869eb6e668e38e1ab4ab/entries/1004.json",
+          "shardHash": "636e3db47fc3d128d09faedf15a7552c19f9e821fdd525d7456c40baf7e203e0",
+          "acceptedOptions": 1
+        },
+        {
+          "question": "N1-B-v1-04",
+          "entryId": 1201060,
+          "form": "改訂",
+          "reading": "かいてい",
+          "sense": 1,
+          "sourceHash": "3d6219b30bd465033e4ce907a1a21c97163dd98c63bdbe883884757d942558aa",
+          "optionsHash": "bc34338d07e72b0c1005f96d8073d9c59c18a67c2042ab71b4c9bc647b33acff",
+          "shard": "869eb6e668e38e1ab4ab/entries/932.json",
+          "shardHash": "3a2ce39c5819d830abfd19492beb5832ef5cc5bdba996a926c55a6015039f1d4",
+          "acceptedOptions": 1
+        },
+        {
+          "question": "N1-B-v1-05",
+          "entryId": 1203080,
+          "form": "階層",
+          "reading": "かいそう",
+          "sense": 1,
+          "sourceHash": "50c4a4fa7487cdbbd85ceafa6ca0deb6983495deda11703665dc12c52ede9061",
+          "optionsHash": "7e78aea43e03aff4c549d71a41e9db81a14e7d203416a209e3302a6d80bde9ae",
+          "shard": "869eb6e668e38e1ab4ab/entries/904.json",
+          "shardHash": "4c40f554bc0c8a5ac752733ed3b68ecda4ba19ccbab9956ebb7c4b7e5f185f16",
+          "acceptedOptions": 1
+        },
+        {
+          "question": "N1-B-v1-06",
+          "entryId": 1211860,
+          "form": "官僚",
+          "reading": "かんりょう",
+          "sense": 1,
+          "sourceHash": "7cc1bca65ba14749467d9094b955ddd0956f556031ce2d97ca41e4cea50f3a7d",
+          "optionsHash": "c6cda7b0d8fc7fded9cd1f0ee07cadedc397c29d88ace2274d983d7b4d59613d",
+          "shard": "869eb6e668e38e1ab4ab/entries/468.json",
+          "shardHash": "adac03d2d19159fd089d30333e2ff5cf2e8736eca04df2499f91a5a213be92d4",
+          "acceptedOptions": 1
+        },
+        {
+          "question": "N1-B-v1-07",
+          "entryId": 1260320,
+          "form": "賢明",
+          "reading": "けんめい",
+          "sense": 1,
+          "sourceHash": "fd090599619d937c172ebdf5ee69eb515a96fcecacbad32f5b14034a029c8947",
+          "optionsHash": "419e97bb7d20508db0aedacfe3386fd3922cd1f286725928fa142b33c3efed9d",
+          "shard": "869eb6e668e38e1ab4ab/entries/800.json",
+          "shardHash": "041a44c30b5a16545f384972ec7843bd83524c8904110e73c3f84ed32309cb92",
+          "acceptedOptions": 1
+        },
+        {
+          "question": "N1-B-v1-08",
+          "entryId": 1296810,
+          "form": "財源",
+          "reading": "ざいげん",
+          "sense": 1,
+          "sourceHash": "b9869046f687d5ea08715766e6ecc7f21ca7383875b183190ff66c90c0313a12",
+          "optionsHash": "dce194ea77e77c1ff46dd5f9a3cff376994e7464ee635f183ca18aa19ef45ffc",
+          "shard": "869eb6e668e38e1ab4ab/entries/426.json",
+          "shardHash": "d5ebbe29df08805d705d3989fd30119dc47e5c16a0225a7608d6a1cbd7c7954c",
+          "acceptedOptions": 1
+        },
+        {
+          "question": "N1-B-v1-09",
+          "entryId": 1318980,
+          "form": "辞職",
+          "reading": "じしょく",
+          "sense": 1,
+          "sourceHash": "28de1d854db925dcc7c2bdf5c708c32f0cb0023f1af3afb9fe01b903170d6dfa",
+          "optionsHash": "4969027ba028070be52e53a5d19350ae6bee57b2a069845aca39d4d89cc1967e",
+          "shard": "869eb6e668e38e1ab4ab/entries/68.json",
+          "shardHash": "7e8a69bffef2fdbf589648ed13b1b138c1df5fe0f376894857df7c9b1721a360",
+          "acceptedOptions": 1
+        },
+        {
+          "question": "N1-B-v1-10",
+          "entryId": 1366160,
+          "form": "進展",
+          "reading": "しんてん",
+          "sense": 1,
+          "sourceHash": "0f0bd3512f9c04e1477cf59fa7b475310b09792162a9c3ab0e7f2777e6073b72",
+          "optionsHash": "734f328b8e1407664f6e80cf70c96e21a1c21800035c6a3874ff1c9546f8f66c",
+          "shard": "869eb6e668e38e1ab4ab/entries/144.json",
+          "shardHash": "316019a37dac97e8bd913922706f33f7dfaf0861b0bdc0c671b0bc479f3760d0",
+          "acceptedOptions": 1
+        }
+      ]
+    }
+  ]
+}

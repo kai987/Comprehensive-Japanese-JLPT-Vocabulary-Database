@@ -1,0 +1,45 @@
+import {writeFileSync,readFileSync,cpSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+import assert from 'node:assert/strict';
+const {W,LIVE,PLAYWRIGHT_MODULE}=process.env,{chromium}=await import(PLAYWRIGHT_MODULE);
+const [kind,mode]=process.argv.slice(2),root=kind==='public'?LIVE:'http://127.0.0.1:18806/';
+const source=W+'/'+kind+'-'+mode+'-original';
+cpSync(W+'/'+kind+'-original',source,{recursive:true});
+const ctx=await chromium.launchPersistentContext(source,{headless:true}),p=ctx.pages()[0]??await ctx.newPage();
+const at=s=>p.locator(s),btn=name=>p.getByRole('button',{name,exact:true});
+const marker=()=>p.evaluate(async()=> (await (await caches.match(new URL('./offline-version',location.href).href)).json()));
+try{
+ await p.goto(root+'#review/exam');
+ await at('.exam-config').waitFor();
+ assert.equal(await at('script[type=module]').getAttribute('src'),'./assets/index-CqiPF8Bv.js');
+ await p.getByRole('radio',{name:'Untimed'}).check();await btn('Start set').click();
+ await at('.answer-grid button').first().click();await at('.answer-grid [aria-pressed=true]').waitFor();await btn('Flag question').click();await btn('Remove flag').waitFor();
+ await at('.offline-panel summary').click();await at('.offline-current strong').filter({hasText:'N5'}).waitFor();
+ await at('.offline-choice select').selectOption(mode==='full'?'':'N4');await btn('Download dictionary').click();
+ let partial;
+ if(mode==='full'){
+  await at('.offline-current strong').filter({hasText:'Full dictionary'}).waitFor({timeout:850000});
+  await at('.offline-actions .secondary').waitFor();
+  const n5=at('[data-pack=N5]');await n5.getByRole('button',{name:'Remove offline data'}).click();await btn('Confirm removal').click();await n5.waitFor({state:'detached'});
+ }else{
+  partial=await p.evaluate(async()=>{
+   const until=Date.now()+22000;
+   while(Date.now()<until){
+    const old=await (await caches.match(new URL('./offline-version',location.href))).json();
+    const name=(await caches.keys()).find(k=>k.includes(':catalog:')&&!k.includes(old.hash));
+    const n=name?(await (await caches.open(name)).keys()).length:0;
+    if(n>1&&document.querySelector('.offline-actions button')?.innerText==='Cancel'){
+     document.querySelector('.offline-actions button').click();
+     return {files:n,key:name.split(':catalog:')[1]};
+    }
+    await new Promise(r=>setTimeout(r,3));
+   }
+   throw Error('No pause point');
+  });
+  await btn('Resume download').waitFor();
+ }
+ const saved=await marker();assert.equal(saved.level,mode==='full'?undefined:'N5');
+ await ctx.setOffline(true);await p.reload();await btn('Remove flag').waitFor();assert.equal(await at('.answer-grid [aria-pressed=true]').count(),1);
+ const receipt={root,mode,hash:saved.hash,bytes:saved.bytes,partial,version:'2.7.0',syntheticOnly:true,openExam:true};
+ writeFileSync(W+'/'+kind+'-'+mode+'-before.json',JSON.stringify(receipt,null,2)+'\n');console.log(receipt)
+}finally{await ctx.close()}

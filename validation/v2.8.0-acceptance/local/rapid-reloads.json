@@ -1,0 +1,10 @@
+{
+  "root": "http://127.0.0.1:18805/",
+  "script": "./assets/index-D5LXWeMP.js",
+  "checks": 10,
+  "answerAndFlagRecovered": 10,
+  "pendingAfterRecovery": 0,
+  "unanswered": 0,
+  "reports": 1,
+  "errors": []
+}

@@ -1,0 +1,109 @@
+{
+  "entry": "./assets/index-D5LXWeMP.js",
+  "engine": "firefox",
+  "version": "157.0",
+  "root": "http://127.0.0.1:18805/",
+  "checks": [
+    "Four context senses isolated, literal text and one bookmark",
+    "Search, filters, two memberships, rename, collection-only deletion",
+    "Explicit private export and ordinary backup isolation",
+    "Explicit review creation, removal preserves the study backup",
+    "Private round-trip, duplicate, damage, default keep and explicit replacement",
+    "Interrupted browser write rolled back",
+    "Four reordered sense fingerprints verified, changed meaning explicitly reassigned"
+  ],
+  "widths": [
+    {
+      "kind": "editor",
+      "width": 320,
+      "count": 6,
+      "excess": 0,
+      "minWidth": 60.366668701171875,
+      "minHeight": 44
+    },
+    {
+      "kind": "editor",
+      "width": 375,
+      "count": 6,
+      "excess": 0,
+      "minWidth": 60.366668701171875,
+      "minHeight": 44
+    },
+    {
+      "kind": "editor",
+      "width": 390,
+      "count": 6,
+      "excess": 0,
+      "minWidth": 60.366668701171875,
+      "minHeight": 44
+    },
+    {
+      "kind": "editor",
+      "width": 430,
+      "count": 6,
+      "excess": 0,
+      "minWidth": 60.36665344238281,
+      "minHeight": 44
+    },
+    {
+      "kind": "editor",
+      "width": 768,
+      "count": 6,
+      "excess": 0,
+      "minWidth": 66.36666870117188,
+      "minHeight": 44
+    },
+    {
+      "kind": "library",
+      "width": 320,
+      "count": 18,
+      "excess": 0,
+      "minWidth": 60.366668701171875,
+      "minHeight": 44
+    },
+    {
+      "kind": "library",
+      "width": 375,
+      "count": 18,
+      "excess": 0,
+      "minWidth": 60.366668701171875,
+      "minHeight": 44
+    },
+    {
+      "kind": "library",
+      "width": 390,
+      "count": 18,
+      "excess": 0,
+      "minWidth": 60.366668701171875,
+      "minHeight": 44
+    },
+    {
+      "kind": "library",
+      "width": 430,
+      "count": 18,
+      "excess": 0,
+      "minWidth": 60.36665344238281,
+      "minHeight": 44
+    },
+    {
+      "kind": "library",
+      "width": 768,
+      "count": 18,
+      "excess": 0,
+      "minWidth": 66.36666870117188,
+      "minHeight": 44
+    }
+  ],
+  "leaks": 0,
+  "unexpected": 0,
+  "pageErrors": 0,
+  "synthetic": true,
+  "privateDataInReport": false,
+  "sourceEntry": 1207610,
+  "senseNumbers": [
+    3,
+    4,
+    5,
+    11
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "root": "https://kai987.github.io/Comprehensive-Japanese-JLPT-Vocabulary-Database/",
+  "lessons": [
+    {
+      "level": "N5",
+      "lesson": 2,
+      "index": 1,
+      "form": "朝",
+      "answer": "あさ",
+      "options": [
+        "あそこ",
+        "あさ",
+        "あそぶ",
+        "あし"
+      ]
+    },
+    {
+      "level": "N5",
+      "lesson": 6,
+      "index": 4,
+      "form": "一",
+      "answer": "いち",
+      "options": [
+        "いち",
+        "いす",
+        "いつつ",
+        "いつか"
+      ]
+    },
+    {
+      "level": "N4",
+      "lesson": 21,
+      "index": 7,
+      "form": "子",
+      "answer": "こ",
+      "options": [
+        "こうぎ",
+        "こうがい",
+        "こ",
+        "けんぶつ"
+      ]
+    },
+    {
+      "level": "N1",
+      "lesson": 33,
+      "index": 1,
+      "form": "乙",
+      "answer": "おつ",
+      "options": [
+        "おとめ",
+        "おとも",
+        "おつ",
+        "おどす"
+      ]
+    }
+  ],
+  "practice": [
+    {
+      "form": "並ぶ",
+      "options": [
+        "ならぶ",
+        "とおい",
+        "とおか",
+        "どうぞ"
+      ],
+      "answer": "ならぶ"
+    },
+    {
+      "form": "洋服",
+      "options": [
+        "みなさん",
+        "ようふく",
+        "らいげつ",
+        "やさしい"
+      ],
+      "answer": "ようふく"
+    },
+    {
+      "form": "目",
+      "options": [
+        "む",
+        "よ",
+        "と",
+        "め"
+      ],
+      "answer": "め"
+    },
+    {
+      "form": "南",
+      "options": [
+        "やすみ",
+        "みなみ",
+        "みどり",
+        "ならう"
+      ],
+      "answer": "みなみ"
+    },
+    {
+      "form": "郵便局",
+      "options": [
+        "まんねんひつ",
+        "どういたしまして",
+        "ゆうびんきょく",
+        "りゅうがくせい"
+      ],
+      "answer": "ゆうびんきょく"
+    }
+  ],
+  "errors": []
+}

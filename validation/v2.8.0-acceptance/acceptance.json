@@ -1,0 +1,332 @@
+{
+  "version": "2.8.0",
+  "base": "4637808762b77017f637f490032040340be866b1",
+  "head": "f175303fc31495a9c4883b86425f72c469004338",
+  "testMerge": "62705467ebd01699d4d572ea0cf7e01e4dfbe5c4",
+  "merge": "d78a9713ddb5281bbc0492ff504c7434eab43eb2",
+  "tree": "f20ef25a0b30bff088bd1ce663719ee32853c82e",
+  "development": {
+    "branch": "feat/v2.8.0-personal-vocabulary",
+    "url": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/tree/feat/v2.8.0-personal-vocabulary",
+    "head": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/commit/f175303fc31495a9c4883b86425f72c469004338"
+  },
+  "archive": {
+    "branch": "archive/v2.8.0-acceptance",
+    "url": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/tree/archive/v2.8.0-acceptance/validation/v2.8.0-acceptance",
+    "parent": "d78a9713ddb5281bbc0492ff504c7434eab43eb2",
+    "checksums": "SHA256SUMS"
+  },
+  "pullRequest": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/pull/105",
+  "baseUrl": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/commit/4637808762b77017f637f490032040340be866b1",
+  "mergeUrl": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/commit/d78a9713ddb5281bbc0492ff504c7434eab43eb2",
+  "priorAcceptance": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/tree/dca319e8ed6ca3bd7b3e3d3a15e141f145d09f87/validation/v2.7.0-acceptance",
+  "prCI": {
+    "Catalog memory and browser performance": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/49041236336",
+    "Vocabulary web CI": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/49041236333",
+    "SDK performance and historical equivalence": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/49041236339",
+    "Production dictionary build equivalence": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/49041236345"
+  },
+  "mainCI": {
+    "Vocabulary web CI": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/49043255092",
+    "Public vocabulary Pages": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/49043255182"
+  },
+  "pages": {
+    "id": 8504222460,
+    "sha": "d78a9713ddb5281bbc0492ff504c7434eab43eb2",
+    "url": "https://api.github.com/repos/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/deployments/8504222460",
+    "status": "success",
+    "environment": "github-pages",
+    "site": "https://kai987.github.io/Comprehensive-Japanese-JLPT-Vocabulary-Database/",
+    "log": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/49043255182/job/150854833491",
+    "updated": "2026-12-13T00:03:02Z"
+  },
+  "site": "https://kai987.github.io/Comprehensive-Japanese-JLPT-Vocabulary-Database/",
+  "liveFilesCompared": 169,
+  "catalog": "869eb6e668e38e1ab4ab",
+  "inventorySha256": "b002bde993d13bb61f13bbe0df13569e60d91ef9a93603a729804937a21fd3dd",
+  "checks": [
+    "tsc --noEmit --noUnusedLocals --noUnusedParameters",
+    "npm test",
+    "npm run build twice, shell hashes matched",
+    "python -m unittest discover -s tests -v",
+    "ruff check --select F821,F822,F823 scripts ci tests",
+    "git diff --cached --check"
+  ],
+  "localSuites": {
+    "node": {
+      "passed": 245,
+      "failed": 0,
+      "skipped": 0,
+      "version": "v24.18.0"
+    },
+    "python": {
+      "passed": 570,
+      "failed": 0,
+      "skipped": 0,
+      "version": "3.13.16"
+    }
+  },
+  "courseEntries": 7777,
+  "lessons": 780,
+  "writtenPatterns": 10924,
+  "sourceLinkedPrompts": 25,
+  "bank": {
+    "sha256": "0a67ef384ccb36a1f22d0930c156dd6c2c0c584644966390b76af45856902187",
+    "checks": "evidence/exam-catalog.json",
+    "permissions": "evidence/permissions.json",
+    "counts": {
+      "N5": {
+        "reading": 20,
+        "context": 0
+      },
+      "N4": {
+        "reading": 20,
+        "context": 0
+      },
+      "N3": {
+        "reading": 20,
+        "context": 0
+      },
+      "N2": {
+        "reading": 20,
+        "context": 0
+      },
+      "N1": {
+        "reading": 20,
+        "context": 0
+      }
+    },
+    "review": "Automated checks only. No human context approvals."
+  },
+  "notebook": {
+    "generator": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/blob/d78a9713ddb5281bbc0492ff504c7434eab43eb2/benchmarks/notebook-scale.mjs",
+    "bookmarkCount": 5000,
+    "sampledSenseIds": [
+      3,
+      4,
+      5,
+      11
+    ],
+    "publicEntryId": 1207610,
+    "trials": {
+      "local": {
+        "chromium": {
+          "browser": "156.0.8078.4",
+          "worstLookupMs": 10,
+          "importMs": 486,
+          "requestsWhileFiltering": 0,
+          "leaks": 0
+        },
+        "webkit": {
+          "browser": "27.2",
+          "worstLookupMs": 10,
+          "importMs": 297,
+          "requestsWhileFiltering": 0,
+          "leaks": 0
+        },
+        "firefox": {
+          "browser": "157.0",
+          "worstLookupMs": 17,
+          "importMs": 470,
+          "requestsWhileFiltering": 0,
+          "leaks": 0
+        }
+      },
+      "pages": {
+        "chromium": {
+          "browser": "156.0.8078.4",
+          "worstLookupMs": 8,
+          "importMs": 485,
+          "requestsWhileFiltering": 0,
+          "leaks": 0
+        },
+        "webkit": {
+          "browser": "27.2",
+          "worstLookupMs": 11,
+          "importMs": 292,
+          "requestsWhileFiltering": 0,
+          "leaks": 0
+        },
+        "firefox": {
+          "browser": "157.0",
+          "worstLookupMs": 13,
+          "importMs": 458,
+          "requestsWhileFiltering": 0,
+          "leaks": 0
+        }
+      }
+    },
+    "scope": "Counts and timing only. Synthetic test text is generated at runtime. No notebook, notes, collection names or private exports archived."
+  },
+  "beforeAfter": "notebook-evidence.json",
+  "packCounts": {
+    "independentLevels": 5,
+    "fullCatalog": 1
+  },
+  "emulatedCssWidths": [
+    320,
+    375,
+    390,
+    430,
+    768
+  ],
+  "minTestedTargetCssPx": 44,
+  "offlineStartup": {
+    "targetMs": 3000,
+    "local": {
+      "freshDocument": {
+        "chromium": {
+          "engine": "156.0.8078.4",
+          "valuesMs": [
+            53,
+            55,
+            61,
+            59,
+            58
+          ],
+          "targetMet": true
+        },
+        "webkit": {
+          "engine": "27.2",
+          "valuesMs": [
+            120,
+            65,
+            62,
+            62,
+            63
+          ],
+          "targetMet": true
+        },
+        "firefox": {
+          "engine": "157.0",
+          "valuesMs": [
+            175,
+            141,
+            139,
+            141,
+            148
+          ],
+          "targetMet": true
+        }
+      },
+      "newProcess": [
+        {
+          "expect": "N1",
+          "ms": 309,
+          "within3000": true
+        },
+        {
+          "expect": "full",
+          "ms": 1050,
+          "within3000": true
+        },
+        {
+          "expect": "N5",
+          "ms": 314,
+          "within3000": true
+        }
+      ]
+    },
+    "pages": {
+      "freshDocument": {
+        "chromium": {
+          "engine": "156.0.8078.4",
+          "valuesMs": [
+            60,
+            46,
+            45,
+            46,
+            46
+          ],
+          "targetMet": true
+        },
+        "webkit": {
+          "engine": "27.2",
+          "valuesMs": [
+            126,
+            60,
+            55,
+            66,
+            61
+          ],
+          "targetMet": true
+        },
+        "firefox": {
+          "engine": "157.0",
+          "valuesMs": [
+            163,
+            143,
+            148,
+            149,
+            150
+          ],
+          "targetMet": true
+        }
+      },
+      "newProcess": [
+        {
+          "expect": "N1",
+          "ms": 315,
+          "within3000": true
+        },
+        {
+          "expect": "full",
+          "ms": 983,
+          "within3000": true
+        },
+        {
+          "expect": "N5",
+          "ms": 269,
+          "within3000": true
+        }
+      ]
+    },
+    "localStalledServer": [
+      {
+        "condition": "unavailable",
+        "ms": 53,
+        "within3000": true,
+        "navigatorOnline": true
+      },
+      {
+        "condition": "timeout",
+        "ms": 2423,
+        "within3000": true,
+        "navigatorOnline": true
+      },
+      {
+        "condition": "split",
+        "ms": 45,
+        "within3000": true,
+        "navigatorOnline": true
+      }
+    ]
+  },
+  "exam": {
+    "liveImmediateReloads": {
+      "root": "https://kai987.github.io/Comprehensive-Japanese-JLPT-Vocabulary-Database/",
+      "script": "./assets/index-D5LXWeMP.js",
+      "checks": 10,
+      "answerAndFlagRecovered": 10,
+      "pendingAfterRecovery": 0,
+      "unanswered": 0,
+      "reports": 1,
+      "errors": []
+    },
+    "localRealDeadline": {
+      "script": "./assets/index-D5LXWeMP.js",
+      "browser": "156.0.8078.4",
+      "realElapsedMs": 602202,
+      "afterReload": "Time left 9:30",
+      "frozenAtDeadline": true,
+      "networkDisconnectedDuringSuspension": true,
+      "timerCappedSeconds": 600,
+      "correct": 1,
+      "unanswered": 9,
+      "records": 1,
+      "clockOverrides": false,
+      "errors": []
+    }
+  },
+  "scope": "Disposable synthetic profiles. No physical iPhone or Android, microphone activation, audible playback or actual device storage exhaustion. Network faults and quota failures simulated locally. Timings are host-specific single observations per case."
+}

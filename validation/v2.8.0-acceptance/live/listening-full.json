@@ -1,0 +1,42 @@
+{
+  "root": "https://kai987.github.io/Comprehensive-Japanese-JLPT-Vocabulary-Database/",
+  "mode": "full",
+  "completed": [
+    "100083",
+    "171597",
+    "234451",
+    "188051",
+    "210481",
+    "143025",
+    "169351",
+    "222446",
+    "137812",
+    "198077",
+    "162306",
+    "149359",
+    "147991",
+    "197942",
+    "171543",
+    "152679",
+    "179286",
+    "119174",
+    "124574",
+    "143762",
+    "191010",
+    "176543",
+    "175904",
+    "157816",
+    "182893"
+  ],
+  "inventory": {
+    "hash": "b002bde993d13bb61f13bbe0df13569e60d91ef9a93603a729804937a21fd3dd",
+    "files": 4016,
+    "compressed": true
+  },
+  "browser": "156.0.8078.4",
+  "errors": [],
+  "leaks": 0,
+  "backupEqual": true,
+  "unchangedBackup": "d6e5e0bf61e34e2347e7995c8f01eb0bdcfac576f21d96088f18969770fdf82c",
+  "media": "Simulated local synthesis. No physical or audible test."
+}

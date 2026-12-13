@@ -1,0 +1,27 @@
+{
+  "entry": "./assets/index-D5LXWeMP.js",
+  "checks": [
+    {
+      "condition": "unavailable",
+      "ms": 53,
+      "within3000": true,
+      "navigatorOnline": true
+    },
+    {
+      "condition": "timeout",
+      "ms": 2423,
+      "within3000": true,
+      "navigatorOnline": true
+    },
+    {
+      "condition": "split",
+      "ms": 45,
+      "within3000": true,
+      "navigatorOnline": true
+    }
+  ],
+  "reconnected": true,
+  "priorShellAfterMismatchedCss": true,
+  "retryPassed": true,
+  "errors": []
+}

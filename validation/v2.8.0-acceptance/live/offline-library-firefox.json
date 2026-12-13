@@ -1,0 +1,171 @@
+{
+  "engine": "firefox",
+  "browser": "157.0",
+  "root": "https://kai987.github.io/Comprehensive-Japanese-JLPT-Vocabulary-Database/",
+  "emulatedTouch": true,
+  "widths": [
+    {
+      "width": 320,
+      "overflow": 0,
+      "fits": true,
+      "count": 27,
+      "minWidth": 61.81666564941406,
+      "minHeight": 44,
+      "exam": {
+        "width": 320,
+        "overflow": 0,
+        "fits": true,
+        "count": 19,
+        "minWidth": 47.59999084472656,
+        "minHeight": 44
+      },
+      "transcript": {
+        "width": 320,
+        "overflow": 0,
+        "fits": true,
+        "count": 1,
+        "minWidth": 166.25,
+        "minHeight": 44
+      }
+    },
+    {
+      "width": 375,
+      "overflow": 0,
+      "fits": true,
+      "count": 27,
+      "minWidth": 61.81666564941406,
+      "minHeight": 44,
+      "exam": {
+        "width": 375,
+        "overflow": 0,
+        "fits": true,
+        "count": 19,
+        "minWidth": 58.59999084472656,
+        "minHeight": 44
+      },
+      "transcript": {
+        "width": 375,
+        "overflow": 0,
+        "fits": true,
+        "count": 1,
+        "minWidth": 166.25,
+        "minHeight": 44
+      }
+    },
+    {
+      "width": 390,
+      "overflow": 0,
+      "fits": true,
+      "count": 27,
+      "minWidth": 61.81666564941406,
+      "minHeight": 44,
+      "exam": {
+        "width": 390,
+        "overflow": 0,
+        "fits": true,
+        "count": 19,
+        "minWidth": 61.59999084472656,
+        "minHeight": 44
+      },
+      "transcript": {
+        "width": 390,
+        "overflow": 0,
+        "fits": true,
+        "count": 1,
+        "minWidth": 166.25,
+        "minHeight": 44
+      }
+    },
+    {
+      "width": 430,
+      "overflow": 0,
+      "fits": true,
+      "count": 27,
+      "minWidth": 61.81666564941406,
+      "minHeight": 44,
+      "exam": {
+        "width": 430,
+        "overflow": 0,
+        "fits": true,
+        "count": 19,
+        "minWidth": 69.59999084472656,
+        "minHeight": 44
+      },
+      "transcript": {
+        "width": 430,
+        "overflow": 0,
+        "fits": true,
+        "count": 1,
+        "minWidth": 166.25,
+        "minHeight": 44
+      }
+    },
+    {
+      "width": 768,
+      "overflow": 0,
+      "fits": true,
+      "count": 27,
+      "minWidth": 61.81666564941406,
+      "minHeight": 44,
+      "exam": {
+        "width": 768,
+        "overflow": 0,
+        "fits": true,
+        "count": 19,
+        "minWidth": 63.683319091796875,
+        "minHeight": 44
+      },
+      "transcript": {
+        "width": 768,
+        "overflow": 0,
+        "fits": true,
+        "count": 1,
+        "minWidth": 166.25,
+        "minHeight": 44
+      }
+    }
+  ],
+  "startup": [
+    {
+      "from": "N1",
+      "ms": 163,
+      "within3000": true
+    },
+    {
+      "from": "N5",
+      "ms": 143,
+      "within3000": true
+    },
+    {
+      "from": "N4",
+      "ms": 148,
+      "within3000": true
+    },
+    {
+      "from": "N3",
+      "ms": 149,
+      "within3000": true
+    },
+    {
+      "from": "N2",
+      "ms": 150,
+      "within3000": true
+    }
+  ],
+  "switches": [
+    "N5",
+    "N4",
+    "N3",
+    "N2",
+    "N1",
+    "N5"
+  ],
+  "checks": [
+    "Five independent packs",
+    "Offline verification and selective removal",
+    "Offline exam answer and flag after reload",
+    "Offline transcript route with synthesis unavailable and no scored response"
+  ],
+  "errors": [],
+  "entry": "./assets/index-D5LXWeMP.js"
+}

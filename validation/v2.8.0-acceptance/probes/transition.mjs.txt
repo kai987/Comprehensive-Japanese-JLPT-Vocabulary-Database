@@ -1,0 +1,65 @@
+import {writeFileSync,readFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+import assert from 'node:assert/strict';
+const {W,PLAYWRIGHT_MODULE,CAT,PACKS,PREVIEW}=process.env,{chromium}=await import(PLAYWRIGHT_MODULE);
+const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
+const old=hash(readFileSync(CAT+'/catalog-integrity.json'));
+const oldLevel=PACKS+'/'+old+'/N5/';
+const source=JSON.parse(readFileSync(CAT+'/catalog-integrity.json'));
+const next=JSON.stringify({...source,producer:'7'.repeat(64)});
+const base=hash(next);
+const header=JSON.parse(readFileSync(oldLevel+'manifest.json'));
+const inv=JSON.parse(readFileSync(oldLevel+'catalog-integrity.json'));
+function update(stale){
+ const version='9'.repeat(20);
+ const manifest=JSON.stringify({...header,version,sourceInventory:stale?old:base});
+ const files=Object.fromEntries(Object.entries(inv.files).map(([path,proof])=>[path.replace(header.version,version),proof]));
+ files['manifest.json']={bytes:Buffer.byteLength(manifest),sha256:hash(manifest)};
+ return {manifest,inventory:JSON.stringify({...inv,files})};
+}
+const b=await chromium.launch(),ctx=await b.newContext({permissions:[]}),p=await ctx.newPage();
+const at=s=>p.locator(s),btn=(name,loc=p)=>loc.getByRole('button',{name,exact:true}),row=level=>at('[data-pack='+level+']');
+const marker=()=>p.evaluate(async()=> (await caches.match(new URL('./offline-version',location.href))).json());
+const errors=[];p.on('pageerror',e=>errors.push(e.name));p.setDefaultTimeout(15000);
+try{
+ await p.goto(PREVIEW);await at('.ui-switch select').selectOption('en');await at('.offline-panel summary').click();
+ for(const level of ['N5','N4']){
+  await at('.offline-choice select').selectOption(level);
+  await btn('Download dictionary').click();await row(level).waitFor();
+ }
+ const prior=await marker();
+ // A synthetic release header changes version paths but leaves logical level bytes unchanged.
+ await p.addInitScript(({next,good,bad,base})=>{
+  const fetch=window.fetch;
+  window.bad=true;window.bin=0;
+  window.fetch=async(input,...args)=>{
+   const url=new URL(String(input),location.href);
+   if(url.pathname.endsWith('/data/catalog-integrity.json'))return new Response(next);
+   if(url.pathname.includes('/offline-levels/'+base+'/N5/')){
+    const snapshot=window.bad?bad:good;
+    if(url.pathname.endsWith('/manifest.json'))return new Response(snapshot.manifest);
+    if(url.pathname.endsWith('/catalog-integrity.json'))return new Response(snapshot.inventory);
+    if(url.pathname.endsWith('.bin')){window.bin++;throw TypeError('unexpected redownload')}
+   }
+   return fetch.call(window,input,...args);
+  };
+ },{next,bad:update(true),good:update(false),base});
+ await p.reload();await at('.hit').first().waitFor();await at('.offline-panel summary').click();
+ await btn('Update pack',row('N5')).click();await at('.offline-body [role=status]').filter({hasText:'Integrity check failed'}).waitFor();
+ assert.deepEqual(await marker(),prior);
+ await p.evaluate(()=>{window.bad=false});
+ await btn('Update pack',row('N5')).click();
+ await row('N5').locator('small').filter({hasText:'9'.repeat(20)}).waitFor();
+ const updated=await marker();
+ assert.equal(updated.sourceInventory,base);
+ assert.equal(updated.reused,Object.keys(inv.files).length-1);
+ assert.equal(await p.evaluate(()=>window.bin),0);
+ assert.deepEqual(updated.packs.find(p=>p.level==='N4'),prior.packs.find(p=>p.level==='N4'));
+ await ctx.setOffline(true);await p.reload();await at('.hit').first().waitFor();assert.equal(await at('.level-grid button').innerText(),'N5');
+ await at('.offline-panel summary').click();await Promise.all([p.waitForEvent('framenavigated'),btn('Open offline',row('N4')).click()]);
+ await at('.hit').first().waitFor();assert.equal(await at('.level-grid button').innerText(),'N4');
+ assert.deepEqual(errors,[]);
+ const report={entry:await at('script[type=module]').getAttribute('src'),syntheticHeaderOnly:true,old,base,
+  incompatibleRejected:true,otherGenerationRetained:true,bothReadableOffline:true,reused:updated.reused,blockDownloads:0,errors};
+ writeFileSync(W+'/results/version-transition.json',JSON.stringify(report,null,2)+'\n');console.log(report)
+}catch(e){console.error((await at('body').innerText()).slice(0,600));throw e}finally{await b.close()}

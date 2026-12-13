@@ -1,0 +1,38 @@
+import assert from 'node:assert/strict';
+import {writeFileSync} from 'node:fs';
+const {W,PLAYWRIGHT_MODULE}=process.env;
+const [root,out]=process.argv.slice(2);
+const {chromium}=await import(PLAYWRIGHT_MODULE);
+const b=await chromium.launch(),ctx=await b.newContext({permissions:[]}),p=await ctx.newPage(),at=s=>p.locator(s);
+const errors=[];p.on('pageerror',e=>errors.push(e.name));
+const btn=name=>p.getByRole('button',{name,exact:true});
+try{
+ await p.goto(root+'#review/exam');await at('.ui-switch select').selectOption('en');
+ await p.getByRole('radio',{name:'Untimed'}).check();await btn('Start set').click();
+ const key='jlpt-pending-exam-edits-v1';
+ const script=await at('script[type=module]').getAttribute('src');
+ for(let i=0;i<10;i++){
+  await at('.exam-question').waitFor();
+  if(i){
+   await at('.exam-map button').nth(i).click();
+   await at('.exam-map button').nth(i).evaluate(el=>new Promise(ok=>{const check=()=>el.hasAttribute('aria-current')?ok():requestAnimationFrame(check);check()}));
+  }
+  await Promise.all([p.waitForEvent('framenavigated'),p.evaluate(i=>{
+   document.querySelectorAll('.answer-grid button')[i%4].click();
+   document.querySelector('.exam-tools button').click();
+   location.reload();
+  },i)]);
+  await btn('Remove flag').waitFor();
+  assert.equal(await at('.exam-map button').nth(i).getAttribute('aria-current'),'step');
+  assert.equal(await at('.answer-grid button').nth(i%4).getAttribute('aria-pressed'),'true');
+  assert.equal(await p.evaluate(key=>sessionStorage.getItem(key),key),null);
+ }
+ await btn('Submit set').click();await btn('Confirm submission').click();
+ await at('[data-exam-result]').waitFor();
+ assert.equal(await at('[data-count=unanswered]').innerText(),'0');
+ await p.reload();await at('.exam-history button').first().waitFor();
+ assert.equal(await at('.exam-history button').count(),1);
+ assert.deepEqual(errors,[]);
+ const report={root,script,checks:10,answerAndFlagRecovered:10,pendingAfterRecovery:0,unanswered:0,reports:1,errors};
+ writeFileSync(W+'/'+out+'/rapid-reloads.json',JSON.stringify(report,null,2)+'\n');console.log(report);
+}finally{await b.close()}

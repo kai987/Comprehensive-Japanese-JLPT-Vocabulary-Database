@@ -1,0 +1,26 @@
+import assert from 'node:assert/strict';
+import {writeFileSync} from 'node:fs';
+const {W,PREVIEW,LIVE,PLAYWRIGHT_MODULE}=process.env;
+const {chromium}=await import(PLAYWRIGHT_MODULE);
+const scope=process.argv[2],url=scope==='live'?LIVE:PREVIEW;
+const b=await chromium.launch(),p=await b.newPage({permissions:[]}),at=s=>p.locator(s);
+p.setDefaultTimeout(30000);
+try{
+ await p.goto(url+'?entry=1207610');await at('.ui-switch select').selectOption('en');
+ const select=at('.addcard select');
+ await select.selectOption({label:'掛ける（かける）'});
+ const entry=await at('script[type=module]').getAttribute('src');
+ await at('.entryhead [data-bookmark=new]').click();
+ const dialog=at('dialog.notebook');
+ await dialog.locator('[data-sense-choice]').selectOption('3');
+ const widths=[];
+ for(const width of [1280,375]){
+  await p.setViewportSize({width,height:900});
+  const fits=await dialog.evaluate(el=>el.scrollWidth<=el.clientWidth+1&&document.documentElement.scrollWidth<=innerWidth+1);
+  assert.ok(fits);widths.push(width);
+  assert.equal(await dialog.locator('[data-word-note]').inputValue(),'');
+  assert.equal(await dialog.locator('[data-sense-note]').inputValue(),'');
+  await p.screenshot({path:W+'/'+scope+'/notebook-empty-'+width+'.png'});
+ }
+ writeFileSync(W+'/'+scope+'/empty-editor.json',JSON.stringify({entry,root:url,publicEntry:1207610,widths,privateInput:false},null,2)+'\n');
+}finally{await b.close()}

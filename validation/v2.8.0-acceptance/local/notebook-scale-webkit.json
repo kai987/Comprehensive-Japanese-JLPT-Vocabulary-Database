@@ -1,0 +1,30 @@
+{
+  "root": "http://127.0.0.1:18805/",
+  "entry": "./assets/index-D5LXWeMP.js",
+  "engine": "webkit",
+  "version": "27.2",
+  "syntheticBookmarks": 5000,
+  "levels": 5,
+  "existingCards": 150,
+  "implicitlyBookmarked": 0,
+  "reviewPage": 8,
+  "pageSize": 20,
+  "pages": 250,
+  "importMs": 297,
+  "searchMs": [
+    10,
+    9,
+    9,
+    10,
+    8,
+    10,
+    9,
+    10,
+    10,
+    8
+  ],
+  "leaks": 0,
+  "requests": 0,
+  "errors": 0,
+  "unchangedCards": true
+}

@@ -1,0 +1,19 @@
+{
+  "entry": "./assets/index-D5LXWeMP.js",
+  "root": "https://kai987.github.io/Comprehensive-Japanese-JLPT-Vocabulary-Database/",
+  "inspected": [
+    "N5",
+    "N4",
+    "N3",
+    "N2",
+    "N1"
+  ],
+  "fullScope": true,
+  "offlineOnly": true,
+  "verifiedOnly": true,
+  "heldWhenAbsent": true,
+  "savedAfterLastRemoval": 6,
+  "standardBackupUnchanged": true,
+  "leaks": 0,
+  "writes": 0
+}

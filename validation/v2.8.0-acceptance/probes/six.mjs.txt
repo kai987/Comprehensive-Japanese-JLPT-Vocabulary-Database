@@ -1,0 +1,71 @@
+import {writeFileSync,readFileSync,readdirSync,statSync,mkdtempSync,cpSync} from 'node:fs';
+import assert from 'node:assert/strict';
+const {W,PLAYWRIGHT_MODULE,LIVE}=process.env,{chromium}=await import(PLAYWRIGHT_MODULE);
+const kind=process.argv[2],root=kind==='public'?LIVE:'http://127.0.0.1:18806/';
+const old=JSON.parse(readFileSync(W+'/'+kind+'-full-after.json'));
+const prefix=kind+'-full-test-';
+const source=readdirSync(W).filter(x=>x.startsWith(prefix)).map(x=>W+'/'+x).sort((a,b)=>statSync(b).mtimeMs-statSync(a).mtimeMs)[0];
+const profile=mkdtempSync(W+'/six-');cpSync(source,profile,{recursive:true});
+const launch=offline=>chromium.launchPersistentContext(profile,{headless:true,permissions:[],offline,hasTouch:true,viewport:{width:390,height:844}});
+const errors=[],measurements=[];
+let ctx,page;
+const at=s=>page.locator(s),btn=(name,loc=page)=>loc.getByRole('button',{name,exact:true});
+const attach=async offline=>{
+ ctx=await launch(offline);page=ctx.pages()[0]??await ctx.newPage();
+ page.setDefaultTimeout(150000);page.on('pageerror',e=>errors.push(e.name));
+ await page.goto(root,{waitUntil:'domcontentloaded'});await at('.hit').first().waitFor();
+};
+const marker=()=>page.evaluate(async()=> (await caches.match(new URL('./offline-version',location.href))).json());
+const levels=['N5','N4','N3','N2','N1'];
+try{
+ await attach(false);
+ assert.equal(await at('script[type=module]').getAttribute('src'),old.entry);
+ assert.equal((await marker()).hash,old.previousHash);
+ await at('.offline-panel summary').click();
+ if(await btn('Reopen online dictionary').count()){
+  await Promise.all([page.waitForEvent('framenavigated'),btn('Reopen online dictionary').click()]);
+  await at('.hit').first().waitFor();await at('.offline-panel summary').click();
+ }
+ for(const level of levels){
+  await at('.offline-choice select').selectOption(level);await btn('Download dictionary').click();
+  await at('[data-pack='+level+']').waitFor();
+ }
+ const state=await marker();
+ assert.deepEqual(state.packs.map(m=>m.level??'full'),['full',...levels]);
+ assert.equal(state.packs[0].hash,old.previousHash);
+ const inventory=state.packs.map(p=>({level:p.level??'full',hash:p.hash,bytes:p.bytes}));
+ for(const expect of ['N1','full','N5']){
+  await ctx.close();
+  const start=performance.now();await attach(true);
+  const ms=Math.round(performance.now()-start);
+  const current=await marker();assert.equal(current.level??'full',expect);assert.equal(current.packs.length,6);
+  assert.equal(await at('.level-grid button').count(),expect==='full'?6:1);
+  measurements.push({expect,ms,within3000:ms<=3000});
+  if(expect==='N5')break;
+  const next=expect==='N1'?'full':'N5';await at('.offline-panel summary').click();
+  await Promise.all([page.waitForEvent('framenavigated'),btn('Open offline',at('[data-pack='+next+']')).click()]);
+  await at('.hit').first().waitFor();assert.equal((await marker()).level??'full',next);
+ }
+ const {offlineNotebook}=await import(process.env.ROOT+'/benchmarks/notebook-offline.mjs');
+ await ctx.close();
+ const isolated=mkdtempSync(W+'/book-pack-');cpSync(profile,isolated,{recursive:true});
+ const testContext=await chromium.launchPersistentContext(isolated,{headless:true,permissions:[],offline:true,hasTouch:true,viewport:{width:390,height:844}});
+ const check=testContext.pages()[0]??await testContext.newPage();check.setDefaultTimeout(90000);
+ try{
+  await check.goto(root);await check.locator('.hit').first().waitFor();
+  await offlineNotebook(check,root,W+'/'+(kind==='public'?'live':'results'));
+ }finally{await testContext.close()}
+ await attach(true);
+ await page.goto(root+'#review/exam');await at('.exam-history button').first().waitFor();
+ assert.equal(await at('.exam-history button').count(),1);
+ await at('.offline-panel summary').click();
+ const full=at('[data-pack=full]');await btn('Remove offline data',full).click();await btn('Confirm removal',full).click();
+ await full.waitFor({state:'detached'});assert.deepEqual((await marker()).packs.map(p=>p.level),levels);
+ await page.reload();await at('.exam-history button').first().waitFor();assert.equal(await at('.exam-history button').count(),1);
+ assert.deepEqual(errors,[]);
+ const report={root,entry:old.entry,engine:'Chromium',browser:ctx.browser().version(),inventory,measurements,
+  conditions:'Offline persistent synthetic profile. Fresh headless Chromium process launch to first visible hit. 390x844 CSS touch emulation, unthrottled host. Browser process cold, OS caches not flushed. One run per scope.',
+  fullRemovedAlone:true,historyAfterRemoval:1,errors};
+ writeFileSync(W+'/'+(kind==='public'?'live':'results')+'/six-packs.json',JSON.stringify(report,null,2)+'\n');
+ console.log(measurements);
+}finally{await ctx?.close()}

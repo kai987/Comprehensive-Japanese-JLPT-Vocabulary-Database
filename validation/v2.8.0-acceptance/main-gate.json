@@ -1,0 +1,58 @@
+{
+  "commit": "d78a9713ddb5281bbc0492ff504c7434eab43eb2",
+  "runs": [
+    {
+      "attempt": 1,
+      "conclusion": "success",
+      "createdAt": "2026-12-13T00:00:35Z",
+      "databaseId": 49043255092,
+      "event": "push",
+      "headBranch": "main",
+      "headSha": "d78a9713ddb5281bbc0492ff504c7434eab43eb2",
+      "name": "Vocabulary web CI",
+      "status": "completed",
+      "updatedAt": "2026-12-13T00:01:50Z",
+      "url": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/49043255092"
+    },
+    {
+      "attempt": 1,
+      "conclusion": "success",
+      "createdAt": "2026-12-13T00:00:35Z",
+      "databaseId": 49043255182,
+      "event": "push",
+      "headBranch": "main",
+      "headSha": "d78a9713ddb5281bbc0492ff504c7434eab43eb2",
+      "name": "Public vocabulary Pages",
+      "status": "completed",
+      "updatedAt": "2026-12-13T00:03:02Z",
+      "url": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/49043255182"
+    }
+  ],
+  "checks": [
+    {
+      "name": "deploy",
+      "conclusion": "success",
+      "url": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/49043255182/job/150854833491"
+    },
+    {
+      "name": "frontend",
+      "conclusion": "success",
+      "url": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/49043255182/job/150854670566"
+    },
+    {
+      "name": "validate",
+      "conclusion": "skipped",
+      "url": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/49043255182/job/150854432546"
+    },
+    {
+      "name": "web",
+      "conclusion": "success",
+      "url": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/49043255092/job/150854430566"
+    },
+    {
+      "name": "catalog",
+      "conclusion": "success",
+      "url": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/49043255182/job/150854430516"
+    }
+  ]
+}
