@@ -132,6 +132,15 @@ async function snapshot(){
  return hash(value);
 }
 const input=at('.dictation-answer input');
+// Exercise the optional local transport with the same deterministic failures and
+// controlled stop/end events even when a hosted clip is available.
+async function chooseLocal(){
+ const setup=at('.voice-setup');
+ await setup.locator('summary').click();
+ await setup.locator('input').check();
+ await setup.locator('summary').click();
+ assert.equal(await at('.playback').getAttribute('data-delivery'),'local');
+}
 async function exercise(level){
  const rows=prompts.filter(r=>r.level===level);
  await start(level);
@@ -142,6 +151,7 @@ async function exercise(level){
   assert.equal(await input.inputValue(),'');
   await input.fill(index%2?row.reading:row.reading.replace(/[ぁ-ゖ]/g,c=>String.fromCharCode(c.charCodeAt(0)+96)));
   assert.ok(await btn('Check kana').isDisabled());
+  await chooseLocal();
   await btn(index%2?'Play slowly':'Play sentence').click();
   await btn('Check kana').click();
   const last=(await calls()).at(-1);
@@ -172,6 +182,7 @@ async function media(){
  await voice(true);
  await btn('Next question').click();
  await at('[data-audio-source=morioki]').waitFor();
+ await chooseLocal();
  checks.push('no Web Audio, visual route, restored playback');
  phase='failure and privacy';
  const initial=await snapshot();
@@ -249,6 +260,7 @@ async function media(){
  checks.push('denied, cancelled, late grant, stop, six-second cap, URL revocation, release on pagehide and exit');
  phase='word listening';
  await at('.practice-modes button').filter({hasText:'Listen and repeat'}).click();await btn('Start practice').click();
+ await chooseLocal();
  await set({mode:'error'});await btn('Play reading').click();await at('.listen [role=alert]').waitFor();
  assert.equal(await at('.answer-grid button:enabled').count(),0);
  await set({mode:'ok'});await btn('Play reading').click();await at('.answer-grid button:enabled').first().waitFor();
@@ -291,6 +303,7 @@ try{
   assert.equal(await at('.voice-setup [download]').getAttribute('href'),'./morioki.py');
   await at('.voice-setup summary').click();
   assert.equal(await page.evaluate(()=>window.testAudio.queries.length),0);
+  await chooseLocal();
   await btn('Play reading').click();
   await page.waitForFunction(()=>window.testAudio.calls.length===1);
   assert.equal((await calls()).at(-1).text,'あるく');
@@ -300,6 +313,7 @@ try{
   phase='lesson';
   await page.goto(new URL('#learn/N5/1',root).href);
   await at('.word-title').waitFor();
+  await chooseLocal();
   const previous=(await calls()).length;
   await btn('Play slowly').click();
   await page.waitForFunction(n=>window.testAudio.calls.length>n,previous);

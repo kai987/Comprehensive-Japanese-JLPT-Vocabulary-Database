@@ -1,5 +1,6 @@
 import type {Entry,Sense} from './catalog.ts';
 import type {Pair} from '../public/sdk/v1/client.mjs';
+import {Listen} from './Pronunciation.tsx';
 import {expressionForSense} from './expression-examples.ts';
 import {useUi} from './ui-language.tsx';
 
@@ -20,6 +21,7 @@ export function ExpressionExample({entry,sense,pair}:{entry:Entry;sense:Sense;pa
    <div lang="ja">{row.ja}</div>
    <div lang="zh">{row.zh}</div>
   </div>
+  <Listen key={row.jaHash} reading={row.ja} sentence/>
   <small className="source">{t('仅供学习，不参与语境排序。')} · JMdict #{entry.id}/{sense.id} · CC BY-SA 4.0</small>
  </section>;
 }

@@ -4,7 +4,7 @@
 
 [日本語（主 README）](../README.md) | [English](README.en.md) | 简体中文
 
-[![Version](https://img.shields.io/badge/release-V3.0.3-blue)](../web/package.json)
+[![Version](https://img.shields.io/badge/release-V3.1.0-blue)](../web/package.json)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-blue)](../requirements.txt)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](../LICENSE)
 [![CI](https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/workflows/ci.yml/badge.svg)](https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/workflows/ci.yml)
@@ -30,6 +30,8 @@
 ## 数据发布情况
 
 [惯用表达例句审阅](https://kai987.github.io/Comprehensive-Japanese-JLPT-Vocabulary-Database/expression-review.html)提供 12,019 组日文例句和简体中文译文，均为未经人工审校的 AI 辅助草稿。意见可导出到本地文件。
+
+**[V3.1.0](v3.1.0.md)** 为 JLPT 词汇、惯用表达、12,019 条日语例句与 25 道听写题提供 **morioki** 在线播放。打开网页即可收听，也可选择本机合成。
 
 **[V3.0.3](v3.0.3.md)** 将词典、课程、听力和听写的朗读统一为 AivisSpeech 的 **morioki**。打开「设置本地语音」即可下载播放助手并查看用法。没有语音时仍可查看读音和原句。
 

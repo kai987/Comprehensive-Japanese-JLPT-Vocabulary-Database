@@ -17,3 +17,6 @@ validation/*-private.json
 web/node_modules/
 web/dist/
 web/public/data/
+
+# Cloudflare CLI account cache
+.wrangler/
