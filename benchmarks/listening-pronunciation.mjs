@@ -16,28 +16,44 @@ const browser=await chromium.launch({headless:true,args:['--use-fake-device-for-
 const desktop={width:1240,height:900},mobile={width:375,height:812};
 const context=await browser.newContext({viewport:desktop});
 await context.addInitScript(()=>{
- const engine=new EventTarget(),calls=[],streams=[],urls=new Set();
- const remote={lang:'ja-JP',localService:false,default:true};
- const other={lang:'en-US',localService:true,default:true};
- const local={lang:'ja-JP',localService:true,default:false};
- const state=window.testAudio={mode:'ok',local:true,calls,tracks:[],streams,urls,cancelled:0,mic:'deny',requests:0};
- engine.getVoices=()=>state.local?[remote,other,local]:[remote,other];
- engine.cancel=()=>{state.cancelled++};
- engine.speak=utterance=>{
-  calls.push({rate:utterance.rate,text:utterance.text,local:utterance.voice===local,time:performance.now()});
-  const result=state.mode;
-  if(result==='throw')throw Error('Synthetic failure');
-  if(result==='hold'){state.held=utterance;return}
-  setTimeout(()=>result==='ok'?utterance.onend():utterance.onerror(),12);
+ const calls=[],streams=[],urls=new Set(),NativeAudio=window.AudioContext;
+ const state=window.testAudio={mode:'ok',calls,tracks:[],streams,urls,cancelled:0,mic:'deny',requests:0,queries:[]};
+ Object.defineProperty(window,'speechSynthesis',{get(){throw Error('Browser voice used')}});
+ const original=window.fetch.bind(window);
+ window.fetch=async(url,options)=>{
+  if(url!=='http://127.0.0.1:18101/v1/morioki')return original(url,options);
+  const data=JSON.parse(options.body);
+  if(options.method!=='POST'||options.redirect!=='error'||options.credentials!=='omit'||options.referrerPolicy!=='no-referrer'||
+     options.cache!=='no-store'||Object.keys(data).sort().join()!=='rate,reading')throw Error('Unexpected playback request');
+  state.queries.push(data);
+  if(state.mode==='throw')throw Error('Helper unavailable');
+  if(state.mode==='missing')return new Response(null,{status:409});
+  if(state.mode==='engine')return new Response(null,{status:503});
+  if(state.mode==='loading')await new Promise(resolve=>{state.release=resolve});
+  return new Response(new Uint8Array(64),{headers:{'Content-Type':'audio/wav','Content-Length':'64'}});
  };
- Object.defineProperty(window,'speechSynthesis',{value:engine});
- Object.defineProperty(window,'SpeechSynthesisUtterance',{value:class{constructor(text){this.text=text}}});
+ class TestAudio{
+  async resume(){}
+  async close(){state.cancelled++}
+  async decodeAudioData(){
+   if(state.mode==='error')throw Error('Invalid audio');
+   return {duration:.012,...state.queries.at(-1)};
+  }
+  createBufferSource(){
+   return {connect(){},start(){
+    calls.push({rate:this.buffer.rate,text:this.buffer.reading,time:performance.now()});
+    if(state.mode==='hold'){state.held=this;return}
+    setTimeout(()=>this.onended(),12);
+   }};
+  }
+ }
+ state.TestAudio=window.AudioContext=TestAudio;
  // Produce silent tracks from a local graph, including late grant and denial.
  Object.defineProperty(navigator,'mediaDevices',{value:{async getUserMedia(){
   state.requests++;
   if(state.mic==='deny')throw new DOMException('Denied','NotAllowedError');
   if(state.mic==='wait')await new Promise(resolve=>{state.grant=resolve});
-  const ctx=state.ctx??=new AudioContext(),node=ctx.createMediaStreamDestination();
+  const ctx=state.ctx??=new NativeAudio(),node=ctx.createMediaStreamDestination();
   streams.push(node);
   state.tracks.push(...node.stream.getTracks());
   return node.stream;
@@ -70,7 +86,7 @@ context.on('request',r=>{
 const set=spec=>page.evaluate(spec=>{Object.assign(window.testAudio,spec)},spec);
 const calls=()=>page.evaluate(()=>window.testAudio.calls);
 const voice=local=>page.evaluate(local=>{
- window.testAudio.local=local;speechSynthesis.dispatchEvent(new Event('voiceschanged'));
+ window.AudioContext=local?window.testAudio.TestAudio:undefined;
 },local);
 const proof=async(name,locator=at('.practice-round'))=>{
  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
@@ -129,14 +145,14 @@ async function exercise(level){
   await btn(index%2?'Play slowly':'Play sentence').click();
   await btn('Check kana').click();
   const last=(await calls()).at(-1);
-  assert.equal(last.text,row.kana);assert.equal(last.rate,index%2 ? .65 : 1);assert.ok(last.local);
+  assert.equal(last.text,row.kana);assert.equal(last.rate,index%2 ? .65 : 1);
   await at('.feedback').filter({hasText:'Correct'}).waitFor();
   assert.equal(await at('.gap-sentence').textContent(),row.ja);
   assert.match(await at('[data-transcript] a').getAttribute('href'),new RegExp('/'+row.source+'$'));
   assert.ok((await at('[data-transcript]').innerText()).includes('#'+row.id+' · Sense '+row.sense));
   assert.ok(await at('[data-pitch-source=dictionary] [data-pitch-pattern]').count()>0);
   assert.equal(await at('[data-review]').count(),0);
-  assert.ok((await at('.speech-label').innerText()).includes('synthesized'));
+  assert.match(await at('.speech-label').innerText(),/morioki.*AivisSpeech.*synthesized/);
   if(!index){
    await at('.pitch-contour button').first().click();
    assert.match(await at('.pitch-contour button').first().innerText(),/1 · /);
@@ -153,37 +169,45 @@ async function media(){
  await btn('Reveal transcript and repeat').click();
  await at('[data-transcript]').waitFor();assert.equal(await at('.feedback').count(),0);
  await proof('read-without-audio');
- await btn('Next question').click();
  await voice(true);
- await at('[data-audio-source=device-tts]').waitFor();
- checks.push('remote-only rejected, visual route, late local voice');
+ await btn('Next question').click();
+ await at('[data-audio-source=morioki]').waitFor();
+ checks.push('no Web Audio, visual route, restored playback');
  phase='failure and privacy';
  const initial=await snapshot();
  await input.fill(marker);
  await page.evaluate(()=>window.dispatchEvent(new Event('pagehide')));
  assert.equal(await input.inputValue(),'');
  await input.fill(marker);
- for(const mode of ['throw','error']){
+ for(const mode of ['throw','missing','engine','error']){
   await set({mode});await btn('Play sentence').click();
   await at('.listen [role=alert]').waitFor();
   assert.ok(await btn('Check kana').isDisabled());
+  if(mode==='missing')assert.match(await at('.listen [role=alert]').innerText(),/Install morioki/);
+  if(mode==='engine')assert.match(await at('.listen [role=alert]').innerText(),/Start AivisSpeech/);
  }
- await set({mode:'hold'});await btn('Play sentence').click();await btn('Stop playback').click();
- await page.evaluate(()=>window.testAudio.held.onend());
+ await set({mode:'loading'});await btn('Play sentence').click();
+ await page.waitForFunction(()=>!!window.testAudio.release);
+ await btn('Stop playback').click();await page.evaluate(()=>window.testAudio.release());
+ assert.ok(await btn('Check kana').isDisabled());
+ await set({mode:'hold'});await btn('Play sentence').click();await page.waitForFunction(()=>!!window.testAudio.held);await btn('Stop playback').click();
+ await page.evaluate(()=>window.testAudio.held.onended());
  assert.ok(await btn('Check kana').isDisabled());
  assert.equal(await at('.feedback').count(),0);
  await set({mode:'ok'});await btn('Play slowly').click();await btn('Check kana').click();
  await at('.dictation-answer [role=status]').filter({hasText:'Listen again'}).waitFor();
  assert.equal(await snapshot(),initial);
- assert.ok((await calls()).every(c=>c.local&&!c.text.includes(marker)));
+ assert.ok((await calls()).every(c=>!c.text.includes(marker)));
  checks.push('failure, stale end, retry, response absent from speech and storage');
  phase='replay';
  await input.fill('');
  const count=(await calls()).length;
+ const requests=await page.evaluate(()=>window.testAudio.queries.length);
  await at('.repeat-controls select').first().selectOption('2');
  await at('.repeat-controls select').last().selectOption('1');
  await btn('Play slowly').click();
  await page.waitForFunction(n=>window.testAudio.calls.length===n+2,count);
+ assert.equal(await page.evaluate(()=>window.testAudio.queries.length),requests+1);
  const [first,second]=(await calls()).slice(-2);
  assert.ok(second.time-first.time>=990&&first.rate===.65&&second.rate===.65&&first.text===second.text);
  await btn('Play sentence').click();
@@ -262,15 +286,24 @@ try{
   checks.push('full download action survives reselect');
   await page.goto(new URL('?entry=1514320',root).href);
   await at('.entryhead .listen').waitFor();
+  assert.equal(await page.evaluate(()=>window.testAudio.queries.length),0);
+  await at('.voice-setup summary').click();
+  assert.equal(await at('.voice-setup [download]').getAttribute('href'),'./morioki.py');
+  await at('.voice-setup summary').click();
+  assert.equal(await page.evaluate(()=>window.testAudio.queries.length),0);
   await btn('Play reading').click();
+  await page.waitForFunction(()=>window.testAudio.calls.length===1);
   assert.equal((await calls()).at(-1).text,'あるく');
-  await btn('Play slowly').click();assert.equal((await calls()).at(-1).rate,.65);
+  await btn('Play slowly').click();await page.waitForFunction(()=>window.testAudio.calls.length===2);
+  assert.equal((await calls()).at(-1).rate,.65);
   await proof('dictionary-voice',at('.entryhead'));
   phase='lesson';
   await page.goto(new URL('#learn/N5/1',root).href);
   await at('.word-title').waitFor();
+  const previous=(await calls()).length;
   await btn('Play slowly').click();
-  assert.ok((await calls()).at(-1).local);
+  await page.waitForFunction(n=>window.testAudio.calls.length>n,previous);
+  assert.equal((await calls()).at(-1).rate,.65);
   checks.push('dictionary and lesson playback');
   await practice();await media();
   await at('.practice-setup').waitFor();
@@ -287,6 +320,7 @@ try{
    await at('.offline-actions .secondary').waitFor({timeout:850000});
    if(pack)await at('.offline-current strong').filter({hasText:pack}).waitFor();
    await context.setOffline(true);await page.reload();await practice();
+   assert.ok(await page.evaluate(async()=> (await fetch('./morioki.py')).ok));
    if(pack)assert.equal(await at('.practice-setup select option:enabled').count(),1);
    for(const level of pack?[pack]:levels)await exercise(level);
    checks.push((pack||'full')+' offline with real download');
@@ -296,9 +330,10 @@ try{
  await btn('Due cards').click();
  assert.deepEqual(await backup(),original);
  assert.deepEqual(errors,[]);
+ inspect(JSON.stringify(await page.evaluate(()=>window.testAudio.queries)));
  assert.equal(leaks+external+posts,0);
  const report={root,title,mode,catalog,browser:browser.version(),desktop,mobile,completed,checks,
-  media:'Simulated Japanese voice and Web Audio silent tracks only. No microphone or audible test.',
+  media:'Simulated local morioki helper and playback and Web Audio silent tracks only. No microphone or audible test.',
   unchangedBackup:hash(original),leaks,external,posts,errors,localApiProbes:probes};
  writeFileSync(resolve(out,'listening-'+mode+'.json'),JSON.stringify(report,null,2)+'\n');
  console.log('Passed',mode,completed.length,'source prompts',checks);

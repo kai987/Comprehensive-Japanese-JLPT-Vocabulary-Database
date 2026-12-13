@@ -100,7 +100,7 @@ try{
  checks.push('Offline exam answer and flag after reload');
  // Inject absence of speech support for one offline navigation. Never
  // request microphone access or attempt synthesis in this test.
- await page.addInitScript(()=>Object.defineProperty(window,'speechSynthesis',{value:undefined}));
+ await page.addInitScript(()=>Object.defineProperty(window,'AudioContext',{value:undefined}));
  await page.goto(root+'#review');await page.reload();await btn('Practice').click();
  await at('.practice-modes button').filter({hasText:'Dictation and shadowing'}).click();
  await btn('Start practice').click();await at('[data-audio-source=unavailable]').waitFor();

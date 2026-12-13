@@ -22,6 +22,8 @@ A Japanese vocabulary database for JLPT N1–N5 and general Japanese learning, w
 
 [Review Japanese expressions](https://kai987.github.io/Comprehensive-Japanese-JLPT-Vocabulary-Database/expression-review.html) with 12,019 draft sentence pairs in Japanese and Simplified Chinese. These AI-assisted drafts await human review. Export feedback locally before closing the page.
 
+**[V3.0.3](v3.0.3.md)** uses **morioki** from AivisSpeech for all pronunciation. Open **Set up local audio** for the local helper and instructions. Reading and transcript options remain available without audio.
+
 **[V3.0.2](v3.0.2.md)** adds 12,019 Japanese–Chinese example pairs under their dictionary senses. These AI-assisted supplements await human review. Compare the two meanings of [耳に入る](https://kai987.github.io/Comprehensive-Japanese-JLPT-Vocabulary-Database/?entry=2399890).
 
 **[V3.0.1](v3.0.1.md)** speeds up large notebook backups and encrypted file imports. Restore previews keep selections across pages and filters and format full conflict details only when you expand them. Existing backups and learning records remain compatible.
@@ -34,7 +36,7 @@ A Japanese vocabulary database for JLPT N1–N5 and general Japanese learning, w
 
 **[V2.6.0](v2.6.0.md)** adds [Exam practice](https://kai987.github.io/Comprehensive-Japanese-JLPT-Vocabulary-Database/#review/exam) with 100 reading questions in two fixed sets per level. Pick ten minutes or untimed, mark questions for review, retry misses and track raw results locally. Context choices lack documented human review and are excluded.
 
-**[V2.5.0](v2.5.0.md)** adds 25 sentence dictation and shadowing exercises in **Review → Practice**, five per level. Use on-device Japanese synthesis or read the transcript and follow the written UniDic accent pattern. Recording is optional and temporary.
+**[V2.5.0](v2.5.0.md)** adds 25 sentence dictation and shadowing exercises in **Review → Practice**, five per level. Use local morioki playback or read the transcript and follow the written UniDic accent pattern. Recording is optional and temporary.
 
 **[V2.4.0](v2.4.0.md)** distinguishes original dictionary examples from project examples in sentence lookup and comparison. Supplements match the selected sense, spelling and reading. They stay out of context ranking. The editorial report accounts for 84 unresolved cases.
 

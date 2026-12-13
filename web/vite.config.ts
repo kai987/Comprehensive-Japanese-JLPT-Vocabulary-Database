@@ -12,7 +12,7 @@ export default defineConfig({base:'./',worker:{format:'es'},plugins:[{
  writeBundle(options,bundle){
   if(!options.dir)return;
   const directory=options.dir;
-  const paths=['index.html','favicon.ico','favicon.svg','opencc-notices.txt',...Object.keys(bundle).filter(k=>k.startsWith('assets/')).sort()];
+  const paths=['index.html','favicon.ico','favicon.svg','opencc-notices.txt','morioki.py',...Object.keys(bundle).filter(k=>k.startsWith('assets/')).sort()];
   const worker=readFileSync(new URL('./offline-worker.js',import.meta.url),'utf8');
   const hashes=Object.fromEntries(paths.map(path=>{
    const content=readFileSync(resolve(directory,path));

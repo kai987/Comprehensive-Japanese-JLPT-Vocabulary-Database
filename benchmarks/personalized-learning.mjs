@@ -128,7 +128,7 @@ try{
  await at('.study-nav button').last().click();await shot('progress-mobile');
  await at('.ui-switch select').selectOption('zh');
  await at('.study-nav button').nth(1).click();await shot('practice-mobile');
- await page.addInitScript(()=>Object.defineProperty(window,'speechSynthesis',{value:undefined}));
+ await page.addInitScript(()=>Object.defineProperty(window,'AudioContext',{value:undefined}));
  await page.reload();
  await at('.study-nav button').nth(1).click();await clickMode(2);
  assert.ok(await at('.practice-setup > button').first().isDisabled());
