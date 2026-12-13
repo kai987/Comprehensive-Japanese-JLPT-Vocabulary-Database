@@ -1,0 +1,36 @@
+dialog.transfer-dialog{width:min(700px,96vw);max-width:96vw;max-height:92dvh;padding:0 22px 20px;color:var(--text);background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);overscroll-behavior:contain;overflow-wrap:anywhere;font-size:15px}
+.transfer-dialog::backdrop{background:#071e2566}
+.transfer-dialog header,.transfer-modes,.transfer-levels{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.transfer-dialog header{position:sticky;z-index:2;top:0;padding:14px 0;justify-content:space-between;border-bottom:1px solid var(--line);background:var(--surface)}
+.transfer-dialog h2{font-size:20px;line-height:1.3;color:var(--heading);margin:0;flex:1;min-width:150px}
+.transfer-dialog p{margin:9px 0}
+.transfer-dialog .transfer-warning,.transfer-dialog [role=alert]{color:var(--danger);background:var(--danger-bg);padding:9px 12px;border-radius:9px}
+.transfer-dialog [role=status],.transfer-scope{font-weight:650;color:var(--accent)}
+.transfer-dialog :is(button,summary,.replace-record),.progress-backup [data-open-transfer]{min-height:44px;min-width:44px}
+.transfer-dialog button{white-space:normal;font-size:14px;padding:9px 12px;max-width:100%;margin:0}
+.transfer-dialog summary{padding:10px 0}
+.transfer-dialog .progress-preview{scroll-margin-top:100px}
+.transfer-dialog fieldset{min-width:0}
+.transfer-form{border:0;padding:0;margin:14px 0 0;display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.transfer-modes button{flex:1}
+.transfer-modes button[aria-pressed=false]{color:var(--accent);background:var(--surface-subtle);border-color:var(--line)}
+.transfer-options{border:1px solid var(--line);border-radius:12px;padding:8px 14px 14px;margin:0}
+.transfer-options legend{font-weight:650;padding:0 6px}
+.transfer-form>label{display:grid;gap:4px;min-width:0;font-weight:600}
+.transfer-options label,.transfer-dialog .replace-record{display:flex;gap:9px;align-items:center;min-height:44px;cursor:pointer;font-size:14px}
+.transfer-levels{display:grid;grid-template-columns:repeat(5,minmax(44px,1fr));gap:4px;padding-bottom:9px;border-bottom:1px solid var(--line)}
+.transfer-levels label{flex:1 1 64px;background:var(--surface-subtle);border-radius:8px;justify-content:center;gap:5px}
+.transfer-dialog input[type=checkbox]{margin:0;flex:none;width:18px;height:18px;accent-color:var(--accent)}
+.transfer-form input:not([type=checkbox]){width:100%;min-width:0;max-width:100%;font-size:16px;padding:9px 12px;min-height:44px;box-sizing:border-box}
+.transfer-form input[type=file]::file-selector-button{min-height:44px;padding:8px 10px;color:var(--accent);background:var(--accent-soft);border:1px solid var(--line);border-radius:7px}
+.transfer-form small{display:block;color:var(--muted);font-size:13px}
+.transfer-dialog :focus-visible{outline:3px solid var(--focus);outline-offset:2px;scroll-margin-block:100px 30px}
+@media(max-width:480px){
+ dialog.transfer-dialog{padding:0 12px 16px;font-size:14px;line-height:1.45}
+ .transfer-dialog header{padding:8px 0}
+ .transfer-dialog h2{font-size:18px}
+ .transfer-options,.transfer-dialog .progress-preview{padding:10px}
+ .transfer-dialog .progress-compare{grid-template-columns:minmax(0,1fr)}
+ .transfer-dialog .progress-filters button,.transfer-dialog .progress-controls button{flex:1 1 90px}
+ .transfer-dialog .transfer-levels label{flex-direction:column;gap:2px;padding-block:4px}
+}
