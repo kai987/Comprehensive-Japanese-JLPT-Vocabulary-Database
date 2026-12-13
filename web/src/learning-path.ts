@@ -12,17 +12,17 @@ export type LessonAction='next'|'previous'|'restart'|boolean;
 export async function courseFor(snapshot:string,level:string,rows:[number,string,string][]):Promise<Course>{
  if(!validLevel(level)||!Array.isArray(rows)||!rows.length||rows.length>10000)throw Error('Invalid course');
  const seen=new Set<number>();
- const words=rows.map(row=>{
+ const entries=rows.map(row=>{
   if(!Array.isArray(row)||row.length!==3||!Number.isSafeInteger(row[0])||row[0]<1||seen.has(row[0])||
-     !row.slice(1).every(v=>typeof v==='string'&&v.trim()))throw Error('Invalid level entry');
+     typeof row[1]!=='string'||!row[1].trim()||typeof row[2]!=='string'||!row[2].trim())throw Error('Invalid level entry');
   const [id,form,reading]=row;
   seen.add(id);
-  return {id,form,reading};
+  return {word:{id,form,reading},order:norm(reading)};
  });
- // Locale-independent order makes a downloaded level and the online level
- // share checkpoints. A changed list, order or source snapshot gets a new key.
- const compare=(a:string,b:string)=>a<b?-1:a>b?1:0;
- words.sort((a,b)=>compare(norm(a.reading),norm(b.reading))||a.id-b.id);
+ // Normalize once per word. Only the original spelling and reading enter
+ // the course identity, in the same locale-independent order on every device.
+ entries.sort((a,b)=>a.order<b.order?-1:a.order>b.order?1:a.word.id-b.word.id);
+ const words=entries.map(entry=>entry.word);
  const data=new TextEncoder().encode(JSON.stringify([1,snapshot,level,lessonSize,words]));
  const digest=await crypto.subtle.digest('SHA-256',data);
  const key=Array.from(new Uint8Array(digest),v=>v.toString(16).padStart(2,'0')).join('');

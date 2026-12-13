@@ -156,3 +156,20 @@ test('offline header alone cannot authorize a word after its final pack is remov
  assert.equal(availability(word,scope),'unavailable');
  assert.throws(()=>notebookCard(word,scope));
 });
+
+test('field lists reject unexpected properties at every depth and isolate local verification',async()=>{
+ const local=await sample();
+ const book={...local,words:local.words.map(portable)};
+ for(const extra of [
+  {...book,metadata:{}},
+  {...book,lists:[{...book.lists[0],source:'untrusted'},book.lists[1]]},
+  {...book,words:[{...book.words[0],constructor:'untrusted'}]},
+  {...book,words:[{...book.words[0],senses:[{...book.words[0].senses[0],verified:true}]}]}
+ ]){
+  assert.throws(()=>validateBook(extra));
+  assert.throws(()=>validateBook(extra,true));
+ }
+ assert.deepEqual(validateBook(local,true),local);
+ assert.throws(()=>validateBook(local));
+ assert.deepEqual(validateBook(book),book);
+});

@@ -4,7 +4,7 @@ import type {Manifest} from './catalog.ts';
 import type {Course} from './learning-path.ts';
 import {useUi} from './ui-language.tsx';
 import {currentCourses} from './progress-catalog.ts';
-import {encodeProgress,decodeProgress,readProgressFile} from './progress-format.ts';
+import {checkedExport,encodeProgress,readProgressFile} from './progress-format.ts';
 import {applyProgress,prepareProgress,previewProgress,readLocal} from './progress-restore.ts';
 import type {Plan} from './progress-restore.ts';
 import {Preview} from './ProgressPreview.tsx';
@@ -36,7 +36,7 @@ export function ProgressBackup({meta,course,disabled,onChange,children}:Props){
     setTimeout(()=>URL.revokeObjectURL(url),30000);
     setStatus(t('已导出全部学习进度。请妥善保管此文件。'));
    }else{
-    const data=incoming??await decodeProgress(await encodeProgress(local,active));
+    const data=incoming??(await checkedExport(local,active)).records;
     setPlan(await previewProgress(local,data,active));
    }
   }catch(e){

@@ -20,25 +20,32 @@ const hash=(s:unknown)=>typeof s==='string'&&/^[a-f0-9]{64}$/.test(s);
 const validNumber=(n:unknown)=>typeof n==='number'&&Number.isSafeInteger(n)&&n>0;
 const text=(s:unknown,max:number)=>typeof s==='string'&&s.length<=max;
 const exact=(s:unknown,max:number)=>text(s,max)&&typeof s==='string'&&!!s.trim()&&s.trim()===s;
-const shape=(row:object,keys:string)=>!!row&&typeof row==='object'&&!Array.isArray(row)&&Object.keys(row).every(k=>keys.split(' ').includes(k));
-const unique=(items:unknown[])=>new Set(items).size===items.length;
+// Reuse the field allowlists across all records. Only a local record can
+// carry the verification receipt, including when a file has a valid checksum.
+const bookFields=new Set(['words','lists']);
+const listFields=new Set(['id','name']);
+const wordFields=new Set(['id','entryId','form','reading','snapshot','signature','pairFingerprint','levels','note','senses','lists']);
+const localWordFields=new Set([...wordFields,'verified']);
+const senseFields=new Set(['id','number','fingerprint','note']);
+const shape=(row:object,fields:ReadonlySet<string>)=>!!row&&typeof row==='object'&&!Array.isArray(row)&&Object.keys(row).every(k=>fields.has(k));
+const unique=(items:unknown[])=>items.length<2||new Set(items).size===items.length;
 function check(ok:unknown):asserts ok{if(!ok)throw Error('备份格式无效')}
 
 // The verified flag is a local receipt. Downloaded JSON, even with a valid
 // checksum, cannot grant itself permission to create a review card.
 export function validateBook(raw:unknown,local=false):Book{
  const data=raw as Book;
- check(shape(data,'words lists')&&Array.isArray(data.words)&&data.words.length<=20000&&Array.isArray(data.lists)&&data.lists.length<=500);
+ check(shape(data,bookFields)&&Array.isArray(data.words)&&data.words.length<=20000&&Array.isArray(data.lists)&&data.lists.length<=500);
  const ids=new Set<string>();
  function claim(id:string){check(uuid(id)&&!ids.has(id));ids.add(id)}
  const lists=data.lists.map(row=>{
-  check(shape(row,'id name')&&exact(row.name,80));claim(row.id);
+  check(shape(row,listFields)&&exact(row.name,80));claim(row.id);
   return {id:row.id,name:row.name};
  });
  check(unique(lists.map(l=>norm(l.name).toLowerCase())));
  const memberships=new Set(lists.map(l=>l.id));
  const words=data.words.map(row=>{
-  check(shape(row,'id entryId form reading snapshot signature pairFingerprint levels note senses lists'+(local?' verified':'')));
+  check(shape(row,local?localWordFields:wordFields));
   claim(row.id);
   check(validNumber(row.entryId)&&exact(row.form,1000)&&exact(row.reading,1000)&&hash(row.snapshot)&&hash(row.signature));
   check(row.pairFingerprint===undefined||hash(row.pairFingerprint));
@@ -46,7 +53,7 @@ export function validateBook(raw:unknown,local=false):Book{
   check(Array.isArray(row.lists)&&unique(row.lists)&&row.lists.every(l=>memberships.has(l)));
   check(text(row.note,maxNote)&&Array.isArray(row.senses)&&row.senses.length<=256);
   const senses=row.senses.map(a=>{
-   check(shape(a,'id number fingerprint note')&&validNumber(a.number)&&hash(a.fingerprint)&&text(a.note,maxNote));
+   check(shape(a,senseFields)&&validNumber(a.number)&&hash(a.fingerprint)&&text(a.note,maxNote));
    claim(a.id);return {id:a.id,number:a.number,fingerprint:a.fingerprint,note:a.note};
   });
   check(unique(senses.map(a=>a.number))&&(row.verified===undefined||local&&row.verified===true));

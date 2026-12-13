@@ -119,3 +119,13 @@ test('adding missed words is idempotent, preserves ratings and validates the bat
  assert.equal(await saveNewCards([c,second]),0);
  assert.deepEqual((await loadCards()).find(row=>row.key===c.key),rated);
 });
+
+test('normalized sorting preserves original readings and the exact course identity',async()=>{
+ const rows:[number,string,string][]=[[7,'橋','ﾊｼ'],[2,'箸','はし'],[4,'端','ハシ'],[9,'朝','あさ']];
+ const expected=[rows[3],rows[1],rows[2],rows[0]].map(([id,form,reading])=>({id,form,reading}));
+ const course=await courseFor(snapshot,'N5',rows);
+ assert.deepEqual(course.lessons[0].words,expected);
+ const bytes=new TextEncoder().encode(JSON.stringify([1,snapshot,'N5',10,expected]));
+ assert.equal(course.key,Buffer.from(await crypto.subtle.digest('SHA-256',bytes)).toString('hex'));
+ assert.deepEqual(rows.map(r=>r[0]),[7,2,4,9]);
+});

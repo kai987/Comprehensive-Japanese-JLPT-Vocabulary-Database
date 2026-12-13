@@ -20,6 +20,8 @@ A Japanese vocabulary database for JLPT N1–N5 and general Japanese learning, w
 
 ## Published data
 
+**[V3.0.1](v3.0.1.md)** speeds up large notebook backups and encrypted file imports. Restore previews keep selections across pages and filters and format full conflict details only when you expand them. Existing backups and learning records remain compatible.
+
 **[V3.0.0](v3.0.0.md)** adds **Encrypted manual transfer**. Move selected progress between browsers using a passphrase-protected file. Bookmarks and personal notes require separate choices. Preview conflicts before importing. No account, upload or automatic sync.
 
 **[V2.8.0](v2.8.0.md)** adds **My vocabulary**. Save words from dictionary or sentence lookup, annotate individual meanings and organize bookmarks into collections. Review is optional. An explicit private export includes notes.
