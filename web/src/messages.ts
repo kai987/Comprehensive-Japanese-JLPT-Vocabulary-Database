@@ -160,6 +160,7 @@ export const messages:Record<string,readonly [string,string]>={
  "跳过本题":["この問題を飛ばす","Skip question"],
  "逐拍查看":["モーラごとに見る","Step through morae"],
  "暂时无法核验补充例句。":["補足例文を確認できませんでした。","Could not verify additional examples."],
+ "用法待核对":["用法の確認が必要です","Usage needs verification"],
  "项目补充例句":["プロジェクト作成の補足例文","Project example"],
  "仅供学习，不参与语境排序。":["学習用の例文です。文脈による順位付けには使いません。","For study only. Excluded from context ranking."],
  "此义项暂无词库原始例句。":["この語義に辞書の原例文はありません。","No core dictionary example for this sense."],

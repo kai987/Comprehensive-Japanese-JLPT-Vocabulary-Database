@@ -236,3 +236,12 @@ button.notebook-button{display:inline-flex;align-items:center;justify-content:ce
 .notebook-button[data-bookmark=saved]{background:var(--accent-soft)}
 .book-pages{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;padding:8px 0}
 [data-review-library] input{max-width:100%;min-height:44px}
+
+.expression-example{margin-top:14px;overflow-wrap:anywhere}
+.expression-heading{display:flex;align-items:baseline;gap:4px 10px;flex-wrap:wrap;color:var(--heading)}
+.expression-heading strong{font-size:14px}
+.expression-heading small,.expression-example .source{font-size:12px;color:var(--muted)}
+.expression-example .source{display:block;margin-top:6px}
+.expression-example .expression-caution{margin:8px 0;padding:8px 12px;background:var(--surface-subtle);border-left:3px solid var(--accent);font-size:14px}
+.expression-example .example{border-left:2px solid var(--example-line);padding-left:12px}
+.detail .expression-example .example>div[lang=zh],.expression-example .example>div[lang=zh]{font-size:16px;line-height:1.7}

@@ -20,12 +20,12 @@ export function readableSenses(entry:Entry,language:DefinitionLanguage){
 
 /** Mirror example_coverage.sense_state for the senses visible in this mode. */
 export function exampleCoverage(entry:Entry,language:DefinitionLanguage,visible:Entry['senses']){
- if(!visible.length||!entry.levels?.some(row=>/^N[1-5]$/.test(row.level))||
+ if(!visible.length||entry.expressionError||(!entry.expressionExamples?.length&&!entry.levels?.some(row=>/^N[1-5]$/.test(row.level)))||
     entry.japaneseStatus==='error'||entry.japaneseLearningStatus==='error')return null;
  const core=new Set(entry.examples?.filter(row=>row.ja.trim()).map(row=>row.sense));
  const missing:number[]=[],hidden:number[]=[];
  for(const {id} of visible){
-  if(core.has(id))continue;
+  if(core.has(id)||entry.expressionExamples?.some(e=>e.sense===id))continue;
   const bound=japaneseForSense(entry,id).some(d=>d.examples.some(text=>text.trim()));
   if(language==='ja'&&bound)continue;
   if(language==='zh'&&japaneseLearningForSense(entry,id).some(note=>

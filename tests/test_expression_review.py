@@ -6,6 +6,7 @@ import unittest
 from pathlib import Path
 
 from review.expressions import build
+from scripts.expression_examples import japanese_hash
 from scripts import japanese_layer as ja
 from tests.test_example_coverage import bundle, core, original
 from tests.test_japanese_layer import entry, sense
@@ -31,7 +32,7 @@ class ExpressionReviewTest(unittest.TestCase):
             method="ai_assisted",
             reviewStatus="unreviewed",
         )
-        self.draft["jaHash"] = build.japanese_hash(self.draft)
+        self.draft["jaHash"] = japanese_hash(self.draft)
 
     def review(self, **changes):
         return build.assemble(
@@ -192,7 +193,7 @@ class ExpressionReviewTest(unittest.TestCase):
     def test_release_batch(self):
         drafts = build.read_drafts(build.BATCH)
         summary = json.loads((build.HERE / "summary.json").read_bytes())
-        checks = json.loads((build.HERE / "cautions.json").read_bytes())
+        checks = json.loads(build.CAUTIONS.read_bytes())
         self.assertEqual(len(drafts), 12019)
         self.assertEqual(len(drafts), summary["counts"]["all"]["translatedDrafts"])
         self.assertEqual(len(checks), summary["priorityChecks"])

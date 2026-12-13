@@ -4,88 +4,16 @@ from collections import Counter
 from pathlib import Path
 import argparse
 import json
-import re
 
 from scripts import example_coverage as coverage, japanese_layer as ja, pos_index
 
+from scripts.expression_examples import BATCH, CAUTIONS, read_drafts
+
 HERE = Path(__file__).resolve().parent
 OUTPUT = HERE.parents[1] / "data" / "private" / "expression-examples"
-BATCH = HERE / "drafts.jsonl"
 LOCK = HERE / "catalog-lock.json"
 FORMAT = "jlpt-expression-review-v1"
 require = ja.require
-
-
-def japanese_hash(row):
-    """Bind the translation to the exact pre-translation record, including its pair."""
-    return ja.digest({k: v for k, v in row.items() if k not in ("zh", "jaHash")})
-
-
-def read_drafts(path):
-    drafts = {}
-    sentences = set()
-    for line in path.read_text(encoding="utf-8").splitlines():
-        row = json.loads(line)
-        require(
-            isinstance(row, dict)
-            and set(row)
-            == {
-                "id",
-                "sense",
-                "targetHash",
-                "pair",
-                "ja",
-                "zh",
-                "jaHash",
-                "method",
-                "reviewStatus",
-            },
-            "invalid expression draft fields",
-        )
-        key = row["id"], row["sense"]
-        require(
-            all(ja.positive(i) for i in key) and key not in drafts,
-            f"duplicate or invalid key {key}",
-        )
-        require(
-            row["method"] == "ai_assisted" and row["reviewStatus"] == "unreviewed",
-            f"unauthorized status {key}",
-        )
-        require(ja.fingerprint(row["targetHash"]), f"missing source fingerprint {key}")
-        pair = row["pair"]
-        require(
-            isinstance(pair, dict)
-            and set(pair) == {"form", "reading"}
-            and all(ja.nonempty(x) for x in pair.values()),
-            f"invalid pair {key}",
-        )
-        text = row["ja"]
-        require(
-            ja.nonempty(text)
-            and text == text.strip()
-            and len(text) <= 1000
-            and not re.search(r"[\x00-\x1f<>|~@^{}]", text)
-            and re.search(r"[ぁ-ヿ一-鿿]", text)
-            and text[-1] in "。！？…」』!?"
-            and text.rstrip("。！？…」』!?") != pair["form"],
-            f"malformed sentence {key}",
-        )
-        require(text not in sentences, f"duplicate draft sentence {key}")
-        sentences.add(text)
-        zh = row["zh"]
-        require(
-            ja.nonempty(zh)
-            and zh == zh.strip()
-            and len(zh) <= 1000
-            and zh != text
-            and re.search(r"[一-鿿]", zh)
-            and not re.search(r"[\x00-\x1f<>|~@^{}]", zh)
-            and zh[-1] in "。！？…”」』!?",
-            f"malformed Chinese translation {key}",
-        )
-        require(row["jaHash"] == japanese_hash(row), f"stale translation for {key}")
-        drafts[key] = row
-    return drafts
 
 
 def risks(sense, pair, text):
@@ -375,7 +303,7 @@ def main():
     browse = coverage.read_json(
         catalog / identity["version"] / "pos" / "expression.json"
     )
-    flags = coverage.read_json(HERE / "cautions.json")
+    flags = coverage.read_json(CAUTIONS)
     cautions = {(r["id"], r["sense"]): r["reason"] for r in flags}
     require(len(cautions) == len(flags), "duplicate caution")
     workspace = assemble(rows, browse, read_drafts(BATCH), identity, cautions)
