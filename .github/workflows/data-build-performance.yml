@@ -501,6 +501,7 @@ jobs:
           node benchmarks/offline-library.mjs http://127.0.0.1:8765/ "$RUNNER_TEMP/build-report" || browser_status=1
           node benchmarks/offline-recovery.mjs http://127.0.0.1:8765/ "$RUNNER_TEMP/build-report" || browser_status=1
           node benchmarks/personal-vocabulary.mjs http://127.0.0.1:8765/ "$RUNNER_TEMP/build-report" || browser_status=1
+          node benchmarks/transfer-browser.mjs http://127.0.0.1:8765/ "$RUNNER_TEMP/build-report" || browser_status=1
           node benchmarks/notebook-scale.mjs http://127.0.0.1:8765/ "$RUNNER_TEMP/build-report" web/dist/data || browser_status=1
           node --experimental-strip-types benchmarks/learning-catalog.mjs web/dist/data web/dist/offline-levels "$RUNNER_TEMP/build-report/learning-catalog.json" || browser_status=1
           node benchmarks/learning-path.mjs http://127.0.0.1:8765/ "$RUNNER_TEMP/build-report" || browser_status=1
