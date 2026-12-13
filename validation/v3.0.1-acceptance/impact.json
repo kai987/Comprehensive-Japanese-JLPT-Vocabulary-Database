@@ -1,0 +1,23 @@
+{
+  "scope": "ui",
+  "reason": "UI-only change requires a verified complete catalog and real-data checks",
+  "changed_paths": [
+    "README.md",
+    "docs/README.en.md",
+    "docs/README.zh-CN.md",
+    "docs/v3.0.1.md",
+    "web/package-lock.json",
+    "web/package.json",
+    "web/src/ProgressBackup.tsx",
+    "web/src/ProgressPreview.tsx",
+    "web/src/learning-path.ts",
+    "web/src/notebook.ts",
+    "web/src/progress-format.ts",
+    "web/src/progress-restore.ts",
+    "web/src/transfer-records.ts",
+    "web/tests/learning-path.test.ts",
+    "web/tests/measure-backups.mjs",
+    "web/tests/notebook.test.ts",
+    "web/tests/unified-progress.test.ts"
+  ]
+}

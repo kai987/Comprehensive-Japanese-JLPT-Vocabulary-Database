@@ -1,0 +1,32 @@
+{
+  "initialCatalogReadFailure": true,
+  "initialCauseConfirmed": false,
+  "fixture": "cold",
+  "independentChecks": [
+    {
+      "engine": "chromium",
+      "failures": 0,
+      "leaks": 0,
+      "dictionaryRequests": 14,
+      "errors": 0,
+      "matched": true
+    },
+    {
+      "engine": "firefox",
+      "failures": 0,
+      "leaks": 0,
+      "dictionaryRequests": 14,
+      "errors": 0,
+      "matched": true
+    },
+    {
+      "engine": "webkit",
+      "failures": 0,
+      "leaks": 0,
+      "dictionaryRequests": 10,
+      "errors": 0,
+      "matched": true
+    }
+  ],
+  "completeSuiteRerunPassed": true
+}

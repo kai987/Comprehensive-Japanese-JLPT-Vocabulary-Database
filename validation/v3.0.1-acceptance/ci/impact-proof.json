@@ -1,0 +1,9 @@
+{
+  "id": 16656837089,
+  "name": "ci-impact-49068094231-1",
+  "digest": "sha256:f761dde446db7328dbf667c503ffb011232f1818533118570e8dbb81ca5334d7",
+  "size_in_bytes": 420,
+  "run": 49068094231,
+  "head": "5688c71debdcdd717f94226fa835e77948225ca7",
+  "runUrl": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/49068094231"
+}

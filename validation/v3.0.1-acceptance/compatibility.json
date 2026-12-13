@@ -1,0 +1,13 @@
+{
+  "before": "3.0.0",
+  "after": "3.0.1",
+  "levels": 5,
+  "identities": 7777,
+  "lessons": 780,
+  "bookmarks": 5000,
+  "jsonByteIdentical": 2,
+  "encryptedVariants": 4,
+  "identicalDecryptedPayloads": true,
+  "directionalReads": 8,
+  "synthetic": true
+}

@@ -1,0 +1,144 @@
+{
+  "search": {
+    "sentenceCases": 12,
+    "wordCases": 7,
+    "packs": 5,
+    "privateInput": {
+      "leaks": 0,
+      "unexpectedRequests": 0,
+      "historyUnchanged": true,
+      "storageUnchanged": true,
+      "backupUnchanged": true
+    },
+    "fixtureSHA256": "d4ffc33db3dc2eb2a7f07de42b6d5205f63ad409fac60c502edca50f8920f128",
+    "N1ReverseEntry": 1597125,
+    "excludedFalsePositive": true,
+    "exampleRankingUnchanged": true
+  },
+  "progress": {
+    "checkpoints": 11,
+    "history": 2,
+    "previewUnchanged": true,
+    "restoreNetworkRequests": 0,
+    "canceled": true,
+    "corruptRejected": true,
+    "transactionAbortRolledBack": true,
+    "idempotent": true,
+    "explicitConflict": true,
+    "verifiedTransfer": 1,
+    "heldForRecheck": 1,
+    "offlineAllLevelsRestored": true
+  },
+  "study": {
+    "readingRegressions": 4,
+    "pitchPatterns": 10924,
+    "coverageLevels": 5,
+    "historyPreserved": true
+  },
+  "completed": {
+    "online": {
+      "sets": 10,
+      "readingItems": 100,
+      "explanationsChecked": true,
+      "dictations": 25,
+      "backupIdentical": true,
+      "leaks": 0
+    },
+    "packs": {
+      "sets": 10,
+      "readingItems": 100,
+      "explanationsChecked": true,
+      "dictations": 25,
+      "backupIdentical": true,
+      "leaks": 0
+    },
+    "full": {
+      "sets": 10,
+      "readingItems": 100,
+      "explanationsChecked": true,
+      "dictations": 25,
+      "backupIdentical": true,
+      "leaks": 0
+    }
+  },
+  "notebook": {
+    "chromium": {
+      "version": "156.0.8078.4",
+      "syntheticBookmarks": 5000,
+      "levels": 5,
+      "existingCards": 150,
+      "implicitlyBookmarked": 0,
+      "reviewPage": 8,
+      "pageSize": 20,
+      "pages": 250,
+      "importMs": 387,
+      "searchMs": [
+        9,
+        7,
+        8,
+        10,
+        9,
+        8,
+        9,
+        11,
+        11,
+        8
+      ],
+      "leaks": 0,
+      "requests": 0,
+      "unchangedCards": true
+    },
+    "firefox": {
+      "version": "157.0",
+      "syntheticBookmarks": 5000,
+      "levels": 5,
+      "existingCards": 150,
+      "implicitlyBookmarked": 0,
+      "reviewPage": 8,
+      "pageSize": 20,
+      "pages": 250,
+      "importMs": 499,
+      "searchMs": [
+        32,
+        28,
+        15,
+        22,
+        18,
+        17,
+        19,
+        15,
+        17,
+        15
+      ],
+      "leaks": 0,
+      "requests": 0,
+      "unchangedCards": true
+    },
+    "webkit": {
+      "version": "27.2",
+      "syntheticBookmarks": 5000,
+      "levels": 5,
+      "existingCards": 150,
+      "implicitlyBookmarked": 0,
+      "reviewPage": 8,
+      "pageSize": 20,
+      "pages": 250,
+      "importMs": 295,
+      "searchMs": [
+        12,
+        10,
+        11,
+        13,
+        19,
+        16,
+        10,
+        9,
+        7,
+        7
+      ],
+      "leaks": 0,
+      "requests": 0,
+      "unchangedCards": true
+    }
+  }
+}

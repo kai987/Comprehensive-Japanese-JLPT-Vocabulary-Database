@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "scope": "ui",
+  "full": false,
+  "required_jobs": [
+    "browser",
+    "route"
+  ],
+  "skipped_jobs": [
+    "cold",
+    "db-cache",
+    "json-cache",
+    "quality",
+    "seed"
+  ]
+}

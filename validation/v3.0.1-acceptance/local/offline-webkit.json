@@ -1,0 +1,169 @@
+{
+  "engine": "webkit",
+  "browser": "27.2",
+  "emulatedTouch": true,
+  "widths": [
+    {
+      "width": 320,
+      "overflow": 0,
+      "fits": true,
+      "count": 27,
+      "minWidth": 61.859375,
+      "minHeight": 44,
+      "exam": {
+        "width": 320,
+        "overflow": 0,
+        "fits": true,
+        "count": 19,
+        "minWidth": 47.59375,
+        "minHeight": 44
+      },
+      "transcript": {
+        "width": 320,
+        "overflow": 0,
+        "fits": true,
+        "count": 1,
+        "minWidth": 165.953125,
+        "minHeight": 44
+      }
+    },
+    {
+      "width": 375,
+      "overflow": 0,
+      "fits": true,
+      "count": 27,
+      "minWidth": 61.859375,
+      "minHeight": 44,
+      "exam": {
+        "width": 375,
+        "overflow": 0,
+        "fits": true,
+        "count": 19,
+        "minWidth": 58.59375,
+        "minHeight": 44
+      },
+      "transcript": {
+        "width": 375,
+        "overflow": 0,
+        "fits": true,
+        "count": 1,
+        "minWidth": 165.953125,
+        "minHeight": 44
+      }
+    },
+    {
+      "width": 390,
+      "overflow": 0,
+      "fits": true,
+      "count": 27,
+      "minWidth": 61.859375,
+      "minHeight": 44,
+      "exam": {
+        "width": 390,
+        "overflow": 0,
+        "fits": true,
+        "count": 19,
+        "minWidth": 61.59375,
+        "minHeight": 44
+      },
+      "transcript": {
+        "width": 390,
+        "overflow": 0,
+        "fits": true,
+        "count": 1,
+        "minWidth": 165.953125,
+        "minHeight": 44
+      }
+    },
+    {
+      "width": 430,
+      "overflow": 0,
+      "fits": true,
+      "count": 27,
+      "minWidth": 61.859375,
+      "minHeight": 44,
+      "exam": {
+        "width": 430,
+        "overflow": 0,
+        "fits": true,
+        "count": 19,
+        "minWidth": 69.59375,
+        "minHeight": 44
+      },
+      "transcript": {
+        "width": 430,
+        "overflow": 0,
+        "fits": true,
+        "count": 1,
+        "minWidth": 165.953125,
+        "minHeight": 44
+      }
+    },
+    {
+      "width": 768,
+      "overflow": 0,
+      "fits": true,
+      "count": 27,
+      "minWidth": 61.859375,
+      "minHeight": 44,
+      "exam": {
+        "width": 768,
+        "overflow": 0,
+        "fits": true,
+        "count": 19,
+        "minWidth": 63.671875,
+        "minHeight": 44
+      },
+      "transcript": {
+        "width": 768,
+        "overflow": 0,
+        "fits": true,
+        "count": 1,
+        "minWidth": 165.953125,
+        "minHeight": 44
+      }
+    }
+  ],
+  "startup": [
+    {
+      "from": "N1",
+      "ms": 130,
+      "within3000": true
+    },
+    {
+      "from": "N5",
+      "ms": 121,
+      "within3000": true
+    },
+    {
+      "from": "N4",
+      "ms": 65,
+      "within3000": true
+    },
+    {
+      "from": "N3",
+      "ms": 77,
+      "within3000": true
+    },
+    {
+      "from": "N2",
+      "ms": 119,
+      "within3000": true
+    }
+  ],
+  "switches": [
+    "N5",
+    "N4",
+    "N3",
+    "N2",
+    "N1",
+    "N5"
+  ],
+  "checks": [
+    "Five independent packs",
+    "Offline verification and selective removal",
+    "Offline exam answer and flag after reload",
+    "Offline transcript route with synthesis unavailable and no scored response"
+  ],
+  "entry": "./assets/index-BVst8GxR.js"
+}

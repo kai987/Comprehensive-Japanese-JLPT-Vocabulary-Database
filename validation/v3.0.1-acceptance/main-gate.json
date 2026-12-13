@@ -1,0 +1,61 @@
+{
+  "commit": "95df52684dd8489b5e743a3a360e8418328af39e",
+  "runs": [
+    {
+      "attempt": 1,
+      "conclusion": "success",
+      "createdAt": "2026-12-13T04:57:15Z",
+      "databaseId": 49069167457,
+      "event": "push",
+      "headBranch": "main",
+      "headSha": "95df52684dd8489b5e743a3a360e8418328af39e",
+      "name": "Vocabulary web CI",
+      "status": "completed",
+      "updatedAt": "2026-12-13T04:58:13Z",
+      "url": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/49069167457"
+    },
+    {
+      "attempt": 1,
+      "conclusion": "success",
+      "createdAt": "2026-12-13T04:57:15Z",
+      "databaseId": 49069167385,
+      "event": "push",
+      "headBranch": "main",
+      "headSha": "95df52684dd8489b5e743a3a360e8418328af39e",
+      "name": "Public vocabulary Pages",
+      "status": "completed",
+      "updatedAt": "2026-12-13T05:02:37Z",
+      "url": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/49069167385"
+    }
+  ],
+  "checks": [
+    {
+      "name": "deploy",
+      "conclusion": "success",
+      "url": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/49069167385/job/150939555509"
+    },
+    {
+      "name": "frontend",
+      "conclusion": "success",
+      "url": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/49069167385/job/150939429312"
+    },
+    {
+      "name": "validate",
+      "conclusion": "skipped",
+      "url": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/49069167385/job/150938466304"
+    },
+    {
+      "name": "catalog",
+      "conclusion": "success",
+      "url": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/49069167385/job/150938465005"
+    },
+    {
+      "name": "web",
+      "conclusion": "success",
+      "url": "https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/runs/49069167457/job/150938464957"
+    }
+  ],
+  "conditionalSkips": [
+    "validate"
+  ]
+}

@@ -1,0 +1,543 @@
+{
+  "entry": "./assets/index-BVst8GxR.js",
+  "cases": [
+    {
+      "from": "chromium",
+      "to": "firefox",
+      "offline": false,
+      "levels": 5,
+      "bookmarks": 5000,
+      "senseNotes": 4,
+      "reviewHistoryEqual": true,
+      "sourceUnchanged": true,
+      "examsUnchanged": true,
+      "defaultNotebookOmitted": true,
+      "metadataNotesOmitted": true,
+      "explicitPrivateRoundTrip": true,
+      "returnedToSource": true,
+      "derivedLearningEqual": true,
+      "repeatedNoOp": true,
+      "negativeCases": 4,
+      "excludedPendingEdits": true
+    },
+    {
+      "from": "firefox",
+      "to": "webkit",
+      "offline": false,
+      "levels": 5,
+      "bookmarks": 5000,
+      "senseNotes": 4,
+      "reviewHistoryEqual": true,
+      "sourceUnchanged": true,
+      "examsUnchanged": true,
+      "defaultNotebookOmitted": true,
+      "metadataNotesOmitted": true,
+      "explicitPrivateRoundTrip": true,
+      "returnedToSource": true,
+      "derivedLearningEqual": true,
+      "repeatedNoOp": true,
+      "negativeCases": 4,
+      "excludedPendingEdits": true
+    },
+    {
+      "from": "webkit",
+      "to": "chromium",
+      "offline": false,
+      "levels": 5,
+      "bookmarks": 5000,
+      "senseNotes": 4,
+      "reviewHistoryEqual": true,
+      "sourceUnchanged": true,
+      "examsUnchanged": true,
+      "defaultNotebookOmitted": true,
+      "metadataNotesOmitted": true,
+      "explicitPrivateRoundTrip": true,
+      "returnedToSource": true,
+      "derivedLearningEqual": true,
+      "repeatedNoOp": true,
+      "negativeCases": 4,
+      "excludedPendingEdits": true
+    },
+    {
+      "from": "chromium",
+      "to": "firefox",
+      "offline": true,
+      "levels": 5,
+      "bookmarks": 5000,
+      "senseNotes": 4,
+      "reviewHistoryEqual": true,
+      "sourceUnchanged": true,
+      "examsUnchanged": true,
+      "defaultNotebookOmitted": true,
+      "metadataNotesOmitted": true,
+      "explicitPrivateRoundTrip": true,
+      "returnedToSource": true,
+      "derivedLearningEqual": true,
+      "repeatedNoOp": true,
+      "negativeCases": 4,
+      "excludedPendingEdits": true
+    },
+    {
+      "from": "firefox",
+      "to": "webkit",
+      "offline": true,
+      "levels": 5,
+      "bookmarks": 5000,
+      "senseNotes": 4,
+      "reviewHistoryEqual": true,
+      "sourceUnchanged": true,
+      "examsUnchanged": true,
+      "defaultNotebookOmitted": true,
+      "metadataNotesOmitted": true,
+      "explicitPrivateRoundTrip": true,
+      "returnedToSource": true,
+      "derivedLearningEqual": true,
+      "repeatedNoOp": true,
+      "negativeCases": 4,
+      "excludedPendingEdits": true
+    },
+    {
+      "from": "webkit",
+      "to": "chromium",
+      "offline": true,
+      "levels": 5,
+      "bookmarks": 5000,
+      "senseNotes": 4,
+      "reviewHistoryEqual": true,
+      "sourceUnchanged": true,
+      "examsUnchanged": true,
+      "defaultNotebookOmitted": true,
+      "metadataNotesOmitted": true,
+      "explicitPrivateRoundTrip": true,
+      "returnedToSource": true,
+      "derivedLearningEqual": true,
+      "repeatedNoOp": true,
+      "negativeCases": 4,
+      "excludedPendingEdits": true
+    }
+  ],
+  "widths": [
+    {
+      "engine": "chromium",
+      "view": "create",
+      "width": 320,
+      "overflow": 0,
+      "count": 16,
+      "minHeight": 44,
+      "minWidth": 48.625
+    },
+    {
+      "engine": "chromium",
+      "view": "create",
+      "width": 375,
+      "overflow": 0,
+      "count": 16,
+      "minHeight": 44,
+      "minWidth": 59.1875
+    },
+    {
+      "engine": "chromium",
+      "view": "create",
+      "width": 390,
+      "overflow": 0,
+      "count": 16,
+      "minHeight": 44,
+      "minWidth": 62.078125
+    },
+    {
+      "engine": "chromium",
+      "view": "create",
+      "width": 430,
+      "overflow": 0,
+      "count": 16,
+      "minHeight": 44,
+      "minWidth": 64.375
+    },
+    {
+      "engine": "chromium",
+      "view": "create",
+      "width": 768,
+      "overflow": 0,
+      "count": 16,
+      "minHeight": 44,
+      "minWidth": 64.375
+    },
+    {
+      "engine": "firefox",
+      "view": "open",
+      "width": 320,
+      "overflow": 0,
+      "count": 6,
+      "minHeight": 44,
+      "minWidth": 64.36666870117188
+    },
+    {
+      "engine": "firefox",
+      "view": "open",
+      "width": 375,
+      "overflow": 0,
+      "count": 6,
+      "minHeight": 44,
+      "minWidth": 64.36666870117188
+    },
+    {
+      "engine": "firefox",
+      "view": "open",
+      "width": 390,
+      "overflow": 0,
+      "count": 6,
+      "minHeight": 44,
+      "minWidth": 64.36666870117188
+    },
+    {
+      "engine": "firefox",
+      "view": "open",
+      "width": 430,
+      "overflow": 0,
+      "count": 6,
+      "minHeight": 44,
+      "minWidth": 64.36665344238281
+    },
+    {
+      "engine": "firefox",
+      "view": "open",
+      "width": 768,
+      "overflow": 0,
+      "count": 6,
+      "minHeight": 44,
+      "minWidth": 64.36666870117188
+    },
+    {
+      "engine": "firefox",
+      "view": "preview",
+      "width": 320,
+      "overflow": 0,
+      "count": 11,
+      "minHeight": 44,
+      "minWidth": 57.78334045410156
+    },
+    {
+      "engine": "firefox",
+      "view": "preview",
+      "width": 375,
+      "overflow": 0,
+      "count": 11,
+      "minHeight": 44,
+      "minWidth": 57.78334045410156
+    },
+    {
+      "engine": "firefox",
+      "view": "preview",
+      "width": 390,
+      "overflow": 0,
+      "count": 11,
+      "minHeight": 44,
+      "minWidth": 57.7833251953125
+    },
+    {
+      "engine": "firefox",
+      "view": "preview",
+      "width": 430,
+      "overflow": 0,
+      "count": 11,
+      "minHeight": 44,
+      "minWidth": 57.7833251953125
+    },
+    {
+      "engine": "firefox",
+      "view": "preview",
+      "width": 768,
+      "overflow": 0,
+      "count": 11,
+      "minHeight": 44,
+      "minWidth": 57.78334045410156
+    },
+    {
+      "engine": "firefox",
+      "view": "create",
+      "width": 320,
+      "overflow": 0,
+      "count": 16,
+      "minHeight": 44,
+      "minWidth": 48.633331298828125
+    },
+    {
+      "engine": "firefox",
+      "view": "create",
+      "width": 375,
+      "overflow": 0,
+      "count": 16,
+      "minHeight": 44,
+      "minWidth": 59.19999694824219
+    },
+    {
+      "engine": "firefox",
+      "view": "create",
+      "width": 390,
+      "overflow": 0,
+      "count": 16,
+      "minHeight": 44,
+      "minWidth": 62.08332824707031
+    },
+    {
+      "engine": "firefox",
+      "view": "create",
+      "width": 430,
+      "overflow": 0,
+      "count": 16,
+      "minHeight": 44,
+      "minWidth": 64.36665344238281
+    },
+    {
+      "engine": "firefox",
+      "view": "create",
+      "width": 768,
+      "overflow": 0,
+      "count": 16,
+      "minHeight": 44,
+      "minWidth": 64.36666870117188
+    },
+    {
+      "engine": "webkit",
+      "view": "open",
+      "width": 320,
+      "overflow": 0,
+      "count": 6,
+      "minHeight": 44,
+      "minWidth": 64.390625
+    },
+    {
+      "engine": "webkit",
+      "view": "open",
+      "width": 375,
+      "overflow": 0,
+      "count": 6,
+      "minHeight": 44,
+      "minWidth": 64.390625
+    },
+    {
+      "engine": "webkit",
+      "view": "open",
+      "width": 390,
+      "overflow": 0,
+      "count": 6,
+      "minHeight": 44,
+      "minWidth": 64.390625
+    },
+    {
+      "engine": "webkit",
+      "view": "open",
+      "width": 430,
+      "overflow": 0,
+      "count": 6,
+      "minHeight": 44,
+      "minWidth": 64.390625
+    },
+    {
+      "engine": "webkit",
+      "view": "open",
+      "width": 768,
+      "overflow": 0,
+      "count": 6,
+      "minHeight": 44,
+      "minWidth": 64.390625
+    },
+    {
+      "engine": "webkit",
+      "view": "preview",
+      "width": 320,
+      "overflow": 0,
+      "count": 11,
+      "minHeight": 44,
+      "minWidth": 57.796875
+    },
+    {
+      "engine": "webkit",
+      "view": "preview",
+      "width": 375,
+      "overflow": 0,
+      "count": 11,
+      "minHeight": 44,
+      "minWidth": 57.796875
+    },
+    {
+      "engine": "webkit",
+      "view": "preview",
+      "width": 390,
+      "overflow": 0,
+      "count": 11,
+      "minHeight": 44,
+      "minWidth": 57.796875
+    },
+    {
+      "engine": "webkit",
+      "view": "preview",
+      "width": 430,
+      "overflow": 0,
+      "count": 11,
+      "minHeight": 44,
+      "minWidth": 57.796875
+    },
+    {
+      "engine": "webkit",
+      "view": "preview",
+      "width": 768,
+      "overflow": 0,
+      "count": 11,
+      "minHeight": 44,
+      "minWidth": 57.796875
+    },
+    {
+      "engine": "webkit",
+      "view": "create",
+      "width": 320,
+      "overflow": 0,
+      "count": 16,
+      "minHeight": 44,
+      "minWidth": 48.625
+    },
+    {
+      "engine": "webkit",
+      "view": "create",
+      "width": 375,
+      "overflow": 0,
+      "count": 16,
+      "minHeight": 44,
+      "minWidth": 59.1875
+    },
+    {
+      "engine": "webkit",
+      "view": "create",
+      "width": 390,
+      "overflow": 0,
+      "count": 16,
+      "minHeight": 44,
+      "minWidth": 62.078125
+    },
+    {
+      "engine": "webkit",
+      "view": "create",
+      "width": 430,
+      "overflow": 0,
+      "count": 16,
+      "minHeight": 44,
+      "minWidth": 64.390625
+    },
+    {
+      "engine": "webkit",
+      "view": "create",
+      "width": 768,
+      "overflow": 0,
+      "count": 16,
+      "minHeight": 44,
+      "minWidth": 64.390625
+    },
+    {
+      "engine": "chromium",
+      "view": "open",
+      "width": 320,
+      "overflow": 0,
+      "count": 6,
+      "minHeight": 44,
+      "minWidth": 64.375
+    },
+    {
+      "engine": "chromium",
+      "view": "open",
+      "width": 375,
+      "overflow": 0,
+      "count": 6,
+      "minHeight": 44,
+      "minWidth": 64.375
+    },
+    {
+      "engine": "chromium",
+      "view": "open",
+      "width": 390,
+      "overflow": 0,
+      "count": 6,
+      "minHeight": 44,
+      "minWidth": 64.375
+    },
+    {
+      "engine": "chromium",
+      "view": "open",
+      "width": 430,
+      "overflow": 0,
+      "count": 6,
+      "minHeight": 44,
+      "minWidth": 64.375
+    },
+    {
+      "engine": "chromium",
+      "view": "open",
+      "width": 768,
+      "overflow": 0,
+      "count": 6,
+      "minHeight": 44,
+      "minWidth": 64.375
+    },
+    {
+      "engine": "chromium",
+      "view": "preview",
+      "width": 320,
+      "overflow": 0,
+      "count": 11,
+      "minHeight": 44,
+      "minWidth": 57.796875
+    },
+    {
+      "engine": "chromium",
+      "view": "preview",
+      "width": 375,
+      "overflow": 0,
+      "count": 11,
+      "minHeight": 44,
+      "minWidth": 57.796875
+    },
+    {
+      "engine": "chromium",
+      "view": "preview",
+      "width": 390,
+      "overflow": 0,
+      "count": 11,
+      "minHeight": 44,
+      "minWidth": 57.796875
+    },
+    {
+      "engine": "chromium",
+      "view": "preview",
+      "width": 430,
+      "overflow": 0,
+      "count": 11,
+      "minHeight": 44,
+      "minWidth": 57.796875
+    },
+    {
+      "engine": "chromium",
+      "view": "preview",
+      "width": 768,
+      "overflow": 0,
+      "count": 11,
+      "minHeight": 44,
+      "minWidth": 57.796875
+    }
+  ],
+  "leaks": 0,
+  "unexpected": 0,
+  "errors": 0,
+  "defenses": [
+    "Malformed and oversized files and out-of-policy KDF rejected before derivation",
+    "Interrupted mixed restore rolled back after notebook write",
+    "Separate tab edit invalidated preview",
+    "Local rating branch kept by default, explicit replacement retained exactly one history",
+    "Missing Web Crypto disabled encrypted actions without a plaintext fallback"
+  ],
+  "engines": {
+    "chromium": "156.0.8078.4",
+    "firefox": "157.0",
+    "webkit": "27.2"
+  },
+  "synthetic": true,
+  "emulated": true
+}

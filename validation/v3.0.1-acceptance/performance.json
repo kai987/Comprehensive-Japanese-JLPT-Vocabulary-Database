@@ -1,0 +1,86 @@
+{
+  "baseline": "3.0.0",
+  "candidate": "3.0.1",
+  "parameters": {
+    "node": "v24.18.0",
+    "words": 5000,
+    "lessons": 780,
+    "levels": 5,
+    "warmups": 2,
+    "runs": 9
+  },
+  "measurementsPerVersion": 27,
+  "method": "Same local machine, same Node and dependencies, three runs per version. Each run made two warmups and nine measurements. Median of three medians. Local compute only, no filesystem or UI in measured operations. Synthetic inputs.",
+  "benchmarkSHA256": "b8f0814a8c493d82e1b1d356f9c0af320c6d64bd8579e4dcbdd1d2341af75420",
+  "operations": {
+    "validateBook": {
+      "beforeMs": 53.3,
+      "afterMs": 19.96,
+      "percentReduction": 62.6
+    },
+    "verifyCourses": {
+      "beforeMs": 7.27,
+      "afterMs": 6.96,
+      "percentReduction": 4.3
+    },
+    "exportJSON": {
+      "beforeMs": 112.17,
+      "afterMs": 76.33,
+      "percentReduction": 32.0
+    },
+    "encrypt": {
+      "beforeMs": 300.19,
+      "afterMs": 177.08,
+      "percentReduction": 41.0
+    },
+    "decrypt": {
+      "beforeMs": 195.73,
+      "afterMs": 143.16,
+      "percentReduction": 26.9
+    }
+  },
+  "runMediansMs": {
+    "before1": {
+      "validateBook": 53.3,
+      "verifyCourses": 7.53,
+      "exportJSON": 111.72,
+      "encrypt": 300.19,
+      "decrypt": 195.73
+    },
+    "after1": {
+      "validateBook": 18.39,
+      "verifyCourses": 6.02,
+      "exportJSON": 75.99,
+      "encrypt": 175.23,
+      "decrypt": 142.83
+    },
+    "after2": {
+      "validateBook": 19.96,
+      "verifyCourses": 6.96,
+      "exportJSON": 77.14,
+      "encrypt": 177.08,
+      "decrypt": 143.16
+    },
+    "before2": {
+      "validateBook": 52.35,
+      "verifyCourses": 7.27,
+      "exportJSON": 112.17,
+      "encrypt": 299.76,
+      "decrypt": 197.09
+    },
+    "before3": {
+      "validateBook": 53.81,
+      "verifyCourses": 7.23,
+      "exportJSON": 112.96,
+      "encrypt": 300.21,
+      "decrypt": 195.23
+    },
+    "after3": {
+      "validateBook": 20.14,
+      "verifyCourses": 7.42,
+      "exportJSON": 76.33,
+      "encrypt": 181.03,
+      "decrypt": 144.68
+    }
+  }
+}

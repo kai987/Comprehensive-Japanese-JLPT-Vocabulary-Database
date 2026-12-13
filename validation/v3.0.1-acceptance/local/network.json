@@ -1,0 +1,26 @@
+{
+  "entry": "./assets/index-BVst8GxR.js",
+  "reconnected": true,
+  "priorShellAfterMismatchedCss": true,
+  "retryPassed": true,
+  "checks": [
+    {
+      "condition": "unavailable",
+      "ms": 72,
+      "within3000": true,
+      "navigatorOnline": true
+    },
+    {
+      "condition": "timeout",
+      "ms": 2414,
+      "within3000": true,
+      "navigatorOnline": true
+    },
+    {
+      "condition": "split",
+      "ms": 44,
+      "within3000": true,
+      "navigatorOnline": true
+    }
+  ]
+}

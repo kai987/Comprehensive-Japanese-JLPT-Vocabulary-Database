@@ -1,0 +1,11 @@
+{
+  "script": "./assets/index-BVst8GxR.js",
+  "realElapsedMs": 602183,
+  "frozenAtDeadline": true,
+  "networkDisconnectedDuringSuspension": true,
+  "timerCappedSeconds": 600,
+  "correct": 1,
+  "unanswered": 9,
+  "records": 1,
+  "clockOverrides": false
+}
