@@ -57,3 +57,9 @@ python -m scripts.example_coverage data/public \
 目前 N1 为 5,387 / 5,390 个可读义项有例句，尚余 3 个来源疑点。
 疑点保留在分母中；其他等级的覆盖计数未改变。
 内容边界与逐项原因见[N1 补充记录](sense-example-n1-20261209.md)。
+
+## 惯用表达的本地例句审阅
+
+[审阅指南与重建方法](../review/expressions/README.md)涵盖「惯用表达」筛选下的
+15,137 个可见义项，含未分级词条。已有例句的 3,118 个义项沿用原文，其余
+12,019 个义项各有一条待审日文例句和对应的简体中文整句译文。[独立审阅页](https://kai987.github.io/Comprehensive-Japanese-JLPT-Vocabulary-Database/expression-review.html)展示新稿。它们不计入正式词典的例句覆盖率。

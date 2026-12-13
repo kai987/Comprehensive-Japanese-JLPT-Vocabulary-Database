@@ -1,0 +1,91 @@
+{
+  "format": "jlpt-expression-review-v1",
+  "catalog": {
+    "version": "869eb6e668e38e1ab4ab",
+    "snapshot": "18bcfffb78a3d3d00b2d54280aa9569bceb712dd251e4cf1b0214f03c392df66",
+    "sourceDate": "2026-12-07",
+    "producer": "9e769f6eefad1f3ccabe891f4a5871c65a872b73010f8007d11fc0325ba1eee6",
+    "inventorySha256": "b002bde993d13bb61f13bbe0df13569e60d91ef9a93603a729804937a21fd3dd",
+    "frozenLockSha256": "84936ea9cc15a24e0ac45f5d1bd3cbb8ddb739a2979f79eb6877fc9c3e25336f",
+    "manifestSourceExampleEntries": 28944
+  },
+  "counts": {
+    "all": {
+      "entries": 13535,
+      "senses": 15137,
+      "expressionSenses": 14870,
+      "core": 3007,
+      "project": 111,
+      "drafts": 12019,
+      "translatedDrafts": 12019,
+      "sentences": 15314
+    },
+    "N5": {
+      "entries": 13,
+      "senses": 31,
+      "expressionSenses": 17,
+      "core": 18,
+      "project": 13,
+      "drafts": 0,
+      "translatedDrafts": 0,
+      "sentences": 36
+    },
+    "N4": {
+      "entries": 19,
+      "senses": 92,
+      "expressionSenses": 24,
+      "core": 50,
+      "project": 42,
+      "drafts": 0,
+      "translatedDrafts": 0,
+      "sentences": 115
+    },
+    "N3": {
+      "entries": 26,
+      "senses": 62,
+      "expressionSenses": 46,
+      "core": 38,
+      "project": 24,
+      "drafts": 0,
+      "translatedDrafts": 0,
+      "sentences": 67
+    },
+    "N2": {
+      "entries": 29,
+      "senses": 45,
+      "expressionSenses": 40,
+      "core": 30,
+      "project": 15,
+      "drafts": 0,
+      "translatedDrafts": 0,
+      "sentences": 46
+    },
+    "N1": {
+      "entries": 12,
+      "senses": 29,
+      "expressionSenses": 23,
+      "core": 12,
+      "project": 17,
+      "drafts": 0,
+      "translatedDrafts": 0,
+      "sentences": 30
+    },
+    "ungraded": {
+      "entries": 13436,
+      "senses": 14878,
+      "expressionSenses": 14720,
+      "core": 2859,
+      "project": 0,
+      "drafts": 12019,
+      "translatedDrafts": 12019,
+      "sentences": 15020
+    }
+  },
+  "hiddenSensesExcluded": 13336,
+  "priorityChecks": 57,
+  "surfaceChecks": 1225,
+  "publishedChanges": 0,
+  "draftApprovals": 0,
+  "contentHash": "a664379ce4c0726708f74e3e876e9721d802f73c4bd0eb94923e05adf7c2778b",
+  "japaneseContentHash": "3c6b5b3764ddf1875956d98c6d77a3ff821d905e894d6197a24bc8bb99e156ed"
+}

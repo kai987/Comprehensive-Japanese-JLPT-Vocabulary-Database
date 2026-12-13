@@ -2,10 +2,10 @@ name: Public vocabulary Pages
 on:
   push:
     branches: [main]
-    paths: ['web/**', 'benchmarks/reading-variants.mjs', 'benchmarks/progress-courses.mjs', 'benchmarks/adaptive-evidence.mjs', 'scripts/**', 'ci/catalog_transport.py', 'ci/catalog_reuse.py', 'ci/offline_levels.py', 'ci/frozen-source-pair.json', 'requirements*.txt','requirements*.lock','pyproject.toml','uv.lock','poetry.lock', '.github/workflows/pages.yml']
+    paths: ['review/expressions/**', 'web/**', 'benchmarks/reading-variants.mjs', 'benchmarks/progress-courses.mjs', 'benchmarks/adaptive-evidence.mjs', 'scripts/**', 'ci/catalog_transport.py', 'ci/catalog_reuse.py', 'ci/offline_levels.py', 'ci/frozen-source-pair.json', 'requirements*.txt','requirements*.lock','pyproject.toml','uv.lock','poetry.lock', '.github/workflows/pages.yml']
   pull_request:
     branches: [main]
-    paths: ['ci/catalog_transport.py', 'ci/catalog_reuse.py', '.github/workflows/pages.yml']
+    paths: ['review/expressions/**', 'ci/catalog_transport.py', 'ci/catalog_reuse.py', '.github/workflows/pages.yml']
   workflow_dispatch:
     inputs:
       refresh_catalog:
@@ -352,6 +352,21 @@ jobs:
           test -n "$BUNDLE_SHA256"
           python3 ci/catalog_transport.py restore "$RUNNER_TEMP/catalog-transfer" site/data "$PRODUCER" --sha256 "$BUNDLE_SHA256"
           python3 ci/offline_levels.py site/data site/offline-levels
+      - name: Add standalone bilingual expression review
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          # Never apply an old review batch to newer senses. After a catalog
+          # refresh, use the same immutable page from the dated review release.
+          expected=$(jq -er '.inventory_sha256' review/expressions/catalog-lock.json)
+          actual=$(sha256sum site/data/catalog-integrity.json | cut -d ' ' -f 1)
+          if [[ "$actual" == "$expected" ]]; then
+            python3 -m review.expressions.build site/data --page site/expression-review.html
+          else
+            gh release download expression-review-2026-12-13 --pattern expression-review.html --dir site
+          fi
+          (cd site && sha256sum -c ../review/expressions/SHA256SUMS)
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
