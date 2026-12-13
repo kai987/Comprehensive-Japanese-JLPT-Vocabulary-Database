@@ -343,9 +343,9 @@ export type DetailView='dictionary'|'study'|'practice'|'lesson'|'examples'|'dict
 export async function detail(m:Manifest,id:number,signal?:AbortSignal,view:DetailView='dictionary'):Promise<Entry>{
  if(!Number.isSafeInteger(id)||id<=0)throw new Error('无效的词条编号');
  if(m.mode==='local'){
-  const entry=await json<Entry>('/api/entry/'+id+(view==='study'?'?view=study':''),false,signal);
+  let entry=await json<Entry>('/api/entry/'+id+(view==='study'?'?view=study':''),false,signal);
   if(view==='study')return studyFields(entry);
-  if(view==='dictionary'||view==='examples')Object.assign(entry,await attachExpressions(m,entry,'',async()=>[]));
+  if(view==='dictionary'||view==='examples')entry=await attachExpressions(m,entry,'',async()=>[]);
   if(entry.japaneseLearningStatus==='error'||entry.japaneseLearningStatus==='unsupported')return {...entry,japaneseLearningNotes:[]};
   return entry.japaneseLearningNotes!==undefined?attachJapaneseLearning(entry,entry.japaneseLearningNotes):entry;
  }

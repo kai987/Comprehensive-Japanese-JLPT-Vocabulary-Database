@@ -17,6 +17,9 @@ EXAMPLES_SHA='0c27a0f4e78d48dc5951664859caf95e7ed8ac51f764497b86305f94e0d89d20'
 TOMOSHI_SHA='86d95f8f0760ce6cc8505c467c6b5613010a3ba8a0ea4c9e9427eb521f0e29bc'
 PUBLISHED_V2_SHA='2f83942a7f02899724741ffa13441fb2be8450ec327c4afe0b58abf6f649d62d'
 ENTRIES=219427
+# Frozen 2026-12-07 catalog. Relative shard names, byte lengths and SHA-256
+# values of the independently verified 12,019 bilingual pairs (57 cautions).
+EXPRESSION_PROOF='913f5b173ea178c73c6d90a0c762c8d953f513d5c3872c9066bb2e73ca1eb013'
 
 @contextmanager
 def audit_timing(seconds,name):
@@ -295,6 +298,21 @@ def comparison_evidence(evidence):
     result.pop('chinese_matching',None)
     return result
 
+def expression_files(manifest, actual, normalized):
+    prefix=manifest['version']+'/'
+    paths={prefix+f'expression-examples/{i}.json' for i in range(32)}
+    for inventory in (actual,normalized):
+        proofs={name.removeprefix(prefix):value for name,value in inventory.items()
+                if name.startswith(prefix+'expression-examples/')}
+        if ({prefix+key for key in proofs}!=paths or evidence_digest(proofs)!=EXPRESSION_PROOF):
+            raise ValueError('expression example inventory differs from pinned bilingual collection')
+    if (manifest.get('snapshot')!=SOURCE_SHA or type(manifest.get('expressionExamples')) is not int
+            or manifest['expressionExamples']!=1 or type(manifest.get('expressionExampleCount')) is not int
+            or manifest['expressionExampleCount']!=12019):
+        raise ValueError('expression example manifest mismatch')
+    return paths
+
+
 def comparison_pair(reference,candidate):
     # Preserve actual evidence and independently verified comparison copies.
     # Every unregistered row/schema/file change remains an equivalence failure.
@@ -337,6 +355,10 @@ def comparison_pair(reference,candidate):
                     or any(result['public_files'].get(p)!=raw_files[p] for p in actual_paging)):
                 raise ValueError(language+' search comparison proof differs from the actual file inventory')
             for key in search_fields:manifest.pop(key)
+        if 'expressionExamples' in manifest or 'expressionExampleCount' in manifest:
+            proved_extensions.update(expression_files(manifest,raw_files,result['public_files']))
+            manifest.pop('expressionExamples')
+            manifest.pop('expressionExampleCount')
         japanese_proof=result.pop('japanese_verification',None)
         if japanese_proof is not None:
             proved_extensions.update(japanese_proof['files'])
@@ -414,6 +436,8 @@ def comparison_pair(reference,candidate):
     if japanese_extension:scope+='; Japanese files independently checked against pinned original sources, target pairs and editorial records'
     if learning_extension:scope+='; only the independently proved Japanese learning file and three capability fields excluded, with exact committed text, parent definition/target/pair binding and complete example translations verified'
     if pitch_extension:scope+='; only the two independently reconstructed UniDic accent files and four capability fields excluded; exact pair/restricted POS, verb class, ordered accent types, attribution and complete declared JLPT coverage checked'
+    if 'expressionExamples' in candidate['public_manifest']:
+        scope+=' · verified the exact 32 bilingual expression shards and their two manifest fields'
     return left,right,scope
 
 

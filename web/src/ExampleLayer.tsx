@@ -27,7 +27,7 @@ export function ExampleLayer({meta,entry,comparison=false,children}:{
   async function load(){
    try{
     const data=await detail(meta,entry.id,signal,'examples');
-    if(data.id!==entry.id||data.expressionError||data.japaneseStatus==='error'||data.japaneseLearningStatus==='error')throw Error();
+    if(data.id!==entry.id||data.japaneseStatus==='error'||data.japaneseLearningStatus==='error')throw Error();
     if(!signal.aborted)setLoaded({core:entry,data});
    }catch{if(!signal.aborted)setLoaded({core:entry})}
   }
@@ -42,10 +42,11 @@ export function ExampleLayer({meta,entry,comparison=false,children}:{
   return ()=>{controller.abort();observer?.disconnect()};
  },[entry,meta,available,attempt,comparison]);
  const current=available&&loaded?.core===entry?loaded:undefined;
+ const failed=current&&(!current.data||current.data.expressionError);
  return <div ref={box} className={comparison?'comparison-entry':'context-result'}
-  data-context-id={comparison?undefined:entry.id} data-example-layer={!available?'unsupported':!current?'pending':current.data?'ready':'error'}>
+  data-context-id={comparison?undefined:entry.id} data-example-layer={!available?'unsupported':!current?'pending':failed?'error':'ready'}>
   <Layer.Provider value={current?.data}>{children}</Layer.Provider>
-  {current&&!current.data&&<p className="example-unavailable" role="status">
+  {failed&&<p className="example-unavailable" role="status">
    {t('暂时无法核验补充例句。')} <button className="text-button" onClick={()=>{setLoaded(undefined);retry(n=>n+1)}}>{t('重试')}</button>
   </p>}
  </div>;

@@ -45,7 +45,7 @@ async function verify(entry:Entry,rows:ExpressionExample[]){
 
 export async function attachExpressions(meta:Manifest,entry:Entry,namespace:string,read:(path:string)=>Promise<unknown>):Promise<Entry>{
  const local=meta.mode==='local';
- if(local?!entry.expressionExamples:meta.expressionExamples!==1)return entry;
+ if(local&&!entry.expressionExamples||!local&&meta.expressionExamples!==1)return entry;
  if(!entry.senses.some(s=>s.pos.some(p=>p==='exp'||p==='&exp;')))return entry;
  try{
   const bucket=entry.id%buckets;

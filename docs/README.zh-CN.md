@@ -4,7 +4,7 @@
 
 [日本語（主 README）](../README.md) | [English](README.en.md) | 简体中文
 
-[![Version](https://img.shields.io/badge/release-V2.6.0-blue)](../web/package.json)
+[![Version](https://img.shields.io/badge/release-V3.0.2-blue)](../web/package.json)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-blue)](../requirements.txt)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](../LICENSE)
 [![CI](https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/workflows/ci.yml/badge.svg)](https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/workflows/ci.yml)
@@ -30,6 +30,8 @@
 ## 数据发布情况
 
 [惯用表达例句审阅](https://kai987.github.io/Comprehensive-Japanese-JLPT-Vocabulary-Database/expression-review.html)提供 12,019 组日文例句和简体中文译文，均为未经人工审校的 AI 辅助草稿。意见可导出到本地文件。
+
+**[V3.0.2](v3.0.2.md)** 在主词典对应义项下新增 12,019 组日中对照例句，均标明 AI 辅助、未经人工审校。可对照查看[耳に入る](https://kai987.github.io/Comprehensive-Japanese-JLPT-Vocabulary-Database/?entry=2399890)的两个义项。
 
 **[V3.0.1](v3.0.1.md)** 加快了大型单词本的备份和加密文件的读取。恢复预览按需显示冲突记录的完整内容，切换筛选条件或翻页时会保留已选项。现有文件格式和学习记录继续可用。
 
