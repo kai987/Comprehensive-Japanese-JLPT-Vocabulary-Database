@@ -191,14 +191,18 @@ async function media(){
  assert.equal(await input.inputValue(),'');
  await input.fill(marker);
  for(const mode of ['throw','missing','engine','error']){
-  await set({mode});await btn('Play sentence').click();
+  await set({mode});await btn(mode==='throw'?'Play sentence':'Retry · Play sentence').click();
   await at('.listen [role=alert]').waitFor();
   assert.ok(await btn('Check kana').isDisabled());
   if(mode==='missing')assert.match(await at('.listen [role=alert]').innerText(),/Install morioki/);
   if(mode==='engine')assert.match(await at('.listen [role=alert]').innerText(),/Start AivisSpeech/);
  }
- await set({mode:'loading'});await btn('Play sentence').click();
+ await set({mode:'loading'});await btn('Retry · Play sentence').click();
  await page.waitForFunction(()=>!!window.testAudio.release);
+ const normal=at('.listen button[data-rate="1"]'),slow=at('.listen button[data-rate="0.65"]');
+ assert.equal(await normal.innerText(),'Loading');
+ assert.equal(await slow.innerText(),'Play slowly');
+ assert.equal(await at('.listen button').count(),2);
  await btn('Stop playback').click();await page.evaluate(()=>window.testAudio.release());
  assert.ok(await btn('Check kana').isDisabled());
  await set({mode:'hold'});await btn('Play sentence').click();await page.waitForFunction(()=>!!window.testAudio.held);await btn('Stop playback').click();
@@ -223,6 +227,7 @@ async function media(){
  assert.ok(second.time-first.time>=990&&first.rate===.65&&second.rate===.65&&first.text===second.text);
  await btn('Play sentence').click();
  await at('.listen [role=status]').filter({hasText:'Your turn'}).waitFor();
+ assert.equal(await normal.innerText(),'Your turn');
  await btn('Stop playback').click();
  await page.waitForTimeout(1100);
  assert.equal((await calls()).length,count+3);
@@ -263,7 +268,7 @@ async function media(){
  await chooseLocal();
  await set({mode:'error'});await btn('Play reading').click();await at('.listen [role=alert]').waitFor();
  assert.equal(await at('.answer-grid button:enabled').count(),0);
- await set({mode:'ok'});await btn('Play reading').click();await at('.answer-grid button:enabled').first().waitFor();
+ await set({mode:'ok'});await btn('Retry · Play reading').click();await at('.answer-grid button:enabled').first().waitFor();
  await set({mode:'error'});await btn('Play slowly').click();await at('.listen [role=alert]').waitFor();
  assert.equal(await at('.answer-grid button:enabled').count(),0);
  await btn('Switch to reading').click();
@@ -304,11 +309,25 @@ try{
   await at('.voice-setup summary').click();
   assert.equal(await page.evaluate(()=>window.testAudio.queries.length),0);
   await chooseLocal();
+  const controls=at('.entryhead .listen-control');
+  const bounds=()=>controls.evaluateAll(items=>items.map(x=>[x.offsetLeft,x.offsetTop,x.offsetWidth,x.offsetHeight]));
+  const idleBounds=await bounds();
+  assert.deepEqual(idleBounds.map(b=>b[3]),[44,44,44]);
+  await set({mode:'hold'});
   await btn('Play reading').click();
   await page.waitForFunction(()=>window.testAudio.calls.length===1);
+  assert.equal(await btn('Stop playback').innerText(),'Playing');
+  assert.deepEqual(await bounds(),idleBounds);
   assert.equal((await calls()).at(-1).text,'あるく');
   await btn('Play slowly').click();await page.waitForFunction(()=>window.testAudio.calls.length===2);
   assert.equal((await calls()).at(-1).rate,.65);
+  assert.equal(await btn('Stop playback').getAttribute('data-rate'),'0.65');
+  assert.deepEqual(await bounds(),idleBounds);
+  await btn('Stop playback').press('Enter');
+  assert.deepEqual(await bounds(),idleBounds);
+  assert.equal(await btn('Play slowly').count(),1);
+  await set({mode:'ok'});
+  checks.push('equal-height buttons, in-place state, switching speed and Enter to stop');
   await proof('dictionary-voice',at('.entryhead'));
   phase='lesson';
   await page.goto(new URL('#learn/N5/1',root).href);

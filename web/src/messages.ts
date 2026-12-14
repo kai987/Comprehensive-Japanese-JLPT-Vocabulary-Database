@@ -158,6 +158,7 @@ export const messages:Record<string,readonly [string,string]>={
  "停止播放":["再生を停止","Stop playback"],
  "播放次数":["再生回数","Repetitions"],
  "间隔秒数":["間隔（秒）","Pause in seconds"],
+ "跟读":["リピート","Your turn"],
  "请跟读":["声に出してみましょう","Your turn to repeat"],
  "正在播放":["再生中","Playing"],
  "取消录音":["録音をキャンセル","Cancel recording"],

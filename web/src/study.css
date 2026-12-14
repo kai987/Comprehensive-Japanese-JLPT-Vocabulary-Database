@@ -93,7 +93,6 @@
 .dictation .playback{padding:12px 16px;background:var(--surface-subtle);border-radius:10px}
 .dictation .playback small{display:block}
 .dictation .recorder{border-top:1px solid var(--line);margin-top:12px;padding-top:12px}
-.dictation .listen [role=status],.dictation .listen [role=alert]{flex-basis:100%;font-size:14px}
 .dictation-answer{margin-top:20px}
 .dictation-answer label{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px}
 .dictation-answer input{width:12em;max-width:100%;font-size:18px}
