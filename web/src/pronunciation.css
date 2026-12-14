@@ -1,18 +1,66 @@
-.listen{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px}
+.listen{
+ display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;
+ container-type:inline-size;
+}
+.word-title .playback{flex:1 1 36rem}
 .playback{min-width:0;overflow-wrap:anywhere}
 .speech-label{font-size:13px;font-weight:600;color:var(--muted)}
-.listen [role=status]:empty{display:none}
 .entryhead .playback{margin-block:10px}
-.entryhead .listen,.word-title .listen{justify-content:flex-start;gap:8px}
-.entryhead .listen button.secondary,.word-title .listen button.secondary{font-size:14px;padding:6px 12px;margin:0}
-.listen [role=alert]{flex-basis:100%;font-size:14px;color:var(--danger)}
-.voice-setup{font-size:14px;text-align:start;max-width:100%}
-.voice-setup summary{cursor:pointer;color:var(--muted);padding-block:11px;text-decoration:underline;text-underline-offset:3px}
-.voice-setup[open]{flex-basis:100%;max-width:42rem}
+.entryhead .listen,.word-title .listen,.expression-example .listen{justify-content:flex-start}
+.expression-example .listen{margin-top:8px}
+.listen .listen-control.secondary{
+ display:inline-flex;align-items:center;justify-content:center;gap:6px;
+ box-sizing:border-box;min-width:44px;height:44px;padding:0 12px;margin:0;cursor:pointer;
+ border:1px solid var(--line);border-radius:8px;background:var(--surface-subtle);color:var(--accent);
+ font:inherit;font-size:14px;font-weight:650;line-height:1.35;white-space:nowrap;
+}
+.listen .listen-control.secondary:disabled{cursor:default}
+.listen .listen-control.secondary:where(:hover:not(:disabled),:focus-visible),.listen .voice-setup[open] summary.listen-control{
+ background:var(--accent-soft);border-color:var(--accent);
+}
+.listen .listen-control.secondary:is([data-state=playing],[data-state=loading],[data-state=pause]){
+ background:var(--accent);border-color:var(--accent);color:var(--on-accent);
+}
+.listen .listen-control.secondary[data-state=error]{color:var(--danger);background:var(--danger-bg);border-color:currentColor}
+.listen-icon{display:inline-flex;flex:none}
+/* Reserve the idle label width so a shorter status never moves its neighbors. */
+.listen-caption{display:inline-grid;justify-items:center}
+.listen-caption::before{content:attr(data-idle);visibility:hidden;height:0}
+@media(prefers-reduced-motion:no-preference){
+ .listen-control[data-state=loading] .listen-icon{animation:listen-spin .85s linear infinite}
+}
+@keyframes listen-spin{to{transform:rotate(360deg)}}
+.listen-announcement{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.listen .voice-setup{font-size:14px;text-align:start;max-width:100%;border:0;padding:0;margin:0;background:none}
+.voice-setup summary{list-style:none}
+.voice-setup summary::-webkit-details-marker{display:none}
+.listen .voice-setup[open]{display:contents}
+.voice-setup[open]::details-content{display:contents}
+.voice-panel{flex-basis:100%;min-width:0;padding:12px;border-radius:8px;border:1px solid var(--line);background:var(--surface-subtle)}
 .voice-setup ol{margin:0;padding-inline-start:1.5em}
 .voice-setup li{margin-bottom:.55em}
 .voice-setup code{display:block;padding:.5em;background:var(--bg);user-select:all}
 .voice-setup label{display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer}
 .voice-setup input[type=checkbox]{width:18px;height:18px}
-.expression-example .listen{justify-content:flex-start;margin-top:8px;gap:6px 10px}
-.expression-example .listen button.secondary{margin:0;font-size:14px;padding:6px 12px}
+
+@media(max-width:374px){
+ .listen{column-gap:4px}
+}
+@container (max-width:590px){
+ .speech-label{flex-basis:100%}
+ .study .speech-label{text-align:center}
+ .word-title .speech-label{text-align:start}
+}
+@container (max-width:375px){
+ .listen .listen-control.secondary{padding-inline:6px;gap:4px}
+ .listen-icon svg{width:16px;height:16px}
+}
+@container (max-width:314px){
+ .voice-setup .setup-caption{display:none}
+}
+@container (max-width:460px){
+ .voice-setup:not(:lang(zh)) .setup-caption{display:none}
+}
+@container (max-width:289px){
+ .listen .listen-control.secondary:where(:not(:lang(zh))){font-size:13px;padding-inline:3px;gap:3px}
+}

@@ -22,6 +22,8 @@ A Japanese vocabulary database for JLPT N1–N5 and general Japanese learning, w
 
 [Review Japanese expressions](https://kai987.github.io/Comprehensive-Japanese-JLPT-Vocabulary-Database/expression-review.html) with 12,019 draft sentence pairs in Japanese and Simplified Chinese. These AI-assisted drafts await human review. Export feedback locally before closing the page.
 
+**[V3.1.1](https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/releases/tag/v3.1.1)** aligns playback and local audio controls at 44 px. The selected button shows loading, playback, shadowing and retry states. Press it again to stop.
+
 **[V3.1.0](v3.1.0.md)** adds online **morioki** playback for JLPT vocabulary, expressions, 12,019 Japanese examples and 25 dictation prompts. Press Play directly in the browser. Local synthesis remains optional.
 
 **[V3.0.3](v3.0.3.md)** uses **morioki** from AivisSpeech for all pronunciation. Open **Set up local audio** for the local helper and instructions. Reading and transcript options remain available without audio.
