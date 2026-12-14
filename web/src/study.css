@@ -1,5 +1,5 @@
 .study{overflow-wrap:anywhere}
-.study-nav,.daily-goal,.goal-copy,.daily-goal form,.section-head,.round-nav,.recorder-actions{
+.study-nav,.daily-goal,.goal-copy,.daily-goal form,.section-head,.round-nav{
  display:flex;align-items:center;flex-wrap:wrap;gap:10px
 }
 .study-nav{border-bottom:1px solid var(--line);margin:14px 0 18px;gap:4px}
@@ -60,8 +60,6 @@
 .answer-copy p{margin:6px 0;white-space:pre-line}
 .practice-report h3{margin:18px 0}
 .practice-report article>.answer-copy{padding:0}
-.recorder-actions{justify-content:center}
-.recorder-actions audio{width:min(100%,260px);height:40px}
 .pronunciation{margin:8px 0 16px}
 .pronunciation small{display:block}
 .round-nav{margin-top:14px;border-top:1px solid var(--line);padding-top:14px}
@@ -91,6 +89,7 @@
 .repeat-controls{flex-basis:100%;font-size:14px}
 .repeat-controls select{font-variant-numeric:tabular-nums}
 .dictation .playback{padding:12px 16px;background:var(--surface-subtle);border-radius:10px}
+@media(max-width:374px){.dictation .playback{padding-inline:6px}}
 .dictation .playback small{display:block}
 .dictation .recorder{border-top:1px solid var(--line);margin-top:12px;padding-top:12px}
 .dictation-answer{margin-top:20px}

@@ -94,9 +94,13 @@ try{
  await button('Stop recording').waitFor();
  await page.waitForTimeout(600);
  await button('Stop recording').click();
- await at('.recorder audio').waitFor();
+ await button('Play recording').waitFor();
  assert.ok((await at('.recorder audio').getAttribute('src')).startsWith('blob:'));
- await at('.recorder audio').evaluate(el=>el.play());
+ await button('Play recording').click();
+ await at('.recording-player [data-state=playing]').waitFor();
+ assert.ok(await at('.recorder audio').evaluate(el=>!el.paused&&!el.controls));
+ await button('Stop playback').press('Enter');
+ assert.ok(await at('.recorder audio').evaluate(el=>el.paused));
  await button('Delete recording').click();assert.equal(await at('.recorder audio').count(),0);
  await button('Next question').click();await button('End practice').click();
  await page.setViewportSize({width:375,height:812});

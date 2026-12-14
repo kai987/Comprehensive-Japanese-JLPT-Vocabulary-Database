@@ -48,12 +48,16 @@ await context.addInitScript(()=>{
   }
  }
  state.TestAudio=window.AudioContext=TestAudio;
- // Produce silent tracks from a local graph, including late grant and denial.
+ // An unconnected stream can produce only a WebM header. Feed a synthetic tone to the test stream.
  Object.defineProperty(navigator,'mediaDevices',{value:{async getUserMedia(){
   state.requests++;
   if(state.mic==='deny')throw new DOMException('Denied','NotAllowedError');
   if(state.mic==='wait')await new Promise(resolve=>{state.grant=resolve});
   const ctx=state.ctx??=new NativeAudio(),node=ctx.createMediaStreamDestination();
+  const tone=ctx.createOscillator(),gain=ctx.createGain();
+  gain.gain.value=.02;
+  tone.connect(gain).connect(node);
+  tone.start();tone.stop(ctx.currentTime+7);
   streams.push(node);
   state.tracks.push(...node.stream.getTracks());
   return node.stream;
@@ -243,7 +247,7 @@ async function media(){
  assert.equal(await page.evaluate(()=>window.testAudio.requests),0);
  await record.click();
  await at('.recorder [role=alert]').waitFor();
- await set({mic:'wait'});await record.click();await cancel.click();
+ await set({mic:'wait'});await btn('Retry · Record pronunciation').click();await cancel.click();
  await page.evaluate(()=>window.testAudio.grant());
  await page.waitForFunction(()=>window.testAudio.tracks.length>0);await idle();
  await set({mic:'allow'});await record.click();await btn('Stop recording').waitFor();
@@ -252,13 +256,50 @@ async function media(){
  await record.click();await btn('Stop recording').waitFor();
  await page.evaluate(()=>window.dispatchEvent(new Event('pagehide')));
  await idle();assert.equal(await at('.recorder audio').count(),0);
- await record.click();await btn('Stop recording').waitFor();await page.waitForTimeout(400);
- await btn('Stop recording').click();await at('.recorder audio').waitFor();
+ await record.click();await btn('Stop recording').waitFor();await page.waitForTimeout(1200);
+ await btn('Stop recording').click();await btn('Play recording').waitFor();
  assert.match(await at('.recorder audio').getAttribute('src'),/^blob:/);
+ const playback=at('.recording-player'),media=at('.recording-player audio');
+ const geometry=()=>at('.recorder .listen-control').evaluateAll(nodes=>nodes.map(n=>[n.offsetLeft,n.offsetTop,n.offsetWidth,n.offsetHeight]));
+ const recordedBounds=await geometry();
+ assert.deepEqual(recordedBounds.map(row=>row[3]),[44,44,44,44]);
+ assert.equal(await media.evaluate(el=>el.controls),false);
+ const beforeReplay=await page.evaluate(()=>window.testAudio.queries.length);
+ await btn('Play recording').click();
+ await playback.locator('[data-state=playing][data-rate="1"]').waitFor();
+ assert.deepEqual(await geometry(),recordedBounds);
+ await btn('Replay slowly').click();
+ await playback.locator('[data-state=playing][data-rate="0.65"]').waitFor();
+ assert.equal(await media.evaluate(el=>el.playbackRate),.65);
+ assert.deepEqual(await geometry(),recordedBounds);
+ await btn('Stop playback').press('Enter');
+ assert.ok(await media.evaluate(el=>el.paused));
+ await page.getByRole('slider',{name:'Recording position'}).press('ArrowRight');
+ assert.ok(await media.evaluate(el=>el.currentTime>0));
+ await page.getByRole('slider',{name:'Recording volume'}).press('ArrowLeft');
+ assert.equal(await media.evaluate(el=>el.volume),.99);
+ await btn('Play recording').click();
+ await playback.locator('[data-state=playing]').waitFor();
+ await btn('Play recording').waitFor();
+ assert.equal(await page.evaluate(()=>window.testAudio.queries.length),beforeReplay);
+ await set({mode:'hold'});
+ await btn('Play sentence').click();
+ await at('.playback > .listen [data-state=playing]').waitFor();
+ await btn('Replay slowly').click();
+ await playback.locator('[data-state=playing]').waitFor();
+ assert.equal(await btn('Play sentence').count(),1);
+ await btn('Play sentence').click();
+ await at('.playback > .listen [data-state=playing]').waitFor();
+ assert.ok(await media.evaluate(el=>el.paused));
+ await btn('Stop playback').click();await set({mode:'ok'});
+ await btn('Play recording').click();await playback.locator('[data-state=playing]').waitFor();
  await btn('Delete recording').click();await idle();
+ assert.equal(await playback.count(),0);
+ checks.push('recording playback, slow speed, stable controls, keyboard stop, seeking and mutual exclusion');
  const startTime=Date.now();
- await record.click();await at('.recorder audio').waitFor({timeout:11000});
+ await record.click();await btn('Play recording').waitFor({timeout:11000});
  assert.ok(Date.now()-startTime>=5900);
+ await btn('Play recording').click();await playback.locator('[data-state=playing]').waitFor();
  await btn('Next question').click();await idle();
  await btn('Reveal transcript and repeat').click();await record.click();await btn('Stop recording').waitFor();
  await btn('End practice').click();await idle();
@@ -366,7 +407,7 @@ try{
  inspect(JSON.stringify(await page.evaluate(()=>window.testAudio.queries)));
  assert.equal(leaks+external+posts,0);
  const report={root,title,mode,catalog,browser:browser.version(),desktop,mobile,completed,checks,
-  media:'Simulated local morioki helper and playback and Web Audio silent tracks only. No microphone or audible test.',
+  media:'Simulated local morioki helper, Web Audio test tone and browser recording replay. No hardware microphone or audible test.',
   unchangedBackup:hash(original),leaks,external,posts,errors,localApiProbes:probes};
  writeFileSync(resolve(out,'listening-'+mode+'.json'),JSON.stringify(report,null,2)+'\n');
  console.log('Passed',mode,completed.length,'source prompts',checks);

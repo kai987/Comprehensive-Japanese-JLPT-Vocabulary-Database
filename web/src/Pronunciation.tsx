@@ -18,6 +18,10 @@ const feedback={
 } as const;
 
 const icons={
+ volume:<path d="M11 4 5 9H2v6h3l6 5V4Zm4 5a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12"/>,
+ mic:<><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3"/></>,
+ cancel:<path d="m6 6 12 12M6 18 18 6"/>,
+ trash:<path d="M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7"/>,
  play:<path fill="currentColor" stroke="none" d="M6 4.9a1.5 1.5 0 0 1 2.3-1.3l12 7.1a1.5 1.5 0 0 1 0 2.6l-12 7.1A1.5 1.5 0 0 1 6 19.1Z"/>,
  slow:<><path d="M3 15a8 8 0 0 1 16 0H3Zm15-4 2-2a2 2 0 0 1 2 2v2h-3M5 15v3h3l1-3m4 0 1 3h3v-3M3 15H1"/><path d="m7 8 4 4 4-4m-4 4v3"/></>,
  setup:<><path d="M3 7h3m5 0h10M3 17h10m5 0h3"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></>,
@@ -52,18 +56,11 @@ function Setup({local,toggle}:{local:boolean;toggle:()=>void}){
  </details>;
 }
 
-type Playback={reading:string;onPlayed?:()=>void;onAttempt?:()=>void;shadow?:boolean;record?:boolean;sentence?:boolean};
-export function Listen({reading,onPlayed,onAttempt,shadow,record,sentence=false}:Playback){
- const {t}=useUi();
- const available=supportsPlayback();
+// Voices and private recordings share transport controls and mutual exclusion.
+// A recording never enters the dictionary lookup or synthesis path.
+function usePlayback(identity:string){
  const current=useRef<AbortController|undefined>(undefined);
  const [state,setState]=useState<PlayState>();
- const [local,setLocal]=useState(()=>!sentence&&!navigator.onLine);
- const [mic,setMic]=useState(false);
- const [repeat,setRepeat]=useState(1),[pause,setPause]=useState(3);
- const status=state?.phase==='loading'?t(local?'正在合成…':'正在加载音频…'):
-  state?.phase==='pause'?t('请跟读'):state?.phase==='playing'?t('正在播放'):'';
-
  const stop=useCallback(()=>{
   if(activePlayer===stop)activePlayer=undefined;
   current.current?.abort();
@@ -80,15 +77,58 @@ export function Listen({reading,onPlayed,onAttempt,shadow,record,sentence=false}
    window.removeEventListener('pagehide',stop);
    stop();
   };
- },[reading,stop]);
+ },[identity,stop]);
 
- async function play(rate:Rate){
+ function begin(rate:Rate){
   activePlayer?.();
-  stop();
   activePlayer=stop;
-  onAttempt?.();
   const controller=current.current=new AbortController();
-  const {signal}=controller;
+  setState({phase:'loading',rate});
+  return controller.signal;
+ }
+ return {state,setState,begin,stop};
+}
+
+type ButtonProps={
+ normal:string;slow?:string;local?:boolean;disabled?:boolean;
+ state?:PlayState;play:(rate:Rate)=>void;stop:()=>void;
+};
+function PlaybackButtons({normal,slow='慢速播放',local,disabled,state,play,stop}:ButtonProps){
+ const {t}=useUi();
+ const status=state?.phase==='loading'?t(local?'正在合成…':'正在加载音频…'):
+  state?.phase==='pause'?t('请跟读'):state?.phase==='playing'?t('正在播放'):'';
+
+ return <>
+   {([1,.65] as const).map(rate=>{
+    const base=t(rate===1?normal:slow);
+    const selected=state?.rate===rate?state:undefined;
+    const display=selected&&feedback[selected.phase];
+    const busy=selected&&selected.phase!=='error';
+    const action=busy?t('停止播放'):selected?t('重试')+' · '+base:base;
+    return <button key={rate} type="button" className="listen-control secondary" disabled={disabled}
+     data-state={selected?.phase??'idle'} data-rate={rate} aria-label={action}
+     title={selected?.phase==='error'?t(selected.message):busy?action:undefined}
+     onClick={()=>busy?stop():void play(rate)}>
+     <ListenIcon name={display?.icon??(rate===1?'play':'slow')}/>
+     <span className="listen-caption" data-idle={base}>{display?t(display.label):base}</span>
+    </button>;
+   })}
+   <span className="listen-announcement" role="status">{status}</span>
+   {state?.phase==='error'&&<span className="listen-announcement" role="alert">{t(state.message)}</span>}
+ </>;
+}
+
+type Playback={reading:string;onPlayed?:()=>void;onAttempt?:()=>void;shadow?:boolean;record?:boolean;sentence?:boolean};
+export function Listen({reading,onPlayed,onAttempt,shadow,record,sentence=false}:Playback){
+ const {t}=useUi();
+ const available=supportsPlayback();
+ const {state,setState,begin,stop}=usePlayback(reading);
+ const [local,setLocal]=useState(()=>!sentence&&!navigator.onLine);
+ const [mic,setMic]=useState(false);
+ const [repeat,setRepeat]=useState(1),[pause,setPause]=useState(3);
+ async function play(rate:Rate){
+  const signal=begin(rate);
+  onAttempt?.();
   const usingLocal=local&&!sentence;
   function fail(reason?:unknown){
    if(signal.aborted)return;
@@ -98,7 +138,6 @@ export function Listen({reading,onPlayed,onAttempt,shadow,record,sentence=false}
     code==='engine-offline'?'请启动 AivisSpeech 后重试。':sentence?'例句音频暂不可用，请重试或阅读原句。':
     '无法播放。请检查本地语音设置，或查看读音或原句。'});
   }
-  setState({phase:'loading',rate});
   let timer=window.setTimeout(fail,30000);
   signal.addEventListener('abort',()=>window.clearTimeout(timer),{once:true});
   try{
@@ -167,20 +206,8 @@ export function Listen({reading,onPlayed,onAttempt,shadow,record,sentence=false}
  return <div className="playback" data-delivery={local?'local':sentence?'r2':'pages'} data-audio-source={available?'morioki':'unavailable'}>
   {available?<div className="listen">
    <small className="speech-label">morioki · {t(local?'AivisSpeech 本地合成':'AivisSpeech 合成语音')}</small>
-   {([1,.65] as const).map(rate=>{
-    const base=t(rate!==1?'慢速播放':shadow||sentence?'播放整句':'播放读音');
-    const selected=state?.rate===rate?state:undefined;
-    const display=selected&&feedback[selected.phase];
-    const busy=selected&&selected.phase!=='error';
-    const action=busy?t('停止播放'):selected?t('重试')+' · '+base:base;
-    return <button key={rate} type="button" className="listen-control secondary" disabled={mic}
-     data-state={selected?.phase??'idle'} data-rate={rate} aria-label={action}
-     title={selected?.phase==='error'?t(selected.message):busy?action:undefined}
-     onClick={()=>busy?stop():void play(rate)}>
-     <ListenIcon name={display?.icon??(rate===1?'play':'slow')}/>
-     <span className="listen-caption" data-idle={base}>{display?t(display.label):base}</span>
-    </button>;
-   })}
+   <PlaybackButtons normal={shadow||sentence?'播放整句':'播放读音'} local={local} disabled={mic}
+    state={state} play={play} stop={stop}/>
    {!sentence&&<Setup local={local} toggle={()=>{stop();setLocal(!local)}}/>}
    {shadow&&<div className="repeat-controls">
     <label>{t('播放次数')} <select value={repeat} onChange={e=>{stop();setRepeat(Number(e.target.value))}}>
@@ -190,17 +217,70 @@ export function Listen({reading,onPlayed,onAttempt,shadow,record,sentence=false}
      {[1,2,3,5,8].map(n=><option key={n}>{n}</option>)}
     </select></label>
    </div>}
-   <span className="listen-announcement" role="status">{status}</span>
-   {state?.phase==='error'&&<span className="listen-announcement" role="alert">{t(state.message)}</span>}
   </div>:<small>{t('此浏览器无法播放音频。可直接查看读音或原句。')}</small>}
-  {record&&<Recorder key={reading} onMic={value=>{if(value)stop();setMic(value)}}/>}
+  {record&&<Recorder key={reading} onMic={setMic}/>}
+ </div>;
+}
+
+type Recording={url:string;seconds:number};
+
+function RecordingPlayer({clip}:{clip:Recording}){
+ const {t}=useUi();
+ const audio=useRef<HTMLAudioElement>(null);
+ const {state,setState,begin,stop}=usePlayback(clip.url);
+ const [position,setPosition]=useState(0);
+ // Some MediaRecorder formats report an infinite duration until the first replay ends.
+ const [duration,setDuration]=useState(clip.seconds);
+ function play(rate:Rate){
+  const media=audio.current;
+  if(!media)return;
+  const signal=begin(rate);
+  function fail(){
+   if(signal.aborted)return;
+   stop();
+   setState({phase:'error',rate,message:'无法播放录音，请重试或重新录制。'});
+  }
+  const timer=window.setTimeout(fail,20000);
+  signal.addEventListener('abort',()=>{
+   window.clearTimeout(timer);
+   media.onended=media.onplaying=media.onerror=null;
+   media.pause();
+   media.currentTime=0;
+  },{once:true});
+  if(media.error)media.load();
+  media.onerror=fail;
+  media.onplaying=()=>{if(!signal.aborted)setState({phase:'playing',rate})};
+  media.onended=()=>{if(!signal.aborted)stop()};
+  media.preservesPitch=true;
+  media.playbackRate=rate;
+  void media.play().catch(fail);
+ }
+ return <div className="listen recording-player" role="group" aria-label={t('我的录音')}>
+  <audio hidden ref={audio} src={clip.url} preload="metadata"
+   onDurationChange={e=>{
+    const seconds=e.currentTarget.duration;
+    if(Number.isFinite(seconds)&&seconds>0)setDuration(seconds);
+   }}
+   onTimeUpdate={e=>setPosition(e.currentTarget.currentTime)}/>
+  <PlaybackButtons normal="播放录音" slow="慢速回放" state={state} play={play} stop={stop}/>
+  <div className="recording-levels">
+   <input type="range" min="0" max={duration} step="0.01" value={position}
+    aria-label={t('录音进度')} onChange={e=>{
+     const seconds=e.currentTarget.valueAsNumber;
+     if(audio.current)audio.current.currentTime=seconds;
+     setPosition(seconds);
+    }}/>
+   <ListenIcon name="volume"/>
+   <input type="range" min="0" max="100" defaultValue="100" aria-label={t('录音音量')}
+    onChange={e=>{if(audio.current)audio.current.volume=e.currentTarget.valueAsNumber/100}}/>
+  </div>
  </div>;
 }
 
 function Recorder({onMic}:{onMic:(active:boolean)=>void}){
  const {t}=useUi();
  const [state,setState]=useState<'idle'|'waiting'|'recording'|'failed'>('idle');
- const [url,setUrl]=useState('');
+ const [clip,setClip]=useState<Recording>();
  const active=useRef<MediaRecorder|undefined>(undefined),request=useRef(0);
  const timer=useRef<number|undefined>(undefined);
  const supported=typeof MediaRecorder!=='undefined'&&!!navigator.mediaDevices?.getUserMedia;
@@ -212,7 +292,7 @@ function Recorder({onMic}:{onMic:(active:boolean)=>void}){
   recorder.stream.getTracks().forEach(track=>track.stop());
  }
  function discard(){
-  ++request.current;stop();active.current=undefined;setState('idle');setUrl('');onMic(false);
+  ++request.current;stop();active.current=undefined;setState('idle');setClip(undefined);onMic(false);
  }
  useEffect(()=>{
   const hide=()=>{if(document.hidden)discard()};
@@ -224,15 +304,17 @@ function Recorder({onMic}:{onMic:(active:boolean)=>void}){
    ++request.current;stop();active.current=undefined;
   };
  },[]);
- useEffect(()=>()=>{if(url)URL.revokeObjectURL(url)},[url]);
+ useEffect(()=>()=>{if(clip)URL.revokeObjectURL(clip.url)},[clip]);
  async function record(){
   const id=++request.current;
-  onMic(true);setUrl('');setState('waiting');
+  activePlayer?.();
+  onMic(true);setClip(undefined);setState('waiting');
   let stream:MediaStream|undefined;
   try{
    stream=await navigator.mediaDevices.getUserMedia({audio:true});
    if(id!==request.current){stream.getTracks().forEach(track=>track.stop());return}
    const recorder=new MediaRecorder(stream),parts:Blob[]=[];
+   const started=performance.now();
    active.current=recorder;
    recorder.ondataavailable=e=>{if(e.data.size)parts.push(e.data)};
    recorder.onerror=()=>{
@@ -243,7 +325,8 @@ function Recorder({onMic}:{onMic:(active:boolean)=>void}){
     if(id!==request.current)return;
     window.clearTimeout(timer.current);active.current=undefined;onMic(false);
     if(!parts.length){setState('failed');return}
-    setUrl(URL.createObjectURL(new Blob(parts,{type:recorder.mimeType||parts[0].type})));
+    const url=URL.createObjectURL(new Blob(parts,{type:recorder.mimeType||parts[0].type}));
+    setClip({url,seconds:Math.min(6,(performance.now()-started)/1000)});
     setState('idle');
    };
    recorder.start();setState('recording');
@@ -254,15 +337,31 @@ function Recorder({onMic}:{onMic:(active:boolean)=>void}){
   }
  }
  if(!supported)return <small>{t('此浏览器无法录音，可直接跟读。')}</small>;
+ const error=state==='failed'?t('无法录音，请检查麦克风权限或直接跟读。'):'';
+ const recordLabel=t('录制我的发音');
  return <div className="recorder">
   <small>{t('最多录制六秒，仅在当前题目中回放，不上传。')}</small>
   <div className="recorder-actions">
-   {state==='recording'?<button onClick={stop}>{t('停止录音')}</button>:
-    <button className="secondary" disabled={state==='waiting'} onClick={()=>void record()}>{t(state==='waiting'?'等待麦克风授权…':'录制我的发音')}</button>}
-   {(state==='waiting'||state==='recording')&&<button type="button" className="secondary" onClick={discard}>{t('取消录音')}</button>}
-   {url&&<><audio controls controlsList="nodownload" src={url} aria-label={t('我的录音')}/><button className="secondary" onClick={()=>setUrl('')}>{t('删除录音')}</button></>}
+   <button type="button" className="listen-control secondary" disabled={state==='waiting'}
+    data-state={error?'error':state} title={error||undefined}
+    aria-label={error?t('重试')+' · '+recordLabel:state==='waiting'?t('等待麦克风授权…'):undefined}
+    onClick={()=>state==='recording'?stop():void record()}>
+    <ListenIcon name={error?'retry':state==='recording'?'stop':state==='waiting'?'loading':'mic'}/>
+    <span className="listen-caption" data-idle={recordLabel}>
+     {error?t('重试'):state==='recording'?t('停止录音'):state==='waiting'?t('等待授权'):recordLabel}
+    </span>
+   </button>
+   {(state==='waiting'||state==='recording')&&<button type="button" className="listen-control secondary" onClick={discard}
+    aria-label={t('取消录音')} title={t('取消录音')}>
+    <ListenIcon name="cancel"/><span className="recorder-caption">{t('取消录音')}</span>
+   </button>}
+   {clip&&<button type="button" className="listen-control secondary" onClick={()=>setClip(undefined)}
+    aria-label={t('删除录音')} title={t('删除录音')}>
+    <ListenIcon name="trash"/><span className="recorder-caption">{t('删除录音')}</span>
+   </button>}
   </div>
-  {state==='failed'&&<small role="alert">{t('无法录音，请检查麦克风权限或直接跟读。')}</small>}
+  {clip&&<RecordingPlayer key={clip.url} clip={clip}/>}
+  {error&&<span role="alert" className="listen-announcement">{error}</span>}
  </div>;
 }
 
