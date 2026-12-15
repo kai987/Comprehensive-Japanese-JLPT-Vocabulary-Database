@@ -1,3 +1,4 @@
+import {supported as supportsTopics} from './wlsp/index.ts';
 import {useUi} from './ui-language.tsx';
 import {useEffect,useId,useRef,useState,useSyncExternalStore} from 'react';
 import type {KeyboardEvent} from 'react';
@@ -11,9 +12,9 @@ import type {RecentSearch} from './search-history.ts';
 import {sentencePaste} from './context-search.ts';
 import {SearchHit} from './SearchHit.tsx';
 
-type Props=Pick<DictionaryModel,'meta'|'draft'|'busy'|'submit'|'hints'|'setHints'|'searchMode'|'chooseMode'|'level'|'pos'|'run'|'open'>&{sentence:(text:string)=>void};
+type Props=Pick<DictionaryModel,'meta'|'draft'|'busy'|'submit'|'hints'|'setHints'|'searchMode'|'chooseMode'|'level'|'pos'|'run'|'open'>&{topics:()=>void;sentence:(text:string)=>void};
 const modes={auto:'自动（日文优先）',zh:'中文释义',en:'英文释义'};
-export function SearchPanel({meta,draft,busy,submit,hints,setHints,searchMode,chooseMode,level,pos,run,open,sentence}:Props){
+export function SearchPanel({meta,draft,busy,submit,hints,setHints,searchMode,chooseMode,level,pos,run,open,sentence,topics}:Props){
  const {t}=useUi();
  const {query,reading}=useSyncExternalStore(draft.subscribe,draft.get);
  const [history,setHistory]=useState(recentSearches);
@@ -99,6 +100,8 @@ export function SearchPanel({meta,draft,busy,submit,hints,setHints,searchMode,ch
    {searchMode==='zh'&&<button type="button" className="text-button convert-query" disabled={!query.trim()} onClick={()=>void convert()}>{t('简繁转换')}</button>}
    <button type="button" className="text-button sentence-toggle" data-context-toggle
     onClick={()=>{close();sentence('')}}>{t('句子查词')} →</button>
+   {meta&&supportsTopics(meta)&&<button type="button" className="text-button sentence-toggle" data-topics-toggle
+    onClick={()=>{close();topics()}}>{t('主题词汇')} →</button>}
    <details className="search-history" ref={recent} onKeyDown={e=>{if(e.key==='Escape')e.currentTarget.open=false}}
     onBlur={e=>{if(!e.currentTarget.contains(e.relatedTarget))e.currentTarget.open=false}}>
     <summary>{t('最近搜索')}</summary>

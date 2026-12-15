@@ -1,3 +1,4 @@
+import {SemanticPanel,useRelations} from './wlsp/SemanticPanel.tsx';
 import {ExpressionExample} from './ExpressionExample.tsx';
 import {partLabels as labels} from './jmdict-labels.ts';
 import {RelatedWords} from './RelatedWords.tsx';
@@ -14,7 +15,7 @@ import type {DefinitionLanguage} from './japanese-definitions.ts';
 import {JapaneseText,JapaneseReferences,JapaneseAttribution,JapaneseLearning} from './JapaneseDefinitions.tsx';
 import {japaneseLearningForSense} from './japanese-learning.ts';
 import {exampleCoverage,readableSenses} from './readable-senses.ts';
-type Props=Pick<DictionaryModel,'meta'|'open'|'hits'|'entry'|'detailBusy'|'incoming'|'detailRef'|'resultsRef'|'retryLearning'|'learningBusy'>;
+type Props=Pick<DictionaryModel,'meta'|'open'|'hits'|'entry'|'detailBusy'|'incoming'|'detailRef'|'resultsRef'|'retryLearning'|'learningBusy'>&{topics:(code:string)=>void};
 const noteNames:Record<string,string>={zh_variant_note:'异写辨析',word_relations_analysis:'近义词与语体',verb_pairs_note:'自他动词',cn_contrast:'中日词汇辨析'};
 function noteText(v:unknown):string[]{
  if(!v||typeof v!=='object')return [];
@@ -25,8 +26,9 @@ function noteText(v:unknown):string[]{
   if(i&&typeof i==='object'){const head=[i.word??i.ja??i.form,i.reading,i.register??i.formality].filter(x=>typeof x==='string').join(' · ');if(head)out.push(head);out.push(...noteText(i))}
  }return out;
 }
-export function EntryDetail({meta,open,hits,entry,detailBusy,incoming,detailRef,resultsRef,retryLearning,learningBusy}:Props){
+export function EntryDetail({meta,open,hits,entry,detailBusy,incoming,detailRef,resultsRef,retryLearning,learningBusy,topics}:Props){
  const {t}=useUi();
+ const semantic=useRelations(meta,entry);
  const {bySense,unassigned}=groupChineseReferences(entry),supplements=visibleSupplements(entry);
  const [language,setLanguage]=useState(definitionLanguage);
  const presentation=entry?readableSenses(entry,language):{readable:[],emptyIds:[]};
@@ -59,6 +61,7 @@ export function EntryDetail({meta,open,hits,entry,detailBusy,incoming,detailRef,
  {entry.expressionError&&<p className="info" role="status">{t('暂时无法核验补充例句。')} <button className="text-button" disabled={learningBusy} onClick={()=>void retryLearning()}>{t('重试')}</button></p>}
  {!entry.translations?.length&&!entry.chineseReferences?.length&&!supplements.size&&!entry.japaneseLearningNotes?.length&&!entry.senses.some(s=>s.glosses.some(g=>g.lang==='zho'))&&<p className="muted">{t("暂无中文释义，以下保留 JMdict 原始释义。")}</p>}
  {!presentation.readable.length&&<p className="muted" data-no-readable-senses>{t("当前语言暂无可显示的释义或例句。")}</p>}
+ {semantic.failed&&<p role="status" className="muted">{t('语义资料暂不可用，原释义仍可查看。')} <button type="button" className="text-button" onClick={semantic.retry}>{t('重试')}</button></p>}
  {presentation.readable.map(s=>{
   const japanese=japaneseForSense(entry,s.id),nativeJapanese=s.glosses.filter(g=>g.lang==='jpn'&&g.text.trim());
   const learning=japaneseLearningForSense(entry,s.id);
@@ -85,6 +88,7 @@ export function EntryDetail({meta,open,hits,entry,detailBusy,incoming,detailRef,
    {s.notes.length>0&&<small>{s.notes.map(note=>note.startsWith('&')?t(displayNote(note)):note).join('；')}</small>}
    {coreExamples.length>0&&<section className="sense-examples core-examples" aria-label={t("词库原始例句")}><h4 className="content-label">{language==='en'?t("例句"):t("词库例句")}</h4>{coreExamples.map((e,i)=><div className="example" key={i}><div lang="ja">{e.ja}</div>{language==='en'?<small>{e.en}</small>:e.en&&<details className="reading-disclosure"><summary>{t("英文译文")}</summary><small>{e.en}</small></details>}<p className="source">{e.source_type==='tat'&&/^\d+$/.test(e.source_id)?<a href={'https://tatoeba.org/en/sentences/show/'+e.source_id} target="_blank" rel="noreferrer">Tatoeba #{e.source_id}</a>:e.source_type+' '+e.source_id}</p></div>)}</section>}
    <ExpressionExample entry={entry} sense={s}/>
+   {semantic.relations?.word.sense===s.id&&<SemanticPanel key={'wlsp-'+entry.id} data={semantic.relations} open={open} topics={topics}/>}
    {meta?.mode==='public'&&meta.englishSearch===1&&<RelatedWords key={entry.id} entry={entry} sense={s} meta={meta} open={open}/>}
   </article>;
  })}

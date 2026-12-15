@@ -4,7 +4,7 @@
 
 日本語 | [English](docs/README.en.md) | [简体中文](docs/README.zh-CN.md)
 
-[![Version](https://img.shields.io/badge/release-V3.2.1-blue)](web/package.json)
+[![Version](https://img.shields.io/badge/release-V3.3.0-blue)](web/package.json)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-blue)](requirements.txt)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![CI](https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/workflows/ci.yml/badge.svg)](https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/workflows/ci.yml)
@@ -30,6 +30,8 @@ JLPT N1〜N5・一般日本語に対応した語彙データベースです。�
 ## データの公開状況
 
 [慣用表現の例文レビュー](https://kai987.github.io/Comprehensive-Japanese-JLPT-Vocabulary-Database/expression-review.html)で、12,019 組の日本語例文と中国語訳の草稿を確認できます。AI 支援による未校閲の資料です。コメントは手元のファイルに保存できます。
+
+**[V3.3.0](docs/v3.3.0.md)** の「テーマ別語彙」で、意味からの検索、使い分けの比較、テーマ別の自己評価ができます。『分類語彙表』の全895分類も独立して参照できます。
 
 **[V3.2.1](docs/v3.2.1.md)** で 12,019 件の日本語例文と 25 問のディクテーションも 96 kbps の morioki 音声になりました。オンライン音声はすべて Cloudflare R2 から配信します。
 

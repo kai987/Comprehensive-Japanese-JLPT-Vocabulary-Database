@@ -57,3 +57,6 @@
 .example-credit,.comparison-entry{min-width:0;overflow-wrap:anywhere}
 .example-credit a{color:var(--accent)}
 .example-unavailable{font-size:14px}
+.distinction{padding:12px 14px;border-left:3px solid var(--accent);background:var(--surface-subtle);margin-bottom:14px}
+.distinction p{margin:5px 0}
+.distinction small{font-size:13px;color:var(--muted)}
