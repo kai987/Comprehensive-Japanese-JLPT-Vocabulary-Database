@@ -22,14 +22,14 @@ class PublishedAudioTests(unittest.TestCase):
         raw = (ROOT / 'web/src/morioki-packs.json').read_bytes()
         self.assertEqual(digest(raw), release['rootSHA256'])
         self.assertEqual(release['counts'], {'sentence': 12019, 'reading': 237272, 'dictation': 25})
-        self.assertEqual(release['readingSource']['kbps'], 96)
-        self.assertEqual(release['readingSource']['hz'], 44100)
+        self.assertEqual(release['source']['kbps'], 96)
+        self.assertEqual(release['source']['hz'], 44100)
         buckets = {'sentence': 256, 'reading': 2048, 'dictation': 1}
         keys = {kind: set() for kind in buckets}
-        prompt_hashes = {}
+        packs = set()
         self.assertEqual(set(json.loads(raw)), set(buckets))
-        self.assertEqual(digest(json.dumps(json.loads(raw)['sentence'], separators=(',', ':')).encode()),
-                         'b57f3224aac4981acc005dcf0434355225fada9cc3b3b7957bfd96b2d2df9bd2')
+        self.assertEqual(digest(json.dumps(json.loads(raw)['reading'], separators=(',', ':')).encode()),
+                         'bdd209ad6b0eee1539bdd746e3e60c975aea48624a72bbabb14ec74813f1b84d')
         local_files = set()
         for kind, ids in json.loads(raw).items():
             self.assertEqual(len(ids), buckets[kind])
@@ -43,12 +43,8 @@ class PublishedAudioTests(unittest.TestCase):
                 self.assertLessEqual(len(data), 65536)
                 self.assertTrue(0 < index['size'] <= 4 * 1024 * 1024)
                 self.assertRegex(index['pack'], '^[a-f0-9]{64}$')
-                if kind == 'dictation':
-                    pack = ASSETS / (index['pack']+'.bin')
-                    local_files.add(pack)
-                    prompts = pack.read_bytes()
-                    self.assertEqual(digest(prompts), index['pack'])
-                    self.assertEqual(pack.stat().st_size, index['size'])
+                self.assertNotIn(index['pack'], packs)
+                packs.add(index['pack'])
                 offset = 0
                 for code, (start, size, checksum) in index['clips'].items():
                     self.assertRegex(code, '^[a-f0-9]{64}$')
@@ -57,19 +53,18 @@ class PublishedAudioTests(unittest.TestCase):
                     self.assertTrue(0 < size <= 262144)
                     self.assertRegex(checksum, '^[a-f0-9]{64}$')
                     offset += size
-                    if kind == 'dictation':
-                        self.assertEqual(digest(prompts[start:offset]), checksum)
-                        prompt_hashes[code] = checksum
                     keys[kind].add(code)
                 self.assertEqual(offset, index['size'])
                 total += offset
             self.assertEqual(total, release[kind+'Bytes'])
             self.assertEqual(len(keys[kind]), release['counts'][kind])
-        # Independent pins for all unique readings and the original 25 MP3 slices.
+        # Pin the complete original key sets independent of MP3 encoding.
         self.assertEqual(digest(''.join(sorted(keys['reading'])).encode()),
                          '523cfc5129e8b6b10365876f71565974f36db59d6a14937f342eb54de0527e83')
-        self.assertEqual(digest(json.dumps(prompt_hashes, sort_keys=True, separators=(',', ':')).encode()),
-                         'bbd8bc761c1111c7fc756594ac9b65990213a77f9a558fe563070348931edf27')
+        self.assertEqual(digest(''.join(sorted(keys['dictation'])).encode()),
+                         '733704745200fd39b37453f247a872ad7de6f4dcd8460e3e79b99f1699a72ed9')
+        self.assertEqual(digest(''.join(sorted(keys['sentence'])).encode()),
+                         'f02ef0331f9d03e8ba48dc518044419dcf43a13bb48a00755eb54907e251d684')
         self.assertEqual(local_files, set(ASSETS.iterdir()))
         self.assertEqual(sum(f.stat().st_size for f in local_files), release['pagesBytes'])
 

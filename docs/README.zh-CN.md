@@ -4,7 +4,7 @@
 
 [日本語（主 README）](../README.md) | [English](README.en.md) | 简体中文
 
-[![Version](https://img.shields.io/badge/release-V3.2.0-blue)](../web/package.json)
+[![Version](https://img.shields.io/badge/release-V3.2.1-blue)](../web/package.json)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-blue)](../requirements.txt)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](../LICENSE)
 [![CI](https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/workflows/ci.yml/badge.svg)](https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/workflows/ci.yml)
@@ -30,6 +30,8 @@
 ## 数据发布情况
 
 [惯用表达例句审阅](https://kai987.github.io/Comprehensive-Japanese-JLPT-Vocabulary-Database/expression-review.html)提供 12,019 组日文例句和简体中文译文，均为未经人工审校的 AI 辅助草稿。意见可导出到本地文件。
+
+**[V3.2.1](v3.2.1.md)** 将 12,019 条日语例句和 25 道听写的 morioki 音频升级到 96 kbps。所有在线音频统一由 Cloudflare R2 提供。
 
 **[V3.2.0](v3.2.0.md)** 将全词典 237,272 个不同读音统一为 96 kbps 的 morioki 合成音频。选择词条的表记和读音后即可在线播放。
 

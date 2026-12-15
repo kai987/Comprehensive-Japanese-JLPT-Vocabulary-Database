@@ -60,16 +60,20 @@ test('static hosts may return a complete verified pack but never a corrupt or pa
  await assert.rejects(hostedAudio('reading','あう',cancelled.signal,manifest),{name:'AbortError'});
 });
 
-test('dictation reuses its original bytes on Pages and never requests the vocabulary bucket',async t=>{
+test('dictation uses its own index and fetches only the verified prompt range from R2',async t=>{
  const {index,manifest}=await fixture('dictation','おはよう。');
  assert.equal(await audioKey('dictation','おはよう。'),await audioKey('reading','おはよう。'));
  const requests:string[]=[];
- t.mock.method(globalThis,'fetch',async(url:string)=>{
+ t.mock.method(globalThis,'fetch',async(url:string,options:RequestInit)=>{
   requests.push(url);
-  return new Response(url.endsWith('.json')?index:bytes);
+  if(url.endsWith('.json'))return new Response(index);
+  assert.equal(new Headers(options.headers).get('Range'),'bytes=1-4');
+  assert.equal(options.credentials,'omit');
+  assert.equal(options.referrerPolicy,'no-referrer');
+  return new Response(span,{status:206,headers:{'Content-Range':'bytes 1-4/7'}});
  });
  assert.deepEqual(new Uint8Array((await hostedAudio('dictation','おはよう。',signal,manifest))!),span);
- assert.deepEqual(requests,['./morioki/v1/'+sha(index)+'.json','./morioki/v1/'+hash+'.bin']);
+ assert.deepEqual(requests,['./morioki/v1/'+sha(index)+'.json',audioOrigin+'/v1/'+hash+'.bin']);
 });
 
 test('damaged metadata fails before a clip request and can be retried',async t=>{
@@ -82,7 +86,7 @@ test('damaged metadata fails before a clip request and can be retried',async t=>
  assert.equal(count,2);
 });
 
-test('all published indexes, local pack bytes and segment boundaries are pinned',()=>{
+test('all published indexes, R2 object hashes and segment boundaries are pinned',()=>{
  const load=(file:string)=>readFileSync(new URL('../public/morioki/v1/'+file,import.meta.url));
  for(const kind of ['reading','sentence','dictation'] as const){
   let count=0;
@@ -93,8 +97,7 @@ test('all published indexes, local pack bytes and segment boundaries are pinned'
    assert.equal(sha(raw),id);
    const index=JSON.parse(raw.toString());
    assert.ok(raw.length<=65536&&index.size<=4*1024*1024);
-   const data=kind==='dictation'?load(index.pack+'.bin'):undefined;
-   if(data)assert.equal(sha(data),index.pack);
+   assert.match(index.pack,/^[0-9a-f]{64}$/);
    let next=0;
    for(const [key,[start,length,sum]] of Object.entries(index.clips) as [string,[number,number,string]][]){
     assert.match(key,/^[0-9a-f]{64}$/);
@@ -103,11 +106,9 @@ test('all published indexes, local pack bytes and segment boundaries are pinned'
     assert.ok(length>0&&length<=262144);
     next+=length;
     assert.match(sum,/^[0-9a-f]{64}$/);
-    if(data)assert.equal(sha(data.subarray(start,next)),sum);
     count++;
    }
    assert.equal(next,index.size);
-   if(data)assert.equal(next,data.length);
   }
   assert.equal(count,{reading:237272,sentence:12019,dictation:25}[kind]);
  }

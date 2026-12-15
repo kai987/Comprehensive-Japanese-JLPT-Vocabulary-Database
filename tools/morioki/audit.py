@@ -12,19 +12,21 @@ SITE = PUBLIC + '/Comprehensive-Japanese-JLPT-Vocabulary-Database/'
 BASE = 'morioki/v1/'
 
 
-def verify(catalog, r2=None, sentences=None):
+def verify(catalog, r2=None, readings=None):
     sources = catalog_sources(catalog)
     roots = json.loads((ROOT/'web/src/morioki-packs.json').read_bytes())
     expected = {k: {key(k, s) for s in texts} for k, texts in sources.items()}
     if {kind: len(ids) for kind, ids in roots.items()} != BUCKETS:
         raise ValueError('Unexpected index count')
-    if sentences and not r2:
+    if readings and not r2:
         raise ValueError('Supply both local pack paths or neither')
 
     def asset(name, kind=None):
-        remote = kind in ('sentence', 'reading')
+        remote = kind is not None
         if r2:
-            directory = (sentences or r2) if kind == 'sentence' else r2 if remote else ROOT/'web/public'/BASE
+            directory = r2 if remote else ROOT/'web/public'/BASE
+            if kind == 'reading' and readings:
+                directory = readings
             return (directory / name).read_bytes()
         url = (HOST if remote else SITE+BASE) + name
         code, raw = download(url)
@@ -50,8 +52,7 @@ def verify(catalog, r2=None, sentences=None):
             offset += size
             if digest(data[start:offset]) != checksum:
                 raise ValueError('Invalid clip '+code)
-            if kind == 'reading':
-                check_frames(data[start:offset])
+            check_frames(data[start:offset])
             keys[code] = checksum
         if offset != len(data):
             raise ValueError('Unreferenced bytes '+pack)
@@ -77,6 +78,6 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('catalog', type=Path)
     parser.add_argument('--r2', type=Path, help='Use local packaging output instead of public HTTP')
-    parser.add_argument('--sentences', type=Path, help='Separate directory of unchanged R2 sentence packs')
+    parser.add_argument('--readings', type=Path, help='Separate directory of unchanged R2 vocabulary packs')
     args = parser.parse_args()
-    print(json.dumps(verify(args.catalog, args.r2, args.sentences), sort_keys=True))
+    print(json.dumps(verify(args.catalog, args.r2, args.readings), sort_keys=True))

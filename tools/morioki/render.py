@@ -21,14 +21,14 @@ MODEL = 'baaae3c0-7b22-4605-8ba5-80c959b41a48'
 ENGINE = '1.3.1'
 MODEL_SHA256 = '352858a737b23fe0bd0b7bd73a4956be262aad9bb24a7bf0d1eae9a71a466469'
 WORD_COUNT = 237272
-WORD_RATE = 96
-WORD_HZ = 44100
+BIT_RATE = 96
+SAMPLE_HZ = 44100
 
 
 def binding():
     return dict(engine=ENGINE, model=MODEL, modelSHA256=MODEL_SHA256,
                 style=morioki.STYLE, speaker=morioki.SPEAKER, inventory=INVENTORY,
-                speed=1, kbps=WORD_RATE, hz=WORD_HZ, channels=1)
+                speed=1, kbps=BIT_RATE, hz=SAMPLE_HZ, channels=1)
 
 
 def digest(raw):
@@ -101,7 +101,7 @@ def save(path, data):
 
 def encode(raw):
     with wave.open(io.BytesIO(raw)) as wav:
-        if wav.getsampwidth() != 2 or wav.getnchannels() != 1 or wav.getframerate() != WORD_HZ:
+        if wav.getsampwidth() != 2 or wav.getnchannels() != 1 or wav.getframerate() != SAMPLE_HZ:
             raise ValueError('Unexpected WAV')
         frames = wav.getnframes()
         samples = array('h', wav.readframes(frames))
@@ -110,7 +110,7 @@ def encode(raw):
         if len(samples) != frames or not 180 <= millis <= 30000 or peak < 500:
             raise ValueError('Silent, incomplete or out-of-bounds WAV')
     mp3 = subprocess.run(['ffmpeg', '-nostdin', '-loglevel', 'error', '-i', 'pipe:0', '-map_metadata', '-1',
-                          '-ac', '1', '-ar', str(WORD_HZ), '-c:a', 'libmp3lame', '-b:a', f'{WORD_RATE}k',
+                          '-ac', '1', '-ar', str(SAMPLE_HZ), '-c:a', 'libmp3lame', '-b:a', f'{BIT_RATE}k',
                           '-id3v2_version', '0', '-f', 'mp3', 'pipe:1'], input=raw, stdout=subprocess.PIPE, check=True).stdout
     if len(mp3) < 500 or mp3[:3] != b'\xff\xfb\x70':
         raise ValueError('Invalid MP3')
@@ -124,6 +124,8 @@ def main():
     parser.add_argument('--workers', type=int, choices=range(1, 5), default=2)
     parser.add_argument('--engine-port', type=int, action='append',
                         help='Repeat for multiple independent loopback engines. Workers are per engine.')
+    parser.add_argument('--kind', choices=('reading', 'dictation', 'sentence'), action='append',
+                        help='Render selected kinds only. Repeat to include another kind. Default: all.')
     args = parser.parse_args()
     ports = args.engine_port or [morioki.ENGINE_PORT]
     if len(set(ports)) != len(ports) or any(not 1 <= port <= 65535 for port in ports):
@@ -145,10 +147,10 @@ def main():
     sources = catalog_sources(args.catalog)
     print({k:len(v) for k,v in sources.items()}, flush=True)
     queue = []
-    # Group by content ID so a completed range can be packed and tested early.
-    priority = {key('reading', s)[:3] for s in ('あるく', 'あう', 'みみにはいる')}
-    for text in sources['reading']:
-        code = key('reading', text)
+    selected = set(args.kind or sources)
+    items = ((kind, text) for kind in selected for text in sources[kind])
+    for kind, text in items:
+        code = key(kind, text)
         path = path_for(work, code)
         receipt = path.with_suffix('.json')
         if path.exists() and receipt.exists():
@@ -161,7 +163,7 @@ def main():
             except (ValueError, KeyError, TypeError):
                 pass
         queue.append((text, code, path))
-    queue.sort(key=lambda row: (row[1][:3] not in priority, row[1]))
+    queue.sort(key=lambda row: (row[0] not in sources["dictation"], row[1]))
     start = time.monotonic()
     print('pending',len(queue),flush=True)
 

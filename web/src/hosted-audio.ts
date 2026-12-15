@@ -63,7 +63,7 @@ export async function hostedAudio(kind:Kind,text:string,signal:AbortSignal,roots
  const end=offset+length-1;
  if(!Number.isSafeInteger(offset)||offset<0||!Number.isSafeInteger(length)||
     length<=0||length>262144||end>=index.size||!hash.test(expected))throw Error('audio-bounds');
- const url=(kind==='dictation'?base:audioOrigin+'/v1/')+index.pack+'.bin';
+ const url=audioOrigin+'/v1/'+index.pack+'.bin';
  const response=await fetch(url,{...options,headers:{Range:'bytes='+offset+'-'+end}});
  let bytes:ArrayBuffer;
  if(response.status===206){
