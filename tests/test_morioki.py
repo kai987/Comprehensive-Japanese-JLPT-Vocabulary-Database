@@ -28,6 +28,12 @@ class MoriokiTests(unittest.TestCase):
                 self.assertEqual(parse_qs(path.query), {"text": ["あるく"], "speaker": ["497929760"]})
                 self.assertEqual(synth.args[:3], ("POST", "/synthesis?speaker=497929760", {"speedScale": rate}))
 
+    def test_render_workers_keep_all_requests_on_the_selected_loopback_engine(self):
+        for port in (18102, 18103):
+            with patch.object(voice, "engine", side_effect=[json.dumps([IDENTITY]), '{}', WAV]) as engine:
+                self.assertEqual(voice.synthesize("あるく", 1, port=port), WAV)
+                self.assertEqual([c.kwargs["port"] for c in engine.call_args_list], [port] * 3)
+
     def test_never_substitute_another_voice(self):
         for speakers in ([], [dict(IDENTITY, name="other")], [dict(IDENTITY, speaker_uuid="wrong")],
                          [dict(IDENTITY, styles=[])], [IDENTITY, IDENTITY]):

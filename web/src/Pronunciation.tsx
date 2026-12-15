@@ -142,7 +142,7 @@ export function Listen({reading,onPlayed,onAttempt,shadow,record,sentence=false}
   signal.addEventListener('abort',()=>window.clearTimeout(timer),{once:true});
   try{
    if(document.hidden){fail();return}
-   const bytes=usingLocal?undefined:await hostedAudio(sentence?'sentence':'reading',reading,signal);
+   const bytes=usingLocal?undefined:await hostedAudio(sentence?'sentence':shadow?'dictation':'reading',reading,signal);
    if(signal.aborted)return;
    // An absent key differs from damaged media. Never send an example or a failed
    // integrity check to the helper. Only uncovered kana have a local fallback.
@@ -203,7 +203,7 @@ export function Listen({reading,onPlayed,onAttempt,shadow,record,sentence=false}
    start(repeat);
   }catch(reason){fail(reason)}
  }
- return <div className="playback" data-delivery={local?'local':sentence?'r2':'pages'} data-audio-source={available?'morioki':'unavailable'}>
+ return <div className="playback" data-delivery={local?'local':shadow?'pages':'r2'} data-audio-source={available?'morioki':'unavailable'}>
   {available?<div className="listen">
    <small className="speech-label">morioki · {t(local?'AivisSpeech 本地合成':'AivisSpeech 合成语音')}</small>
    <PlaybackButtons normal={shadow||sentence?'播放整句':'播放读音'} local={local} disabled={mic}

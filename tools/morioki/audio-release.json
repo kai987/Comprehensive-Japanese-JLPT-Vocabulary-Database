@@ -1,26 +1,24 @@
 {
   "counts": {
-    "alternate": 1379,
     "dictation": 25,
-    "expression": 14762,
-    "jlpt": 6987,
+    "reading": 237272,
     "sentence": 12019
   },
-  "pagesBytes": 138018902,
-  "readingBytes": 132758016,
-  "rootSHA256": "cf4886cae51a2bbb69e4ffbdd493cdfb8daca1c7f63148f007ef6fe052149b3c",
-  "sentenceBytes": 233084736,
-  "source": {
+  "dictationBytes": 217056,
+  "pagesBytes": 37691110,
+  "readingBytes": 4076503190,
+  "readingSource": {
+    "channels": 1,
     "engine": "1.3.1",
+    "hz": 44100,
     "inventory": "e81c5a1a67fe5712f217eb3463a6ca130ed85275dcab1e312373ac96bcb637d7",
+    "kbps": 96,
     "model": "baaae3c0-7b22-4605-8ba5-80c959b41a48",
     "modelSHA256": "352858a737b23fe0bd0b7bd73a4956be262aad9bb24a7bf0d1eae9a71a466469",
-    "rates": {
-      "readings": 32,
-      "sentences": 48
-    },
     "speaker": "396a746d-742f-4e43-b722-1182a7fab9af",
     "speed": 1,
     "style": 497929760
-  }
+  },
+  "rootSHA256": "8553716efd3737fb078974210bbbf6b711345f3cfe5842c9112897b75c5e9d03",
+  "sentenceBytes": 233084736
 }

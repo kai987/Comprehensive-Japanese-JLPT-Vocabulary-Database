@@ -2,6 +2,7 @@
 """Local morioki playback for the JLPT dictionary. Python 3.10+, no dependencies."""
 
 import argparse
+from functools import partial
 from http.client import HTTPConnection, HTTPException
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
@@ -12,6 +13,7 @@ from urllib.parse import urlencode
 PUBLIC = "https://kai987.github.io"
 HOST = "127.0.0.1"
 PORT = 18101
+ENGINE_PORT = 10101
 SPEAKER = "396a746d-742f-4e43-b722-1182a7fab9af"
 STYLE = 497929760
 MAX_AUDIO = 8 * 1024 * 1024
@@ -23,9 +25,9 @@ class MissingVoice(Exception):
     pass
 
 
-def engine(method, path, payload=None, limit=1024 * 1024):
+def engine(method, path, payload=None, limit=1024 * 1024, *, port=ENGINE_PORT):
     # Direct loopback only, without environment proxies or redirect following.
-    connection = HTTPConnection(HOST, 10101, timeout=20)
+    connection = HTTPConnection(HOST, port, timeout=20)
     try:
         body = None if payload is None else json.dumps(payload).encode()
         connection.request(method, path, body, {"Content-Type": "application/json"})
@@ -40,17 +42,18 @@ def engine(method, path, payload=None, limit=1024 * 1024):
         connection.close()
 
 
-def synthesize(reading, rate):
-    speakers = json.loads(engine("GET", "/speakers"))
+def synthesize(reading, rate, *, port=ENGINE_PORT):
+    request = engine if port == ENGINE_PORT else partial(engine, port=port)
+    speakers = json.loads(request("GET", "/speakers"))
     owners = [speaker for speaker in speakers for style in speaker["styles"]
               if style["id"] == STYLE]
     if len(owners) != 1 or owners[0]["speaker_uuid"] != SPEAKER or owners[0]["name"] != "morioki":
         raise MissingVoice
     if not any(s["id"] == STYLE and s["type"] == "talk" for s in owners[0]["styles"]):
         raise MissingVoice
-    query = json.loads(engine("POST", "/audio_query?" + urlencode({"speaker": STYLE, "text": reading})))
+    query = json.loads(request("POST", "/audio_query?" + urlencode({"speaker": STYLE, "text": reading})))
     query["speedScale"] = rate
-    audio = engine("POST", f"/synthesis?speaker={STYLE}", query, MAX_AUDIO)
+    audio = request("POST", f"/synthesis?speaker={STYLE}", query, MAX_AUDIO)
     if len(audio) <= 44 or audio[:4] != b"RIFF" or audio[8:12] != b"WAVE":
         raise ValueError("Expected WAV")
     return audio
