@@ -17,8 +17,9 @@ const examples=read('scripts/expression-examples/drafts.jsonl').trim().split('\n
 const urlRequests=[],errors=[];
 const sha=text=>createHash('sha256').update(text).digest('hex');
 function expected(kind,text){
- const key=sha(kind+'\n'+text);
- const index=roots[kind][parseInt(key.slice(0,2),16)];
+ const key=sha((kind==='dictation'?'reading':kind)+'\n'+text);
+ const ids=roots[kind];
+ const index=ids[Math.floor(parseInt(key.slice(0,3),16)*ids.length/4096)];
  const {clips}=JSON.parse(read('web/public/morioki/v1/'+index+'.json'));
  return clips[key][2];
 }
@@ -58,11 +59,12 @@ const heard=[];
 async function play(scope,kind,text,slow=false){
  const n=await page.evaluate(()=>window.audioProof.ended.length);
  const button=slow?'Play slowly':kind==='reading'?'Play reading':'Play sentence';
+ assert.equal(await scope.locator('.playback').getAttribute('data-delivery'),kind==='dictation'?'pages':'r2');
  await btn(button,scope).click();
  await page.waitForFunction(n=>window.audioProof.ended.length>n||document.querySelector('.listen [role=alert]'),n,{timeout:45000});
  assert.equal(await scope.locator('.listen [role=alert]').count(),0,await scope.locator('.listen').innerText());
  const result=await page.evaluate(async()=>({...window.audioProof,sha:await window.audioProof.sha}));
- assert.equal(result.sha,expected(kind==='dictation'?'reading':kind,text));
+ assert.equal(result.sha,expected(kind,text));
  assert.equal(result.active,0);
  assert.ok(result.ended.at(-1)>.1);
  assert.equal(result.started.at(-1).rate,slow ? .65 : 1);
@@ -76,6 +78,13 @@ try{
  assert.equal(urlRequests.filter(r=>r.url().includes('/morioki/')||r.url().startsWith(r2)).length,0);
  await play(at('.entryhead'),'reading','あるく');
  await play(at('.entryhead'),'reading','あるく',true);
+ // Both readings here used to require a local helper.
+ await page.goto(root+'?entry=1034240');
+ const pair=at('.entryhead .addcard select');
+ for(const [i,reading] of ['オクターブ','オクターヴ'].entries()){
+  await pair.selectOption(String(i));
+  await play(at('.entryhead'),'reading',reading,i===1);
+ }
  await page.goto(root+'?entry=2399890');
  await at('[data-expression-example="1"]').waitFor();
  await play(at('.entryhead'),'reading','みみにはいる');
@@ -118,7 +127,7 @@ try{
  assert.ok(urlRequests.every(r=>r.method()==='GET'&&!r.url().includes(marker)&&
   (new URL(r.url()).origin===new URL(root).origin||r.url().startsWith(r2))));
  const external=urlRequests.filter(r=>r.url().startsWith(r2));
- assert.equal(external.length,2);
+ assert.equal(external.length,heard.filter(([kind])=>kind!=='dictation').length);
  for(const req of external){
   assert.match(req.url().slice(r2.length),/^[a-f0-9]{64}\.bin$/);
   const headers=await req.allHeaders();

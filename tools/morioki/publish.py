@@ -1,4 +1,4 @@
-"""Publish immutable example packs to the isolated R2 bucket, then verify public bytes."""
+"""Publish immutable vocabulary or example packs to the isolated R2 bucket, then verify public bytes."""
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 import argparse
@@ -50,13 +50,15 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('directory', type=Path)
     parser.add_argument('--upload', action='store_true', help='Upload only absent objects with Wrangler')
+    parser.add_argument('--kind', choices=('reading', 'sentence'), default='reading')
     args = parser.parse_args()
     paths = sorted(args.directory.glob('*.bin'))
-    if len(paths) != 256:
-        raise ValueError('Expected 256 complete sentence packs')
+    count = 2048 if args.kind == 'reading' else 256
+    if len(paths) != count:
+        raise ValueError(f'Expected {count} complete {args.kind} packs')
     roots = json.loads((ROOT/'web/src/morioki-packs.json').read_bytes())
     expected = set()
-    for sha in roots['sentence']:
+    for sha in roots[args.kind]:
         index = (ROOT/'web/public/morioki/v1'/(sha+'.json')).read_bytes()
         if hashlib.sha256(index).hexdigest() != sha:
             raise ValueError('Changed index')

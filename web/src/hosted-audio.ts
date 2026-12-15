@@ -1,11 +1,9 @@
-import packs from './morioki-packs.json' with {type:'json'};
-
-export const sentencesOrigin='https://jlpt-morioki-audio.kai987.workers.dev';
+export const audioOrigin='https://jlpt-morioki-audio.kai987.workers.dev';
 const base='./morioki/v1/';
 const hash=/^[0-9a-f]{64}$/;
 const limit=4*1024*1024;
 type Index={pack:string;size:number;clips:Record<string,[number,number,string]>};
-type Kind='reading'|'sentence';
+type Kind='reading'|'sentence'|'dictation';
 type Roots=Record<Kind,readonly string[]>;
 const cache=new Map<string,Index>();
 
@@ -15,7 +13,9 @@ async function sha(bytes:ArrayBuffer){
 }
 
 export function audioKey(kind:Kind,text:string){
- return sha(new TextEncoder().encode(kind+'\n'+text).buffer);
+ // Dictation prompts retain the original kana namespace and their own media pack.
+ const prefix=kind==='sentence'?kind:'reading';
+ return sha(new TextEncoder().encode(prefix+'\n'+text).buffer);
 }
 
 // Accept a bounded full response on static hosts that ignore Range.
@@ -40,9 +40,11 @@ async function read(response:Response,max:number){
  return bytes.buffer;
 }
 
-export async function hostedAudio(kind:Kind,text:string,signal:AbortSignal,roots:Roots=packs){
+export async function hostedAudio(kind:Kind,text:string,signal:AbortSignal,roots?:Roots){
  const key=await audioKey(kind,text);
- const root=roots[kind][parseInt(key.slice(0,2),16)];
+ const manifest:Roots=roots??(await import('./morioki-packs.json',{with:{type:'json'}})).default;
+ const ids=manifest[kind];
+ const root=ids[Math.floor(parseInt(key.slice(0,3),16)*ids.length/4096)];
  if(!hash.test(root))throw Error('audio-manifest');
  const options:RequestInit={credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',signal};
  let index=cache.get(root);
@@ -61,7 +63,7 @@ export async function hostedAudio(kind:Kind,text:string,signal:AbortSignal,roots
  const end=offset+length-1;
  if(!Number.isSafeInteger(offset)||offset<0||!Number.isSafeInteger(length)||
     length<=0||length>262144||end>=index.size||!hash.test(expected))throw Error('audio-bounds');
- const url=(kind==='sentence'?sentencesOrigin+'/v1/':base)+index.pack+'.bin';
+ const url=(kind==='dictation'?base:audioOrigin+'/v1/')+index.pack+'.bin';
  const response=await fetch(url,{...options,headers:{Range:'bytes='+offset+'-'+end}});
  let bytes:ArrayBuffer;
  if(response.status===206){

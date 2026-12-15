@@ -2,6 +2,7 @@
 import argparse
 import hashlib
 import io
+import importlib
 import json
 import subprocess
 import sys
@@ -13,11 +14,21 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "web/public"))
-import morioki
+morioki = importlib.import_module('morioki')
 
 INVENTORY = 'e81c5a1a67fe5712f217eb3463a6ca130ed85275dcab1e312373ac96bcb637d7'
 MODEL = 'baaae3c0-7b22-4605-8ba5-80c959b41a48'
 ENGINE = '1.3.1'
+MODEL_SHA256 = '352858a737b23fe0bd0b7bd73a4956be262aad9bb24a7bf0d1eae9a71a466469'
+WORD_COUNT = 237272
+WORD_RATE = 96
+WORD_HZ = 44100
+
+
+def binding():
+    return dict(engine=ENGINE, model=MODEL, modelSHA256=MODEL_SHA256,
+                style=morioki.STYLE, speaker=morioki.SPEAKER, inventory=INVENTORY,
+                speed=1, kbps=WORD_RATE, hz=WORD_HZ, channels=1)
 
 
 def digest(raw):
@@ -45,11 +56,13 @@ def catalog_sources(catalog):
     level_rows = {r[0]:r[2] for c in courses for r in shard('levels/' + c['level'])}
     if course != set(level_rows.values()) or len(level_rows) != 7777:
         raise ValueError('Unexpected JLPT catalog')
+    readings = set()
     jlpt = set()
     listed = {row[0] for row in shard('pos/expression')}
     expressions = set()
     for i in range(1024):
         for entry in shard('entries/' + str(i)):
+            readings.update(p['reading'] for p in entry['pairs'])
             if entry['id'] in level_rows:
                 jlpt.update(p['reading'] for p in entry['pairs'])
             if entry['id'] in listed:
@@ -64,8 +77,11 @@ def catalog_sources(catalog):
     alternate = jlpt - course - expressions
     if len(jlpt) != 8391 or len(alternate) != 1379:
         raise ValueError('Unexpected alternate readings')
-    return {'dictation': prompts, 'jlpt': course, 'expression': expressions-course,
-            'alternate': alternate, 'sentence': sentences}
+    if len(readings) != WORD_COUNT or readings & prompts or not course <= readings:
+        raise ValueError('Unexpected vocabulary input')
+    if not all(morioki.READING.fullmatch(text) for text in readings):
+        raise ValueError('Unknown reading format')
+    return {'reading': readings, 'dictation': prompts, 'sentence': sentences}
 
 
 def key(kind, text):
@@ -73,7 +89,7 @@ def key(kind, text):
 
 
 def path_for(directory, code):
-    return directory / 'clips' / code[:2] / (code + '.mp3')
+    return directory / 'clips' / code[:3] / (code + '.mp3')
 
 
 def save(path, data):
@@ -83,9 +99,9 @@ def save(path, data):
     pending.replace(path)
 
 
-def encode(raw, bitrate):
+def encode(raw):
     with wave.open(io.BytesIO(raw)) as wav:
-        if wav.getsampwidth() != 2 or wav.getnchannels() != 1:
+        if wav.getsampwidth() != 2 or wav.getnchannels() != 1 or wav.getframerate() != WORD_HZ:
             raise ValueError('Unexpected WAV')
         frames = wav.getnframes()
         samples = array('h', wav.readframes(frames))
@@ -94,9 +110,9 @@ def encode(raw, bitrate):
         if len(samples) != frames or not 180 <= millis <= 30000 or peak < 500:
             raise ValueError('Silent, incomplete or out-of-bounds WAV')
     mp3 = subprocess.run(['ffmpeg', '-nostdin', '-loglevel', 'error', '-i', 'pipe:0', '-map_metadata', '-1',
-                          '-ac', '1', '-ar', '24000', '-c:a', 'libmp3lame', '-b:a', f'{bitrate}k',
+                          '-ac', '1', '-ar', str(WORD_HZ), '-c:a', 'libmp3lame', '-b:a', f'{WORD_RATE}k',
                           '-id3v2_version', '0', '-f', 'mp3', 'pipe:1'], input=raw, stdout=subprocess.PIPE, check=True).stdout
-    if len(mp3) < 500 or mp3[:2] != b'\xff\xf3':
+    if len(mp3) < 500 or mp3[:3] != b'\xff\xfb\x70':
         raise ValueError('Invalid MP3')
     return mp3, {'ms': millis, 'peak': peak, 'wav': digest(raw), 'sha256': digest(mp3), 'bytes': len(mp3)}
 
@@ -106,62 +122,74 @@ def main():
     parser.add_argument('catalog', type=Path)
     parser.add_argument('work', type=Path)
     parser.add_argument('--workers', type=int, choices=range(1, 5), default=2)
+    parser.add_argument('--engine-port', type=int, action='append',
+                        help='Repeat for multiple independent loopback engines. Workers are per engine.')
     args = parser.parse_args()
+    ports = args.engine_port or [morioki.ENGINE_PORT]
+    if len(set(ports)) != len(ports) or any(not 1 <= port <= 65535 for port in ports):
+        parser.error('Expected distinct loopback ports')
     work = args.work
     work.mkdir(exist_ok=True, parents=True)
     model = Path.home() / 'Library/Application Support/AivisSpeech-Engine/Models' / (MODEL + '.aivmx')
-    binding = dict(engine=ENGINE, model=MODEL, modelSHA256=digest(model.read_bytes()),
-                   style=morioki.STYLE, speaker=morioki.SPEAKER, inventory=INVENTORY, speed=1,
-                   rates={'sentences': 48, 'readings': 32})
-    if json.loads(morioki.engine('GET', '/version')) != ENGINE:
-        raise ValueError('Check engine version')
+    if digest(model.read_bytes()) != MODEL_SHA256:
+        raise ValueError('Check the installed voice model')
+    for port in ports:
+        if json.loads(morioki.engine('GET', '/version', port=port)) != ENGINE:
+            raise ValueError('Check engine version')
     target = work / 'source.json'
-    if target.exists() and json.loads(target.read_bytes()) != binding:
+    if not target.exists() and (work/'clips').exists():
+        raise ValueError('Unbound clips. Use a fresh work directory.')
+    if target.exists() and json.loads(target.read_bytes()) != binding():
         raise ValueError('Source changed. Use a separate work directory.')
-    save(target, json.dumps(binding, sort_keys=True).encode())
+    save(target, json.dumps(binding(), sort_keys=True).encode())
     sources = catalog_sources(args.catalog)
     print({k:len(v) for k,v in sources.items()}, flush=True)
     queue = []
-    first = {'あるく', 'あう', 'みみにはいる', 'かれはあるくのがはやい。'}
-    for kind, texts in sources.items():
-        for text in sorted(texts, key=lambda s: (s not in first, s)):
-            code = key(kind, text)
-            path = path_for(work, code)
-            receipt = path.with_suffix('.json')
-            if path.exists() and receipt.exists() and digest(path.read_bytes()) == json.loads(receipt.read_bytes())['sha256']:
-                continue
-            queue.append((kind, text, code, path))
-    # Complete a few real packs for early end-to-end checks, then the rest in order.
-    priority = {key('jlpt', word)[:2] for word in first}
-    priority.update(key('sentence', example)[:2] for example in (
-        'この話が父の耳に入る前に、自分で打ち明けよう。', '泳ぐと右の耳に入る水が気になるので、耳栓をしている。'))
-    queue.sort(key=lambda row: row[2][:2] not in priority)
+    # Group by content ID so a completed range can be packed and tested early.
+    priority = {key('reading', s)[:3] for s in ('あるく', 'あう', 'みみにはいる')}
+    for text in sources['reading']:
+        code = key('reading', text)
+        path = path_for(work, code)
+        receipt = path.with_suffix('.json')
+        if path.exists() and receipt.exists():
+            try:
+                raw = path.read_bytes()
+                meta = json.loads(receipt.read_bytes())
+                if (digest(raw) == meta['sha256'] and len(raw) == meta['bytes'] and meta['peak'] >= 500
+                        and 180 <= meta['ms'] <= 30000 and raw[:3] == b'\xff\xfb\x70'):
+                    continue
+            except (ValueError, KeyError, TypeError):
+                pass
+        queue.append((text, code, path))
+    queue.sort(key=lambda row: (row[1][:3] not in priority, row[1]))
     start = time.monotonic()
     print('pending',len(queue),flush=True)
 
-    def render(row):
-        kind, text, code, path = row
+    def render(row, port):
+        text, code, path = row
         for attempt in range(3):
             try:
                 if (work/'pause').exists():
                     return 'paused'
-                raw = morioki.synthesize(text, 1)
-                mp3, meta = encode(raw, 48 if kind == 'sentence' else 32)
+                raw = morioki.synthesize(text, 1, port=port)
+                mp3, meta = encode(raw)
                 save(path, mp3)
                 save(path.with_suffix('.json'), json.dumps(meta, sort_keys=True).encode())
                 return 'done'
             except Exception as e:
                 if attempt == 2:
-                    print('Failed',kind,code,type(e).__name__,str(e)[:100],flush=True)
+                    print('Failed',code,type(e).__name__,str(e)[:100],flush=True)
                     return 'error'
                 time.sleep(1+attempt)
-    with ThreadPoolExecutor(max_workers=args.workers) as pool:
+    with ThreadPoolExecutor(max_workers=args.workers * len(ports)) as pool:
         failed = complete = consecutive = 0
         it = iter(queue)
-        pending = {pool.submit(render, x) for x in [next(it, None) for _ in range(args.workers)] if x}
+        # One queue owns every key. Refill only the engine that just finished.
+        pending = {pool.submit(render, row, port): port
+                   for port in ports * args.workers if (row := next(it, None))}
         while pending:
             future = next(as_completed(pending))
-            pending.remove(future)
+            port = pending.pop(future)
             status = future.result()
             if status == 'error':
                 failed += 1
@@ -169,13 +197,13 @@ def main():
             elif status == 'done':
                 complete += 1
                 consecutive = 0
-                if complete <= 3 or complete % 50 == 0:
+                if complete <= 3 or complete % 100 == 0:
                     print(complete,'ok',failed,'failed',round(time.monotonic()-start,2),'s',flush=True)
             if consecutive >= 4 or status == 'paused':
                 raise SystemExit('Stopped. Run again to resume.')
             row = next(it, None)
             if row:
-                pending.add(pool.submit(render, row))
+                pending[pool.submit(render, row, port)] = port
     print(complete,'ok',failed,'failed',flush=True)
     return 1 if failed else 0
 
