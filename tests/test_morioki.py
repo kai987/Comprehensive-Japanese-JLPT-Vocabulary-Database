@@ -26,7 +26,7 @@ class MoriokiTests(unittest.TestCase):
                 path = urlsplit(query.args[1])
                 self.assertEqual(path.path, "/audio_query")
                 self.assertEqual(parse_qs(path.query), {"text": ["あるく"], "speaker": ["497929760"]})
-                self.assertEqual(synth.args[:3], ("POST", "/synthesis?speaker=497929760", {"speedScale": rate}))
+                self.assertEqual(synth.args[:3], ("POST", "/synthesis?speaker=497929760", {"speedScale": rate, "intonationScale": 1, "volumeScale": 1, "outputSamplingRate": 44100, "outputStereo": False}))
 
     def test_render_workers_keep_all_requests_on_the_selected_loopback_engine(self):
         for port in (18102, 18103):

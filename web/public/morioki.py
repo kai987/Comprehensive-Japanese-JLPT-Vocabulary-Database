@@ -52,7 +52,7 @@ def synthesize(reading, rate, *, port=ENGINE_PORT):
     if not any(s["id"] == STYLE and s["type"] == "talk" for s in owners[0]["styles"]):
         raise MissingVoice
     query = json.loads(request("POST", "/audio_query?" + urlencode({"speaker": STYLE, "text": reading})))
-    query["speedScale"] = rate
+    query.update(speedScale=rate, intonationScale=1, volumeScale=1, outputSamplingRate=44100, outputStereo=False)
     audio = request("POST", f"/synthesis?speaker={STYLE}", query, MAX_AUDIO)
     if len(audio) <= 44 or audio[:4] != b"RIFF" or audio[8:12] != b"WAVE":
         raise ValueError("Expected WAV")

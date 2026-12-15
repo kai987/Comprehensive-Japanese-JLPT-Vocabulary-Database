@@ -51,3 +51,20 @@ ALL_DICTATION=1 node benchmarks/hosted-audio.mjs chromium
 node benchmarks/hosted-audio.mjs firefox
 node benchmarks/hosted-audio.mjs webkit
 ```
+
+## Reusing speech before synthesis
+
+Keep the frozen JLPT root and its verified shards available. A compatible
+local receipt wins on resume. The renderer then restores matching clips
+from the pinned JLPT release, reading each required pack once. Only missing
+utterances are checked against the published Daily and N1 histories. A
+failed verification stops the batch without turning the failure into a
+synthesis request. Reused pack members retain the original byte digest in
+their receipt. Old standalone MP3 headers are removed for pack compatibility
+without re-encoding speech or changing any original file.
+
+For new recordings all three generators use morioki normal at 1.00, engine
+defaults for edge silence, mono 44.1 kHz, libmp3lame 96 kbps, no ID3v2 and
+no Xing header. Explicit slow practice and frozen historical speeds remain
+separate. The shared lookup scripts require Node 24 and Git. Coordinate root
+updates with the Daily and N1 repositories and retain referenced packs.

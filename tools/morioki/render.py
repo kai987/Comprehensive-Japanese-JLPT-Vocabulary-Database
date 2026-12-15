@@ -111,7 +111,7 @@ def encode(raw):
             raise ValueError('Silent, incomplete or out-of-bounds WAV')
     mp3 = subprocess.run(['ffmpeg', '-nostdin', '-loglevel', 'error', '-i', 'pipe:0', '-map_metadata', '-1',
                           '-ac', '1', '-ar', str(SAMPLE_HZ), '-c:a', 'libmp3lame', '-b:a', f'{BIT_RATE}k',
-                          '-id3v2_version', '0', '-f', 'mp3', 'pipe:1'], input=raw, stdout=subprocess.PIPE, check=True).stdout
+                          '-id3v2_version', '0', '-write_xing', '0', '-f', 'mp3', 'pipe:1'], input=raw, stdout=subprocess.PIPE, check=True).stdout
     if len(mp3) < 500 or mp3[:3] != b'\xff\xfb\x70':
         raise ValueError('Invalid MP3')
     return mp3, {'ms': millis, 'peak': peak, 'wav': digest(raw), 'sha256': digest(mp3), 'bytes': len(mp3)}
@@ -132,12 +132,6 @@ def main():
         parser.error('Expected distinct loopback ports')
     work = args.work
     work.mkdir(exist_ok=True, parents=True)
-    model = Path.home() / 'Library/Application Support/AivisSpeech-Engine/Models' / (MODEL + '.aivmx')
-    if digest(model.read_bytes()) != MODEL_SHA256:
-        raise ValueError('Check the installed voice model')
-    for port in ports:
-        if json.loads(morioki.engine('GET', '/version', port=port)) != ENGINE:
-            raise ValueError('Check engine version')
     target = work / 'source.json'
     if not target.exists() and (work/'clips').exists():
         raise ValueError('Unbound clips. Use a fresh work directory.')
@@ -163,6 +157,19 @@ def main():
             except (ValueError, KeyError, TypeError):
                 pass
         queue.append((text, code, path))
+    if queue:
+        from reuse import restore
+        size = len(queue)
+        queue = restore(queue, save, work, args.workers)
+        print('reused', size-len(queue), 'remaining', len(queue), flush=True)
+    if not queue:
+        return 0
+    model = Path.home() / 'Library/Application Support/AivisSpeech-Engine/Models' / (MODEL + '.aivmx')
+    if digest(model.read_bytes()) != MODEL_SHA256:
+        raise ValueError('Check the installed voice model')
+    for port in ports:
+        if json.loads(morioki.engine('GET', '/version', port=port)) != ENGINE:
+            raise ValueError('Check engine version')
     queue.sort(key=lambda row: (row[0] not in sources["dictation"], row[1]))
     start = time.monotonic()
     print('pending',len(queue),flush=True)
