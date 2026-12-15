@@ -57,14 +57,19 @@ page.on('pageerror',error=>errors.push(error.name));
 const at=s=>page.locator(s),btn=(name,where=page)=>where.getByRole('button',{name,exact:true});
 const heard=[];
 async function play(scope,kind,text,slow=false){
+ const before=urlRequests.length;
  const n=await page.evaluate(()=>window.audioProof.ended.length);
  const button=slow?'Play slowly':kind==='reading'?'Play reading':'Play sentence';
- assert.equal(await scope.locator('.playback').getAttribute('data-delivery'),kind==='dictation'?'pages':'r2');
+ assert.equal(await scope.locator('.playback').getAttribute('data-delivery'),'r2');
  await btn(button,scope).click();
  await page.waitForFunction(n=>window.audioProof.ended.length>n||document.querySelector('.listen [role=alert]'),n,{timeout:45000});
  assert.equal(await scope.locator('.listen [role=alert]').count(),0,await scope.locator('.listen').innerText());
  const result=await page.evaluate(async()=>({...window.audioProof,sha:await window.audioProof.sha}));
  assert.equal(result.sha,expected(kind,text));
+ const media=urlRequests.slice(before).filter(r=>r.url().endsWith('.bin'));
+ assert.equal(media.length,1);
+ assert.ok(media[0].url().startsWith(r2));
+ assert.equal((await media[0].response()).status(),206);
  assert.equal(result.active,0);
  assert.ok(result.ended.at(-1)>.1);
  assert.equal(result.started.at(-1).rate,slow ? .65 : 1);
@@ -127,13 +132,16 @@ try{
  assert.ok(urlRequests.every(r=>r.method()==='GET'&&!r.url().includes(marker)&&
   (new URL(r.url()).origin===new URL(root).origin||r.url().startsWith(r2))));
  const external=urlRequests.filter(r=>r.url().startsWith(r2));
- assert.equal(external.length,heard.filter(([kind])=>kind!=='dictation').length);
+ // An immediately stopped dictation attempt can be cancelled before or after fetch.
+ assert.ok(external.length===heard.length||external.length===heard.length+1);
  for(const req of external){
   assert.match(req.url().slice(r2.length),/^[a-f0-9]{64}\.bin$/);
   const headers=await req.allHeaders();
   assert.match(headers.range,/^bytes=\d+-\d+$/);
   assert.ok(!headers.referer&&!headers.cookie);
-  assert.equal((await req.response()).status(),206);
+  const response=await req.response();
+  if(response)assert.equal(response.status(),206);
+  else assert.ok(req.failure());
  }
  assert.deepEqual(errors,[]);
  console.log(JSON.stringify({engine,version:browser.version(),target:candidate?'preview':'live',heard,errors}));

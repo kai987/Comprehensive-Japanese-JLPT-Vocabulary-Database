@@ -1,4 +1,4 @@
-"""Publish immutable vocabulary or example packs to the isolated R2 bucket, then verify public bytes."""
+"""Publish immutable audio packs to the isolated R2 bucket, then verify public bytes."""
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 import argparse
@@ -50,19 +50,21 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('directory', type=Path)
     parser.add_argument('--upload', action='store_true', help='Upload only absent objects with Wrangler')
-    parser.add_argument('--kind', choices=('reading', 'sentence'), default='reading')
+    parser.add_argument('--kind', choices=('reading', 'sentence', 'dictation'), action='append',
+                        help='Repeat to select pack kinds. Default: all.')
     args = parser.parse_args()
     paths = sorted(args.directory.glob('*.bin'))
-    count = 2048 if args.kind == 'reading' else 256
-    if len(paths) != count:
-        raise ValueError(f'Expected {count} complete {args.kind} packs')
     roots = json.loads((ROOT/'web/src/morioki-packs.json').read_bytes())
+    kinds = set(args.kind or roots)
     expected = set()
-    for sha in roots[args.kind]:
-        index = (ROOT/'web/public/morioki/v1'/(sha+'.json')).read_bytes()
-        if hashlib.sha256(index).hexdigest() != sha:
-            raise ValueError('Changed index')
-        expected.add(json.loads(index)['pack'])
+    for kind in kinds:
+        if len(roots[kind]) != {'reading': 2048, 'sentence': 256, 'dictation': 1}[kind]:
+            raise ValueError('Unexpected pack count')
+        for sha in roots[kind]:
+            index = (ROOT/'web/public/morioki/v1'/(sha+'.json')).read_bytes()
+            if hashlib.sha256(index).hexdigest() != sha:
+                raise ValueError('Changed index')
+            expected.add(json.loads(index)['pack'])
     if expected != {p.stem for p in paths}:
         raise ValueError('Unexpected upload files')
     with ThreadPoolExecutor(max_workers=3) as pool:

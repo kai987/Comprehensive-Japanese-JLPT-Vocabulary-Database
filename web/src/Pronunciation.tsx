@@ -203,7 +203,7 @@ export function Listen({reading,onPlayed,onAttempt,shadow,record,sentence=false}
    start(repeat);
   }catch(reason){fail(reason)}
  }
- return <div className="playback" data-delivery={local?'local':shadow?'pages':'r2'} data-audio-source={available?'morioki':'unavailable'}>
+ return <div className="playback" data-delivery={local?'local':'r2'} data-audio-source={available?'morioki':'unavailable'}>
   {available?<div className="listen">
    <small className="speech-label">morioki · {t(local?'AivisSpeech 本地合成':'AivisSpeech 合成语音')}</small>
    <PlaybackButtons normal={shadow||sentence?'播放整句':'播放读音'} local={local} disabled={mic}

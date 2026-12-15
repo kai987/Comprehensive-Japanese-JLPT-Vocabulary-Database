@@ -1,15 +1,14 @@
-"""Package vocabulary for R2 and retain the existing examples and dictation audio."""
+"""Package all three kinds of morioki audio for R2. Only the indexes go on Pages."""
 import argparse
 import json
 from pathlib import Path
 import subprocess
 
-from render import ROOT, WORD_HZ, WORD_RATE, binding, catalog_sources, digest, key, path_for, save
+from render import ROOT, SAMPLE_HZ, BIT_RATE, binding, catalog_sources, digest, key, path_for, save
 
 BUCKETS = {'reading': 2048, 'sentence': 256, 'dictation': 1}
-# Pinned independently of the new manifest to prevent replacing existing sentences or prompts.
-SENTENCE_ROOTS = 'b57f3224aac4981acc005dcf0434355225fada9cc3b3b7957bfd96b2d2df9bd2'
-PROMPT_CHECKSUMS = 'bbd8bc761c1111c7fc756594ac9b65990213a77f9a558fe563070348931edf27'
+# Original V3.2.0 vocabulary indexes cover all 237,272 unique readings.
+READING_ROOTS = 'bdd209ad6b0eee1539bdd746e3e60c975aea48624a72bbabb14ec74813f1b84d'
 
 
 def compact(value):
@@ -27,11 +26,11 @@ def check_frames(raw, ms=None):
         if (pos + 4 > len(raw) or raw[pos:pos+2] != b'\xff\xfb' or
                 raw[pos+2] & 0xfd != 0x70 or raw[pos+3] & 192 != 192):
             raise ValueError('Unexpected 96 kbps MP3 encoding')
-        pos += 144 * WORD_RATE * 1000 // WORD_HZ + ((raw[pos+2] >> 1) & 1)
+        pos += 144 * BIT_RATE * 1000 // SAMPLE_HZ + ((raw[pos+2] >> 1) & 1)
         frames += 1
     if not frames or pos != len(raw) or pos > 262144:
         raise ValueError('Invalid or truncated MP3')
-    if ms is not None and (not 180 <= ms <= 30000 or not 0 <= frames * 1152000 / WORD_HZ - ms <= 75):
+    if ms is not None and (not 180 <= ms <= 30000 or not 0 <= frames * 1152000 / SAMPLE_HZ - ms <= 75):
         raise ValueError('MP3 duration mismatch')
 
 
@@ -56,7 +55,7 @@ def pack_group(clips, dest, pages):
     return digest(index), len(data)
 
 
-def words(work, codes):
+def clips_for(work, codes):
     for code in sorted(codes):
         source = path_for(work, code)
         raw = source.read_bytes()
@@ -67,56 +66,40 @@ def words(work, codes):
         yield code, raw
 
 
-def retain_audio(sources, pages):
-    assets = ROOT/'web/public/morioki/v1'
-    roots = json.loads((ROOT/'web/src/morioki-packs.json').read_bytes())
-
-    def read(name, ext):
-        raw = (assets / (name+ext)).read_bytes()
+def retain_readings(pages):
+    names = json.loads((ROOT/'web/src/morioki-packs.json').read_bytes())['reading']
+    if digest(compact(names)) != READING_ROOTS:
+        raise ValueError('Unexpected vocabulary release')
+    total = 0
+    for name in names:
+        raw = (ROOT/'web/public/morioki/v1'/(name+'.json')).read_bytes()
         if digest(raw) != name:
-            raise ValueError('Changed source asset '+name)
-        return raw
-
-    sentences = roots['sentence']
-    if digest(compact(sentences)) != SENTENCE_ROOTS:
-        raise ValueError('Unexpected sentence release')
-    sizes = []
-    for name in sentences:
-        raw = read(name, '.json')
+            raise ValueError('Changed vocabulary index '+name)
         save(pages / (name+'.json'), raw)
-        sizes.append(json.loads(raw)['size'])
-
-    # V3.1 stored prompts alongside vocabulary. Rebuilds use the standalone prompt pack.
-    previous = roots.get('dictation', roots['reading'])
-    prompts = {}
-    for code in sorted(key('dictation', text) for text in sources['dictation']):
-        index = json.loads(read(previous[bucket(code, len(previous))], '.json'))
-        start, length, sha = index['clips'][code]
-        raw = read(index['pack'], '.bin')[start:start+length]
-        if digest(raw) != sha:
-            raise ValueError('Damaged dictation clip')
-        prompts[code] = raw
-    if digest(compact({k: digest(v) for k, v in prompts.items()})) != PROMPT_CHECKSUMS:
-        raise ValueError('Unexpected prompt release')
-    name, size = pack_group(prompts.items(), pages, pages)
-    return {'sentence': sentences, 'dictation': [name]}, {'sentenceBytes': sum(sizes), 'dictationBytes': size}
+        total += json.loads(raw)['size']
+    return names, total
 
 
-def build(catalog, work, output):
+def build(catalog, work, output, reuse_readings=False):
     if json.loads((work/'source.json').read_bytes()) != binding():
         raise ValueError('Unexpected engine, catalog or model')
     sources = catalog_sources(catalog)
     pages = output/'pages'
-    roots, stats = retain_audio(sources, pages)
-    groups = [[] for _ in range(BUCKETS['reading'])]
-    for text in sources['reading']:
-        code = key('reading', text)
-        groups[bucket(code, len(groups))].append(code)
-    results = [pack_group(words(work, group), output/'r2', pages) for group in groups]
-    roots['reading'] = [sha for sha, _ in results]
+    roots, stats = {}, {}
+    for kind, count in BUCKETS.items():
+        if kind == 'reading' and reuse_readings:
+            roots[kind], stats['readingBytes'] = retain_readings(pages)
+            continue
+        groups = [[] for _ in range(count)]
+        for text in sources[kind]:
+            code = key(kind, text)
+            groups[bucket(code, count)].append(code)
+        results = [pack_group(clips_for(work, group), output/'r2', pages) for group in groups]
+        roots[kind] = [sha for sha, _ in results]
+        stats[kind+'Bytes'] = sum(size for _, size in results)
     manifest = compact(roots) + b'\n'
-    stats.update(counts={k: len(v) for k, v in sources.items()}, readingSource=binding(),
-                 readingBytes=sum(size for _, size in results), rootSHA256=digest(manifest),
+    stats.update(counts={k: len(v) for k, v in sources.items()}, source=binding(),
+                 rootSHA256=digest(manifest),
                  pagesBytes=sum(p.stat().st_size for p in pages.iterdir()))
     if stats['pagesBytes'] > 50_000_000:
         raise ValueError('Unexpected Pages size')
@@ -130,5 +113,7 @@ if __name__ == '__main__':
     parser.add_argument('catalog', type=Path)
     parser.add_argument('work', type=Path)
     parser.add_argument('output', type=Path)
+    parser.add_argument('--reuse-readings', action='store_true',
+                        help='Reuse pinned V3.2.0 vocabulary indexes and only package sentences and dictation')
     args = parser.parse_args()
-    print(build(args.catalog, args.work, args.output))
+    print(build(args.catalog, args.work, args.output, args.reuse_readings))
