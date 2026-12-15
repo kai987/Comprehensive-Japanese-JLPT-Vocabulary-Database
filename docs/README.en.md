@@ -22,7 +22,7 @@ A Japanese vocabulary database for JLPT N1–N5 and general Japanese learning, w
 
 [Review Japanese expressions](https://kai987.github.io/Comprehensive-Japanese-JLPT-Vocabulary-Database/expression-review.html) with 12,019 draft sentence pairs in Japanese and Simplified Chinese. These AI-assisted drafts await human review. Export feedback locally before closing the page.
 
-Development preview · [V3.3.0](v3.3.0.md) shows candidate WLSP categories, related words and contrasts for selected course senses.
+**[V3.3.0](v3.3.0.md)** adds semantic search, usage comparisons and topic practice under **Topics**. The standalone thesaurus includes all 895 categories.
 
 **[V3.2.1](v3.2.1.md)** upgrades 12,019 example sentences and 25 dictation prompts to 96 kbps morioki audio. Cloudflare R2 now serves all hosted audio.
 

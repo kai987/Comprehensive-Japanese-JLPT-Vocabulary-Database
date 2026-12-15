@@ -26,7 +26,7 @@ const types:Record<string,string>={
  '視点':'视角转换','2側面':'两面性','部分全体':'部分与整体'
 };
 
-export function SemanticPanel({data,open}:{data:Relations;open:(id:number)=>Promise<void>}){
+export function SemanticPanel({data,open,topics}:{data:Relations;topics:(code:string)=>void;open:(id:number)=>Promise<void>}){
  const {t}=useUi();
  const {word,related,contrast,limited}=data;
  function link(target:Candidate){
@@ -48,6 +48,7 @@ export function SemanticPanel({data,open}:{data:Relations;open:(id:number)=>Prom
    <span>{t('同类词')}</span>{related.map(link)}
   </div>}
   {limited&&<small>{t('当前离线包仅显示本级词汇，部分关联词未列出。')}</small>}
+  {word.lemmas.length>0&&<button className="text-button wlsp-browse" type="button" onClick={()=>topics(word.code)}>{t('浏览与练习此分类')} →</button>}
   <details className="wlsp-source">
    <summary>WLSP · {t('匹配依据与来源')}</summary>
    <p><span lang="ja">{word.form}（{word.reading}）</span> · {t('义项')} {word.sense}</p>

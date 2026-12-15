@@ -88,6 +88,32 @@ def wlsp(directory):
     return words, pairs, lemmas
 
 
+def reference(directory, words, pairs):
+    """Build the standalone WLSP view with no course IDs or dictionary text."""
+    topics = {}
+    included = {rid for ids in pairs.values() for rid in ids}
+    for rid in sorted(included):
+        row = words[rid]
+        topic = topics.setdefault(row[7], {"area": row[5], "label": row[6], "words": [], "contrasts": []})
+        require((topic["area"], topic["label"]) == (row[5], row[6]), "Inconsistent topic")
+        topic["words"].append([rid, row[12], row[13]])
+    # Preserve the source headwords here, even for compound endpoints.
+    # Never use these survey records as dictionary or assessment links.
+    with source(directory, "WLSP-antonym").open(encoding="cp932") as f:
+        next(f)
+        for line in f:
+            row = line.rstrip("\r\n").split("\t")
+            if row[25] in ("", "-"):
+                continue
+            a, b = map(int, row[1:3])
+            require(all(words[r][7] == row[4] and words[r][11] == row[i+5]
+                        for i, r in enumerate((a, b))), "Unverified survey endpoint")
+            topics[row[4]]["contrasts"].append([row[5], row[6], row[25]])
+    require(len(topics) == 895 and len(included) == 98757 and
+            sum(len(t["contrasts"]) for t in topics.values()) == 5538, "Reference coverage drift")
+    return topics
+
+
 def contrasts(directory, words, eligible):
     seen, edges = set(), []
     with source(directory, "WLSP-antonym").open(encoding="cp932") as f:
@@ -121,7 +147,7 @@ def build(catalog, directory):
     course = {i: (c["level"], form, reading) for c in courses for i, form, reading in c["rows"]}
     require(len(course) == 7777 and all(c["snapshot"] == meta["snapshot"] for c in courses), "Course drift")
     pitch = {r["id"]: r["patterns"] for r in json.loads((root/"pitch-accent.json").read_bytes())}
-    entries, owners = {}, {}
+    entries, owners, meanings = {}, {}, {}
     for entry, *layers in rows:
         i = entry["id"]
         pairs = [(p["form"], p["reading"]) for p in entry["pairs"]]
@@ -132,6 +158,12 @@ def build(catalog, directory):
         if i in course:
             visible = sense_state(entry, *layers, language="ja")["readable"]
             entries[i] = pairs, [s for s in entry["senses"] if s["id"] in visible]
+            for sense in entries[i][1]:
+                sid = sense["id"]
+                glosses = [g["text"] for g in sense["glosses"] if g["lang"] in ("eng", "zho")]
+                glosses += [g["text"] for tr in entry.get("translations", []) if tr["master_sense"] == sid
+                            for g in tr["glosses"]]
+                meanings[f"{i}/{sid}"] = list(dict.fromkeys(g.strip() for g in glosses if g.strip()))
     require(entries.keys() == course.keys(), "Missing course word")
 
     # Dictionary side, generated without consulting WLSP. Keep only unique senses.
@@ -193,7 +225,7 @@ def build(catalog, directory):
     for rid in sorted(selected):
         r = words[rid]
         records.append([rid, r[12], r[13], "-".join(r[7:11]), r[6], sorted(lemmas[rid]) if rid in primary else []])
-    return {
+    output = {
         "dictionary": {"license": "CC BY-SA 4.0", "snapshot": meta["snapshot"],
                        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
                        "source": "JMdict © EDRDG · https://www.edrdg.org/edrdg/licence.html",
@@ -215,6 +247,17 @@ def build(catalog, directory):
             "contrasts": edges,
         },
     }
+    output["reference"] = {**{k: v for k, v in output["wlsp"].items() if k not in ("records", "contrasts")},
+                           "topics": reference(directory, words, by_pair)}
+    # The search vocabulary is an independent dictionary index, never a WLSP crosswalk.
+    output["meanings"] = {
+        "snapshot": meta["snapshot"], "license": "CC BY-SA 4.0",
+        "licenseUrl": output["dictionary"]["licenseUrl"],
+        "source": "JMdict © EDRDG, Tomoshi (Y1Z) https://github.com/tomoshi-app/tomoshi-dict-data",
+        "changes": "Selected and deduplicated sense glosses for local course search",
+        "terms": {f"{i}/{sid}": meanings[f"{i}/{sid}"] for i, sid, *_ in output["dictionary"]["rows"]},
+    }
+    return output
 
 
 def main():

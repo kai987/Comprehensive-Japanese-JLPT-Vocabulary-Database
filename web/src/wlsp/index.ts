@@ -9,7 +9,7 @@ export type Candidate=Word&{
  record:number;code:string;location:string;category:string;lemmas:string[];
 };
 type Contrast={word:Candidate;type:string};
-type Index={entries:Map<number,Candidate>;groups:Map<string,Candidate[]>;contrasts:Map<number,Contrast>};
+export type Index={entries:Map<number,Candidate>;groups:Map<string,Candidate[]>;contrasts:Map<number,Contrast>};
 export type Relations={word:Candidate;related:Candidate[];contrast?:Contrast;limited:boolean};
 
 export function supported(meta:Manifest){
@@ -86,7 +86,7 @@ export async function verifiedJson<T>(raw:ArrayBuffer,expected:string):Promise<T
  return JSON.parse(new TextDecoder().decode(raw));
 }
 
-async function read<T>(url:URL,expected:string){
+export async function read<T>(url:URL,expected:string){
  const response=await fetch(url,{credentials:'omit',referrerPolicy:'no-referrer',redirect:'error'});
  if(!response.ok)throw Error('wlsp-unavailable');
  return verifiedJson<T>(await response.arrayBuffer(),expected);

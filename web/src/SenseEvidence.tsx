@@ -1,3 +1,4 @@
+import {Distinction} from './wlsp/Distinction.tsx';
 import {ExampleLayer,ExtraExamples} from './ExampleLayer.tsx';
 import type {Manifest} from './catalog.ts';
 import {useEffect,useRef} from 'react';
@@ -41,7 +42,7 @@ export function SenseEvidence({value,heading=true}:{value:Finding;heading?:boole
  </article>;
 }
 
-export function Comparison({meta,left,right,close,shared}:{meta:Manifest;left:Finding;right:Finding;close:()=>void;shared?:string}){
+export function Comparison({meta,left,right,close,shared,distinguish}:{distinguish?:boolean;meta:Manifest;left:Finding;right:Finding;close:()=>void;shared?:string}){
  const {t}=useUi(),box=useRef<HTMLDialogElement>(null);
  useEffect(()=>{
   const dialog=box.current!;
@@ -52,6 +53,7 @@ export function Comparison({meta,left,right,close,shared}:{meta:Manifest;left:Fi
   <div className="context-heading"><h3>{t('词条对比')}</h3>
    <button className="secondary" onClick={close}>{t('关闭')}</button></div>
   <p>{shared?<><b lang="en">{shared}</b> · {t('基于相同英文释义，具体用法可能不同。')}</>:t('对照候选词条，结合上下文判断。')}</p>
+  {(distinguish||shared)&&<Distinction left={left} right={right} topic={distinguish}/>}
   <div className="comparison-columns">
    <ExampleLayer comparison meta={meta} entry={left.entry}><SenseEvidence value={left}/></ExampleLayer>
    <ExampleLayer comparison meta={meta} entry={right.entry}><SenseEvidence value={right}/></ExampleLayer>

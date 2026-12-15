@@ -4,7 +4,7 @@
 
 [日本語（主 README）](../README.md) | [English](README.en.md) | 简体中文
 
-[![Version](https://img.shields.io/badge/release-V3.2.1-blue)](../web/package.json)
+[![Version](https://img.shields.io/badge/release-V3.3.0-blue)](../web/package.json)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-blue)](../requirements.txt)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](../LICENSE)
 [![CI](https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/workflows/ci.yml/badge.svg)](https://github.com/kai987/Comprehensive-Japanese-JLPT-Vocabulary-Database/actions/workflows/ci.yml)
@@ -31,7 +31,7 @@
 
 [惯用表达例句审阅](https://kai987.github.io/Comprehensive-Japanese-JLPT-Vocabulary-Database/expression-review.html)提供 12,019 组日文例句和简体中文译文，均为未经人工审校的 AI 辅助草稿。意见可导出到本地文件。
 
-开发预览 · [V3.3.0](v3.3.0.md) 在部分义项下展示语义分类、同类词及反义与对照候选。
+**[V3.3.0](v3.3.0.md)** 在「主题词汇」中提供语义搜索、同类词辨析、主题自测和独立的分类词表，可浏览全部 895 个分类。
 
 **[V3.2.1](v3.2.1.md)** 将 12,019 条日语例句和 25 道听写的 morioki 音频升级到 96 kbps。所有在线音频统一由 Cloudflare R2 提供。
 
