@@ -31,6 +31,8 @@
 
 [惯用表达例句审阅](https://kai987.github.io/Comprehensive-Japanese-JLPT-Vocabulary-Database/expression-review.html)提供 12,019 组日文例句和简体中文译文，均为未经人工审校的 AI 辅助草稿。意见可导出到本地文件。
 
+开发预览 · [V3.3.0](v3.3.0.md) 在部分义项下展示语义分类、同类词及反义与对照候选。
+
 **[V3.2.1](v3.2.1.md)** 将 12,019 条日语例句和 25 道听写的 morioki 音频升级到 96 kbps。所有在线音频统一由 Cloudflare R2 提供。
 
 **[V3.2.0](v3.2.0.md)** 将全词典 237,272 个不同读音统一为 96 kbps 的 morioki 合成音频。选择词条的表记和读音后即可在线播放。

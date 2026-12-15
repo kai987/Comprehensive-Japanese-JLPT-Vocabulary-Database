@@ -1,0 +1,21 @@
+{
+  "WLSP": {
+    "commit": "e809cf8203f8ab2ab2adef60d2fd0b2f643ac524",
+    "file": "bunruidb.txt",
+    "sha256": "87ed2e8293e832feaf49da40878be27e338f8a8d8aff1e36cf3b5a44f6ce95fe"
+  },
+  "WLSP-antonym": {
+    "commit": "a01596a9e6dadefbdb19b4249cb9797740bfaeeb",
+    "file": "antonyms.txt",
+    "sha256": "7544e43571f3d723910f2a2db436e213655b6b1796f6108f183b93351eb9e731"
+  },
+  "WLSP2UniDic": {
+    "commit": "fdbf22e4368de67d10759b4f261150ff01a69a6e",
+    "file": "BunruiNo_LemmaID.txt",
+    "sha256": "f97e6949bfddc3187ee8d392de7081261b23809f7bd804188b800d2f6b169cdb"
+  },
+  "catalog": "b1817da2eb81396e8216",
+  "checkout": "2959f0e03d42573257dc8b44aec2548ad82733ca",
+  "inventory": "e81c5a1a67fe5712f217eb3463a6ca130ed85275dcab1e312373ac96bcb637d7",
+  "snapshot": "18bcfffb78a3d3d00b2d54280aa9569bceb712dd251e4cf1b0214f03c392df66"
+}
